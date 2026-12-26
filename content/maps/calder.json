@@ -2440,19 +2440,20 @@
               "type": "patrol",
               "id": "pt-grocery",
               "points": [
-                { "pos": [179, 0.15, 55], "wait": 4, "radius": 1.5 },
-                { "pos": [176, 0.15, 45], "wait": 4, "radius": 1.5 },
-                { "pos": [185, 0.15, 44], "wait": 4, "radius": 1.5 },
-                { "pos": [184, 0.15, 57], "wait": 4, "radius": 1.5 },
-                { "pos": [175, 3.75, 54], "wait": 4, "radius": 1.5 },
-                { "pos": [182, 3.75, 45], "wait": 4, "radius": 1.5 }
+                { "pos": [177, 0.15, 57.5], "wait": 4, "radius": 1.5 },
+                { "pos": [181, 0.15, 43.5], "wait": 4, "radius": 1.5 },
+                { "pos": [185, 0.15, 46.5], "wait": 4, "radius": 1.5 },
+                { "pos": [184.5, 0.15, 57.5], "wait": 4, "radius": 1.5 },
+                { "pos": [174.2, 3.75, 46], "wait": 4, "radius": 1.5 },
+                { "pos": [176, 3.75, 57], "wait": 4, "radius": 1.5 },
+                { "pos": [184.5, 3.75, 56.5], "wait": 4, "radius": 1.5 }
               ],
               "loop": true
             },
             {
               "type": "enemySpawn",
               "id": "scav-grocery-1",
-              "pos": [179, 0.15, 55],
+              "pos": [177, 0.15, 57.5],
               "yaw": 0,
               "enemy": "scav",
               "patrol": "pt-grocery",
@@ -2728,7 +2729,7 @@
             {
               "type": "poi",
               "id": "poi-grocery-1",
-              "pos": [179, 0.15, 55],
+              "pos": [177, 0.15, 57.5],
               "kind": "loot",
               "radius": 10,
               "area": "north"
@@ -50083,10 +50084,14 @@
                 {
                   "id": "grocery-wall-1",
                   "type": "wall",
-                  "pos": [179, 0.15, 40],
-                  "size": [18.2, 3.3, 0.2],
-                  "color": "#8a7a4a",
-                  "openings": []
+                  "pos": [179, 0.15, 48],
+                  "size": [17.8, 3.3, 0.2],
+                  "color": "#d6cdb8",
+                  "openings": [
+                    { "along": -7.8, "width": 2, "bottom": 0, "top": 2.4 },
+                    { "along": -3, "width": 1.4, "bottom": 0, "top": 2.2 },
+                    { "along": 7.6, "width": 1.6, "bottom": 0, "top": 2.4 }
+                  ]
                 },
                 {
                   "id": "grocery-wall-2",
@@ -50109,31 +50114,26 @@
                 {
                   "id": "grocery-wall-3",
                   "type": "wall",
-                  "pos": [179, 3.75, 40],
-                  "size": [18.2, 3.2, 0.2],
+                  "pos": [179, 0.15, 40],
+                  "size": [18.2, 3.3, 0.2],
                   "color": "#8a7a4a",
                   "openings": []
                 },
                 {
                   "id": "grocery-wall-4",
                   "type": "wall",
-                  "pos": [179, 3.75, 51],
-                  "size": [17.8, 3.2, 0.2],
+                  "pos": [173, 3.75, 40],
+                  "size": [6.2, 3.2, 0.2],
                   "color": "#8a7a4a",
-                  "openings": [{ "along": -6, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": []
                 },
                 {
                   "id": "grocery-wall-5",
                   "type": "wall",
-                  "pos": [179, 3.75, 55.2],
-                  "size": [17.8, 3.2, 0.2],
+                  "pos": [179.1, 3.75, 52],
+                  "size": [18, 3.2, 0.2],
                   "color": "#8a7a4a",
-                  "openings": [
-                    { "along": -6.8, "width": 2.2, "bottom": 0, "top": 2.4 },
-                    { "along": -2.2, "width": 1.8, "bottom": 0, "top": 2.4 },
-                    { "along": 1.8, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": 6.2, "width": 1.4, "bottom": 0, "top": 2.2 }
-                  ]
+                  "openings": [{ "along": -4.9, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
                   "id": "grocery-wall-6",
@@ -50156,13 +50156,10 @@
                 {
                   "id": "grocery-wall-7",
                   "type": "wall",
-                  "pos": [183.5, 3.75, 57],
-                  "size": [8.8, 3.2, 0.2],
-                  "color": "#d6cdb8",
-                  "openings": [
-                    { "along": -3, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": 1.5, "width": 1.4, "bottom": 0, "top": 2.2 }
-                  ]
+                  "pos": [178.35, 3.75, 47.5],
+                  "size": [4.5, 3.2, 0.2],
+                  "color": "#8a7a4a",
+                  "openings": []
                 },
                 {
                   "id": "grocery-wall-8",
@@ -50182,12 +50179,20 @@
                   "color": "#8a7a4a",
                   "openings": [
                     { "along": -5, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 5, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" },
                     { "along": -0.4, "width": 3, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
                   ]
                 },
                 {
                   "id": "grocery-wall-10",
+                  "type": "wall",
+                  "pos": [172.4, 0.15, 44],
+                  "yaw": 90,
+                  "size": [7.8, 3.3, 0.2],
+                  "color": "#d6cdb8",
+                  "openings": []
+                },
+                {
+                  "id": "grocery-wall-11",
                   "type": "wall",
                   "pos": [170, 3.75, 51],
                   "yaw": 90,
@@ -50196,101 +50201,71 @@
                   "openings": []
                 },
                 {
-                  "id": "grocery-wall-11",
-                  "type": "wall",
-                  "pos": [175, 3.75, 45.5],
-                  "yaw": 90,
-                  "size": [10.8, 3.2, 0.2],
-                  "color": "#d6cdb8",
-                  "openings": [{ "along": -3.1, "width": 1.8, "bottom": 0, "top": 2.4 }]
-                },
-                {
                   "id": "grocery-wall-12",
                   "type": "wall",
-                  "pos": [188, 3.75, 51],
+                  "pos": [176, 3.75, 46],
                   "yaw": 90,
-                  "size": [21.8, 3.2, 0.2],
+                  "size": [11.8, 3.2, 0.2],
                   "color": "#8a7a4a",
-                  "openings": [
-                    { "along": 7.4, "width": 2, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" },
-                    {
-                      "along": -2.2,
-                      "width": 1.8,
-                      "bottom": 1.05,
-                      "top": 2.75,
-                      "glass": "#c2cdc8"
-                    },
-                    { "along": -8, "width": 2, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
-                  ]
+                  "openings": [{ "along": -3.8, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
                   "id": "grocery-wall-13",
                   "type": "wall",
-                  "pos": [174.6, 3.75, 53.1],
+                  "pos": [182, 3.75, 57],
                   "yaw": 90,
-                  "size": [4, 3.2, 0.2],
+                  "size": [9.8, 3.2, 0.2],
                   "color": "#d6cdb8",
-                  "openings": []
+                  "openings": [{ "along": -0.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
                   "id": "grocery-wall-14",
                   "type": "wall",
-                  "pos": [179, 3.75, 56.5],
+                  "pos": [188, 3.75, 57],
                   "yaw": 90,
-                  "size": [10.8, 3.2, 0.2],
-                  "color": "#d6cdb8",
-                  "openings": [{ "along": 0.4, "width": 1.3, "bottom": 0, "top": 2.4 }]
+                  "size": [9.8, 3.2, 0.2],
+                  "color": "#8a7a4a",
+                  "openings": [
+                    { "along": 3.4, "width": 1.8, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" },
+                    { "along": -2, "width": 2, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
+                  ]
                 },
                 {
                   "id": "grocery-wall-15",
                   "type": "wall",
-                  "pos": [182.6, 3.75, 53.1],
+                  "pos": [180.5, 3.75, 49.75],
                   "yaw": 90,
-                  "size": [4, 3.2, 0.2],
-                  "color": "#d6cdb8",
+                  "size": [4.3, 3.2, 0.2],
+                  "color": "#8a7a4a",
                   "openings": []
                 },
                 {
                   "id": "grocery-wall-16",
-                  "type": "wall",
-                  "pos": [182, 3.75, 59.5],
-                  "yaw": 90,
-                  "size": [4.8, 3.2, 0.2],
-                  "color": "#d6cdb8",
-                  "openings": []
+                  "type": "door",
+                  "pos": [176, 0.15, 48],
+                  "size": [1.36, 2.18],
+                  "color": "#3f4f3a"
                 },
                 {
                   "id": "grocery-wall-17",
                   "type": "door",
-                  "pos": [173, 3.75, 51],
+                  "pos": [174.2, 3.75, 52],
                   "size": [1.36, 2.18],
                   "color": "#3f4f3a"
                 },
                 {
                   "id": "grocery-wall-18",
                   "type": "door",
-                  "pos": [180.8, 3.75, 55.2],
+                  "pos": [176, 3.75, 49.8],
+                  "yaw": 90,
                   "size": [1.36, 2.18],
                   "color": "#3f4f3a"
                 },
                 {
                   "id": "grocery-wall-19",
                   "type": "door",
-                  "pos": [185.2, 3.75, 55.2],
-                  "size": [1.36, 2.18],
-                  "color": "#3f4f3a"
-                },
-                {
-                  "id": "grocery-wall-20",
-                  "type": "door",
-                  "pos": [180.5, 3.75, 57],
-                  "size": [1.36, 2.18],
-                  "color": "#3f4f3a"
-                },
-                {
-                  "id": "grocery-wall-21",
-                  "type": "door",
-                  "pos": [185, 3.75, 57],
+                  "pos": [182, 3.75, 57.5],
+                  "yaw": 90,
                   "size": [1.36, 2.18],
                   "color": "#3f4f3a"
                 },
@@ -50333,51 +50308,51 @@
                 },
                 {
                   "type": "box",
-                  "pos": [172.3, 0.15, 62.14],
-                  "size": [4.6, 0.7, 0.08],
+                  "pos": [171.2, 0.15, 62.14],
+                  "size": [2.4, 0.7, 0.08],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-7"
+                  "id": "grocery-trim-1"
                 },
                 {
                   "type": "box",
-                  "pos": [174.8, 0.15, 62.14],
-                  "size": [0.4, 0.7, 0.08],
+                  "pos": [174.2, 0.15, 62.14],
+                  "size": [3.6, 0.7, 0.08],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-8"
+                  "id": "grocery-trim-2"
                 },
                 {
                   "type": "box",
-                  "pos": [176, 0.15, 62.14],
-                  "size": [2, 0.7, 0.08],
+                  "pos": [176.5, 0.15, 62.14],
+                  "size": [1, 0.7, 0.08],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-9"
+                  "id": "grocery-trim-3"
                 },
                 {
                   "type": "box",
-                  "pos": [180.5, 0.15, 62.14],
-                  "size": [3, 0.7, 0.08],
+                  "pos": [179.75, 0.15, 62.14],
+                  "size": [1.5, 0.7, 0.08],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-10"
+                  "id": "grocery-trim-4"
                 },
                 {
                   "type": "box",
-                  "pos": [182.3, 0.15, 62.14],
-                  "size": [0.6, 0.7, 0.08],
+                  "pos": [181.25, 0.15, 62.14],
+                  "size": [1.5, 0.7, 0.08],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-11"
+                  "id": "grocery-trim-5"
                 },
                 {
                   "type": "box",
-                  "pos": [185.3, 0.15, 62.14],
-                  "size": [5.4, 0.7, 0.08],
+                  "pos": [185, 0.15, 62.14],
+                  "size": [6, 0.7, 0.08],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-12"
+                  "id": "grocery-trim-6"
                 },
                 {
                   "type": "box",
@@ -50385,7 +50360,7 @@
                   "size": [4, 0.18, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-13"
+                  "id": "grocery-trim-7"
                 },
                 {
                   "type": "box",
@@ -50393,7 +50368,7 @@
                   "size": [4, 0.22, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-14"
+                  "id": "grocery-trim-8"
                 },
                 {
                   "type": "box",
@@ -50401,7 +50376,7 @@
                   "size": [4.4, 0.18, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-15"
+                  "id": "grocery-trim-9"
                 },
                 {
                   "type": "box",
@@ -50409,7 +50384,7 @@
                   "size": [4.4, 0.22, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-16"
+                  "id": "grocery-trim-10"
                 },
                 {
                   "type": "box",
@@ -50417,7 +50392,7 @@
                   "size": [2.8, 0.18, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-17"
+                  "id": "grocery-trim-16"
                 },
                 {
                   "type": "box",
@@ -50425,7 +50400,7 @@
                   "size": [2.8, 0.22, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-18"
+                  "id": "grocery-trim-17"
                 },
                 {
                   "type": "box",
@@ -50433,7 +50408,7 @@
                   "size": [1.8, 0.18, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-19"
+                  "id": "grocery-trim-18"
                 },
                 {
                   "type": "box",
@@ -50441,7 +50416,7 @@
                   "size": [1.8, 0.22, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-20"
+                  "id": "grocery-trim-19"
                 },
                 {
                   "type": "box",
@@ -50449,7 +50424,7 @@
                   "size": [2.4, 0.18, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-21"
+                  "id": "grocery-trim-20"
                 },
                 {
                   "type": "box",
@@ -50457,19 +50432,27 @@
                   "size": [2.4, 0.22, 0.1],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-22"
+                  "id": "grocery-trim-21"
                 },
                 {
                   "type": "box",
-                  "pos": [188.14, 0.15, 45.55],
-                  "size": [0.08, 0.7, 10.9],
+                  "pos": [188.14, 0.15, 43.8],
+                  "size": [0.08, 0.7, 7.4],
+                  "color": "#3f4f3a",
+                  "collide": false,
+                  "id": "grocery-trim-26"
+                },
+                {
+                  "type": "box",
+                  "pos": [188.14, 0.15, 47.75],
+                  "size": [0.08, 0.7, 0.5],
                   "color": "#3f4f3a",
                   "collide": false,
                   "id": "grocery-trim-27"
                 },
                 {
                   "type": "box",
-                  "pos": [188.14, 0.15, 53],
+                  "pos": [188.14, 0.15, 50],
                   "size": [0.08, 0.7, 4],
                   "color": "#3f4f3a",
                   "collide": false,
@@ -50477,27 +50460,19 @@
                 },
                 {
                   "type": "box",
-                  "pos": [188.14, 0.15, 59.45],
-                  "size": [0.08, 0.7, 4.9],
+                  "pos": [188.14, 0.15, 53.5],
+                  "size": [0.08, 0.7, 3],
                   "color": "#3f4f3a",
                   "collide": false,
                   "id": "grocery-trim-29"
                 },
                 {
                   "type": "box",
-                  "pos": [188.15, 1.02, 46],
-                  "size": [0.1, 0.18, 4.4],
+                  "pos": [188.14, 0.15, 59.45],
+                  "size": [0.08, 0.7, 4.9],
                   "color": "#3f4f3a",
                   "collide": false,
                   "id": "grocery-trim-30"
-                },
-                {
-                  "type": "box",
-                  "pos": [188.15, 2.9, 46],
-                  "size": [0.1, 0.22, 4.4],
-                  "color": "#3f4f3a",
-                  "collide": false,
-                  "id": "grocery-trim-31"
                 },
                 {
                   "type": "box",
@@ -50505,7 +50480,7 @@
                   "size": [0.1, 0.18, 3.4],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-32"
+                  "id": "grocery-trim-31"
                 },
                 {
                   "type": "box",
@@ -50513,39 +50488,23 @@
                   "size": [0.1, 0.22, 3.4],
                   "color": "#3f4f3a",
                   "collide": false,
+                  "id": "grocery-trim-32"
+                },
+                {
+                  "type": "box",
+                  "pos": [188.15, 4.62, 53.6],
+                  "size": [0.1, 0.18, 2.2],
+                  "color": "#3f4f3a",
+                  "collide": false,
                   "id": "grocery-trim-33"
                 },
                 {
                   "type": "box",
-                  "pos": [188.15, 4.62, 43.6],
-                  "size": [0.1, 0.18, 2.4],
-                  "color": "#3f4f3a",
-                  "collide": false,
-                  "id": "grocery-trim-34"
-                },
-                {
-                  "type": "box",
-                  "pos": [188.15, 6.5, 43.6],
-                  "size": [0.1, 0.22, 2.4],
-                  "color": "#3f4f3a",
-                  "collide": false,
-                  "id": "grocery-trim-35"
-                },
-                {
-                  "type": "box",
-                  "pos": [188.15, 4.62, 53.2],
-                  "size": [0.1, 0.18, 2.2],
-                  "color": "#3f4f3a",
-                  "collide": false,
-                  "id": "grocery-trim-36"
-                },
-                {
-                  "type": "box",
-                  "pos": [188.15, 6.5, 53.2],
+                  "pos": [188.15, 6.5, 53.6],
                   "size": [0.1, 0.22, 2.2],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-37"
+                  "id": "grocery-trim-34"
                 },
                 {
                   "type": "box",
@@ -50553,7 +50512,7 @@
                   "size": [0.1, 0.18, 2.4],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-38"
+                  "id": "grocery-trim-35"
                 },
                 {
                   "type": "box",
@@ -50561,7 +50520,7 @@
                   "size": [0.1, 0.22, 2.4],
                   "color": "#3f4f3a",
                   "collide": false,
-                  "id": "grocery-trim-39"
+                  "id": "grocery-trim-36"
                 },
                 {
                   "id": "grocery-slab-1",
@@ -50714,89 +50673,88 @@
                 {
                   "id": "grocery-boards-2",
                   "type": "box",
-                  "pos": [180.15, 3.75, 44.9],
-                  "size": [15.5, 0.02, 6],
+                  "pos": [180.15, 3.75, 44.7],
+                  "size": [15.5, 0.02, 5.6],
                   "color": "#8a6f52",
                   "collide": false
                 },
                 {
                   "id": "grocery-boards-3",
                   "type": "box",
-                  "pos": [179, 3.75, 49.45],
-                  "size": [17.8, 0.02, 3.1],
+                  "pos": [174.2, 3.75, 47.7],
+                  "size": [3.6, 0.02, 0.4],
                   "color": "#8a6f52",
                   "collide": false
                 },
                 {
                   "id": "grocery-boards-4",
                   "type": "box",
-                  "pos": [174.55, 3.75, 53.1],
-                  "size": [8.9, 0.02, 4.2],
+                  "pos": [184.2, 3.75, 47.7],
+                  "size": [7.4, 0.02, 0.4],
                   "color": "#8a6f52",
                   "collide": false
                 },
                 {
                   "id": "grocery-boards-5",
                   "type": "box",
-                  "pos": [185.25, 3.75, 53.1],
-                  "size": [5.3, 0.02, 4.2],
+                  "pos": [173.05, 3.75, 49.95],
+                  "size": [5.9, 0.02, 4.1],
                   "color": "#8a6f52",
                   "collide": false
                 },
                 {
                   "id": "grocery-boards-6",
                   "type": "box",
-                  "pos": [179, 3.75, 58.55],
-                  "size": [17.8, 0.02, 6.7],
+                  "pos": [184.2, 3.75, 49.95],
+                  "size": [7.4, 0.02, 4.1],
+                  "color": "#8a6f52",
+                  "collide": false
+                },
+                {
+                  "id": "grocery-boards-7",
+                  "type": "box",
+                  "pos": [179, 3.75, 56.95],
+                  "size": [17.8, 0.02, 9.9],
                   "color": "#8a6f52",
                   "collide": false
                 },
                 {
                   "type": "box",
-                  "pos": [180.8, 3.75, 53.1],
-                  "size": [3.6, 0.02, 4.2],
+                  "pos": [178.25, 3.75, 49.75],
+                  "size": [4.5, 0.02, 4.5],
                   "color": "#c3cbcb",
                   "collide": false,
                   "id": "grocery-tiles"
                 },
                 {
                   "type": "box",
-                  "pos": [172.15, 3.77, 59.3],
-                  "size": [2.5, 0.02, 2.6],
+                  "pos": [172.05, 3.77, 58.1],
+                  "size": [2.3, 0.02, 2.2],
                   "color": "#7a4038",
                   "collide": false,
                   "id": "grocery-rug-1"
                 },
                 {
                   "type": "box",
-                  "pos": [172.3, 3.77, 53.2],
-                  "size": [1.8, 0.02, 2.4],
-                  "color": "#5f6b58",
+                  "pos": [184.2, 3.77, 59.3],
+                  "size": [2.4, 0.02, 3.4],
+                  "color": "#5a6a7a",
                   "collide": false,
                   "id": "grocery-rug-2"
                 },
                 {
+                  "id": "grocery-sealed-up-1",
                   "type": "box",
-                  "pos": [185.6, 3.77, 59.7],
-                  "size": [2, 0.02, 2.6],
-                  "color": "#5a6a7a",
-                  "collide": false,
-                  "id": "grocery-rug-3"
+                  "pos": [182.1, 3.75, 43.65],
+                  "size": [12, 3.2, 7.5],
+                  "color": "#8a7a4a"
                 },
                 {
+                  "id": "grocery-sealed-up-2",
                   "type": "box",
-                  "pos": [185.3, 3.77, 53.8],
-                  "size": [2.6, 0.02, 1.6],
-                  "color": "#b08a3f",
-                  "collide": false,
-                  "id": "grocery-rug-4"
-                },
-                {
-                  "type": "box",
-                  "pos": [172.4, 0.15, 43.95],
-                  "size": [0.2, 3.3, 7.7],
-                  "color": "#d6cdb8",
-                  "id": "grocery-stair-wall"
+                  "pos": [184.35, 3.75, 49.65],
+                  "size": [7.5, 3.2, 4.5],
+                  "color": "#8a7a4a"
                 },
                 {
                   "type": "box",
@@ -51741,8 +51699,8 @@
                 {
                   "type": "prefab",
                   "prefab": "supermarket-shelf",
-                  "pos": [177.4, 0.15, 47],
-                  "id": "grocery-f1-supermarket-shelf",
+                  "pos": [175, 0.15, 51.5],
+                  "id": "grocery-sales-supermarket-shelf-1",
                   "yaw": 90,
                   "colors": {
                     "goods-a": "#a8663a",
@@ -51753,8 +51711,8 @@
                 {
                   "type": "prefab",
                   "prefab": "supermarket-shelf",
-                  "pos": [177.4, 0.15, 51.6],
-                  "id": "grocery-f2-supermarket-shelf",
+                  "pos": [175, 0.15, 54.5],
+                  "id": "grocery-sales-supermarket-shelf-2",
                   "yaw": 90,
                   "colors": {
                     "goods-a": "#a8663a",
@@ -51765,8 +51723,8 @@
                 {
                   "type": "prefab",
                   "prefab": "supermarket-shelf",
-                  "pos": [181.4, 0.15, 44.4],
-                  "id": "grocery-f3-supermarket-shelf",
+                  "pos": [179, 0.15, 51.5],
+                  "id": "grocery-sales-supermarket-shelf-3",
                   "yaw": 90,
                   "colors": {
                     "goods-a": "#a8663a",
@@ -51777,8 +51735,8 @@
                 {
                   "type": "prefab",
                   "prefab": "supermarket-shelf",
-                  "pos": [181.4, 0.15, 49.4],
-                  "id": "grocery-f4-supermarket-shelf",
+                  "pos": [179, 0.15, 54.5],
+                  "id": "grocery-sales-supermarket-shelf-4",
                   "yaw": 90,
                   "colors": {
                     "goods-a": "#a8663a",
@@ -51789,8 +51747,8 @@
                 {
                   "type": "prefab",
                   "prefab": "supermarket-shelf",
-                  "pos": [181.4, 0.15, 53.6],
-                  "id": "grocery-f5-supermarket-shelf",
+                  "pos": [183, 0.15, 51.5],
+                  "id": "grocery-sales-supermarket-shelf-5",
                   "yaw": 90,
                   "colors": {
                     "goods-a": "#a8663a",
@@ -51800,21 +51758,21 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "produce-stand",
-                  "pos": [173.6, 0.15, 58.8],
-                  "id": "grocery-f6-produce-stand"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "produce-stand",
-                  "pos": [185.9, 0.15, 59.6],
-                  "id": "grocery-f7-produce-stand"
+                  "prefab": "supermarket-shelf",
+                  "pos": [183, 0.15, 54.5],
+                  "id": "grocery-sales-supermarket-shelf-6",
+                  "yaw": 90,
+                  "colors": {
+                    "goods-a": "#a8663a",
+                    "goods-b": "#5f7a4a",
+                    "goods-c": "#d9c79a"
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "fridge-v2",
-                  "pos": [176, 0.15, 40.8],
-                  "id": "grocery-f8-fridge-v2",
+                  "pos": [180, 0.15, 48.745],
+                  "id": "grocery-sales-fridge-v2-1",
                   "loot": {
                     "container": "fridge",
                     "mix": {
@@ -51828,26 +51786,26 @@
                 {
                   "type": "prefab",
                   "prefab": "fridge-v2",
-                  "pos": [177, 0.15, 40.8],
-                  "id": "grocery-f9-fridge-v2"
+                  "pos": [180.9, 0.15, 48.745],
+                  "id": "grocery-sales-fridge-v2-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "fridge-v2",
-                  "pos": [178, 0.15, 40.8],
-                  "id": "grocery-f10-fridge-v2"
+                  "pos": [181.8, 0.15, 48.745],
+                  "id": "grocery-sales-fridge-v2-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "chest-freezer",
-                  "pos": [182, 0.15, 40.6],
-                  "id": "grocery-f11-chest-freezer"
+                  "pos": [184.5, 0.15, 48.6],
+                  "id": "grocery-sales-chest-freezer-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "till-counter",
-                  "pos": [181.2, 0.15, 58.4],
-                  "id": "grocery-f12-till-counter",
+                  "pos": [181.6, 0.15, 59.6],
+                  "id": "grocery-sales-till-counter-1",
                   "yaw": 180,
                   "spotLoot": {
                     "blend": "shop-counter"
@@ -51855,116 +51813,154 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [187.5, 0.15, 42.4],
-                  "id": "grocery-f13-metal-shelving",
-                  "yaw": 90
+                  "prefab": "produce-stand",
+                  "pos": [173.4, 0.15, 60.9],
+                  "id": "grocery-sales-produce-stand-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "produce-stand",
+                  "pos": [185.6, 0.15, 60.9],
+                  "id": "grocery-sales-produce-stand-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "market-bin",
+                  "pos": [187.2, 0.15, 50.4],
+                  "id": "grocery-sales-market-bin-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "market-bin",
+                  "pos": [187.2, 0.15, 52],
+                  "id": "grocery-sales-market-bin-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "crate-pallet",
-                  "pos": [174.6, 0.15, 53.4],
-                  "id": "grocery-f14-crate-pallet",
+                  "pos": [170.8, 0.15, 55.2],
+                  "id": "grocery-sales-crate-pallet-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "stock-cartons",
-                  "pos": [171, 0.15, 50.2],
-                  "id": "grocery-f15-stock-cartons",
+                  "pos": [170.8, 0.15, 57],
+                  "id": "grocery-sales-stock-cartons-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [172.8, 0.15, 43],
-                  "id": "grocery-f16-metal-shelving",
+                  "pos": [177.4, 0.15, 42.4],
+                  "id": "grocery-stock-metal-shelving-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [178.6, 0.15, 42.4],
+                  "id": "grocery-stock-metal-shelving-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [179.8, 0.15, 42.4],
+                  "id": "grocery-stock-metal-shelving-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [181, 0.15, 42.4],
+                  "id": "grocery-stock-metal-shelving-4"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [177.4, 0.15, 44.6],
+                  "id": "grocery-stock-metal-shelving-5"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [178.6, 0.15, 44.6],
+                  "id": "grocery-stock-metal-shelving-6"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [179.8, 0.15, 44.6],
+                  "id": "grocery-stock-metal-shelving-7"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [181, 0.15, 44.6],
+                  "id": "grocery-stock-metal-shelving-8"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "crate-pallet",
+                  "pos": [187.2, 0.15, 41.2],
+                  "id": "grocery-stock-crate-pallet-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "sack-pallet",
+                  "pos": [185.6, 0.15, 41.2],
+                  "id": "grocery-stock-sack-pallet-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-cartons",
+                  "pos": [173.4, 0.15, 40.8],
+                  "id": "grocery-stock-stock-cartons-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-cartons",
+                  "pos": [174.7, 0.15, 40.8],
+                  "id": "grocery-stock-stock-cartons-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "roll-cage",
+                  "pos": [173, 0.15, 43.6],
+                  "id": "grocery-stock-roll-cage-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "roll-cage",
+                  "pos": [173, 0.15, 44.6],
+                  "id": "grocery-stock-roll-cage-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [172.8, 0.15, 44.3],
-                  "id": "grocery-f17-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "market-bin",
-                  "pos": [186.4, 0.15, 48.6],
-                  "id": "grocery-f18-market-bin"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "market-bin",
-                  "pos": [186.4, 0.15, 50.2],
-                  "id": "grocery-f19-market-bin"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bed-double",
-                  "pos": [183.28, 3.75, 59.6],
-                  "id": "grocery-u1-bed-double",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wardrobe",
-                  "pos": [187.52, 3.75, 60.9],
-                  "id": "grocery-u2-wardrobe",
+                  "pos": [187.55, 0.15, 44],
+                  "id": "grocery-stock-metal-shelving-9",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "nightstand",
-                  "pos": [182.35, 3.75, 58.3],
-                  "id": "grocery-u3-nightstand",
-                  "yaw": 90
+                  "prefab": "metal-shelving",
+                  "pos": [187.55, 0.15, 45.2],
+                  "id": "grocery-stock-metal-shelving-10",
+                  "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "nightstand",
-                  "pos": [182.35, 3.75, 60.9],
-                  "id": "grocery-u4-nightstand",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "mirror-stand",
-                  "pos": [186.2, 3.75, 61.65],
-                  "id": "grocery-u5-mirror-stand",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bunk-bed",
-                  "pos": [183.22, 3.75, 52.15],
-                  "id": "grocery-u6-bunk-bed"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "desk",
-                  "pos": [186.8, 3.75, 51.52],
-                  "id": "grocery-u7-desk"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wardrobe",
-                  "pos": [184.9, 3.75, 51.42],
-                  "id": "grocery-u8-wardrobe"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [186.7, 3.75, 52.2],
-                  "id": "grocery-u9-wooden-chair",
-                  "yaw": 180
+                  "prefab": "coat-rack",
+                  "pos": [174.6, 3.75, 40.12],
+                  "id": "grocery-hall-coat-rack-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "kitchen-run",
-                  "pos": [176.2, 3.75, 51.43],
-                  "id": "grocery-u10-kitchen-run",
+                  "pos": [178.4, 3.75, 52.44],
+                  "id": "grocery-living-kitchen-run-1",
                   "spotLoot": {
                     "blend": "kitchen"
                   }
@@ -51972,8 +51968,8 @@
                 {
                   "type": "prefab",
                   "prefab": "fridge-v2",
-                  "pos": [178, 3.75, 51.76],
-                  "id": "grocery-u11-fridge-v2",
+                  "pos": [180.6, 3.75, 52.8],
+                  "id": "grocery-living-fridge-v2-1",
                   "loot": {
                     "container": "fridge",
                     "mix": {
@@ -51986,237 +51982,152 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bathtub",
-                  "pos": [179.55, 3.75, 52.05],
-                  "id": "grocery-u12-bathtub"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "toilet",
-                  "pos": [181.1, 3.75, 51.5],
-                  "id": "grocery-u13-toilet"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wash-basin",
-                  "pos": [182.48, 3.75, 53.2],
-                  "id": "grocery-u14-wash-basin",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "coat-rack",
-                  "pos": [170.14, 3.75, 53.2],
-                  "id": "grocery-u15-coat-rack",
-                  "yaw": 90
+                  "prefab": "table-and-chairs",
+                  "pos": [178.8, 3.75, 56.2],
+                  "id": "grocery-living-table-and-chairs-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "tv-unit",
-                  "pos": [170.36, 3.75, 59],
-                  "id": "grocery-u16-tv-unit",
+                  "pos": [170.36, 3.75, 58],
+                  "id": "grocery-living-tv-unit-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "couch",
-                  "pos": [174.3, 3.75, 59],
-                  "id": "grocery-u17-couch",
+                  "pos": [173.6, 3.75, 58],
+                  "id": "grocery-living-couch-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "couch",
-                  "pos": [172.2, 3.75, 61.4],
-                  "id": "grocery-u18-couch",
+                  "pos": [171.9, 3.75, 60.9],
+                  "id": "grocery-living-couch-2",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "coffee-table",
-                  "pos": [172.2, 3.75, 59],
-                  "id": "grocery-u19-coffee-table",
+                  "pos": [171.9, 3.75, 58],
+                  "id": "grocery-living-coffee-table-1",
                   "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "floor-lamp",
-                  "pos": [170.6, 3.75, 61.5],
-                  "id": "grocery-u20-floor-lamp"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "table-and-chairs",
-                  "pos": [176.8, 3.75, 57.9],
-                  "id": "grocery-u21-table-and-chairs"
                 },
                 {
                   "type": "prefab",
                   "prefab": "bookcase-tall",
-                  "pos": [178.65, 3.75, 59.9],
-                  "id": "grocery-u22-bookcase-tall",
-                  "yaw": -90
+                  "pos": [170.35, 3.75, 54],
+                  "id": "grocery-living-bookcase-tall-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "armchair",
+                  "pos": [176.4, 3.75, 60.9],
+                  "id": "grocery-living-armchair-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "floor-lamp",
+                  "pos": [170.5, 3.75, 61.5],
+                  "id": "grocery-living-floor-lamp-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [176.6, 3.75, 61.3],
-                  "id": "grocery-u23-potted-plant"
+                  "pos": [181.3, 3.75, 61.3],
+                  "id": "grocery-living-potted-plant-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bed-double",
+                  "pos": [186.8, 3.75, 59.6],
+                  "id": "grocery-bedroom-bed-double-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "nightstand",
+                  "pos": [187.67, 3.75, 58.3],
+                  "id": "grocery-bedroom-nightstand-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "nightstand",
+                  "pos": [187.67, 3.75, 60.9],
+                  "id": "grocery-bedroom-nightstand-2",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wardrobe",
+                  "pos": [183.3, 3.75, 52.45],
+                  "id": "grocery-bedroom-wardrobe-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wardrobe",
+                  "pos": [182.45, 3.75, 54.7],
+                  "id": "grocery-bedroom-wardrobe-2",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "desk",
-                  "pos": [180.5, 3.75, 61.45],
-                  "id": "grocery-u24-desk",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "office-computer",
-                  "pos": [180.6, 4.51, 61.5],
-                  "id": "grocery-u25-office-computer",
-                  "yaw": 180
+                  "pos": [186.4, 3.75, 52.5],
+                  "id": "grocery-bedroom-desk-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-chair",
-                  "pos": [180.5, 3.75, 60.5],
-                  "id": "grocery-u26-office-chair"
+                  "pos": [186.4, 3.75, 53.4],
+                  "id": "grocery-bedroom-office-chair-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [179.38, 3.75, 59],
-                  "id": "grocery-u27-metal-shelving",
-                  "yaw": 90
+                  "prefab": "mirror-stand",
+                  "pos": [183.2, 3.75, 61.7],
+                  "id": "grocery-bedroom-mirror-stand-1",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [178.4, 3.75, 43.4],
-                  "id": "grocery-u28-metal-shelving",
-                  "yaw": 90
+                  "prefab": "bathtub",
+                  "pos": [180, 3.75, 48.5],
+                  "id": "grocery-bath-bathtub-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [181.6, 3.75, 43.4],
-                  "id": "grocery-u29-metal-shelving",
-                  "yaw": 90
+                  "prefab": "toilet",
+                  "pos": [178.4, 3.75, 47.975],
+                  "id": "grocery-bath-toilet-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [178.4, 3.75, 44.6],
-                  "id": "grocery-u30-metal-shelving",
-                  "yaw": 90
+                  "prefab": "wash-basin",
+                  "pos": [177, 3.75, 47.62],
+                  "id": "grocery-bath-wash-basin-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [181.6, 3.75, 44.6],
-                  "id": "grocery-u31-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [178.4, 3.75, 45.8],
-                  "id": "grocery-u32-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [181.6, 3.75, 45.8],
-                  "id": "grocery-u33-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [178.4, 3.75, 47],
-                  "id": "grocery-u34-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [181.6, 3.75, 47],
-                  "id": "grocery-u35-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [184.8, 3.75, 46.6],
-                  "id": "grocery-u36-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [184.8, 3.75, 47.8],
-                  "id": "grocery-u37-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "crate-pallet",
-                  "pos": [180.2, 3.75, 50.2],
-                  "id": "grocery-u38-crate-pallet"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "sack-pallet",
-                  "pos": [181.8, 3.75, 50.2],
-                  "id": "grocery-u39-sack-pallet"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "crate-pallet",
-                  "pos": [187.3, 3.75, 41.2],
-                  "id": "grocery-u40-crate-pallet",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [176, 3.75, 41],
-                  "id": "grocery-u41-stock-cartons",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [187.3, 3.75, 49.8],
-                  "id": "grocery-u42-stock-cartons",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "roll-cage",
-                  "pos": [178.6, 3.75, 50.3],
-                  "id": "grocery-u43-roll-cage"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "roll-cage",
-                  "pos": [175.65, 3.75, 45],
-                  "id": "grocery-u44-roll-cage",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [170.8, 3.75, 50.2],
-                  "id": "grocery-u45-stock-cartons",
-                  "yaw": 90
+                  "prefab": "office-computer",
+                  "pos": [186.4, 4.51, 52.5],
+                  "id": "grocery-bedroom-office-computer-1",
+                  "loot": {
+                    "container": "office-computer",
+                    "mix": {
+                      "blend": "office-pc",
+                      "empty": 0.04
+                    }
+                  }
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "grocery-f13-loot",
-                  "pos": [187.5, 1.12, 42.4],
+                  "id": "grocery-stock-metal-shelving-2-loot",
+                  "pos": [178.6, 1.12, 42.4],
                   "mix": {
                     "blend": "shop-shelf"
                   },
@@ -52224,42 +52135,51 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "grocery-u29-metal-shelving-loot",
-                  "pos": [181.6, 4.72, 43.4],
+                  "id": "grocery-stock-metal-shelving-4-loot",
+                  "pos": [181, 1.12, 42.4],
                   "mix": {
                     "blend": "shop-shelf"
                   },
-                  "chance": 0.5
+                  "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "grocery-u34-metal-shelving-loot",
-                  "pos": [178.4, 4.72, 47],
+                  "id": "grocery-stock-metal-shelving-6-loot",
+                  "pos": [178.6, 1.12, 44.6],
                   "mix": {
                     "blend": "shop-shelf"
                   },
-                  "chance": 0.5
+                  "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "grocery-u37-metal-shelving-loot",
-                  "pos": [184.8, 4.72, 47.8],
+                  "id": "grocery-stock-metal-shelving-7-loot",
+                  "pos": [179.8, 1.12, 44.6],
                   "mix": {
                     "blend": "shop-shelf"
                   },
-                  "chance": 0.5
+                  "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "grocery-u40-loot",
-                  "pos": [187.3, 5.62, 41.2],
+                  "id": "grocery-stock-metal-shelving-9-loot",
+                  "pos": [187.55, 1.12, 44],
+                  "mix": {
+                    "blend": "shop-shelf"
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "grocery-stock-loot",
+                  "pos": [187.2, 2.02, 41.2],
                   "lootTable": "groceries",
                   "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "grocery-u38-crate-pallet-loot",
-                  "pos": [180.2, 5.62, 50.2],
+                  "id": "grocery-sales-crate-pallet-1-loot",
+                  "pos": [170.8, 2.02, 55.2],
                   "mix": {
                     "blend": "stock-room"
                   },
@@ -103586,30 +103506,28 @@
         {
           "type": "prefab",
           "prefab": "suitcase",
-          "pos": [184.7, 3.75, 61.4],
+          "pos": [184.6, 3.75, 60.6],
           "id": "grocery-loot-flat-case",
           "yaw": 10,
           "loot": {
             "container": "suitcase",
             "mix": {
               "blend": "personal-bag",
-              "empty": 0.12
+              "empty": 0.05
             }
           }
         },
         {
           "type": "prefab",
           "prefab": "medicine-cabinet",
-          "pos": [182.48, 3.75, 53.2],
-          "id": "grocery-loot-flat-medicine",
-          "yaw": -90
+          "pos": [177, 3.75, 47.62],
+          "id": "grocery-loot-flat-medicine"
         },
         {
           "type": "prefab",
           "prefab": "filing-cabinet",
-          "pos": [181.605, 3.75, 58.2],
+          "pos": [185.2, 3.75, 52.45],
           "id": "grocery-loot-office-files",
-          "yaw": -90,
           "loot": {
             "container": "filing-drawer",
             "mix": {
@@ -103998,9 +103916,9 @@
     "groups": {
       "spawns": "9c45b02ba3e7",
       "quests": "bc15771b9400",
-      "ai/scavs-at-the-places": "353c137de1e4",
+      "ai/scavs-at-the-places": "4085c16e70ee",
       "ai/roaming-scavs": "88c9fd9c36cd",
-      "ai/points-of-interest": "9b9a4f74d15a",
+      "ai/points-of-interest": "d2a87f25ba78",
       "ai": "b9ae3b4b3576",
       "blocks": "ce26a115c8ca",
       "plaza": "2ef2a5b3c5e7",
@@ -104051,8 +103969,8 @@
       "places/phone-repair/phone-repair-furniture": "27722ae91552",
       "places/phone-repair": "81df8f185fae",
       "places/bus-lot": "1933880ecbf7",
-      "places/grocery/grocery-building": "3d63d2a70085",
-      "places/grocery/grocery-furniture": "3b6cb8eb4c58",
+      "places/grocery/grocery-building": "1b1131fbe3de",
+      "places/grocery/grocery-furniture": "45bb0e7edb2e",
       "places/grocery": "6b431cc7d5e5",
       "places/hunting/hunting-inside": "b677865959d4",
       "places/hunting/hunting-furniture": "a7b9ad4d0d2a",
@@ -104102,7 +104020,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "da99343f47a7"
+      "loot-furniture": "52e5506f9ff8"
     }
   }
 }

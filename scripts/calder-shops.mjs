@@ -3,7 +3,7 @@
 // has its own module, scripts/calder-laundromat.mjs)
 // (docs/features/maps/calder.md → Minor places). Each is the street floor of a tall
 // building (scripts/calder-blocks.mjs, the gas station aside): a few small rooms laid out
-// here as data, the rest of its footprint sealed. The grocery has a storeroom and a flat upstairs.
+// here as data, the rest of its footprint sealed. The grocery has its owner's flat upstairs.
 //
 // Map meters. The floors stand on the block slab.
 import { paint } from './mapkit/lettering.mjs';
@@ -329,130 +329,15 @@ const SHOPS = {
       floor: '#a39a86',
       sign: '#f0e8d0',
     },
-    rooms: [[170, 40, 188, 62]],
-    open: [
-      ['z', 188, 56, 2, 'way'],
-      ['x', 62, 178, 2, 'way'],
-      ['z', 188, 46, 4, 'win'],
-      ['z', 188, 51.4, 3, 'win'],
-      ['x', 62, 173.4, 3.6, 'win'],
-      ['x', 62, 183.4, 4, 'win'],
-    ],
+    plan: 'grocery',
     sign: ['GROCERY', 's', 179, 0.28],
     awning: ['s', 171, 187],
-    furn: [
-      ['supermarket-shelf', 177.4, 47, 90],
-      ['supermarket-shelf', 177.4, 51.6, 90],
-      ['supermarket-shelf', 181.4, 44.4, 90],
-      ['supermarket-shelf', 181.4, 49.4, 90],
-      ['supermarket-shelf', 181.4, 53.6, 90],
-      ['produce-stand', 173.6, 58.8],
-      ['produce-stand', 185.9, 59.6],
-      ['fridge-v2', 176, 40.8],
-      ['fridge-v2', 177, 40.8],
-      ['fridge-v2', 178, 40.8],
-      ['chest-freezer', 182, 40.6],
-      ['till-counter', 181.2, 58.4, 180],
-      ['metal-shelving', 187.5, 42.4, 90],
-      ['crate-pallet', 174.6, 53.4, 90],
-      ['stock-cartons', 171, 50.2, 90],
-      ['metal-shelving', 172.8, 43, 90],
-      ['metal-shelving', 172.8, 44.3, 90],
-      ['market-bin', 186.4, 48.6],
-      ['market-bin', 186.4, 50.2],
+    // the shop's books were kept at the bedroom desk
+    moreFlat: [['office-computer', 186.4, 52.5, 0, 0.76, 'bedroom-office-computer-1']],
+    rugs: [
+      [170.9, 57, 173.2, 59.2, '#7a4038'],
+      [183, 57.6, 185.4, 61, '#5a6a7a'],
     ],
-    // Upstairs, off the stair's hall: the shop's storeroom, and the owner's flat over the
-    // street (hall, kitchen, living room, then bathroom, bedrooms and office off a corridor)
-    flat: {
-      rooms: [
-        [170, 40, 175, 51],
-        [175, 40, 188, 51],
-        [170, 51, 174.6, 55.2],
-        [174.6, 51, 179, 55.2],
-        [170, 55.2, 179, 62],
-        [179, 51, 182.6, 55.2],
-        [182.6, 51, 188, 55.2],
-        [179, 55.2, 188, 57],
-        [179, 57, 182, 62],
-        [182, 57, 188, 62],
-      ],
-      tiles: [179, 51, 182.6, 55.2],
-      open: [
-        ['z', 175, 48.6, 1.8, 'way'],
-        ['x', 51, 173, 1.4, 'door'],
-        ['x', 55.2, 172.2, 2.2, 'way'],
-        ['x', 55.2, 176.8, 1.8, 'way'],
-        ['z', 179, 56.1, 1.3, 'way'],
-        ['x', 55.2, 180.8, 1.4, 'door'],
-        ['x', 55.2, 185.2, 1.4, 'door'],
-        ['x', 57, 180.5, 1.4, 'door'],
-        ['x', 57, 185, 1.4, 'door'],
-        ['z', 188, 43.6, 2, 'win'],
-        ['z', 188, 53.2, 1.8, 'win'],
-        ['z', 188, 59, 2, 'win'],
-        ['x', 62, 174.5, 2.4, 'win'],
-        ['x', 62, 180.5, 1.4, 'win'],
-        ['x', 62, 184.5, 2, 'win'],
-      ],
-      furn: [
-        // the main bedroom
-        ['bed-double', 183.28, 59.6, 90],
-        ['wardrobe', 187.52, 60.9, -90],
-        ['nightstand', 182.35, 58.3, 90],
-        ['nightstand', 182.35, 60.9, 90],
-        ['mirror-stand', 186.2, 61.65, 180],
-        // the children's
-        ['bunk-bed', 183.22, 52.15],
-        ['desk', 186.8, 51.52],
-        ['wardrobe', 184.9, 51.42],
-        ['wooden-chair', 186.7, 52.2, 180],
-        // the kitchen
-        ['kitchen-run', 176.2, 51.43],
-        ['fridge-v2', 178, 51.76],
-        // the bathroom
-        ['bathtub', 179.55, 52.05],
-        ['toilet', 181.1, 51.5],
-        ['wash-basin', 182.48, 53.2, -90],
-        // the hall and the living room
-        ['coat-rack', 170.14, 53.2, 90],
-        ['tv-unit', 170.36, 59, 90],
-        ['couch', 174.3, 59, -90],
-        ['couch', 172.2, 61.4, 180],
-        ['coffee-table', 172.2, 59, 90],
-        ['floor-lamp', 170.6, 61.5],
-        ['table-and-chairs', 176.8, 57.9],
-        ['bookcase-tall', 178.65, 59.9, -90],
-        ['potted-plant', 176.6, 61.3],
-        // the shopkeeper's office
-        ['desk', 180.5, 61.45, 180],
-        ['office-computer', 180.6, 61.5, 180, 0.76],
-        ['office-chair', 180.5, 60.5],
-        ['metal-shelving', 179.38, 59, 90],
-        // the storeroom: two aisles of shelves, what came in and hasn't been unpacked
-        ...[43.4, 44.6, 45.8, 47].flatMap((z) => [
-          ['metal-shelving', 178.4, z, 90],
-          ['metal-shelving', 181.6, z, 90],
-        ]),
-        ['metal-shelving', 184.8, 46.6, 90],
-        ['metal-shelving', 184.8, 47.8, 90],
-        ['crate-pallet', 180.2, 50.2],
-        ['sack-pallet', 181.8, 50.2],
-        ['crate-pallet', 187.3, 41.2, 90],
-        ['stock-cartons', 176, 41, 90],
-        ['stock-cartons', 187.3, 49.8, 90],
-        ['roll-cage', 178.6, 50.3],
-        ['roll-cage', 175.65, 45, 90],
-        ['stock-cartons', 170.8, 50.2, 90],
-      ],
-      rugs: [
-        [170.9, 58, 173.4, 60.6, '#7a4038'],
-        [171.4, 52, 173.2, 54.4, '#5f6b58'],
-        [184.6, 58.4, 186.6, 61, '#5a6a7a'],
-        [184, 53, 186.6, 54.6, '#b08a3f'],
-      ],
-      /** The stair's foot and top (z), climbing north along the grocery's west wall. */
-      stair: { x0: 170.1, x1: 172.3, foot: 47.8, top: 42 },
-    },
   },
 };
 
@@ -468,26 +353,44 @@ const FACE = { n: [0, -1], s: [0, 1], w: [-1, 0], e: [1, 0] };
 function fromPlan(s) {
   if (!s.plan) return s;
   const plan = PLANS[s.plan];
+  const [ground, upper] = plan.floors ?? [plan];
   const line = (d) => (d.axis === 'x' ? [d.z, d.x] : [d.x, d.z]);
   const kind = (d) => (d.style === 'door' ? 'door' : d.w >= 3 ? 'wide' : 'way');
   const count = new Map();
-  const furn = plan.rooms.flatMap((r) =>
-    r.things
-      .filter((t) => t.prefab)
-      .map((t) => {
-        const k = `${r.key}-${t.prefab}`;
-        count.set(k, (count.get(k) ?? 0) + 1);
-        return [t.prefab, t.at[0], t.at[1], t.yaw, 0, `${k}-${count.get(k)}`];
-      }),
-  );
+  const floor = (f, more = []) => ({
+    rooms: f.rooms.filter((r) => r.kind !== 'sealed').map((r) => r.rect),
+    open: [
+      ...f.doors.map((d) => [d.axis, ...line(d), d.w, kind(d)]),
+      ...f.windows.map((w) => [w.axis, ...line(w), w.w, plan.barred ? 'bars' : 'win']),
+    ],
+    furn: [
+      ...f.rooms.flatMap((r) =>
+        r.things
+          .filter((t) => t.prefab)
+          .map((t) => {
+            const k = `${r.key}-${t.prefab}`;
+            count.set(k, (count.get(k) ?? 0) + 1);
+            return [t.prefab, t.at[0], t.at[1], t.yaw, 0, `${k}-${count.get(k)}`];
+          }),
+      ),
+      ...more,
+    ],
+  });
   return {
     ...s,
-    rooms: plan.rooms.filter((r) => r.kind !== 'sealed').map((r) => r.rect),
-    open: [
-      ...plan.doors.map((d) => [d.axis, ...line(d), d.w, kind(d)]),
-      ...plan.windows.map((w) => [w.axis, ...line(w), w.w, plan.barred ? 'bars' : 'win']),
-    ],
-    furn: [...furn, ...(s.more ?? [])],
+    ...floor(ground, s.more),
+    ...(upper
+      ? {
+          flat: {
+            ...floor(upper, s.moreFlat),
+            // what the plan closes off upstairs is solid, as on the street floor
+            planned: true,
+            tiles: upper.rooms.find((r) => r.kind === 'restroom').rect,
+            rugs: s.rugs ?? [],
+            stair: plan.stair,
+          },
+        }
+      : {}),
   };
 }
 
@@ -634,7 +537,13 @@ export function shop(p, street) {
         drawn(a0, b0, a1, b1, U + 0.02, U + 0.04, color, { id: id(`rug-${k + 1}`) }),
       ),
       // the stair boxed in from the shop, and solid behind its top: no pocket under it
-      box(x1, bbox[1] + 0.1, x1 + 0.2, foot, F, ceil, look.inside, { id: id('stair-wall') }),
+      // (a planned shop's stair is a room of its own, walled by the plan)
+      ...(s.flat.planned
+        ? union([out(bbox, 0.1)], s.flat.rooms.map((r) => out(r, 0.1)), U, top, look.wall).map((n, k) => ({
+            id: id(`sealed-up-${k + 1}`),
+            ...n,
+          }))
+        : [box(x1, bbox[1] + 0.1, x1 + 0.2, foot, F, ceil, look.inside, { id: id('stair-wall') })]),
       box(bbox[0] + 0.1, bbox[1] + 0.1, x1, head, F, ceil, look.inside, { id: id('stair-fill') }),
     );
     put(s.flat.furn, U, 'u');

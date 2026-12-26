@@ -114,10 +114,10 @@ const PIECES = [
   ['motorpool', 'tool-chest', 'tool-chest', 'motorpool-15-army-tent', 193.2, 213.4, 90],
   ['motorpool', 'toolbox', 'toolbox', 'motorpool-15-army-tent', 206.4, 222.6, 20],
   // Corner grocery's flat
-  ['grocery', 'flat-case', 'suitcase', 'grocery-u1-bed-double', 184.7, 61.4, 10],
-  ['grocery', 'flat-medicine', 'medicine-cabinet', 'grocery-u1-bed-double', 182.48, 53.2, -90],
-  // the shopkeeper's office: the shop's books
-  ['grocery', 'office-files', 'filing-cabinet', 'grocery-u1-bed-double', 181.7, 58.2, -90],
+  ['grocery', 'flat-case', 'suitcase', 'grocery-bedroom-bed-double-1', 184.6, 60.6, 10],
+  ['grocery', 'flat-medicine', 'medicine-cabinet', 'grocery-bedroom-bed-double-1', 177, 47.62, 0],
+  // the shop's books, by the bedroom desk
+  ['grocery', 'office-files', 'filing-cabinet', 'grocery-bedroom-bed-double-1', 185.2, 52.45, 0],
   // Restaurant: the till, the cold store's freezer
   ['restaurant', 'till', 'cash-register', 'restaurant-f1-booth-seat', 230.4, 290.2, 90, 1.1],
   ['restaurant', 'freezer', 'chest-freezer', 'restaurant-f1-booth-seat', 245.4, 296.6, -90],
@@ -646,22 +646,18 @@ export function calderLoot(nodes, lib, prefabs) {
     blend('repair-bench', 0.11),
   );
 
-  L.spotLoot('grocery-u10-kitchen-run', blend('kitchen'));
-  L.spotLoot('grocery-f12-till-counter', blend('shop-counter'));
-  L.spot('grocery-f13-metal-shelving', 'grocery-f13-loot', blend('shop-shelf'), {
+  L.spotLoot('grocery-living-kitchen-run-1', blend('kitchen'));
+  L.spotLoot('grocery-sales-till-counter-1', blend('shop-counter'));
+  // the stockroom's shelving, every other bay
+  L.spots(L.ids(/^grocery-stock-metal-shelving-(2|4|6|7|9)$/), blend('shop-shelf'), {
     chance: 0.6,
     under: 1.3,
   });
-  // the storeroom upstairs
-  L.spots(
-    ['grocery-u29-metal-shelving', 'grocery-u34-metal-shelving', 'grocery-u37-metal-shelving'],
-    blend('shop-shelf'),
-    { chance: 0.5, under: 1.3 },
-  );
-  L.spot('grocery-u40-crate-pallet', 'grocery-u40-loot', 'groceries', { chance: 0.6 });
-  L.fill('grocery-f8-fridge-v2', mix({ groceries: 1 }, { empty: 0.35 }));
-  L.fill('grocery-u11-fridge-v2', mix({ 'fridge-food': 1 }, { empty: 0.4 }));
-  L.fill('grocery-loot-flat-case', blend('personal-bag', 0.12));
+  L.spot('grocery-stock-crate-pallet-1', 'grocery-stock-loot', 'groceries', { chance: 0.6 });
+  L.fill('grocery-sales-fridge-v2-1', mix({ groceries: 1 }, { empty: 0.35 }));
+  L.fill('grocery-living-fridge-v2-1', mix({ 'fridge-food': 1 }, { empty: 0.4 }));
+  L.fill('grocery-bedroom-office-computer-1', pc);
+  L.fill('grocery-loot-flat-case', blend('personal-bag', 0.05));
 
   // ---- Garage and gas station forecourt: trunks left open. Few on purpose (the user's call):
   // open trunks were a ninth of the map's containers and its least interesting loot.
@@ -914,7 +910,7 @@ export function calderLoot(nodes, lib, prefabs) {
     [
       'pharmacy-f26-crate-pallet',
       'liquor-stock-crate-pallet-1',
-      'grocery-u38-crate-pallet',
+      'grocery-sales-crate-pallet-1',
       'phone-repair-f22-stock-cartons',
       'hunting-f31-stock-crate',
     ],

@@ -17,6 +17,10 @@ const T = placer({
   'back-bar': [4.04, 0.47, true], 'bar-counter': [4.08, 1.44], 'liquor-shelf': [2.46, 0.66, true], 'wine-rack': [1.94, 0.45, true], 'wine-barrel': [0.8, 0.8], 'fridge-v2': [0.86, 0.83, true],
   'liquor-crate': [1.4, 0.45], 'keg-stack': [1.2, 1], 'stock-crate': [1.2, 1], 'crate-pallet': [1.2, 1, true], 'stock-cartons': [1.2, 1], 'metal-shelving': [1.2, 0.5, true],
   'metal-desk': [1.5, 0.76], 'office-chair': [0.62, 0.65],
+  'supermarket-shelf': [3, 0.89, true], 'produce-stand': [2.4, 1.22], 'chest-freezer': [1.52, 0.77], 'till-counter': [3.09, 0.85], 'market-bin': [1.2, 1.21], 'sack-pallet': [1.22, 1.04], 'roll-cage': [0.86, 0.76, true],
+  'bed-double': [1.76, 2.16], wardrobe: [1.9, 0.66, true], nightstand: [0.5, 0.42], 'kitchen-run': [2.44, 0.64, true], bathtub: [0.8, 1.71], toilet: [0.44, 0.61], 'wash-basin': [0.55, 0.42],
+  'tv-unit': [1.9, 0.47], couch: [1.5, 0.81], 'coffee-table': [1.1, 0.59], 'table-and-chairs': [1.4, 1.85], 'bookcase-tall': [3.08, 0.46, true], desk: [1.6, 0.75], 'coat-rack': [1.46, 0.52, true],
+  'floor-lamp': [0.48, 0.48], 'potted-plant': [0.95, 0.97], 'mirror-stand': [0.76, 0.34, true], armchair: [0.86, 0.76],
 });
 
 export const SHOPS = {
@@ -72,6 +76,123 @@ export const SHOPS = {
       space('Closed off', 'sealed', [206, 44, 228, 52], { label: [217, 48] }),
     ],
   },
+  // The corner grocery: the south-east corner of a block whose other shops are shut, so its
+  // two street doors are its only ways in. The stair climbs north along the west wall. A piece
+  // hung on a wall (the basin, the coat rack) is placed by its back, so its `at` is the wall's face.
+  grocery: {
+    name: 'Corner grocery',
+    foot: [170, 40, 188, 62],
+    was: 792,
+    stair: { x0: 170.1, x1: 172.3, foot: 47.8, top: 42 },
+    floors: [
+      {
+        name: 'Street floor',
+        doors: [
+          D(188, 56, 2, 'z', 'outside'), // the front, on Mill Street
+          D(178, 62, 2, 'x', 'outside'), // the side door
+          D(171.2, 48, 2, 'x', 'open'), // the stair's foot, open to the shop
+          D(176, 48, 1.4, 'x'), // the stockroom's door
+          D(186.6, 48, 1.6, 'x', 'open'), // the staff's way round behind the coolers
+        ],
+        windows: [W(188, 51.4, 3, 'z'), W(173.4, 62, 3.6, 'x'), W(183.4, 62, 4, 'x')],
+        rooms: [
+          space('Sales floor', 'room', [170, 48, 188, 62], {
+            key: 'sales',
+            why: 'three rows of shelves across both doors\' views, the till by the side door, coolers on the back wall, produce under the windows',
+            loot: 'food on the shelves and in the coolers; the till',
+            label: [176.6, 57.4],
+            things: [
+              ...[175, 179, 183].flatMap((x) => row(2, 3, (o) => T('supermarket-shelf', x, 51.5 + o, 90, 'shelf'))),
+              ...row(3, 0.9, (o) => T('fridge-v2', 180 + o, 48.62)),
+              T('chest-freezer', 184.5, 48.6, 0, 'freezer'),
+              T('till-counter', 181.6, 59.6, 180, 'till'),
+              T('produce-stand', 173.4, 60.9, 0, 'produce'),
+              T('produce-stand', 185.6, 60.9, 0, 'produce'),
+              ...row(2, 1.6, (o) => T('market-bin', 187.2, 50.4 + o, 0, 'bin')),
+              T('crate-pallet', 170.8, 55.2, 90, 'pallet'),
+              T('stock-cartons', 170.8, 57, 90),
+            ],
+          }),
+          space('Stockroom', 'room', [172.4, 40, 188, 48], {
+            key: 'stock',
+            why: 'two aisles of shelving, what came in and hasn\'t been unpacked; two ways through, so it loops with the shop',
+            loot: 'food by the crate and the sack',
+            label: [180, 46.6],
+            things: [
+              ...row(4, 1.2, (o) => T('metal-shelving', 177.4 + o, 42.4)),
+              ...row(4, 1.2, (o) => T('metal-shelving', 177.4 + o, 44.6)),
+              T('crate-pallet', 187.2, 41.2, 90, 'pallet'),
+              T('sack-pallet', 185.6, 41.2, 0, 'sacks'),
+              ...row(2, 1.3, (o) => T('stock-cartons', 173.4 + o, 40.8)),
+              ...row(2, 1, (o) => T('roll-cage', 173, 43.6 + o, 90)),
+              ...row(2, 1.2, (o) => T('metal-shelving', 187.55, 44 + o, -90)),
+            ],
+          }),
+          space('Stair', 'stairwell', [170, 40, 172.4, 48], { label: [171.2, 44] }),
+        ],
+      },
+      {
+        name: 'The flat upstairs',
+        doors: [
+          D(174.2, 52, 1.4, 'x'), // the flat's front door, at the far end of the hall from the stair's head
+          D(176, 49.8, 1.4, 'z'), // the bathroom
+          D(182, 57.5, 1.4, 'z'), // the bedroom
+        ],
+        windows: [W(188, 53.6, 1.8, 'z'), W(188, 59, 2, 'z'), W(174.5, 62, 2.4, 'x'), W(180.5, 62, 1.4, 'x'), W(184.5, 62, 2, 'x')],
+        rooms: [
+          space('Stair hall', 'hall', [170, 40, 176, 52], {
+            key: 'hall',
+            label: [174.2, 45],
+            things: [{ ...T('floor-lamp', 0, 0), prefab: null, name: 'stair down', rect: [170.1, 42, 172.3, 47.8], tall: false }, { ...T('coat-rack', 174.6, 40.4, 0), at: [174.6, 40.12] }],
+          }),
+          space('Living room, kitchen', 'room', [170, 52, 182, 62], {
+            key: 'living',
+            why: 'the owner\'s home over the street: kitchen along the back wall, the table, couches round the television',
+            loot: 'the kitchen and its fridge',
+            label: [176, 59.2],
+            things: [
+              T('kitchen-run', 178.4, 52.44, 0, 'kitchen'),
+              T('fridge-v2', 180.6, 52.8),
+              T('table-and-chairs', 178.8, 56.2, 0, 'table'),
+              T('tv-unit', 170.36, 58, 90, 'tv'),
+              T('couch', 173.6, 58, -90, 'couch'),
+              T('couch', 171.9, 60.9, 180, 'couch'),
+              T('coffee-table', 171.9, 58, 90),
+              T('bookcase-tall', 170.35, 54, 90, 'books'),
+              T('armchair', 176.4, 60.9, 180),
+              T('floor-lamp', 170.5, 61.5),
+              T('potted-plant', 181.3, 61.3),
+            ],
+          }),
+          space('Bedroom', 'room', [182, 52, 188, 62], {
+            key: 'bedroom',
+            why: 'the bed, and the desk where the owner kept the shop\'s books',
+            loot: 'the draw: suitcase, records, computer',
+            hot: true,
+            label: [185, 56],
+            things: [
+              T('bed-double', 186.8, 59.6, -90, 'bed'),
+              T('nightstand', 187.67, 58.3, -90),
+              T('nightstand', 187.67, 60.9, -90),
+              T('wardrobe', 183.3, 52.45, 0, 'wardrobe'),
+              T('wardrobe', 182.45, 54.7, 90, 'wardrobe'),
+              T('desk', 186.4, 52.5, 0, 'desk'),
+              T('office-chair', 186.4, 53.4),
+              T('mirror-stand', 183.2, 61.7, 180),
+            ],
+          }),
+          space('Bathroom', 'restroom', [176, 47.5, 180.5, 52], {
+            key: 'bath',
+            loot: 'the medicine cabinet',
+            label: [178.3, 49.8],
+            things: [T('bathtub', 180, 48.5, 0, 'bath'), T('toilet', 178.4, 47.9), { ...T('wash-basin', 177, 47.82), at: [177, 47.62] }],
+          }),
+          space('Closed off', 'sealed', [176, 40, 188, 47.5], { label: [182, 43.6] }),
+          space('', 'sealed', [180.5, 47.5, 188, 52], {}),
+        ],
+      },
+    ],
+  },
 };
 
 const FILL = { room: '#e3d6b4', hall: '#f4f2ec', sealed: '#8d939a', hot: '#eec9a0' };
@@ -83,36 +204,41 @@ if (import.meta.filename === process.argv[1]) {
   const out = resolve(process.argv[3] ?? `node_modules/.cache/calder-${process.argv[2]}-plan.png`);
   mkdirSync(dirname(out), { recursive: true });
   const { foot } = shop;
-  const list = rooms(shop);
-  const blocks = [...walls(shop, foot), ...shop.rooms.filter((r) => r.kind === 'sealed').map((r) => r.rect), ...shop.rooms.flatMap((r) => r.things.filter((t) => t.tall).map((t) => t.rect))];
-  const lines = sight(foot, blocks);
-  const area = Math.round(shop.rooms.filter((r) => r.kind !== 'sealed').reduce((n, { rect: [a, c, d, e] }) => n + (d - a) * (e - c), 0));
-  const M = 50, K = 30, head = 100, V = [foot[0] - 2, foot[1] - 2, foot[2] + 2, foot[3] + 2];
-  const { px, py, R, Tx } = pen(V, K, M, head);
+  const floors = shop.floors ?? [shop];
+  const M = 50, K = 30, head = floors.length > 1 ? 130 : 100, V = [foot[0] - 2, foot[1] - 2, foot[2] + 2, foot[3] + 2];
+  const gap = (V[2] - V[0]) * K + 40;
+  const area = Math.round(floors.flatMap((f) => f.rooms).filter((r) => r.kind !== 'sealed').reduce((n, { rect: [a, c, d, e] }) => n + (d - a) * (e - c), 0));
+  const sights = floors.map((f) => sight(foot, [...walls(f, foot), ...f.rooms.filter((r) => r.kind === 'sealed').map((r) => r.rect), ...f.rooms.flatMap((r) => r.things.filter((t) => t.tall).map((t) => t.rect))]));
+  const lines = sights.reduce((a, b) => (b.long[0] > a.long[0] ? b : a));
   let s = '';
-  for (const r of list) s += R(r.rect, `fill="${r.hot ? FILL.hot : FILL[r.kind]}"`);
-  for (const r of list) for (const t of r.things) s += R(t.rect, `fill="${t.tall ? '#7f858c' : '#c3c8cd'}" stroke="#555" stroke-width="1"`);
-  for (const r of walls(shop, foot)) s += R(r, 'fill="#2b2d31"');
-  const bar = (d, t) => (d.axis === 'x' ? [d.x - d.w / 2, d.z - t, d.x + d.w / 2, d.z + t] : [d.x - t, d.z - d.w / 2, d.x + t, d.z + d.w / 2]);
-  for (const w of shop.windows) s += R(bar(w, 0.12), 'fill="#3d8fd1"');
-  for (const d of shop.doors) if (d.style !== 'open') s += R(bar(d, 0.2), `fill="${DOOR[d.style]}"`);
-  for (const r of list)
-    for (const t of r.things) {
-      const [a, c, d, e] = t.rect;
-      const turned = e - c > d - a;
-      if (!t.name || Math.max(d - a, e - c) < 1.15) continue;
-      s += Tx((a + d) / 2 - (turned ? 0.1 : 0), (c + e) / 2 + (turned ? 0 : 0.12), t.name, 9, `fill="${t.tall ? '#fff' : '#222'}"`, turned);
+  floors.forEach((shopFloor, fi) => {
+    const { px, py, R, Tx } = pen(V, K, M + fi * gap, head);
+    const list = rooms(shopFloor);
+    if (floors.length > 1) s += `<text x="${M + fi * gap}" y="${head - 12}" font-size="17" font-weight="700">${shopFloor.name}</text>`;
+    for (const r of list) s += R(r.rect, `fill="${r.hot ? FILL.hot : (FILL[r.kind] ?? FILL.hall)}"`);
+    for (const r of list) for (const t of r.things) s += R(t.rect, `fill="${t.tall ? '#7f858c' : '#c3c8cd'}" stroke="#555" stroke-width="1"`);
+    for (const r of walls(shopFloor, foot)) s += R(r, 'fill="#2b2d31"');
+    const bar = (d, t) => (d.axis === 'x' ? [d.x - d.w / 2, d.z - t, d.x + d.w / 2, d.z + t] : [d.x - t, d.z - d.w / 2, d.x + t, d.z + d.w / 2]);
+    for (const w of shopFloor.windows) s += R(bar(w, 0.12), 'fill="#3d8fd1"');
+    for (const d of shopFloor.doors) if (d.style !== 'open') s += R(bar(d, 0.2), `fill="${DOOR[d.style]}"`);
+    for (const r of list)
+      for (const t of r.things) {
+        const [a, c, d, e] = t.rect;
+        const turned = e - c > d - a;
+        if (!t.name || Math.max(d - a, e - c) < 1.15) continue;
+        s += Tx((a + d) / 2 - (turned ? 0.1 : 0), (c + e) / 2 + (turned ? 0 : 0.12), t.name, 9, `fill="${t.tall ? '#fff' : '#222'}"`, turned);
+      }
+    for (const r of list) {
+      if (!r.name) continue;
+      const [x, z] = r.label ?? [(r.rect[0] + r.rect[2]) / 2, (r.rect[1] + r.rect[3]) / 2];
+      s += Tx(x, z, r.name, 14, `font-weight="700" ${r.kind === 'sealed' ? 'fill="#fff"' : ''}`);
+      if (r.m && r.kind !== 'stairwell') s += `<text x="${px(x)}" y="${py(z) + 14}" font-size="10.5" text-anchor="middle" ${r.breaks.length ? 'fill="#c0392b" font-weight="700"' : 'fill="#555"'}>${Math.round(r.m.area)} m², walk ${r.m.walkable}%, ${r.things.length} pieces</text>`;
+      if (r.loot) s += `<text x="${px(x)}" y="${py(z) + 27}" font-size="10" text-anchor="middle" fill="#8a5a2b">${r.loot}</text>`;
     }
-  for (const r of list) {
-    if (!r.name) continue;
-    const [x, z] = r.label ?? [(r.rect[0] + r.rect[2]) / 2, (r.rect[1] + r.rect[3]) / 2];
-    s += Tx(x, z, r.name, 14, `font-weight="700" ${r.kind === 'sealed' ? 'fill="#fff"' : ''}`);
-    if (r.m) s += `<text x="${px(x)}" y="${py(z) + 14}" font-size="10.5" text-anchor="middle" ${r.breaks.length ? 'fill="#c0392b" font-weight="700"' : 'fill="#555"'}>${Math.round(r.m.area)} m², walk ${r.m.walkable}%, ${r.things.length} pieces</text>`;
-    if (r.loot) s += `<text x="${px(x)}" y="${py(z) + 27}" font-size="10" text-anchor="middle" fill="#8a5a2b">${r.loot}</text>`;
-  }
+  });
   const [w, h] = [(V[2] - V[0]) * K, (V[3] - V[1]) * K];
-  const width = Math.max(2 * M + w, 1300), height = head + h + 30;
-  const inside = shop.doors.filter((d) => d.style === 'door' || d.style === 'locked').length;
+  const width = Math.max(2 * M + w + (floors.length - 1) * gap, 1300), height = head + h + 30;
+  const inside = floors.flatMap((f) => f.doors).filter((d) => d.style === 'door' || d.style === 'locked').length;
   const legend = `<text x="${M}" y="34" font-size="20" font-weight="700">Calder ${shop.name.toLowerCase()}, re-planned inside its shell: ${area} m² to walk, from ${shop.was} today. For review: nothing is rebuilt yet.</text>
 <text x="${M}" y="56" font-size="13" fill="#444">North up, true to scale. Dark gray blocks a standing eye, light gray is waist high or lower. Red way in from outside, orange inside door (${inside}), blue window. Gray floor is closed off.</text>
 <text x="${M}" y="74" font-size="13" fill="#444">Red numbers break the room rule (${RULE.narrowest} m, ${RULE.area} m², ${RULE.walkable}% walkable). Sightlines on the plan: median ${lines.median.toFixed(0)} m, ${lines.over}% over 25 m, longest ${lines.long[0].toFixed(0)} m.</text>`;
@@ -127,11 +253,13 @@ if (import.meta.filename === process.argv[1]) {
   console.log(out);
   console.log(`${area} m² to walk; lines median ${lines.median.toFixed(0)} m, ${lines.over}% over 25 m, longest ${lines.long[0].toFixed(0)} m`, lines.long.slice(1));
   const hit = (p, q) => p[0] < q[2] - 0.01 && q[0] < p[2] - 0.01 && p[1] < q[3] - 0.01 && q[1] < p[3] - 0.01;
-  for (const r of shop.rooms) {
+  for (const shopFloor of floors) {
+  const list = rooms(shopFloor);
+  for (const r of shopFloor.rooms) {
     r.things.forEach((p, i) => r.things.slice(i + 1).forEach((q) => hit(p.rect, q.rect) && console.log(`overlap (${r.name}): ${p.prefab} ${p.rect} / ${q.prefab} ${q.rect}`)));
     for (const t of r.things) {
       if (t.rect[0] < r.rect[0] + 0.1 || t.rect[1] < r.rect[1] + 0.1 || t.rect[2] > r.rect[2] - 0.1 || t.rect[3] > r.rect[3] - 0.1) console.log(`in a wall (${r.name}): ${t.prefab} ${t.rect}`);
-      for (const d of shop.doors) {
+      for (const d of shopFloor.doors) {
         const gap = d.axis === 'x' ? [d.x - d.w / 2, d.z - 1, d.x + d.w / 2, d.z + 1] : [d.x - 1, d.z - d.w / 2, d.x + 1, d.z + d.w / 2];
         if (hit(t.rect, gap)) console.log(`in a doorway (${r.name}): ${t.prefab} ${t.rect}`);
       }
@@ -139,5 +267,6 @@ if (import.meta.filename === process.argv[1]) {
   }
   for (const r of list) if (r.m) console.log(`${r.name}: ${Math.round(r.m.area)} m², narrowest ${r.m.narrowest}, walk ${r.m.walkable}%, ${r.doors.length} ways in, ${r.things.length} pieces`);
   const breaks = list.filter((r) => r.breaks.length).map((r) => `${r.name}: ${r.breaks.join(', ')}`);
-  console.log(breaks.length ? `rule breaks:\n  ${breaks.join('\n  ')}` : 'no rule breaks');
+  console.log(`${shopFloor.name ?? shop.name}: ` + (breaks.length ? `rule breaks:\n  ${breaks.join('\n  ')}` : 'no rule breaks'));
+  }
 }
