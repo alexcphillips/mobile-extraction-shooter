@@ -10,7 +10,7 @@ import { GROUND, RAIL_TOP } from './harbor-rail.mjs';
 /** Plan names that are one prefab. */
 const ONE = {
   lathe: 'lathe', mill: 'milling-machine', press: 'hydraulic-press', 'hoist rack': 'hoist-rack', 'fab table': 'fab-table', workbench: 'workbench', chest: 'tool-chest',
-  table: 'table-and-chairs', vending: 'vending-machine', bench: 'mall-bench', counter: 'issue-counter', crate: 'freight-crate', filing: 'filing-cabinet', 'chart table': 'chart-table', 'plan chest': 'plan-chest', cooler: 'water-cooler', fridge: 'fridge-v2',
+  table: 'table-and-chairs', vending: 'vending-machine', bench: 'mall-bench', counter: 'issue-counter', crate: 'freight-crate', 'stock rack': 'steel-stock-rack', filing: 'filing-cabinet', 'chart table': 'chart-table', 'plan chest': 'plan-chest', cooler: 'water-cooler', fridge: 'fridge-v2',
 };
 /** Plan names that are a row of one prefab along the rectangle: [prefab, its length]. */
 const ROW = { shelves: ['metal-shelving', 1.24], drums: ['drum-rack', 1.42], oil: ['lube-tank-bank', 2.7], 'relay racks': ['server-rack', 0.7] };
@@ -31,6 +31,10 @@ function lay({ name, rect }, r) {
       return [{ id: 'switcher-loco', ...mid, z: ROADS[0], yaw: 180, y: -GROUND }];
     case 'wheels':
       return [{ id: 'wheel-set', ...mid, yaw: 0, y: RAIL_TOP }];
+    case 'parts bins': // back to back, out from the wall
+      return [-1, 1].map((s) => ({ id: 'bin-shelving', x: mid.x + s * 0.3, z: mid.z, yaw: s * 90 }));
+    case 'release': // the stores' yard door, let go from behind the counter: a short clack at the door, never an alarm (the user's call)
+      return [{ id: 'door-release-post', ...mid, yaw: 180, switch: { name: 'Yard door', useTime: 2, rows: [{ opens: 'rail-stores-yard-door', openNoise: 'gate-release' }] } }];
     case 'kitchen': // a sink and a counter, side by side
       return ['dorm-counter-sink', 'dorm-counter'].map((id, i) => piece(id, [x0, z0 + ((z1 - z0) * i) / 2, x1, z0 + ((z1 - z0) * (i + 1)) / 2], room));
     case 'key board':
@@ -48,7 +52,7 @@ export function railInterior() {
     const laid = r.things.flatMap((t) => lay(t, r));
     if (r.name !== 'Engine hall') settle(laid, r.rect); // the hall's stand on their rails and lines
     const tag = (r.name || r.why || r.kind).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `rail-${k + 1}-${tag}-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, p.y ?? k * FLOOR));
+    return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `rail-${k + 1}-${tag}-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }), ...(p.switch && { switch: p.switch }) }, p.y ?? k * FLOOR));
   }));
 }
 

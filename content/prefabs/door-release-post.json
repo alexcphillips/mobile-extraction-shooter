@@ -1,0 +1,54 @@
+{
+  "formatVersion": 3,
+  "id": "door-release-post",
+  "name": "Door release",
+  "tags": ["industrial", "electrical"],
+  "colors": {
+    "post": "#5a6166",
+    "box": "#6d7a86",
+    "face": "#d8d3c2",
+    "ring": "#2b2d30",
+    "button": "#3f9d5a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.24, 0.03, 0.24],
+      "color": "post"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.03, 0],
+      "size": [0.1, 0.92, 0.1],
+      "color": "post"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0],
+      "size": [0.24, 0.35, 0.14],
+      "color": "box"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, 0.074],
+      "size": [0.18, 0.07, 0.007],
+      "color": "face",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.01, 0.076],
+      "size": [0.14, 0.14, 0.012],
+      "color": "ring",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.03, 0.096],
+      "size": [0.1, 0.1, 0.028],
+      "color": "button",
+      "collide": false
+    }
+  ]
+}

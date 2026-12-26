@@ -95,6 +95,7 @@ export function railExterior(bones = railBones()) {
   }
   D.sign(D.face('+z', 7, Z1), 'HARBOR LOCOMOTIVE WORKS', 541, 5.2, 0.17, { board: C.board, color: C.letter, p: 0.2, pad: 0.3 });
   D.sign(D.face('-z', 1, N), 'STORES', 552, 3.6, 0.1, { board: C.board, color: C.letter, p: 0.16, pad: 0.16 });
+  D.sign(D.face('-z', 1, N), 'WAY OUT ONLY', 554.6, 3.1, 0.05, { board: C.board, color: C.letter, p: 0.16, pad: 0.1 }); // it opens from inside
   D.sign(D.face('-z', 1, N), 'MACHINE SHOP', 526, 4.15, 0.08, { board: C.board, color: C.letter, p: 0.16, pad: 0.14 });
 
   // inside, over the gallery's heads: trusses, the crane's rails and its bridge

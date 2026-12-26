@@ -13,6 +13,12 @@
 //   x; the open one has its doors slid back both sides, to walk through.
 // - coaling-tower: the yard's landmark, a concrete bin on four legs astride the tracks, with the
 //   conveyor that fills it rising from -z. Origin the ground under its middle, tracks along x.
+// - coal-wagon: a loaded hopper wagon on its bogies, 12 m between its ends, long along x, its wheels
+//   at the yard track's rail top. Origin the ground under its middle.
+// - loco-boiler: a steam engine's boiler with its firebox, off its frame on timber cradles, 6 m along x.
+// - loco-hood: the hood lifted off a diesel, set down on timbers, 6 m along x.
+// - bogie-stack: two bogies, one on the other, 3.8 x 2.5 m. Long along x.
+// - door-release-post: the button on a post that lets a door's lock go. Origin its foot, facing +z.
 // Writes through mapkit/prefab-writer.mjs.
 import { writePrefabs } from './mapkit/prefab-writer.mjs';
 
@@ -124,4 +130,71 @@ function coalingTower() {
     ...[-0.25, 0.25].map((x) => dr(-2.7 + x - 0.03, 0.3, 7.5, -2.7 + x + 0.03, 9.6, 7.56, 'steel')), ...Array.from({ length: 22 }, (_, i) => dr(-2.95, 0.6 + i * 0.41, 7.5, -2.45, 0.64 + i * 0.41, 7.55, 'steel')),
   ]);
 }
-await writePrefabs([wheelSet, leverFrame, sleeperStack, panelStack, wagonBody(false), wagonBody(true), coalingTower()], { by: 'scripts/harbor-rail-kit.mjs', dryRun: process.argv.includes('--dry') });
+/** A cylinder lying along x, by its ends. */
+const lying = (x0, x1, y, radius, color, extra = {}) => ({ type: 'cylinder', pos: [Math.round(((x0 + x1) / 2) * 1000) / 1000, Math.round((y - (x1 - x0) / 2) * 1000) / 1000, 0], radius, height: Math.round((x1 - x0) * 1000) / 1000, color, sides: 12, roll: 90, ...extra });
+const hull = (points, color, extra = {}) => ({ type: 'hull', pos: [0, 0, 0], points, color, ...extra });
+
+const coalWagon = prefabOf('coal-wagon', 'Coal wagon', ['industrial', 'rail'], { body: '#5d6468', rib: '#474d51', steel: '#3e3d3c', wheel: '#2e2c2b', coal: '#262627', marks: '#c9c4b4' }, [
+  ...[-1, 1].flatMap((e) => [
+    ...[-1, 1].map((s) => bx(e * 4.2 - 1.15, 0.7, s * 0.88 - 0.05, e * 4.2 + 1.15, 1, s * 0.88 + 0.05, 'steel')),
+    ...[-0.85, 0.85].flatMap((o) => [-0.72, 0.72].map((z) => ({ type: 'cylinder', pos: [Math.round((e * 4.2 + o) * 100) / 100, 0.78, z], radius: 0.42, height: 0.12, color: 'wheel', collide: false, pitch: 90 }))),
+    bx(e * 4.2 - 0.3, 0.72, -0.83, e * 4.2 + 0.3, 1.05, 0.83, 'steel'), // the bolster its frames hang from
+    dr(e > 0 ? 5.9 : -6.3, 0.95, -0.15, e > 0 ? 6.3 : -5.9, 1.2, 0.15, 'steel'), // coupler
+  ]),
+  bx(-5.9, 1.05, -1.2, 5.9, 1.3, 1.2, 'steel'),
+  // the hoppers' chutes between the bogies
+  ...[-1.5, 1.5].map((x) => hull([[x - 1.3, 1.05, -1.1], [x + 1.3, 1.05, -1.1], [x - 1.3, 1.05, 1.1], [x + 1.3, 1.05, 1.1], [x - 0.6, 0.5, -0.6], [x + 0.6, 0.5, -0.6], [x - 0.6, 0.5, 0.6], [x + 0.6, 0.5, 0.6]], 'rib')),
+  ...[-1.5, 1.5].map((x) => bx(x - 0.55, 0.52, -0.55, x + 0.55, 1.05, 0.55, 'steel')), // what's solid of them
+  bx(-5.9, 1.3, -1.5, 5.9, 3.3, 1.5, 'body'),
+  ...[-1, 1].flatMap((s) => [
+    ...[-5.75, -3.45, -1.15, 1.15, 3.45, 5.75].map((x) => dr(x - 0.07, 1.3, s > 0 ? 1.5 : -1.6, x + 0.07, 3.2, s > 0 ? 1.6 : -1.5, 'rib')),
+    dr(-5.95, 3.2, s > 0 ? 1.5 : -1.62, 5.95, 3.36, s > 0 ? 1.62 : -1.5, 'rib'), dr(-3.1, 2.1, s > 0 ? 1.5 : -1.52, -1.7, 2.5, s > 0 ? 1.52 : -1.5, 'marks'),
+  ]),
+  ...[-1, 1].map((e) => dr(e > 0 ? 5.9 : -5.98, 3.2, -1.5, e > 0 ? 5.98 : -5.9, 3.36, 1.5, 'rib')),
+  // the load, in three heaps
+  ...[-3.9, 0, 3.9].map((x, i) => hull([[x - 1.95, 3.3, -1.4], [x + 1.95, 3.3, -1.4], [x - 1.95, 3.3, 1.4], [x + 1.95, 3.3, 1.4], [x - 0.7, 3.72 + (i % 2) * 0.1, -0.35], [x + 0.6, 3.72 + (i % 2) * 0.1, 0.3]], 'coal')),
+]);
+
+const timbers = (xs, half, h = 0.3) => xs.map((x) => bx(x - 0.16, 0, -half, x + 0.16, h, half, 'tie'));
+const boiler = prefabOf('loco-boiler', 'Engine boiler', ['industrial', 'rail'], { shell: '#4a4b4c', dark: '#343536', band: '#6b625a', rust: '#75523f', tie: '#54463a' }, [
+  ...timbers([-2.5, -0.9, 0.7, 2.3], 1.2),
+  // cradles, a chock each side of the barrel
+  ...[-2.5, -0.9, 0.7].flatMap((x) => [-1, 1].map((s) => bx(x - 0.14, 0.3, s > 0 ? 0.45 : -1.05, x + 0.14, 0.75, s > 0 ? 1.05 : -0.45, 'tie'))),
+  lying(-2.2, 1.3, 1.5, 1.08, 'shell'), lying(-3, -2.2, 1.5, 1.14, 'dark'), lying(-3.05, -3, 1.5, 0.85, 'rust', { collide: false }),
+  ...[-1.4, -0.3, 0.8].map((x) => lying(x - 0.05, x + 0.05, 1.5, 1.11, 'band', { collide: false })),
+  bx(1.3, 0.3, -1.2, 3, 2.5, 1.2, 'rust'), hull([[1.3, 2.5, -1.2], [3, 2.5, -1.2], [1.3, 2.5, 1.2], [3, 2.5, 1.2], [1.3, 2.85, -0.65], [3, 2.85, -0.65], [1.3, 2.85, 0.65], [3, 2.85, 0.65]], 'shell'),
+  dr(3, 0.9, -0.4, 3.04, 1.5, 0.4, 'dark'),
+  { type: 'cylinder', pos: [-2.6, 2.5, 0], radius: 0.3, height: 0.75, color: 'dark', sides: 10 },
+  { type: 'cylinder', pos: [-0.85, 2.45, 0], radius: 0.42, height: 0.5, color: 'band', sides: 10 },
+]);
+
+const hood = prefabOf('loco-hood', 'Engine hood', ['industrial', 'rail'], { body: '#7d6a3c', dark: '#5c4e2e', grille: '#33363a', roof: '#5c6064', stripe: '#c9c3b0', tie: '#54463a' }, [
+  ...timbers([-2.5, -0.85, 0.85, 2.5], 1.25),
+  bx(-3, 0.3, -1.15, 3, 2.75, 1.15, 'body'),
+  hull([[-3, 2.75, -1.15], [3, 2.75, -1.15], [-3, 2.75, 1.15], [3, 2.75, 1.15], [-3, 3.15, -0.7], [3, 3.15, -0.7], [-3, 3.15, 0.7], [3, 3.15, 0.7]], 'dark'),
+  ...[-1, 1].flatMap((s) => {
+    const z = (p) => (s > 0 ? [1.15, 1.15 + p] : [-1.15 - p, -1.15]);
+    const on = (a, y0, b, y1, p, c) => dr(a, y0, z(p)[0], b, y1, z(p)[1], c);
+    return [on(-2.75, 1.2, -1.15, 2.5, 0.03, 'grille'), ...[1.45, 1.75, 2.05, 2.3].map((y) => dr(-2.75, y, s > 0 ? 1.18 : -1.21, -1.15, y + 0.06, s > 0 ? 1.21 : -1.18, 'dark')), on(-0.8, 1.7, 2.75, 2.5, 0.03, 'dark'), on(-3, 0.62, 3, 0.8, 0.02, 'stripe')];
+  }),
+  dr(3, 1.1, -0.75, 3.03, 2.4, 0.75, 'grille'),
+  { type: 'cylinder', pos: [-1.95, 3.15, 0], radius: 0.55, height: 0.12, color: 'grille', sides: 12, collide: false },
+  dr(0.7, 3.15, -0.16, 1.3, 3.35, 0.16, 'roof'),
+]);
+
+const bogie = (y) => [
+  ...[-1, 1].map((s) => bx(-1.75, y + 0.35, s * 1.05 - 0.12, 1.75, y + 0.95, s * 1.05 + 0.12, 'frame')),
+  bx(-0.55, y + 0.4, -0.93, 0.55, y + 0.9, 0.93, 'frame'),
+  ...[-1.05, 1.05].flatMap((x) => [...[-0.72, 0.72].map((z) => ({ type: 'cylinder', pos: [x, Math.round((y + 0.44) * 1000) / 1000, z], radius: 0.5, height: 0.12, color: 'wheel', sides: 12, pitch: 90 })), bx(x - 0.09, y + 0.41, -0.66, x + 0.09, y + 0.59, 0.66, 'axle')]),
+  ...[-1, 1].flatMap((s) => [-1.05, 1.05].map((x) => dr(x - 0.2, y + 0.42, s > 0 ? 1.17 : -1.25, x + 0.2, y + 0.78, s > 0 ? 1.25 : -1.17, 'box'))),
+  ...[-1, 1].map((s) => dr(-0.3, y + 0.45, s > 0 ? 1.17 : -1.23, 0.3, y + 0.88, s > 0 ? 1.23 : -1.17, 'axle')),
+];
+const bogies = prefabOf('bogie-stack', 'Stacked bogies', ['industrial', 'rail'], { frame: '#4f5356', wheel: '#35373a', axle: '#6b6761', box: '#75523f', tie: '#54463a' }, [
+  ...bogie(0.1), ...[-1.35, 0, 1.35].map((x) => bx(x - 0.14, 1.05, -1.25, x + 0.14, 1.27, 1.25, 'tie')), ...bogie(1.15),
+]);
+
+const releasePost = prefabOf('door-release-post', 'Door release', ['industrial', 'electrical'], { post: '#5a6166', box: '#6d7a86', face: '#d8d3c2', ring: '#2b2d30', button: '#3f9d5a' }, [
+  bx(-0.12, 0, -0.12, 0.12, 0.03, 0.12, 'post'), bx(-0.05, 0.03, -0.05, 0.05, 0.95, 0.05, 'post'), bx(-0.12, 0.95, -0.07, 0.12, 1.3, 0.07, 'box'),
+  dr(-0.09, 1.2, 0.07, 0.09, 1.27, 0.077, 'face'), dr(-0.07, 1.01, 0.07, 0.07, 1.15, 0.082, 'ring'), dr(-0.05, 1.03, 0.082, 0.05, 1.13, 0.11, 'button'),
+]);
+await writePrefabs([wheelSet, leverFrame, sleeperStack, panelStack, wagonBody(false), wagonBody(true), coalingTower(), coalWagon, boiler, hood, bogies, releasePost], { by: 'scripts/harbor-rail-kit.mjs', dryRun: process.argv.includes('--dry') });

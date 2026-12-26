@@ -1,0 +1,177 @@
+{
+  "formatVersion": 3,
+  "id": "loco-boiler",
+  "name": "Engine boiler",
+  "tags": ["industrial", "rail"],
+  "colors": {
+    "shell": "#4a4b4c",
+    "dark": "#343536",
+    "band": "#6b625a",
+    "rust": "#75523f",
+    "tie": "#54463a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-2.5, 0, 0],
+      "size": [0.32, 0.3, 2.4],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0, 0],
+      "size": [0.32, 0.3, 2.4],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0, 0],
+      "size": [0.32, 0.3, 2.4],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [2.3, 0, 0],
+      "size": [0.32, 0.3, 2.4],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [-2.5, 0.3, -0.75],
+      "size": [0.28, 0.45, 0.6],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [-2.5, 0.3, 0.75],
+      "size": [0.28, 0.45, 0.6],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.3, -0.75],
+      "size": [0.28, 0.45, 0.6],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.3, 0.75],
+      "size": [0.28, 0.45, 0.6],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.3, -0.75],
+      "size": [0.28, 0.45, 0.6],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.3, 0.75],
+      "size": [0.28, 0.45, 0.6],
+      "color": "tie"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, -0.25, 0],
+      "radius": 1.08,
+      "height": 3.5,
+      "color": "shell",
+      "sides": 12,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.6, 1.1, 0],
+      "radius": 1.14,
+      "height": 0.8,
+      "color": "dark",
+      "sides": 12,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-3.025, 1.475, 0],
+      "radius": 0.85,
+      "height": 0.05,
+      "color": "rust",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.4, 1.45, 0],
+      "radius": 1.11,
+      "height": 0.1,
+      "color": "band",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 1.45, 0],
+      "radius": 1.11,
+      "height": 0.1,
+      "color": "band",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.8, 1.45, 0],
+      "radius": 1.11,
+      "height": 0.1,
+      "color": "band",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.15, 0.3, 0],
+      "size": [1.7, 2.2, 2.4],
+      "color": "rust"
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "points": [
+        [1.3, 2.5, -1.2],
+        [3, 2.5, -1.2],
+        [1.3, 2.5, 1.2],
+        [3, 2.5, 1.2],
+        [1.3, 2.85, -0.65],
+        [3, 2.85, -0.65],
+        [1.3, 2.85, 0.65],
+        [3, 2.85, 0.65]
+      ],
+      "color": "shell"
+    },
+    {
+      "type": "box",
+      "pos": [3.02, 0.9, 0],
+      "size": [0.04, 0.6, 0.8],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.6, 2.5, 0],
+      "radius": 0.3,
+      "height": 0.75,
+      "color": "dark",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.85, 2.45, 0],
+      "radius": 0.42,
+      "height": 0.5,
+      "color": "band",
+      "sides": 10
+    }
+  ]
+}

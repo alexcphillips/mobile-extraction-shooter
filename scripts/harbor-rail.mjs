@@ -68,11 +68,12 @@ function ways() {
       if (d.style === 'open') openings.push({ ...o, h: d.axis === 'z' ? 4.8 : d.w > 5 ? 3.8 : 2.9 });
       else if (d.w >= 3) openings.push({ ...o, h: 3.4 }); // the machine shop's shutter, rolled up
       else {
-        const outside = d.style === 'outside', locked = d.style === 'locked';
+        const release = d.style === 'release', outside = d.style === 'outside' || release, locked = d.style === 'locked';
         const h = outside ? 2.3 : 2.1;
         openings.push({ ...o, h });
         doors.push({
           type: 'door', pos: d.axis === 'x' ? [at, y, c] : [c, y, at], ...(d.axis === 'z' && { yaw: 90 }), size: [r2(d.w - 0.04), r2(h - 0.02)],
+          ...(release && { id: 'rail-stores-yard-door', name: 'Yard door', lamp: { pos: [0, 2.52, 0], size: [0.3, 0.12, 0.34] } }), // opens from inside only (harbor-rail-interior.mjs: release)
           ...(locked && { name: 'Parts store', key: PARTS_KEY, thickness: 0.12 }), color: outside || locked ? LOOK.steel : LOOK.door,
         });
       }

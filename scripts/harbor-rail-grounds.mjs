@@ -9,7 +9,7 @@
 // - The track yard: old wagon bodies along the bank, sleepers in rows under a timber roof, track
 //   panels in a row by the lane.
 import { APRON } from './harbor-rail.mjs';
-import { BAYS, branch, FORK, LINE, ROADS, SIDING, STOCK, TIMBER, TOWER, WAGONS, YARD } from './harbor-rail-plan.mjs';
+import { BAYS, branch, COAL, FORK, LANE, LINE, ROADS, SIDING, STOCK, TIMBER, TOWER, WAGONS, YARD } from './harbor-rail-plan.mjs';
 import { along, box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
 
 const C = { ballast: '#6a6560', tie: '#4f4033', rail: '#5a5552', concrete: '#94918a', wall: '#a09b8f', coal: '#2b2b2c', stone: '#807a70', timber: '#6d5a43', tin: '#77706a' };
@@ -78,6 +78,7 @@ function siding() {
     ...Array.from({ length: n }, (_, i) => prefab('track', from + 3 + i * 6, SIDING, { id: `rail-siding-track-${i + 1}` })),
     prefab('buffer-stop', from + n * 6 + 0.55, SIDING, { id: 'rail-siding-buffer' }),
     ...WAGONS.map((w, k) => prefab(w.open ? 'boxcar-open' : 'boxcar', ...mid(w.rect), { id: `rail-siding-wagon-${k + 1}` })),
+    prefab('coal-wagon', r2(COAL.x), r2(COAL.z), { id: 'rail-siding-coal-wagon', yaw: r2(COAL.yaw) }),
     // timber steps up into the open one
     ...WAGONS.filter((w) => w.open).map((w) => ({ type: 'stairs', id: 'rail-siding-steps', color: C.timber, pos: [mid(w.rect)[0], 0, r2(w.rect[3] + 1.05)], yaw: 180, size: [1.8, 1.3, 2] })),
   ];
@@ -126,14 +127,18 @@ function timberShed() {
 const STACKED = { 'wagon body': (r) => (r.open ? 'wagon-body-open' : 'wagon-body'), sleepers: () => 'sleeper-stack', 'track panels': () => 'track-panel-stack' };
 const stock = () => STOCK.map((r, k) => prefab(STACKED[r.name](r), ...mid(r.rect), { id: `rail-stock-${k + 1}-${STACKED[r.name](r)}` }));
 
-const PARKED = { 'fuel tank': ['oil-tank-horizontal', 90], 'sleeper trailer': ['timber-trailer', 90] };
-const parked = () => YARD.filter((t) => PARKED[t.name]).map(({ name, rect }, k) => prefab(PARKED[name][0], ...mid(rect), { id: `rail-yard-${k + 1}-${PARKED[name][0]}`, yaw: PARKED[name][1] }));
+/** Plan names to prefabs; each lies the long way of its rectangle unless its own way is given. */
+const PARKED = { 'fuel tank': ['oil-tank-horizontal'], 'sleeper trailer': ['timber-trailer', 90], 'engine hood': ['loco-hood'], 'engine hood, blue': ['loco-hood', undefined, { body: '#3f5870', dark: '#2f4256' }], boiler: ['loco-boiler'], bogies: ['bogie-stack'] };
+const parked = () => YARD.filter((t) => PARKED[t.name]).map(({ name, rect, on = 0 }, k) => {
+  const [id, own, colors] = PARKED[name], yaw = own ?? (rect[2] - rect[0] > rect[3] - rect[1] ? 0 : 90);
+  return prefab(id, ...mid(rect), { id: `rail-yard-${k + 1}-${id}`, ...(yaw && { yaw }), ...(colors && { colors }) }, on);
+});
 
 export function railGrounds() {
   return [
     ...switches(), prefab('coaling-tower', ...mid(TOWER), { id: 'rail-coaling-tower' }), ...siding(), ...BAYS.flatMap(bays), ...stock(), ...timberShed(), ...parked(),
     // the lane along the workshops, clear of the road's shoulder
-    { id: 'rail-yard-lane', ...box(512, 123.6, 555.8, 126.9, -0.2, 0.1, C.concrete) },
+    { id: 'rail-yard-lane', ...box(...LANE.rect, -0.2, LANE.top, C.concrete) },
     // the line's signal where it comes into the yard, lights down the track yard and along the siding
     prefab('rail-signal', 494, 146.9, { id: 'rail-yard-signal', yaw: -90 }),
     ...[513, 534, 552.6].map((x, k) => prefab('flood-light', x, 117.9, { id: `rail-yard-light-${k + 1}` })),

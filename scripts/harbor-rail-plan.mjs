@@ -51,6 +51,14 @@ export const PIT_DEPTH = 1.74;
 const PITCH = 13.6, FIRST = 521.4;
 export const WAGONS = [...'wow'].map((c, i) => ({ name: c === 'o' ? 'open wagon' : 'wagon', open: c === 'o', rect: [FIRST + i * PITCH, SIDING - 1.7, FIRST + i * PITCH + 13.2, SIDING + 1.7], high: 4.2 }));
 
+/** A loaded coal wagon on the siding's lead, waiting for the tower: its ends along x, on the curve. It keeps the south bank from seeing the switches. */
+export const COAL = (() => {
+  const { pts } = branch(SIDING), [x0, x1] = [508.2, 519.8];
+  const at = (x) => { const k = Math.max(1, pts.findIndex(([q]) => q >= x)), [[a, b], [c, d]] = [pts[k - 1], pts[k]]; return b + ((d - b) * (x - a)) / (c - a); };
+  const [z0, z1] = [at(x0 + 1.6), at(x1 - 1.6)]; // where its bogies stand
+  return { name: 'coal wagon', high: 3.4, x: (x0 + x1) / 2, z: (z0 + z1) / 2, yaw: (-Math.atan2(z1 - z0, x1 - x0 - 3.2) * 180) / Math.PI, rect: [x0, z0 - 1.5, x1, z1 + 1.5] };
+})();
+
 /**
  * The track yard's rows, one lane between them: wagon bodies on the ground along the bank, stacked
  * sleepers, stacked track panels. A row's gap is the way through and never lines up with the next's.
@@ -76,8 +84,8 @@ export const FLOORS = [
       D(528.5, 136, 6, 'x', 'open'), D(526, 127, 3, 'x', 'outside'), // the machine shop: open to the hall, a shutter to the track yard
       D(538.5, 136, 1.2, 'x'), // the mess
       D(545.7, 136, 2.2, 'x', 'open'), // the stair's foot, under its way up
-      D(550, 136, 1.4, 'x'), D(549.5, 127, 1.4, 'x', 'outside'), // the oil store, through to the yard
-      D(556.5, 136, 1.4, 'x'), D(554.6, 127, 1.4, 'x', 'outside'), // the stores: from the hall, from the yard
+      D(550, 136, 1.4, 'x'), // the oil store: from the hall only, or it's a way round the stores' lock
+      D(556.5, 136, 1.4, 'x'), D(554.6, 127, 1.4, 'x', 'release'), // the stores: in from the hall, out to the yard once RELEASE is pressed
       D(562, 127, 1.2, 'x', 'locked'), // the parts store
     ],
     rooms: [
@@ -89,6 +97,7 @@ export const FLOORS = [
           ...[549.6, 554.6].flatMap((x) => [T('workbench', x, 154.1, x + 2.4, 154.9), T('chest', x + 2.7, 154.1, x + 3.5, 154.6)]),
           T('(stair)', 539, 152.9, 547, 154.9, true),
           T('hoist rack', 539.4, 145.95, 542.4, 147.05, true), T('fab table', 547, 145.9, 549.4, 147.1), // down the aisle between the roads
+          T('stock rack', 552, 145.85, 554.9, 147.15, true), T('parts bins', 552.42, 136.15, 553.58, 138.95, true), // no one spot watches every door
           T('fab table', 533, 138.9, 535.4, 140.1), T('workbench', 532.6, 136.1, 535, 136.9, true),
         ],
       },
@@ -102,12 +111,12 @@ export const FLOORS = [
       },
       { name: '', why: '', loot: '', rect: [542, 127, 547, 136], kind: 'stairwell', things: [], stairs: [[542.2, 127.2, 546.8, 134.4, 'U north']] },
       {
-        name: 'Oil store', label: [549.8, 131.2], why: 'oil and grease, by the yard door', loot: '', rect: [547, 127, 553, 136], kind: 'room',
+        name: 'Oil store', label: [549.8, 131.2], why: 'oil and grease', loot: '', rect: [547, 127, 553, 136], kind: 'room',
         things: [T('oil', 547.1, 129, 547.7, 131.7, true), T('oil', 547.1, 132.1, 547.7, 134.8, true), T('drums', 552, 130, 552.9, 133.6, true)],
       },
       {
         name: 'Stores', label: [556.2, 131.6], why: 'parts drawn over the counter', loot: '', rect: [553, 127, 566, 136], kind: 'room',
-        things: [T('counter', 554.6, 133.9, 557.7, 134.7), T('shelves', 556.2, 127.15, 559.95, 127.65, true), T('shelves', 559.6, 129.6, 564.6, 130.1, true), T('shelves', 559.6, 131.8, 564.6, 132.3, true), T('shelves', 559.6, 134, 564.6, 134.5, true)],
+        things: [T('counter', 554.6, 133.9, 557.7, 134.7), T('release', 557.78, 133.83, 558.02, 134.07), T('shelves', 556.2, 127.15, 559.95, 127.65, true), T('shelves', 559.6, 129.6, 564.6, 130.1, true), T('shelves', 559.6, 131.8, 564.6, 132.3, true), T('shelves', 559.6, 134, 564.6, 134.5, true)],
       },
       {
         name: 'Parts store', label: [562.6, 123.9], why: 'LOCKED: the works\' costly spares', loot: '', rect: WING, kind: 'room', hot: true,
@@ -139,9 +148,11 @@ export const FLOORS = [
   },
 ];
 
-/** What stands in the rest of the yard: [piece, height]. The coaling tower stands astride the line, before the switches spread. */
 /** Open bays of loose material, walled between: [name, rect, how many, open side]. Coal by the tower's hoist, ballast by the siding. */
 export const BAYS = [['coal bunkers', [502.6, 133.6, 505.8, 142], 3, 'w'], ['ballast bins', [544, 160.6, 556.6, 164], 3, 'n']];
+/** The paved lane along the workshops. */
+export const LANE = { rect: [512, 122.15, 555.8, 126.9], top: 0.1 };
+/** What stands in the rest of the yard: [piece, height]. The coaling tower stands astride the line, before the switches spread. */
 export const YARD = [
   ...[[496.6, 142.5], [502, 142.5], [496.6, 156.1], [502, 156.1]].map(([x, z]) => ({ ...T('(tower leg)', x, z, x + 1.4, z + 1.4, true), high: 20 })),
   { ...T('fuel tank', 496.6, 106, 499.6, 112, true), high: 3 }, { ...T('fuel tank', 496.6, 113.5, 499.6, 119.5, true), high: 3 },
@@ -149,6 +160,11 @@ export const YARD = [
   { ...T('(bin wall)', 543.6, 159.3, 544, 164, true), high: 2.6 }, // carried on to the wagons: nobody looks down the whole siding
   { ...T('signal box', 509.5, 133.6, 517.5, 138.6, true), high: 7.5 }, // over the switches it works; its upper floor is a lookout you can enter
   { ...T('sleeper trailer', 527.6, 119.4, 540.6, 121.9, true), high: 2.4 }, // standing in the row's gap
+  // along the workshops' lane, one side then the other, so neither the west bank nor its own ends see down it
+  { ...T('engine hood', 512.2, 122.2, 518.2, 124.7, true), high: 3.1, on: LANE.top }, { ...T('boiler', 529.4, 124.4, 535.4, 126.8, true), high: 3, on: LANE.top }, { ...T('engine hood, blue', 540.5, 122.2, 546.5, 124.7, true), high: 3.1, on: LANE.top },
+  { ...T('bogies', 550.3, 118.8, 553.8, 121.3, true), high: 2.3 }, // the gap the north bank watched the stores' way out through
+  // the strip by the sea, the way round to the back door
+  { ...T('engine hood', 560.4, 150.5, 566.4, 153, true), high: 3.1 }, { ...T('boiler', 563.8, 137.6, 566.2, 143.6, true), high: 3 },
 ];
 /** Inside the signal box, both floors: relays below, the lever frame above, at the window over the switches. */
 export const SIGNAL_FLOOR = 3.6;
@@ -180,7 +196,7 @@ function overlooked(points, blocks) {
 
 // ---- the sheet ----
 const FILL = { stairwell: '#ffffff', room: '#e3d6b4', hall: '#f4f2ec', hot: '#eec9a0' };
-const DOOR = { door: '#e8842c', open: '#f4f2ec', outside: '#c0392b', shut: '#4a4d52', locked: '#8e2fb0' };
+const DOOR = { door: '#e8842c', open: '#f4f2ec', outside: '#c0392b', shut: '#4a4d52', locked: '#8e2fb0', release: '#2f8f5b' };
 const pitMarks = (R, Tx) => PITS.map(([r, a, b]) => R([a, ROADS[r] - 0.65, b, ROADS[r] + 0.65], 'fill="#5b6d7d" fill-opacity="0.55" stroke="#35485a" stroke-dasharray="4 3"')).join('') + Tx(530.2, ROADS[0] + 0.2, 'open pit, 1.7 m down', 9.5, 'fill="#fff"');
 const rails = (L, z, a, b) => [-0.72, 0.72].map((o) => L(a, z + o, b, z + o, 'stroke="#6b625a" stroke-width="1.6"')).join('');
 
@@ -243,8 +259,8 @@ function sitePanel(ox, oy, V, k) {
   s += R(SHED, 'fill="#c9b5a6" stroke="#2b2d31" stroke-width="3"') + R(RANGE, 'fill="#dac9bd" stroke="#2b2d31" stroke-width="2"') + R(WING, 'fill="#eec9a0" stroke="#2b2d31" stroke-width="2"');
   for (const z of ROADS) s += L(522, z - 2.5, 522, z + 2.5, 'stroke="#fff" stroke-width="5"');
   s += Tx(541, 145, 'engine shed', 14, 'font-weight="700"') + Tx(541, 147.6, '38 × 19 m hall, 11 m high', 10.5) + Tx(541, 132.2, 'workshops, offices over, stores', 10.5) + Tx(561, 122.6, 'locked', 10) + Tx(561, 124.4, 'parts store', 10);
-  s += Tx(511, 157.2, 'switches: the line splits,', 9.5, 'fill="#444"') + Tx(511, 159, 'engines drive straight in', 9.5, 'fill="#444"');
-  for (const w of [...WAGONS, ...STOCK]) s += R(w.rect, `fill="${w.open ? '#e0b48c' : w.name.startsWith('wagon') ? '#8c4a3c' : '#7f858c'}" stroke="#2b2d31"`) + (w.rect[2] - w.rect[0] > 5 ? Tx((w.rect[0] + w.rect[2]) / 2, (w.rect[1] + w.rect[3]) / 2 + 0.5, w.open ? `${w.name}, walk in` : w.name, 8.5, `fill="${w.open ? '#222' : '#fff'}"`) : '');
+  s += Tx(484, 154.4, 'switches: the line splits,', 9.5, 'fill="#444"') + Tx(484, 156.2, 'engines drive straight in', 9.5, 'fill="#444"');
+  for (const w of [...WAGONS, COAL, ...STOCK]) s += R(w.rect, `fill="${w.open ? '#e0b48c' : w.name.startsWith('wagon') ? '#8c4a3c' : '#7f858c'}" stroke="#2b2d31"`) + (w.rect[2] - w.rect[0] > 5 ? Tx((w.rect[0] + w.rect[2]) / 2, (w.rect[1] + w.rect[3]) / 2 + 0.5, w.open ? `${w.name}, walk in` : w.name, 8.5, `fill="${w.open ? '#222' : '#fff'}"`) : '');
   s += R(TIMBER.rect, 'fill="#8a6b3d" fill-opacity="0.18" stroke="#8a6b3d" stroke-width="2" stroke-dasharray="7 4"') + Tx(529, 111.5, 'timber shed: a roof on posts over the stacked sleepers', 9, 'fill="#6b4e22"');
   for (const t of YARD) s += R(t.rect, `fill="${t.tall ? '#7f858c' : '#c3c8cd'}" stroke="#2b2d31"`) + (t.name.startsWith('(') ? '' : Tx((t.rect[0] + t.rect[2]) / 2, (t.rect[1] + t.rect[3]) / 2 + 0.5, t.name, 8.5, `fill="${t.tall ? '#fff' : '#222'}"`, t.rect[3] - t.rect[1] > t.rect[2] - t.rect[0]));
   s += R(TOWER, 'fill="#7a4a8c" fill-opacity="0.18" stroke="#7a4a8c" stroke-width="2"') + Tx(484, 142.6, 'coaling tower, 22 m', 11, 'font-weight="700" fill="#6b3f7d"') + Tx(484, 145, 'the landmark: line and road', 9.5, 'fill="#6b3f7d"') + Tx(484, 147, 'pass under it', 9.5, 'fill="#6b3f7d"');
@@ -273,7 +289,7 @@ if (import.meta.filename === process.argv[1]) {
   const say = (n, { median, over, long }) => `${n}: median ${median.toFixed(0)} m, ${over}% over 25 m, longest ${long[0].toFixed(0)} m`;
   const hallRoom = FLOORS[0].rooms[0];
   const inHall = sight(SHED, hallRoom.things.filter((t) => t.tall).map((t) => t.rect));
-  const solid = [...WAGONS, ...STOCK, ...YARD.filter((t) => t.tall), { rect: SHED, high: 11 }, { rect: RANGE, high: 5 }, { rect: WING, high: 5 }];
+  const solid = [...WAGONS, COAL, ...STOCK, ...YARD.filter((t) => t.tall), { rect: SHED, high: 11 }, { rect: RANGE, high: 5 }, { rect: WING, high: 5 }];
   const inYard = sight([496, 104, 566, 164], solid.map((t) => t.rect));
   const rim = Object.entries(RIM).map(([side, pts]) => [side, overlooked(pts, [...solid, TIMBER])]);
   const M = 50, K = 17.5, VF = [518, 115.6, 569, 158], VS = [466, 84, 592, 192], KS = 8.6;
@@ -284,7 +300,7 @@ if (import.meta.filename === process.argv[1]) {
   const signal = signalPanel(M + wF + 50, top + hS + 70, 30);
   const width = 2 * M + wF + 50 + wS, height = top + Math.max(2 * hF + 50, hS) + 40;
   const legend = `<text x="${M}" y="34" font-size="20" font-weight="700">Harbor rail depot, plan for review. North up, true to scale.</text>
-<text x="${M}" y="58" font-size="13" fill="#444">Dark gray blocks a standing eye, light gray is waist high. Red outside door, orange inside door, purple locked, blue window, blue-gray pits below the floor, brown text loot. Red numbers break the room rule (${RULE.narrowest} m, ${RULE.area} m², ${RULE.walkable}% walkable).</text>
+<text x="${M}" y="58" font-size="13" fill="#444">Dark gray blocks a standing eye, light gray is waist high. Red outside door, orange inside door, purple locked, green opened from inside, blue window, blue-gray pits below the floor, brown text loot. Red numbers break the room rule (${RULE.narrowest} m, ${RULE.area} m², ${RULE.walkable}% walkable).</text>
 <text x="${M}" y="78" font-size="13" fill="#444">Sightlines on the plan. ${say('Engine hall', inHall)}. ${say('Yard', inYard)}. The most of the open yard one spot on the rim sees: ${rim.map(([n, a]) => `${n} ${Math.max(...a)}%`).join(', ')}.</text>`;
   const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="Helvetica" fill="#222"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6fb2"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>${legend}${g.svg}${u.svg}${site}${signal}</svg>`;
   const { chromium } = await import('playwright');
@@ -302,7 +318,7 @@ if (import.meta.filename === process.argv[1]) {
   const hit = (a, b) => a[0] < b[2] - 0.01 && b[0] < a[2] - 0.01 && a[1] < b[3] - 0.01 && b[1] < a[3] - 0.01;
   const check = (name, list) => list.forEach((a, i) => list.slice(i + 1).forEach((b) => hit(a.rect, b.rect) && console.log(`overlap (${name}): ${a.name} ${a.rect} / ${b.name} ${b.rect}`)));
   for (const f of FLOORS) for (const r of f.rooms) check(r.name || r.why, r.things);
-  check('yard', [...WAGONS, ...STOCK, ...YARD, { name: 'shed', rect: SHED }, { name: 'range', rect: RANGE }, { name: 'wing', rect: WING }]);
+  check('yard', [...WAGONS, COAL, ...STOCK, ...YARD, { name: 'shed', rect: SHED }, { name: 'range', rect: RANGE }, { name: 'wing', rect: WING }]);
   const breaks = [...g.breaks, ...u.breaks];
   console.log(breaks.length ? `rule breaks:\n  ${breaks.join('\n  ')}` : 'no rule breaks');
 }

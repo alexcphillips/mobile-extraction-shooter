@@ -45502,7 +45502,6 @@
           "color": "#8f5f4c",
           "openings": [
             { "along": -17.9, "width": 3, "bottom": 0, "top": 3.4 },
-            { "along": 5.6, "width": 1.4, "bottom": 0, "top": 2.3 },
             { "along": 10.7, "width": 1.4, "bottom": 0, "top": 2.3 },
             { "along": 18.1, "width": 1.2, "bottom": 0, "top": 2.1 },
             { "along": -5.4, "width": 3, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
@@ -45697,26 +45696,24 @@
         {
           "id": "rail-door-4",
           "type": "door",
-          "pos": [549.5, 0, 127],
-          "size": [1.36, 2.28],
-          "color": "#4f565b"
-        },
-        {
-          "id": "rail-door-5",
-          "type": "door",
           "pos": [556.5, 0, 136],
           "size": [1.36, 2.08],
           "color": "#5b6a5c"
         },
         {
-          "id": "rail-door-6",
+          "id": "rail-stores-yard-door",
           "type": "door",
           "pos": [554.6, 0, 127],
           "size": [1.36, 2.28],
+          "name": "Yard door",
+          "lamp": {
+            "pos": [0, 2.52, 0],
+            "size": [0.3, 0.12, 0.34]
+          },
           "color": "#4f565b"
         },
         {
-          "id": "rail-door-7",
+          "id": "rail-door-6",
           "type": "door",
           "pos": [562, 0, 127],
           "size": [1.16, 2.08],
@@ -45726,14 +45723,14 @@
           "color": "#4f565b"
         },
         {
-          "id": "rail-door-8",
+          "id": "rail-door-7",
           "type": "door",
           "pos": [540.8, 5, 136],
           "size": [1.16, 2.08],
           "color": "#5b6a5c"
         },
         {
-          "id": "rail-door-9",
+          "id": "rail-door-8",
           "type": "door",
           "pos": [548.4, 5, 136],
           "size": [1.16, 2.08],
@@ -46634,15 +46631,36 @@
         },
         {
           "type": "prefab",
+          "prefab": "steel-stock-rack",
+          "pos": [553.45, 0, 146.5],
+          "id": "rail-1-engine-hall-1-in-13",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "bin-shelving",
+          "pos": [552.7, 0, 137.55],
+          "id": "rail-1-engine-hall-1-in-14",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "bin-shelving",
+          "pos": [553.3, 0, 137.55],
+          "id": "rail-1-engine-hall-1-in-15",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
           "prefab": "fab-table",
           "pos": [534.2, 0, 139.5],
-          "id": "rail-1-engine-hall-1-in-13"
+          "id": "rail-1-engine-hall-1-in-16"
         },
         {
           "type": "prefab",
           "prefab": "workbench",
           "pos": [533.8, 0, 136.51],
-          "id": "rail-1-engine-hall-1-in-14"
+          "id": "rail-1-engine-hall-1-in-17"
         },
         {
           "type": "prefab",
@@ -46773,100 +46791,112 @@
         },
         {
           "type": "prefab",
-          "prefab": "metal-shelving",
-          "pos": [556.83, 0, 127.4],
-          "id": "rail-1-stores-6-in-2"
+          "prefab": "door-release-post",
+          "pos": [557.9, 0, 133.95],
+          "id": "rail-1-stores-6-in-2",
+          "yaw": 180,
+          "switch": {
+            "name": "Yard door",
+            "useTime": 2,
+            "rows": [{ "opens": "rail-stores-yard-door", "openNoise": "gate-release" }]
+          }
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [558.08, 0, 127.4],
+          "pos": [556.83, 0, 127.4],
           "id": "rail-1-stores-6-in-3"
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [559.33, 0, 127.4],
+          "pos": [558.08, 0, 127.4],
           "id": "rail-1-stores-6-in-4"
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [560.23, 0, 129.85],
+          "pos": [559.33, 0, 127.4],
           "id": "rail-1-stores-6-in-5"
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [561.48, 0, 129.85],
+          "pos": [560.23, 0, 129.85],
           "id": "rail-1-stores-6-in-6"
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [562.73, 0, 129.85],
+          "pos": [561.48, 0, 129.85],
           "id": "rail-1-stores-6-in-7"
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [563.98, 0, 129.85],
+          "pos": [562.73, 0, 129.85],
           "id": "rail-1-stores-6-in-8"
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [560.23, 0, 132.05],
-          "id": "rail-1-stores-6-in-9",
-          "yaw": 180
+          "pos": [563.98, 0, 129.85],
+          "id": "rail-1-stores-6-in-9"
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [561.48, 0, 132.05],
+          "pos": [560.23, 0, 132.05],
           "id": "rail-1-stores-6-in-10",
           "yaw": 180
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [562.73, 0, 132.05],
+          "pos": [561.48, 0, 132.05],
           "id": "rail-1-stores-6-in-11",
           "yaw": 180
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [563.98, 0, 132.05],
+          "pos": [562.73, 0, 132.05],
           "id": "rail-1-stores-6-in-12",
           "yaw": 180
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [560.23, 0, 134.25],
+          "pos": [563.98, 0, 132.05],
           "id": "rail-1-stores-6-in-13",
           "yaw": 180
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [561.48, 0, 134.25],
+          "pos": [560.23, 0, 134.25],
           "id": "rail-1-stores-6-in-14",
           "yaw": 180
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [562.73, 0, 134.25],
+          "pos": [561.48, 0, 134.25],
           "id": "rail-1-stores-6-in-15",
           "yaw": 180
         },
         {
           "type": "prefab",
           "prefab": "metal-shelving",
-          "pos": [563.98, 0, 134.25],
+          "pos": [562.73, 0, 134.25],
           "id": "rail-1-stores-6-in-16",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-shelving",
+          "pos": [563.98, 0, 134.25],
+          "id": "rail-1-stores-6-in-17",
           "yaw": 180
         },
         {
@@ -47054,21 +47084,13 @@
         {
           "id": "rail-ext-base-2",
           "type": "box",
-          "pos": [538.15, 0, 126.87],
-          "size": [21.3, 0.6, 0.06],
+          "pos": [540.7, 0, 126.87],
+          "size": [26.4, 0.6, 0.06],
           "color": "#b5ab97",
           "collide": false
         },
         {
           "id": "rail-ext-base-3",
-          "type": "box",
-          "pos": [552.05, 0, 126.87],
-          "size": [3.7, 0.6, 0.06],
-          "color": "#b5ab97",
-          "collide": false
-        },
-        {
-          "id": "rail-ext-base-4",
           "type": "box",
           "pos": [555.6, 0, 126.87],
           "size": [0.6, 0.6, 0.06],
@@ -47076,7 +47098,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-5",
+          "id": "rail-ext-trim-4",
           "type": "box",
           "pos": [524.41, 0, 126.865],
           "size": [0.18, 3.4, 0.07],
@@ -47084,7 +47106,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-6",
+          "id": "rail-ext-trim-5",
           "type": "box",
           "pos": [527.59, 0, 126.865],
           "size": [0.18, 3.4, 0.07],
@@ -47092,7 +47114,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-7",
+          "id": "rail-ext-trim-6",
           "type": "box",
           "pos": [526, 3.4, 126.865],
           "size": [3.36, 0.18, 0.07],
@@ -47100,31 +47122,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-8",
-          "type": "box",
-          "pos": [548.71, 0, 126.865],
-          "size": [0.18, 2.3, 0.07],
-          "color": "#b5ab97",
-          "collide": false
-        },
-        {
-          "id": "rail-ext-trim-9",
-          "type": "box",
-          "pos": [550.29, 0, 126.865],
-          "size": [0.18, 2.3, 0.07],
-          "color": "#b5ab97",
-          "collide": false
-        },
-        {
-          "id": "rail-ext-trim-10",
-          "type": "box",
-          "pos": [549.5, 2.3, 126.865],
-          "size": [1.76, 0.18, 0.07],
-          "color": "#b5ab97",
-          "collide": false
-        },
-        {
-          "id": "rail-ext-trim-11",
+          "id": "rail-ext-trim-7",
           "type": "box",
           "pos": [553.81, 0, 126.865],
           "size": [0.18, 2.3, 0.07],
@@ -47132,7 +47130,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-12",
+          "id": "rail-ext-trim-8",
           "type": "box",
           "pos": [555.39, 0, 126.865],
           "size": [0.18, 2.3, 0.07],
@@ -47140,7 +47138,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-13",
+          "id": "rail-ext-trim-9",
           "type": "box",
           "pos": [554.6, 2.3, 126.865],
           "size": [1.76, 0.18, 0.07],
@@ -47148,7 +47146,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-14",
+          "id": "rail-ext-trim-10",
           "type": "box",
           "pos": [536.91, 0.9, 126.865],
           "size": [0.18, 1.6, 0.07],
@@ -47156,7 +47154,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-15",
+          "id": "rail-ext-trim-11",
           "type": "box",
           "pos": [540.09, 0.9, 126.865],
           "size": [0.18, 1.6, 0.07],
@@ -47164,7 +47162,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-16",
+          "id": "rail-ext-trim-12",
           "type": "box",
           "pos": [538.5, 2.5, 126.865],
           "size": [3.36, 0.18, 0.07],
@@ -47172,7 +47170,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-17",
+          "id": "rail-ext-sill-13",
           "type": "box",
           "pos": [538.5, 0.8, 126.845],
           "size": [3.36, 0.1, 0.11],
@@ -47180,7 +47178,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-18",
+          "id": "rail-ext-bar-14",
           "type": "box",
           "pos": [538.5, 1.68, 126.89],
           "size": [3, 0.05, 0.02],
@@ -47188,15 +47186,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-canopy-19",
-          "type": "box",
-          "pos": [549.5, 2.6, 126.4],
-          "size": [2, 0.1, 1],
-          "color": "#3f4a4c",
-          "collide": false
-        },
-        {
-          "id": "rail-ext-canopy-20",
+          "id": "rail-ext-canopy-15",
           "type": "box",
           "pos": [554.6, 2.6, 126.4],
           "size": [2, 0.1, 1],
@@ -47204,7 +47194,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-21",
+          "id": "rail-ext-band-16",
           "type": "box",
           "pos": [538.9, 4.65, 126.84],
           "size": [34, 0.35, 0.12],
@@ -47212,7 +47202,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-22",
+          "id": "rail-ext-base-17",
           "type": "box",
           "pos": [563.1, 0, 136.13],
           "size": [6, 0.6, 0.06],
@@ -47220,7 +47210,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-23",
+          "id": "rail-ext-band-18",
           "type": "box",
           "pos": [563.1, 4.65, 136.16],
           "size": [6, 0.35, 0.12],
@@ -47228,7 +47218,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-24",
+          "id": "rail-ext-base-19",
           "type": "box",
           "pos": [540.9, 0, 155.13],
           "size": [38, 0.6, 0.06],
@@ -47236,7 +47226,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-rib-25",
+          "id": "rail-ext-rib-20",
           "type": "box",
           "pos": [525.7, 0.6, 155.18],
           "size": [0.6, 4.4, 0.16],
@@ -47244,7 +47234,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-rib-26",
+          "id": "rail-ext-rib-21",
           "type": "box",
           "pos": [533.3, 0.6, 155.18],
           "size": [0.6, 4.4, 0.16],
@@ -47252,7 +47242,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-rib-27",
+          "id": "rail-ext-rib-22",
           "type": "box",
           "pos": [540.9, 0.6, 155.18],
           "size": [0.6, 4.4, 0.16],
@@ -47260,7 +47250,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-rib-28",
+          "id": "rail-ext-rib-23",
           "type": "box",
           "pos": [548.5, 0.6, 155.18],
           "size": [0.6, 4.4, 0.16],
@@ -47268,7 +47258,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-rib-29",
+          "id": "rail-ext-rib-24",
           "type": "box",
           "pos": [556.1, 0.6, 155.18],
           "size": [0.6, 4.4, 0.16],
@@ -47276,7 +47266,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-30",
+          "id": "rail-ext-base-25",
           "type": "box",
           "pos": [560.9, 0, 117.87],
           "size": [10, 0.6, 0.06],
@@ -47284,7 +47274,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-31",
+          "id": "rail-ext-band-26",
           "type": "box",
           "pos": [560.9, 4.65, 117.84],
           "size": [10, 0.35, 0.12],
@@ -47292,7 +47282,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-32",
+          "id": "rail-ext-trim-27",
           "type": "box",
           "pos": [523.51, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47300,7 +47290,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-33",
+          "id": "rail-ext-trim-28",
           "type": "box",
           "pos": [528.09, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47308,7 +47298,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-34",
+          "id": "rail-ext-trim-29",
           "type": "box",
           "pos": [525.8, 9, 155.135],
           "size": [4.76, 0.18, 0.07],
@@ -47316,7 +47306,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-35",
+          "id": "rail-ext-sill-30",
           "type": "box",
           "pos": [525.8, 6.7, 155.155],
           "size": [4.76, 0.1, 0.11],
@@ -47324,7 +47314,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-36",
+          "id": "rail-ext-trim-31",
           "type": "box",
           "pos": [531.11, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47332,7 +47322,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-37",
+          "id": "rail-ext-trim-32",
           "type": "box",
           "pos": [535.69, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47340,7 +47330,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-38",
+          "id": "rail-ext-trim-33",
           "type": "box",
           "pos": [533.4, 9, 155.135],
           "size": [4.76, 0.18, 0.07],
@@ -47348,7 +47338,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-39",
+          "id": "rail-ext-sill-34",
           "type": "box",
           "pos": [533.4, 6.7, 155.155],
           "size": [4.76, 0.1, 0.11],
@@ -47356,7 +47346,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-40",
+          "id": "rail-ext-trim-35",
           "type": "box",
           "pos": [538.71, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47364,7 +47354,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-41",
+          "id": "rail-ext-trim-36",
           "type": "box",
           "pos": [543.29, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47372,7 +47362,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-42",
+          "id": "rail-ext-trim-37",
           "type": "box",
           "pos": [541, 9, 155.135],
           "size": [4.76, 0.18, 0.07],
@@ -47380,7 +47370,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-43",
+          "id": "rail-ext-sill-38",
           "type": "box",
           "pos": [541, 6.7, 155.155],
           "size": [4.76, 0.1, 0.11],
@@ -47388,7 +47378,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-44",
+          "id": "rail-ext-trim-39",
           "type": "box",
           "pos": [546.31, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47396,7 +47386,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-45",
+          "id": "rail-ext-trim-40",
           "type": "box",
           "pos": [550.89, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47404,7 +47394,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-46",
+          "id": "rail-ext-trim-41",
           "type": "box",
           "pos": [548.6, 9, 155.135],
           "size": [4.76, 0.18, 0.07],
@@ -47412,7 +47402,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-47",
+          "id": "rail-ext-sill-42",
           "type": "box",
           "pos": [548.6, 6.7, 155.155],
           "size": [4.76, 0.1, 0.11],
@@ -47420,7 +47410,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-48",
+          "id": "rail-ext-trim-43",
           "type": "box",
           "pos": [553.91, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47428,7 +47418,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-49",
+          "id": "rail-ext-trim-44",
           "type": "box",
           "pos": [558.49, 6.8, 155.135],
           "size": [0.18, 2.2, 0.07],
@@ -47436,7 +47426,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-50",
+          "id": "rail-ext-trim-45",
           "type": "box",
           "pos": [556.2, 9, 155.135],
           "size": [4.76, 0.18, 0.07],
@@ -47444,7 +47434,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-51",
+          "id": "rail-ext-sill-46",
           "type": "box",
           "pos": [556.2, 6.7, 155.155],
           "size": [4.76, 0.1, 0.11],
@@ -47452,7 +47442,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-52",
+          "id": "rail-ext-bar-47",
           "type": "box",
           "pos": [525.8, 7.88, 155.11],
           "size": [4.4, 0.05, 0.02],
@@ -47460,7 +47450,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-53",
+          "id": "rail-ext-bar-48",
           "type": "box",
           "pos": [533.4, 7.88, 155.11],
           "size": [4.4, 0.05, 0.02],
@@ -47468,7 +47458,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-54",
+          "id": "rail-ext-bar-49",
           "type": "box",
           "pos": [541, 7.88, 155.11],
           "size": [4.4, 0.05, 0.02],
@@ -47476,7 +47466,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-55",
+          "id": "rail-ext-bar-50",
           "type": "box",
           "pos": [548.6, 7.88, 155.11],
           "size": [4.4, 0.05, 0.02],
@@ -47484,7 +47474,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-56",
+          "id": "rail-ext-bar-51",
           "type": "box",
           "pos": [556.2, 7.88, 155.11],
           "size": [4.4, 0.05, 0.02],
@@ -47492,7 +47482,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-57",
+          "id": "rail-ext-band-52",
           "type": "box",
           "pos": [540.9, 10.55, 155.2],
           "size": [38, 0.45, 0.2],
@@ -47500,7 +47490,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-58",
+          "id": "rail-ext-trim-53",
           "type": "box",
           "pos": [547.91, 5.9, 126.865],
           "size": [0.18, 1.6, 0.07],
@@ -47508,7 +47498,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-59",
+          "id": "rail-ext-trim-54",
           "type": "box",
           "pos": [552.09, 5.9, 126.865],
           "size": [0.18, 1.6, 0.07],
@@ -47516,7 +47506,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-60",
+          "id": "rail-ext-trim-55",
           "type": "box",
           "pos": [550, 7.5, 126.865],
           "size": [4.36, 0.18, 0.07],
@@ -47524,7 +47514,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-61",
+          "id": "rail-ext-sill-56",
           "type": "box",
           "pos": [550, 5.8, 126.845],
           "size": [4.36, 0.1, 0.11],
@@ -47532,7 +47522,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-62",
+          "id": "rail-ext-bar-57",
           "type": "box",
           "pos": [550, 6.68, 126.89],
           "size": [4, 0.05, 0.02],
@@ -47540,7 +47530,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-63",
+          "id": "rail-ext-base-58",
           "type": "box",
           "pos": [521.87, 0, 133.8],
           "size": [0.06, 0.6, 13.4],
@@ -47548,7 +47538,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-64",
+          "id": "rail-ext-base-59",
           "type": "box",
           "pos": [521.87, 0, 146.5],
           "size": [0.06, 0.6, 2],
@@ -47556,7 +47546,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-65",
+          "id": "rail-ext-base-60",
           "type": "box",
           "pos": [521.87, 0, 153.8],
           "size": [0.06, 0.6, 2.6],
@@ -47564,7 +47554,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-66",
+          "id": "rail-ext-trim-61",
           "type": "box",
           "pos": [521.865, 0, 140.41],
           "size": [0.07, 4.8, 0.18],
@@ -47572,7 +47562,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-67",
+          "id": "rail-ext-trim-62",
           "type": "box",
           "pos": [521.865, 0, 145.59],
           "size": [0.07, 4.8, 0.18],
@@ -47580,7 +47570,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-68",
+          "id": "rail-ext-trim-63",
           "type": "box",
           "pos": [521.865, 4.8, 143],
           "size": [0.07, 0.18, 5.36],
@@ -47588,7 +47578,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-69",
+          "id": "rail-ext-trim-64",
           "type": "box",
           "pos": [521.865, 0, 147.41],
           "size": [0.07, 4.8, 0.18],
@@ -47596,7 +47586,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-70",
+          "id": "rail-ext-trim-65",
           "type": "box",
           "pos": [521.865, 0, 152.59],
           "size": [0.07, 4.8, 0.18],
@@ -47604,7 +47594,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-71",
+          "id": "rail-ext-trim-66",
           "type": "box",
           "pos": [521.865, 4.8, 150],
           "size": [0.07, 0.18, 5.36],
@@ -47612,7 +47602,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-72",
+          "id": "rail-ext-band-67",
           "type": "box",
           "pos": [521.84, 4.65, 141.1],
           "size": [0.12, 0.35, 28],
@@ -47620,7 +47610,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-73",
+          "id": "rail-ext-base-68",
           "type": "box",
           "pos": [560.13, 0, 140.95],
           "size": [0.06, 0.6, 9.7],
@@ -47628,7 +47618,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-74",
+          "id": "rail-ext-base-69",
           "type": "box",
           "pos": [560.13, 0, 151.15],
           "size": [0.06, 0.6, 7.9],
@@ -47636,7 +47626,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-75",
+          "id": "rail-ext-trim-70",
           "type": "box",
           "pos": [560.135, 0, 145.71],
           "size": [0.07, 2.3, 0.18],
@@ -47644,7 +47634,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-76",
+          "id": "rail-ext-trim-71",
           "type": "box",
           "pos": [560.135, 0, 147.29],
           "size": [0.07, 2.3, 0.18],
@@ -47652,7 +47642,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-77",
+          "id": "rail-ext-trim-72",
           "type": "box",
           "pos": [560.135, 2.3, 146.5],
           "size": [0.07, 0.18, 1.76],
@@ -47660,7 +47650,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-canopy-78",
+          "id": "rail-ext-canopy-73",
           "type": "box",
           "pos": [560.6, 2.6, 146.5],
           "size": [1, 0.1, 2],
@@ -47668,7 +47658,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-rib-79",
+          "id": "rail-ext-rib-74",
           "type": "box",
           "pos": [560.18, 0.6, 139.267],
           "size": [0.16, 4.398, 0.6],
@@ -47676,7 +47666,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-rib-80",
+          "id": "rail-ext-rib-75",
           "type": "box",
           "pos": [560.18, 2.5, 145.6],
           "size": [0.16, 2.498, 0.6],
@@ -47684,7 +47674,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-rib-81",
+          "id": "rail-ext-rib-76",
           "type": "box",
           "pos": [560.18, 0.6, 151.933],
           "size": [0.16, 4.398, 0.6],
@@ -47692,7 +47682,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-82",
+          "id": "rail-ext-band-77",
           "type": "box",
           "pos": [560.16, 4.65, 145.6],
           "size": [0.12, 0.35, 19],
@@ -47700,7 +47690,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-83",
+          "id": "rail-ext-base-78",
           "type": "box",
           "pos": [566.13, 0, 127.1],
           "size": [0.06, 0.6, 18],
@@ -47708,7 +47698,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-84",
+          "id": "rail-ext-band-79",
           "type": "box",
           "pos": [566.16, 4.65, 127.1],
           "size": [0.12, 0.35, 18],
@@ -47716,7 +47706,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-base-85",
+          "id": "rail-ext-base-80",
           "type": "box",
           "pos": [555.87, 0, 122.599],
           "size": [0.06, 0.6, 8.998],
@@ -47724,7 +47714,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-86",
+          "id": "rail-ext-band-81",
           "type": "box",
           "pos": [555.84, 4.65, 122.599],
           "size": [0.12, 0.35, 8.998],
@@ -47732,7 +47722,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-87",
+          "id": "rail-ext-trim-82",
           "type": "box",
           "pos": [521.865, 6.8, 140.91],
           "size": [0.07, 2.2, 0.18],
@@ -47740,7 +47730,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-88",
+          "id": "rail-ext-trim-83",
           "type": "box",
           "pos": [521.865, 6.8, 145.09],
           "size": [0.07, 2.2, 0.18],
@@ -47748,7 +47738,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-89",
+          "id": "rail-ext-trim-84",
           "type": "box",
           "pos": [521.865, 9, 143],
           "size": [0.07, 0.18, 4.36],
@@ -47756,7 +47746,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-90",
+          "id": "rail-ext-sill-85",
           "type": "box",
           "pos": [521.845, 6.7, 143],
           "size": [0.11, 0.1, 4.36],
@@ -47764,7 +47754,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-91",
+          "id": "rail-ext-trim-86",
           "type": "box",
           "pos": [521.865, 6.8, 147.91],
           "size": [0.07, 2.2, 0.18],
@@ -47772,7 +47762,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-92",
+          "id": "rail-ext-trim-87",
           "type": "box",
           "pos": [521.865, 6.8, 152.09],
           "size": [0.07, 2.2, 0.18],
@@ -47780,7 +47770,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-93",
+          "id": "rail-ext-trim-88",
           "type": "box",
           "pos": [521.865, 9, 150],
           "size": [0.07, 0.18, 4.36],
@@ -47788,7 +47778,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-94",
+          "id": "rail-ext-sill-89",
           "type": "box",
           "pos": [521.845, 6.7, 150],
           "size": [0.11, 0.1, 4.36],
@@ -47796,7 +47786,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-95",
+          "id": "rail-ext-bar-90",
           "type": "box",
           "pos": [521.885, 6.8, 141.667],
           "size": [0.03, 2.2, 0.05],
@@ -47804,7 +47794,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-96",
+          "id": "rail-ext-bar-91",
           "type": "box",
           "pos": [521.885, 6.8, 142.333],
           "size": [0.03, 2.2, 0.05],
@@ -47812,7 +47802,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-97",
+          "id": "rail-ext-bar-92",
           "type": "box",
           "pos": [521.885, 6.8, 143],
           "size": [0.03, 2.2, 0.05],
@@ -47820,7 +47810,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-98",
+          "id": "rail-ext-bar-93",
           "type": "box",
           "pos": [521.885, 6.8, 143.667],
           "size": [0.03, 2.2, 0.05],
@@ -47828,7 +47818,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-99",
+          "id": "rail-ext-bar-94",
           "type": "box",
           "pos": [521.885, 6.8, 144.333],
           "size": [0.03, 2.2, 0.05],
@@ -47836,7 +47826,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-100",
+          "id": "rail-ext-bar-95",
           "type": "box",
           "pos": [521.89, 7.88, 143],
           "size": [0.02, 0.05, 4],
@@ -47844,7 +47834,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-101",
+          "id": "rail-ext-bar-96",
           "type": "box",
           "pos": [521.885, 6.8, 148.667],
           "size": [0.03, 2.2, 0.05],
@@ -47852,7 +47842,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-102",
+          "id": "rail-ext-bar-97",
           "type": "box",
           "pos": [521.885, 6.8, 149.333],
           "size": [0.03, 2.2, 0.05],
@@ -47860,7 +47850,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-103",
+          "id": "rail-ext-bar-98",
           "type": "box",
           "pos": [521.885, 6.8, 150],
           "size": [0.03, 2.2, 0.05],
@@ -47868,7 +47858,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-104",
+          "id": "rail-ext-bar-99",
           "type": "box",
           "pos": [521.885, 6.8, 150.667],
           "size": [0.03, 2.2, 0.05],
@@ -47876,7 +47866,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-105",
+          "id": "rail-ext-bar-100",
           "type": "box",
           "pos": [521.885, 6.8, 151.333],
           "size": [0.03, 2.2, 0.05],
@@ -47884,7 +47874,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-106",
+          "id": "rail-ext-bar-101",
           "type": "box",
           "pos": [521.89, 7.88, 150],
           "size": [0.02, 0.05, 4],
@@ -47892,7 +47882,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-107",
+          "id": "rail-ext-band-102",
           "type": "box",
           "pos": [521.8, 10.55, 145.6],
           "size": [0.2, 0.45, 19],
@@ -47900,7 +47890,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-108",
+          "id": "rail-ext-trim-103",
           "type": "box",
           "pos": [560.135, 6.8, 139.91],
           "size": [0.07, 2.2, 0.18],
@@ -47908,7 +47898,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-109",
+          "id": "rail-ext-trim-104",
           "type": "box",
           "pos": [560.135, 6.8, 144.09],
           "size": [0.07, 2.2, 0.18],
@@ -47916,7 +47906,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-110",
+          "id": "rail-ext-trim-105",
           "type": "box",
           "pos": [560.135, 9, 142],
           "size": [0.07, 0.18, 4.36],
@@ -47924,7 +47914,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-111",
+          "id": "rail-ext-sill-106",
           "type": "box",
           "pos": [560.155, 6.7, 142],
           "size": [0.11, 0.1, 4.36],
@@ -47932,7 +47922,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-112",
+          "id": "rail-ext-trim-107",
           "type": "box",
           "pos": [560.135, 6.8, 146.91],
           "size": [0.07, 2.2, 0.18],
@@ -47940,7 +47930,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-113",
+          "id": "rail-ext-trim-108",
           "type": "box",
           "pos": [560.135, 6.8, 151.09],
           "size": [0.07, 2.2, 0.18],
@@ -47948,7 +47938,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-trim-114",
+          "id": "rail-ext-trim-109",
           "type": "box",
           "pos": [560.135, 9, 149],
           "size": [0.07, 0.18, 4.36],
@@ -47956,7 +47946,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-sill-115",
+          "id": "rail-ext-sill-110",
           "type": "box",
           "pos": [560.155, 6.7, 149],
           "size": [0.11, 0.1, 4.36],
@@ -47964,7 +47954,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-116",
+          "id": "rail-ext-bar-111",
           "type": "box",
           "pos": [560.115, 6.8, 140.667],
           "size": [0.03, 2.2, 0.05],
@@ -47972,7 +47962,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-117",
+          "id": "rail-ext-bar-112",
           "type": "box",
           "pos": [560.115, 6.8, 141.333],
           "size": [0.03, 2.2, 0.05],
@@ -47980,7 +47970,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-118",
+          "id": "rail-ext-bar-113",
           "type": "box",
           "pos": [560.115, 6.8, 142],
           "size": [0.03, 2.2, 0.05],
@@ -47988,7 +47978,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-119",
+          "id": "rail-ext-bar-114",
           "type": "box",
           "pos": [560.115, 6.8, 142.667],
           "size": [0.03, 2.2, 0.05],
@@ -47996,7 +47986,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-120",
+          "id": "rail-ext-bar-115",
           "type": "box",
           "pos": [560.115, 6.8, 143.333],
           "size": [0.03, 2.2, 0.05],
@@ -48004,7 +47994,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-121",
+          "id": "rail-ext-bar-116",
           "type": "box",
           "pos": [560.11, 7.88, 142],
           "size": [0.02, 0.05, 4],
@@ -48012,7 +48002,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-122",
+          "id": "rail-ext-bar-117",
           "type": "box",
           "pos": [560.115, 6.8, 147.667],
           "size": [0.03, 2.2, 0.05],
@@ -48020,7 +48010,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-123",
+          "id": "rail-ext-bar-118",
           "type": "box",
           "pos": [560.115, 6.8, 148.333],
           "size": [0.03, 2.2, 0.05],
@@ -48028,7 +48018,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-124",
+          "id": "rail-ext-bar-119",
           "type": "box",
           "pos": [560.115, 6.8, 149],
           "size": [0.03, 2.2, 0.05],
@@ -48036,7 +48026,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-125",
+          "id": "rail-ext-bar-120",
           "type": "box",
           "pos": [560.115, 6.8, 149.667],
           "size": [0.03, 2.2, 0.05],
@@ -48044,7 +48034,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-126",
+          "id": "rail-ext-bar-121",
           "type": "box",
           "pos": [560.115, 6.8, 150.333],
           "size": [0.03, 2.2, 0.05],
@@ -48052,7 +48042,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-bar-127",
+          "id": "rail-ext-bar-122",
           "type": "box",
           "pos": [560.11, 7.88, 149],
           "size": [0.02, 0.05, 4],
@@ -48060,7 +48050,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-band-128",
+          "id": "rail-ext-band-123",
           "type": "box",
           "pos": [560.2, 10.55, 145.6],
           "size": [0.2, 0.45, 19],
@@ -48068,7 +48058,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-corner-129",
+          "id": "rail-ext-corner-124",
           "type": "box",
           "pos": [521.98, 0.6, 155.02],
           "size": [0.22, 9.95, 0.22],
@@ -48076,7 +48066,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-corner-130",
+          "id": "rail-ext-corner-125",
           "type": "box",
           "pos": [560.02, 0.6, 155.02],
           "size": [0.22, 9.95, 0.22],
@@ -48084,7 +48074,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-131",
+          "id": "rail-ext-gable-126",
           "type": "hull",
           "pos": [541, 0, 135.9],
           "points": [
@@ -48098,7 +48088,7 @@
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-roof-132",
+          "id": "rail-ext-roof-127",
           "type": "hull",
           "pos": [541, 0, 135.5],
           "points": [
@@ -48114,7 +48104,7 @@
           "color": "#555b5e"
         },
         {
-          "id": "rail-ext-roof-133",
+          "id": "rail-ext-roof-128",
           "type": "hull",
           "pos": [541, 0, 155.5],
           "points": [
@@ -48130,14 +48120,14 @@
           "color": "#555b5e"
         },
         {
-          "id": "rail-ext-vent-134",
+          "id": "rail-ext-vent-129",
           "type": "box",
           "pos": [541, 14.1, 145.5],
           "size": [28, 1.5, 2.6],
           "color": "#474c4f"
         },
         {
-          "id": "rail-ext-louver-135",
+          "id": "rail-ext-louver-130",
           "type": "box",
           "pos": [529, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48145,7 +48135,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-136",
+          "id": "rail-ext-louver-131",
           "type": "box",
           "pos": [532, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48153,7 +48143,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-137",
+          "id": "rail-ext-louver-132",
           "type": "box",
           "pos": [535, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48161,7 +48151,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-138",
+          "id": "rail-ext-louver-133",
           "type": "box",
           "pos": [538, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48169,7 +48159,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-139",
+          "id": "rail-ext-louver-134",
           "type": "box",
           "pos": [541, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48177,7 +48167,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-140",
+          "id": "rail-ext-louver-135",
           "type": "box",
           "pos": [544, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48185,7 +48175,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-141",
+          "id": "rail-ext-louver-136",
           "type": "box",
           "pos": [547, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48193,7 +48183,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-142",
+          "id": "rail-ext-louver-137",
           "type": "box",
           "pos": [550, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48201,7 +48191,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-143",
+          "id": "rail-ext-louver-138",
           "type": "box",
           "pos": [553, 14.8, 144.18],
           "size": [2, 0.55, 0.04],
@@ -48209,7 +48199,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-144",
+          "id": "rail-ext-louver-139",
           "type": "box",
           "pos": [529, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48217,7 +48207,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-145",
+          "id": "rail-ext-louver-140",
           "type": "box",
           "pos": [532, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48225,7 +48215,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-146",
+          "id": "rail-ext-louver-141",
           "type": "box",
           "pos": [535, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48233,7 +48223,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-147",
+          "id": "rail-ext-louver-142",
           "type": "box",
           "pos": [538, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48241,7 +48231,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-148",
+          "id": "rail-ext-louver-143",
           "type": "box",
           "pos": [541, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48249,7 +48239,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-149",
+          "id": "rail-ext-louver-144",
           "type": "box",
           "pos": [544, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48257,7 +48247,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-150",
+          "id": "rail-ext-louver-145",
           "type": "box",
           "pos": [547, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48265,7 +48255,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-151",
+          "id": "rail-ext-louver-146",
           "type": "box",
           "pos": [550, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48273,7 +48263,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-louver-152",
+          "id": "rail-ext-louver-147",
           "type": "box",
           "pos": [553, 14.8, 146.82],
           "size": [2, 0.55, 0.04],
@@ -48281,7 +48271,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-153",
+          "id": "rail-ext-gable-148",
           "type": "hull",
           "pos": [541, 0, 144.15],
           "points": [
@@ -48295,7 +48285,7 @@
           "color": "#474c4f"
         },
         {
-          "id": "rail-ext-roof-154",
+          "id": "rail-ext-roof-149",
           "type": "hull",
           "pos": [541, 0, 143.8],
           "points": [
@@ -48311,7 +48301,7 @@
           "color": "#555b5e"
         },
         {
-          "id": "rail-ext-roof-155",
+          "id": "rail-ext-roof-150",
           "type": "hull",
           "pos": [541, 0, 147.2],
           "points": [
@@ -48327,7 +48317,7 @@
           "color": "#555b5e"
         },
         {
-          "id": "rail-ext-gable-trim-156",
+          "id": "rail-ext-gable-trim-151",
           "type": "box",
           "pos": [521.87, 12.4, 145.5],
           "size": [0.06, 1.3, 2],
@@ -48335,7 +48325,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-157",
+          "id": "rail-ext-gable-trim-152",
           "type": "box",
           "pos": [521.849, 12.55, 145.5],
           "size": [0.098, 0.17, 1.6],
@@ -48343,7 +48333,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-158",
+          "id": "rail-ext-gable-trim-153",
           "type": "box",
           "pos": [521.849, 12.83, 145.5],
           "size": [0.098, 0.17, 1.6],
@@ -48351,7 +48341,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-159",
+          "id": "rail-ext-gable-trim-154",
           "type": "box",
           "pos": [521.849, 13.11, 145.5],
           "size": [0.098, 0.17, 1.6],
@@ -48359,7 +48349,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-160",
+          "id": "rail-ext-gable-trim-155",
           "type": "box",
           "pos": [521.849, 13.39, 145.5],
           "size": [0.098, 0.17, 1.6],
@@ -48367,7 +48357,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-161",
+          "id": "rail-ext-gable-trim-156",
           "type": "box",
           "pos": [560.13, 12.4, 145.5],
           "size": [0.06, 1.3, 2],
@@ -48375,7 +48365,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-162",
+          "id": "rail-ext-gable-trim-157",
           "type": "box",
           "pos": [560.151, 12.55, 145.5],
           "size": [0.098, 0.17, 1.6],
@@ -48383,7 +48373,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-163",
+          "id": "rail-ext-gable-trim-158",
           "type": "box",
           "pos": [560.151, 12.83, 145.5],
           "size": [0.098, 0.17, 1.6],
@@ -48391,7 +48381,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-164",
+          "id": "rail-ext-gable-trim-159",
           "type": "box",
           "pos": [560.151, 13.11, 145.5],
           "size": [0.098, 0.17, 1.6],
@@ -48399,7 +48389,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-gable-trim-165",
+          "id": "rail-ext-gable-trim-160",
           "type": "box",
           "pos": [560.151, 13.39, 145.5],
           "size": [0.098, 0.17, 1.6],
@@ -48407,7 +48397,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-cheek-166",
+          "id": "rail-ext-cheek-161",
           "type": "hull",
           "pos": [544, 0, 126.9],
           "points": [
@@ -48421,7 +48411,7 @@
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-lean-to-167",
+          "id": "rail-ext-lean-to-162",
           "type": "hull",
           "pos": [544, 0, 126.5],
           "points": [
@@ -48437,21 +48427,21 @@
           "color": "#555b5e"
         },
         {
-          "id": "rail-ext-parapet-168",
+          "id": "rail-ext-parapet-163",
           "type": "box",
           "pos": [528.4, 5.3, 127.025],
           "size": [13, 0.8, 0.25],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-parapet-169",
+          "id": "rail-ext-parapet-164",
           "type": "box",
           "pos": [522.025, 5.3, 131.325],
           "size": [0.25, 0.8, 8.35],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-coping-170",
+          "id": "rail-ext-coping-165",
           "type": "box",
           "pos": [528.4, 6.1, 127.025],
           "size": [13, 0.12, 0.25],
@@ -48459,7 +48449,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-coping-171",
+          "id": "rail-ext-coping-166",
           "type": "box",
           "pos": [522.025, 6.1, 131.325],
           "size": [0.25, 0.12, 8.35],
@@ -48467,56 +48457,56 @@
           "collide": false
         },
         {
-          "id": "rail-ext-parapet-172",
+          "id": "rail-ext-parapet-167",
           "type": "box",
           "pos": [561, 5.3, 118.025],
           "size": [10.2, 0.8, 0.25],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-parapet-173",
+          "id": "rail-ext-parapet-168",
           "type": "box",
           "pos": [556.025, 5.3, 122.525],
           "size": [0.25, 0.8, 8.75],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-parapet-174",
+          "id": "rail-ext-parapet-169",
           "type": "box",
           "pos": [565.975, 5.3, 122.525],
           "size": [0.25, 0.8, 8.75],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-parapet-175",
+          "id": "rail-ext-parapet-170",
           "type": "box",
           "pos": [554.625, 5.3, 127.025],
           "size": [3.05, 0.8, 0.25],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-parapet-176",
+          "id": "rail-ext-parapet-171",
           "type": "box",
           "pos": [565.975, 5.3, 127.025],
           "size": [0.25, 0.8, 0.25],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-parapet-177",
+          "id": "rail-ext-parapet-172",
           "type": "box",
           "pos": [565.975, 5.3, 131.5],
           "size": [0.25, 0.8, 8.7],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-parapet-178",
+          "id": "rail-ext-parapet-173",
           "type": "box",
           "pos": [563.3, 5.3, 135.975],
           "size": [5.6, 0.8, 0.25],
           "color": "#8f5f4c"
         },
         {
-          "id": "rail-ext-coping-179",
+          "id": "rail-ext-coping-174",
           "type": "box",
           "pos": [561, 6.1, 118.025],
           "size": [10.2, 0.12, 0.25],
@@ -48524,7 +48514,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-coping-180",
+          "id": "rail-ext-coping-175",
           "type": "box",
           "pos": [556.025, 6.1, 122.525],
           "size": [0.25, 0.12, 8.75],
@@ -48532,7 +48522,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-coping-181",
+          "id": "rail-ext-coping-176",
           "type": "box",
           "pos": [565.975, 6.1, 122.525],
           "size": [0.25, 0.12, 8.75],
@@ -48540,7 +48530,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-coping-182",
+          "id": "rail-ext-coping-177",
           "type": "box",
           "pos": [554.625, 6.1, 127.025],
           "size": [3.05, 0.12, 0.25],
@@ -48548,7 +48538,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-coping-183",
+          "id": "rail-ext-coping-178",
           "type": "box",
           "pos": [565.975, 6.1, 127.025],
           "size": [0.25, 0.12, 0.25],
@@ -48556,7 +48546,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-coping-184",
+          "id": "rail-ext-coping-179",
           "type": "box",
           "pos": [565.975, 6.1, 131.5],
           "size": [0.25, 0.12, 8.7],
@@ -48564,7 +48554,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-coping-185",
+          "id": "rail-ext-coping-180",
           "type": "box",
           "pos": [563.3, 6.1, 135.975],
           "size": [5.6, 0.12, 0.25],
@@ -48572,14 +48562,14 @@
           "collide": false
         },
         {
-          "id": "rail-ext-chimney-186",
+          "id": "rail-ext-chimney-181",
           "type": "box",
           "pos": [523.65, 5.3, 134.25],
           "size": [1.3, 10.1, 1.3],
           "color": "#7d5141"
         },
         {
-          "id": "rail-ext-chimney-187",
+          "id": "rail-ext-chimney-182",
           "type": "box",
           "pos": [523.65, 14.6, 134.25],
           "size": [1.6, 0.4, 1.6],
@@ -48587,14 +48577,14 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-188",
+          "id": "rail-ext-road-door-183",
           "type": "box",
           "pos": [520.665, 0.03, 140.44],
           "size": [2.43, 4.72, 0.1],
           "color": "#4a5a4a"
         },
         {
-          "id": "rail-ext-road-door-189",
+          "id": "rail-ext-road-door-184",
           "type": "box",
           "pos": [520.675, 0.4, 140.44],
           "size": [2.35, 0.16, 0.18],
@@ -48602,7 +48592,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-190",
+          "id": "rail-ext-road-door-185",
           "type": "box",
           "pos": [520.675, 2.3, 140.44],
           "size": [2.35, 0.16, 0.18],
@@ -48610,7 +48600,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-191",
+          "id": "rail-ext-road-door-186",
           "type": "box",
           "pos": [520.675, 4.2, 140.44],
           "size": [2.35, 0.16, 0.18],
@@ -48618,14 +48608,14 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-192",
+          "id": "rail-ext-road-door-187",
           "type": "box",
           "pos": [520.665, 0.03, 145.56],
           "size": [2.43, 4.72, 0.1],
           "color": "#4a5a4a"
         },
         {
-          "id": "rail-ext-road-door-193",
+          "id": "rail-ext-road-door-188",
           "type": "box",
           "pos": [520.675, 0.4, 145.56],
           "size": [2.35, 0.16, 0.18],
@@ -48633,7 +48623,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-194",
+          "id": "rail-ext-road-door-189",
           "type": "box",
           "pos": [520.675, 2.3, 145.56],
           "size": [2.35, 0.16, 0.18],
@@ -48641,7 +48631,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-195",
+          "id": "rail-ext-road-door-190",
           "type": "box",
           "pos": [520.675, 4.2, 145.56],
           "size": [2.35, 0.16, 0.18],
@@ -48649,7 +48639,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-board-196",
+          "id": "rail-ext-board-191",
           "type": "box",
           "pos": [521.83, 5.3, 143],
           "size": [0.14, 1.24, 1.08],
@@ -48657,7 +48647,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-197",
+          "id": "rail-ext-letter-192",
           "type": "box",
           "pos": [521.75, 6.22, 143],
           "size": [0.02, 0.2, 0.2],
@@ -48665,7 +48655,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-198",
+          "id": "rail-ext-letter-193",
           "type": "box",
           "pos": [521.75, 6.02, 142.9],
           "size": [0.02, 0.2, 0.4],
@@ -48673,7 +48663,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-199",
+          "id": "rail-ext-letter-194",
           "type": "box",
           "pos": [521.75, 5.62, 143],
           "size": [0.02, 0.4, 0.2],
@@ -48681,7 +48671,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-200",
+          "id": "rail-ext-letter-195",
           "type": "box",
           "pos": [521.75, 5.42, 143],
           "size": [0.02, 0.2, 0.6],
@@ -48689,14 +48679,14 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-201",
+          "id": "rail-ext-road-door-196",
           "type": "box",
           "pos": [520.665, 0.03, 147.44],
           "size": [2.43, 4.72, 0.1],
           "color": "#4a5a4a"
         },
         {
-          "id": "rail-ext-road-door-202",
+          "id": "rail-ext-road-door-197",
           "type": "box",
           "pos": [520.675, 0.4, 147.44],
           "size": [2.35, 0.16, 0.18],
@@ -48704,7 +48694,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-203",
+          "id": "rail-ext-road-door-198",
           "type": "box",
           "pos": [520.675, 2.3, 147.44],
           "size": [2.35, 0.16, 0.18],
@@ -48712,7 +48702,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-204",
+          "id": "rail-ext-road-door-199",
           "type": "box",
           "pos": [520.675, 4.2, 147.44],
           "size": [2.35, 0.16, 0.18],
@@ -48720,14 +48710,14 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-205",
+          "id": "rail-ext-road-door-200",
           "type": "box",
           "pos": [520.665, 0.03, 152.56],
           "size": [2.43, 4.72, 0.1],
           "color": "#4a5a4a"
         },
         {
-          "id": "rail-ext-road-door-206",
+          "id": "rail-ext-road-door-201",
           "type": "box",
           "pos": [520.675, 0.4, 152.56],
           "size": [2.35, 0.16, 0.18],
@@ -48735,7 +48725,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-207",
+          "id": "rail-ext-road-door-202",
           "type": "box",
           "pos": [520.675, 2.3, 152.56],
           "size": [2.35, 0.16, 0.18],
@@ -48743,7 +48733,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-road-door-208",
+          "id": "rail-ext-road-door-203",
           "type": "box",
           "pos": [520.675, 4.2, 152.56],
           "size": [2.35, 0.16, 0.18],
@@ -48751,7 +48741,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-board-209",
+          "id": "rail-ext-board-204",
           "type": "box",
           "pos": [521.83, 5.3, 150],
           "size": [0.14, 1.24, 1.08],
@@ -48759,7 +48749,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-210",
+          "id": "rail-ext-letter-205",
           "type": "box",
           "pos": [521.75, 6.22, 150],
           "size": [0.02, 0.2, 0.6],
@@ -48767,7 +48757,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-211",
+          "id": "rail-ext-letter-206",
           "type": "box",
           "pos": [521.75, 6.02, 150.2],
           "size": [0.02, 0.2, 0.2],
@@ -48775,7 +48765,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-212",
+          "id": "rail-ext-letter-207",
           "type": "box",
           "pos": [521.75, 5.82, 150],
           "size": [0.02, 0.2, 0.6],
@@ -48783,7 +48773,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-213",
+          "id": "rail-ext-letter-208",
           "type": "box",
           "pos": [521.75, 5.62, 149.8],
           "size": [0.02, 0.2, 0.2],
@@ -48791,7 +48781,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-214",
+          "id": "rail-ext-letter-209",
           "type": "box",
           "pos": [521.75, 5.42, 150],
           "size": [0.02, 0.2, 0.6],
@@ -48799,7 +48789,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-board-215",
+          "id": "rail-ext-board-210",
           "type": "box",
           "pos": [541, 5.2, 155.2],
           "size": [16.07, 1.15, 0.2],
@@ -48807,7 +48797,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-216",
+          "id": "rail-ext-letter-211",
           "type": "box",
           "pos": [533.35, 5.86, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -48815,7 +48805,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-217",
+          "id": "rail-ext-letter-212",
           "type": "box",
           "pos": [533.69, 5.86, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -48823,7 +48813,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-218",
+          "id": "rail-ext-letter-213",
           "type": "box",
           "pos": [533.52, 5.69, 155.31],
           "size": [0.51, 0.17, 0.02],
@@ -48831,7 +48821,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-219",
+          "id": "rail-ext-letter-214",
           "type": "box",
           "pos": [533.35, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -48839,7 +48829,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-220",
+          "id": "rail-ext-letter-215",
           "type": "box",
           "pos": [533.69, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -48847,7 +48837,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-221",
+          "id": "rail-ext-letter-216",
           "type": "box",
           "pos": [534.2, 6.03, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48855,7 +48845,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-222",
+          "id": "rail-ext-letter-217",
           "type": "box",
           "pos": [534.03, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48863,7 +48853,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-223",
+          "id": "rail-ext-letter-218",
           "type": "box",
           "pos": [534.37, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48871,7 +48861,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-224",
+          "id": "rail-ext-letter-219",
           "type": "box",
           "pos": [534.2, 5.69, 155.31],
           "size": [0.51, 0.17, 0.02],
@@ -48879,7 +48869,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-225",
+          "id": "rail-ext-letter-220",
           "type": "box",
           "pos": [534.03, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -48887,7 +48877,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-226",
+          "id": "rail-ext-letter-221",
           "type": "box",
           "pos": [534.37, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -48895,7 +48885,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-227",
+          "id": "rail-ext-letter-222",
           "type": "box",
           "pos": [534.795, 6.03, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -48903,7 +48893,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-228",
+          "id": "rail-ext-letter-223",
           "type": "box",
           "pos": [534.71, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48911,7 +48901,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-229",
+          "id": "rail-ext-letter-224",
           "type": "box",
           "pos": [535.05, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48919,7 +48909,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-230",
+          "id": "rail-ext-letter-225",
           "type": "box",
           "pos": [534.795, 5.69, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -48927,7 +48917,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-231",
+          "id": "rail-ext-letter-226",
           "type": "box",
           "pos": [534.71, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -48935,7 +48925,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-232",
+          "id": "rail-ext-letter-227",
           "type": "box",
           "pos": [535.05, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -48943,7 +48933,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-233",
+          "id": "rail-ext-letter-228",
           "type": "box",
           "pos": [535.475, 6.03, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -48951,7 +48941,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-234",
+          "id": "rail-ext-letter-229",
           "type": "box",
           "pos": [535.39, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48959,7 +48949,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-235",
+          "id": "rail-ext-letter-230",
           "type": "box",
           "pos": [535.73, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48967,7 +48957,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-236",
+          "id": "rail-ext-letter-231",
           "type": "box",
           "pos": [535.475, 5.69, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -48975,7 +48965,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-237",
+          "id": "rail-ext-letter-232",
           "type": "box",
           "pos": [535.39, 5.52, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48983,7 +48973,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-238",
+          "id": "rail-ext-letter-233",
           "type": "box",
           "pos": [535.73, 5.52, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -48991,7 +48981,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-239",
+          "id": "rail-ext-letter-234",
           "type": "box",
           "pos": [535.475, 5.35, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -48999,7 +48989,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-240",
+          "id": "rail-ext-letter-235",
           "type": "box",
           "pos": [536.24, 6.03, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49007,7 +48997,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-241",
+          "id": "rail-ext-letter-236",
           "type": "box",
           "pos": [536.07, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49015,7 +49005,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-242",
+          "id": "rail-ext-letter-237",
           "type": "box",
           "pos": [536.41, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49023,7 +49013,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-243",
+          "id": "rail-ext-letter-238",
           "type": "box",
           "pos": [536.24, 5.35, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49031,7 +49021,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-244",
+          "id": "rail-ext-letter-239",
           "type": "box",
           "pos": [536.835, 6.03, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49039,7 +49029,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-245",
+          "id": "rail-ext-letter-240",
           "type": "box",
           "pos": [536.75, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49047,7 +49037,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-246",
+          "id": "rail-ext-letter-241",
           "type": "box",
           "pos": [537.09, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49055,7 +49045,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-247",
+          "id": "rail-ext-letter-242",
           "type": "box",
           "pos": [536.835, 5.69, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49063,7 +49053,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-248",
+          "id": "rail-ext-letter-243",
           "type": "box",
           "pos": [536.75, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -49071,7 +49061,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-249",
+          "id": "rail-ext-letter-244",
           "type": "box",
           "pos": [537.09, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -49079,7 +49069,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-250",
+          "id": "rail-ext-letter-245",
           "type": "box",
           "pos": [537.77, 5.52, 155.31],
           "size": [0.17, 0.68, 0.02],
@@ -49087,7 +49077,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-251",
+          "id": "rail-ext-letter-246",
           "type": "box",
           "pos": [537.94, 5.35, 155.31],
           "size": [0.51, 0.17, 0.02],
@@ -49095,7 +49085,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-252",
+          "id": "rail-ext-letter-247",
           "type": "box",
           "pos": [538.62, 6.03, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49103,7 +49093,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-253",
+          "id": "rail-ext-letter-248",
           "type": "box",
           "pos": [538.45, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49111,7 +49101,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-254",
+          "id": "rail-ext-letter-249",
           "type": "box",
           "pos": [538.79, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49119,7 +49109,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-255",
+          "id": "rail-ext-letter-250",
           "type": "box",
           "pos": [538.62, 5.35, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49127,7 +49117,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-256",
+          "id": "rail-ext-letter-251",
           "type": "box",
           "pos": [539.385, 6.03, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49135,7 +49125,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-257",
+          "id": "rail-ext-letter-252",
           "type": "box",
           "pos": [539.13, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49143,7 +49133,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-258",
+          "id": "rail-ext-letter-253",
           "type": "box",
           "pos": [539.385, 5.35, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49151,7 +49141,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-259",
+          "id": "rail-ext-letter-254",
           "type": "box",
           "pos": [539.98, 6.03, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49159,7 +49149,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-260",
+          "id": "rail-ext-letter-255",
           "type": "box",
           "pos": [539.81, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49167,7 +49157,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-261",
+          "id": "rail-ext-letter-256",
           "type": "box",
           "pos": [540.15, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49175,7 +49165,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-262",
+          "id": "rail-ext-letter-257",
           "type": "box",
           "pos": [539.98, 5.35, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49183,7 +49173,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-263",
+          "id": "rail-ext-letter-258",
           "type": "box",
           "pos": [540.49, 6.03, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49191,7 +49181,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-264",
+          "id": "rail-ext-letter-259",
           "type": "box",
           "pos": [541.17, 6.03, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49199,7 +49189,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-265",
+          "id": "rail-ext-letter-260",
           "type": "box",
           "pos": [540.575, 5.86, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49207,7 +49197,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-266",
+          "id": "rail-ext-letter-261",
           "type": "box",
           "pos": [541.085, 5.86, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49215,7 +49205,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-267",
+          "id": "rail-ext-letter-262",
           "type": "box",
           "pos": [540.49, 5.35, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49223,7 +49213,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-268",
+          "id": "rail-ext-letter-263",
           "type": "box",
           "pos": [540.83, 5.69, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49231,7 +49221,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-269",
+          "id": "rail-ext-letter-264",
           "type": "box",
           "pos": [541.17, 5.35, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49239,7 +49229,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-270",
+          "id": "rail-ext-letter-265",
           "type": "box",
           "pos": [541.68, 6.03, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49247,7 +49237,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-271",
+          "id": "rail-ext-letter-266",
           "type": "box",
           "pos": [541.51, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49255,7 +49245,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-272",
+          "id": "rail-ext-letter-267",
           "type": "box",
           "pos": [541.85, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49263,7 +49253,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-273",
+          "id": "rail-ext-letter-268",
           "type": "box",
           "pos": [541.68, 5.35, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49271,7 +49261,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-274",
+          "id": "rail-ext-letter-269",
           "type": "box",
           "pos": [542.36, 6.03, 155.31],
           "size": [0.51, 0.17, 0.02],
@@ -49279,7 +49269,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-275",
+          "id": "rail-ext-letter-270",
           "type": "box",
           "pos": [542.36, 5.35, 155.31],
           "size": [0.17, 0.68, 0.02],
@@ -49287,7 +49277,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-276",
+          "id": "rail-ext-letter-271",
           "type": "box",
           "pos": [543.04, 6.03, 155.31],
           "size": [0.51, 0.17, 0.02],
@@ -49295,7 +49285,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-277",
+          "id": "rail-ext-letter-272",
           "type": "box",
           "pos": [543.04, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49303,7 +49293,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-278",
+          "id": "rail-ext-letter-273",
           "type": "box",
           "pos": [543.04, 5.35, 155.31],
           "size": [0.51, 0.17, 0.02],
@@ -49311,7 +49301,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-279",
+          "id": "rail-ext-letter-274",
           "type": "box",
           "pos": [543.55, 5.52, 155.31],
           "size": [0.17, 0.68, 0.02],
@@ -49319,7 +49309,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-280",
+          "id": "rail-ext-letter-275",
           "type": "box",
           "pos": [543.89, 5.52, 155.31],
           "size": [0.17, 0.68, 0.02],
@@ -49327,7 +49317,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-281",
+          "id": "rail-ext-letter-276",
           "type": "box",
           "pos": [543.72, 5.35, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49335,7 +49325,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-282",
+          "id": "rail-ext-letter-277",
           "type": "box",
           "pos": [544.4, 6.03, 155.31],
           "size": [0.51, 0.17, 0.02],
@@ -49343,7 +49333,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-283",
+          "id": "rail-ext-letter-278",
           "type": "box",
           "pos": [544.23, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49351,7 +49341,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-284",
+          "id": "rail-ext-letter-279",
           "type": "box",
           "pos": [544.315, 5.69, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49359,7 +49349,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-285",
+          "id": "rail-ext-letter-280",
           "type": "box",
           "pos": [544.23, 5.52, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49367,7 +49357,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-286",
+          "id": "rail-ext-letter-281",
           "type": "box",
           "pos": [544.4, 5.35, 155.31],
           "size": [0.51, 0.17, 0.02],
@@ -49375,7 +49365,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-287",
+          "id": "rail-ext-letter-282",
           "type": "box",
           "pos": [545.25, 5.69, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49383,7 +49373,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-288",
+          "id": "rail-ext-letter-283",
           "type": "box",
           "pos": [545.93, 5.69, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49391,7 +49381,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-289",
+          "id": "rail-ext-letter-284",
           "type": "box",
           "pos": [545.59, 5.69, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49399,7 +49389,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-290",
+          "id": "rail-ext-letter-285",
           "type": "box",
           "pos": [545.335, 5.52, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49407,7 +49397,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-291",
+          "id": "rail-ext-letter-286",
           "type": "box",
           "pos": [545.845, 5.52, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49415,7 +49405,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-292",
+          "id": "rail-ext-letter-287",
           "type": "box",
           "pos": [545.25, 5.35, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49423,7 +49413,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-293",
+          "id": "rail-ext-letter-288",
           "type": "box",
           "pos": [545.93, 5.35, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49431,7 +49421,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-294",
+          "id": "rail-ext-letter-289",
           "type": "box",
           "pos": [546.44, 6.03, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49439,7 +49429,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-295",
+          "id": "rail-ext-letter-290",
           "type": "box",
           "pos": [546.27, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49447,7 +49437,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-296",
+          "id": "rail-ext-letter-291",
           "type": "box",
           "pos": [546.61, 5.52, 155.31],
           "size": [0.17, 0.51, 0.02],
@@ -49455,7 +49445,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-297",
+          "id": "rail-ext-letter-292",
           "type": "box",
           "pos": [546.44, 5.35, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49463,7 +49453,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-298",
+          "id": "rail-ext-letter-293",
           "type": "box",
           "pos": [547.035, 6.03, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49471,7 +49461,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-299",
+          "id": "rail-ext-letter-294",
           "type": "box",
           "pos": [546.95, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49479,7 +49469,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-300",
+          "id": "rail-ext-letter-295",
           "type": "box",
           "pos": [547.29, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49487,7 +49477,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-301",
+          "id": "rail-ext-letter-296",
           "type": "box",
           "pos": [547.035, 5.69, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49495,7 +49485,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-302",
+          "id": "rail-ext-letter-297",
           "type": "box",
           "pos": [546.95, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -49503,7 +49493,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-303",
+          "id": "rail-ext-letter-298",
           "type": "box",
           "pos": [547.29, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -49511,7 +49501,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-304",
+          "id": "rail-ext-letter-299",
           "type": "box",
           "pos": [547.63, 5.86, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -49519,7 +49509,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-305",
+          "id": "rail-ext-letter-300",
           "type": "box",
           "pos": [547.97, 5.86, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -49527,7 +49517,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-306",
+          "id": "rail-ext-letter-301",
           "type": "box",
           "pos": [547.715, 5.69, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49535,7 +49525,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-307",
+          "id": "rail-ext-letter-302",
           "type": "box",
           "pos": [547.63, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -49543,7 +49533,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-308",
+          "id": "rail-ext-letter-303",
           "type": "box",
           "pos": [547.97, 5.35, 155.31],
           "size": [0.17, 0.34, 0.02],
@@ -49551,7 +49541,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-309",
+          "id": "rail-ext-letter-304",
           "type": "box",
           "pos": [548.565, 6.03, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49559,7 +49549,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-310",
+          "id": "rail-ext-letter-305",
           "type": "box",
           "pos": [548.31, 5.86, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49567,7 +49557,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-311",
+          "id": "rail-ext-letter-306",
           "type": "box",
           "pos": [548.48, 5.69, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49575,7 +49565,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-312",
+          "id": "rail-ext-letter-307",
           "type": "box",
           "pos": [548.65, 5.52, 155.31],
           "size": [0.17, 0.17, 0.02],
@@ -49583,7 +49573,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-313",
+          "id": "rail-ext-letter-308",
           "type": "box",
           "pos": [548.395, 5.35, 155.31],
           "size": [0.34, 0.17, 0.02],
@@ -49591,7 +49581,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-board-314",
+          "id": "rail-ext-board-309",
           "type": "box",
           "pos": [552, 3.6, 126.82],
           "size": [2.62, 0.66, 0.16],
@@ -49599,7 +49589,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-315",
+          "id": "rail-ext-letter-310",
           "type": "box",
           "pos": [552.95, 4.08, 126.73],
           "size": [0.2, 0.1, 0.02],
@@ -49607,7 +49597,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-316",
+          "id": "rail-ext-letter-311",
           "type": "box",
           "pos": [553.1, 3.98, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49615,7 +49605,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-317",
+          "id": "rail-ext-letter-312",
           "type": "box",
           "pos": [553, 3.88, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49623,7 +49613,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-318",
+          "id": "rail-ext-letter-313",
           "type": "box",
           "pos": [552.9, 3.78, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49631,7 +49621,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-319",
+          "id": "rail-ext-letter-314",
           "type": "box",
           "pos": [553.05, 3.68, 126.73],
           "size": [0.2, 0.1, 0.02],
@@ -49639,7 +49629,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-320",
+          "id": "rail-ext-letter-315",
           "type": "box",
           "pos": [552.6, 4.08, 126.73],
           "size": [0.3, 0.1, 0.02],
@@ -49647,7 +49637,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-321",
+          "id": "rail-ext-letter-316",
           "type": "box",
           "pos": [552.6, 3.68, 126.73],
           "size": [0.1, 0.4, 0.02],
@@ -49655,7 +49645,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-322",
+          "id": "rail-ext-letter-317",
           "type": "box",
           "pos": [552.2, 4.08, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49663,7 +49653,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-323",
+          "id": "rail-ext-letter-318",
           "type": "box",
           "pos": [552.3, 3.78, 126.73],
           "size": [0.1, 0.3, 0.02],
@@ -49671,7 +49661,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-324",
+          "id": "rail-ext-letter-319",
           "type": "box",
           "pos": [552.1, 3.78, 126.73],
           "size": [0.1, 0.3, 0.02],
@@ -49679,7 +49669,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-325",
+          "id": "rail-ext-letter-320",
           "type": "box",
           "pos": [552.2, 3.68, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49687,7 +49677,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-326",
+          "id": "rail-ext-letter-321",
           "type": "box",
           "pos": [551.85, 4.08, 126.73],
           "size": [0.2, 0.1, 0.02],
@@ -49695,7 +49685,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-327",
+          "id": "rail-ext-letter-322",
           "type": "box",
           "pos": [551.9, 3.98, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49703,7 +49693,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-328",
+          "id": "rail-ext-letter-323",
           "type": "box",
           "pos": [551.7, 3.98, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49711,7 +49701,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-329",
+          "id": "rail-ext-letter-324",
           "type": "box",
           "pos": [551.85, 3.88, 126.73],
           "size": [0.2, 0.1, 0.02],
@@ -49719,7 +49709,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-330",
+          "id": "rail-ext-letter-325",
           "type": "box",
           "pos": [551.9, 3.68, 126.73],
           "size": [0.1, 0.2, 0.02],
@@ -49727,7 +49717,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-331",
+          "id": "rail-ext-letter-326",
           "type": "box",
           "pos": [551.7, 3.68, 126.73],
           "size": [0.1, 0.2, 0.02],
@@ -49735,7 +49725,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-332",
+          "id": "rail-ext-letter-327",
           "type": "box",
           "pos": [551.4, 4.08, 126.73],
           "size": [0.3, 0.1, 0.02],
@@ -49743,7 +49733,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-333",
+          "id": "rail-ext-letter-328",
           "type": "box",
           "pos": [551.5, 3.98, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49751,7 +49741,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-334",
+          "id": "rail-ext-letter-329",
           "type": "box",
           "pos": [551.45, 3.88, 126.73],
           "size": [0.2, 0.1, 0.02],
@@ -49759,7 +49749,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-335",
+          "id": "rail-ext-letter-330",
           "type": "box",
           "pos": [551.5, 3.78, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49767,7 +49757,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-336",
+          "id": "rail-ext-letter-331",
           "type": "box",
           "pos": [551.4, 3.68, 126.73],
           "size": [0.3, 0.1, 0.02],
@@ -49775,7 +49765,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-337",
+          "id": "rail-ext-letter-332",
           "type": "box",
           "pos": [550.95, 4.08, 126.73],
           "size": [0.2, 0.1, 0.02],
@@ -49783,7 +49773,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-338",
+          "id": "rail-ext-letter-333",
           "type": "box",
           "pos": [551.1, 3.98, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49791,7 +49781,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-339",
+          "id": "rail-ext-letter-334",
           "type": "box",
           "pos": [551, 3.88, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49799,7 +49789,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-340",
+          "id": "rail-ext-letter-335",
           "type": "box",
           "pos": [550.9, 3.78, 126.73],
           "size": [0.1, 0.1, 0.02],
@@ -49807,7 +49797,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-341",
+          "id": "rail-ext-letter-336",
           "type": "box",
           "pos": [551.05, 3.68, 126.73],
           "size": [0.2, 0.1, 0.02],
@@ -49815,7 +49805,335 @@
           "collide": false
         },
         {
-          "id": "rail-ext-board-342",
+          "id": "rail-ext-board-337",
+          "type": "box",
+          "pos": [554.6, 3.1, 126.82],
+          "size": [2.5, 0.35, 0.16],
+          "color": "#34443f",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-338",
+          "type": "box",
+          "pos": [555.725, 3.25, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-339",
+          "type": "box",
+          "pos": [555.525, 3.25, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-340",
+          "type": "box",
+          "pos": [555.625, 3.25, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-341",
+          "type": "box",
+          "pos": [555.7, 3.2, 126.73],
+          "size": [0.1, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-342",
+          "type": "box",
+          "pos": [555.55, 3.2, 126.73],
+          "size": [0.1, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-343",
+          "type": "box",
+          "pos": [555.725, 3.15, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-344",
+          "type": "box",
+          "pos": [555.525, 3.15, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-345",
+          "type": "box",
+          "pos": [555.375, 3.35, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-346",
+          "type": "box",
+          "pos": [555.425, 3.3, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-347",
+          "type": "box",
+          "pos": [555.325, 3.3, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-348",
+          "type": "box",
+          "pos": [555.375, 3.25, 126.73],
+          "size": [0.15, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-349",
+          "type": "box",
+          "pos": [555.425, 3.15, 126.73],
+          "size": [0.05, 0.1, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-350",
+          "type": "box",
+          "pos": [555.325, 3.15, 126.73],
+          "size": [0.05, 0.1, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-351",
+          "type": "box",
+          "pos": [555.225, 3.3, 126.73],
+          "size": [0.05, 0.1, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-352",
+          "type": "box",
+          "pos": [555.125, 3.3, 126.73],
+          "size": [0.05, 0.1, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-353",
+          "type": "box",
+          "pos": [555.175, 3.15, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-354",
+          "type": "box",
+          "pos": [554.875, 3.35, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-355",
+          "type": "box",
+          "pos": [554.925, 3.2, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-356",
+          "type": "box",
+          "pos": [554.825, 3.2, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-357",
+          "type": "box",
+          "pos": [554.875, 3.15, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-358",
+          "type": "box",
+          "pos": [554.725, 3.2, 126.73],
+          "size": [0.05, 0.2, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-359",
+          "type": "box",
+          "pos": [554.625, 3.2, 126.73],
+          "size": [0.05, 0.2, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-360",
+          "type": "box",
+          "pos": [554.675, 3.15, 126.73],
+          "size": [0.15, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-361",
+          "type": "box",
+          "pos": [554.475, 3.35, 126.73],
+          "size": [0.15, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-362",
+          "type": "box",
+          "pos": [554.475, 3.15, 126.73],
+          "size": [0.05, 0.2, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-363",
+          "type": "box",
+          "pos": [554.175, 3.35, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-364",
+          "type": "box",
+          "pos": [554.225, 3.2, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-365",
+          "type": "box",
+          "pos": [554.125, 3.2, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-366",
+          "type": "box",
+          "pos": [554.175, 3.15, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-367",
+          "type": "box",
+          "pos": [554.025, 3.35, 126.73],
+          "size": [0.05, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-368",
+          "type": "box",
+          "pos": [553.875, 3.3, 126.73],
+          "size": [0.05, 0.1, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-369",
+          "type": "box",
+          "pos": [554, 3.3, 126.73],
+          "size": [0.1, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-370",
+          "type": "box",
+          "pos": [554.025, 3.15, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-371",
+          "type": "box",
+          "pos": [553.9, 3.25, 126.73],
+          "size": [0.1, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-372",
+          "type": "box",
+          "pos": [553.875, 3.15, 126.73],
+          "size": [0.05, 0.1, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-373",
+          "type": "box",
+          "pos": [553.775, 3.2, 126.73],
+          "size": [0.05, 0.2, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-374",
+          "type": "box",
+          "pos": [553.725, 3.15, 126.73],
+          "size": [0.15, 0.05, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-375",
+          "type": "box",
+          "pos": [553.575, 3.3, 126.73],
+          "size": [0.05, 0.1, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-376",
+          "type": "box",
+          "pos": [553.475, 3.3, 126.73],
+          "size": [0.05, 0.1, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-letter-377",
+          "type": "box",
+          "pos": [553.525, 3.15, 126.73],
+          "size": [0.05, 0.15, 0.02],
+          "color": "#e2dccb",
+          "collide": false
+        },
+        {
+          "id": "rail-ext-board-378",
           "type": "box",
           "pos": [526, 4.15, 126.82],
           "size": [4.12, 0.54, 0.16],
@@ -49823,7 +50141,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-343",
+          "id": "rail-ext-letter-379",
           "type": "box",
           "pos": [527.88, 4.54, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -49831,7 +50149,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-344",
+          "id": "rail-ext-letter-380",
           "type": "box",
           "pos": [527.56, 4.54, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -49839,7 +50157,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-345",
+          "id": "rail-ext-letter-381",
           "type": "box",
           "pos": [527.84, 4.46, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -49847,7 +50165,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-346",
+          "id": "rail-ext-letter-382",
           "type": "box",
           "pos": [527.6, 4.46, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -49855,7 +50173,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-347",
+          "id": "rail-ext-letter-383",
           "type": "box",
           "pos": [527.88, 4.22, 126.73],
           "size": [0.08, 0.24, 0.02],
@@ -49863,7 +50181,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-348",
+          "id": "rail-ext-letter-384",
           "type": "box",
           "pos": [527.72, 4.38, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -49871,7 +50189,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-349",
+          "id": "rail-ext-letter-385",
           "type": "box",
           "pos": [527.56, 4.22, 126.73],
           "size": [0.08, 0.24, 0.02],
@@ -49879,7 +50197,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-350",
+          "id": "rail-ext-letter-386",
           "type": "box",
           "pos": [527.32, 4.54, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -49887,7 +50205,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-351",
+          "id": "rail-ext-letter-387",
           "type": "box",
           "pos": [527.4, 4.46, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -49895,7 +50213,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-352",
+          "id": "rail-ext-letter-388",
           "type": "box",
           "pos": [527.24, 4.46, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -49903,7 +50221,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-353",
+          "id": "rail-ext-letter-389",
           "type": "box",
           "pos": [527.32, 4.38, 126.73],
           "size": [0.24, 0.08, 0.02],
@@ -49911,7 +50229,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-354",
+          "id": "rail-ext-letter-390",
           "type": "box",
           "pos": [527.4, 4.22, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -49919,7 +50237,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-355",
+          "id": "rail-ext-letter-391",
           "type": "box",
           "pos": [527.24, 4.22, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -49927,7 +50245,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-356",
+          "id": "rail-ext-letter-392",
           "type": "box",
           "pos": [526.96, 4.54, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -49935,7 +50253,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-357",
+          "id": "rail-ext-letter-393",
           "type": "box",
           "pos": [527.08, 4.3, 126.73],
           "size": [0.08, 0.24, 0.02],
@@ -49943,7 +50261,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-358",
+          "id": "rail-ext-letter-394",
           "type": "box",
           "pos": [526.96, 4.22, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -49951,7 +50269,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-359",
+          "id": "rail-ext-letter-395",
           "type": "box",
           "pos": [526.76, 4.46, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -49959,7 +50277,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-360",
+          "id": "rail-ext-letter-396",
           "type": "box",
           "pos": [526.6, 4.46, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -49967,7 +50285,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-361",
+          "id": "rail-ext-letter-397",
           "type": "box",
           "pos": [526.68, 4.38, 126.73],
           "size": [0.24, 0.08, 0.02],
@@ -49975,7 +50293,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-362",
+          "id": "rail-ext-letter-398",
           "type": "box",
           "pos": [526.76, 4.22, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -49983,7 +50301,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-363",
+          "id": "rail-ext-letter-399",
           "type": "box",
           "pos": [526.6, 4.22, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -49991,7 +50309,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-364",
+          "id": "rail-ext-letter-400",
           "type": "box",
           "pos": [526.36, 4.54, 126.73],
           "size": [0.24, 0.08, 0.02],
@@ -49999,7 +50317,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-365",
+          "id": "rail-ext-letter-401",
           "type": "box",
           "pos": [526.36, 4.3, 126.73],
           "size": [0.08, 0.24, 0.02],
@@ -50007,7 +50325,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-366",
+          "id": "rail-ext-letter-402",
           "type": "box",
           "pos": [526.36, 4.22, 126.73],
           "size": [0.24, 0.08, 0.02],
@@ -50015,7 +50333,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-367",
+          "id": "rail-ext-letter-403",
           "type": "box",
           "pos": [526.12, 4.54, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50023,7 +50341,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-368",
+          "id": "rail-ext-letter-404",
           "type": "box",
           "pos": [525.88, 4.46, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -50031,7 +50349,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-369",
+          "id": "rail-ext-letter-405",
           "type": "box",
           "pos": [526.08, 4.46, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -50039,7 +50357,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-370",
+          "id": "rail-ext-letter-406",
           "type": "box",
           "pos": [526.12, 4.22, 126.73],
           "size": [0.08, 0.24, 0.02],
@@ -50047,7 +50365,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-371",
+          "id": "rail-ext-letter-407",
           "type": "box",
           "pos": [525.92, 4.38, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -50055,7 +50373,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-372",
+          "id": "rail-ext-letter-408",
           "type": "box",
           "pos": [525.88, 4.22, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -50063,7 +50381,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-373",
+          "id": "rail-ext-letter-409",
           "type": "box",
           "pos": [525.64, 4.54, 126.73],
           "size": [0.24, 0.08, 0.02],
@@ -50071,7 +50389,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-374",
+          "id": "rail-ext-letter-410",
           "type": "box",
           "pos": [525.72, 4.46, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50079,7 +50397,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-375",
+          "id": "rail-ext-letter-411",
           "type": "box",
           "pos": [525.68, 4.38, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -50087,7 +50405,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-376",
+          "id": "rail-ext-letter-412",
           "type": "box",
           "pos": [525.72, 4.3, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50095,7 +50413,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-377",
+          "id": "rail-ext-letter-413",
           "type": "box",
           "pos": [525.64, 4.22, 126.73],
           "size": [0.24, 0.08, 0.02],
@@ -50103,7 +50421,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-378",
+          "id": "rail-ext-letter-414",
           "type": "box",
           "pos": [525.12, 4.54, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -50111,7 +50429,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-379",
+          "id": "rail-ext-letter-415",
           "type": "box",
           "pos": [525.24, 4.46, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50119,7 +50437,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-380",
+          "id": "rail-ext-letter-416",
           "type": "box",
           "pos": [525.16, 4.38, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50127,7 +50445,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-381",
+          "id": "rail-ext-letter-417",
           "type": "box",
           "pos": [525.08, 4.3, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50135,7 +50453,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-382",
+          "id": "rail-ext-letter-418",
           "type": "box",
           "pos": [525.2, 4.22, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -50143,7 +50461,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-383",
+          "id": "rail-ext-letter-419",
           "type": "box",
           "pos": [524.92, 4.46, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -50151,7 +50469,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-384",
+          "id": "rail-ext-letter-420",
           "type": "box",
           "pos": [524.76, 4.46, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -50159,7 +50477,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-385",
+          "id": "rail-ext-letter-421",
           "type": "box",
           "pos": [524.84, 4.38, 126.73],
           "size": [0.24, 0.08, 0.02],
@@ -50167,7 +50485,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-386",
+          "id": "rail-ext-letter-422",
           "type": "box",
           "pos": [524.92, 4.22, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -50175,7 +50493,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-387",
+          "id": "rail-ext-letter-423",
           "type": "box",
           "pos": [524.76, 4.22, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -50183,7 +50501,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-388",
+          "id": "rail-ext-letter-424",
           "type": "box",
           "pos": [524.52, 4.54, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50191,7 +50509,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-389",
+          "id": "rail-ext-letter-425",
           "type": "box",
           "pos": [524.6, 4.3, 126.73],
           "size": [0.08, 0.24, 0.02],
@@ -50199,7 +50517,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-390",
+          "id": "rail-ext-letter-426",
           "type": "box",
           "pos": [524.44, 4.3, 126.73],
           "size": [0.08, 0.24, 0.02],
@@ -50207,7 +50525,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-391",
+          "id": "rail-ext-letter-427",
           "type": "box",
           "pos": [524.52, 4.22, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50215,7 +50533,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-392",
+          "id": "rail-ext-letter-428",
           "type": "box",
           "pos": [524.24, 4.54, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -50223,7 +50541,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-393",
+          "id": "rail-ext-letter-429",
           "type": "box",
           "pos": [524.28, 4.46, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50231,7 +50549,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-394",
+          "id": "rail-ext-letter-430",
           "type": "box",
           "pos": [524.12, 4.46, 126.73],
           "size": [0.08, 0.08, 0.02],
@@ -50239,7 +50557,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-395",
+          "id": "rail-ext-letter-431",
           "type": "box",
           "pos": [524.24, 4.38, 126.73],
           "size": [0.16, 0.08, 0.02],
@@ -50247,7 +50565,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-letter-396",
+          "id": "rail-ext-letter-432",
           "type": "box",
           "pos": [524.28, 4.22, 126.73],
           "size": [0.08, 0.16, 0.02],
@@ -50255,70 +50573,70 @@
           "collide": false
         },
         {
-          "id": "rail-ext-truss-397",
+          "id": "rail-ext-truss-433",
           "type": "box",
           "pos": [529.6, 10.45, 145.5],
           "size": [0.24, 0.55, 18.8],
           "color": "#4f565b"
         },
         {
-          "id": "rail-ext-truss-398",
+          "id": "rail-ext-truss-434",
           "type": "box",
           "pos": [537.2, 10.45, 145.5],
           "size": [0.24, 0.55, 18.8],
           "color": "#4f565b"
         },
         {
-          "id": "rail-ext-truss-399",
+          "id": "rail-ext-truss-435",
           "type": "box",
           "pos": [544.8, 10.45, 145.5],
           "size": [0.24, 0.55, 18.8],
           "color": "#4f565b"
         },
         {
-          "id": "rail-ext-truss-400",
+          "id": "rail-ext-truss-436",
           "type": "box",
           "pos": [552.4, 10.45, 145.5],
           "size": [0.24, 0.55, 18.8],
           "color": "#4f565b"
         },
         {
-          "id": "rail-ext-crane-rail-401",
+          "id": "rail-ext-crane-rail-437",
           "type": "box",
           "pos": [541, 9.2, 136.35],
           "size": [37.4, 0.3, 0.36],
           "color": "#4f565b"
         },
         {
-          "id": "rail-ext-crane-rail-402",
+          "id": "rail-ext-crane-rail-438",
           "type": "box",
           "pos": [541, 9.2, 154.65],
           "size": [37.4, 0.3, 0.36],
           "color": "#4f565b"
         },
         {
-          "id": "rail-ext-crane-403",
+          "id": "rail-ext-crane-439",
           "type": "box",
           "pos": [547.6, 9.5, 145.5],
           "size": [0.4, 0.7, 18.6],
           "color": "#b8923a"
         },
         {
-          "id": "rail-ext-crane-404",
+          "id": "rail-ext-crane-440",
           "type": "box",
           "pos": [549, 9.5, 145.5],
           "size": [0.4, 0.7, 18.6],
           "color": "#b8923a"
         },
         {
-          "id": "rail-ext-crane-405",
+          "id": "rail-ext-crane-441",
           "type": "box",
           "pos": [548.3, 10.2, 147],
           "size": [1.8, 0.22, 1.6],
           "color": "#4f565b"
         },
         {
-          "id": "rail-ext-crane-rope-406",
+          "id": "rail-ext-crane-rope-442",
           "type": "box",
           "pos": [548.3, 6.5, 146.8],
           "size": [0.04, 3.7, 0.04],
@@ -50326,7 +50644,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-crane-rope-407",
+          "id": "rail-ext-crane-rope-443",
           "type": "box",
           "pos": [548.3, 6.5, 147.2],
           "size": [0.04, 3.7, 0.04],
@@ -50334,7 +50652,7 @@
           "collide": false
         },
         {
-          "id": "rail-ext-crane-hook-408",
+          "id": "rail-ext-crane-hook-444",
           "type": "box",
           "pos": [548.3, 6, 147],
           "size": [0.4, 0.5, 0.6],
@@ -53638,6 +53956,13 @@
           "id": "rail-siding-wagon-3"
         },
         {
+          "type": "prefab",
+          "prefab": "coal-wagon",
+          "pos": [514, 0, 156.53],
+          "id": "rail-siding-coal-wagon",
+          "yaw": -10.9
+        },
+        {
           "type": "stairs",
           "id": "rail-siding-steps",
           "color": "#6d5a43",
@@ -54081,10 +54406,51 @@
           "yaw": 90
         },
         {
+          "type": "prefab",
+          "prefab": "loco-hood",
+          "pos": [515.2, 0.1, 123.45],
+          "id": "rail-yard-4-loco-hood"
+        },
+        {
+          "type": "prefab",
+          "prefab": "loco-boiler",
+          "pos": [532.4, 0.1, 125.6],
+          "id": "rail-yard-5-loco-boiler"
+        },
+        {
+          "type": "prefab",
+          "prefab": "loco-hood",
+          "pos": [543.5, 0.1, 123.45],
+          "id": "rail-yard-6-loco-hood",
+          "colors": {
+            "body": "#3f5870",
+            "dark": "#2f4256"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "bogie-stack",
+          "pos": [552.05, 0, 120.05],
+          "id": "rail-yard-7-bogie-stack"
+        },
+        {
+          "type": "prefab",
+          "prefab": "loco-hood",
+          "pos": [563.4, 0, 151.75],
+          "id": "rail-yard-8-loco-hood"
+        },
+        {
+          "type": "prefab",
+          "prefab": "loco-boiler",
+          "pos": [565, 0, 140.6],
+          "id": "rail-yard-9-loco-boiler",
+          "yaw": 90
+        },
+        {
           "id": "rail-yard-lane",
           "type": "box",
-          "pos": [533.9, -0.2, 125.25],
-          "size": [43.8, 0.3, 3.3],
+          "pos": [533.9, -0.2, 124.525],
+          "size": [43.8, 0.3, 4.75],
           "color": "#94918a"
         },
         {
@@ -185639,9 +186005,9 @@
       "depot-warehouse": "fb0655545c40",
       "depot-gate": "a732a627b0ff",
       "depot-grounds": "df945acbbab7",
-      "rail-depot": "600a49c8b445",
+      "rail-depot": "43f5aa6902be",
       "rail-signal-box": "3e09f53d2512",
-      "rail-yard": "73baed131c2f",
+      "rail-yard": "2b2b8a1c6aab",
       "substation/control-house/house-shell": "0772fc32f1d8",
       "substation/control-house/house-walls": "79df2ecabbfd",
       "substation/control-house/canopy": "5e37ddb6d01f",

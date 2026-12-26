@@ -1,0 +1,249 @@
+{
+  "formatVersion": 3,
+  "id": "bogie-stack",
+  "name": "Stacked bogies",
+  "tags": ["industrial", "rail"],
+  "colors": {
+    "frame": "#4f5356",
+    "wheel": "#35373a",
+    "axle": "#6b6761",
+    "box": "#75523f",
+    "tie": "#54463a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.45, -1.05],
+      "size": [3.5, 0.6, 0.24],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.45, 1.05],
+      "size": [3.5, 0.6, 0.24],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5, 0],
+      "size": [1.1, 0.5, 1.86],
+      "color": "frame"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.05, 0.54, -0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 12,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.05, 0.54, 0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 12,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.51, 0],
+      "size": [0.18, 0.18, 1.32],
+      "color": "axle"
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.05, 0.54, -0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 12,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.05, 0.54, 0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 12,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0.51, 0],
+      "size": [0.18, 0.18, 1.32],
+      "color": "axle"
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.52, -1.21],
+      "size": [0.4, 0.36, 0.08],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0.52, -1.21],
+      "size": [0.4, 0.36, 0.08],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.52, 1.21],
+      "size": [0.4, 0.36, 0.08],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0.52, 1.21],
+      "size": [0.4, 0.36, 0.08],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.55, -1.2],
+      "size": [0.6, 0.43, 0.06],
+      "color": "axle",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.55, 1.2],
+      "size": [0.6, 0.43, 0.06],
+      "color": "axle",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.35, 1.05, 0],
+      "size": [0.28, 0.22, 2.5],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.05, 0],
+      "size": [0.28, 0.22, 2.5],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [1.35, 1.05, 0],
+      "size": [0.28, 0.22, 2.5],
+      "color": "tie"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, -1.05],
+      "size": [3.5, 0.6, 0.24],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 1.05],
+      "size": [3.5, 0.6, 0.24],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.55, 0],
+      "size": [1.1, 0.5, 1.86],
+      "color": "frame"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.05, 1.59, -0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 12,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.05, 1.59, 0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 12,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 1.56, 0],
+      "size": [0.18, 0.18, 1.32],
+      "color": "axle"
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.05, 1.59, -0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 12,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.05, 1.59, 0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 12,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 1.56, 0],
+      "size": [0.18, 0.18, 1.32],
+      "color": "axle"
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 1.57, -1.21],
+      "size": [0.4, 0.36, 0.08],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 1.57, -1.21],
+      "size": [0.4, 0.36, 0.08],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 1.57, 1.21],
+      "size": [0.4, 0.36, 0.08],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 1.57, 1.21],
+      "size": [0.4, 0.36, 0.08],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, -1.2],
+      "size": [0.6, 0.43, 0.06],
+      "color": "axle",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, 1.2],
+      "size": [0.6, 0.43, 0.06],
+      "color": "axle",
+      "collide": false
+    }
+  ]
+}
