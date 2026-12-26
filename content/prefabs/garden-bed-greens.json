@@ -1,0 +1,504 @@
+{
+  "formatVersion": 3,
+  "id": "garden-bed-greens",
+  "name": "Garden bed, greens",
+  "tags": ["nature", "home"],
+  "front": 0,
+  "colors": {
+    "board": "#75614a",
+    "post": "#5d4c3a",
+    "soil": "#4d4034",
+    "leaf": "#5f7845",
+    "leaf2": "#74894f",
+    "pale": "#8b9a66",
+    "cane": "#9a8560"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.72],
+      "size": [4.8, 0.36, 0.06],
+      "color": "board"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.72],
+      "size": [4.8, 0.36, 0.06],
+      "color": "board"
+    },
+    {
+      "type": "box",
+      "pos": [-2.37, 0, 0],
+      "size": [0.06, 0.36, 1.38],
+      "color": "board"
+    },
+    {
+      "type": "box",
+      "pos": [2.37, 0, 0],
+      "size": [0.06, 0.36, 1.38],
+      "color": "board"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [4.68, 0.3, 1.38],
+      "color": "soil"
+    },
+    {
+      "type": "box",
+      "pos": [-2.42, 0, -0.77],
+      "size": [0.1, 0.42, 0.08],
+      "color": "post",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.42, 0, 0.77],
+      "size": [0.1, 0.42, 0.08],
+      "color": "post",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.77],
+      "size": [0.1, 0.42, 0.08],
+      "color": "post",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.77],
+      "size": [0.1, 0.42, 0.08],
+      "color": "post",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.42, 0, -0.77],
+      "size": [0.1, 0.42, 0.08],
+      "color": "post",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.42, 0, 0.77],
+      "size": [0.1, 0.42, 0.08],
+      "color": "post",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.545, 0.3, -0.42],
+      "radius": 0.2,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.545, 0.43, -0.42],
+      "radius": 0.124,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.03, 0.3, -0.42],
+      "radius": 0.16,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.03, 0.43, -0.42],
+      "radius": 0.0992,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.515, 0.3, -0.42],
+      "radius": 0.18,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.515, 0.43, -0.42],
+      "radius": 0.11159999999999999,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.3, -0.42],
+      "radius": 0.16,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.43, -0.42],
+      "radius": 0.0992,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.515, 0.3, -0.42],
+      "radius": 0.18,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.515, 0.43, -0.42],
+      "radius": 0.11159999999999999,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.03, 0.3, -0.42],
+      "radius": 0.2,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.03, 0.43, -0.42],
+      "radius": 0.124,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.06, 0.3, -0.42],
+      "radius": 0.2,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.06, 0.43, -0.42],
+      "radius": 0.124,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.06, 0.3, 0],
+      "radius": 0.16,
+      "height": 0.13,
+      "color": "pale",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.06, 0.43, 0],
+      "radius": 0.0992,
+      "height": 0.09,
+      "color": "leaf2",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.545, 0.3, 0],
+      "radius": 0.18,
+      "height": 0.13,
+      "color": "pale",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.545, 0.43, 0],
+      "radius": 0.11159999999999999,
+      "height": 0.09,
+      "color": "leaf2",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.03, 0.3, 0],
+      "radius": 0.16,
+      "height": 0.13,
+      "color": "pale",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.03, 0.43, 0],
+      "radius": 0.0992,
+      "height": 0.09,
+      "color": "leaf2",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.515, 0.3, 0],
+      "radius": 0.18,
+      "height": 0.13,
+      "color": "pale",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.515, 0.43, 0],
+      "radius": 0.11159999999999999,
+      "height": 0.09,
+      "color": "leaf2",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.3, 0],
+      "radius": 0.2,
+      "height": 0.13,
+      "color": "pale",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.43, 0],
+      "radius": 0.124,
+      "height": 0.09,
+      "color": "leaf2",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.03, 0.3, 0],
+      "radius": 0.2,
+      "height": 0.13,
+      "color": "pale",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.03, 0.43, 0],
+      "radius": 0.124,
+      "height": 0.09,
+      "color": "leaf2",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.545, 0.3, 0],
+      "radius": 0.16,
+      "height": 0.13,
+      "color": "pale",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.545, 0.43, 0],
+      "radius": 0.0992,
+      "height": 0.09,
+      "color": "leaf2",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.06, 0.3, 0],
+      "radius": 0.18,
+      "height": 0.13,
+      "color": "pale",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.06, 0.43, 0],
+      "radius": 0.11159999999999999,
+      "height": 0.09,
+      "color": "leaf2",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.06, 0.3, 0.42],
+      "radius": 0.16,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.06, 0.43, 0.42],
+      "radius": 0.0992,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.545, 0.3, 0.42],
+      "radius": 0.18,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.545, 0.43, 0.42],
+      "radius": 0.11159999999999999,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.03, 0.3, 0.42],
+      "radius": 0.2,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.03, 0.43, 0.42],
+      "radius": 0.124,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.3, 0.42],
+      "radius": 0.2,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.43, 0.42],
+      "radius": 0.124,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.515, 0.3, 0.42],
+      "radius": 0.16,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.515, 0.43, 0.42],
+      "radius": 0.0992,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.03, 0.3, 0.42],
+      "radius": 0.18,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.03, 0.43, 0.42],
+      "radius": 0.11159999999999999,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.545, 0.3, 0.42],
+      "radius": 0.16,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.545, 0.43, 0.42],
+      "radius": 0.0992,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.06, 0.3, 0.42],
+      "radius": 0.18,
+      "height": 0.13,
+      "color": "leaf",
+      "sides": 7,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.06, 0.43, 0.42],
+      "radius": 0.11159999999999999,
+      "height": 0.09,
+      "color": "pale",
+      "sides": 6,
+      "collide": false
+    }
+  ]
+}

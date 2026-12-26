@@ -1,0 +1,301 @@
+{
+  "formatVersion": 3,
+  "id": "yard-transformer",
+  "name": "Transformer, oil filled",
+  "tags": ["industrial"],
+  "front": 0,
+  "colors": {
+    "plinth": "#8d8a81",
+    "tank": "#6d7a74",
+    "fin": "#5d6964",
+    "lid": "#7b8882",
+    "bushing": "#8a4f3f",
+    "bar": "#a06a42",
+    "sign": "#c9a63f",
+    "ink": "#2b2b2b",
+    "dark": "#3d4446"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.8, 0.16, 2.3],
+      "color": "plinth"
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.16, 0],
+      "size": [0.2, 0.14, 1.4],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.16, 0],
+      "size": [0.2, 0.14, 1.4],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [1.9, 1.45, 1.24],
+      "color": "tank"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, 0],
+      "size": [2.04, 0.1, 1.38],
+      "color": "lid"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5, -0.77],
+      "size": [1.48, 1.05, 0.3],
+      "color": "fin",
+      "top": [1.48, 0.3]
+    },
+    {
+      "type": "box",
+      "pos": [-0.77, 0.44, -0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.44, -0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.33, 0.44, -0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.11, 0.44, -0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.11, 0.44, -0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.33, 0.44, -0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.44, -0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.77, 0.44, -0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5, 0.77],
+      "size": [1.48, 1.05, 0.3],
+      "color": "fin",
+      "top": [1.48, 0.3]
+    },
+    {
+      "type": "box",
+      "pos": [-0.77, 0.44, 0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.44, 0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.33, 0.44, 0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.11, 0.44, 0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.11, 0.44, 0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.33, 0.44, 0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.44, 0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.77, 0.44, 0.825],
+      "size": [0.06, 1.18, 0.39],
+      "color": "tank",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 1.85, 0.2],
+      "radius": 0.1,
+      "height": 0.2,
+      "color": "bushing",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 2.05, 0.2],
+      "radius": 0.065,
+      "height": 0.32,
+      "color": "bushing",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 2.37, 0.2],
+      "radius": 0.025,
+      "height": 0.12,
+      "color": "bar",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.85, 0.2],
+      "radius": 0.1,
+      "height": 0.2,
+      "color": "bushing",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.05, 0.2],
+      "radius": 0.065,
+      "height": 0.32,
+      "color": "bushing",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.37, 0.2],
+      "radius": 0.025,
+      "height": 0.12,
+      "color": "bar",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 1.85, 0.2],
+      "radius": 0.1,
+      "height": 0.2,
+      "color": "bushing",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 2.05, 0.2],
+      "radius": 0.065,
+      "height": 0.32,
+      "color": "bushing",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 2.37, 0.2],
+      "radius": 0.025,
+      "height": 0.12,
+      "color": "bar",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.45, -0.38],
+      "radius": 0.2,
+      "height": 1.5,
+      "color": "lid",
+      "sides": 12,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.85, -0.38],
+      "size": [0.1, 0.17, 0.1],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 1.85, -0.38],
+      "size": [0.1, 0.17, 0.1],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.065, 0.75, 0],
+      "size": [0.23, 0.7, 0.6],
+      "color": "lid"
+    },
+    {
+      "type": "box",
+      "pos": [1.185, 0.95, 0],
+      "size": [0.01, 0.3, 0.32],
+      "color": "sign",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.194, 1, 0],
+      "size": [0.007, 0.2, 0.06],
+      "color": "ink",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "formatVersion": 3,
+  "id": "inshore-boat",
+  "name": "Fishing boat, small",
+  "tags": ["vehicle", "port"],
+  "front": 0,
+  "colors": {
+    "hull": "#4c6670",
+    "keel": "#5a4636",
+    "deck": "#8b8474",
+    "rail": "#d3cfc0",
+    "house": "#c8c4b5",
+    "glass": "#3a4f58",
+    "steel": "#3b4043",
+    "lamp": "#d9d4bf",
+    "stripe": "#b7663f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.4],
+      "size": [0.2, 0.3, 5.2],
+      "color": "keel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.33, -0.925],
+      "size": [1.56, 0.11, 4.25],
+      "color": "deck"
+    },
+    {
+      "type": "box",
+      "pos": [-0.83, 0.3, -0.925],
+      "size": [0.1, 0.82, 4.25],
+      "color": "hull",
+      "lean": [-0.2, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-1.03, 1.12, -0.95],
+      "size": [0.18, 0.06, 4.3],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.44, 0.32, 1.96],
+      "size": [0.12, 0.42, 1.77],
+      "yaw": 26.13,
+      "pitch": 0,
+      "color": "hull",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.51, 0.72, 2.13],
+      "size": [0.12, 0.42, 2.15],
+      "yaw": 25.61,
+      "pitch": 0,
+      "color": "hull",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.53, 1.12, 2.2],
+      "size": [0.16, 0.06, 2.23],
+      "yaw": 26.34,
+      "pitch": 0,
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.83, 0.3, -0.925],
+      "size": [0.1, 0.82, 4.25],
+      "color": "hull",
+      "lean": [0.2, 0]
+    },
+    {
+      "type": "box",
+      "pos": [1.03, 1.12, -0.95],
+      "size": [0.18, 0.06, 4.3],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.44, 0.32, 1.96],
+      "size": [0.12, 0.42, 1.77],
+      "yaw": -26.13,
+      "pitch": 0,
+      "color": "hull",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [0.52, 0.72, 2.13],
+      "size": [0.12, 0.42, 2.15],
+      "yaw": -25.61,
+      "pitch": 0,
+      "color": "hull",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [0.54, 1.12, 2.2],
+      "size": [0.16, 0.06, 2.23],
+      "yaw": -26.34,
+      "pitch": 0,
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, -3.07],
+      "size": [1.8, 0.82, 0.1],
+      "color": "hull"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.12, -3.07],
+      "size": [2.04, 0.06, 0.18],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, 2.93],
+      "size": [0.14, 1.01, 0.46],
+      "color": "keel",
+      "lean": [0, 0.12],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.33, 1.4],
+      "size": [1.16, 0.11, 0.4],
+      "color": "deck"
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "points": [
+        [-0.79, 1.02, 1.52],
+        [0.79, 1.02, 1.52],
+        [0.03, 1.02, 3.02],
+        [-0.03, 1.02, 3.02],
+        [-0.79, 1.09, 1.52],
+        [0.79, 1.09, 1.52],
+        [0.03, 1.09, 3.02],
+        [-0.03, 1.09, 3.02]
+      ],
+      "color": "deck"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.44, 1.47],
+      "size": [1.24, 1.01, 0.06],
+      "color": "house"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.45, 1.47],
+      "size": [1.24, 0.77, 0.04],
+      "color": "glass"
+    },
+    {
+      "type": "box",
+      "pos": [-0.59, 0.44, 0.895],
+      "size": [0.06, 1.01, 1.09],
+      "color": "house"
+    },
+    {
+      "type": "box",
+      "pos": [-0.59, 1.45, 0.905],
+      "size": [0.04, 0.77, 0.91],
+      "color": "glass"
+    },
+    {
+      "type": "box",
+      "pos": [-0.59, 1.45, 0.4],
+      "size": [0.07, 0.77, 0.1],
+      "color": "house",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.59, 1.45, 1.443],
+      "size": [0.07, 0.77, 0.125],
+      "color": "house",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.59, 0.44, 0.895],
+      "size": [0.06, 1.01, 1.09],
+      "color": "house"
+    },
+    {
+      "type": "box",
+      "pos": [0.59, 1.45, 0.905],
+      "size": [0.04, 0.77, 0.91],
+      "color": "glass"
+    },
+    {
+      "type": "box",
+      "pos": [0.59, 1.45, 0.4],
+      "size": [0.07, 0.77, 0.1],
+      "color": "house",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.59, 1.45, 1.443],
+      "size": [0.07, 0.77, 0.125],
+      "color": "house",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.45, 1.472],
+      "size": [0.06, 0.77, 0.064],
+      "color": "house",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.22, 0.945],
+      "size": [1.48, 0.08, 1.43],
+      "color": "rail"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 2.3, 1],
+      "radius": 0.03,
+      "height": 0.9,
+      "color": "steel",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 3.2, 1],
+      "size": [0.16, 0.1, 0.16],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, 1.32],
+      "size": [0.9, 0.12, 0.24],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.18, 1.16],
+      "radius": 0.17,
+      "height": 0.04,
+      "color": "steel",
+      "sides": 10,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.14, -3.31],
+      "size": [0.34, 0.48, 0.38],
+      "color": "steel",
+      "top": [0.28, 0.3],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, -3.54],
+      "size": [0.1, 0.14, 0.65],
+      "yaw": 180,
+      "pitch": 50.65,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.022, 0.9, -0.92],
+      "size": [0.045, 0.12, 4.24],
+      "color": "stripe",
+      "lean": [-0.03, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.023, 0.9, -0.92],
+      "size": [0.045, 0.12, 4.24],
+      "color": "stripe",
+      "lean": [0.03, 0],
+      "collide": false
+    }
+  ]
+}
