@@ -150,6 +150,7 @@
   "stump-sawn-1": "scripts/env-kit.mjs",
   "tapestry": "scripts/calder-south-props.mjs",
   "track-panel-stack": "scripts/harbor-rail-kit.mjs",
+  "transmission-pylon": "scripts/harbor-substation-kit.mjs",
   "tree-birch-1": "scripts/env-kit.mjs",
   "tree-birch-2": "scripts/env-kit.mjs",
   "tree-dead-1": "scripts/env-kit.mjs",

@@ -100,7 +100,7 @@ export default terrainPlan({
   locks: [{ id: 'lock-gate', a: [346, 430], b: [434, 430], w: 3 }],
   sites: [
     { n: 'M1', name: 'Coast guard station', kind: 'major', rect: [66, 46, 146, 100], level: 16, ground: 'Cliff top, four ramps up, rock faces between', landmark: { what: 'Radar mast', x: 124, z: 72, h: 34 } },
-    { n: 'M2', name: 'Substation', kind: 'major', rect: [292, 38, 372, 92], level: 8, ground: 'Level shelf the harbor road crosses, the north woods behind', landmark: { what: 'Pylon', x: 296, z: 80, h: 26 } },
+    { n: 'M2', name: 'Substation', kind: 'major', rect: [292, 28, 396, 92], level: 8, ground: 'Level shelf the harbor road crosses, the north woods behind', paved: false, landmark: { what: 'Pylon', x: 296, z: 46, h: 26, built: true } },
     { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', paved: false, landmark: { what: 'Coaling tower over the line', x: 500, z: 150, h: 22, built: true } },
     { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', landmark: { what: 'Berth crane', x: 560, z: 300, h: 30 } },
     { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast' },
@@ -123,13 +123,15 @@ export default terrainPlan({
   depot: { at: [163, 240] },
   // The rail depot (scripts/harbor-rail-plan.mjs), the same way.
   railDepot: { at: [545, 145] },
+  // The substation (scripts/harbor-substation-plan.mjs), the same way.
+  substation: { at: [360, 60] },
   props: [],
   buildings: [
     { id: 'coast-guard-ops', tag: 'CG operations 28x16, 2 fl', n: 'M1', kind: 'draw', rect: [72, 52, 100, 68], h: 7.5, name: 'Coast guard operations: 28x16, 2 floors (radar and radio room, watch office)' },
     { id: 'coast-guard-crew', tag: 'CG crew block 26x12, 2 fl', n: 'M1', kind: 'draw', rect: [110, 52, 136, 64], h: 7, name: 'Coast guard crew block: 26x12, 2 floors (mess, bunks, first aid)' },
     { id: 'coast-guard-garage', tag: 'CG boat store + armory 22x16', n: 'M1', kind: 'draw', rect: [74, 76, 96, 92], h: 6, name: 'Coast guard boat and vehicle store: 22x16 (armory cage)' },
-    { id: 'substation-hall', tag: 'Substation hall 30x18', n: 'M2', kind: 'mid', rect: [338, 42, 368, 60], h: 8, name: 'Substation hall: 30x18, open (electrical)' },
-    { id: 'substation-yard', tag: 'Transformer yard 28x22', n: 'M2', kind: 'mid', rect: [340, 66, 368, 88], h: 2.5, name: 'Transformer yard: 28x22, fenced (industrial)' },
+    // the substation's compound is built (scripts/harbor-substation.mjs)
+    { id: 'substation-compound', built: true, n: 'M2', rect: [329.8, 30.8, 394, 88.2] },
     // the rail depot's buildings are built (scripts/harbor-rail.mjs, from its plan)
     { id: 'rail-shed', built: true, n: 'M3', rect: [518, 127, 566, 155] },
     { id: 'rail-parts-store', built: true, n: 'M3', rect: [556, 118, 566, 127] },

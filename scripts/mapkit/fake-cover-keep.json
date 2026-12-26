@@ -11,5 +11,15 @@
     "sub-lowloader-wheel-8": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
     "cm-bow-w-joint": "the cargo ship's hull seam where the bow's angled plate meets the side: a drawn skin over a slit too narrow to pass; the plate behind it collides",
     "cm-bow-e-joint": "the cargo ship's hull seam where the bow's angled plate meets the side: a drawn skin over a slit too narrow to pass; the plate behind it collides"
+  },
+  "harbor": {
+    "sub-lowloader-wheel-1": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-2": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-3": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-4": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-5": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-6": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-7": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-8": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck"
   }
 }
