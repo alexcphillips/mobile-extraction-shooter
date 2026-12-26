@@ -4,7 +4,11 @@
 //
 //   node scripts/poi-review.mjs <map> --box x0,z0,x1,z1 [--plan] [--lines] [--eye 1.6]
 //        [--reach name=x,y,z ...] [--from x,z] [--trace x,z,deg ...] [--frame ox,oz,yaw]
+//        [--floor y] [--zone name=x0,z0,x1,z1,y ...] [--way x,y,z:x,y,z ...]
 //        [--before <git ref>] [--shots <out-dir>]
+//
+// Heights are taken from the ground under each spot, so a place on a shelf measures as one at sea
+// level does. --floor y measures a building's own floor instead (a dock, an upper story).
 //
 // --plan    the box at 1 m: '#' solid at standing eye height, 'o' waist only, ',' open
 //           floor under a roof, '.' open sky. Door nodes count as solid (doors are closed).
@@ -18,6 +22,11 @@
 // --trace   one line from x,z at deg (0° +x, 90° +z): its length, end and points along it, also
 //           in a building's own frame with --frame (its group's pos and yaw), to find the gap it
 //           threads.
+// --zone    a named area on the floor at y, at least two of them: for each pair, the share of the
+//           second that someone standing in the first sees (eye to chest, through mesh and glass),
+//           on average and from the best spot. Which place watches which, and where a camper stands.
+// --way     how far the walk is between two spots, as the AI could walk it: through doors, locked
+//           ones too, but up no climb.
 // --shots   five views of the box (one high over its south side, one from each corner) saved
 //           in <out-dir> by map-shot.mjs; with --before <ref>, each the ref's map beside the
 //           disk's, same camera. Use it whenever the POI has changed. Needs `npm run dev`.
@@ -59,6 +68,12 @@ function worldFrom(read, prefabNames) {
   return new lib.CollisionWorld(lib.compileMap(map, prefabs).world);
 }
 const world = worldFrom(readContent, readdirSync('content/prefabs'));
+const all = (k) => args.flatMap((a, i) => (a === k ? [args[i + 1]] : []));
+const FLOOR = opt('--floor') === undefined ? null : Number(opt('--floor'));
+/** What a spot's heights are measured from: the floor asked for, or the ground there. */
+const under = (w, x, z) => FLOOR ?? w.terrain.heightAt(x, z);
+let grid;
+const nav = () => (grid ??= new lib.NavGrid(world));
 
 /** The box's plan cells, row by row: '#' solid at eye, 'o' waist, ',' roofed, '.' sky. */
 function planCells(w) {
@@ -66,13 +81,20 @@ function planCells(w) {
   const solid = (x, y, z) =>
     w.raycast(x - 0.5, y, z, 1, 0, 0, 1) !== Infinity ||
     w.raycast(x, y, z - 0.5, 0, 0, 1, 1) !== Infinity;
-  const roofed = (x, z) => w.raycast(x, 2.2, z, 0, 1, 0, 12) !== Infinity;
+  const roofed = (x, y, z) => w.raycast(x, y, z, 0, 1, 0, 12) !== Infinity;
   const rows = [];
   for (let z = Z0; z <= Z1; z++) {
     let row = '';
     for (let x = X0; x <= X1; x++) {
       const [cx, cz] = [x + 0.5, z + 0.5];
-      row += solid(cx, 1.7, cz) ? '#' : solid(cx, 1.0, cz) ? 'o' : roofed(cx, cz) ? ',' : '.';
+      const y = under(w, cx, cz);
+      row += solid(cx, y + 1.7, cz)
+        ? '#'
+        : solid(cx, y + 1, cz)
+          ? 'o'
+          : roofed(cx, y + 2.2, cz)
+            ? ','
+            : '.';
     }
     rows.push(row);
   }
@@ -121,16 +143,14 @@ if (args.includes('--plan')) {
     );
 }
 
-const reach = [];
-for (let i = 0; i < args.length; i++) if (args[i] === '--reach') reach.push(args[i + 1]);
+const reach = all('--reach');
 if (reach.length) {
-  const nav = new lib.NavGrid(world);
   const [fx, fz] = opt('--from') ? nums(opt('--from')) : [X0 - 3, Z0 - 3];
-  const ref = nav.component[nav.nearest(fx, 0, fz)];
+  const ref = nav().component[nav().nearest(fx, world.terrain.heightAt(fx, fz), fz)];
   for (const r of reach) {
     const [name, at] = r.split('=');
-    const i = nav.nearest(...nums(at));
-    const v = i < 0 ? 'no nav cell' : nav.component[i] === ref ? 'reached' : 'cut off';
+    const i = nav().nearest(...nums(at));
+    const v = i < 0 ? 'no nav cell' : nav().component[i] === ref ? 'reached' : 'cut off';
     console.log(`${name.padEnd(28)} ${v}`);
   }
 }
@@ -140,10 +160,11 @@ if (args.includes('--lines')) {
   const inside = [];
   for (let x = X0 + 0.75; x < X1; x += 1.5)
     for (let z = Z0 + 0.75; z < Z1; z += 1.5) {
-      if (world.raycast(x, eye, z, 1, 0, 0, 0.01) === 0) continue;
+      const y = under(world, x, z) + eye;
+      if (world.raycast(x, y, z, 1, 0, 0, 0.01) === 0) continue;
       for (let k = 0; k < 8; k++) {
         const a = (k * Math.PI) / 4;
-        const d = Math.min(world.raycast(x, eye, z, Math.cos(a), 0, Math.sin(a), 80), 80);
+        const d = Math.min(world.raycast(x, y, z, Math.cos(a), 0, Math.sin(a), 80), 80);
         lens.push(d);
         const [ex, ez] = [x + Math.cos(a) * d, z + Math.sin(a) * d];
         if (d < 80 && ex > X0 && ex < X1 && ez > Z0 && ez < Z1) inside.push([d, x, z, k * 45]);
@@ -175,7 +196,7 @@ for (let i = 0; i < args.length; i++) {
   const [x, z, deg] = nums(args[i + 1]);
   const a = (deg * Math.PI) / 180;
   const [dx, dz] = [Math.cos(a), Math.sin(a)];
-  const d = world.raycast(x, eye, z, dx, 0, dz, 200);
+  const d = world.raycast(x, under(world, x, z) + eye, z, dx, 0, dz, 200);
   const fr = opt('--frame') ? nums(opt('--frame')) : null;
   const local = (px, pz) => {
     if (!fr) return '';
@@ -192,6 +213,76 @@ for (let i = 0; i < args.length; i++) {
     `trace ${x},${z} at ${deg}°: ${d === Infinity ? 'clear' : d.toFixed(1) + ' m'}, ends at (${(x + dx * d).toFixed(1)}, ${(z + dz * d).toFixed(1)})${local(x + dx * d, z + dz * d)}`,
   );
   console.log('  ' + pts.join(' '));
+}
+
+/** Up to `most` spots someone can stand in a zone, spread through it. */
+function standing([x0, z0, x1, z1, y], most = 120) {
+  const g = nav();
+  const out = [];
+  for (let i = 0; i < g.nodeColumn.length; i++) {
+    const p = { x: g.nodeX(i), y: g.nodeY(i), z: g.nodeZ(i) };
+    if (p.x > x0 && p.x < x1 && p.z > z0 && p.z < z1 && Math.abs(p.y - y) < 0.6) out.push(p);
+  }
+  // evenly through the list, which runs along the grid's columns
+  return out.length <= most
+    ? out
+    : Array.from({ length: most }, (_, k) => out[Math.floor((k * out.length) / most)]);
+}
+function sees(a, b) {
+  const [dx, dy, dz] = [b.x - a.x, b.y + 1.2 - a.y - eye, b.z - a.z];
+  const d = Math.hypot(dx, dy, dz);
+  if (d < 0.5) return true;
+  return world.raycast(a.x, a.y + eye, a.z, dx / d, dy / d, dz / d, d, undefined, true) >= d - 0.05;
+}
+const zones = all('--zone').map((v) => {
+  const [name, at] = v.split('=');
+  return { name, spots: standing(nums(at)) };
+});
+for (const z of zones)
+  if (!z.spots.length) console.log(`zone ${z.name}: nowhere to stand (its y?)`);
+for (const from of zones)
+  for (const to of zones) {
+    if (!from.spots.length || !to.spots.length) continue;
+    const seen = from.spots.map((p) => {
+      const n = to.spots.filter((q) => sees(p, q)).length;
+      return [Math.round((100 * n) / to.spots.length), p];
+    });
+    const best = seen.reduce((a, b) => (b[0] > a[0] ? b : a));
+    if (!best[0]) continue;
+    const mean = Math.round(seen.reduce((t, [n]) => t + n, 0) / seen.length);
+    console.log(
+      `${from.name} sees ${to.name}: ${mean}% on average, ${best[0]}% from (${best[1].x.toFixed(1)}, ${best[1].z.toFixed(1)})`,
+    );
+  }
+
+/** The shortest walk between two nav nodes, in meters across the ground. */
+function wayLength(a, b) {
+  const g = nav();
+  // apart in the nav (up a climb): don't search the whole map to say so
+  if (g.component[a] !== g.component[b]) return Infinity;
+  const [best, buckets] = [new Map([[a, 0]]), [[a]]];
+  for (let k = 0; k < buckets.length; k++)
+    for (const n of buckets[k] ?? []) {
+      const d = best.get(n);
+      if (Math.floor(d * 4) !== k) continue;
+      if (n === b) return d;
+      const next = [0, 1, 2, 3, 4, 5, 6, 7].map((q) => g.neighbor(n, q));
+      for (const m of next) {
+        if (m < 0) continue;
+        const e = d + Math.hypot(g.nodeX(m) - g.nodeX(n), g.nodeZ(m) - g.nodeZ(n));
+        if (e >= (best.get(m) ?? Infinity)) continue;
+        best.set(m, e);
+        (buckets[Math.floor(e * 4)] ??= []).push(m);
+      }
+    }
+  return Infinity;
+}
+for (const w of all('--way')) {
+  const [a, b] = w.split(':').map((p) => nav().nearest(...nums(p)));
+  const d = a < 0 || b < 0 ? NaN : wayLength(a, b);
+  console.log(
+    `way ${w}: ${Number.isNaN(d) ? 'no nav cell' : d === Infinity ? 'none' : d.toFixed(0) + ' m'}`,
+  );
 }
 
 if (opt('--shots')) {
