@@ -631,7 +631,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
                   startPage,
                   `Buy order up: ${name} ×${count} at ${formatMoney(price)} each.`,
                 ),
-              refused(`The order for ${name} wasn't placed`),
+              refused(`The order for ${name} wasn't created`),
             );
         }}
         onCollect={() =>
@@ -649,7 +649,13 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
                 `${c.bought.toLocaleString()} item${c.bought === 1 ? '' : 's'} your buy orders bought`,
               );
             if (c.refunded) said.push(`${formatMoney(c.refunded)} back from closed buy orders`);
-            const waiting = c.toMail ? ` Some items had no room and went to Mail.` : '';
+            const waiting =
+              (c.toMail
+                ? ` ${c.toMail} listing${c.toMail === 1 ? "'s" : "s'"} items had no room and went to Mail.`
+                : '') +
+              (c.waiting
+                ? ` Your stash has no room for ${c.waiting.toLocaleString()} item${c.waiting === 1 ? '' : 's'} your buy orders bought: make room and collect them from My listings.`
+                : '');
             if (said.length) reopen(r, startPage, `Collected ${said.join(' and ')}.${waiting}`);
             else if (waiting) setNotice(waiting.trim());
           }, refused('Nothing was collected'))

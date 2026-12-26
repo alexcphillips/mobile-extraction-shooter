@@ -15,6 +15,14 @@
   margin: 0 0 8px;
 }
 
+/* A chip row with the tab's main action at its end. */
+.market-sub-act {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 /* The list sits flush in its panel: the rows carry their own padding and hairlines. */
 .market-panel {
   flex: none;

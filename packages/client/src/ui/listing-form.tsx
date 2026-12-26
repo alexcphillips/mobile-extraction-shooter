@@ -1,5 +1,6 @@
 import {
   MARKET,
+  canFillOrder,
   cantOrder,
   itemDef,
   marketFee,
@@ -61,7 +62,8 @@ export function ListingForm({
   const [bids, setBids] = useState<MarketBidsResponse | null>(null);
   const [filling, setFilling] = useState(false);
   // What buyers pay now: the item's buy orders, if it can have any.
-  const canFill = !!onFill && cantOrder(items, item.item) === null;
+  // Only a copy in full condition fills an order (market.md → Buy orders).
+  const canFill = !!onFill && cantOrder(items, item.item) === null && canFillOrder(items, item);
   useEffect(() => {
     if (!canFill) return;
     let live = true;

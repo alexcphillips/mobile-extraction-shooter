@@ -714,8 +714,33 @@ describe('buy orders', () => {
     expect(await message(await order(ana, floor - 1, 5))).toMatch('a vendor pays that');
     expect(await message(await order(ana, cap + 1, 5))).toMatch('bid at most');
     expect(await message(await order(ana, low, MARKET.maxOrderCount + 1))).toMatch('between 1');
+    const quest = [...items.values()].find((d) => d.type === 'quest')!.id;
+    expect(await message(await order(ana, cap, 1, quest))).toMatch('quest items');
+    // Loot that doesn't stack can be ordered, a few at a time.
     const one = [...items.values()].find((d) => d.type === 'loot' && !d.stack && !d.money)!.id;
-    expect(await message(await order(ana, cap, 1, one))).toMatch('stack');
+    const bounds = bidBounds(items, one);
+    expect(await message(await order(ana, bounds.cap, MARKET.maxOrderSingles + 1, one))).toMatch(
+      'between 1',
+    );
+    expect((await order(ana, bounds.cap, 3, one)).status).toBe(201);
+    const dan = await player(env, 'dan', [found(one), found(one), createItem(items, one)]);
+    const danMe = await dan.ok('GET', '/profile');
+    await dan.ok('POST', `/market/wanted/${one}/fill`, {
+      version: danMe.version,
+      count: 2,
+      total: 2 * bounds.cap,
+    });
+    const anaMe = await ana.ok('GET', '/profile');
+    const got = (await ana.ok('POST', '/market/collect', {
+      version: anaMe.version,
+    })) as MarketCollectResponse;
+    expect(got.collected.bought).toBe(2);
+    // Each its own item in the stash, none found in raid.
+    const copies = got.profile.stash[0]!.items.filter((g) => g.item.item === one);
+    expect(copies.map((g) => [g.item.count, g.item.found])).toEqual([
+      [1, undefined],
+      [1, undefined],
+    ]);
     const poor = await player(env, 'dee', [], low);
     expect(await message(await order(poor, low, 1))).toMatch('with the fee');
     const young = new TestClient(env);
@@ -762,6 +787,62 @@ describe('buy orders', () => {
     const after = await get<MyMarketResponse>(ana, '/market/mine');
     expect(after.refunds).toBe(0);
     expect(after.bought).toBe(0);
+  });
+
+  it('keeps what an order bought in the market while the stash has no room, never in Mail', async () => {
+    const env = testEnv();
+    const ana = await player(env, 'ana');
+    const ben = await player(env, 'ben', [found(AMMO, 30)]);
+    await order(ana, low, 10);
+    expect((await fill(ben, 5, 5 * low)).status).toBe(200);
+    const roomy = (await ana.ok('GET', '/profile')).profile.stash;
+    await edit(env, 'ana', (p) => {
+      p.stash = [p.stash[0]!];
+      while (!addItem(items, p.stash[0]!, createItem(items, 'ammo-338-ap', 1000)));
+    });
+    const me = await ana.ok('GET', '/profile');
+    const full = (await ana.ok('POST', '/market/collect', {
+      version: me.version,
+    })) as MarketCollectResponse;
+    expect(full.collected).toMatchObject({ bought: 0, waiting: 5, toMail: 0 });
+    expect(full.profile.mail ?? []).toHaveLength(0);
+    expect((await get<MyMarketResponse>(ana, '/market/mine')).bought).toBe(5);
+    // With room again, the same collect brings them in.
+    await edit(env, 'ana', (p) => {
+      p.stash = roomy;
+    });
+    const later = (await ana.ok('POST', '/market/collect', {
+      version: full.version,
+    })) as MarketCollectResponse;
+    expect(later.collected).toMatchObject({ bought: 5, waiting: 0 });
+    expect(countOf(later.profile.stash[0]!, AMMO)).toBe(5);
+  });
+
+  it('takes any listable item, filled only by copies in full condition, and delivers one as new', async () => {
+    const env = testEnv();
+    const armor = [...items.values()].find((d) => d.type === 'armor')!.id;
+    const bounds = bidBounds(items, armor);
+    const ana = await player(env, 'ana', [], 10_000_000);
+    expect((await order(ana, bounds.cap, 2, armor)).status).toBe(201);
+    const worn = { ...found(armor), durability: 1 };
+    const ben = await player(env, 'ben', [worn]);
+    const sell = async (client: TestClient) => {
+      const me = await client.ok('GET', '/profile');
+      return client.request('POST', `/market/wanted/${armor}/fill`, {
+        version: me.version,
+        count: 1,
+        total: bounds.cap,
+      });
+    };
+    expect(await message(await sell(ben))).toMatch('full condition');
+    const cyd = await player(env, 'cyd', [found(armor)]);
+    expect((await sell(cyd)).status).toBe(200);
+    const me = await ana.ok('GET', '/profile');
+    const got = (await ana.ok('POST', '/market/collect', {
+      version: me.version,
+    })) as MarketCollectResponse;
+    const mine = got.profile.stash[0]!.items.find((g) => g.item.item === armor)!.item;
+    expect(mine).toEqual(createItem(items, armor));
   });
 
   it('rolls a fill back whole if an order changed under it', async () => {

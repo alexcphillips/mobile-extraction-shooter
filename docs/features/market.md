@@ -31,13 +31,13 @@ A player market after Tarkov's flea market: players list items for money and buy
 
 ### Buy orders
 - A buy order asks for a count of one item at a bid each. It's the mirror of a listing: the whole cost leaves the buyer's profile into escrow when the order is placed, with the same fee a listing pays, not refunded. Orders are capped per player and run as long as a listing.
-- Only items that stack can be ordered: their copies are alike, so an order is a count at a price. Quest items and money never.
+- Any item that can be listed can be ordered, so the two sides of the market cover the same items. An order is a count at a price, so every copy it buys is alike: only a copy as good as new fills one (nothing worn or used up, nothing fitted to it or inside it), and the buyer receives the item as new. An item that doesn't stack is ordered a few at a time, as each takes its own room in the buyer's stash. Quest items and money never.
 - A bid is never under what a vendor pays for the item, and never over a set multiple of it (`MARKET.bidCapRate`).
 - Orders never match listings by themselves. A bid at or over the cheapest listing by someone else is refused, pointing at the listing: buying it is the better deal.
-- A seller fills orders from their stash, never from worn gear, with plain copies found in raid. An item's orders are one pool: the seller picks a count and it fills the best bid first, then the oldest. Your own orders are left out.
+- A seller fills orders from their stash, never from worn gear, with copies found in raid. An item's orders are one pool: the seller picks a count and it fills the best bid first, then the oldest. Your own orders are left out.
 - A seller never gets less than the total they saw: the server fills from the best bids at that moment and refuses, with the new total, if it has gone down.
 - A fill writes only the seller's profile (items out, money in at once, no fee) and the orders, never the buyer's. It is one batch across every order it touches, each guarded by its count left; if any changed under it, nothing happens.
-- What an order bought waits on its fills until the buyer collects, and is never found in raid. Canceling or expiry closes the order, and the money for what wasn't filled comes back through the same collect, each order only at the count read. Items with no room go to Mail; money over the profile's limit waits.
+- What an order bought waits on its fills until the buyer collects, and is never found in raid. Canceling or expiry closes the order, and the money for what wasn't filled comes back through the same collect, each order only at the count read. Bought items the stash has no room for stay in the market, each fill whole, and the buyer collects them from their orders once there's room; they never go to Mail. Money over the profile's limit waits.
 - The Wanted tab shows one tile per item with its best bid and how many are wanted. It opens on what the player's stash can fill; a search over everything also finds items nobody has ordered yet, to place the first.
 - Wherever an item is listed (the listing screen), the best bid is offered beside it as a sale at once.
 - A wipe deletes the player's orders and what they bought and hadn't collected.
@@ -52,8 +52,9 @@ A player market after Tarkov's flea market: players list items for money and buy
 - **Partial buys and partial listings** of a stack are allowed.
 - **Search runs on the server** over item names from content, so it covers every listing, not just one page. The categories are Tarkov's broad groups, and Loot splits by the loot items' own categories.
 - **Buy orders hold the money, and the buyer collects the items** *(user's call)*: the mirror of sellers collecting their money, for the same reason. A fill must not write a buyer's profile that's in a raid or open on another device.
+- **Bought items wait in the market, not in Mail** *(user's call)*: the buyer didn't choose when a fill landed, so what doesn't fit stays where the badge points until they make room.
 - **No automatic matching** *(user's call)*: an order fills only when a seller chooses to, so no trade happens without one side confirming it, and listing and ordering stay single-table batches.
-- **Stackable items only** *(user's call)*: an order for an item whose copies differ would be filled with the worst copy anyone has.
+- **Every listable item, filled by clean copies only** *(user's call)*: ordering only some of what can be listed was confusing, and an order filled by any copy would get the most worn one anyone has.
 - **One pool, best bid first** *(user's call)*: a seller can't pick whose order to fill, which keeps the price fair and makes feeding a chosen account harder.
 - **A cap on the bid** *(user's call)*: an overpriced order is the most direct way to move money to another account.
 - **No barter listings** (asking items instead of money) yet.
@@ -68,4 +69,4 @@ A player market after Tarkov's flea market: players list items for money and buy
 - Pruning old closed listings, sales, orders and fills from the database.
 - The admin board's market pages show listings and sales only, not buy orders and fills.
 - Listing prices have no cap, so an overpriced listing still moves money between accounts (roadmap MO-5).
-- Buy orders for items whose copies differ, and placing one from a quest's or a Hangar upgrade's missing items.
+- Placing a buy order from a quest's or a Hangar upgrade's missing items.

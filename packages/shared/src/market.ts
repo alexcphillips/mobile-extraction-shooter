@@ -5,7 +5,7 @@ import type { ProfileResponse } from './protocol';
 import { settleHand } from './sim/knife';
 import type { ItemRef } from './sim/looting';
 import { addToStash, stashCount, takeFromStash } from './stash';
-import { findToSell, isMoney, sellPrice } from './vendors';
+import { condition, findToSell, isMoney, sellPrice } from './vendors';
 import { levelOf } from './xp';
 
 /*
@@ -45,8 +45,10 @@ export const MARKET = {
   priceCacheMs: 5 * 60 * 1000,
   /** Buy orders a player can have up at once. */
   maxOrders: 10,
-  /** The most of an item one buy order asks for. */
+  /** The most of an item one buy order asks for… */
   maxOrderCount: 1000,
+  /** …and of an item that doesn't stack, each of which takes its own room in the stash. */
+  maxOrderSingles: 20,
   /** A buy order's bid is at most this many times what a vendor pays for the item. */
   bidCapRate: 10,
 } as const;
@@ -301,8 +303,12 @@ export function cantOrder(items: ItemDb, id: string): string | null {
   if (!def) return 'there is no such item';
   if (def.type === 'quest') return "quest items can't be ordered";
   if (isMoney(items, id)) return "money can't be ordered";
-  if (!isPooled(items, id)) return 'only items that stack can be ordered';
   return null;
+}
+
+/** The most of an item one buy order can ask for. */
+export function orderMax(items: ItemDb, id: string): number {
+  return isPooled(items, id) ? MARKET.maxOrderCount : MARKET.maxOrderSingles;
 }
 
 /** The lowest and highest bid for one of an item: a vendor's price, and bidCapRate times it. */
@@ -334,8 +340,9 @@ export function placeOrder(
   if (locked) return locked;
   const bad = cantOrder(items, id);
   if (bad) return bad;
-  if (!Number.isInteger(count) || count < 1 || count > MARKET.maxOrderCount)
-    return `order between 1 and ${MARKET.maxOrderCount.toLocaleString('en')}`;
+  const max = orderMax(items, id);
+  if (!Number.isInteger(count) || count < 1 || count > max)
+    return `order between 1 and ${max.toLocaleString('en')}`;
   if (!Number.isInteger(price) || price < 1) return 'the bid must be a whole number';
   const { floor, cap } = bidBounds(items, id);
   if (price < floor) return `bid at least ${floor.toLocaleString('en')} each: a vendor pays that`;
@@ -348,9 +355,17 @@ export function placeOrder(
   return { def: itemDef(items, id), fee, escrow };
 }
 
-/** Whether a stash item can fill a buy order for `id`: found in raid, and nothing in or on it. */
+/**
+ * Whether an item can fill a buy order for its kind: listable (found in raid, empty,
+ * unloaded) and as good as new, so every copy an order buys is alike: nothing worn or used
+ * up, nothing fitted to it. The stash's own take adds nothing in it and no parts on it.
+ */
+export function canFillOrder(items: ItemDb, item: Item): boolean {
+  return cantList(items, item) === null && !item.fitted && condition(items, item) >= 1;
+}
+
 const fillsOrder = (items: ItemDb, id: string) => (item: Item) =>
-  item.item === id && cantList(items, item) === null;
+  item.item === id && canFillOrder(items, item);
 
 /** How many of an item the stash holds that can fill a buy order. */
 export function orderStock(profile: Profile, items: ItemDb, id: string): number {
@@ -376,8 +391,8 @@ export function sellToOrders(
   const have = orderStock(profile, items, id);
   if (count > have)
     return have
-      ? `you have ${have.toLocaleString('en')} found in raid in your stash`
-      : 'you have none found in raid in your stash';
+      ? `you have ${have.toLocaleString('en')} found in raid and in full condition in your stash`
+      : 'you have none found in raid and in full condition in your stash';
   if (profile.money + total > PROFILE.maxMoney) return 'you are at the money limit';
   takeFromStash(profile, fillsOrder(items, id), count);
   profile.money += total;
@@ -572,7 +587,7 @@ export interface MarketCollectRequest {
   page?: number;
 }
 
-/** What a collect brought in; `toMail` counts the listings and orders whose items had no room and went to Mail. */
+/** What a collect brought in; `toMail` listings' items had no room and went to Mail. */
 export interface MarketCollected {
   money: number;
   sales: number;
@@ -581,6 +596,8 @@ export interface MarketCollected {
   /** Items your buy orders bought, and money back from closed ones (in `money` too). */
   bought: number;
   refunded: number;
+  /** Bought items the stash had no room for: they stay in the market to collect later. */
+  waiting: number;
 }
 
 /** POST /api/market/collect's reply: the profile, and what came in. */

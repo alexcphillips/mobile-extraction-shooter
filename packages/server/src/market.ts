@@ -17,6 +17,7 @@ import {
   buyFor,
   buyListing,
   cantOrder,
+  addToStash,
   placeOrder,
   sellToOrders,
   stackSize,
@@ -1055,8 +1056,9 @@ market.post('/:id/cancel', async (c) => {
 
 /**
  * Collects sale money and the items of canceled or expired listings into the profile,
- * page `page` first. Money past the profile's limit stays to collect later; returned
- * items with no room go into one Mail message (features/mail.md).
+ * page `page` first, with what buy orders bought and closed orders' money. Money past the
+ * profile's limit stays to collect later; returned listings' items with no room go into
+ * one Mail message (features/mail.md), and bought items with no room stay to collect later.
  */
 market.post('/collect', async (c) => {
   const raw = await body(c);
@@ -1111,6 +1113,7 @@ market.post('/collect', async (c) => {
     toMail: 0,
     bought: 0,
     refunded: 0,
+    waiting: 0,
   };
   const saleIds: string[] = [];
   for (const s of sales.results) {
@@ -1162,28 +1165,25 @@ market.post('/collect', async (c) => {
   }
   collected.returned = back.length - collected.toMail - platesBack;
   // What buy orders bought: never found in raid, as anything bought.
+  // A fill the stash has no room for stays in the market, to collect once there is (never
+  // to Mail): each fill comes in whole or not at all.
   const fillIds: string[] = [];
-  const boughtMailed: Item[] = [];
-  let ordersMailed = 0;
   for (const f of fills.results) {
-    fillIds.push(f.id);
     // An item retired since it was bought has nothing to give.
-    if (!items.has(f.item)) continue;
-    collected.bought += f.count;
-    if (addItemToStash(profile, items, { item: f.item, count: f.count }, start)) continue;
+    if (!items.has(f.item)) {
+      fillIds.push(f.id);
+      continue;
+    }
+    // As whole stacks, or one by one for an item that doesn't stack.
     const size = stackSize(itemDef(items, f.item));
+    const stacks: { item: string; count: number }[] = [];
     for (let left = f.count; left > 0; left -= size)
-      boughtMailed.push({ item: f.item, count: Math.min(left, size) });
-    ordersMailed++;
+      stacks.push({ item: f.item, count: Math.min(left, size) });
+    if (addToStash(profile, items, stacks, start)) {
+      fillIds.push(f.id);
+      collected.bought += f.count;
+    } else collected.waiting += f.count;
   }
-  collected.toMail += ordersMailed;
-  if (boughtMailed.length)
-    sendMail(profile, {
-      at: now,
-      title: 'Market orders filled',
-      text: `Your stash had no room for what ${ordersMailed} filled buy order${ordersMailed === 1 ? '' : 's'} bought, so it came here.`,
-      items: boughtMailed,
-    });
   if (mailed.length)
     sendMail(profile, {
       at: now,
