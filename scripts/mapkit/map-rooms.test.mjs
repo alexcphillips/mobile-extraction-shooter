@@ -62,4 +62,18 @@ describe('map-rooms', () => {
     const again = scan([b, stair(-5, 3)]);
     expect(again.doors.map((d) => d.stair)).toEqual(['s-3']);
   });
+
+  it('opens a wall standing through two floors only on the floor its opening starts at', () => {
+    // a two-floor hall, a room off it on each floor, and one doorway, on the ground
+    const tall = [
+      { r: [0, 0, 6, 6], yb: 0, yt: 6 },
+      { r: [6, 0, 12, 6], yb: 0, yt: 3 },
+      { r: [6, 0, 12, 6], yb: 3, yt: 6 },
+    ];
+    const ways = [door('z', 6, 3), door('z', 0, 3)];
+    const slab = box(6, 0, 12, 6, 2.8, 3, '#777777'); // the upper room's floor
+    const found = scan([group('tower', [...roomWalls({ rooms: tall, openings: ways, inside: '#555555', outside: '#333333' }), slab])]);
+    const off = found.rooms.filter((r) => Math.hypot(r.at[0] - 9, r.at[1] - 3) < 0.6).sort((p, q) => p.y - q.y);
+    expect(off.map((r) => r.kind)).toEqual(['room', 'sealed']);
+  });
 });

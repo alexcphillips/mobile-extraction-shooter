@@ -144,12 +144,13 @@ const PIECES = [
   ['bus-lot', 'case-2', 'suitcase', 'bus-lot-bus-1', 194.6, 305.4, -40],
   ['bus-lot', 'bag-1', 'duffle-bag', 'bus-lot-bus-1', 186.6, 291, 80],
   ['bus-lot', 'bag-2', 'duffle-bag', 'bus-lot-bus-1', 176, 305.2, 10],
-  // Museum galleries: what visitors set down and left (the user's note: the galleries were
-  // bare when no painting rolled); the paintings room, then the masters' room upstairs
-  ['museum', 'gallery-pack', 'loot-backpack', 'museum-f59-mall-bench', 299.2, 218.3, 70],
-  ['museum', 'gallery-case', 'briefcase', 'museum-f59-mall-bench', 310.9, 216, -80],
-  ['museum', 'masters-laptop', 'laptop-bag', 'museum-f101-mall-bench', 296.85, 219.8, 0, 0.48],
-  ['museum', 'masters-pack', 'loot-backpack', 'museum-f101-mall-bench', 288.2, 221.8, 30],
+  // The museum: what visitors and staff set down and left (the user's note: the galleries
+  // were bare when no painting rolled): the history hall, the gallery upstairs, the store,
+  // the director's room
+  ['museum', 'hall-case', 'briefcase', 'museum-history-mall-bench-1', 286.2, 222.7, -80],
+  ['museum', 'gallery-pack', 'loot-backpack', 'museum-gallery-mall-bench-1', 288.4, 236.5, 70],
+  ['museum', 'store-pack', 'loot-backpack', 'museum-store-painting-rack-1', 300.6, 257.2, 30],
+  ['museum', 'director-laptop', 'laptop-bag', 'museum-director-executive-desk-1', 287.3, 227.6, 0],
   // Service Alley
   ['alley', 'toolbox-1', 'toolbox', 'alley-6-crate-pallet', 226.4, 121.8, 90],
   ['alley', 'toolbox-2', 'toolbox', 'alley-6-crate-pallet', 215.4, 162.8, 90],
@@ -677,7 +678,7 @@ export function calderLoot(nodes, lib, prefabs) {
   onDesk('garage-v30-metal-desk', blend('mechanic-desk'));
 
   // ---- The motor pool: the crews' kit, what the trucks run on.
-  L.fill('motorpool-loot-tent-kit', each({ medical: 1 }, 0.2));
+  L.fill('motorpool-loot-tent-kit', each({ meds: 1 }, 0.2));
   L.fill('motorpool-loot-locker', blend('soldier-kit', 0.09));
   L.fill(['motorpool-loot-tool-chest', 'motorpool-loot-toolbox'], blend('mechanic', 0.09));
   L.spots(['motorpool-9-crate-pallet', 'motorpool-11-crate-pallet'], blend('army-stores'), {
@@ -692,7 +693,7 @@ export function calderLoot(nodes, lib, prefabs) {
   });
 
   // ---- Plaza: the army's post, the stalls.
-  L.fill('plaza-loot-tent-kit', each({ medical: 1 }, 0.2));
+  L.fill('plaza-loot-tent-kit', each({ meds: 1 }, 0.2));
   L.fill('plaza-loot-tent-bag', blend('soldier-kit', 0.13));
   tables(['plaza-desk-1'], blend('camp-table'));
   L.spots(['plaza-food-stand-1', 'plaza-food-stand-3'], blend('shop-counter'), {
@@ -840,114 +841,61 @@ export function calderLoot(nodes, lib, prefabs) {
   L.spots(['hunting-f63-kitchen-run'], 'groceries', { chance: 0.4, under: 1.3 });
   L.fill('hunting-f53-fridge-v2', mix({ groceries: 1 }, { empty: 0.35 }));
 
-  // ---- City museum (CA-10): its worth spread over three floors (the user's call: no one
-  // hot room). Paintings lean against the free walls and the crates, taken down to be packed;
-  // the city's silver and coins in the cases; records where its business was done. No safe.
-  for (const p of [
-    'museum-f53-display-partition',
-    'museum-f56-display-partition',
-    'museum-f94-display-partition',
-    'museum-f97-display-partition',
-  ])
+  // ---- City museum (CA-10, cut down in CA-15): its worth spread over three floors (the
+  // user's call: no one hot room). Paintings lean against the title wall, the store's racks
+  // and the crates, taken down to be packed; the city's silver and coins in the cases;
+  // records where its business was done. No safe.
+  for (const p of L.ids(/^museum-history-display-partition-[12]$/))
     for (const side of [1, -1])
       L.lean(p, `${p}-painting-${side > 0 ? 'n' : 's'}`, 'all-paintings', {
         side,
-        chance: 0.1,
+        chance: 0.08,
         gap: 0.16,
       });
-  for (const p of [
-    'museum-f39-painting-crate',
-    'museum-f40-painting-crate',
-    'museum-f41-painting-crate',
-    'museum-f42-painting-crate',
-    'museum-f84-painting-crate',
-    'museum-f85-painting-crate',
-  ])
+  for (const p of L.ids(/^museum-store-painting-rack-\d+$/))
+    L.lean(p, `${p}-painting`, 'all-paintings', { chance: 0.12, gap: 0.16 });
+  for (const p of L.ids(/^museum-(dock|store)-painting-crate-\d+$/))
     L.lean(p, `${p}-painting`, 'all-paintings', { chance: 0.05, gap: 0.16 });
   L.spots(
-    [
-      'museum-f2-museum-vitrine',
-      'museum-f3-museum-vitrine',
-      'museum-f60-museum-vitrine',
-      'museum-f61-museum-vitrine',
-      'museum-f62-museum-vitrine',
-      'museum-f63-museum-vitrine',
-      'museum-f65-museum-vitrine',
-    ],
+    L.ids(/^museum-(history|gallery)-museum-vitrine-\d+$/),
     blend('museum-case'),
     // inside, on the felt under the glass, not on the lid
-    { chance: 0.3, under: 1 },
+    { chance: 0.35, under: 1 },
   );
-  // the history hall's bench: a visitor's things left behind, so the hall isn't empty half
-  // the time (the press has no clear surface). Not papers: the museum's are in its archive,
-  // library and offices
-  L.spot('museum-f12-mall-bench', 'museum-hall-bench-spot', blend('personal-bag'), { chance: 0.4 });
-  // the paintings gallery's bench too: the user found the gallery bare
-  L.spot('museum-f59-mall-bench', 'museum-gallery-bench-spot', blend('personal-bag'), {
+  // a visitor's things left on a bench, so the hall and the gallery aren't empty half the
+  // time (the press has no clear surface). Not papers: the museum's are with its records
+  L.spot('museum-history-mall-bench-1', 'museum-hall-bench-spot', blend('personal-bag'), {
     chance: 0.4,
   });
-  // the galleries' side tables, the visitors' bags and an appraiser's case
-  L.spots(L.ids(/^museum-f\d+-console-table$/), 'gallery-papers', { at: [0.3, 0], chance: 0.5 });
-  L.fill(['museum-loot-gallery-pack', 'museum-loot-masters-pack'], blend('personal-bag', 0.11));
-  L.fill('museum-loot-masters-laptop', blend('tech-desk', 0.1));
-  L.fill('museum-loot-gallery-case', mix({ 'gallery-papers': 1 }));
-  L.spots(
-    ['museum-f64-plan-rack', 'museum-f71-metal-shelving', 'museum-f72-metal-shelving'],
-    'documents',
-    {
-      chance: 0.3,
-      under: 1.3,
-    },
-  );
-  L.spots(
-    ['museum-f81-bond-shelf', 'museum-f82-bond-shelf', 'museum-f83-bond-shelf'],
-    'craftwork',
-    {
-      chance: 0.3,
-      under: 1.3,
-    },
-  );
-  L.spots(['museum-f76-conservation-table', 'museum-f77-conservation-table'], 'craftwork-fine', {
-    chance: 0.1,
-    under: 1.3,
-  });
-  L.spots(['museum-f69-bookcase-tall', 'museum-f117-bookcase-tall'], 'documents', {
+  L.spot('museum-gallery-mall-bench-1', 'museum-gallery-bench-spot', blend('personal-bag'), {
     chance: 0.4,
-    under: 1.3,
   });
-  // the library split (the user's note): papers on the reading room's tables, and the rare
-  // books room's old volumes, its glass cases a manuscript's and a fine piece's (inside, on
-  // the felt)
-  L.spots(['museum-f119-wooden-table', 'museum-reading-table-2'], 'documents', { chance: 0.5 });
-  L.spots(['museum-f118-bookcase-tall'], 'gallery-papers', { chance: 0.4, under: 1.3 });
-  L.spots(['museum-rare-case-1'], 'gallery-papers', { chance: 0.5, under: 1 });
-  L.spots(['museum-rare-case-2'], 'craftwork-fine', { chance: 0.5, under: 1 });
+  // the visitors' and staff's bags, and an appraiser's case
+  L.fill(['museum-loot-gallery-pack', 'museum-loot-store-pack'], blend('personal-bag', 0.11));
+  L.fill('museum-loot-director-laptop', blend('tech-desk', 0.1));
+  L.fill('museum-loot-hall-case', mix({ 'gallery-papers': 1 }));
+  // the gallery's charters on their racks; the store's lesser pieces on its shelving
+  L.spots(L.ids(/^museum-gallery-plan-rack-\d+$/), 'documents', { chance: 0.3, under: 1.3 });
+  L.spots(L.ids(/^museum-store-metal-shelving-\d+$/), 'craftwork', { chance: 0.3, under: 1.3 });
   // the shop: its shelves, and the boxed stock on the display between them (the user found
   // the shop bare)
-  L.spots(['museum-f37-carton-display'], 'craftwork', { chance: 0.4 });
-  L.spots(['museum-f35-gift-shop-shelf', 'museum-f36-gift-shop-shelf'], 'craftwork', {
-    chance: 0.55,
-    under: 1.3,
-  });
-  L.spotLoot('museum-f13-reception-desk', blend('service-counter'));
+  L.spots(['museum-shop-carton-display-1'], 'craftwork', { chance: 0.4 });
+  L.spots(L.ids(/^museum-shop-gift-shop-shelf-\d+$/), 'craftwork', { chance: 0.45, under: 1.3 });
+  L.spotLoot('museum-entrance-reception-desk-1', blend('service-counter'));
   // the shop's till: a register and the clerk's things, no groceries
-  L.spotLoot('museum-f34-till-counter', blend('service-counter'));
-  L.spotLoot('museum-f26-monitor-desk', blend('office-desk'));
-  L.fill('museum-f29-metal-cabinet', blend('office-desk', 0.2));
-  // the collection store's cabinet: lesser pieces, like the shelves beside it
-  L.fill('museum-f80-metal-cabinet', blend('museum-crate', 0.2));
-  L.fill('museum-f43-freight-crate', blend('museum-crate', 0.3));
-  L.spotLoot('museum-f67-desk', blend('office-desk'));
-  // the archive: the city's records on the plan chest, papers on the reading table's free end
-  L.spots(L.ids(/^museum-f\d+-plan-chest$/), blend('records-cabinet'), { chance: 0.6 });
-  L.spots(L.ids(/^museum-f\d+-archive-reading-table$/), 'documents', {
+  L.spotLoot('museum-shop-till-counter-1', blend('service-counter'));
+  for (const p of L.ids(/^museum-dock-freight-crate-\d+$/)) L.fill(p, blend('museum-crate', 0.3));
+  // the city's records: on the plan chests in the gallery and the director's room, papers
+  // on the reading table's free end, the director's own in the desk and the bookcase
+  L.spots(L.ids(/^museum-(gallery|director)-plan-chest-\d+$/), blend('records-cabinet'), {
+    chance: 0.6,
+  });
+  L.spots(['museum-director-archive-reading-table-1'], 'documents', {
     at: [0.6, 0.2],
     chance: 0.5,
   });
-  L.spotLoot('museum-f111-executive-desk', blend('executive-desk'));
-  // the office's filing cabinet holds files, like any other
-  L.fill('museum-f70-filing-cabinet', blend('records-cabinet'));
-  L.spot('museum-f102-conference-table', 'museum-board-spot', 'documents', { chance: 0.5 });
+  L.spots(['museum-director-bookcase-tall-1'], 'documents', { chance: 0.5, under: 1.3 });
+  L.spotLoot('museum-director-executive-desk-1', blend('executive-desk'));
 
   // Freight where goods come in (the user's call): the loading docks' pallets roll
   // `freight-floor`, a shop's stock room or receiving `stock-room`. They carry the shuttle

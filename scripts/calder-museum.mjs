@@ -1,15 +1,17 @@
-// Calder's city museum (CA-10), built for scripts/gen-calder.mjs from the plan the user
-// approved (scripts/calder-south-plan.mjs): three floors round an atrium open to a skylight,
-// one block in from the south-east corner (the user's call). Ground: the city history hall,
-// the entrance hall, the atrium with the founders' statue, security, two restrooms, the shop
-// and the loading dock (the best pieces crated for a truck that never came). Floor 2: the
-// paintings gallery, silver and coins, charters and maps, the curator, the archive, the
-// conservation lab and the collection stores. Floor 3: the masters' room, the boardroom, the
-// director and the library; south of it is floor 2's roof, out of reach.
+// Calder's city museum (CA-10, cut down in CA-15), built for scripts/gen-calder.mjs from the
+// plan the user approved (scripts/calder-museum-plan.mjs: its rooms, ways through, windows and
+// every piece of furniture are read from there): three floors round an atrium open to a
+// skylight, one block in from the south-east corner (the user's call). Ground: the city
+// history hall, the entrance hall, the atrium with the founders' statue, the shop and the
+// loading dock. Floor 2: one gallery down the west walk and the collection store. Floor 3:
+// the director's room with the archive in it; south of it is floor 2's roof, out of reach.
+// The rest of each floor is closed off (the user's call: far too much floor): walled all
+// round with no way in and no window.
 //
 // Two ways up inside (the atrium's open stairs, the dock's back stair to floor 2) and one
 // outside (the fire escape in the gap to the east, to floors 2 and 3). Upper windows sit high:
 // you fight for a room, not from it. No loot here (scripts/calder-loot.mjs). Map meters.
+import { ATRIUM, BACK, FLOORS, FOOT, LANDING, UP1, UP2, VOID } from './calder-museum-plan.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
@@ -34,16 +36,8 @@ const C = {
   letter: '#4a3e2c',
 };
 
-export const FOOT = [282, 212, 312, 258];
+export { FOOT };
 const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];
-/** The atrium, its void (open floors 2 and 3 round it) and floor 2's landing into the void. */
-const ATRIUM = [292, 224, 306, 246];
-const VOID = [294, 226, 304, 244];
-const LANDING = [301.2, 226, 303.5, 230];
-/** The open stairs: ground to 2 climbing north, 2 to 3 climbing south; the dock's back stair. */
-const UP1 = [294.6, 226.2, 296.9, 240];
-const UP2 = [301.2, 230, 303.5, 243.8];
-const BACK = [297.5, 248.5, 299.5, 256.5];
 /** The fire escape outside the east wall: two flights side by side and their landings. */
 const ESC1 = [313.4, 229, 314.6, 241];
 const ESC2 = [312.2, 229, 313.4, 241];
@@ -104,95 +98,40 @@ export function museum(street) {
   /** An upper window, its sill over head height. */
   const hi = (axis, c, at, w, y) => win(axis, c, at, w, y + 1.9, 1);
 
-  // ------------------------------------------------------------ rooms
-  const G = {
-    history: [282, 212, 312, 224],
-    entrance: [282, 224, 292, 246],
-    security: [306, 224, 312, 234],
-    wc1: [306, 234, 312, 240],
-    wc2: [306, 240, 312, 246],
-    shop: [282, 246, 296, 258],
-    dock: [296, 246, 312, 258],
-  };
-  const F2 = {
-    paintings: [282, 212, 312, 224],
-    silver: [282, 224, 292, 236],
-    charters: [282, 236, 292, 246],
-    curator: [306, 224, 312, 235],
-    archive: [306, 235, 312, 246],
-    lab: [282, 246, 296, 258],
-    stores: [296, 246, 312, 258],
-  };
-  const F3 = {
-    masters: [282, 212, 312, 224],
-    board: [282, 224, 292, 236],
-    director: [282, 236, 292, 246],
-    // the library split in two (the user's note: one long room read as weird), the wall in the
-    // gap between its bookcases: the reading room, the rare books room
-    library: [306, 224, 312, 236.7],
-    rareBooks: [306, 236.7, 312, 246],
-  };
+  // ------------------------------------------------------------ rooms, from the plan
+  const LEVEL = [F, U2, U3];
+  const HEAD = [CEIL1, CEIL2, TOP];
+  const same = (p, q) => p.every((v, k) => v === q[k]);
+  /** Every space but the atrium, the closed-off ones too: walled like the rest, no way in. */
+  const planned = FLOORS.flatMap((f, i) =>
+    f.rooms.filter((r) => !same(r.rect, ATRIUM)).map((r) => ({ ...r, yb: LEVEL[i], yt: HEAD[i] })),
+  );
   const spaces = [
-    ...Object.values(G).map((r) => ({ r, yb: F, yt: CEIL1 })),
-    ...Object.values(F2).map((r) => ({ r, yb: U2, yt: CEIL2 })),
-    ...Object.values(F3).map((r) => ({ r, yb: U3, yt: TOP })),
+    ...planned.map(({ rect, yb, yt }) => ({ r: rect, yb, yt })),
     { r: ATRIUM, yb: F, yt: TOP },
   ];
-  const openings = [
-    // ways in: the front on East Avenue, the shop's street door, the dock's roller, the fire
-    // exit onto Haldane Street, and the fire escape's doors upstairs
-    op('z', 282, 235, 3.5, F, 3),
-    door('x', 258, 289, F, 1.8),
-    op('z', 312, 252, 3.5, F, 3.2),
-    door('x', 212, 300, F, 1.4),
-    door('z', 312, 242.2, U2, 1),
-    door('z', 312, 227.8, U3, 1),
-    // ground, inside
-    op('x', 224, 287, 2.4, F, 2.8),
-    op('x', 224, 296.5, 3, F, 3),
-    op('z', 292, 235, 4, F, 3),
-    op('x', 246, 287, 1.6, F, 2.4),
-    door('x', 246, 303, F, 1.4),
-    door('z', 296, 252),
-    door('z', 306, 229, F, 1),
-    door('z', 306, 237, F, 0.9),
-    door('z', 306, 243, F, 0.9),
-    // floor 2
-    op('x', 224, 301.5, 3, U2, 2.8),
-    op('x', 224, 289.5, 1.4, U2, 2.4),
-    op('z', 292, 230, 1.6, U2, 2.4),
-    op('z', 292, 241, 1.6, U2, 2.4),
-    door('x', 236, 287, U2),
-    door('x', 246, 293.2, U2),
-    door('x', 246, 300, U2),
-    door('z', 296, 249, U2),
-    door('z', 306, 231, U2, 1),
-    door('z', 306, 239.5, U2, 1),
-    // floor 3
-    op('x', 224, 293.5, 2, U3, 2.6),
-    door('x', 224, 284, U3),
-    door('z', 292, 227.5, U3),
-    door('z', 292, 243.5, U3),
-    door('x', 236, 285, U3, 1),
-    door('z', 306, 226.5, U3),
-    door('z', 306, 245, U3),
-    // ground windows
-    ...[216, 220, 228, 242, 250, 254.5].map((z) => win('z', 282, z, 1.6)),
-    ...[286, 293, 306].map((x) => win('x', 212, x, 1.6)),
-    win('z', 312, 225, 1.2),
-    win('x', 258, 284, 2),
-    win('x', 258, 293, 1.6),
-    win('x', 258, 306, 1.6, F + 2, 0.8),
-    // upper windows, high
-    ...[213.5, 218, 222.5, 231.5, 239, 247, 257].map((z) => hi('z', 282, z, 1.2, U2)),
-    ...[225.5, 244.5].map((z) => hi('z', 282, z, 1.2, U3)),
-    ...[289.5, 309.5].map((x) => hi('x', 212, x, 1.2, U2)),
-    ...[283.5, 296.5, 302.8].map((x) => hi('x', 212, x, 1.2, U3)),
-    hi('z', 312, 232, 1.2, U2),
-    hi('z', 312, 236, 1.2, U3),
-    hi('x', 258, 287, 1.2, U2),
-    hi('x', 258, 309, 1.2, U2),
+  const openSpaces = [
+    ...planned.filter((r) => r.kind !== 'sealed').map(({ rect, yb, yt }) => ({ r: rect, yb, yt })),
+    { r: ATRIUM, yb: F, yt: TOP },
   ];
+  const openings = FLOORS.flatMap((f, i) => {
+    const y = LEVEL[i];
+    const line = (d) => (d.axis === 'x' ? [d.z, d.x] : [d.x, d.z]);
+    return [
+      ...f.doors.map((d) => {
+        const [c, at] = line(d);
+        if (d.style === 'open') return op(d.axis, c, at, d.w, y, d.w >= 4 ? 3 : 2.8);
+        // a wide way in from outside stands open (the front, the dock's roller)
+        if (d.style === 'outside' && d.w > 2) return op(d.axis, c, at, d.w, y, d.h ?? 3);
+        return door(d.axis, c, at, y, d.w);
+      }),
+      ...f.windows.map((w) => {
+        const [c, at] = line(w);
+        if (i > 0) return hi(w.axis, c, at, w.w, y);
+        return w.high ? win(w.axis, c, at, w.w, F + 2, 0.8) : win(w.axis, c, at, w.w);
+      }),
+    ];
+  });
   checkLines(openings);
   const walls = roomWalls({
     rooms: spaces,
@@ -202,7 +141,7 @@ export function museum(street) {
   })
     .map((n, k) => ({ id: id(`wall-${k + 1}`), ...n }))
     .map(clearAtrium(U3));
-  const trims = wallTrims({ walls, spaces, ground: F, id: id('trim'), dado: C.base, trim: C.trim });
+  const trims = wallTrims({ walls, spaces: openSpaces, ground: F, id: id('trim'), dado: C.base, trim: C.trim });
 
   // ------------------------------------------------------------ floors, stairs, balconies
   const north = [281.9, 211.9, 312.1, 246];
@@ -233,13 +172,11 @@ export function museum(street) {
     // the roof over floor 3, open over the void for the skylight
     ...union([north], [VOID], TOP, ROOF, C.slab).map((n, k) => ({ id: id(`roof-${k + 1}`), ...n })),
   ];
-  // parquet in the galleries upstairs
-  for (const [k, r] of [F2.paintings, F3.masters].entries())
-    floors.push(
-      drawn(...out(r, -0.1), k ? U3 : U2, (k ? U3 : U2) + 0.02, C.parquet, {
-        id: id(`parquet-${k + 2}`),
-      }),
-    );
+  // parquet in the gallery upstairs
+  const gallery = planned.find((r) => r.key === 'gallery');
+  floors.push(
+    drawn(...out(gallery.rect, -0.1), U2, U2 + 0.02, C.parquet, { id: id('parquet-2') }),
+  );
   const flight = (name, [x0, z0, x1, z1], y, north) => ({
     id: id(name),
     type: 'stairs',
@@ -299,170 +236,30 @@ export function museum(street) {
   ];
 
   // ------------------------------------------------------------ furniture (no loot: calder-loot)
+  // every piece the plan draws, named by its room: museum-<room>-<prefab>-<n>
   const furniture = [];
-  let fn = 0;
-  const put = (name, x, z, yaw = 0, y = F, extra = {}) =>
+  const count = new Map();
+  const put = (room, name, x, z, yaw = 0, y = F, extra = {}) => {
+    const k = `${room}-${name}`;
+    count.set(k, (count.get(k) ?? 0) + 1);
     furniture.push(
-      prefab(name, x, z, { id: id(`f${++fn}-${name}`), ...(yaw ? { yaw } : {}), ...extra }, y),
+      prefab(name, x, z, { id: id(`${k}-${count.get(k)}`), ...(yaw ? { yaw } : {}), ...extra }, y),
     );
-  // a piece taken out keeps its number, so the pieces after it keep the ids calder-loot names
-  const gone = () => ++fn;
-  const art = (x, z, yaw, y, k) =>
-    put('framed-painting', x, z, yaw, y, { colors: PAINTINGS[k % PAINTINGS.length] });
-  // ground: the history hall's model of the city, its cases and the founders' portraits
-  put('city-model-table', 297, 218);
-  put('museum-vitrine', 285.5, 219);
-  put('museum-vitrine', 308.5, 219.5);
-  put('museum-bust', 284.5, 214.6);
-  put('museum-bust', 309.5, 214.6);
-  [289.5, 303].forEach((x, k) => art(x, 212.1, 0, F, k));
-  put('portrait-gilt', 296.5, 212.1);
-  put('antique-cannon', 304, 219, 90);
-  put('printing-press', 290, 215);
-  put('info-panel', 293, 222.4);
-  put('mall-bench', 291.5, 219.5);
-  // the entrance hall: the ticket desk, the queue, the coats
-  put('reception-desk', 288.5, 229, -90);
-  put('velvet-rope', 285.5, 238.5, 90);
-  put('coat-rack', 291.6, 244, -90);
-  put('mall-bench', 284.2, 245.5, 180);
-  put('armor-stand', 283, 225.3, 90);
-  put('grandfather-clock', 291.75, 226.2, -90);
-  put('donation-box', 283.4, 232.2, 90);
-  // the atrium
-  put('founders-statue', 299.6, 236);
-  put('mall-bench', 299.6, 241.8);
-  put('mall-bench', 299.6, 229.6, 180);
-  put('museum-bust', 305.2, 227.4);
-  put('museum-bust', 305.2, 244.6);
-  put('sculpture-abstract', 304.7, 234.6); // off the door's side
-  // security
-  put('monitor-desk', 309, 233.3, 180);
-  put('office-chair', 309, 232, 180);
-  put('cctv-wall', 311.9, 229, -90, F + 0.9);
-  put('metal-cabinet', 306.7, 225.5, 90);
-  // the restrooms, one each, for everyone
-  put('toilet', 311.55, 238.6, -90);
-  put('bathroom-sink-counter', 309, 234.4);
-  put('toilet', 311.55, 244.6, -90);
-  put('bathroom-sink-counter', 309, 240.4);
-  // the shop
-  put('till-counter', 290.5, 248.4, 180);
-  put('gift-shop-shelf', 285.5, 252.5);
-  put('gift-shop-shelf', 292.5, 253);
-  put('carton-display', 289, 255.6);
-  put('postcard-spinner', 294.6, 249.2);
-  // the dock: the best pieces crated for the truck
-  put('painting-crate', 302, 250.4, 90);
-  put('painting-crate', 303.4, 250.6, 86);
-  put('painting-crate', 306, 256.9);
-  put('painting-crate', 308.3, 256.7, 5);
-  put('freight-crate', 309.5, 248.5);
-  put('pallet-jack', 305, 253.4, 90);
-
-  // floor 2: the paintings gallery, hung on every wall and on two free walls down its middle
-  [285, 294, 299, 304, 306.5].forEach((x, k) => art(x, 212.1, 0, U2, k + 3));
-  [284.5, 296, 307].forEach((x, k) => art(x, 223.9, 180, U2, k + 1));
-  for (const x of [291, 304]) {
-    put('display-partition', x, 218, 0, U2);
-    // no paintings hung on the partitions (the user's): loot leans pieces against them
-    gone();
-    gone();
-  }
-  put('mall-bench', 297.5, 218, 0, U2);
-  // silver and coins
-  for (const [x, z] of [
-    [285, 227.2],
-    [289, 227.6],
-    [285, 232.4],
-    [289, 232.8],
-  ])
-    put('museum-vitrine', x, z, 0, U2);
-  // charters and maps
-  put('plan-rack', 282.35, 242.5, 90, U2);
-  put('museum-vitrine', 287.4, 240, 0, U2);
-  put('wall-art-triptych', 287, 245.9, 180, U2);
-  // the curator and the archive
-  put('desk', 309, 229.5, 0, U2);
-  put('office-chair', 309, 230.6, 180, U2);
-  put('bookcase-tall', 309, 224.35, 0, U2);
-  put('filing-cabinet', 311.6, 233.8, -90, U2);
-  for (const z of [236.6, 238.2]) put('metal-shelving', 311.65, z, -90, U2);
-  // the archive's south shelf and its two filing cabinets, taken out for its own pieces
-  // (the user's note: only filing cabinets): they're added last, below
-  gone();
-  gone();
-  gone();
-  // the conservation lab: paintings face up on the tables, one on the easel, the solvents' cabinet
-  put('conservation-table', 288, 251, 0, U2);
-  put('conservation-table', 288, 255, 180, U2);
-  art(282.1, 251.6, 90, U2, 2);
-  put('conservation-easel', 284, 254.4, 90, U2);
-  put('metal-cabinet', 295.35, 256.6, -90, U2);
-  // the collection stores: shelves of boxed pieces, crates waiting
-  put('bond-shelf', 304.5, 257.45, 180, U2);
-  put('bond-shelf', 308.5, 257.45, 180, U2);
-  put('bond-shelf', 311.45, 250, -90, U2);
-  put('painting-crate', 303, 249.2, 90, U2);
-  put('painting-crate', 304.4, 249.4, 94, U2);
-
-  // floor 3: the masters' room
-  [286.6, 291, 299.9, 306.2, 309.8].forEach((x, k) => art(x, 212.1, 0, U3, k + 8));
-  [285.8, 308.5].forEach((x, k) => art(x, 223.9, 180, U3, k + 2));
-  put('portrait-gilt', 302, 223.9, 180, U3);
-  for (const x of [290.5, 304.5]) {
-    put('display-partition', x, 218, 0, U3);
-    gone();
-    gone();
-  }
-  put('museum-bust', 297.5, 216.2, 0, U3);
-  put('mall-bench', 297.5, 219.8, 0, U3);
-  // the boardroom
-  put('conference-table', 287, 230, 90, U3);
-  for (const z of [228.4, 230, 231.6])
-    for (const [x, yaw] of [
-      [285.9, 90],
-      [288.1, -90],
-    ])
-      put('wooden-chair', x, z, yaw, U3);
-  put('drinks-cabinet', 291.6, 233.5, -90, U3);
-  put('tapestry', 282.1, 231, 90, U3);
-  // the director
-  put('executive-desk', 287.4, 241, 180, U3); // its drawers to the chair
-  put('office-chair', 287.4, 242.4, 180, U3);
-  put('bookcase-tall', 282.35, 241, 90, U3);
-  gone(); // the director's filing cabinet, taken out (the user's)
-  put('globe-stand', 284.2, 244.6, 0, U3);
-  // the library
-  for (const z of [231.6, 235, 238.4]) put('bookcase-tall', 311.65, z, -90, U3);
-  put('wooden-table', 308.6, 229.6, 0, U3);
-  for (const x of [307.6, 309.6]) put('wooden-chair', x, 230.8, 180, U3);
-
-  // added last, so the pieces before keep the ids calder-loot names: the curator's card
-  // catalog on the east wall and the cataloging table south of the desk (the user's notes:
-  // the room read as any office)
-  put('card-catalog', 311.7, 227.2, -90, U2);
-  put('cataloging-table', 309, 233.2, 0, U2);
-  // the archive as an archive (the user's note: it was only filing cabinets): compact
-  // shelving on its rails along the east wall, the plan chest by the door, the reading table
-  // between them with its chair
-  put('compact-shelving', 310.85, 244.75, -90, U2); // clear of the fire escape's door
-  put('plan-chest', 306.6, 243.9, 90, U2);
-  put('archive-reading-table', 308.5, 240.7, 0, U2);
-  put('wooden-chair', 308.5, 241.6, 180, U2);
-  // the lab's next jobs, crated, standing east of the tables: solid cover in the open room
-  put('painting-crate', 292.8, 253.2, 90, U2);
-  put('painting-crate', 294.1, 253.4, 84, U2);
-  // the galleries' side tables, the exhibition's catalogs and papers on them (the user's note:
-  // the galleries were bare when no painting rolled): the paintings room's on its west wall,
-  // the masters' on its east
-  put('console-table', 282.35, 218, 90, U2);
-  put('console-table', 311.65, 218, -90, U3);
-  // the reading room's second table, and the rare books room's glass cases facing its door
-  put('wooden-table', 308.6, 233.4, 0, U3, { id: id('reading-table-2') });
-  for (const x of [307.6, 309.6]) put('wooden-chair', x, 234.6, 180, U3);
-  put('museum-vitrine', 308.2, 240.6, -90, U3, { id: id('rare-case-1') });
-  put('museum-vitrine', 308.2, 243.2, -90, U3, { id: id('rare-case-2') });
+  };
+  FLOORS.forEach((f, i) => {
+    for (const r of f.rooms)
+      for (const t of r.things) put(r.key, t.prefab, t.at[0], t.at[1], t.yaw, LEVEL[i]);
+  });
+  // what hangs on the walls (not on the plan: nothing to walk round)
+  const art = (room, x, z, yaw, y, k) =>
+    put(room, 'framed-painting', x, z, yaw, y, { colors: PAINTINGS[k % PAINTINGS.length] });
+  // the history hall: the founders' portrait between two views of the old city
+  [288.9, 303.9].forEach((x, k) => art('history', x, 212.1, 0, F, k));
+  put('history', 'portrait-gilt', 297, 212.1);
+  // the gallery's north wall, over the cases
+  art('gallery', 287, 224.1, 0, U2, 2);
+  // the director's west wall
+  put('director', 'tapestry', 282.1, 231.5, 90, U3);
 
   return group('museum', [
     group('museum-inside', [...walls, ...trims, ...floors, ...stairs, ...parapets, ...rails]),

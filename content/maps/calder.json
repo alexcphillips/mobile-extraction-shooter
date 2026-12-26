@@ -2336,6 +2336,42 @@
             },
             {
               "type": "patrol",
+              "id": "pt-museum",
+              "points": [
+                { "pos": [301, 0.15, 232], "wait": 4, "radius": 1.5 },
+                { "pos": [295, 0.15, 221], "wait": 4, "radius": 1.5 },
+                { "pos": [287, 0.15, 236], "wait": 4, "radius": 1.5 },
+                { "pos": [293, 4.45, 235], "wait": 4, "radius": 1.5 },
+                { "pos": [287, 4.45, 233], "wait": 4, "radius": 1.5 },
+                { "pos": [301, 4.45, 248.2], "wait": 4, "radius": 1.5 },
+                { "pos": [293, 8.75, 235], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-museum-1",
+              "pos": [301, 0.15, 232],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-museum",
+              "oneOf": "calder-museum",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-museum-2",
+              "pos": [293, 4.45, 235],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-museum",
+              "oneOf": "calder-museum",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "patrol",
               "id": "pt-pharmacy",
               "points": [
                 { "pos": [63.5, 0.15, 111], "wait": 4, "radius": 1.5 },
@@ -2639,6 +2675,22 @@
               "kind": "loot",
               "radius": 10,
               "area": "south"
+            },
+            {
+              "type": "poi",
+              "id": "poi-museum-1",
+              "pos": [301, 0.15, 232],
+              "kind": "loot",
+              "radius": 10,
+              "area": "east"
+            },
+            {
+              "type": "poi",
+              "id": "poi-museum-2",
+              "pos": [293, 4.45, 235],
+              "kind": "loot",
+              "radius": 10,
+              "area": "east"
             },
             {
               "type": "poi",
@@ -55652,7 +55704,7 @@
                   "pos": [287.1, 0.15, 224],
                   "size": [10, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": -0.1, "width": 2.4, "bottom": 0, "top": 2.8 }]
+                  "openings": [{ "along": 2.5, "width": 2.4, "bottom": 0, "top": 2.8 }]
                 },
                 {
                   "id": "museum-wall-3",
@@ -55668,7 +55720,7 @@
                   "pos": [287.1, 0.15, 246],
                   "size": [10, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": -0.1, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [{ "along": -0.1, "width": 1.6, "bottom": 0, "top": 2.8 }]
                 },
                 {
                   "id": "museum-wall-5",
@@ -55681,22 +55733,6 @@
                 {
                   "id": "museum-wall-6",
                   "type": "wall",
-                  "pos": [309, 0.15, 234],
-                  "size": [5.8, 4, 0.2],
-                  "color": "#e7e2d6",
-                  "openings": []
-                },
-                {
-                  "id": "museum-wall-7",
-                  "type": "wall",
-                  "pos": [309, 0.15, 240],
-                  "size": [5.8, 4, 0.2],
-                  "color": "#e7e2d6",
-                  "openings": []
-                },
-                {
-                  "id": "museum-wall-8",
-                  "type": "wall",
                   "pos": [297, 0.15, 258],
                   "size": [30.2, 4, 0.2],
                   "color": "#c9c2b0",
@@ -55708,26 +55744,15 @@
                   ]
                 },
                 {
-                  "id": "museum-wall-9",
-                  "type": "wall",
-                  "pos": [297, 4.45, 212],
-                  "size": [30.2, 4, 0.2],
-                  "color": "#c9c2b0",
-                  "openings": [
-                    { "along": -7.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": 12.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
-                  ]
-                },
-                {
-                  "id": "museum-wall-10",
+                  "id": "museum-wall-7",
                   "type": "wall",
                   "pos": [287.1, 4.45, 224],
                   "size": [10, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": 2.4, "width": 1.4, "bottom": 0, "top": 2.4 }]
+                  "openings": []
                 },
                 {
-                  "id": "museum-wall-11",
+                  "id": "museum-wall-8",
                   "type": "wall",
                   "pos": [308.9, 4.45, 224],
                   "size": [6, 4, 0.2],
@@ -55735,15 +55760,7 @@
                   "openings": []
                 },
                 {
-                  "id": "museum-wall-12",
-                  "type": "wall",
-                  "pos": [287, 4.45, 236],
-                  "size": [9.8, 4, 0.2],
-                  "color": "#e7e2d6",
-                  "openings": [{ "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 }]
-                },
-                {
-                  "id": "museum-wall-13",
+                  "id": "museum-wall-9",
                   "type": "wall",
                   "pos": [287.1, 4.45, 246],
                   "size": [10, 4, 0.2],
@@ -55751,7 +55768,7 @@
                   "openings": []
                 },
                 {
-                  "id": "museum-wall-14",
+                  "id": "museum-wall-10",
                   "type": "wall",
                   "pos": [308.9, 4.45, 246],
                   "size": [6, 4, 0.2],
@@ -55759,46 +55776,41 @@
                   "openings": []
                 },
                 {
-                  "id": "museum-wall-15",
+                  "id": "museum-wall-11",
                   "type": "wall",
-                  "pos": [309, 4.45, 235],
+                  "pos": [309, 4.45, 239],
                   "size": [5.8, 4, 0.2],
                   "color": "#e7e2d6",
                   "openings": []
                 },
                 {
-                  "id": "museum-wall-16",
+                  "id": "museum-wall-12",
                   "type": "wall",
                   "pos": [297, 4.45, 258],
                   "size": [30.2, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": -10, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
                     { "along": 12, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
                   ]
                 },
                 {
-                  "id": "museum-wall-17",
+                  "id": "museum-wall-13",
                   "type": "wall",
-                  "pos": [297, 8.75, 212],
-                  "size": [30.2, 3.8, 0.2],
+                  "pos": [297, 4.45, 212],
+                  "size": [30.2, 4, 0.2],
                   "color": "#c9c2b0",
-                  "openings": [
-                    { "along": -13.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": -0.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": 5.8, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
-                  ]
+                  "openings": []
                 },
                 {
-                  "id": "museum-wall-18",
+                  "id": "museum-wall-14",
                   "type": "wall",
                   "pos": [287.1, 8.75, 224],
                   "size": [10, 3.8, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": -3.1, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": []
                 },
                 {
-                  "id": "museum-wall-19",
+                  "id": "museum-wall-15",
                   "type": "wall",
                   "pos": [308.9, 8.75, 224],
                   "size": [6, 3.8, 0.2],
@@ -55806,15 +55818,31 @@
                   "openings": []
                 },
                 {
-                  "id": "museum-wall-20",
+                  "id": "museum-wall-16",
+                  "type": "wall",
+                  "pos": [309, 8.75, 231],
+                  "size": [5.8, 3.8, 0.2],
+                  "color": "#e7e2d6",
+                  "openings": []
+                },
+                {
+                  "id": "museum-wall-17",
                   "type": "wall",
                   "pos": [287, 8.75, 236],
                   "size": [9.8, 3.8, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": -2, "width": 1, "bottom": 0, "top": 2.2 }]
+                  "openings": []
                 },
                 {
-                  "id": "museum-wall-21",
+                  "id": "museum-wall-18",
+                  "type": "wall",
+                  "pos": [297, 8.75, 212],
+                  "size": [30.2, 3.8, 0.2],
+                  "color": "#c9c2b0",
+                  "openings": []
+                },
+                {
+                  "id": "museum-wall-19",
                   "type": "wall",
                   "pos": [286.9, 8.75, 246],
                   "size": [10, 3.8, 0.2],
@@ -55822,7 +55850,7 @@
                   "openings": []
                 },
                 {
-                  "id": "museum-wall-22",
+                  "id": "museum-wall-20",
                   "type": "wall",
                   "pos": [309.1, 8.75, 246],
                   "size": [6, 3.8, 0.2],
@@ -55830,39 +55858,26 @@
                   "openings": []
                 },
                 {
-                  "id": "museum-wall-23",
-                  "type": "wall",
-                  "pos": [309, 8.75, 236.7],
-                  "size": [5.8, 3.8, 0.2],
-                  "color": "#e7e2d6",
-                  "openings": []
-                },
-                {
-                  "id": "museum-wall-24",
+                  "id": "museum-wall-21",
                   "type": "wall",
                   "pos": [299, 0.15, 224],
                   "size": [14.2, 12.4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [
-                    { "along": -2.5, "width": 3, "bottom": 0, "top": 3 },
-                    { "along": 2.5, "width": 3, "bottom": 4.3, "top": 7.1 },
-                    { "along": -5.5, "width": 2, "bottom": 8.6, "top": 11.2 }
-                  ]
+                  "openings": [{ "along": 0, "width": 5, "bottom": 0, "top": 3 }]
                 },
                 {
-                  "id": "museum-wall-25",
+                  "id": "museum-wall-22",
                   "type": "wall",
                   "pos": [299, 0.15, 246],
                   "size": [14.2, 12.4, 0.2],
                   "color": "#e7e2d6",
                   "openings": [
                     { "along": 4, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": -5.8, "width": 1.2, "bottom": 4.3, "top": 6.5 },
-                    { "along": 1, "width": 1.2, "bottom": 4.3, "top": 6.5 }
+                    { "along": 2, "width": 1.4, "bottom": 4.3, "top": 6.5 }
                   ]
                 },
                 {
-                  "id": "museum-wall-26",
+                  "id": "museum-wall-23",
                   "type": "wall",
                   "pos": [282, 0.15, 235],
                   "yaw": 90,
@@ -55879,19 +55894,16 @@
                   ]
                 },
                 {
-                  "id": "museum-wall-27",
+                  "id": "museum-wall-24",
                   "type": "wall",
                   "pos": [312, 0.15, 235],
                   "yaw": 90,
                   "size": [45.8, 4, 0.2],
                   "color": "#c9c2b0",
-                  "openings": [
-                    { "along": -17, "width": 3.5, "bottom": 0, "top": 3.2 },
-                    { "along": 10, "width": 1.2, "bottom": 0.9, "top": 2.7, "glass": "#c2cdc8" }
-                  ]
+                  "openings": [{ "along": -17, "width": 3.5, "bottom": 0, "top": 3.2 }]
                 },
                 {
-                  "id": "museum-wall-28",
+                  "id": "museum-wall-25",
                   "type": "wall",
                   "pos": [296, 0.15, 252],
                   "yaw": 90,
@@ -55900,69 +55912,57 @@
                   "openings": [{ "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 }]
                 },
                 {
-                  "id": "museum-wall-29",
+                  "id": "museum-wall-26",
                   "type": "wall",
                   "pos": [282, 4.45, 235],
                   "yaw": 90,
                   "size": [45.8, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": 21.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": 17, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": 12.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
                     { "along": 3.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": -4, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": -12, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": -22, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
+                    { "along": -4, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
                   ]
                 },
                 {
-                  "id": "museum-wall-30",
+                  "id": "museum-wall-27",
                   "type": "wall",
                   "pos": [312, 4.45, 235],
                   "yaw": 90,
                   "size": [45.8, 4, 0.2],
                   "color": "#c9c2b0",
-                  "openings": [
-                    { "along": -7.2, "width": 1, "bottom": 0, "top": 2.2 },
-                    { "along": 3, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
-                  ]
+                  "openings": [{ "along": -7.2, "width": 1, "bottom": 0, "top": 2.2 }]
                 },
                 {
-                  "id": "museum-wall-31",
+                  "id": "museum-wall-28",
                   "type": "wall",
                   "pos": [296, 4.45, 252],
                   "yaw": 90,
                   "size": [11.8, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": 3, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": []
                 },
                 {
-                  "id": "museum-wall-32",
+                  "id": "museum-wall-29",
+                  "type": "wall",
+                  "pos": [312, 8.75, 229],
+                  "yaw": 90,
+                  "size": [33.8, 3.8, 0.2],
+                  "color": "#c9c2b0",
+                  "openings": [{ "along": 1.2, "width": 1, "bottom": 0, "top": 2.2 }]
+                },
+                {
+                  "id": "museum-wall-30",
                   "type": "wall",
                   "pos": [282, 8.75, 229],
                   "yaw": 90,
                   "size": [33.8, 3.8, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": 3.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" },
-                    { "along": -15.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
+                    { "along": 3.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
                   ]
                 },
                 {
-                  "id": "museum-wall-33",
-                  "type": "wall",
-                  "pos": [312, 8.75, 229],
-                  "yaw": 90,
-                  "size": [33.8, 3.8, 0.2],
-                  "color": "#c9c2b0",
-                  "openings": [
-                    { "along": 1.2, "width": 1, "bottom": 0, "top": 2.2 },
-                    { "along": -7, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#c2cdc8" }
-                  ]
-                },
-                {
-                  "id": "museum-wall-34",
+                  "id": "museum-wall-31",
                   "type": "wall",
                   "pos": [292, 0.15, 235],
                   "yaw": 90,
@@ -55970,68 +55970,46 @@
                   "color": "#e7e2d6",
                   "openings": [
                     { "along": 0, "width": 4, "bottom": 0, "top": 3 },
-                    { "along": 5, "width": 1.6, "bottom": 4.3, "top": 6.7 },
-                    { "along": -6, "width": 1.6, "bottom": 4.3, "top": 6.7 },
-                    { "along": 7.5, "width": 1.2, "bottom": 8.6, "top": 10.8 },
-                    { "along": -8.5, "width": 1.2, "bottom": 8.6, "top": 10.8 }
+                    { "along": 5.5, "width": 4, "bottom": 4.3, "top": 7.3 },
+                    { "along": -5.5, "width": 4, "bottom": 4.3, "top": 7.3 },
+                    { "along": 8.6, "width": 1.4, "bottom": 8.6, "top": 10.8 }
                   ]
                 },
                 {
-                  "id": "museum-wall-35",
+                  "id": "museum-wall-32",
                   "type": "wall",
                   "pos": [306, 0.15, 235],
                   "yaw": 90,
                   "size": [21.8, 12.4, 0.2],
                   "color": "#e7e2d6",
                   "openings": [
-                    { "along": 6, "width": 1, "bottom": 0, "top": 2.2 },
-                    { "along": -2, "width": 0.9, "bottom": 0, "top": 2.2 },
-                    { "along": -8, "width": 0.9, "bottom": 0, "top": 2.2 },
-                    { "along": 4, "width": 1, "bottom": 4.3, "top": 6.5 },
-                    { "along": -4.5, "width": 1, "bottom": 4.3, "top": 6.5 },
-                    { "along": 8.5, "width": 1.2, "bottom": 8.6, "top": 10.8 },
-                    { "along": -10, "width": 1.2, "bottom": 8.6, "top": 10.8 }
+                    { "along": -7.5, "width": 3, "bottom": 4.3, "top": 7.1 },
+                    { "along": 7.4, "width": 3, "bottom": 8.6, "top": 11.4 }
                   ]
                 },
                 {
-                  "id": "museum-wall-36",
+                  "id": "museum-wall-33",
                   "type": "door",
                   "pos": [289, 0.15, 258],
                   "size": [1.76, 2.18],
                   "color": "#6b5a44"
                 },
                 {
-                  "id": "museum-wall-37",
+                  "id": "museum-wall-34",
                   "type": "door",
                   "pos": [300, 0.15, 212],
                   "size": [1.36, 2.18],
                   "color": "#6b5a44"
                 },
                 {
-                  "id": "museum-wall-38",
-                  "type": "door",
-                  "pos": [312, 4.45, 242.2],
-                  "yaw": 90,
-                  "size": [0.96, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-39",
-                  "type": "door",
-                  "pos": [312, 8.75, 227.8],
-                  "yaw": 90,
-                  "size": [0.96, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-40",
+                  "id": "museum-wall-35",
                   "type": "door",
                   "pos": [303, 0.15, 246],
                   "size": [1.36, 2.18],
                   "color": "#6b5a44"
                 },
                 {
-                  "id": "museum-wall-41",
+                  "id": "museum-wall-36",
                   "type": "door",
                   "pos": [296, 0.15, 252],
                   "yaw": 90,
@@ -56039,118 +56017,34 @@
                   "color": "#6b5a44"
                 },
                 {
-                  "id": "museum-wall-42",
+                  "id": "museum-wall-37",
                   "type": "door",
-                  "pos": [306, 0.15, 229],
+                  "pos": [312, 4.45, 242.2],
                   "yaw": 90,
                   "size": [0.96, 2.18],
                   "color": "#6b5a44"
                 },
                 {
-                  "id": "museum-wall-43",
+                  "id": "museum-wall-38",
                   "type": "door",
-                  "pos": [306, 0.15, 237],
+                  "pos": [301, 4.45, 246],
+                  "size": [1.36, 2.18],
+                  "color": "#6b5a44"
+                },
+                {
+                  "id": "museum-wall-39",
+                  "type": "door",
+                  "pos": [292, 8.75, 226.4],
                   "yaw": 90,
-                  "size": [0.86, 2.18],
+                  "size": [1.36, 2.18],
                   "color": "#6b5a44"
                 },
                 {
-                  "id": "museum-wall-44",
+                  "id": "museum-wall-40",
                   "type": "door",
-                  "pos": [306, 0.15, 243],
-                  "yaw": 90,
-                  "size": [0.86, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-45",
-                  "type": "door",
-                  "pos": [287, 4.45, 236],
-                  "size": [1.16, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-46",
-                  "type": "door",
-                  "pos": [293.2, 4.45, 246],
-                  "size": [1.16, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-47",
-                  "type": "door",
-                  "pos": [300, 4.45, 246],
-                  "size": [1.16, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-48",
-                  "type": "door",
-                  "pos": [296, 4.45, 249],
-                  "yaw": 90,
-                  "size": [1.16, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-49",
-                  "type": "door",
-                  "pos": [306, 4.45, 231],
+                  "pos": [312, 8.75, 227.8],
                   "yaw": 90,
                   "size": [0.96, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-50",
-                  "type": "door",
-                  "pos": [306, 4.45, 239.5],
-                  "yaw": 90,
-                  "size": [0.96, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-51",
-                  "type": "door",
-                  "pos": [284, 8.75, 224],
-                  "size": [1.16, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-52",
-                  "type": "door",
-                  "pos": [292, 8.75, 227.5],
-                  "yaw": 90,
-                  "size": [1.16, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-53",
-                  "type": "door",
-                  "pos": [292, 8.75, 243.5],
-                  "yaw": 90,
-                  "size": [1.16, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-54",
-                  "type": "door",
-                  "pos": [285, 8.75, 236],
-                  "size": [0.96, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-55",
-                  "type": "door",
-                  "pos": [306, 8.75, 226.5],
-                  "yaw": 90,
-                  "size": [1.16, 2.18],
-                  "color": "#6b5a44"
-                },
-                {
-                  "id": "museum-wall-56",
-                  "type": "door",
-                  "pos": [306, 8.75, 245],
-                  "yaw": 90,
-                  "size": [1.16, 2.18],
                   "color": "#6b5a44"
                 },
                 {
@@ -56283,32 +56177,32 @@
                 },
                 {
                   "type": "box",
-                  "pos": [283.95, 0.18, 223.885],
-                  "size": [3.7, 0.82, 0.03],
+                  "pos": [285.25, 0.18, 223.885],
+                  "size": [6.3, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
                   "id": "museum-trim-17"
                 },
                 {
                   "type": "box",
-                  "pos": [290.1, 0.18, 223.885],
-                  "size": [3.8, 0.82, 0.03],
+                  "pos": [291.4, 0.18, 223.885],
+                  "size": [1.2, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
                   "id": "museum-trim-18"
                 },
                 {
                   "type": "box",
-                  "pos": [283.95, 0.18, 224.115],
-                  "size": [3.7, 0.82, 0.03],
+                  "pos": [285.25, 0.18, 224.115],
+                  "size": [6.3, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
                   "id": "museum-trim-19"
                 },
                 {
                   "type": "box",
-                  "pos": [290.1, 0.18, 224.115],
-                  "size": [3.8, 0.82, 0.03],
+                  "pos": [291.4, 0.18, 224.115],
+                  "size": [1.2, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
                   "id": "museum-trim-20"
@@ -56323,9 +56217,9 @@
                 },
                 {
                   "type": "box",
-                  "pos": [308.95, 0.18, 224.115],
-                  "size": [5.9, 0.82, 0.03],
-                  "color": "#8a8478",
+                  "pos": [308.95, 0.15, 224.14],
+                  "size": [5.9, 0.7, 0.08],
+                  "color": "#6b5a44",
                   "collide": false,
                   "id": "museum-trim-22"
                 },
@@ -56363,9 +56257,9 @@
                 },
                 {
                   "type": "box",
-                  "pos": [308.95, 0.18, 245.885],
-                  "size": [5.9, 0.82, 0.03],
-                  "color": "#8a8478",
+                  "pos": [308.95, 0.15, 245.86],
+                  "size": [5.9, 0.7, 0.08],
+                  "color": "#6b5a44",
                   "collide": false,
                   "id": "museum-trim-27"
                 },
@@ -56379,43 +56273,11 @@
                 },
                 {
                   "type": "box",
-                  "pos": [309, 0.18, 233.885],
-                  "size": [5.8, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-29"
-                },
-                {
-                  "type": "box",
-                  "pos": [309, 0.18, 234.115],
-                  "size": [5.8, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-30"
-                },
-                {
-                  "type": "box",
-                  "pos": [309, 0.18, 239.885],
-                  "size": [5.8, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-31"
-                },
-                {
-                  "type": "box",
-                  "pos": [309, 0.18, 240.115],
-                  "size": [5.8, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-32"
-                },
-                {
-                  "type": "box",
                   "pos": [285.05, 0.18, 257.885],
                   "size": [6.1, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-33"
+                  "id": "museum-trim-29"
                 },
                 {
                   "type": "box",
@@ -56423,7 +56285,7 @@
                   "size": [2.1, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-34"
+                  "id": "museum-trim-30"
                 },
                 {
                   "type": "box",
@@ -56431,7 +56293,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-35"
+                  "id": "museum-trim-31"
                 },
                 {
                   "type": "box",
@@ -56439,7 +56301,7 @@
                   "size": [10, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-36"
+                  "id": "museum-trim-32"
                 },
                 {
                   "type": "box",
@@ -56447,7 +56309,7 @@
                   "size": [6, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-37"
+                  "id": "museum-trim-33"
                 },
                 {
                   "type": "box",
@@ -56455,7 +56317,7 @@
                   "size": [6.1, 0.7, 0.08],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-38"
+                  "id": "museum-trim-34"
                 },
                 {
                   "type": "box",
@@ -56463,7 +56325,7 @@
                   "size": [2.1, 0.7, 0.08],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-39"
+                  "id": "museum-trim-35"
                 },
                 {
                   "type": "box",
@@ -56471,7 +56333,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-40"
+                  "id": "museum-trim-36"
                 },
                 {
                   "type": "box",
@@ -56479,7 +56341,7 @@
                   "size": [10, 0.7, 0.08],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-41"
+                  "id": "museum-trim-37"
                 },
                 {
                   "type": "box",
@@ -56487,7 +56349,7 @@
                   "size": [6, 0.7, 0.08],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-42"
+                  "id": "museum-trim-38"
                 },
                 {
                   "type": "box",
@@ -56495,7 +56357,7 @@
                   "size": [2.4, 0.18, 0.1],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-43"
+                  "id": "museum-trim-39"
                 },
                 {
                   "type": "box",
@@ -56503,7 +56365,7 @@
                   "size": [2.4, 0.22, 0.1],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-44"
+                  "id": "museum-trim-40"
                 },
                 {
                   "type": "box",
@@ -56511,7 +56373,7 @@
                   "size": [2, 0.18, 0.1],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-45"
+                  "id": "museum-trim-41"
                 },
                 {
                   "type": "box",
@@ -56519,7 +56381,7 @@
                   "size": [2, 0.22, 0.1],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-46"
+                  "id": "museum-trim-42"
                 },
                 {
                   "type": "box",
@@ -56527,7 +56389,7 @@
                   "size": [2, 0.18, 0.1],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-47"
+                  "id": "museum-trim-43"
                 },
                 {
                   "type": "box",
@@ -56535,151 +56397,15 @@
                   "size": [2, 0.22, 0.1],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-48"
+                  "id": "museum-trim-44"
                 },
                 {
                   "type": "box",
-                  "pos": [289.5, 6.17, 211.85],
-                  "size": [1.6, 0.18, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-49"
-                },
-                {
-                  "type": "box",
-                  "pos": [289.5, 7.35, 211.85],
-                  "size": [1.6, 0.22, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-50"
-                },
-                {
-                  "type": "box",
-                  "pos": [309.5, 6.17, 211.85],
-                  "size": [1.6, 0.18, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-51"
-                },
-                {
-                  "type": "box",
-                  "pos": [309.5, 7.35, 211.85],
-                  "size": [1.6, 0.22, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-52"
-                },
-                {
-                  "type": "box",
-                  "pos": [287, 4.48, 212.115],
-                  "size": [10, 0.82, 0.03],
+                  "pos": [287.05, 4.48, 224.115],
+                  "size": [9.9, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-53"
-                },
-                {
-                  "type": "box",
-                  "pos": [294, 4.48, 212.115],
-                  "size": [4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-54"
-                },
-                {
-                  "type": "box",
-                  "pos": [301, 4.48, 212.115],
-                  "size": [10, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-55"
-                },
-                {
-                  "type": "box",
-                  "pos": [309, 4.48, 212.115],
-                  "size": [6, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-56"
-                },
-                {
-                  "type": "box",
-                  "pos": [285.45, 4.48, 223.885],
-                  "size": [6.7, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-57"
-                },
-                {
-                  "type": "box",
-                  "pos": [291.1, 4.48, 223.885],
-                  "size": [1.8, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-58"
-                },
-                {
-                  "type": "box",
-                  "pos": [285.45, 4.48, 224.115],
-                  "size": [6.7, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-59"
-                },
-                {
-                  "type": "box",
-                  "pos": [291.1, 4.48, 224.115],
-                  "size": [1.8, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-60"
-                },
-                {
-                  "type": "box",
-                  "pos": [308.95, 4.48, 223.885],
-                  "size": [5.9, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-61"
-                },
-                {
-                  "type": "box",
-                  "pos": [308.95, 4.48, 224.115],
-                  "size": [5.9, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-62"
-                },
-                {
-                  "type": "box",
-                  "pos": [284.25, 4.48, 235.885],
-                  "size": [4.3, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-63"
-                },
-                {
-                  "type": "box",
-                  "pos": [289.75, 4.48, 235.885],
-                  "size": [4.3, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-64"
-                },
-                {
-                  "type": "box",
-                  "pos": [284.25, 4.48, 236.115],
-                  "size": [4.3, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-65"
-                },
-                {
-                  "type": "box",
-                  "pos": [289.75, 4.48, 236.115],
-                  "size": [4.3, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-66"
+                  "id": "museum-trim-45"
                 },
                 {
                   "type": "box",
@@ -56687,15 +56413,7 @@
                   "size": [9.9, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-67"
-                },
-                {
-                  "type": "box",
-                  "pos": [287.05, 4.48, 246.115],
-                  "size": [9.9, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-68"
+                  "id": "museum-trim-46"
                 },
                 {
                   "type": "box",
@@ -56703,7 +56421,7 @@
                   "size": [5.9, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-69"
+                  "id": "museum-trim-47"
                 },
                 {
                   "type": "box",
@@ -56711,39 +56429,15 @@
                   "size": [5.9, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-70"
+                  "id": "museum-trim-48"
                 },
                 {
                   "type": "box",
-                  "pos": [309, 4.48, 234.885],
+                  "pos": [309, 4.48, 239.115],
                   "size": [5.8, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-71"
-                },
-                {
-                  "type": "box",
-                  "pos": [309, 4.48, 235.115],
-                  "size": [5.8, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-72"
-                },
-                {
-                  "type": "box",
-                  "pos": [287, 4.48, 257.885],
-                  "size": [10, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-73"
-                },
-                {
-                  "type": "box",
-                  "pos": [294, 4.48, 257.885],
-                  "size": [4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-74"
+                  "id": "museum-trim-49"
                 },
                 {
                   "type": "box",
@@ -56751,7 +56445,7 @@
                   "size": [10, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-75"
+                  "id": "museum-trim-50"
                 },
                 {
                   "type": "box",
@@ -56759,23 +56453,7 @@
                   "size": [6, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-76"
-                },
-                {
-                  "type": "box",
-                  "pos": [287, 6.17, 258.15],
-                  "size": [1.6, 0.18, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-77"
-                },
-                {
-                  "type": "box",
-                  "pos": [287, 7.35, 258.15],
-                  "size": [1.6, 0.22, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-78"
+                  "id": "museum-trim-51"
                 },
                 {
                   "type": "box",
@@ -56783,7 +56461,7 @@
                   "size": [1.6, 0.18, 0.1],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-79"
+                  "id": "museum-trim-52"
                 },
                 {
                   "type": "box",
@@ -56791,127 +56469,15 @@
                   "size": [1.6, 0.22, 0.1],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-80"
+                  "id": "museum-trim-53"
                 },
                 {
                   "type": "box",
-                  "pos": [283.5, 10.47, 211.85],
-                  "size": [1.6, 0.18, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-81"
-                },
-                {
-                  "type": "box",
-                  "pos": [283.5, 11.65, 211.85],
-                  "size": [1.6, 0.22, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-82"
-                },
-                {
-                  "type": "box",
-                  "pos": [296.5, 10.47, 211.85],
-                  "size": [1.6, 0.18, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-83"
-                },
-                {
-                  "type": "box",
-                  "pos": [296.5, 11.65, 211.85],
-                  "size": [1.6, 0.22, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-84"
-                },
-                {
-                  "type": "box",
-                  "pos": [302.8, 10.47, 211.85],
-                  "size": [1.6, 0.18, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-85"
-                },
-                {
-                  "type": "box",
-                  "pos": [302.8, 11.65, 211.85],
-                  "size": [1.6, 0.22, 0.1],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-86"
-                },
-                {
-                  "type": "box",
-                  "pos": [287, 8.78, 212.115],
-                  "size": [10, 0.82, 0.03],
+                  "pos": [287.05, 8.78, 224.115],
+                  "size": [9.9, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-87"
-                },
-                {
-                  "type": "box",
-                  "pos": [294, 8.78, 212.115],
-                  "size": [4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-88"
-                },
-                {
-                  "type": "box",
-                  "pos": [301, 8.78, 212.115],
-                  "size": [10, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-89"
-                },
-                {
-                  "type": "box",
-                  "pos": [309, 8.78, 212.115],
-                  "size": [6, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-90"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.75, 8.78, 223.885],
-                  "size": [1.3, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-91"
-                },
-                {
-                  "type": "box",
-                  "pos": [288.3, 8.78, 223.885],
-                  "size": [7.4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-92"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.75, 8.78, 224.115],
-                  "size": [1.3, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-93"
-                },
-                {
-                  "type": "box",
-                  "pos": [288.3, 8.78, 224.115],
-                  "size": [7.4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-94"
-                },
-                {
-                  "type": "box",
-                  "pos": [308.95, 8.78, 223.885],
-                  "size": [5.9, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-95"
+                  "id": "museum-trim-54"
                 },
                 {
                   "type": "box",
@@ -56919,103 +56485,71 @@
                   "size": [5.9, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-96"
+                  "id": "museum-trim-55"
                 },
                 {
                   "type": "box",
-                  "pos": [283.3, 8.78, 235.885],
-                  "size": [2.4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-97"
-                },
-                {
-                  "type": "box",
-                  "pos": [288.7, 8.78, 235.885],
-                  "size": [6.4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-98"
-                },
-                {
-                  "type": "box",
-                  "pos": [283.3, 8.78, 236.115],
-                  "size": [2.4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-99"
-                },
-                {
-                  "type": "box",
-                  "pos": [288.7, 8.78, 236.115],
-                  "size": [6.4, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-100"
-                },
-                {
-                  "type": "box",
-                  "pos": [286.95, 8.78, 245.885],
-                  "size": [9.9, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-101"
-                },
-                {
-                  "type": "box",
-                  "pos": [309.05, 8.78, 245.885],
-                  "size": [5.9, 0.82, 0.03],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-102"
-                },
-                {
-                  "type": "box",
-                  "pos": [309, 8.78, 236.585],
+                  "pos": [309, 8.78, 230.885],
                   "size": [5.8, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-103"
+                  "id": "museum-trim-56"
                 },
                 {
                   "type": "box",
-                  "pos": [309, 8.78, 236.815],
-                  "size": [5.8, 0.82, 0.03],
+                  "pos": [287, 8.78, 235.885],
+                  "size": [9.8, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-104"
+                  "id": "museum-trim-57"
                 },
                 {
                   "type": "box",
-                  "pos": [293.5, 0.18, 223.885],
-                  "size": [3, 0.82, 0.03],
+                  "pos": [294, 0.18, 223.885],
+                  "size": [4, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-105"
+                  "id": "museum-trim-58"
                 },
                 {
                   "type": "box",
-                  "pos": [302, 0.18, 223.885],
-                  "size": [8, 0.82, 0.03],
+                  "pos": [296.25, 0.18, 223.885],
+                  "size": [0.5, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-106"
+                  "id": "museum-trim-59"
                 },
                 {
                   "type": "box",
-                  "pos": [293.5, 0.18, 224.115],
-                  "size": [3, 0.82, 0.03],
+                  "pos": [303.75, 0.18, 223.885],
+                  "size": [4.5, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-107"
+                  "id": "museum-trim-60"
                 },
                 {
                   "type": "box",
-                  "pos": [302, 0.18, 224.115],
-                  "size": [8, 0.82, 0.03],
+                  "pos": [294, 0.18, 224.115],
+                  "size": [4, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-108"
+                  "id": "museum-trim-61"
+                },
+                {
+                  "type": "box",
+                  "pos": [296.25, 0.18, 224.115],
+                  "size": [0.5, 0.82, 0.03],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-62"
+                },
+                {
+                  "type": "box",
+                  "pos": [303.75, 0.18, 224.115],
+                  "size": [4.5, 0.82, 0.03],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-63"
                 },
                 {
                   "type": "box",
@@ -57023,7 +56557,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-109"
+                  "id": "museum-trim-64"
                 },
                 {
                   "type": "box",
@@ -57031,7 +56565,7 @@
                   "size": [6.3, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-110"
+                  "id": "museum-trim-65"
                 },
                 {
                   "type": "box",
@@ -57039,7 +56573,7 @@
                   "size": [2.3, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-111"
+                  "id": "museum-trim-66"
                 },
                 {
                   "type": "box",
@@ -57047,7 +56581,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-112"
+                  "id": "museum-trim-67"
                 },
                 {
                   "type": "box",
@@ -57055,7 +56589,7 @@
                   "size": [6.3, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-113"
+                  "id": "museum-trim-68"
                 },
                 {
                   "type": "box",
@@ -57063,7 +56597,7 @@
                   "size": [2.3, 0.82, 0.03],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-114"
+                  "id": "museum-trim-69"
                 },
                 {
                   "type": "box",
@@ -57071,31 +56605,39 @@
                   "size": [0.08, 0.7, 11.9],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-115"
+                  "id": "museum-trim-70"
                 },
                 {
                   "type": "box",
-                  "pos": [281.86, 0.15, 228.625],
-                  "size": [0.08, 0.7, 9.25],
+                  "pos": [281.86, 0.15, 227.5],
+                  "size": [0.08, 0.7, 7],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-116"
+                  "id": "museum-trim-71"
                 },
                 {
                   "type": "box",
-                  "pos": [281.86, 0.15, 238.375],
-                  "size": [0.08, 0.7, 3.25],
+                  "pos": [281.86, 0.15, 232.125],
+                  "size": [0.08, 0.7, 2.25],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-117"
+                  "id": "museum-trim-72"
                 },
                 {
                   "type": "box",
-                  "pos": [281.86, 0.15, 243],
-                  "size": [0.08, 0.7, 6],
+                  "pos": [281.86, 0.15, 237.875],
+                  "size": [0.08, 0.7, 2.25],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-118"
+                  "id": "museum-trim-73"
+                },
+                {
+                  "type": "box",
+                  "pos": [281.86, 0.15, 242.5],
+                  "size": [0.08, 0.7, 7],
+                  "color": "#6b5a44",
+                  "collide": false,
+                  "id": "museum-trim-74"
                 },
                 {
                   "type": "box",
@@ -57103,7 +56645,7 @@
                   "size": [0.08, 0.7, 11.9],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-119"
+                  "id": "museum-trim-75"
                 },
                 {
                   "type": "box",
@@ -57111,7 +56653,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-120"
+                  "id": "museum-trim-76"
                 },
                 {
                   "type": "box",
@@ -57119,7 +56661,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-121"
+                  "id": "museum-trim-77"
                 },
                 {
                   "type": "box",
@@ -57127,7 +56669,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-122"
+                  "id": "museum-trim-78"
                 },
                 {
                   "type": "box",
@@ -57135,7 +56677,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-123"
+                  "id": "museum-trim-79"
                 },
                 {
                   "type": "box",
@@ -57143,7 +56685,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-124"
+                  "id": "museum-trim-80"
                 },
                 {
                   "type": "box",
@@ -57151,7 +56693,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-125"
+                  "id": "museum-trim-81"
                 },
                 {
                   "type": "box",
@@ -57159,7 +56701,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-126"
+                  "id": "museum-trim-82"
                 },
                 {
                   "type": "box",
@@ -57167,7 +56709,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-127"
+                  "id": "museum-trim-83"
                 },
                 {
                   "type": "box",
@@ -57175,7 +56717,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-128"
+                  "id": "museum-trim-84"
                 },
                 {
                   "type": "box",
@@ -57183,7 +56725,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-129"
+                  "id": "museum-trim-85"
                 },
                 {
                   "type": "box",
@@ -57191,7 +56733,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-130"
+                  "id": "museum-trim-86"
                 },
                 {
                   "type": "box",
@@ -57199,7 +56741,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-131"
+                  "id": "museum-trim-87"
                 },
                 {
                   "type": "box",
@@ -57207,31 +56749,39 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-132"
+                  "id": "museum-trim-88"
                 },
                 {
                   "type": "box",
-                  "pos": [282.115, 0.18, 228.625],
-                  "size": [0.03, 0.82, 9.25],
+                  "pos": [282.115, 0.18, 227.5],
+                  "size": [0.03, 0.82, 7],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-133"
+                  "id": "museum-trim-89"
                 },
                 {
                   "type": "box",
-                  "pos": [282.115, 0.18, 238.375],
-                  "size": [0.03, 0.82, 3.25],
+                  "pos": [282.115, 0.18, 232.125],
+                  "size": [0.03, 0.82, 2.25],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-134"
+                  "id": "museum-trim-90"
                 },
                 {
                   "type": "box",
-                  "pos": [282.115, 0.18, 243],
-                  "size": [0.03, 0.82, 6],
+                  "pos": [282.115, 0.18, 237.875],
+                  "size": [0.03, 0.82, 2.25],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-135"
+                  "id": "museum-trim-91"
+                },
+                {
+                  "type": "box",
+                  "pos": [282.115, 0.18, 242.5],
+                  "size": [0.03, 0.82, 7],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-92"
                 },
                 {
                   "type": "box",
@@ -57239,7 +56789,7 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-136"
+                  "id": "museum-trim-93"
                 },
                 {
                   "type": "box",
@@ -57247,55 +56797,39 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-137"
+                  "id": "museum-trim-94"
                 },
                 {
                   "type": "box",
-                  "pos": [311.885, 0.18, 229],
-                  "size": [0.03, 0.82, 10],
-                  "color": "#8a8478",
+                  "pos": [311.86, 0.15, 227.5],
+                  "size": [0.08, 0.7, 7],
+                  "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-138"
+                  "id": "museum-trim-95"
                 },
                 {
                   "type": "box",
-                  "pos": [311.885, 0.18, 234.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
+                  "pos": [311.86, 0.15, 233.5],
+                  "size": [0.08, 0.7, 5],
+                  "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-139"
+                  "id": "museum-trim-96"
                 },
                 {
                   "type": "box",
-                  "pos": [311.885, 0.18, 235.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
+                  "pos": [311.86, 0.15, 237.5],
+                  "size": [0.08, 0.7, 3],
+                  "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-140"
+                  "id": "museum-trim-97"
                 },
                 {
                   "type": "box",
-                  "pos": [311.885, 0.18, 236.35],
-                  "size": [0.03, 0.82, 0.7],
-                  "color": "#8a8478",
+                  "pos": [311.86, 0.15, 242.5],
+                  "size": [0.08, 0.7, 7],
+                  "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-141"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 0.18, 238.35],
-                  "size": [0.03, 0.82, 3.3],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-142"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 0.18, 243],
-                  "size": [0.03, 0.82, 6],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-143"
+                  "id": "museum-trim-98"
                 },
                 {
                   "type": "box",
@@ -57303,7 +56837,7 @@
                   "size": [0.03, 0.82, 4.25],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-144"
+                  "id": "museum-trim-99"
                 },
                 {
                   "type": "box",
@@ -57311,7 +56845,7 @@
                   "size": [0.03, 0.82, 4.15],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-145"
+                  "id": "museum-trim-100"
                 },
                 {
                   "type": "box",
@@ -57319,55 +56853,39 @@
                   "size": [0.08, 0.7, 11.9],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-146"
+                  "id": "museum-trim-101"
                 },
                 {
                   "type": "box",
-                  "pos": [312.14, 0.15, 229],
-                  "size": [0.08, 0.7, 10],
+                  "pos": [312.14, 0.15, 227.5],
+                  "size": [0.08, 0.7, 7],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-147"
+                  "id": "museum-trim-102"
                 },
                 {
                   "type": "box",
-                  "pos": [312.14, 0.15, 234.5],
-                  "size": [0.08, 0.7, 1],
+                  "pos": [312.14, 0.15, 233.5],
+                  "size": [0.08, 0.7, 5],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-148"
+                  "id": "museum-trim-103"
                 },
                 {
                   "type": "box",
-                  "pos": [312.14, 0.15, 235.5],
-                  "size": [0.08, 0.7, 1],
+                  "pos": [312.14, 0.15, 237.5],
+                  "size": [0.08, 0.7, 3],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-149"
+                  "id": "museum-trim-104"
                 },
                 {
                   "type": "box",
-                  "pos": [312.14, 0.15, 236.35],
-                  "size": [0.08, 0.7, 0.7],
+                  "pos": [312.14, 0.15, 242.5],
+                  "size": [0.08, 0.7, 7],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-150"
-                },
-                {
-                  "type": "box",
-                  "pos": [312.14, 0.15, 238.35],
-                  "size": [0.08, 0.7, 3.3],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-151"
-                },
-                {
-                  "type": "box",
-                  "pos": [312.14, 0.15, 243],
-                  "size": [0.08, 0.7, 6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-152"
+                  "id": "museum-trim-105"
                 },
                 {
                   "type": "box",
@@ -57375,7 +56893,7 @@
                   "size": [0.08, 0.7, 4.25],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-153"
+                  "id": "museum-trim-106"
                 },
                 {
                   "type": "box",
@@ -57383,23 +56901,7 @@
                   "size": [0.08, 0.7, 4.15],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-154"
-                },
-                {
-                  "type": "box",
-                  "pos": [312.15, 0.87, 225],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-155"
-                },
-                {
-                  "type": "box",
-                  "pos": [312.15, 2.85, 225],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-156"
+                  "id": "museum-trim-107"
                 },
                 {
                   "type": "box",
@@ -57407,7 +56909,7 @@
                   "size": [0.03, 0.82, 5.3],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-157"
+                  "id": "museum-trim-108"
                 },
                 {
                   "type": "box",
@@ -57415,7 +56917,7 @@
                   "size": [0.03, 0.82, 5.3],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-158"
+                  "id": "museum-trim-109"
                 },
                 {
                   "type": "box",
@@ -57423,7 +56925,7 @@
                   "size": [0.03, 0.82, 5.3],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-159"
+                  "id": "museum-trim-110"
                 },
                 {
                   "type": "box",
@@ -57431,55 +56933,7 @@
                   "size": [0.03, 0.82, 5.3],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-160"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 6.17, 213.5],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-161"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 7.35, 213.5],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-162"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 6.17, 218],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-163"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 7.35, 218],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-164"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 6.17, 222.5],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-165"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 7.35, 222.5],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-166"
+                  "id": "museum-trim-111"
                 },
                 {
                   "type": "box",
@@ -57487,7 +56941,7 @@
                   "size": [0.1, 0.18, 1.6],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-167"
+                  "id": "museum-trim-112"
                 },
                 {
                   "type": "box",
@@ -57495,7 +56949,7 @@
                   "size": [0.1, 0.22, 1.6],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-168"
+                  "id": "museum-trim-113"
                 },
                 {
                   "type": "box",
@@ -57503,7 +56957,7 @@
                   "size": [0.1, 0.18, 1.6],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-169"
+                  "id": "museum-trim-114"
                 },
                 {
                   "type": "box",
@@ -57511,159 +56965,47 @@
                   "size": [0.1, 0.22, 1.6],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-170"
+                  "id": "museum-trim-115"
                 },
                 {
                   "type": "box",
-                  "pos": [281.85, 6.17, 247],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-171"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 7.35, 247],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-172"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 6.17, 257],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-173"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 7.35, 257],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-174"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 4.48, 218.05],
-                  "size": [0.03, 0.82, 11.9],
+                  "pos": [282.115, 4.48, 227.5],
+                  "size": [0.03, 0.82, 7],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-175"
+                  "id": "museum-trim-116"
                 },
                 {
                   "type": "box",
-                  "pos": [282.115, 4.48, 229],
-                  "size": [0.03, 0.82, 10],
+                  "pos": [282.115, 4.48, 233.5],
+                  "size": [0.03, 0.82, 5],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-176"
+                  "id": "museum-trim-117"
                 },
                 {
                   "type": "box",
-                  "pos": [282.115, 4.48, 234.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [282.115, 4.48, 237.5],
+                  "size": [0.03, 0.82, 3],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-177"
+                  "id": "museum-trim-118"
                 },
                 {
                   "type": "box",
-                  "pos": [282.115, 4.48, 235.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [282.115, 4.48, 242.5],
+                  "size": [0.03, 0.82, 7],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-178"
+                  "id": "museum-trim-119"
                 },
                 {
                   "type": "box",
-                  "pos": [282.115, 4.48, 236.35],
-                  "size": [0.03, 0.82, 0.7],
+                  "pos": [311.885, 4.48, 240.35],
+                  "size": [0.03, 0.82, 2.7],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-179"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 4.48, 238.35],
-                  "size": [0.03, 0.82, 3.3],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-180"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 4.48, 243],
-                  "size": [0.03, 0.82, 6],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-181"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 4.48, 251.95],
-                  "size": [0.03, 0.82, 11.9],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-182"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 4.48, 218.05],
-                  "size": [0.03, 0.82, 11.9],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-183"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 4.48, 229],
-                  "size": [0.03, 0.82, 10],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-184"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 4.48, 234.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-185"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 4.48, 235.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-186"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 4.48, 236.35],
-                  "size": [0.03, 0.82, 0.7],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-187"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 4.48, 238.35],
-                  "size": [0.03, 0.82, 3.3],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-188"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 4.48, 240.85],
-                  "size": [0.03, 0.82, 1.7],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-189"
+                  "id": "museum-trim-120"
                 },
                 {
                   "type": "box",
@@ -57671,7 +57013,7 @@
                   "size": [0.03, 0.82, 3.3],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-190"
+                  "id": "museum-trim-121"
                 },
                 {
                   "type": "box",
@@ -57679,151 +57021,15 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-191"
+                  "id": "museum-trim-122"
                 },
                 {
                   "type": "box",
-                  "pos": [312.15, 6.17, 232],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-192"
-                },
-                {
-                  "type": "box",
-                  "pos": [312.15, 7.35, 232],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-193"
-                },
-                {
-                  "type": "box",
-                  "pos": [295.885, 4.48, 247.25],
-                  "size": [0.03, 0.82, 2.3],
+                  "pos": [296.115, 4.48, 252],
+                  "size": [0.03, 0.82, 11.8],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-194"
-                },
-                {
-                  "type": "box",
-                  "pos": [295.885, 4.48, 253.75],
-                  "size": [0.03, 0.82, 8.3],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-195"
-                },
-                {
-                  "type": "box",
-                  "pos": [296.115, 4.48, 247.25],
-                  "size": [0.03, 0.82, 2.3],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-196"
-                },
-                {
-                  "type": "box",
-                  "pos": [296.115, 4.48, 253.75],
-                  "size": [0.03, 0.82, 8.3],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-197"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 10.47, 225.5],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-198"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 11.65, 225.5],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-199"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 10.47, 244.5],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-200"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 11.65, 244.5],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#6b5a44",
-                  "collide": false,
-                  "id": "museum-trim-201"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 8.78, 218.05],
-                  "size": [0.03, 0.82, 11.9],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-202"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 8.78, 229],
-                  "size": [0.03, 0.82, 10],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-203"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 8.78, 234.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-204"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 8.78, 235.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-205"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 8.78, 236.35],
-                  "size": [0.03, 0.82, 0.7],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-206"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 8.78, 238.35],
-                  "size": [0.03, 0.82, 3.3],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-207"
-                },
-                {
-                  "type": "box",
-                  "pos": [282.115, 8.78, 242.95],
-                  "size": [0.03, 0.82, 5.9],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-208"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 8.78, 218.05],
-                  "size": [0.03, 0.82, 11.9],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-209"
+                  "id": "museum-trim-123"
                 },
                 {
                   "type": "box",
@@ -57831,247 +57037,175 @@
                   "size": [0.03, 0.82, 3.3],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-210"
+                  "id": "museum-trim-124"
                 },
                 {
                   "type": "box",
-                  "pos": [311.885, 8.78, 231.15],
-                  "size": [0.03, 0.82, 5.7],
+                  "pos": [311.885, 8.78, 229.65],
+                  "size": [0.03, 0.82, 2.7],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-211"
+                  "id": "museum-trim-125"
                 },
                 {
                   "type": "box",
-                  "pos": [311.885, 8.78, 234.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-212"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 8.78, 235.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-213"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 8.78, 236.35],
-                  "size": [0.03, 0.82, 0.7],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-214"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 8.78, 238.35],
-                  "size": [0.03, 0.82, 3.3],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-215"
-                },
-                {
-                  "type": "box",
-                  "pos": [311.885, 8.78, 242.95],
-                  "size": [0.03, 0.82, 5.9],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-216"
-                },
-                {
-                  "type": "box",
-                  "pos": [312.15, 10.47, 236],
+                  "pos": [281.85, 10.47, 225.5],
                   "size": [0.1, 0.18, 1.6],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-217"
+                  "id": "museum-trim-126"
                 },
                 {
                   "type": "box",
-                  "pos": [312.15, 11.65, 236],
+                  "pos": [281.85, 11.65, 225.5],
                   "size": [0.1, 0.22, 1.6],
                   "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-218"
+                  "id": "museum-trim-127"
                 },
                 {
                   "type": "box",
-                  "pos": [291.885, 0.18, 228.55],
-                  "size": [0.03, 0.82, 8.9],
+                  "pos": [282.115, 8.78, 227.5],
+                  "size": [0.03, 0.82, 7],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-219"
+                  "id": "museum-trim-128"
                 },
                 {
                   "type": "box",
-                  "pos": [291.885, 0.18, 238.5],
+                  "pos": [282.115, 8.78, 233.5],
+                  "size": [0.03, 0.82, 5],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-129"
+                },
+                {
+                  "type": "box",
+                  "pos": [291.885, 0.18, 227.55],
+                  "size": [0.03, 0.82, 6.9],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-130"
+                },
+                {
+                  "type": "box",
+                  "pos": [291.885, 0.18, 232],
+                  "size": [0.03, 0.82, 2],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-131"
+                },
+                {
+                  "type": "box",
+                  "pos": [291.885, 0.18, 238],
+                  "size": [0.03, 0.82, 2],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-132"
+                },
+                {
+                  "type": "box",
+                  "pos": [291.885, 0.18, 242.45],
+                  "size": [0.03, 0.82, 6.9],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-133"
+                },
+                {
+                  "type": "box",
+                  "pos": [292.115, 0.18, 227.55],
+                  "size": [0.03, 0.82, 6.9],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-134"
+                },
+                {
+                  "type": "box",
+                  "pos": [292.115, 0.18, 232],
+                  "size": [0.03, 0.82, 2],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-135"
+                },
+                {
+                  "type": "box",
+                  "pos": [292.115, 0.18, 238],
+                  "size": [0.03, 0.82, 2],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-136"
+                },
+                {
+                  "type": "box",
+                  "pos": [292.115, 0.18, 242.45],
+                  "size": [0.03, 0.82, 6.9],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-137"
+                },
+                {
+                  "type": "box",
+                  "pos": [305.885, 0.18, 227.55],
+                  "size": [0.03, 0.82, 6.9],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-138"
+                },
+                {
+                  "type": "box",
+                  "pos": [305.885, 0.18, 233.5],
+                  "size": [0.03, 0.82, 5],
+                  "color": "#8a8478",
+                  "collide": false,
+                  "id": "museum-trim-139"
+                },
+                {
+                  "type": "box",
+                  "pos": [305.885, 0.18, 237.5],
                   "size": [0.03, 0.82, 3],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-220"
+                  "id": "museum-trim-140"
                 },
                 {
                   "type": "box",
-                  "pos": [291.885, 0.18, 242.95],
-                  "size": [0.03, 0.82, 5.9],
+                  "pos": [305.885, 0.18, 242.45],
+                  "size": [0.03, 0.82, 6.9],
                   "color": "#8a8478",
                   "collide": false,
-                  "id": "museum-trim-221"
+                  "id": "museum-trim-141"
                 },
                 {
                   "type": "box",
-                  "pos": [292.115, 0.18, 228.55],
-                  "size": [0.03, 0.82, 8.9],
-                  "color": "#8a8478",
+                  "pos": [306.14, 0.15, 227.55],
+                  "size": [0.08, 0.7, 6.9],
+                  "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-222"
+                  "id": "museum-trim-142"
                 },
                 {
                   "type": "box",
-                  "pos": [292.115, 0.18, 238.5],
-                  "size": [0.03, 0.82, 3],
-                  "color": "#8a8478",
+                  "pos": [306.14, 0.15, 233.5],
+                  "size": [0.08, 0.7, 5],
+                  "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-223"
+                  "id": "museum-trim-143"
                 },
                 {
                   "type": "box",
-                  "pos": [292.115, 0.18, 242.95],
-                  "size": [0.03, 0.82, 5.9],
-                  "color": "#8a8478",
+                  "pos": [306.14, 0.15, 237.5],
+                  "size": [0.08, 0.7, 3],
+                  "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-224"
+                  "id": "museum-trim-144"
                 },
                 {
                   "type": "box",
-                  "pos": [305.885, 0.18, 226.3],
-                  "size": [0.03, 0.82, 4.4],
-                  "color": "#8a8478",
+                  "pos": [306.14, 0.15, 242.45],
+                  "size": [0.08, 0.7, 6.9],
+                  "color": "#6b5a44",
                   "collide": false,
-                  "id": "museum-trim-225"
-                },
-                {
-                  "type": "box",
-                  "pos": [305.885, 0.18, 231.75],
-                  "size": [0.03, 0.82, 4.5],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-226"
-                },
-                {
-                  "type": "box",
-                  "pos": [305.885, 0.18, 234.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-227"
-                },
-                {
-                  "type": "box",
-                  "pos": [305.885, 0.18, 235.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-228"
-                },
-                {
-                  "type": "box",
-                  "pos": [305.885, 0.18, 236.275],
-                  "size": [0.03, 0.82, 0.55],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-229"
-                },
-                {
-                  "type": "box",
-                  "pos": [305.885, 0.18, 238.725],
-                  "size": [0.03, 0.82, 2.55],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-230"
-                },
-                {
-                  "type": "box",
-                  "pos": [305.885, 0.18, 241.275],
-                  "size": [0.03, 0.82, 2.55],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-231"
-                },
-                {
-                  "type": "box",
-                  "pos": [305.885, 0.18, 244.675],
-                  "size": [0.03, 0.82, 2.45],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-232"
-                },
-                {
-                  "type": "box",
-                  "pos": [306.115, 0.18, 226.3],
-                  "size": [0.03, 0.82, 4.4],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-233"
-                },
-                {
-                  "type": "box",
-                  "pos": [306.115, 0.18, 231.75],
-                  "size": [0.03, 0.82, 4.5],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-234"
-                },
-                {
-                  "type": "box",
-                  "pos": [306.115, 0.18, 234.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-235"
-                },
-                {
-                  "type": "box",
-                  "pos": [306.115, 0.18, 235.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-236"
-                },
-                {
-                  "type": "box",
-                  "pos": [306.115, 0.18, 236.275],
-                  "size": [0.03, 0.82, 0.55],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-237"
-                },
-                {
-                  "type": "box",
-                  "pos": [306.115, 0.18, 238.725],
-                  "size": [0.03, 0.82, 2.55],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-238"
-                },
-                {
-                  "type": "box",
-                  "pos": [306.115, 0.18, 241.275],
-                  "size": [0.03, 0.82, 2.55],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-239"
-                },
-                {
-                  "type": "box",
-                  "pos": [306.115, 0.18, 244.675],
-                  "size": [0.03, 0.82, 2.45],
-                  "color": "#8a8478",
-                  "collide": false,
-                  "id": "museum-trim-240"
+                  "id": "museum-trim-145"
                 },
                 {
                   "id": "museum-floor-1",
@@ -58216,19 +57350,11 @@
                 },
                 {
                   "type": "box",
-                  "pos": [297, 4.45, 218],
-                  "size": [29.8, 0.02, 11.8],
+                  "pos": [287, 4.45, 235],
+                  "size": [9.8, 0.02, 21.8],
                   "color": "#8a6c4c",
                   "collide": false,
                   "id": "museum-parquet-2"
-                },
-                {
-                  "type": "box",
-                  "pos": [297, 8.75, 218],
-                  "size": [29.8, 0.02, 11.8],
-                  "color": "#8a6c4c",
-                  "collide": false,
-                  "id": "museum-parquet-3"
                 },
                 {
                   "id": "museum-stair-1",
@@ -59091,94 +58217,182 @@
               "nodes": [
                 {
                   "type": "prefab",
+                  "prefab": "founders-statue",
+                  "pos": [299.6, 0.15, 236],
+                  "id": "museum-atrium-founders-statue-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mall-bench",
+                  "pos": [299.6, 0.15, 241.8],
+                  "id": "museum-atrium-mall-bench-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mall-bench",
+                  "pos": [299.6, 0.15, 229.6],
+                  "id": "museum-atrium-mall-bench-2",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-bust",
+                  "pos": [305.2, 0.15, 227.4],
+                  "id": "museum-atrium-museum-bust-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-bust",
+                  "pos": [305.2, 0.15, 244.6],
+                  "id": "museum-atrium-museum-bust-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "sculpture-abstract",
+                  "pos": [304.7, 0.15, 234.6],
+                  "id": "museum-atrium-sculpture-abstract-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "display-partition",
+                  "pos": [297.48, 0.15, 216.75],
+                  "id": "museum-history-display-partition-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "display-partition",
+                  "pos": [300.52, 0.15, 216.75],
+                  "id": "museum-history-display-partition-2"
+                },
+                {
+                  "type": "prefab",
                   "prefab": "city-model-table",
-                  "pos": [297, 0.15, 218],
-                  "id": "museum-f1-city-model-table"
+                  "pos": [299, 0.15, 219.6],
+                  "id": "museum-history-city-model-table-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "museum-vitrine",
-                  "pos": [285.5, 0.15, 219],
-                  "id": "museum-f2-museum-vitrine"
+                  "prefab": "display-partition",
+                  "pos": [291, 0.15, 213.82],
+                  "id": "museum-history-display-partition-3",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "museum-vitrine",
-                  "pos": [308.5, 0.15, 219.5],
-                  "id": "museum-f3-museum-vitrine"
+                  "prefab": "display-partition",
+                  "pos": [291, 0.15, 216.92],
+                  "id": "museum-history-display-partition-4",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "museum-bust",
-                  "pos": [284.5, 0.15, 214.6],
-                  "id": "museum-f4-museum-bust"
+                  "prefab": "display-partition",
+                  "pos": [306.5, 0.15, 213.82],
+                  "id": "museum-history-display-partition-5",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "museum-bust",
-                  "pos": [309.5, 0.15, 214.6],
-                  "id": "museum-f5-museum-bust"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [289.5, 0.15, 212.1],
-                  "id": "museum-f6-framed-painting",
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#b9b79f",
-                    "sea": "#51707a",
-                    "hill": "#5f6650"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [303, 0.15, 212.1],
-                  "id": "museum-f7-framed-painting",
-                  "colors": {
-                    "frame": "#6b4a2a",
-                    "sky": "#c9b98a",
-                    "sea": "#7a5a3a",
-                    "hill": "#4f5a3a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "portrait-gilt",
-                  "pos": [296.5, 0.15, 212.1],
-                  "id": "museum-f8-portrait-gilt"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "antique-cannon",
-                  "pos": [304, 0.15, 219],
-                  "id": "museum-f9-antique-cannon",
+                  "prefab": "display-partition",
+                  "pos": [306.5, 0.15, 216.92],
+                  "id": "museum-history-display-partition-6",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "printing-press",
-                  "pos": [290, 0.15, 215],
-                  "id": "museum-f10-printing-press"
+                  "pos": [284.9, 0.15, 214.65],
+                  "id": "museum-history-printing-press-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "info-panel",
-                  "pos": [293, 0.15, 222.4],
-                  "id": "museum-f11-info-panel"
+                  "prefab": "museum-vitrine",
+                  "pos": [283.92, 0.15, 218.77],
+                  "id": "museum-history-museum-vitrine-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-vitrine",
+                  "pos": [285.92, 0.15, 218.77],
+                  "id": "museum-history-museum-vitrine-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-vitrine",
+                  "pos": [287.92, 0.15, 218.77],
+                  "id": "museum-history-museum-vitrine-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "mall-bench",
-                  "pos": [291.5, 0.15, 219.5],
-                  "id": "museum-f12-mall-bench"
+                  "pos": [284.35, 0.15, 221.9],
+                  "id": "museum-history-mall-bench-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-bust",
+                  "pos": [294.6, 0.15, 212.66],
+                  "id": "museum-history-museum-bust-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "info-panel",
+                  "pos": [294.04, 0.15, 222.85],
+                  "id": "museum-history-info-panel-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mall-bench",
+                  "pos": [292.5, 0.15, 217.55],
+                  "id": "museum-history-mall-bench-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "antique-cannon",
+                  "pos": [309.3, 0.15, 216.63],
+                  "id": "museum-history-antique-cannon-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-vitrine",
+                  "pos": [310.97, 0.15, 220.12],
+                  "id": "museum-history-museum-vitrine-4",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-vitrine",
+                  "pos": [310.97, 0.15, 222.32],
+                  "id": "museum-history-museum-vitrine-5",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-bust",
+                  "pos": [307.66, 0.15, 212.66],
+                  "id": "museum-history-museum-bust-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mall-bench",
+                  "pos": [303.95, 0.15, 221.7],
+                  "id": "museum-history-mall-bench-3",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "museum-bust",
+                  "pos": [301.6, 0.15, 212.66],
+                  "id": "museum-history-museum-bust-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "reception-desk",
                   "pos": [288.5, 0.15, 229],
-                  "id": "museum-f13-reception-desk",
+                  "id": "museum-entrance-reception-desk-1",
                   "yaw": -90,
                   "spotLoot": {
                     "blend": "service-counter"
@@ -59187,151 +58401,71 @@
                 {
                   "type": "prefab",
                   "prefab": "velvet-rope",
-                  "pos": [285.5, 0.15, 238.5],
-                  "id": "museum-f14-velvet-rope",
+                  "pos": [284.6, 0.15, 228.6],
+                  "id": "museum-entrance-velvet-rope-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "coat-rack",
-                  "pos": [291.6, 0.15, 244],
-                  "id": "museum-f15-coat-rack",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "mall-bench",
-                  "pos": [284.2, 0.15, 245.5],
-                  "id": "museum-f16-mall-bench",
-                  "yaw": 180
+                  "prefab": "velvet-rope",
+                  "pos": [286.2, 0.15, 228.6],
+                  "id": "museum-entrance-velvet-rope-2",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "armor-stand",
                   "pos": [283, 0.15, 225.3],
-                  "id": "museum-f17-armor-stand",
+                  "id": "museum-entrance-armor-stand-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "grandfather-clock",
                   "pos": [291.75, 0.15, 226.2],
-                  "id": "museum-f18-grandfather-clock",
+                  "id": "museum-entrance-grandfather-clock-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "donation-box",
                   "pos": [283.4, 0.15, 232.2],
-                  "id": "museum-f19-donation-box",
+                  "id": "museum-entrance-donation-box-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "founders-statue",
-                  "pos": [299.6, 0.15, 236],
-                  "id": "museum-f20-founders-statue"
+                  "prefab": "mall-bench",
+                  "pos": [282.6, 0.15, 239.75],
+                  "id": "museum-entrance-mall-bench-1",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "mall-bench",
-                  "pos": [299.6, 0.15, 241.8],
-                  "id": "museum-f21-mall-bench"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "mall-bench",
-                  "pos": [299.6, 0.15, 229.6],
-                  "id": "museum-f22-mall-bench",
+                  "pos": [284.2, 0.15, 245.5],
+                  "id": "museum-entrance-mall-bench-2",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "museum-bust",
-                  "pos": [305.2, 0.15, 227.4],
-                  "id": "museum-f23-museum-bust"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "museum-bust",
-                  "pos": [305.2, 0.15, 244.6],
-                  "id": "museum-f24-museum-bust"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "sculpture-abstract",
-                  "pos": [304.7, 0.15, 234.6],
-                  "id": "museum-f25-sculpture-abstract"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "monitor-desk",
-                  "pos": [309, 0.15, 233.3],
-                  "id": "museum-f26-monitor-desk",
-                  "yaw": 180,
-                  "spotLoot": {
-                    "blend": "office-desk"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "office-chair",
-                  "pos": [309, 0.15, 232],
-                  "id": "museum-f27-office-chair",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cctv-wall",
-                  "pos": [311.9, 1.05, 229],
-                  "id": "museum-f28-cctv-wall",
+                  "prefab": "coat-rack",
+                  "pos": [291.6, 0.15, 244],
+                  "id": "museum-entrance-coat-rack-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-cabinet",
-                  "pos": [306.7, 0.15, 225.5],
-                  "id": "museum-f29-metal-cabinet",
-                  "yaw": 90,
-                  "loot": {
-                    "container": "metal-cabinet",
-                    "mix": {
-                      "blend": "office-desk",
-                      "empty": 0.2
-                    }
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "toilet",
-                  "pos": [311.55, 0.15, 238.6],
-                  "id": "museum-f30-toilet",
+                  "prefab": "info-panel",
+                  "pos": [291.55, 0.15, 238.64],
+                  "id": "museum-entrance-info-panel-1",
                   "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bathroom-sink-counter",
-                  "pos": [309, 0.15, 234.4],
-                  "id": "museum-f31-bathroom-sink-counter"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "toilet",
-                  "pos": [311.55, 0.15, 244.6],
-                  "id": "museum-f32-toilet",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bathroom-sink-counter",
-                  "pos": [309, 0.15, 240.4],
-                  "id": "museum-f33-bathroom-sink-counter"
                 },
                 {
                   "type": "prefab",
                   "prefab": "till-counter",
                   "pos": [290.5, 0.15, 248.4],
-                  "id": "museum-f34-till-counter",
+                  "id": "museum-shop-till-counter-1",
                   "yaw": 180,
                   "spotLoot": {
                     "blend": "service-counter"
@@ -59340,59 +58474,78 @@
                 {
                   "type": "prefab",
                   "prefab": "gift-shop-shelf",
-                  "pos": [285.5, 0.15, 252.5],
-                  "id": "museum-f35-gift-shop-shelf"
+                  "pos": [284.7, 0.15, 251.86],
+                  "id": "museum-shop-gift-shop-shelf-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "gift-shop-shelf",
-                  "pos": [292.5, 0.15, 253],
-                  "id": "museum-f36-gift-shop-shelf"
+                  "pos": [284.7, 0.15, 254.46],
+                  "id": "museum-shop-gift-shop-shelf-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "gift-shop-shelf",
+                  "pos": [292.5, 0.15, 251.86],
+                  "id": "museum-shop-gift-shop-shelf-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "gift-shop-shelf",
+                  "pos": [292.5, 0.15, 254.46],
+                  "id": "museum-shop-gift-shop-shelf-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "carton-display",
-                  "pos": [289, 0.15, 255.6],
-                  "id": "museum-f37-carton-display"
+                  "pos": [284, 0.15, 256.92],
+                  "id": "museum-shop-carton-display-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "postcard-spinner",
-                  "pos": [294.6, 0.15, 249.2],
-                  "id": "museum-f38-postcard-spinner"
+                  "pos": [295.05, 0.15, 248.84],
+                  "id": "museum-shop-postcard-spinner-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "painting-crate",
-                  "pos": [302, 0.15, 250.4],
-                  "id": "museum-f39-painting-crate",
-                  "yaw": 90
+                  "pos": [302.42, 0.15, 257.48],
+                  "id": "museum-dock-painting-crate-1",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "painting-crate",
-                  "pos": [303.4, 0.15, 250.6],
-                  "id": "museum-f40-painting-crate",
-                  "yaw": 86
+                  "pos": [304.62, 0.15, 257.48],
+                  "id": "museum-dock-painting-crate-2",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "painting-crate",
-                  "pos": [306, 0.15, 256.9],
-                  "id": "museum-f41-painting-crate"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "painting-crate",
-                  "pos": [308.3, 0.15, 256.7],
-                  "id": "museum-f42-painting-crate",
-                  "yaw": 5
+                  "pos": [306.82, 0.15, 257.48],
+                  "id": "museum-dock-painting-crate-3",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "freight-crate",
-                  "pos": [309.5, 0.15, 248.5],
-                  "id": "museum-f43-freight-crate",
+                  "pos": [306.86, 0.15, 246.97],
+                  "id": "museum-dock-freight-crate-1",
+                  "loot": {
+                    "container": "freight-crate",
+                    "mix": {
+                      "blend": "museum-crate",
+                      "empty": 0.3
+                    }
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "freight-crate",
+                  "pos": [308.96, 0.15, 246.97],
+                  "id": "museum-dock-freight-crate-2",
                   "loot": {
                     "container": "freight-crate",
                     "mix": {
@@ -59404,488 +58557,174 @@
                 {
                   "type": "prefab",
                   "prefab": "pallet-jack",
-                  "pos": [305, 0.15, 253.4],
-                  "id": "museum-f44-pallet-jack",
-                  "yaw": 90
+                  "pos": [304.88, 0.15, 253.82],
+                  "id": "museum-dock-pallet-jack-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [285, 4.45, 212.1],
-                  "id": "museum-f45-framed-painting",
-                  "colors": {
-                    "frame": "#4a3a2a",
-                    "sky": "#d8c8a0",
-                    "sea": "#8a3a2a",
-                    "hill": "#3a4a3a"
-                  }
+                  "prefab": "museum-vitrine",
+                  "pos": [284.12, 4.45, 226.77],
+                  "id": "museum-gallery-museum-vitrine-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [294, 4.45, 212.1],
-                  "id": "museum-f46-framed-painting",
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#a5b5a0",
-                    "sea": "#5a7050",
-                    "hill": "#7a6a4a"
-                  }
+                  "prefab": "museum-vitrine",
+                  "pos": [286.52, 4.45, 226.77],
+                  "id": "museum-gallery-museum-vitrine-2"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [299, 4.45, 212.1],
-                  "id": "museum-f47-framed-painting",
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#b9b79f",
-                    "sea": "#51707a",
-                    "hill": "#5f6650"
-                  }
+                  "prefab": "museum-vitrine",
+                  "pos": [288.92, 4.45, 226.77],
+                  "id": "museum-gallery-museum-vitrine-3"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [304, 4.45, 212.1],
-                  "id": "museum-f48-framed-painting",
-                  "colors": {
-                    "frame": "#6b4a2a",
-                    "sky": "#c9b98a",
-                    "sea": "#7a5a3a",
-                    "hill": "#4f5a3a"
-                  }
+                  "prefab": "museum-vitrine",
+                  "pos": [284.12, 4.45, 229.97],
+                  "id": "museum-gallery-museum-vitrine-4"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [306.5, 4.45, 212.1],
-                  "id": "museum-f49-framed-painting",
-                  "colors": {
-                    "frame": "#a08a50",
-                    "sky": "#8fa3b5",
-                    "sea": "#3f5a6a",
-                    "hill": "#6a6a5a"
-                  }
+                  "prefab": "museum-vitrine",
+                  "pos": [286.52, 4.45, 229.97],
+                  "id": "museum-gallery-museum-vitrine-5"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [284.5, 4.45, 223.9],
-                  "id": "museum-f50-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#6b4a2a",
-                    "sky": "#c9b98a",
-                    "sea": "#7a5a3a",
-                    "hill": "#4f5a3a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [296, 4.45, 223.9],
-                  "id": "museum-f51-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#a08a50",
-                    "sky": "#8fa3b5",
-                    "sea": "#3f5a6a",
-                    "hill": "#6a6a5a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [307, 4.45, 223.9],
-                  "id": "museum-f52-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#4a3a2a",
-                    "sky": "#d8c8a0",
-                    "sea": "#8a3a2a",
-                    "hill": "#3a4a3a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "display-partition",
-                  "pos": [291, 4.45, 218],
-                  "id": "museum-f53-display-partition"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "display-partition",
-                  "pos": [304, 4.45, 218],
-                  "id": "museum-f56-display-partition"
+                  "prefab": "museum-vitrine",
+                  "pos": [288.92, 4.45, 229.97],
+                  "id": "museum-gallery-museum-vitrine-6"
                 },
                 {
                   "type": "prefab",
                   "prefab": "mall-bench",
-                  "pos": [297.5, 4.45, 218],
-                  "id": "museum-f59-mall-bench"
+                  "pos": [286.75, 4.45, 235.9],
+                  "id": "museum-gallery-mall-bench-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "museum-vitrine",
-                  "pos": [285, 4.45, 227.2],
-                  "id": "museum-f60-museum-vitrine"
+                  "pos": [282.67, 4.45, 237.92],
+                  "id": "museum-gallery-museum-vitrine-7",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "museum-vitrine",
-                  "pos": [289, 4.45, 227.6],
-                  "id": "museum-f61-museum-vitrine"
+                  "pos": [282.67, 4.45, 241.72],
+                  "id": "museum-gallery-museum-vitrine-8",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "museum-vitrine",
-                  "pos": [285, 4.45, 232.4],
-                  "id": "museum-f62-museum-vitrine"
+                  "prefab": "plan-chest",
+                  "pos": [286.25, 4.45, 240.27],
+                  "id": "museum-gallery-plan-chest-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "museum-vitrine",
-                  "pos": [289, 4.45, 232.8],
-                  "id": "museum-f63-museum-vitrine"
+                  "prefab": "plan-chest",
+                  "pos": [287.75, 4.45, 240.27],
+                  "id": "museum-gallery-plan-chest-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "plan-rack",
-                  "pos": [282.405, 4.45, 242.5],
-                  "id": "museum-f64-plan-rack",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "museum-vitrine",
-                  "pos": [287.4, 4.45, 240],
-                  "id": "museum-f65-museum-vitrine"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wall-art-triptych",
-                  "pos": [287, 4.45, 245.9],
-                  "id": "museum-f66-wall-art-triptych",
+                  "pos": [284.4, 4.45, 245.5],
+                  "id": "museum-gallery-plan-rack-1",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "desk",
-                  "pos": [309, 4.45, 229.5],
-                  "id": "museum-f67-desk",
-                  "spotLoot": {
-                    "blend": "office-desk"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "office-chair",
-                  "pos": [309, 4.45, 230.6],
-                  "id": "museum-f68-office-chair",
+                  "prefab": "plan-rack",
+                  "pos": [287, 4.45, 245.5],
+                  "id": "museum-gallery-plan-rack-2",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bookcase-tall",
-                  "pos": [309, 4.45, 224.35],
-                  "id": "museum-f69-bookcase-tall"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "filing-cabinet",
-                  "pos": [311.6, 4.45, 233.8],
-                  "id": "museum-f70-filing-cabinet",
-                  "yaw": -90,
-                  "loot": {
-                    "container": "filing-drawer",
-                    "mix": {
-                      "blend": "records-cabinet"
-                    }
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [311.65, 4.45, 236.6],
-                  "id": "museum-f71-metal-shelving",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [311.65, 4.45, 238.2],
-                  "id": "museum-f72-metal-shelving",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "conservation-table",
-                  "pos": [288, 4.45, 251],
-                  "id": "museum-f76-conservation-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "conservation-table",
-                  "pos": [288, 4.45, 255],
-                  "id": "museum-f77-conservation-table",
+                  "prefab": "plan-rack",
+                  "pos": [289.6, 4.45, 245.5],
+                  "id": "museum-gallery-plan-rack-3",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [282.1, 4.45, 251.6],
-                  "id": "museum-f78-framed-painting",
-                  "yaw": 90,
-                  "colors": {
-                    "frame": "#a08a50",
-                    "sky": "#8fa3b5",
-                    "sea": "#3f5a6a",
-                    "hill": "#6a6a5a"
-                  }
+                  "prefab": "painting-rack",
+                  "pos": [303.83, 4.45, 250.7],
+                  "id": "museum-store-painting-rack-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "conservation-easel",
-                  "pos": [284, 4.45, 254.4],
-                  "id": "museum-f79-conservation-easel",
-                  "yaw": 90
+                  "prefab": "painting-rack",
+                  "pos": [303.83, 4.45, 253.3],
+                  "id": "museum-store-painting-rack-2"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-cabinet",
-                  "pos": [295.35, 4.45, 256.6],
-                  "id": "museum-f80-metal-cabinet",
-                  "yaw": -90,
-                  "loot": {
-                    "container": "metal-cabinet",
-                    "mix": {
-                      "blend": "museum-crate",
-                      "empty": 0.2
-                    }
-                  }
+                  "prefab": "painting-rack",
+                  "pos": [303.83, 4.45, 255.9],
+                  "id": "museum-store-painting-rack-3"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bond-shelf",
-                  "pos": [304.5, 4.45, 257.45],
-                  "id": "museum-f81-bond-shelf",
-                  "yaw": 180
+                  "prefab": "painting-rack",
+                  "pos": [307.63, 4.45, 250.7],
+                  "id": "museum-store-painting-rack-4"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bond-shelf",
-                  "pos": [308.5, 4.45, 257.45],
-                  "id": "museum-f82-bond-shelf",
-                  "yaw": 180
+                  "prefab": "painting-rack",
+                  "pos": [307.63, 4.45, 253.3],
+                  "id": "museum-store-painting-rack-5"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bond-shelf",
-                  "pos": [311.45, 4.45, 250],
-                  "id": "museum-f83-bond-shelf",
-                  "yaw": -90
+                  "prefab": "painting-rack",
+                  "pos": [307.63, 4.45, 255.9],
+                  "id": "museum-store-painting-rack-6"
                 },
                 {
                   "type": "prefab",
                   "prefab": "painting-crate",
-                  "pos": [303, 4.45, 249.2],
-                  "id": "museum-f84-painting-crate",
+                  "pos": [310.18, 4.45, 250.82],
+                  "id": "museum-store-painting-crate-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "painting-crate",
-                  "pos": [304.4, 4.45, 249.4],
-                  "id": "museum-f85-painting-crate",
-                  "yaw": 94
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [286.6, 8.75, 212.1],
-                  "id": "museum-f86-framed-painting",
-                  "colors": {
-                    "frame": "#4a3a2a",
-                    "sky": "#d8c8a0",
-                    "sea": "#8a3a2a",
-                    "hill": "#3a4a3a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [291, 8.75, 212.1],
-                  "id": "museum-f87-framed-painting",
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#a5b5a0",
-                    "sea": "#5a7050",
-                    "hill": "#7a6a4a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [299.9, 8.75, 212.1],
-                  "id": "museum-f88-framed-painting",
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#b9b79f",
-                    "sea": "#51707a",
-                    "hill": "#5f6650"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [306.2, 8.75, 212.1],
-                  "id": "museum-f89-framed-painting",
-                  "colors": {
-                    "frame": "#6b4a2a",
-                    "sky": "#c9b98a",
-                    "sea": "#7a5a3a",
-                    "hill": "#4f5a3a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [309.8, 8.75, 212.1],
-                  "id": "museum-f90-framed-painting",
-                  "colors": {
-                    "frame": "#a08a50",
-                    "sky": "#8fa3b5",
-                    "sea": "#3f5a6a",
-                    "hill": "#6a6a5a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [285.8, 8.75, 223.9],
-                  "id": "museum-f91-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#a08a50",
-                    "sky": "#8fa3b5",
-                    "sea": "#3f5a6a",
-                    "hill": "#6a6a5a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [308.5, 8.75, 223.9],
-                  "id": "museum-f92-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#4a3a2a",
-                    "sky": "#d8c8a0",
-                    "sea": "#8a3a2a",
-                    "hill": "#3a4a3a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "portrait-gilt",
-                  "pos": [302, 8.75, 223.9],
-                  "id": "museum-f93-portrait-gilt",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "display-partition",
-                  "pos": [290.5, 8.75, 218],
-                  "id": "museum-f94-display-partition"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "display-partition",
-                  "pos": [304.5, 8.75, 218],
-                  "id": "museum-f97-display-partition"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "museum-bust",
-                  "pos": [297.5, 8.75, 216.2],
-                  "id": "museum-f100-museum-bust"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "mall-bench",
-                  "pos": [297.5, 8.75, 219.8],
-                  "id": "museum-f101-mall-bench"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "conference-table",
-                  "pos": [287, 8.75, 230],
-                  "id": "museum-f102-conference-table",
+                  "pos": [310.18, 4.45, 252.72],
+                  "id": "museum-store-painting-crate-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [285.9, 8.75, 228.4],
-                  "id": "museum-f103-wooden-chair",
+                  "prefab": "painting-crate",
+                  "pos": [310.18, 4.45, 254.62],
+                  "id": "museum-store-painting-crate-3",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [288.1, 8.75, 228.4],
-                  "id": "museum-f104-wooden-chair",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [285.9, 8.75, 230],
-                  "id": "museum-f105-wooden-chair",
+                  "prefab": "metal-shelving",
+                  "pos": [296.55, 4.45, 246.9],
+                  "id": "museum-store-metal-shelving-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [288.1, 8.75, 230],
-                  "id": "museum-f106-wooden-chair",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [285.9, 8.75, 231.6],
-                  "id": "museum-f107-wooden-chair",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [288.1, 8.75, 231.6],
-                  "id": "museum-f108-wooden-chair",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "drinks-cabinet",
-                  "pos": [291.6, 8.75, 233.5],
-                  "id": "museum-f109-drinks-cabinet",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "tapestry",
-                  "pos": [282.1, 8.75, 231],
-                  "id": "museum-f110-tapestry",
+                  "prefab": "metal-shelving",
+                  "pos": [296.55, 4.45, 248.2],
+                  "id": "museum-store-metal-shelving-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "executive-desk",
-                  "pos": [287.4, 8.75, 241],
-                  "id": "museum-f111-executive-desk",
-                  "yaw": 180,
+                  "pos": [285, 8.75, 226.56],
+                  "id": "museum-director-executive-desk-1",
                   "spotLoot": {
                     "blend": "executive-desk"
                   }
@@ -59893,345 +58732,366 @@
                 {
                   "type": "prefab",
                   "prefab": "office-chair",
-                  "pos": [287.4, 8.75, 242.4],
-                  "id": "museum-f112-office-chair",
-                  "yaw": 180
+                  "pos": [285, 8.75, 225.13],
+                  "id": "museum-director-office-chair-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "bookcase-tall",
-                  "pos": [282.35, 8.75, 241],
-                  "id": "museum-f113-bookcase-tall",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "globe-stand",
-                  "pos": [284.2, 8.75, 244.6],
-                  "id": "museum-f115-globe-stand"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bookcase-tall",
-                  "pos": [311.65, 8.75, 231.6],
-                  "id": "museum-f116-bookcase-tall",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bookcase-tall",
-                  "pos": [311.65, 8.75, 235],
-                  "id": "museum-f117-bookcase-tall",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bookcase-tall",
-                  "pos": [311.65, 8.75, 238.4],
-                  "id": "museum-f118-bookcase-tall",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-table",
-                  "pos": [308.6, 8.75, 229.6],
-                  "id": "museum-f119-wooden-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [307.6, 8.75, 230.8],
-                  "id": "museum-f120-wooden-chair",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [309.6, 8.75, 230.8],
-                  "id": "museum-f121-wooden-chair",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "card-catalog",
-                  "pos": [311.625, 4.45, 227.2],
-                  "id": "museum-f122-card-catalog",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cataloging-table",
-                  "pos": [309, 4.45, 233.2],
-                  "id": "museum-f123-cataloging-table"
+                  "pos": [289.14, 8.75, 224.53],
+                  "id": "museum-director-bookcase-tall-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "compact-shelving",
-                  "pos": [310.85, 4.45, 244.595],
-                  "id": "museum-f124-compact-shelving",
-                  "yaw": -90
+                  "pos": [283.8, 8.75, 234.82],
+                  "id": "museum-director-compact-shelving-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "compact-shelving",
+                  "pos": [287, 8.75, 234.82],
+                  "id": "museum-director-compact-shelving-2",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "plan-chest",
-                  "pos": [306.6, 4.45, 243.9],
-                  "id": "museum-f125-plan-chest",
-                  "yaw": 90
+                  "pos": [289.75, 8.75, 235.07],
+                  "id": "museum-director-plan-chest-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "plan-chest",
+                  "pos": [291.15, 8.75, 235.07],
+                  "id": "museum-director-plan-chest-2",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "archive-reading-table",
-                  "pos": [308.5, 4.45, 240.7],
-                  "id": "museum-f126-archive-reading-table"
+                  "pos": [286.3, 8.75, 229.45],
+                  "id": "museum-director-archive-reading-table-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wooden-chair",
-                  "pos": [308.5, 4.45, 241.6],
-                  "id": "museum-f127-wooden-chair",
+                  "pos": [286.3, 8.75, 228.6],
+                  "id": "museum-director-wooden-chair-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wooden-chair",
+                  "pos": [286.3, 8.75, 230.3],
+                  "id": "museum-director-wooden-chair-2",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "painting-crate",
-                  "pos": [292.8, 4.45, 253.2],
-                  "id": "museum-f128-painting-crate",
+                  "prefab": "globe-stand",
+                  "pos": [282.6, 8.75, 228.73],
+                  "id": "museum-director-globe-stand-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "framed-painting",
+                  "pos": [288.9, 0.15, 212.1],
+                  "id": "museum-history-framed-painting-1",
+                  "colors": {
+                    "frame": "#8f7440",
+                    "sky": "#b9b79f",
+                    "sea": "#51707a",
+                    "hill": "#5f6650"
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "framed-painting",
+                  "pos": [303.9, 0.15, 212.1],
+                  "id": "museum-history-framed-painting-2",
+                  "colors": {
+                    "frame": "#6b4a2a",
+                    "sky": "#c9b98a",
+                    "sea": "#7a5a3a",
+                    "hill": "#4f5a3a"
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "portrait-gilt",
+                  "pos": [297, 0.15, 212.1],
+                  "id": "museum-history-portrait-gilt-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "framed-painting",
+                  "pos": [287, 4.45, 224.1],
+                  "id": "museum-gallery-framed-painting-1",
+                  "colors": {
+                    "frame": "#a08a50",
+                    "sky": "#8fa3b5",
+                    "sea": "#3f5a6a",
+                    "hill": "#6a6a5a"
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "tapestry",
+                  "pos": [282.1, 8.75, 231.5],
+                  "id": "museum-director-tapestry-1",
                   "yaw": 90
                 },
                 {
-                  "type": "prefab",
-                  "prefab": "painting-crate",
-                  "pos": [294.1, 4.45, 253.4],
-                  "id": "museum-f129-painting-crate",
-                  "yaw": 84
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "console-table",
-                  "pos": [282.35, 4.45, 218],
-                  "id": "museum-f130-console-table",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "console-table",
-                  "pos": [311.65, 8.75, 218],
-                  "id": "museum-f131-console-table",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-table",
-                  "pos": [308.6, 8.75, 233.4],
-                  "id": "museum-reading-table-2"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [307.6, 8.75, 234.6],
-                  "id": "museum-f133-wooden-chair",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [309.6, 8.75, 234.6],
-                  "id": "museum-f134-wooden-chair",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "museum-vitrine",
-                  "pos": [308.2, 8.75, 240.6],
-                  "id": "museum-rare-case-1",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "museum-vitrine",
-                  "pos": [308.2, 8.75, 243.2],
-                  "id": "museum-rare-case-2",
-                  "yaw": -90
-                },
-                {
                   "type": "lootSpawn",
-                  "id": "museum-f53-display-partition-painting-n",
-                  "pos": [291, 4.47, 218.26],
+                  "id": "museum-history-display-partition-1-painting-n",
+                  "pos": [297.48, 0.17, 217.01],
                   "yaw": 0,
                   "lootTable": "all-paintings",
-                  "chance": 0.1
+                  "chance": 0.08
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f53-display-partition-painting-s",
-                  "pos": [291, 4.47, 217.74],
+                  "id": "museum-history-display-partition-1-painting-s",
+                  "pos": [297.48, 0.17, 216.49],
                   "yaw": 180,
                   "lootTable": "all-paintings",
-                  "chance": 0.1
+                  "chance": 0.08
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f56-display-partition-painting-n",
-                  "pos": [304, 4.47, 218.26],
+                  "id": "museum-history-display-partition-2-painting-n",
+                  "pos": [300.52, 0.17, 217.01],
                   "yaw": 0,
                   "lootTable": "all-paintings",
-                  "chance": 0.1
+                  "chance": 0.08
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f56-display-partition-painting-s",
-                  "pos": [304, 4.47, 217.74],
+                  "id": "museum-history-display-partition-2-painting-s",
+                  "pos": [300.52, 0.17, 216.49],
                   "yaw": 180,
                   "lootTable": "all-paintings",
-                  "chance": 0.1
+                  "chance": 0.08
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f94-display-partition-painting-n",
-                  "pos": [290.5, 8.77, 218.26],
+                  "id": "museum-store-painting-rack-1-painting",
+                  "pos": [303.83, 4.47, 251.16],
                   "yaw": 0,
                   "lootTable": "all-paintings",
-                  "chance": 0.1
+                  "chance": 0.12
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f94-display-partition-painting-s",
-                  "pos": [290.5, 8.77, 217.74],
-                  "yaw": 180,
-                  "lootTable": "all-paintings",
-                  "chance": 0.1
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f97-display-partition-painting-n",
-                  "pos": [304.5, 8.77, 218.26],
+                  "id": "museum-store-painting-rack-2-painting",
+                  "pos": [303.83, 4.47, 253.76],
                   "yaw": 0,
                   "lootTable": "all-paintings",
-                  "chance": 0.1
+                  "chance": 0.12
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f97-display-partition-painting-s",
-                  "pos": [304.5, 8.77, 217.74],
+                  "id": "museum-store-painting-rack-3-painting",
+                  "pos": [303.83, 4.47, 256.36],
+                  "yaw": 0,
+                  "lootTable": "all-paintings",
+                  "chance": 0.12
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-store-painting-rack-4-painting",
+                  "pos": [307.63, 4.47, 251.16],
+                  "yaw": 0,
+                  "lootTable": "all-paintings",
+                  "chance": 0.12
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-store-painting-rack-5-painting",
+                  "pos": [307.63, 4.47, 253.76],
+                  "yaw": 0,
+                  "lootTable": "all-paintings",
+                  "chance": 0.12
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-store-painting-rack-6-painting",
+                  "pos": [307.63, 4.47, 256.36],
+                  "yaw": 0,
+                  "lootTable": "all-paintings",
+                  "chance": 0.12
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-dock-painting-crate-1-painting",
+                  "pos": [302.42, 0.17, 257.18],
                   "yaw": 180,
                   "lootTable": "all-paintings",
-                  "chance": 0.1
+                  "chance": 0.05
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f39-painting-crate-painting",
-                  "pos": [302.3, 0.17, 250.4],
+                  "id": "museum-dock-painting-crate-2-painting",
+                  "pos": [304.62, 0.17, 257.18],
+                  "yaw": 180,
+                  "lootTable": "all-paintings",
+                  "chance": 0.05
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-dock-painting-crate-3-painting",
+                  "pos": [306.82, 0.17, 257.18],
+                  "yaw": 180,
+                  "lootTable": "all-paintings",
+                  "chance": 0.05
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-store-painting-crate-1-painting",
+                  "pos": [310.48, 4.47, 250.82],
                   "yaw": 90,
                   "lootTable": "all-paintings",
                   "chance": 0.05
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f40-painting-crate-painting",
-                  "pos": [303.7, 0.17, 250.62],
-                  "yaw": 86,
-                  "lootTable": "all-paintings",
-                  "chance": 0.05
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f41-painting-crate-painting",
-                  "pos": [306, 0.17, 257.2],
-                  "yaw": 0,
-                  "lootTable": "all-paintings",
-                  "chance": 0.05
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f42-painting-crate-painting",
-                  "pos": [308.33, 0.17, 257],
-                  "yaw": 5,
-                  "lootTable": "all-paintings",
-                  "chance": 0.05
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f84-painting-crate-painting",
-                  "pos": [303.3, 4.47, 249.2],
+                  "id": "museum-store-painting-crate-2-painting",
+                  "pos": [310.48, 4.47, 252.72],
                   "yaw": 90,
                   "lootTable": "all-paintings",
                   "chance": 0.05
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f85-painting-crate-painting",
-                  "pos": [304.7, 4.47, 249.38],
-                  "yaw": 94,
+                  "id": "museum-store-painting-crate-3-painting",
+                  "pos": [310.48, 4.47, 254.62],
+                  "yaw": 90,
                   "lootTable": "all-paintings",
                   "chance": 0.05
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f2-museum-vitrine-loot",
-                  "pos": [285.5, 1.09, 219],
+                  "id": "museum-history-museum-vitrine-1-loot",
+                  "pos": [283.92, 1.09, 218.77],
                   "mix": {
                     "blend": "museum-case"
                   },
-                  "chance": 0.3
+                  "chance": 0.35
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f3-museum-vitrine-loot",
-                  "pos": [308.5, 1.09, 219.5],
+                  "id": "museum-history-museum-vitrine-2-loot",
+                  "pos": [285.92, 1.09, 218.77],
                   "mix": {
                     "blend": "museum-case"
                   },
-                  "chance": 0.3
+                  "chance": 0.35
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f60-museum-vitrine-loot",
-                  "pos": [285, 5.39, 227.2],
+                  "id": "museum-history-museum-vitrine-3-loot",
+                  "pos": [287.92, 1.09, 218.77],
                   "mix": {
                     "blend": "museum-case"
                   },
-                  "chance": 0.3
+                  "chance": 0.35
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f61-museum-vitrine-loot",
-                  "pos": [289, 5.39, 227.6],
+                  "id": "museum-history-museum-vitrine-4-loot",
+                  "pos": [310.97, 1.09, 220.12],
                   "mix": {
                     "blend": "museum-case"
                   },
-                  "chance": 0.3
+                  "chance": 0.35
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f62-museum-vitrine-loot",
-                  "pos": [285, 5.39, 232.4],
+                  "id": "museum-history-museum-vitrine-5-loot",
+                  "pos": [310.97, 1.09, 222.32],
                   "mix": {
                     "blend": "museum-case"
                   },
-                  "chance": 0.3
+                  "chance": 0.35
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f63-museum-vitrine-loot",
-                  "pos": [289, 5.39, 232.8],
+                  "id": "museum-gallery-museum-vitrine-1-loot",
+                  "pos": [284.12, 5.39, 226.77],
                   "mix": {
                     "blend": "museum-case"
                   },
-                  "chance": 0.3
+                  "chance": 0.35
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f65-museum-vitrine-loot",
-                  "pos": [287.4, 5.39, 240],
+                  "id": "museum-gallery-museum-vitrine-2-loot",
+                  "pos": [286.52, 5.39, 226.77],
                   "mix": {
                     "blend": "museum-case"
                   },
-                  "chance": 0.3
+                  "chance": 0.35
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-gallery-museum-vitrine-3-loot",
+                  "pos": [288.92, 5.39, 226.77],
+                  "mix": {
+                    "blend": "museum-case"
+                  },
+                  "chance": 0.35
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-gallery-museum-vitrine-4-loot",
+                  "pos": [284.12, 5.39, 229.97],
+                  "mix": {
+                    "blend": "museum-case"
+                  },
+                  "chance": 0.35
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-gallery-museum-vitrine-5-loot",
+                  "pos": [286.52, 5.39, 229.97],
+                  "mix": {
+                    "blend": "museum-case"
+                  },
+                  "chance": 0.35
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-gallery-museum-vitrine-6-loot",
+                  "pos": [288.92, 5.39, 229.97],
+                  "mix": {
+                    "blend": "museum-case"
+                  },
+                  "chance": 0.35
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-gallery-museum-vitrine-7-loot",
+                  "pos": [282.67, 5.39, 237.92],
+                  "mix": {
+                    "blend": "museum-case"
+                  },
+                  "chance": 0.35
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-gallery-museum-vitrine-8-loot",
+                  "pos": [282.67, 5.39, 241.72],
+                  "mix": {
+                    "blend": "museum-case"
+                  },
+                  "chance": 0.35
                 },
                 {
                   "type": "lootSpawn",
                   "id": "museum-hall-bench-spot",
-                  "pos": [291.5, 0.66, 219.5],
+                  "pos": [284.35, 0.66, 221.9],
                   "mix": {
                     "blend": "personal-bag"
                   },
@@ -60240,7 +59100,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "museum-gallery-bench-spot",
-                  "pos": [297.5, 4.96, 218],
+                  "pos": [286.75, 4.96, 235.9],
                   "mix": {
                     "blend": "personal-bag"
                   },
@@ -60248,148 +59108,78 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f130-console-table-loot",
-                  "pos": [282.35, 5.32, 217.7],
-                  "lootTable": "gallery-papers",
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f131-console-table-loot",
-                  "pos": [311.65, 9.62, 218.3],
-                  "lootTable": "gallery-papers",
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f64-plan-rack-loot",
-                  "pos": [282.25, 5.49, 242.1],
+                  "id": "museum-gallery-plan-rack-1-loot",
+                  "pos": [284, 5.49, 245.6],
                   "lootTable": "documents",
                   "chance": 0.3
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f71-metal-shelving-loot",
-                  "pos": [311.65, 5.42, 236.6],
+                  "id": "museum-gallery-plan-rack-2-loot",
+                  "pos": [286.6, 5.49, 245.6],
                   "lootTable": "documents",
                   "chance": 0.3
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f72-metal-shelving-loot",
-                  "pos": [311.65, 5.42, 238.2],
+                  "id": "museum-gallery-plan-rack-3-loot",
+                  "pos": [289.2, 5.49, 245.6],
                   "lootTable": "documents",
                   "chance": 0.3
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f81-bond-shelf-loot",
-                  "pos": [304.5, 5.53, 257.45],
+                  "id": "museum-store-metal-shelving-1-loot",
+                  "pos": [296.55, 5.42, 246.9],
                   "lootTable": "craftwork",
                   "chance": 0.3
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f82-bond-shelf-loot",
-                  "pos": [308.5, 5.53, 257.45],
+                  "id": "museum-store-metal-shelving-2-loot",
+                  "pos": [296.55, 5.42, 248.2],
                   "lootTable": "craftwork",
                   "chance": 0.3
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f83-bond-shelf-loot",
-                  "pos": [311.45, 5.53, 250],
-                  "lootTable": "craftwork",
-                  "chance": 0.3
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f76-conservation-table-loot",
-                  "pos": [288.1, 5.33, 251],
-                  "lootTable": "craftwork-fine",
-                  "chance": 0.1
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f77-conservation-table-loot",
-                  "pos": [287.9, 5.33, 255],
-                  "lootTable": "craftwork-fine",
-                  "chance": 0.1
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f69-bookcase-tall-loot",
-                  "pos": [308.9, 5.55, 224.35],
-                  "lootTable": "documents",
-                  "chance": 0.4
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f117-bookcase-tall-loot",
-                  "pos": [311.65, 9.85, 234.9],
-                  "lootTable": "documents",
-                  "chance": 0.4
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f119-wooden-table-loot",
-                  "pos": [308.6, 9.52, 229.6],
-                  "lootTable": "documents",
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-reading-table-2-loot",
-                  "pos": [308.6, 9.52, 233.4],
-                  "lootTable": "documents",
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f118-bookcase-tall-loot",
-                  "pos": [311.65, 9.85, 238.3],
-                  "lootTable": "gallery-papers",
-                  "chance": 0.4
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-rare-case-1-loot",
-                  "pos": [308.2, 9.69, 240.6],
-                  "lootTable": "gallery-papers",
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-rare-case-2-loot",
-                  "pos": [308.2, 9.69, 243.2],
-                  "lootTable": "craftwork-fine",
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "museum-f37-carton-display-loot",
-                  "pos": [289.1, 1.22, 255.6],
+                  "id": "museum-shop-carton-display-1-loot",
+                  "pos": [284.1, 1.22, 256.92],
                   "lootTable": "craftwork",
                   "chance": 0.4
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f35-gift-shop-shelf-loot",
-                  "pos": [285.5, 1.42, 252.5],
+                  "id": "museum-shop-gift-shop-shelf-1-loot",
+                  "pos": [284.7, 1.42, 251.86],
                   "lootTable": "craftwork",
-                  "chance": 0.55
+                  "chance": 0.45
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f36-gift-shop-shelf-loot",
-                  "pos": [292.5, 1.42, 253],
+                  "id": "museum-shop-gift-shop-shelf-2-loot",
+                  "pos": [284.7, 1.42, 254.46],
                   "lootTable": "craftwork",
-                  "chance": 0.55
+                  "chance": 0.45
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f125-plan-chest-loot",
-                  "pos": [306.6, 5.37, 243.9],
+                  "id": "museum-shop-gift-shop-shelf-3-loot",
+                  "pos": [292.5, 1.42, 251.86],
+                  "lootTable": "craftwork",
+                  "chance": 0.45
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-shop-gift-shop-shelf-4-loot",
+                  "pos": [292.5, 1.42, 254.46],
+                  "lootTable": "craftwork",
+                  "chance": 0.45
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-gallery-plan-chest-1-loot",
+                  "pos": [286.25, 5.37, 240.27],
                   "mix": {
                     "blend": "records-cabinet"
                   },
@@ -60397,15 +59187,42 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f126-archive-reading-table-loot",
-                  "pos": [309.1, 5.23, 240.9],
+                  "id": "museum-gallery-plan-chest-2-loot",
+                  "pos": [287.75, 5.37, 240.27],
+                  "mix": {
+                    "blend": "records-cabinet"
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-director-plan-chest-1-loot",
+                  "pos": [289.75, 9.67, 235.07],
+                  "mix": {
+                    "blend": "records-cabinet"
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-director-plan-chest-2-loot",
+                  "pos": [291.15, 9.67, 235.07],
+                  "mix": {
+                    "blend": "records-cabinet"
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-director-archive-reading-table-1-loot",
+                  "pos": [286.9, 9.53, 229.65],
                   "lootTable": "documents",
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-board-spot",
-                  "pos": [287, 9.54, 230.3],
+                  "id": "museum-director-bookcase-tall-1-loot",
+                  "pos": [289.04, 9.85, 224.53],
                   "lootTable": "documents",
                   "chance": 0.5
                 }
@@ -99528,27 +98345,27 @@
           "id": "gap-bus-queue-13",
           "yaw": 80,
           "colors": {
-            "paint": "#4f5b66"
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car-pickup",
+          "pos": [318, 0.15, 168],
+          "id": "gap-east-lot-1",
+          "yaw": 3,
+          "colors": {
+            "paint": "#3f5a4a"
           }
         },
         {
           "type": "prefab",
           "prefab": "car-hatchback",
-          "pos": [318, 0.15, 168],
-          "id": "gap-east-lot-1",
-          "yaw": 3,
-          "colors": {
-            "paint": "#8b3f3a"
-          }
-        },
-        {
-          "type": "prefab",
-          "prefab": "car-wagon",
           "pos": [324, 0.15, 168.4],
           "id": "gap-east-lot-2",
           "yaw": -2,
           "colors": {
-            "paint": "#b9b2a2"
+            "paint": "#5a4b3c"
           }
         },
         {
@@ -99565,7 +98382,7 @@
           "id": "gap-east-lot-4",
           "yaw": 90,
           "colors": {
-            "paint": "#3f5a4a"
+            "paint": "#2f3c50"
           }
         },
         {
@@ -99577,12 +98394,12 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-pickup",
+          "prefab": "car",
           "pos": [322, 0.15, 191.4],
           "id": "gap-east-lot-6",
           "yaw": 178,
           "colors": {
-            "paint": "#5a4b3c"
+            "paint": "#8a8f84"
           }
         },
         {
@@ -99592,7 +98409,7 @@
           "id": "gap-east-lot-7",
           "yaw": 92,
           "colors": {
-            "paint": "#2f3c50"
+            "paint": "#7f8c8d"
           }
         },
         {
@@ -105037,23 +103854,9 @@
         },
         {
           "type": "prefab",
-          "prefab": "loot-backpack",
-          "pos": [299.2, 4.45, 218.3],
-          "id": "museum-loot-gallery-pack",
-          "yaw": 70,
-          "loot": {
-            "container": "backpack",
-            "mix": {
-              "blend": "personal-bag",
-              "empty": 0.11
-            }
-          }
-        },
-        {
-          "type": "prefab",
           "prefab": "briefcase",
-          "pos": [310.9, 4.45, 216],
-          "id": "museum-loot-gallery-case",
+          "pos": [286.2, 0.15, 222.7],
+          "id": "museum-loot-hall-case",
           "yaw": -80,
           "loot": {
             "container": "briefcase",
@@ -105066,28 +103869,42 @@
         },
         {
           "type": "prefab",
-          "prefab": "laptop-bag",
-          "pos": [296.85, 9.23, 219.8],
-          "id": "museum-loot-masters-laptop",
+          "prefab": "loot-backpack",
+          "pos": [288.4, 4.45, 236.5],
+          "id": "museum-loot-gallery-pack",
+          "yaw": 70,
           "loot": {
-            "container": "laptop-bag",
+            "container": "backpack",
             "mix": {
-              "blend": "tech-desk",
-              "empty": 0.1
+              "blend": "personal-bag",
+              "empty": 0.11
             }
           }
         },
         {
           "type": "prefab",
           "prefab": "loot-backpack",
-          "pos": [288.2, 8.75, 221.8],
-          "id": "museum-loot-masters-pack",
+          "pos": [300.6, 4.45, 257.2],
+          "id": "museum-loot-store-pack",
           "yaw": 30,
           "loot": {
             "container": "backpack",
             "mix": {
               "blend": "personal-bag",
               "empty": 0.11
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [287.3, 8.75, 227.6],
+          "id": "museum-loot-director-laptop",
+          "loot": {
+            "container": "laptop-bag",
+            "mix": {
+              "blend": "tech-desk",
+              "empty": 0.1
             }
           }
         },
@@ -105150,9 +103967,9 @@
     "groups": {
       "spawns": "9c45b02ba3e7",
       "quests": "bc15771b9400",
-      "ai/scavs-at-the-places": "4eed204b2209",
+      "ai/scavs-at-the-places": "60c1b11d2353",
       "ai/roaming-scavs": "88c9fd9c36cd",
-      "ai/points-of-interest": "89d495857240",
+      "ai/points-of-interest": "9180b1acb72f",
       "ai": "b9ae3b4b3576",
       "blocks": "ce26a115c8ca",
       "plaza": "2ef2a5b3c5e7",
@@ -105210,9 +104027,9 @@
       "places/hunting/hunting-furniture": "a7b9ad4d0d2a",
       "places/hunting/hunting-outside": "cceb1c466366",
       "places/hunting": "5d7369c88781",
-      "places/museum/museum-inside": "ba8baae1767f",
-      "places/museum/museum-furniture": "dd341a41abae",
-      "places/museum/museum-outside": "3ee88909a827",
+      "places/museum/museum-inside": "5c404ade173e",
+      "places/museum/museum-furniture": "edb0da7ba1d4",
+      "places/museum/museum-outside": "ff568292f993",
       "places/museum": "717ad00eb706",
       "places/n1-a": "fe4b887dbf2f",
       "places/n2-a": "1cdb874e7644",
@@ -105246,7 +104063,7 @@
       "ball-court": "8c0e66b9e9e0",
       "street-traffic": "486a0bf4706a",
       "motor-pool": "c1f0462a6acf",
-      "street-gaps": "c63da6d72935",
+      "street-gaps": "e02fba07e7e8",
       "checkpoint": "39face0cfbed",
       "cordon": "29c9971f2296",
       "spawn-cover": "66257c63d916",
@@ -105254,7 +104071,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "cf65c3185c8e"
+      "loot-furniture": "9e1a6fbb5a1e"
     }
   }
 }

@@ -208,12 +208,13 @@ export function scanRooms(raw, world, keep = []) {
       const ways = regions.map(() => []);
       for (const g of fs)
         for (const o of g.w.n.openings ?? []) {
-          if (o.bottom > 0.35 || o.glass) continue;
+          // a wall standing through several floors opens only on the floor its opening starts at
+          if (Math.abs(g.w.base + o.bottom - fy) > 0.35 || o.glass) continue;
           const wp = [g.w.p[0] + g.w.d[0] * o.along, g.w.p[2] + g.w.d[1] * o.along];
           const [lx, lz] = toLocal(...wp);
           const [ux, uz] = g.alongX ? [0, 0.5] : [0.5, 0];
           const [A, B] = [regAt(lx - ux, lz - uz), regAt(lx + ux, lz + uz)];
-          const door = doorNodes.find((d) => Math.hypot(d.p[0] - wp[0], d.p[2] - wp[1]) < 0.8 && Math.abs(d.p[1] - g.w.base) < 1.2);
+          const door = doorNodes.find((d) => Math.hypot(d.p[0] - wp[0], d.p[2] - wp[1]) < 0.8 && Math.abs(d.p[1] - fy) < 1.2);
           const way = (other) => ({ at: [lx, lz], width: o.width, door: !!door, key: door?.n.key, outside: other < 0 || regions[other].outside });
           if (A >= 0 && !regions[A].outside) ways[A].push(way(B));
           if (B >= 0 && B !== A && !regions[B].outside) ways[B].push(way(A));

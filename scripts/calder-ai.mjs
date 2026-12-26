@@ -12,6 +12,9 @@ const F = 0.15;
 const U = 3.75;
 const U3 = 7.35;
 const V = -3.85;
+/** The museum's upper floors. */
+const MU2 = 4.45;
+const MU3 = 8.75;
 
 /**
  * The places' scav sectors: spawns (the sector's spots) and the patrol through them. The
@@ -117,6 +120,25 @@ export const SECTORS = [
       [122, F, 216],
       [122, U, 244],
       [114, U, 222],
+    ],
+  },
+  {
+    // all three floors: up the atrium's stairs to the gallery, the store and the top walk
+    id: 'museum',
+    area: 'east',
+    chance: 0.7,
+    spawns: [
+      [301, F, 232],
+      [293, MU2, 235],
+    ],
+    stops: [
+      [301, F, 232],
+      [295, F, 221],
+      [287, F, 236],
+      [293, MU2, 235],
+      [287, MU2, 233],
+      [301, MU2, 248.2],
+      [293, MU3, 235],
     ],
   },
   {
