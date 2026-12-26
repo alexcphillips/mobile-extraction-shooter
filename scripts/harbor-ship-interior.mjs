@@ -10,7 +10,7 @@ import { prefab, r2 } from './mapkit/nodes.mjs';
 const ONE = {
   truck: ['container-truck', 180], trailer: ['freight-trailer', 180], van: ['cargo-van', 180], 'lashing gear': ['lashing-rack'], bench: ['ship-bench'], 'main engine': ['ship-main-engine'], generator: ['ship-generator'], workbench: ['ship-workbench'],
   'control desk': ['ship-control-desk', 0], table: ['ship-mess-table'], 'plan chest': ['ship-plan-chest'], stall: ['ship-stall'], shower: ['ship-shower'], basins: ['ship-basins'], 'helm and consoles': ['ship-bridge-console', 0], 'chart table': ['ship-chart-table', 0],
-  bed: ['captain-bed', 180], 'low table': ['captain-low-table'], wardrobe: ['captain-wardrobe'], 'dining table': ['captain-dining-table'], 'radio desks': ['ship-radio-desk'], winch: ['ship-winch', 0], funnel: ['ship-funnel', 0], counter: ['berth-counter', 90], seats: ['berth-seats'],
+  bed: ['captain-bed', 180], 'low table': ['captain-low-table'], wardrobe: ['captain-wardrobe'], 'dining table': ['captain-dining-table'], 'radio desks': ['ship-radio-desk'], winch: ['ship-winch', 0], funnel: ['ship-funnel', 0], 'life rafts': ['liferaft-rack'], 'stowage table': ['ship-chart-table', 90], 'seats, facing the counter': ['berth-seats', 270], 'water cooler': ['water-cooler'], copier: ['photocopier'], counter: ['berth-counter', 90], seats: ['berth-seats'],
 };
 /** Plan names that are a row of one prefab: [id, how many]. */
 const ROW = { 'immersion suits': ['ship-suit-rack', 2], switchboards: ['ship-switchboard', 3], spares: ['ship-spares-rack', 2], 'bonded shelves': ['bonded-locker', 2], 'serving counter': ['ship-serving-counter', 3], settee: ['ship-settee', 2], lockers: ['locker-bank', 2], 'radio racks': ['ship-radio-rack', 2], vending: ['vending-machine', 2] };
@@ -29,6 +29,8 @@ function lay({ name, rect }, r, k) {
       return [{ ...piece(k % 3 === 1 ? 'export-suv' : 'export-city-van', rect, room, { yaw: 180 }), colors: { paint: PAINTS[k % PAINTS.length] } }];
     case 'safe':
       return [];
+    case 'notice board':
+      return [{ ...onWall('notice-board', rect, room), x: room[2] - 0.13, z: (z0 + z1) / 2, yaw: 270, wall: true }];
     case 'bunk': // open to the gap it shares with the next
       return [piece('ship-bunk', rect, room, { yaw: x1 - x0 > 1.5 ? (z0 < 384 ? 270 : 90) : x0 < 589 ? 0 : 180 })];
     case 'galley range':
@@ -68,7 +70,7 @@ function deck() {
     if (t.name === 'companion') return []; // in the bones
     if (t.name === '2 high' || t.name === 'container') { const n = c++; return containers(id, t.rect, TOP, heights[n], n * 2 + Math.floor(n / 3)); }
     if (t.name === 'vent') return [nodeOf(piece(x1 - x0 > 2 ? 'ship-vent-house' : 'ship-vent-house-small', t.rect, hull, { yaw: 0 }), id, TOP)];
-    return [nodeOf(piece(ONE[t.name][0], t.rect, hull, { yaw: 0 }), id, TOP)];
+    return [nodeOf(piece(ONE[t.name][0], t.rect, hull, { yaw: t.rect[1] < 370 && t.name === 'life rafts' ? 180 : 0 }), id, TOP)];
   });
 }
 

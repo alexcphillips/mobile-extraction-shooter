@@ -67319,7 +67319,9 @@
           "yaw": 90,
           "size": [20.8, 3.2, 0.2],
           "color": "#dcddd6",
-          "openings": []
+          "openings": [
+            { "along": -4.5, "width": 0.8, "bottom": 0.9, "top": 2.3, "glass": "#c2cdc8" }
+          ]
         },
         {
           "id": "ship-wall-2-8",
@@ -70354,6 +70356,3191 @@
           "prefab": "ship-funnel",
           "pos": [593.9, 5.3, 393.98],
           "id": "ship-deck-25"
+        },
+        {
+          "type": "prefab",
+          "prefab": "liferaft-rack",
+          "pos": [579.9, 5.3, 391.6],
+          "id": "ship-deck-26"
+        },
+        {
+          "type": "prefab",
+          "prefab": "liferaft-rack",
+          "pos": [594.8, 5.3, 369.4],
+          "id": "ship-deck-27",
+          "yaw": 180
+        },
+        {
+          "id": "ship-ext-sheer-1",
+          "type": "box",
+          "pos": [577.855, 4.96, 357.03],
+          "size": [0.03, 0.24, 78.26],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-sheer-2",
+          "type": "box",
+          "pos": [596.145, 4.96, 357.03],
+          "size": [0.03, 0.24, 78.26],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-sheer-3",
+          "type": "box",
+          "pos": [587, 4.96, 396.145],
+          "size": [18.26, 0.24, 0.03],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-4",
+          "type": "box",
+          "pos": [577.86, 0.6, 332],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-5",
+          "type": "box",
+          "pos": [577.86, 0.6, 338],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-6",
+          "type": "box",
+          "pos": [577.86, 0.6, 344],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-7",
+          "type": "box",
+          "pos": [577.86, 0.6, 350],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-8",
+          "type": "box",
+          "pos": [577.86, 0.6, 356],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-9",
+          "type": "box",
+          "pos": [577.86, 0.6, 362],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-10",
+          "type": "box",
+          "pos": [577.86, 0.6, 368],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-11",
+          "type": "box",
+          "pos": [577.86, 0.6, 374],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-12",
+          "type": "box",
+          "pos": [577.86, 0.6, 380],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-13",
+          "type": "box",
+          "pos": [577.86, 0.6, 386],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-14",
+          "type": "box",
+          "pos": [577.86, 0.6, 392],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-15",
+          "type": "box",
+          "pos": [596.14, 0.6, 332],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-16",
+          "type": "box",
+          "pos": [596.14, 0.6, 338],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-17",
+          "type": "box",
+          "pos": [596.14, 0.6, 344],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-18",
+          "type": "box",
+          "pos": [596.14, 0.6, 350],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-19",
+          "type": "box",
+          "pos": [596.14, 0.6, 356],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-20",
+          "type": "box",
+          "pos": [596.14, 0.6, 362],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-21",
+          "type": "box",
+          "pos": [596.14, 0.6, 368],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-22",
+          "type": "box",
+          "pos": [596.14, 0.6, 374],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-23",
+          "type": "box",
+          "pos": [596.14, 0.6, 380],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-24",
+          "type": "box",
+          "pos": [596.14, 0.6, 386],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-seam-25",
+          "type": "box",
+          "pos": [596.14, 0.6, 392],
+          "size": [0.02, 4.36, 0.1],
+          "color": "#3a5263",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-26",
+          "type": "box",
+          "pos": [577.83, 3.48, 336.68],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-27",
+          "type": "box",
+          "pos": [577.83, 3.48, 337.96],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-28",
+          "type": "box",
+          "pos": [577.83, 3.16, 336.84],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-29",
+          "type": "box",
+          "pos": [577.83, 3.16, 337.8],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-30",
+          "type": "box",
+          "pos": [577.83, 2.2, 336.68],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-31",
+          "type": "box",
+          "pos": [577.83, 2.84, 337.32],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-32",
+          "type": "box",
+          "pos": [577.83, 2.2, 337.96],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-33",
+          "type": "box",
+          "pos": [577.83, 3.48, 338.92],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-34",
+          "type": "box",
+          "pos": [577.83, 3.16, 338.6],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-35",
+          "type": "box",
+          "pos": [577.83, 2.84, 338.76],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-36",
+          "type": "box",
+          "pos": [577.83, 2.52, 338.6],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-37",
+          "type": "box",
+          "pos": [577.83, 2.2, 338.92],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-38",
+          "type": "box",
+          "pos": [577.83, 3.48, 340.04],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-39",
+          "type": "box",
+          "pos": [577.83, 3.16, 339.88],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-40",
+          "type": "box",
+          "pos": [577.83, 3.16, 340.52],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-41",
+          "type": "box",
+          "pos": [577.83, 2.84, 340.04],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-42",
+          "type": "box",
+          "pos": [577.83, 2.2, 339.88],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-43",
+          "type": "box",
+          "pos": [577.83, 2.2, 340.52],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-44",
+          "type": "box",
+          "pos": [577.83, 3.48, 341.48],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-45",
+          "type": "box",
+          "pos": [577.83, 2.52, 341.48],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-46",
+          "type": "box",
+          "pos": [577.83, 2.2, 341.48],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-47",
+          "type": "box",
+          "pos": [577.83, 3.48, 342.6],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-48",
+          "type": "box",
+          "pos": [577.83, 2.52, 342.44],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-49",
+          "type": "box",
+          "pos": [577.83, 2.52, 343.08],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-50",
+          "type": "box",
+          "pos": [577.83, 2.2, 342.6],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-51",
+          "type": "box",
+          "pos": [577.83, 3.48, 344.04],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-52",
+          "type": "box",
+          "pos": [577.83, 2.52, 344.04],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-53",
+          "type": "box",
+          "pos": [577.83, 2.2, 344.04],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-54",
+          "type": "box",
+          "pos": [577.83, 3.48, 345.32],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-55",
+          "type": "box",
+          "pos": [577.83, 3.16, 345],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-56",
+          "type": "box",
+          "pos": [577.83, 3.16, 345.64],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-57",
+          "type": "box",
+          "pos": [577.83, 2.84, 345.32],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-58",
+          "type": "box",
+          "pos": [577.83, 2.2, 345],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-59",
+          "type": "box",
+          "pos": [577.83, 2.2, 345.64],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-60",
+          "type": "box",
+          "pos": [577.83, 3.48, 346.28],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-61",
+          "type": "box",
+          "pos": [577.83, 3.16, 347.24],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-62",
+          "type": "box",
+          "pos": [577.83, 3.16, 346.44],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-63",
+          "type": "box",
+          "pos": [577.83, 2.2, 346.28],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-64",
+          "type": "box",
+          "pos": [577.83, 2.84, 347.08],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-65",
+          "type": "box",
+          "pos": [577.83, 2.2, 347.24],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-66",
+          "type": "box",
+          "pos": [577.83, 2.52, 348.52],
+          "size": [0.02, 1.28, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-67",
+          "type": "box",
+          "pos": [577.83, 2.2, 348.84],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-68",
+          "type": "box",
+          "pos": [577.83, 3.48, 350.12],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-69",
+          "type": "box",
+          "pos": [577.83, 2.52, 350.12],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-70",
+          "type": "box",
+          "pos": [577.83, 2.2, 350.12],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-71",
+          "type": "box",
+          "pos": [577.83, 3.48, 351.08],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-72",
+          "type": "box",
+          "pos": [577.83, 3.16, 352.04],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-73",
+          "type": "box",
+          "pos": [577.83, 3.16, 351.24],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-74",
+          "type": "box",
+          "pos": [577.83, 2.2, 351.08],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-75",
+          "type": "box",
+          "pos": [577.83, 2.84, 351.88],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-76",
+          "type": "box",
+          "pos": [577.83, 2.2, 352.04],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-77",
+          "type": "box",
+          "pos": [577.83, 3.48, 353],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-78",
+          "type": "box",
+          "pos": [577.83, 3.16, 352.68],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-79",
+          "type": "box",
+          "pos": [577.83, 2.84, 352.84],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-80",
+          "type": "box",
+          "pos": [577.83, 2.52, 352.68],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-81",
+          "type": "box",
+          "pos": [577.83, 2.2, 353],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-82",
+          "type": "box",
+          "pos": [596.17, 3.48, 353.32],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-83",
+          "type": "box",
+          "pos": [596.17, 3.48, 352.04],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-84",
+          "type": "box",
+          "pos": [596.17, 3.16, 353.16],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-85",
+          "type": "box",
+          "pos": [596.17, 3.16, 352.2],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-86",
+          "type": "box",
+          "pos": [596.17, 2.2, 353.32],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-87",
+          "type": "box",
+          "pos": [596.17, 2.84, 352.68],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-88",
+          "type": "box",
+          "pos": [596.17, 2.2, 352.04],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-89",
+          "type": "box",
+          "pos": [596.17, 3.48, 351.08],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-90",
+          "type": "box",
+          "pos": [596.17, 3.16, 351.4],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-91",
+          "type": "box",
+          "pos": [596.17, 2.84, 351.24],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-92",
+          "type": "box",
+          "pos": [596.17, 2.52, 351.4],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-93",
+          "type": "box",
+          "pos": [596.17, 2.2, 351.08],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-94",
+          "type": "box",
+          "pos": [596.17, 3.48, 349.96],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-95",
+          "type": "box",
+          "pos": [596.17, 3.16, 350.12],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-96",
+          "type": "box",
+          "pos": [596.17, 3.16, 349.48],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-97",
+          "type": "box",
+          "pos": [596.17, 2.84, 349.96],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-98",
+          "type": "box",
+          "pos": [596.17, 2.2, 350.12],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-99",
+          "type": "box",
+          "pos": [596.17, 2.2, 349.48],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-100",
+          "type": "box",
+          "pos": [596.17, 3.48, 348.52],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-101",
+          "type": "box",
+          "pos": [596.17, 2.52, 348.52],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-102",
+          "type": "box",
+          "pos": [596.17, 2.2, 348.52],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-103",
+          "type": "box",
+          "pos": [596.17, 3.48, 347.4],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-104",
+          "type": "box",
+          "pos": [596.17, 2.52, 347.56],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-105",
+          "type": "box",
+          "pos": [596.17, 2.52, 346.92],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-106",
+          "type": "box",
+          "pos": [596.17, 2.2, 347.4],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-107",
+          "type": "box",
+          "pos": [596.17, 3.48, 345.96],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-108",
+          "type": "box",
+          "pos": [596.17, 2.52, 345.96],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-109",
+          "type": "box",
+          "pos": [596.17, 2.2, 345.96],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-110",
+          "type": "box",
+          "pos": [596.17, 3.48, 344.68],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-111",
+          "type": "box",
+          "pos": [596.17, 3.16, 345],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-112",
+          "type": "box",
+          "pos": [596.17, 3.16, 344.36],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-113",
+          "type": "box",
+          "pos": [596.17, 2.84, 344.68],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-114",
+          "type": "box",
+          "pos": [596.17, 2.2, 345],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-115",
+          "type": "box",
+          "pos": [596.17, 2.2, 344.36],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-116",
+          "type": "box",
+          "pos": [596.17, 3.48, 343.72],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-117",
+          "type": "box",
+          "pos": [596.17, 3.16, 342.76],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-118",
+          "type": "box",
+          "pos": [596.17, 3.16, 343.56],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-119",
+          "type": "box",
+          "pos": [596.17, 2.2, 343.72],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-120",
+          "type": "box",
+          "pos": [596.17, 2.84, 342.92],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-121",
+          "type": "box",
+          "pos": [596.17, 2.2, 342.76],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-122",
+          "type": "box",
+          "pos": [596.17, 2.52, 341.48],
+          "size": [0.02, 1.28, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-123",
+          "type": "box",
+          "pos": [596.17, 2.2, 341.16],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-124",
+          "type": "box",
+          "pos": [596.17, 3.48, 339.88],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-125",
+          "type": "box",
+          "pos": [596.17, 2.52, 339.88],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-126",
+          "type": "box",
+          "pos": [596.17, 2.2, 339.88],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-127",
+          "type": "box",
+          "pos": [596.17, 3.48, 338.92],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-128",
+          "type": "box",
+          "pos": [596.17, 3.16, 337.96],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-129",
+          "type": "box",
+          "pos": [596.17, 3.16, 338.76],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-130",
+          "type": "box",
+          "pos": [596.17, 2.2, 338.92],
+          "size": [0.02, 0.96, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-131",
+          "type": "box",
+          "pos": [596.17, 2.84, 338.12],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-132",
+          "type": "box",
+          "pos": [596.17, 2.2, 337.96],
+          "size": [0.02, 0.64, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-133",
+          "type": "box",
+          "pos": [596.17, 3.48, 337],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-134",
+          "type": "box",
+          "pos": [596.17, 3.16, 337.32],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-135",
+          "type": "box",
+          "pos": [596.17, 2.84, 337.16],
+          "size": [0.02, 0.32, 0.64],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-136",
+          "type": "box",
+          "pos": [596.17, 2.52, 337.32],
+          "size": [0.02, 0.32, 0.32],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-137",
+          "type": "box",
+          "pos": [596.17, 2.2, 337],
+          "size": [0.02, 0.32, 0.96],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-138",
+          "type": "box",
+          "pos": [581.8, 3.4, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-139",
+          "type": "box",
+          "pos": [582.6, 3.4, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-140",
+          "type": "box",
+          "pos": [581.9, 3.2, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-141",
+          "type": "box",
+          "pos": [582.5, 3.2, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-142",
+          "type": "box",
+          "pos": [581.8, 2.6, 396.15],
+          "size": [0.2, 0.6, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-143",
+          "type": "box",
+          "pos": [582.2, 3, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-144",
+          "type": "box",
+          "pos": [582.6, 2.6, 396.15],
+          "size": [0.2, 0.6, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-145",
+          "type": "box",
+          "pos": [583.2, 3.4, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-146",
+          "type": "box",
+          "pos": [583, 3.2, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-147",
+          "type": "box",
+          "pos": [583.1, 3, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-148",
+          "type": "box",
+          "pos": [583, 2.8, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-149",
+          "type": "box",
+          "pos": [583.2, 2.6, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-150",
+          "type": "box",
+          "pos": [583.9, 3.4, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-151",
+          "type": "box",
+          "pos": [583.8, 3.2, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-152",
+          "type": "box",
+          "pos": [584.2, 3.2, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-153",
+          "type": "box",
+          "pos": [583.9, 3, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-154",
+          "type": "box",
+          "pos": [583.8, 2.6, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-155",
+          "type": "box",
+          "pos": [584.2, 2.6, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-156",
+          "type": "box",
+          "pos": [584.8, 3.4, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-157",
+          "type": "box",
+          "pos": [584.8, 2.8, 396.15],
+          "size": [0.2, 0.6, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-158",
+          "type": "box",
+          "pos": [584.8, 2.6, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-159",
+          "type": "box",
+          "pos": [585.5, 3.4, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-160",
+          "type": "box",
+          "pos": [585.4, 2.8, 396.15],
+          "size": [0.2, 0.6, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-161",
+          "type": "box",
+          "pos": [585.8, 2.8, 396.15],
+          "size": [0.2, 0.6, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-162",
+          "type": "box",
+          "pos": [585.5, 2.6, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-163",
+          "type": "box",
+          "pos": [586.4, 3.4, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-164",
+          "type": "box",
+          "pos": [586.4, 2.8, 396.15],
+          "size": [0.2, 0.6, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-165",
+          "type": "box",
+          "pos": [586.4, 2.6, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-166",
+          "type": "box",
+          "pos": [587.2, 3.4, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-167",
+          "type": "box",
+          "pos": [587, 3.2, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-168",
+          "type": "box",
+          "pos": [587.4, 3.2, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-169",
+          "type": "box",
+          "pos": [587.2, 3, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-170",
+          "type": "box",
+          "pos": [587, 2.6, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-171",
+          "type": "box",
+          "pos": [587.4, 2.6, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-172",
+          "type": "box",
+          "pos": [587.8, 3.4, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-173",
+          "type": "box",
+          "pos": [588.4, 3.2, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-174",
+          "type": "box",
+          "pos": [587.9, 3.2, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-175",
+          "type": "box",
+          "pos": [587.8, 2.6, 396.15],
+          "size": [0.2, 0.6, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-176",
+          "type": "box",
+          "pos": [588.3, 3, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-177",
+          "type": "box",
+          "pos": [588.4, 2.6, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-178",
+          "type": "box",
+          "pos": [589.4, 3.4, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-179",
+          "type": "box",
+          "pos": [589.4, 2.6, 396.15],
+          "size": [0.2, 0.8, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-180",
+          "type": "box",
+          "pos": [590.2, 3.4, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-181",
+          "type": "box",
+          "pos": [590, 3.2, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-182",
+          "type": "box",
+          "pos": [590.1, 3, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-183",
+          "type": "box",
+          "pos": [590, 2.8, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-184",
+          "type": "box",
+          "pos": [590.2, 2.6, 396.15],
+          "size": [0.6, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-185",
+          "type": "box",
+          "pos": [590.9, 3.4, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-186",
+          "type": "box",
+          "pos": [590.8, 3.2, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-187",
+          "type": "box",
+          "pos": [591.2, 3.2, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-188",
+          "type": "box",
+          "pos": [590.9, 3, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-189",
+          "type": "box",
+          "pos": [590.8, 2.6, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-190",
+          "type": "box",
+          "pos": [591.2, 2.6, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-191",
+          "type": "box",
+          "pos": [591.6, 3.4, 396.15],
+          "size": [0.2, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-192",
+          "type": "box",
+          "pos": [592.2, 3.2, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-193",
+          "type": "box",
+          "pos": [591.7, 3.2, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-194",
+          "type": "box",
+          "pos": [591.6, 2.6, 396.15],
+          "size": [0.2, 0.6, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-195",
+          "type": "box",
+          "pos": [592.1, 3, 396.15],
+          "size": [0.4, 0.2, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-196",
+          "type": "box",
+          "pos": [592.2, 2.6, 396.15],
+          "size": [0.2, 0.4, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-197",
+          "type": "box",
+          "pos": [577.85, 2.1, 319.95],
+          "size": [0.04, 2.3, 2.5],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-198",
+          "type": "box",
+          "pos": [577.73, 2.6, 319.95],
+          "size": [0.2, 1.6, 0.2],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-199",
+          "type": "box",
+          "pos": [577.71, 2.35, 319.95],
+          "size": [0.24, 0.3, 1.7],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-200",
+          "type": "box",
+          "pos": [577.73, 2.65, 319.225],
+          "size": [0.2, 0.6, 0.25],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-201",
+          "type": "box",
+          "pos": [577.73, 2.65, 320.675],
+          "size": [0.2, 0.6, 0.25],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-202",
+          "type": "box",
+          "pos": [596.15, 2.1, 319.95],
+          "size": [0.04, 2.3, 2.5],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-203",
+          "type": "box",
+          "pos": [596.27, 2.6, 319.95],
+          "size": [0.2, 1.6, 0.2],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-204",
+          "type": "box",
+          "pos": [596.29, 2.35, 319.95],
+          "size": [0.24, 0.3, 1.7],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-205",
+          "type": "box",
+          "pos": [596.27, 2.65, 319.225],
+          "size": [0.2, 0.6, 0.25],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-anchor-206",
+          "type": "box",
+          "pos": [596.27, 2.65, 320.675],
+          "size": [0.2, 0.6, 0.25],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-207",
+          "type": "box",
+          "pos": [583.35, 5.3, 369.87],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-208",
+          "type": "box",
+          "pos": [585.25, 5.3, 369.87],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-209",
+          "type": "box",
+          "pos": [584.3, 7.6, 369.87],
+          "size": [2, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-210",
+          "type": "box",
+          "pos": [591.65, 5.3, 369.87],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-211",
+          "type": "box",
+          "pos": [593.35, 5.3, 369.87],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-212",
+          "type": "box",
+          "pos": [592.5, 7.6, 369.87],
+          "size": [1.8, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-213",
+          "type": "box",
+          "pos": [586.35, 6.2, 369.87],
+          "size": [0.1, 1.4, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-214",
+          "type": "box",
+          "pos": [590.45, 6.2, 369.87],
+          "size": [0.1, 1.4, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-215",
+          "type": "box",
+          "pos": [588.4, 7.6, 369.87],
+          "size": [4.2, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-sill-216",
+          "type": "box",
+          "pos": [588.4, 6.1, 369.85],
+          "size": [4.2, 0.1, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-canopy-217",
+          "type": "box",
+          "pos": [584.3, 7.73, 369.6],
+          "size": [2.3, 0.1, 0.6],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-canopy-218",
+          "type": "box",
+          "pos": [592.5, 7.73, 369.6],
+          "size": [2.1, 0.1, 0.6],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-band-219",
+          "type": "box",
+          "pos": [586.9, 8.2, 369.875],
+          "size": [18, 0.3, 0.05],
+          "color": "#c4512f",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-220",
+          "type": "box",
+          "pos": [583.35, 5.3, 391.13],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-221",
+          "type": "box",
+          "pos": [585.25, 5.3, 391.13],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-222",
+          "type": "box",
+          "pos": [584.3, 7.6, 391.13],
+          "size": [2, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-223",
+          "type": "box",
+          "pos": [591.65, 5.3, 391.13],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-224",
+          "type": "box",
+          "pos": [593.35, 5.3, 391.13],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-225",
+          "type": "box",
+          "pos": [592.5, 7.6, 391.13],
+          "size": [1.8, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-canopy-226",
+          "type": "box",
+          "pos": [584.3, 7.73, 391.4],
+          "size": [2.3, 0.1, 0.6],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-canopy-227",
+          "type": "box",
+          "pos": [592.5, 7.73, 391.4],
+          "size": [2.1, 0.1, 0.6],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-band-228",
+          "type": "box",
+          "pos": [586.9, 8.2, 391.125],
+          "size": [18, 0.298, 0.05],
+          "color": "#c4512f",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-band-229",
+          "type": "box",
+          "pos": [577.875, 8.2, 380.6],
+          "size": [0.05, 0.3, 21],
+          "color": "#c4512f",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-230",
+          "type": "box",
+          "pos": [577.875, 6.65, 383.4],
+          "size": [0.05, 0.54, 0.54],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-231",
+          "type": "box",
+          "pos": [577.86, 6.73, 383.4],
+          "size": [0.08, 0.38, 0.38],
+          "color": "#9aa1a3",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-232",
+          "type": "box",
+          "pos": [577.875, 6.65, 385.2],
+          "size": [0.05, 0.54, 0.54],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-233",
+          "type": "box",
+          "pos": [577.86, 6.73, 385.2],
+          "size": [0.08, 0.38, 0.38],
+          "color": "#9aa1a3",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-234",
+          "type": "box",
+          "pos": [577.875, 6.65, 388],
+          "size": [0.05, 0.54, 0.54],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-235",
+          "type": "box",
+          "pos": [577.86, 6.73, 388],
+          "size": [0.08, 0.38, 0.38],
+          "color": "#9aa1a3",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-236",
+          "type": "box",
+          "pos": [577.875, 6.65, 389.8],
+          "size": [0.05, 0.54, 0.54],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-237",
+          "type": "box",
+          "pos": [577.86, 6.73, 389.8],
+          "size": [0.08, 0.38, 0.38],
+          "color": "#9aa1a3",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-238",
+          "type": "box",
+          "pos": [596.13, 6.2, 384.55],
+          "size": [0.06, 1.4, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-239",
+          "type": "box",
+          "pos": [596.13, 6.2, 385.45],
+          "size": [0.06, 1.4, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-240",
+          "type": "box",
+          "pos": [596.13, 7.6, 385],
+          "size": [0.06, 0.1, 1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-sill-241",
+          "type": "box",
+          "pos": [596.15, 6.1, 385],
+          "size": [0.1, 0.1, 1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-band-242",
+          "type": "box",
+          "pos": [596.125, 8.2, 380.6],
+          "size": [0.05, 0.3, 21],
+          "color": "#c4512f",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-243",
+          "type": "box",
+          "pos": [596.125, 6.65, 388.4],
+          "size": [0.05, 0.54, 0.54],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-244",
+          "type": "box",
+          "pos": [596.14, 6.73, 388.4],
+          "size": [0.08, 0.38, 0.38],
+          "color": "#9aa1a3",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-245",
+          "type": "box",
+          "pos": [596.125, 6.65, 389.8],
+          "size": [0.05, 0.54, 0.54],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-deadlight-246",
+          "type": "box",
+          "pos": [596.14, 6.73, 389.8],
+          "size": [0.08, 0.38, 0.38],
+          "color": "#9aa1a3",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-247",
+          "type": "box",
+          "pos": [584.15, 9.5, 369.87],
+          "size": [0.1, 1.4, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-248",
+          "type": "box",
+          "pos": [594.85, 9.5, 369.87],
+          "size": [0.1, 1.4, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-249",
+          "type": "box",
+          "pos": [589.5, 10.9, 369.87],
+          "size": [10.8, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-sill-250",
+          "type": "box",
+          "pos": [589.5, 9.4, 369.85],
+          "size": [10.8, 0.1, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-251",
+          "type": "box",
+          "pos": [583.55, 8.5, 391.13],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-252",
+          "type": "box",
+          "pos": [585.05, 8.5, 391.13],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-253",
+          "type": "box",
+          "pos": [584.3, 10.8, 391.13],
+          "size": [1.6, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-canopy-254",
+          "type": "box",
+          "pos": [584.3, 10.93, 391.4],
+          "size": [1.9, 0.1, 0.6],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-255",
+          "type": "box",
+          "pos": [596.13, 9.5, 371.35],
+          "size": [0.06, 1.4, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-256",
+          "type": "box",
+          "pos": [596.13, 9.5, 377.05],
+          "size": [0.06, 1.4, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-257",
+          "type": "box",
+          "pos": [596.13, 10.9, 374.2],
+          "size": [0.06, 0.1, 5.8],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-sill-258",
+          "type": "box",
+          "pos": [596.15, 9.4, 374.2],
+          "size": [0.1, 0.1, 5.8],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-259",
+          "type": "box",
+          "pos": [596.13, 9.4, 382.95],
+          "size": [0.06, 1.4, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-260",
+          "type": "box",
+          "pos": [596.13, 9.4, 387.05],
+          "size": [0.06, 1.4, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-trim-261",
+          "type": "box",
+          "pos": [596.13, 10.8, 385],
+          "size": [0.06, 0.1, 4.2],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-sill-262",
+          "type": "box",
+          "pos": [596.15, 9.3, 385],
+          "size": [0.1, 0.1, 4.2],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-corner-263",
+          "type": "box",
+          "pos": [577.98, 5.3, 369.98],
+          "size": [0.22, 6.3, 0.22],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-corner-264",
+          "type": "box",
+          "pos": [596.02, 5.3, 369.98],
+          "size": [0.22, 6.3, 0.22],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-corner-265",
+          "type": "box",
+          "pos": [577.98, 5.3, 391.02],
+          "size": [0.22, 6.3, 0.22],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-corner-266",
+          "type": "box",
+          "pos": [596.02, 5.3, 391.02],
+          "size": [0.22, 6.3, 0.22],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-board-267",
+          "type": "box",
+          "pos": [587, 10.98, 369.855],
+          "size": [5.01, 0.57, 0.09],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-268",
+          "type": "box",
+          "pos": [589.34, 11.4, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-269",
+          "type": "box",
+          "pos": [588.98, 11.4, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-270",
+          "type": "box",
+          "pos": [589.295, 11.31, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-271",
+          "type": "box",
+          "pos": [589.025, 11.31, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-272",
+          "type": "box",
+          "pos": [589.34, 11.04, 369.8],
+          "size": [0.09, 0.27, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-273",
+          "type": "box",
+          "pos": [589.16, 11.22, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-274",
+          "type": "box",
+          "pos": [588.98, 11.04, 369.8],
+          "size": [0.09, 0.27, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-275",
+          "type": "box",
+          "pos": [588.71, 11.4, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-276",
+          "type": "box",
+          "pos": [588.8, 11.31, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-277",
+          "type": "box",
+          "pos": [588.755, 11.22, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-278",
+          "type": "box",
+          "pos": [588.8, 11.13, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-279",
+          "type": "box",
+          "pos": [588.71, 11.04, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-280",
+          "type": "box",
+          "pos": [588.395, 11.4, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-281",
+          "type": "box",
+          "pos": [588.44, 11.31, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-282",
+          "type": "box",
+          "pos": [588.26, 11.31, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-283",
+          "type": "box",
+          "pos": [588.395, 11.22, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-284",
+          "type": "box",
+          "pos": [588.44, 11.04, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-285",
+          "type": "box",
+          "pos": [588.26, 11.04, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-286",
+          "type": "box",
+          "pos": [587.99, 11.4, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-287",
+          "type": "box",
+          "pos": [587.99, 11.13, 369.8],
+          "size": [0.09, 0.27, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-288",
+          "type": "box",
+          "pos": [587.99, 11.04, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-289",
+          "type": "box",
+          "pos": [587.675, 11.4, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-290",
+          "type": "box",
+          "pos": [587.72, 11.13, 369.8],
+          "size": [0.09, 0.27, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-291",
+          "type": "box",
+          "pos": [587.54, 11.13, 369.8],
+          "size": [0.09, 0.27, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-292",
+          "type": "box",
+          "pos": [587.675, 11.04, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-293",
+          "type": "box",
+          "pos": [587.27, 11.4, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-294",
+          "type": "box",
+          "pos": [587.27, 11.13, 369.8],
+          "size": [0.09, 0.27, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-295",
+          "type": "box",
+          "pos": [587.27, 11.04, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-296",
+          "type": "box",
+          "pos": [586.91, 11.4, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-297",
+          "type": "box",
+          "pos": [587, 11.31, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-298",
+          "type": "box",
+          "pos": [586.82, 11.31, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-299",
+          "type": "box",
+          "pos": [586.91, 11.22, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-300",
+          "type": "box",
+          "pos": [587, 11.04, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-301",
+          "type": "box",
+          "pos": [586.82, 11.04, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-302",
+          "type": "box",
+          "pos": [586.64, 11.4, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-303",
+          "type": "box",
+          "pos": [586.37, 11.31, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-304",
+          "type": "box",
+          "pos": [586.595, 11.31, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-305",
+          "type": "box",
+          "pos": [586.64, 11.04, 369.8],
+          "size": [0.09, 0.27, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-306",
+          "type": "box",
+          "pos": [586.415, 11.22, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-307",
+          "type": "box",
+          "pos": [586.37, 11.04, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-308",
+          "type": "box",
+          "pos": [585.92, 11.4, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-309",
+          "type": "box",
+          "pos": [585.92, 11.04, 369.8],
+          "size": [0.09, 0.36, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-310",
+          "type": "box",
+          "pos": [585.56, 11.4, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-311",
+          "type": "box",
+          "pos": [585.65, 11.31, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-312",
+          "type": "box",
+          "pos": [585.605, 11.22, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-313",
+          "type": "box",
+          "pos": [585.65, 11.13, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-314",
+          "type": "box",
+          "pos": [585.56, 11.04, 369.8],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-315",
+          "type": "box",
+          "pos": [585.245, 11.4, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-316",
+          "type": "box",
+          "pos": [585.29, 11.31, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-317",
+          "type": "box",
+          "pos": [585.11, 11.31, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-318",
+          "type": "box",
+          "pos": [585.245, 11.22, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-319",
+          "type": "box",
+          "pos": [585.29, 11.04, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-320",
+          "type": "box",
+          "pos": [585.11, 11.04, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-321",
+          "type": "box",
+          "pos": [584.93, 11.4, 369.8],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-322",
+          "type": "box",
+          "pos": [584.66, 11.31, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-323",
+          "type": "box",
+          "pos": [584.885, 11.31, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-324",
+          "type": "box",
+          "pos": [584.93, 11.04, 369.8],
+          "size": [0.09, 0.27, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-325",
+          "type": "box",
+          "pos": [584.705, 11.22, 369.8],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-letter-326",
+          "type": "box",
+          "pos": [584.66, 11.04, 369.8],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "ship-roof-rail-n-post-1",
+          "type": "box",
+          "pos": [580, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-2",
+          "type": "box",
+          "pos": [581.167, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-3",
+          "type": "box",
+          "pos": [582.333, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-4",
+          "type": "box",
+          "pos": [583.5, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-5",
+          "type": "box",
+          "pos": [584.667, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-6",
+          "type": "box",
+          "pos": [585.833, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-7",
+          "type": "box",
+          "pos": [587, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-8",
+          "type": "box",
+          "pos": [588.167, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-9",
+          "type": "box",
+          "pos": [589.333, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-10",
+          "type": "box",
+          "pos": [590.5, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-11",
+          "type": "box",
+          "pos": [591.667, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-12",
+          "type": "box",
+          "pos": [592.833, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-post-13",
+          "type": "box",
+          "pos": [594, 11.85, 370.3],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-n-top",
+          "type": "box",
+          "pos": [587, 12.85, 370.3],
+          "size": [0.06, 0.05, 14],
+          "yaw": 90,
+          "pitch": 0,
+          "color": "#d9dbd6",
+          "collide": true
+        },
+        {
+          "id": "ship-roof-rail-n-mid",
+          "type": "box",
+          "pos": [587, 12.33, 370.3],
+          "size": [0.04, 0.04, 14],
+          "yaw": 90,
+          "pitch": 0,
+          "color": "#d9dbd6",
+          "collide": false
+        },
+        {
+          "id": "ship-roof-rail-w-post-1",
+          "type": "box",
+          "pos": [580, 11.85, 370.45],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-w-post-2",
+          "type": "box",
+          "pos": [580, 11.85, 371.542],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-w-post-3",
+          "type": "box",
+          "pos": [580, 11.85, 372.633],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-w-post-4",
+          "type": "box",
+          "pos": [580, 11.85, 373.725],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-w-post-5",
+          "type": "box",
+          "pos": [580, 11.85, 374.817],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-w-post-6",
+          "type": "box",
+          "pos": [580, 11.85, 375.908],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-w-post-7",
+          "type": "box",
+          "pos": [580, 11.85, 377],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-w-top",
+          "type": "box",
+          "pos": [580, 12.85, 373.73],
+          "size": [0.06, 0.05, 6.55],
+          "yaw": 0,
+          "pitch": 0,
+          "color": "#d9dbd6",
+          "collide": true
+        },
+        {
+          "id": "ship-roof-rail-w-mid",
+          "type": "box",
+          "pos": [580, 12.33, 373.73],
+          "size": [0.04, 0.04, 6.55],
+          "yaw": 0,
+          "pitch": 0,
+          "color": "#d9dbd6",
+          "collide": false
+        },
+        {
+          "id": "ship-roof-rail-e-post-1",
+          "type": "box",
+          "pos": [594, 11.85, 370.45],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-e-post-2",
+          "type": "box",
+          "pos": [594, 11.85, 371.542],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-e-post-3",
+          "type": "box",
+          "pos": [594, 11.85, 372.633],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-e-post-4",
+          "type": "box",
+          "pos": [594, 11.85, 373.725],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-e-post-5",
+          "type": "box",
+          "pos": [594, 11.85, 374.817],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-e-post-6",
+          "type": "box",
+          "pos": [594, 11.85, 375.908],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-e-post-7",
+          "type": "box",
+          "pos": [594, 11.85, 377],
+          "size": [0.06, 1, 0.06],
+          "color": "#d9dbd6"
+        },
+        {
+          "id": "ship-roof-rail-e-top",
+          "type": "box",
+          "pos": [594, 12.85, 373.73],
+          "size": [0.06, 0.05, 6.55],
+          "yaw": 0,
+          "pitch": 0,
+          "color": "#d9dbd6",
+          "collide": true
+        },
+        {
+          "id": "ship-roof-rail-e-mid",
+          "type": "box",
+          "pos": [594, 12.33, 373.73],
+          "size": [0.04, 0.04, 6.55],
+          "yaw": 0,
+          "pitch": 0,
+          "color": "#d9dbd6",
+          "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-bridge-mast",
+          "pos": [587, 11.85, 375],
+          "id": "ship-bridge-mast",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-lifeboat",
+          "pos": [578.4, 11.85, 384.6],
+          "id": "ship-lifeboat-w",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-lifeboat",
+          "pos": [595.6, 11.85, 384.6],
+          "id": "ship-lifeboat-e"
+        },
+        {
+          "id": "ship-ext-cooler-327",
+          "type": "box",
+          "pos": [584, 12, 387.6],
+          "size": [2, 1, 1.2],
+          "color": "#9aa1a3"
+        },
+        {
+          "id": "ship-ext-cooler-328",
+          "type": "box",
+          "pos": [583.3, 11.85, 387.6],
+          "size": [0.2, 0.15, 1.2],
+          "color": "#343c41"
+        },
+        {
+          "id": "ship-ext-cooler-329",
+          "type": "box",
+          "pos": [584.7, 11.85, 387.6],
+          "size": [0.2, 0.15, 1.2],
+          "color": "#343c41"
+        },
+        {
+          "id": "ship-ext-cooler-330",
+          "type": "box",
+          "pos": [584, 12.2, 386.985],
+          "size": [1.6, 0.6, 0.03],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-cooler-331",
+          "type": "box",
+          "pos": [584, 12.2, 388.215],
+          "size": [1.6, 0.6, 0.03],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-cooler-332",
+          "type": "cylinder",
+          "pos": [584, 13, 387.6],
+          "radius": 0.45,
+          "height": 0.12,
+          "color": "#343c41",
+          "sides": 10,
+          "collide": false
+        },
+        {
+          "id": "ship-ext-cooler-333",
+          "type": "box",
+          "pos": [590, 12, 387.6],
+          "size": [2, 1, 1.2],
+          "color": "#9aa1a3"
+        },
+        {
+          "id": "ship-ext-cooler-334",
+          "type": "box",
+          "pos": [589.3, 11.85, 387.6],
+          "size": [0.2, 0.15, 1.2],
+          "color": "#343c41"
+        },
+        {
+          "id": "ship-ext-cooler-335",
+          "type": "box",
+          "pos": [590.7, 11.85, 387.6],
+          "size": [0.2, 0.15, 1.2],
+          "color": "#343c41"
+        },
+        {
+          "id": "ship-ext-cooler-336",
+          "type": "box",
+          "pos": [590, 12.2, 386.985],
+          "size": [1.6, 0.6, 0.03],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-cooler-337",
+          "type": "box",
+          "pos": [590, 12.2, 388.215],
+          "size": [1.6, 0.6, 0.03],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-cooler-338",
+          "type": "cylinder",
+          "pos": [590, 13, 387.6],
+          "radius": 0.45,
+          "height": 0.12,
+          "color": "#343c41",
+          "sides": 10,
+          "collide": false
+        },
+        {
+          "id": "ship-ext-flue-339",
+          "type": "cylinder",
+          "pos": [594.6, 11.85, 375.4],
+          "radius": 0.24,
+          "height": 1.6,
+          "color": "#8f979b",
+          "sides": 8
+        },
+        {
+          "id": "ship-ext-beam-340",
+          "type": "box",
+          "pos": [587, 4.86, 321.8],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-341",
+          "type": "box",
+          "pos": [587, 4.86, 326.2],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-342",
+          "type": "box",
+          "pos": [587, 4.86, 330.8],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-343",
+          "type": "box",
+          "pos": [587, 4.86, 335.4],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-344",
+          "type": "box",
+          "pos": [587, 4.86, 340],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-345",
+          "type": "box",
+          "pos": [587, 4.86, 349.6],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-346",
+          "type": "box",
+          "pos": [587, 4.86, 354.2],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-347",
+          "type": "box",
+          "pos": [587, 4.86, 358.8],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-348",
+          "type": "box",
+          "pos": [587, 4.86, 363.4],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-beam-349",
+          "type": "box",
+          "pos": [587, 4.86, 367.6],
+          "size": [17.8, 0.24, 0.26],
+          "color": "#a3aaa6",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-350",
+          "type": "box",
+          "pos": [582.8, 5.01, 324],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-351",
+          "type": "box",
+          "pos": [591.2, 5.01, 324],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-352",
+          "type": "box",
+          "pos": [582.8, 5.01, 333.1],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-353",
+          "type": "box",
+          "pos": [591.2, 5.01, 333.1],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-354",
+          "type": "box",
+          "pos": [582.8, 5.01, 342.4],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-355",
+          "type": "box",
+          "pos": [591.2, 5.01, 342.4],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-356",
+          "type": "box",
+          "pos": [582.8, 5.01, 351.9],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-357",
+          "type": "box",
+          "pos": [591.2, 5.01, 351.9],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-358",
+          "type": "box",
+          "pos": [582.8, 5.01, 361.1],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lamp-359",
+          "type": "box",
+          "pos": [591.2, 5.01, 361.1],
+          "size": [0.24, 0.09, 1.8],
+          "color": "#ece8d2",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lane-360",
+          "type": "box",
+          "pos": [582.75, 0.5, 337.7],
+          "size": [0.12, 0.02, 13.4],
+          "color": "#c9a63f",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lane-361",
+          "type": "box",
+          "pos": [587, 0.5, 337.7],
+          "size": [0.12, 0.02, 13.4],
+          "color": "#c9a63f",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lane-362",
+          "type": "box",
+          "pos": [591.25, 0.5, 337.7],
+          "size": [0.12, 0.02, 13.4],
+          "color": "#c9a63f",
+          "collide": false
+        },
+        {
+          "id": "ship-ext-lane-363",
+          "type": "box",
+          "pos": [591.25, 0.5, 358.25],
+          "size": [0.12, 0.02, 21.5],
+          "color": "#c9a63f",
+          "collide": false
         }
       ]
     },
@@ -70857,6 +74044,27 @@
         },
         {
           "type": "prefab",
+          "prefab": "berth-seats",
+          "pos": [550.95, 0.2, 384.4],
+          "id": "ship-berth-drivers-check-in-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "water-cooler",
+          "pos": [548.44, 0.2, 391.64],
+          "id": "ship-berth-drivers-check-in-in-6",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "notice-board",
+          "pos": [553.87, 0.2, 383],
+          "id": "ship-berth-drivers-check-in-in-7",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
           "prefab": "ship-office-desk",
           "pos": [539.98, 0.2, 384],
           "id": "ship-berth-berth-office-in-1",
@@ -70895,6 +74103,20 @@
           "prefab": "ship-plan-chest",
           "pos": [544.2, 0.2, 380.51],
           "id": "ship-berth-berth-office-in-6"
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-chart-table",
+          "pos": [543.6, 0.2, 384.9],
+          "id": "ship-berth-berth-office-in-7",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "photocopier",
+          "pos": [538.79, 0.2, 391.46],
+          "id": "ship-berth-berth-office-in-8",
+          "yaw": 180
         },
         {
           "id": "berth-store-1",
@@ -71216,6 +74438,1511 @@
           "prefab": "berth-crane",
           "pos": [563, 0.12, 344],
           "id": "berth-crane"
+        },
+        {
+          "id": "berth-office-ext-base-1",
+          "type": "box",
+          "pos": [539.099, 0.2, 379.88],
+          "size": [2.398, 0.55, 0.04],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-base-2",
+          "type": "box",
+          "pos": [547.801, 0.2, 379.88],
+          "size": [12.198, 0.55, 0.04],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-3",
+          "type": "box",
+          "pos": [540.25, 0.2, 379.87],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-4",
+          "type": "box",
+          "pos": [541.75, 0.2, 379.87],
+          "size": [0.1, 2.3, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-5",
+          "type": "box",
+          "pos": [541, 2.5, 379.87],
+          "size": [1.6, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-6",
+          "type": "box",
+          "pos": [547.95, 1.1, 379.87],
+          "size": [0.1, 1.4, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-7",
+          "type": "box",
+          "pos": [552.05, 1.1, 379.87],
+          "size": [0.1, 1.4, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-8",
+          "type": "box",
+          "pos": [550, 2.5, 379.87],
+          "size": [4.2, 0.1, 0.06],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-sill-9",
+          "type": "box",
+          "pos": [550, 1, 379.85],
+          "size": [4.2, 0.1, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-canopy-10",
+          "type": "box",
+          "pos": [541, 2.63, 379.5],
+          "size": [2, 0.12, 0.8],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-base-11",
+          "type": "box",
+          "pos": [545.9, 0.2, 392.12],
+          "size": [16, 0.55, 0.04],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-base-12",
+          "type": "box",
+          "pos": [537.88, 0.2, 386.1],
+          "size": [0.04, 0.55, 12],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-13",
+          "type": "box",
+          "pos": [537.87, 1.1, 382.95],
+          "size": [0.06, 1.4, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-14",
+          "type": "box",
+          "pos": [537.87, 1.1, 388.05],
+          "size": [0.06, 1.4, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-15",
+          "type": "box",
+          "pos": [537.87, 2.5, 385.5],
+          "size": [0.06, 0.1, 5.2],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-sill-16",
+          "type": "box",
+          "pos": [537.85, 1, 385.5],
+          "size": [0.1, 0.1, 5.2],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-base-17",
+          "type": "box",
+          "pos": [554.12, 0.2, 382.599],
+          "size": [0.04, 0.55, 4.998],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-base-18",
+          "type": "box",
+          "pos": [554.12, 0.2, 389.5],
+          "size": [0.04, 0.55, 5.2],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-19",
+          "type": "box",
+          "pos": [554.13, 0.2, 385.05],
+          "size": [0.06, 2.3, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-20",
+          "type": "box",
+          "pos": [554.13, 0.2, 386.95],
+          "size": [0.06, 2.3, 0.1],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-trim-21",
+          "type": "box",
+          "pos": [554.13, 2.5, 386],
+          "size": [0.06, 0.1, 2],
+          "color": "#8f979b",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-canopy-22",
+          "type": "box",
+          "pos": [554.5, 2.63, 386],
+          "size": [0.8, 0.12, 2.4],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-corner-23",
+          "type": "box",
+          "pos": [537.98, 0.75, 379.98],
+          "size": [0.22, 2.65, 0.22],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-corner-24",
+          "type": "box",
+          "pos": [554.02, 0.75, 379.98],
+          "size": [0.22, 2.65, 0.22],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-corner-25",
+          "type": "box",
+          "pos": [537.98, 0.75, 392.02],
+          "size": [0.22, 2.65, 0.22],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-corner-26",
+          "type": "box",
+          "pos": [554.02, 0.75, 392.02],
+          "size": [0.22, 2.65, 0.22],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-board-27",
+          "type": "box",
+          "pos": [544.6, 2.74, 379.87],
+          "size": [2.45, 0.55, 0.06],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-28",
+          "type": "box",
+          "pos": [545.635, 3.15, 379.83],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-29",
+          "type": "box",
+          "pos": [545.68, 3.06, 379.83],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-30",
+          "type": "box",
+          "pos": [545.5, 3.06, 379.83],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-31",
+          "type": "box",
+          "pos": [545.635, 2.97, 379.83],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-32",
+          "type": "box",
+          "pos": [545.68, 2.88, 379.83],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-33",
+          "type": "box",
+          "pos": [545.5, 2.88, 379.83],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-34",
+          "type": "box",
+          "pos": [545.635, 2.79, 379.83],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-35",
+          "type": "box",
+          "pos": [545.23, 3.15, 379.83],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-36",
+          "type": "box",
+          "pos": [545.32, 3.06, 379.83],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-37",
+          "type": "box",
+          "pos": [545.275, 2.97, 379.83],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-38",
+          "type": "box",
+          "pos": [545.32, 2.88, 379.83],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-39",
+          "type": "box",
+          "pos": [545.23, 2.79, 379.83],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-40",
+          "type": "box",
+          "pos": [544.915, 3.15, 379.83],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-41",
+          "type": "box",
+          "pos": [544.96, 3.06, 379.83],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-42",
+          "type": "box",
+          "pos": [544.78, 3.06, 379.83],
+          "size": [0.09, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-43",
+          "type": "box",
+          "pos": [544.915, 2.97, 379.83],
+          "size": [0.18, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-44",
+          "type": "box",
+          "pos": [544.96, 2.79, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-45",
+          "type": "box",
+          "pos": [544.78, 2.79, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-46",
+          "type": "box",
+          "pos": [544.51, 3.15, 379.83],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-47",
+          "type": "box",
+          "pos": [544.51, 2.79, 379.83],
+          "size": [0.09, 0.36, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-48",
+          "type": "box",
+          "pos": [544.24, 3.06, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-49",
+          "type": "box",
+          "pos": [544.06, 3.06, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-50",
+          "type": "box",
+          "pos": [544.15, 2.97, 379.83],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-51",
+          "type": "box",
+          "pos": [544.24, 2.79, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-52",
+          "type": "box",
+          "pos": [544.06, 2.79, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-53",
+          "type": "box",
+          "pos": [543.7, 3.06, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-54",
+          "type": "box",
+          "pos": [543.52, 3.06, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-55",
+          "type": "box",
+          "pos": [543.61, 2.97, 379.83],
+          "size": [0.27, 0.09, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-56",
+          "type": "box",
+          "pos": [543.52, 2.79, 379.83],
+          "size": [0.09, 0.18, 0.02],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-board-57",
+          "type": "box",
+          "pos": [554.13, 2.6, 382.3],
+          "size": [0.06, 0.5, 2.76],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-58",
+          "type": "box",
+          "pos": [554.17, 2.97, 383.42],
+          "size": [0.02, 0.08, 0.16],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-59",
+          "type": "box",
+          "pos": [554.17, 2.73, 383.54],
+          "size": [0.02, 0.24, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-60",
+          "type": "box",
+          "pos": [554.17, 2.65, 383.42],
+          "size": [0.02, 0.08, 0.16],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-61",
+          "type": "box",
+          "pos": [554.17, 2.89, 383.22],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-62",
+          "type": "box",
+          "pos": [554.17, 2.89, 383.06],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-63",
+          "type": "box",
+          "pos": [554.17, 2.81, 383.14],
+          "size": [0.02, 0.08, 0.24],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-64",
+          "type": "box",
+          "pos": [554.17, 2.65, 383.22],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-65",
+          "type": "box",
+          "pos": [554.17, 2.65, 383.06],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-66",
+          "type": "box",
+          "pos": [554.17, 2.97, 382.82],
+          "size": [0.02, 0.08, 0.24],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-67",
+          "type": "box",
+          "pos": [554.17, 2.89, 382.9],
+          "size": [0.02, 0.08, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-68",
+          "type": "box",
+          "pos": [554.17, 2.81, 382.86],
+          "size": [0.02, 0.08, 0.16],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-69",
+          "type": "box",
+          "pos": [554.17, 2.73, 382.9],
+          "size": [0.02, 0.08, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-70",
+          "type": "box",
+          "pos": [554.17, 2.65, 382.82],
+          "size": [0.02, 0.08, 0.24],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-71",
+          "type": "box",
+          "pos": [554.17, 2.97, 382.46],
+          "size": [0.02, 0.08, 0.16],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-72",
+          "type": "box",
+          "pos": [554.17, 2.73, 382.58],
+          "size": [0.02, 0.24, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-73",
+          "type": "box",
+          "pos": [554.17, 2.65, 382.46],
+          "size": [0.02, 0.08, 0.16],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-74",
+          "type": "box",
+          "pos": [554.17, 2.89, 382.26],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-75",
+          "type": "box",
+          "pos": [554.17, 2.89, 382.1],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-76",
+          "type": "box",
+          "pos": [554.17, 2.81, 382.22],
+          "size": [0.02, 0.08, 0.16],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-77",
+          "type": "box",
+          "pos": [554.17, 2.65, 382.26],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-78",
+          "type": "box",
+          "pos": [554.17, 2.65, 382.1],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-79",
+          "type": "box",
+          "pos": [554.17, 2.81, 381.86],
+          "size": [0.02, 0.08, 0.24],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-80",
+          "type": "box",
+          "pos": [554.17, 2.97, 381.54],
+          "size": [0.02, 0.08, 0.24],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-81",
+          "type": "box",
+          "pos": [554.17, 2.73, 381.54],
+          "size": [0.02, 0.24, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-82",
+          "type": "box",
+          "pos": [554.17, 2.65, 381.54],
+          "size": [0.02, 0.08, 0.24],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-83",
+          "type": "box",
+          "pos": [554.17, 2.97, 381.3],
+          "size": [0.02, 0.08, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-84",
+          "type": "box",
+          "pos": [554.17, 2.89, 381.06],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-85",
+          "type": "box",
+          "pos": [554.17, 2.89, 381.26],
+          "size": [0.02, 0.08, 0.16],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-86",
+          "type": "box",
+          "pos": [554.17, 2.65, 381.3],
+          "size": [0.02, 0.24, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-87",
+          "type": "box",
+          "pos": [554.17, 2.81, 381.1],
+          "size": [0.02, 0.08, 0.16],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-letter-88",
+          "type": "box",
+          "pos": [554.17, 2.65, 381.06],
+          "size": [0.02, 0.16, 0.08],
+          "color": "#2f4656",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-cooler-89",
+          "type": "box",
+          "pos": [541, 3.85, 389],
+          "size": [2, 1, 1.2],
+          "color": "#9aa1a3"
+        },
+        {
+          "id": "berth-office-ext-cooler-90",
+          "type": "box",
+          "pos": [540.3, 3.7, 389],
+          "size": [0.2, 0.15, 1.2],
+          "color": "#343c41"
+        },
+        {
+          "id": "berth-office-ext-cooler-91",
+          "type": "box",
+          "pos": [541.7, 3.7, 389],
+          "size": [0.2, 0.15, 1.2],
+          "color": "#343c41"
+        },
+        {
+          "id": "berth-office-ext-cooler-92",
+          "type": "box",
+          "pos": [541, 4.05, 388.385],
+          "size": [1.6, 0.6, 0.03],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-cooler-93",
+          "type": "box",
+          "pos": [541, 4.05, 389.615],
+          "size": [1.6, 0.6, 0.03],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-cooler-94",
+          "type": "cylinder",
+          "pos": [541, 4.85, 389],
+          "radius": 0.45,
+          "height": 0.12,
+          "color": "#343c41",
+          "sides": 10,
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-cooler-95",
+          "type": "box",
+          "pos": [550.5, 3.85, 384],
+          "size": [2, 1, 1.2],
+          "color": "#9aa1a3"
+        },
+        {
+          "id": "berth-office-ext-cooler-96",
+          "type": "box",
+          "pos": [549.8, 3.7, 384],
+          "size": [0.2, 0.15, 1.2],
+          "color": "#343c41"
+        },
+        {
+          "id": "berth-office-ext-cooler-97",
+          "type": "box",
+          "pos": [551.2, 3.7, 384],
+          "size": [0.2, 0.15, 1.2],
+          "color": "#343c41"
+        },
+        {
+          "id": "berth-office-ext-cooler-98",
+          "type": "box",
+          "pos": [550.5, 4.05, 383.385],
+          "size": [1.6, 0.6, 0.03],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-cooler-99",
+          "type": "box",
+          "pos": [550.5, 4.05, 384.615],
+          "size": [1.6, 0.6, 0.03],
+          "color": "#343c41",
+          "collide": false
+        },
+        {
+          "id": "berth-office-ext-cooler-100",
+          "type": "cylinder",
+          "pos": [550.5, 4.85, 384],
+          "radius": 0.45,
+          "height": 0.12,
+          "color": "#343c41",
+          "sides": 10,
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-1",
+          "type": "box",
+          "pos": [557.9, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-2",
+          "type": "box",
+          "pos": [558.66, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-3",
+          "type": "box",
+          "pos": [559.42, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-4",
+          "type": "box",
+          "pos": [560.18, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-5",
+          "type": "box",
+          "pos": [560.94, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-6",
+          "type": "box",
+          "pos": [561.7, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-7",
+          "type": "box",
+          "pos": [562.46, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-8",
+          "type": "box",
+          "pos": [563.22, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-9",
+          "type": "box",
+          "pos": [563.98, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-10",
+          "type": "box",
+          "pos": [564.74, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-11",
+          "type": "box",
+          "pos": [565.5, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-12",
+          "type": "box",
+          "pos": [566.26, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-13",
+          "type": "box",
+          "pos": [567.02, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-14",
+          "type": "box",
+          "pos": [567.78, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-15",
+          "type": "box",
+          "pos": [568.54, 0.12, 392.02],
+          "size": [0.1, 3.18, 0.04],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-16",
+          "type": "box",
+          "pos": [557.48, 0.12, 386.4],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-17",
+          "type": "box",
+          "pos": [569.02, 0.12, 386.4],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-18",
+          "type": "box",
+          "pos": [557.48, 0.12, 387.16],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-19",
+          "type": "box",
+          "pos": [569.02, 0.12, 387.16],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-20",
+          "type": "box",
+          "pos": [557.48, 0.12, 387.92],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-21",
+          "type": "box",
+          "pos": [569.02, 0.12, 387.92],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-22",
+          "type": "box",
+          "pos": [557.48, 0.12, 388.68],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-23",
+          "type": "box",
+          "pos": [569.02, 0.12, 388.68],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-24",
+          "type": "box",
+          "pos": [557.48, 0.12, 389.44],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-25",
+          "type": "box",
+          "pos": [569.02, 0.12, 389.44],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-26",
+          "type": "box",
+          "pos": [557.48, 0.12, 390.2],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-27",
+          "type": "box",
+          "pos": [569.02, 0.12, 390.2],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-28",
+          "type": "box",
+          "pos": [557.48, 0.12, 390.96],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-29",
+          "type": "box",
+          "pos": [569.02, 0.12, 390.96],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-30",
+          "type": "box",
+          "pos": [557.48, 0.12, 391.72],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-rib-31",
+          "type": "box",
+          "pos": [569.02, 0.12, 391.72],
+          "size": [0.04, 3.18, 0.1],
+          "color": "#6d8691",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-beam-32",
+          "type": "box",
+          "pos": [563.25, 2.66, 385.92],
+          "size": [11.5, 0.64, 0.12],
+          "color": "#2f4656"
+        },
+        {
+          "id": "berth-store-ext-letter-33",
+          "type": "box",
+          "pos": [565.21, 2.85, 385.85],
+          "size": [0.08, 0.32, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-34",
+          "type": "box",
+          "pos": [565.13, 2.77, 385.85],
+          "size": [0.24, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-35",
+          "type": "box",
+          "pos": [564.81, 3.09, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-36",
+          "type": "box",
+          "pos": [564.89, 3.01, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-37",
+          "type": "box",
+          "pos": [564.73, 3.01, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-38",
+          "type": "box",
+          "pos": [564.81, 2.93, 385.85],
+          "size": [0.24, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-39",
+          "type": "box",
+          "pos": [564.89, 2.77, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-40",
+          "type": "box",
+          "pos": [564.73, 2.77, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-41",
+          "type": "box",
+          "pos": [564.45, 3.09, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-42",
+          "type": "box",
+          "pos": [564.57, 3.01, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-43",
+          "type": "box",
+          "pos": [564.49, 2.93, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-44",
+          "type": "box",
+          "pos": [564.41, 2.85, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-45",
+          "type": "box",
+          "pos": [564.53, 2.77, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-46",
+          "type": "box",
+          "pos": [564.25, 3.01, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-47",
+          "type": "box",
+          "pos": [564.09, 3.01, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-48",
+          "type": "box",
+          "pos": [564.17, 2.93, 385.85],
+          "size": [0.24, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-49",
+          "type": "box",
+          "pos": [564.25, 2.77, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-50",
+          "type": "box",
+          "pos": [564.09, 2.77, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-51",
+          "type": "box",
+          "pos": [563.85, 3.09, 385.85],
+          "size": [0.24, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-52",
+          "type": "box",
+          "pos": [563.85, 2.85, 385.85],
+          "size": [0.08, 0.24, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-53",
+          "type": "box",
+          "pos": [563.85, 2.77, 385.85],
+          "size": [0.24, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-54",
+          "type": "box",
+          "pos": [563.61, 3.09, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-55",
+          "type": "box",
+          "pos": [563.37, 3.01, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-56",
+          "type": "box",
+          "pos": [563.57, 3.01, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-57",
+          "type": "box",
+          "pos": [563.61, 2.77, 385.85],
+          "size": [0.08, 0.24, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-58",
+          "type": "box",
+          "pos": [563.41, 2.93, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-59",
+          "type": "box",
+          "pos": [563.37, 2.77, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-60",
+          "type": "box",
+          "pos": [563.09, 3.09, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-61",
+          "type": "box",
+          "pos": [563.21, 2.85, 385.85],
+          "size": [0.08, 0.24, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-62",
+          "type": "box",
+          "pos": [563.05, 2.85, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-63",
+          "type": "box",
+          "pos": [563.09, 2.77, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-64",
+          "type": "box",
+          "pos": [562.61, 3.09, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-65",
+          "type": "box",
+          "pos": [562.73, 3.01, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-66",
+          "type": "box",
+          "pos": [562.65, 2.93, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-67",
+          "type": "box",
+          "pos": [562.57, 2.85, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-68",
+          "type": "box",
+          "pos": [562.69, 2.77, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-69",
+          "type": "box",
+          "pos": [562.33, 3.09, 385.85],
+          "size": [0.24, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-70",
+          "type": "box",
+          "pos": [562.33, 2.77, 385.85],
+          "size": [0.08, 0.32, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-71",
+          "type": "box",
+          "pos": [562.01, 3.09, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-72",
+          "type": "box",
+          "pos": [562.09, 2.85, 385.85],
+          "size": [0.08, 0.24, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-73",
+          "type": "box",
+          "pos": [561.93, 2.85, 385.85],
+          "size": [0.08, 0.24, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-74",
+          "type": "box",
+          "pos": [562.01, 2.77, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-75",
+          "type": "box",
+          "pos": [561.73, 3.09, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-76",
+          "type": "box",
+          "pos": [561.77, 3.01, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-77",
+          "type": "box",
+          "pos": [561.61, 3.01, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-78",
+          "type": "box",
+          "pos": [561.73, 2.93, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-79",
+          "type": "box",
+          "pos": [561.77, 2.77, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-80",
+          "type": "box",
+          "pos": [561.61, 2.77, 385.85],
+          "size": [0.08, 0.16, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-81",
+          "type": "box",
+          "pos": [561.37, 3.09, 385.85],
+          "size": [0.24, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-82",
+          "type": "box",
+          "pos": [561.45, 3.01, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-83",
+          "type": "box",
+          "pos": [561.41, 2.93, 385.85],
+          "size": [0.16, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-84",
+          "type": "box",
+          "pos": [561.45, 2.85, 385.85],
+          "size": [0.08, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "id": "berth-store-ext-letter-85",
+          "type": "box",
+          "pos": [561.37, 2.77, 385.85],
+          "size": [0.24, 0.08, 0.02],
+          "color": "#e2e2da",
+          "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "flood-light",
+          "pos": [507.4, 0.12, 336.4],
+          "id": "berth-flood-1",
+          "yaw": 48
+        },
+        {
+          "type": "prefab",
+          "prefab": "flood-light",
+          "pos": [543.6, 0.12, 377.6],
+          "id": "berth-flood-2",
+          "yaw": -145
+        },
+        {
+          "type": "prefab",
+          "prefab": "flood-light",
+          "pos": [552.4, 0.12, 333],
+          "id": "berth-flood-3",
+          "yaw": 44
+        },
+        {
+          "type": "prefab",
+          "prefab": "flood-light",
+          "pos": [573.4, 0.12, 394],
+          "id": "berth-flood-4",
+          "yaw": -143
         }
       ]
     },
@@ -173601,8 +178328,8 @@
       "substation-line": "8110548ffa34",
       "coast-guard-station": "d1847f98cb24",
       "coast-guard-grounds": "02c21e8e5740",
-      "ship": "e2a513e86dbe",
-      "berth": "c7e7161c9d76",
+      "ship": "18ed42befbf1",
+      "berth": "a838c66a26d6",
       "captain": "4e1cfad11d73",
       "props": "a1b30788409a",
       "woods/trees": "f4bc78e15786",

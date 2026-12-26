@@ -1,0 +1,235 @@
+{
+  "formatVersion": 3,
+  "id": "ship-bridge-mast",
+  "name": "Ship bridge mast",
+  "tags": ["industrial", "landmark"],
+  "front": 0,
+  "colors": {
+    "paint": "#dcddd6",
+    "dark": "#34393c",
+    "steel": "#8f979b",
+    "lamp": "#d9b34a",
+    "red": "#a8463a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.2, 0.3, 1.2],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [0.76, 5.9, 0.76],
+      "color": "paint",
+      "top": [0.3, 0.3]
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.9, 0.1],
+      "size": [1.7, 0.1, 1.7],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 2.52, 0],
+      "size": [0.09, 0.09, 0.88],
+      "yaw": -90,
+      "pitch": -55.22,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 2.52, 0],
+      "size": [0.09, 0.09, 0.88],
+      "yaw": 90,
+      "pitch": -55.22,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 3, 0.62],
+      "radius": 0.17,
+      "height": 0.4,
+      "color": "dark",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.4, 0.63],
+      "size": [2.6, 0.22, 0.22],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 4.55, 0.35],
+      "size": [1.8, 0.1, 0.8],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 4.65, 0.5],
+      "radius": 0.13,
+      "height": 0.3,
+      "color": "dark",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 4.95, 0.5],
+      "size": [1.7, 0.15, 0.16],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 5.55, 0],
+      "size": [3.8, 0.12, 0.12],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.8, 5.67, 0],
+      "radius": 0.03,
+      "height": 1.8,
+      "color": "dark",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.1, 5.67, 0],
+      "radius": 0.03,
+      "height": 1.1,
+      "color": "dark",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.1, 5.67, 0],
+      "radius": 0.03,
+      "height": 1.1,
+      "color": "dark",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.8, 5.67, 0],
+      "radius": 0.03,
+      "height": 1.8,
+      "color": "dark",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.45, 5.3, 0],
+      "radius": 0.11,
+      "height": 0.25,
+      "color": "red",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.45, 5.3, 0],
+      "radius": 0.11,
+      "height": 0.25,
+      "color": "lamp",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 6.2, 0],
+      "radius": 0.12,
+      "height": 0.3,
+      "color": "lamp",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 6.5, 0],
+      "radius": 0.03,
+      "height": 0.9,
+      "color": "dark",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, -0.375],
+      "size": [0.4, 0.04, 0.15],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.97, -0.369],
+      "size": [0.4, 0.04, 0.139],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.24, -0.364],
+      "size": [0.4, 0.04, 0.128],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.51, -0.359],
+      "size": [0.4, 0.04, 0.117],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.78, -0.353],
+      "size": [0.4, 0.04, 0.106],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.05, -0.348],
+      "size": [0.4, 0.04, 0.095],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.32, -0.342],
+      "size": [0.4, 0.04, 0.084],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.59, -0.336],
+      "size": [0.4, 0.04, 0.073],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.86, -0.331],
+      "size": [0.4, 0.04, 0.062],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

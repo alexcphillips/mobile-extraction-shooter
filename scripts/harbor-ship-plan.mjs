@@ -80,7 +80,7 @@ export const FLOORS = {
     rooms: [
       { name: 'Hall', label: [581.3, 380.4], rect: [W, 370, 585.6, 391], kind: 'hall', minus: [WELL, [W, 382, 583, 391]], stairs: [WELL], things: [] },
       { name: 'Mess and galley', label: [590.4, 379.1], rect: [585.6, 370, E, 381], kind: 'room', windows: [[586.4, 370, 590.4, 370]], things: [T('galley range', 595.2, 371, 595.9, 379.6), T('serving counter', 592.6, 372.2, 593.3, 378.8), ...[371.2, 373.9, 376.6].map((z) => T('table', 587.2, z, 590, z + 1.6)), T('settee', 587.6, 380, 591.4, 380.9)] },
-      { name: 'Bunk room', label: [589.4, 384.6], rect: [585.6, 381, E, 391], kind: 'room', things: [...[587.7, 589.9].map((x) => T('bunk', x, 388.9, x + 1, 390.9, true)), ...[383.4, 385.6, 387.8].map((z) => T('bunk', 593.9, z, 595.9, z + 1, true)), T('lockers', 588, 381.1, 592, 381.6, true)] },
+      { name: 'Bunk room', label: [589.4, 384.6], rect: [585.6, 381, E, 391], kind: 'room', windows: [[E, 384.6, E, 385.4]], things: [...[587.7, 589.9].map((x) => T('bunk', x, 388.9, x + 1, 390.9, true)), ...[383.4, 385.6, 387.8].map((z) => T('bunk', 593.9, z, 595.9, z + 1, true)), T('lockers', 588, 381.1, 592, 381.6, true)] },
       { name: 'Ship office', label: [580.8, 384.6], rect: [W, 382, 583, 386.5], kind: 'room', things: [T('desk', 578.2, 383, 579, 384.8), T('plan chest', 580, 382.1, 581.4, 382.9)] },
       { name: 'Washroom', label: [581.2, 388.4], rect: [W, 386.5, 583, 391], kind: 'restroom', things: [...[578.1, 579.1].map((x) => T('stall', x, 389.4, x + 1, 390.9, true)), T('shower', 578.1, 386.6, 579.1, 387.5, true), T('basins', 580.2, 386.6, 581.8, 387.1)] },
     ],
@@ -97,7 +97,7 @@ export const FLOORS = {
   },
 };
 /** What stands on the open top deck, and at its ends. */
-export const DECK = [...BOXES, ...VENTS, T('companion', 584.3, 318, 593.2, 320, true), M('winch', 583.6, 314.6, 3.4, 1.8), M('winch', 590.4, 314.6, 3.4, 1.8), M('winch', 580.6, 394, 3.4, 1.8), T('funnel', 592.4, 392.6, 595.4, 395.4, true)];
+export const DECK = [...BOXES, ...VENTS, T('companion', 584.3, 318, 593.2, 320, true), M('winch', 583.6, 314.6, 3.4, 1.8), M('winch', 590.4, 314.6, 3.4, 1.8), M('winch', 580.6, 394, 3.4, 1.8), T('funnel', 592.4, 392.6, 595.4, 395.4, true), T('life rafts', 578.9, 391.15, 580.9, 392.05, true), T('life rafts', 593.8, 368.95, 595.8, 369.85, true)];
 /** The steel stair behind the house: up from the mooring deck, rising west, clear of the doors under it. */
 export const AFT_STAIR = [586, 392.7, 591.2, 394];
 /** Its landing, outside the command floor's back door. */
@@ -124,8 +124,8 @@ export const OFFICE_PLAN = {
   name: 'Berth office, one floor',
   doors: [D(554, 386, 1.8, 'z', 'outside'), D(541, 380, 1.4, 'x', 'outside'), D(546, 388, 1.4, 'z')],
   rooms: [
-    { name: "Drivers' check-in", label: [550.2, 389.4], rect: [546, 380, 554, 392], kind: 'room', windows: [[548, 380, 552, 380]], things: [T('counter', 546.9, 382.4, 547.8, 386.4), T('seats', 552.9, 388, 553.6, 391.4), T('vending', 549, 391.1, 551, 391.9, true)] },
-    { name: 'Berth office', label: [542, 390.2], rect: [538, 380, 546, 392], kind: 'room', windows: [[538, 383, 538, 388]], things: [T('desk', 539.6, 383, 540.4, 385), T('desk', 539.6, 386.4, 540.4, 388.4), T('berth board', 541, 391.7, 544, 391.9, true), T('plan chest', 543.4, 380.1, 545, 380.9)] },
+    { name: "Drivers' check-in", label: [550.2, 389.4], rect: [546, 380, 554, 392], kind: 'room', windows: [[548, 380, 552, 380]], things: [T('counter', 546.9, 382.4, 547.8, 386.4), T('seats', 552.9, 388, 553.6, 391.4), T('vending', 549, 391.1, 551, 391.9, true), T('seats, facing the counter', 550.6, 382.7, 551.3, 386.1), T('water cooler', 548.2, 391.4, 548.6, 391.8), T('notice board', 553.8, 382, 553.9, 384, true)] },
+    { name: 'Berth office', label: [542, 390.2], rect: [538, 380, 546, 392], kind: 'room', windows: [[538, 383, 538, 388]], things: [T('desk', 539.6, 383, 540.4, 385), T('desk', 539.6, 386.4, 540.4, 388.4), T('berth board', 541, 391.7, 544, 391.9, true), T('plan chest', 543.4, 380.1, 545, 380.9), T('stowage table', 542.9, 383.6, 544.3, 386.2), T('copier', 538.4, 391.1, 539.4, 391.8)] },
   ],
 };
 /** The Captain's round, level by level. */

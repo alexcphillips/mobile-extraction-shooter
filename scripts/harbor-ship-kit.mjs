@@ -156,5 +156,20 @@ const lashing = make('lashing-rack', 'Lashing gear rack', ['industrial'], { fram
   ...Array.from({ length: 9 }, (_, i) => ({ ...cy(-1.08 + i * 0.12, 0.26, -0.06, 0.022, 1.45, 'bar', { sides: 6 }), pitch: -6 })), b(0.12, 0.26, -0.24, 0.62, 0.66, 0.24, 'bin'), b(0.68, 0.26, -0.24, 1.16, 0.66, 0.24, 'bin'), ...[0.2, 0.42, 0.64, 0.86, 1.06].map((x) => d(x, 0.8 + x * 0.12, 0.2, x + 0.07, 1.74, 0.31, 'chain')), d(0.03, 1.7, 0.2, 1.21, 1.78, 0.26, 'frame'),
 ]);
 
+/** A closed lifeboat on its davits, for a roof's edge: the davits stand at −x, the boat hangs out over +x. */
+const lifeboat = make('ship-lifeboat', 'Ship lifeboat', ['industrial'], { boat: '#d9602e', shade: '#b04a22', white: '#e2e2da', dark: '#2c3438', steel: '#8f979b' }, [
+  b(-0.55, 1.05, -2.7, 0.95, 2.05, 2.7, 'boat', { top: [2.3, 6.6] }), d(-0.35, 0.93, -2.3, 0.75, 1.05, 2.3, 'shade'), d(-1.0, 2.05, -3.34, 1.4, 2.2, 3.34, 'white'), b(-0.9, 2.2, -3.1, 1.3, 3.05, 3.1, 'boat', { top: [1.4, 4.9] }), d(-0.35, 3.05, 0.5, 0.75, 3.5, 1.7, 'boat', { top: [0.8, 0.9] }),
+  d(-0.28, 3.14, 1.35, 0.68, 3.36, 1.62, 'dark', { top: [0.6, 0.1], lean: [0, -0.12] }), ...mirror((s) => [-1.7, -0.9, -0.1].map((z) => d(0.2 + s * 1.0 - 0.06, 2.42, z, 0.2 + s * 1.0 + 0.06, 2.66, z + 0.45, 'dark', { lean: [-s * 0.12, 0] }))),
+  ...[-2, 2].flatMap((z) => [b(-1.95, 0, z - 0.18, -1.45, 0.25, z + 0.18, 'steel'), along([-1.7, 0.2, z], [-1.55, 3.9, z], 0.24, 0.24, 'steel'), along([-1.62, 3.78, z], [0.34, 4.12, z], 0.22, 0.22, 'steel'), d(0.16, 2.9, z - 0.035, 0.24, 4.05, z + 0.035, 'dark'), d(-1.6, 1.35, z - 0.09, -0.6, 1.5, z + 0.09, 'steel')]),
+  d(-1.78, 0.5, -1.9, -1.62, 0.62, 1.9, 'steel'),
+]);
+/** The bridge's mast: radars, aerials and lights on a tapering post, a platform half way. */
+const mast = make('ship-bridge-mast', 'Ship bridge mast', ['industrial', 'landmark'], { paint: '#dcddd6', dark: '#34393c', steel: '#8f979b', lamp: '#d9b34a', red: '#a8463a' }, [
+  b(-0.6, 0, -0.6, 0.6, 0.3, 0.6, 'steel'), b(-0.38, 0.3, -0.38, 0.38, 6.2, 0.38, 'paint', { top: [0.3, 0.3] }), d(-0.85, 2.9, -0.75, 0.85, 3, 0.95, 'steel'), ...mirror((s) => [along([s * 0.3, 2.2, 0], [s * 0.8, 2.92, 0], 0.09, 0.09, 'steel')]),
+  cy(0, 3, 0.62, 0.17, 0.4, 'dark', { sides: 8 }), d(-1.3, 3.4, 0.52, 1.3, 3.62, 0.74, 'paint'), d(-0.9, 4.55, -0.05, 0.9, 4.65, 0.75, 'steel'), cy(0, 4.65, 0.5, 0.13, 0.3, 'dark', { sides: 8 }), d(-0.85, 4.95, 0.42, 0.85, 5.1, 0.58, 'paint'),
+  d(-1.9, 5.55, -0.06, 1.9, 5.67, 0.06, 'steel'), ...[-1.8, -1.1, 1.1, 1.8].map((x, i) => cy(x, 5.67, 0, 0.03, i % 3 ? 1.1 : 1.8, 'dark', { sides: 6 })), ...[-1.45, 1.45].map((x) => cy(x, 5.3, 0, 0.11, 0.25, x < 0 ? 'red' : 'lamp', { sides: 8 })), cy(0, 6.2, 0, 0.12, 0.3, 'lamp', { sides: 8 }), cy(0, 6.5, 0, 0.03, 0.9, 'dark', { sides: 6 }),
+  ...Array.from({ length: 9 }, (_, i) => d(-0.2, 0.7 + i * 0.27, -0.45 + i * 0.011, 0.2, 0.74 + i * 0.27, -0.3, 'steel')),
+]);
+
 if (import.meta.filename === process.argv[1])
-  await writePrefabs([suv, cityVan, cargoVan, freight, reach, crane(), engine, generator, winch, vent('ship-vent-house', 2.4), vent('ship-vent-house-small', 1.5), funnel, lashing], { by: 'scripts/harbor-ship-kit.mjs', dryRun: process.argv.includes('--dry') });
+  await writePrefabs([suv, cityVan, cargoVan, freight, reach, crane(), engine, generator, winch, vent('ship-vent-house', 2.4), vent('ship-vent-house-small', 1.5), funnel, lashing, lifeboat, mast], { by: 'scripts/harbor-ship-kit.mjs', dryRun: process.argv.includes('--dry') });

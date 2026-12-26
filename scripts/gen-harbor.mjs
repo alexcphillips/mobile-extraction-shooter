@@ -38,6 +38,7 @@ import { coastguardExterior } from './harbor-coastguard-exterior.mjs';
 import { coastguardGrounds } from './harbor-coastguard-grounds.mjs';
 import { coastguardInterior } from './harbor-coastguard-interior.mjs';
 import { berth } from './harbor-berth.mjs';
+import { berthExterior, shipExterior } from './harbor-ship-exterior.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
 import { shipInterior } from './harbor-ship-interior.mjs';
 import { FRAME as SUB, SUB_RECT, substation, substationLine } from './harbor-substation.mjs';
@@ -827,7 +828,7 @@ const map = {
     // the coast guard station, in the map's own coordinates: y 0 is its buildings' floor
     ...(P.coastguard ? [group('Coast guard station', [...coastguardBones(), ...coastguardInterior(), ...coastguardExterior()], { pos: [0, r2(groundAt(...P.coastguard.at) + CG_GROUND), 0] }), group('Coast guard grounds', coastguardGrounds(), { pos: [0, r2(groundAt(...P.coastguard.at) + CG_GROUND), 0] })] : []),
     // the ship and her berth, in the map's own coordinates: y 0 is the quay's ground
-    ...(P.ship ? [group('Ship', [...shipBones(), ...shipInterior()], { pos: [0, r2(groundAt(...P.ship.at)), 0] }), group('Berth', berth(), { pos: [0, r2(groundAt(...P.ship.at)), 0] }), group('Captain', captain(r2(groundAt(...P.ship.at))))] : []),
+    ...(P.ship ? [group('Ship', [...shipBones(), ...shipInterior(), ...shipExterior()], { pos: [0, r2(groundAt(...P.ship.at)), 0] }), group('Berth', [...berth(), ...berthExterior()], { pos: [0, r2(groundAt(...P.ship.at)), 0] }), group('Captain', captain(r2(groundAt(...P.ship.at))))] : []),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       // on a site's paved pad a prop stands on the paving, otherwise on the ground

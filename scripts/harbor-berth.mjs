@@ -5,7 +5,7 @@
 //   fendering that fills the gap to her side, so nobody drops between ship and quay.
 // - The berth office, one floor, two rooms; the lashing store, a shed open to the crane.
 // - The crane, the waiting trucks, the container rows (YARD on the plan). Nothing stands here
-//   that isn't on the plan.
+//   that isn't on the plan. The office's and store's outsides are harbor-ship-exterior.mjs.
 import { BERTH, CRANE, OFFICE, OFFICE_PLAN, RAMP, SHIP, YARD } from './harbor-ship-plan.mjs';
 import { berthOfficeInterior, containers } from './harbor-ship-interior.mjs';
 import { ided, PAVE, ways } from './harbor-ship.mjs';
@@ -13,9 +13,10 @@ import { piece } from './harbor-dorms-interior.mjs';
 import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
-const C = { concrete: '#a09d93', lane: '#4d4f51', white: '#dcdcd3', curb: '#c79a2b', rail: '#5a5e60', iron: '#3a4044', rope: '#b9a57a', timber: '#6e5f4a', wall: '#c8c4b6', inside: '#bfc1ba', floor: '#8b8c88', roof: '#626b70', shed: '#5f7884', steel: '#4f585e' };
-const T = 0.1, EDGE = 575.4, QUAY = 576, FLOOR = 0.2, HIGH = 3.4;
-const STORE = YARD.find((t) => t.name === 'lashing store').rect;
+export const C = { concrete: '#a09d93', lane: '#4d4f51', white: '#dcdcd3', curb: '#c79a2b', rail: '#5a5e60', iron: '#3a4044', rope: '#b9a57a', timber: '#6e5f4a', wall: '#c8c4b6', inside: '#bfc1ba', floor: '#8b8c88', roof: '#626b70', shed: '#5f7884', steel: '#4f585e' };
+const T = 0.1, EDGE = 575.4, QUAY = 576;
+export const FLOOR = 0.2, HIGH = 3.4;
+export const STORE = YARD.find((t) => t.name === 'lashing store').rect;
 const grow = ([a, b, c, d], by) => [a - by, b - by, c + by, d + by];
 /** The site's edge on the land side; the lane from its west side, round the waiting lanes, to the ramp. */
 const SITE = [506, 290, EDGE, 404];
@@ -38,12 +39,12 @@ function ground() {
   ];
 }
 
-function office() {
+export function officeBones() {
   const w = ways('berth-office', OFFICE_PLAN, FLOOR), [a, b, c, d] = OFFICE, seg = (axis, at, p, q) => ({ axis, c: at, a: p, b: q, yb: FLOOR, yt: HIGH });
   return [
     ...ided('berth-office-floor', union([grow(OFFICE, T)], [], 0, FLOOR, C.floor)),
     ...ided('berth-office-wall', roomWalls({ rooms: [{ r: OFFICE, yb: FLOOR, yt: HIGH }], segs: [seg('x', b, a, c), seg('x', d, a, c), seg('z', a, b, d), seg('z', c, b, d), seg('z', 546, b, d)], openings: w.openings, inside: C.inside, outside: C.wall })), ...w.doors,
-    ...ided('berth-office-roof', union([grow(OFFICE, 0.35)], [], HIGH, HIGH + 0.3, C.roof)), ...berthOfficeInterior(FLOOR),
+    ...ided('berth-office-roof', union([grow(OFFICE, 0.35)], [], HIGH, HIGH + 0.3, C.roof)),
   ];
 }
 
@@ -72,5 +73,5 @@ function plant() {
 
 export function berth() {
   const [[x0, z0, x1, z1]] = CRANE;
-  return [...ground(), ...office(), ...store(), ...plant(), prefab('berth-crane', (x0 + x1) / 2, (z0 + z1) / 2, { id: 'berth-crane' }, PAVE)];
+  return [...ground(), ...officeBones(), ...berthOfficeInterior(FLOOR), ...store(), ...plant(), prefab('berth-crane', (x0 + x1) / 2, (z0 + z1) / 2, { id: 'berth-crane' }, PAVE)];
 }

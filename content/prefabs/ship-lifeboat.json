@@ -1,0 +1,192 @@
+{
+  "formatVersion": 3,
+  "id": "ship-lifeboat",
+  "name": "Ship lifeboat",
+  "tags": ["industrial"],
+  "front": 0,
+  "colors": {
+    "boat": "#d9602e",
+    "shade": "#b04a22",
+    "white": "#e2e2da",
+    "dark": "#2c3438",
+    "steel": "#8f979b"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0.2, 1.05, 0],
+      "size": [1.5, 1, 5.4],
+      "color": "boat",
+      "top": [2.3, 6.6]
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 0.93, 0],
+      "size": [1.1, 0.12, 4.6],
+      "color": "shade",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 2.05, 0],
+      "size": [2.4, 0.15, 6.68],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 2.2, 0],
+      "size": [2.2, 0.85, 6.2],
+      "color": "boat",
+      "top": [1.4, 4.9]
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 3.05, 1.1],
+      "size": [1.1, 0.45, 1.2],
+      "color": "boat",
+      "top": [0.8, 0.9],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 3.14, 1.485],
+      "size": [0.96, 0.22, 0.27],
+      "color": "dark",
+      "top": [0.6, 0.1],
+      "lean": [0, -0.12],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 2.42, -1.475],
+      "size": [0.12, 0.24, 0.45],
+      "color": "dark",
+      "lean": [0.12, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 2.42, -0.675],
+      "size": [0.12, 0.24, 0.45],
+      "color": "dark",
+      "lean": [0.12, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 2.42, 0.125],
+      "size": [0.12, 0.24, 0.45],
+      "color": "dark",
+      "lean": [0.12, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 2.42, -1.475],
+      "size": [0.12, 0.24, 0.45],
+      "color": "dark",
+      "lean": [-0.12, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 2.42, -0.675],
+      "size": [0.12, 0.24, 0.45],
+      "color": "dark",
+      "lean": [-0.12, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 2.42, 0.125],
+      "size": [0.12, 0.24, 0.45],
+      "color": "dark",
+      "lean": [-0.12, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.7, 0, -2],
+      "size": [0.5, 0.25, 0.36],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.62, 1.93, -2],
+      "size": [0.24, 0.24, 3.7],
+      "yaw": 90,
+      "pitch": -87.68,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.64, 3.84, -2],
+      "size": [0.22, 0.22, 1.99],
+      "yaw": 90,
+      "pitch": -9.84,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 2.9, -2],
+      "size": [0.08, 1.15, 0.07],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 1.35, -2],
+      "size": [1, 0.15, 0.18],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.7, 0, 2],
+      "size": [0.5, 0.25, 0.36],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.62, 1.93, 2],
+      "size": [0.24, 0.24, 3.7],
+      "yaw": 90,
+      "pitch": -87.68,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.64, 3.84, 2],
+      "size": [0.22, 0.22, 1.99],
+      "yaw": 90,
+      "pitch": -9.84,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 2.9, 2],
+      "size": [0.08, 1.15, 0.07],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 1.35, 2],
+      "size": [1, 0.15, 0.18],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.7, 0.5, 0],
+      "size": [0.16, 0.12, 3.8],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 // - The gangway, and the gangplank to the side door.
 // - The Captain's round and the zone that is his ground.
 // The furniture and what stands on the decks are harbor-ship-interior.mjs; the quay is
-// harbor-berth.mjs. Not yet: the outsides (name, mast, lifeboat), loot.
+// harbor-berth.mjs; the outsides harbor-ship-exterior.mjs. Not yet: loot.
 import { AFT_LANDING, AFT_STAIR, BOW, COMPANION, FLOORS, GANGWAY, HOUSE, LEVELS, PATROL, RAMP, SHIP, WELL } from './harbor-ship-plan.mjs';
 import { along, box, drawn, r2, r3 } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
