@@ -28,8 +28,8 @@ export const STAMINA = {
   refillDelay: 1.5,
   refillDelayWinded: 3,
   /** Seconds from empty to full standing still (under `stillSpeed`), and moving. */
-  refillStill: 10,
-  refillMoving: 16,
+  refillStill: 7,
+  refillMoving: 11,
   /** The refill's scale over WEIGHT.from, and over WEIGHT.heavy. */
   refillLoaded: 0.75,
   refillHeavy: 0.5,
