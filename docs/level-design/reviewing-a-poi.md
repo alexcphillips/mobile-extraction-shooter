@@ -12,6 +12,27 @@ A review of one place (a building or cluster) in a few compiles, not a session o
 4. **Change in the builder**, regenerate (the generator runs the overlap and fake-cover checks), then `poi-review --reach` for every room and level (spots inside furniture show `no nav cell`, so move the spot) and `--lines` again. Fix and re-run until both are clean.
 5. **Report** as one short table per check, with what wasn't seen. A changed place goes back to the user as `poi-review --box <bounds> --plan --shots <dir> --before <ref>` (the plan's changed cells, then the picture pairs; the ref is usually `HEAD`, the last commit before the session's work), so they judge the change, not two loose sets of shots.
 
+### Judging the play
+
+The checklist finds faults; this finds whether a place is worth fighting over. It works on a plan sheet, before geometry, when a fix costs a line in the plan script. Use it whenever the user asks for thoughts, a critique or ways to improve a place.
+
+**First, know the place.** Say in one sentence what it is for on this map: a major place, a crossing, cover on the way somewhere. Judge it against that job. A small crossing isn't at fault for having no loot room. Then find who comes through, from where, and what they can see on the way in.
+
+**Then ask in this order.** It is ranked by how much a fault costs the raid:
+
+1. **Is there a decision here?** What does a player choose, and what do they risk by it? A place that is only scenery, a closed door or a box to open is the biggest fault, and no amount of cover mends it. The strongest fix ties the place to another one: do something there, and it matters here.
+2. **Can one player watch the objective from safety?** Stand where a camper would, on the approach, on the high ground and inside the place itself. An objective or a way out that can be sat in or watched from one covered spot gets moved, before cover is added round it.
+3. **Is there a straight lane one player can hold?** Look along every walk, roof and platform from end to end. Bend the way with what belongs there, one group on each side, rather than plugging it.
+4. **Can every way through be aimed at in advance?** One doorway through a barrier is a choke. Look for a second way with a different risk.
+5. **Is there a bare stretch?** Ground overlooked with nothing to move between. Cover that works from one side only is better than cover from all sides: which side to walk is then a choice.
+6. **What should be left alone?** Name the additions you considered and turned down (more loot, a building, a third route), so they aren't raised again.
+
+**Test each fault before reporting it.** Measure it: the share of eye lines open, before and after the fix, from the places a watcher would really stand. Count heights wherever the ground isn't level; a flat plan calls a stack cover when a hill looks straight over it. Drop a fault that the numbers don't show. Check in the code that the game can do what a fix needs.
+
+**Test each fix the same way.** Would it stand there in real life? Does it break a standing rule? Can the AI use it? What does the new thing let a player abuse (a perch, a place to camp, someone else's lever)?
+
+**Report** ranked, a few lines each: the fault, what it costs in play, the fix, and what the fix costs (a plan change, a new prop, new game code). End with one recommendation: what to do now, what to leave for later and what to skip. Say what wasn't tested, since a plan can't show how a fight feels. After the user decides, put lasting calls in the map's doc.
+
 ### Pitfalls that cost a round each
 
 - A long line through a hall usually threads several gaps in a row, each just missing a stack. Don't nudge stacks blind: `--trace x,z,deg` the line `--lines` names (add `--frame` with the building group's pos and yaw to read it in the builder's coordinates) and stand one solid piece on it.

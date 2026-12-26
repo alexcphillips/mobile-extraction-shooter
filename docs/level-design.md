@@ -11,7 +11,7 @@ Read the principles before laying out or reviewing an area, then only the part t
 | [review-checklist.md](level-design/review-checklist.md) | reviewing an area: the gates (overlaps, voids), then the questions |
 | [checking.md](level-design/checking.md) | proving it: routes in the sim, AI reach, open ground, spawns, bot raids, looks, the user's notes |
 | [map-report.md](level-design/map-report.md) | reading `scripts/map-report.mjs`: what each measure means, and the yardstick |
-| [reviewing-a-poi.md](level-design/reviewing-a-poi.md) | reviewing one place with `scripts/poi-review.mjs`: the steps and the pitfalls |
+| [reviewing-a-poi.md](level-design/reviewing-a-poi.md) | reviewing one place with `scripts/poi-review.mjs`, or judging a plan's play: the steps, the ranked questions and the pitfalls |
 | [features/looting/map-loot.md](features/looting/map-loot.md) | giving a map its loot; nothing about loot is restated in these docs |
 
 ## Principles

@@ -81,6 +81,11 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
   - **The yard gantry is the depot's landmark,** standing over the container rows. The container yard is fenced on three sides and open to the road, and the fence's ways in never line up with a lane, so nobody shoots down a lane from outside.
   - **The high-value cage is unlocked** *(the user's call)*: meshed, two gates, good loot rather than top loot, so the depot is worth a fight every raid. Customs, the Dorms, the rail depot and the ship already have the locked rooms.
   - **The catwalk looks over the sorting hall only,** with a stair at each end of the upper floor, so nobody holds high ground over the racks.
+- **The railway comes in from inland** *(the user asked what it was for)*: by a gated portal under the harbor road, straight on through the tunnel to the depot, with a branch down to the dock. Without the portal the line never leaves the map, and nothing on it has a reason. It is closed until its lever exists. The plan is `scripts/harbor-railend-plan.mjs`.
+  - **The rail end is a loading platform, no building**: it is there for cover at an open crossing, with a little loot, and never competes with the major places.
+  - **The gate is a way out, opened from the rail depot** *(the user's call)*: a lever in the signal box opens it for a short while and a siren tells the map, so leaving this way takes a trip to a contested place and then a run everyone has heard about.
+  - **The extraction area is behind the gate** *(the user's call)*, in a room off the bore, so nobody can sit in it before the lever is pulled, and nobody leaving can be watched from the tunnel. The gate stays open longer than the run from the lever takes, and a count that has started finishes even if the gate shuts.
+  - **The portal and the tunnel's mouth face each other,** so something always stands on the line between them.
 - **Medical stays thin** on this map; Calder is where medical comes from.
 - **The military barrier wall doesn't suit this map** *(the user's call)*: it belongs on Calder or another close-quarters map, across a street in tight blocks.
 
@@ -92,4 +97,6 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
 
 ## Open questions
 
+- **A railway across the west woods is tabled** *(the user's call)*: from the west portal through the pines, past the container depot, over the gully and off the west edge, as a line to follow through the woods. If it comes back, lay the bare track first and walk it: the risks are a long open strip to shoot down and everyone keeping to it.
+- **The west woods have no road and no way out of the map.** Both still need an answer without that railway.
 - **Where the woods go and what their landmarks are**, settled with the user in EN-6. A starting proposal: a birch grove in a hollow of the west hillside, a dark spruce wood along the north edge, a burned stand on the shelf, a split rock at the shelf's rim, a fallen tree across the gully, old field walls through the trees, a lone dead pine on the bluff's edge. Stands also screen the shelf-west spawn from the container depot and break the view from the bluff ramps.
