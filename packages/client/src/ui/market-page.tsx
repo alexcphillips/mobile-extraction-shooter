@@ -35,7 +35,7 @@ import {
   type MyMarketResponse,
   type ProfileResponse,
 } from '@mes/shared';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccountError, call } from '../account';
 import { itemPortrait } from '../render/item-portrait';
 import {
@@ -1272,6 +1272,12 @@ function Wanted({
   const [show, setShow] = useState<'mine' | 'all'>('mine');
   // The item picked to order: its form shows in place of the lists.
   const [ordering, setOrdering] = useState<string | null>(null);
+  // The picker's page; a new search or category starts it over.
+  const [pickPage, setPickPage] = useState(0);
+  const pickTop = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setPickPage(0);
+  }, [typed, category, picking]);
   const [groups, setGroups] = useState<MarketWantedResponse | null>(null);
   const [pages, setPages] = useState(1);
   const [only, setOnly] = useState<string | null>(null);
@@ -1349,6 +1355,13 @@ function Wanted({
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, picking, typed, category]);
+  const pickPages = Math.ceil(pickable.length / MARKET.itemsPageSize);
+  const pickAt = Math.min(pickPage, Math.max(0, pickPages - 1));
+  /** Turns the picker to a page, back at its top. */
+  const flip = (page: number): void => {
+    setPickPage(page);
+    pickTop.current?.scrollIntoView({ block: 'start' });
+  };
 
   return (
     <>
@@ -1420,42 +1433,55 @@ function Wanted({
           }}
         />
       ) : picking ? (
-        <Panel
-          className="market-panel"
-          title="Pick an item to order"
-          meta={
-            <>
-              <b>{pickable.length.toLocaleString()}</b> {pickable.length === 1 ? 'item' : 'items'}
-            </>
-          }
-          foot={
-            <>
-              {pickable.length > MARKET.itemsPageSize && (
-                <span className="market-note">
-                  Showing the first {MARKET.itemsPageSize}: search or pick a category for the rest.
-                </span>
-              )}
-              <Button onClick={() => setPicking(false)}>Back</Button>
-            </>
-          }
-        >
-          {!pickable.length ? (
-            <Empty>Nothing matches. Try another search or category.</Empty>
-          ) : (
-            <ul className="vendors-grid market-tiles">
-              {pickable.slice(0, MARKET.itemsPageSize).map((g) => (
-                <WantedTile
-                  key={g.item}
-                  items={items}
-                  group={g}
-                  have={0}
-                  picking
-                  onClick={() => setOrdering(g.item)}
-                />
-              ))}
-            </ul>
-          )}
-        </Panel>
+        <>
+          <div ref={pickTop} />
+          <Panel
+            className="market-panel"
+            title="Pick an item to order"
+            meta={
+              <>
+                <b>{pickable.length.toLocaleString()}</b> {pickable.length === 1 ? 'item' : 'items'}
+              </>
+            }
+            foot={
+              <>
+                <Button onClick={() => setPicking(false)}>Back</Button>
+                {pickPages > 1 && (
+                  <>
+                    <Button disabled={pickAt === 0} onClick={() => flip(pickAt - 1)}>
+                      Previous
+                    </Button>
+                    <span className="market-note">
+                      Page {pickAt + 1} of {pickPages}
+                    </span>
+                    <Button disabled={pickAt >= pickPages - 1} onClick={() => flip(pickAt + 1)}>
+                      Next
+                    </Button>
+                  </>
+                )}
+              </>
+            }
+          >
+            {!pickable.length ? (
+              <Empty>Nothing matches. Try another search or category.</Empty>
+            ) : (
+              <ul className="vendors-grid market-tiles">
+                {pickable
+                  .slice(pickAt * MARKET.itemsPageSize, (pickAt + 1) * MARKET.itemsPageSize)
+                  .map((g) => (
+                    <WantedTile
+                      key={g.item}
+                      items={items}
+                      group={g}
+                      have={0}
+                      picking
+                      onClick={() => setOrdering(g.item)}
+                    />
+                  ))}
+              </ul>
+            )}
+          </Panel>
+        </>
       ) : only ? (
         <Bids
           key={only}
