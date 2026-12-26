@@ -1,0 +1,174 @@
+{
+  "formatVersion": 3,
+  "id": "ship-plan-chest",
+  "name": "Ship plan chest",
+  "tags": ["furniture", "office"],
+  "front": 0,
+  "colors": {
+    "steel": "#a9b3a8",
+    "edge": "#86928a",
+    "dark": "#363d40",
+    "metal": "#8f979a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.08, -0.015],
+      "size": [1.4, 0.82, 0.77],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.015],
+      "size": [1.3, 0.08, 0.67],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0],
+      "size": [1.46, 0.05, 0.8],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0.38],
+      "size": [1.3, 0.135, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.175, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.175, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.165, 0.395],
+      "size": [0.1, 0.05, 0.01],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.275, 0.38],
+      "size": [1.3, 0.135, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.33, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.33, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.32, 0.395],
+      "size": [0.1, 0.05, 0.01],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.43, 0.38],
+      "size": [1.3, 0.135, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.485, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.485, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.475, 0.395],
+      "size": [0.1, 0.05, 0.01],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.585, 0.38],
+      "size": [1.3, 0.135, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.64, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.64, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.63, 0.395],
+      "size": [0.1, 0.05, 0.01],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.74, 0.38],
+      "size": [1.3, 0.135, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.795, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.795, 0.402],
+      "size": [0.18, 0.025, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.785, 0.395],
+      "size": [0.1, 0.05, 0.01],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

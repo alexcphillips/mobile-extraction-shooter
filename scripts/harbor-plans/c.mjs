@@ -93,6 +93,7 @@ export default terrainPlan({
     { id: 'west-quay', w: 8, pts: [[182, 359], [200, 368], [346, 368]] },
     { id: 'north-east', w: 7, pts: [[332, 112], [380, 96], [440, 120], [500, 130]] },
     { id: 'east-quay', w: 8, pts: [[434, 300], [480, 290], [520, 262], [528, 215], [525.5, 162]] },
+    { id: 'berth-road', w: 8, pts: [[493, 281], [499.5, 291], [507, 294.6], [512, 294.6]] },
     { id: 'rail-yard-road', w: 5, r: 4, pts: [[500, 130], [500, 162], [525.5, 162]] },
     { id: 'cross-road', w: 7, pts: [[222, 170], [270, 200], [320, 232], [346, 270]] },
   ],
@@ -102,7 +103,7 @@ export default terrainPlan({
     { n: 'M1', name: 'Coast guard station', kind: 'major', rect: [62, 46, 150, 98], level: 16, ground: 'Cliff top, four ramps up, rock faces between', paved: false, landmark: { what: 'Radar mast', x: 104, z: 53, h: 23, built: true } },
     { n: 'M2', name: 'Substation', kind: 'major', rect: [292, 28, 396, 92], level: 8, ground: 'Level shelf the harbor road crosses, the north woods behind', paved: false, landmark: { what: 'Pylon', x: 296, z: 46, h: 26, built: true } },
     { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', paved: false, landmark: { what: 'Coaling tower over the line', x: 500, z: 150, h: 22, built: true } },
-    { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', landmark: { what: 'Berth crane', x: 560, z: 300, h: 30 } },
+    { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', paved: false, landmark: { what: 'Berth crane', x: 563, z: 344, h: 31, built: true } },
     { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast' },
     { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', landmark: { what: 'Water tower', x: 130, z: 384, h: 22 } },
     { n: 'M7', name: 'Container depot', kind: 'major', rect: [132, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop' },
@@ -127,6 +128,8 @@ export default terrainPlan({
   substation: { at: [360, 60] },
   // The coast guard station (scripts/harbor-coastguard-plan.mjs), the same way.
   coastguard: { at: [112, 76] },
+  // The ship and her berth (scripts/harbor-ship-plan.mjs), the same way.
+  ship: { at: [540, 340] },
   props: [],
   buildings: [
     // the coast guard station is built (scripts/harbor-coastguard.mjs, from its plan)
@@ -139,10 +142,10 @@ export default terrainPlan({
     { id: 'rail-shed', built: true, n: 'M3', rect: [518, 127, 566, 155] },
     { id: 'rail-parts-store', built: true, n: 'M3', rect: [556, 118, 566, 127] },
     { id: 'rail-signal-box', built: true, n: 'M3', rect: [509.5, 133.6, 517.5, 138.6] },
-    { id: 'ship', tag: 'Ship 18x88 (key door, boss)', n: 'M4', kind: 'mid', rect: [578, 320, 596, 408], top: 14, name: 'Ship: 18x88, walkable (best key door, boss)' },
-    { id: 'berth-containers-a', tag: 'Containers', n: 'M4', kind: 'small', rect: [512, 296, 536, 304], h: 5.2, name: 'Container stack' },
-    { id: 'berth-containers-b', tag: 'Containers', n: 'M4', kind: 'small', rect: [512, 322, 530, 330], h: 2.6, name: 'Container stack' },
-    { id: 'berth-office', tag: 'Berth office 10x8', n: 'M4', kind: 'small', rect: [540, 392, 550, 400], h: 4, name: 'Berth office: 10x8' },
+    // the ship and her berth are built (scripts/harbor-ship.mjs, harbor-berth.mjs, from their plan)
+    { id: 'ship', built: true, n: 'M4', rect: [578, 308, 596, 396] },
+    { id: 'berth-office', built: true, n: 'M4', rect: [538, 380, 554, 392] },
+    { id: 'berth-store', built: true, n: 'M4', rect: [557.5, 386, 569, 392] },
     // Customs is built (scripts/harbor-customs.mjs, from its plan); its outlines keep the woods off it
     { id: 'customs-house', built: true, n: 'M5', rect: [262, 388, 298, 412] },
     { id: 'customs-seizures', built: true, n: 'M5', rect: [312, 390.8, 338, 417.8] },

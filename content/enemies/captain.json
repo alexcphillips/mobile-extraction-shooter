@@ -8,7 +8,7 @@
   "limbHealth": 1.5,
   "guards": {
     "enemy": "ship-crew",
-    "count": [2, 3]
+    "count": [2, 2]
   },
   "skill": {
     "reaction": 0.4,

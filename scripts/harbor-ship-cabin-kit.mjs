@@ -9,7 +9,7 @@
 // - Bridge: ship-bridge-console (7.4 m), ship-pilot-chair, ship-chart-table.
 // - Engine side: ship-control-desk (4.6 m), ship-switchboard (2.33 m, butts in a row),
 //   ship-spares-rack, ship-workbench.
-// - Radio room and offices: ship-radio-desk, ship-radio-rack, ship-office-desk.
+// - Radio room and offices: ship-radio-desk, ship-radio-rack, ship-office-desk, ship-plan-chest.
 // - Crew: ship-bunk (its curtains half drawn), ship-mess-table (seats fixed to it), ship-settee,
 //   ship-galley-range, ship-galley-counter, ship-serving-counter, ship-suit-rack, ship-bench,
 //   ship-stall, ship-shower, ship-basins.
@@ -95,6 +95,11 @@ add('ship-radio-rack', 'Ship radio rack', ['industrial', 'office'], { ...pick('e
 add('ship-office-desk', 'Ship office desk', ['furniture', 'office'], pick('steel', 'edge', 'dark', 'metal', 'wood'), [
   b(-0.9, 0.74, -0.4, 0.9, 0.79, 0.4, 'wood'), d(-0.92, 0.72, -0.42, 0.92, 0.745, 0.42, 'edge'), b(-0.86, 0.06, -0.36, -0.34, 0.72, 0.34, 'steel'), b(0.8, 0, -0.36, 0.86, 0.72, 0.34, 'steel'), d(-0.34, 0.3, -0.36, 0.8, 0.72, -0.32, 'steel'), d(-0.82, 0, -0.3, -0.38, 0.06, 0.28, 'dark'),
   ...[0, 1, 2].flatMap((i) => [d(-0.82, 0.1 + i * 0.205, 0.34, -0.38, 0.28 + i * 0.205, 0.365, 'edge'), d(-0.7, 0.2 + i * 0.205, 0.365, -0.5, 0.225 + i * 0.205, 0.39, 'metal')]), d(-0.92, 0.79, -0.42, 0.92, 0.83, -0.38, 'edge'),
+]);
+
+add('ship-plan-chest', 'Ship plan chest', ['furniture', 'office'], pick('steel', 'edge', 'dark', 'metal'), [
+  b(-0.7, 0.08, -0.4, 0.7, 0.9, 0.37, 'steel'), d(-0.65, 0, -0.35, 0.65, 0.08, 0.32, 'dark'), b(-0.73, 0.9, -0.4, 0.73, 0.95, 0.4, 'edge'),
+  ...[0, 1, 2, 3, 4].flatMap((i) => [d(-0.65, 0.12 + i * 0.155, 0.37, 0.65, 0.255 + i * 0.155, 0.39, 'edge'), ...mirror((s) => [d(s * 0.36 - 0.09, 0.175 + i * 0.155, 0.39, s * 0.36 + 0.09, 0.2 + i * 0.155, 0.415, 'metal')]), d(-0.05, 0.165 + i * 0.155, 0.39, 0.05, 0.215 + i * 0.155, 0.4, 'dark')]),
 ]);
 
 // ---- the crew's ----

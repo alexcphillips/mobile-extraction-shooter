@@ -44,6 +44,7 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
   - **Everything stands where loading puts it:** vehicles in lanes, containers in bays, the gaps what's already been taken off. Port's ship was filled piece by piece to break up views, which read as scatter *(the user's note)*.
   - **The bridge looks forward and out to sea, never down on the quay**, so the ship's height holds nobody down ashore.
   - **Its props are new** *(the user's call)*: an existing prefab is used only where it's one of the best.
+  - **The gap between ship and quay is filled** with timber fendering a step down from the quay, so nobody drops between them; her deck rails are open, so they give no cover over the berth.
   - **The Captain can change to fit the ship** *(the user's call)*, rather than the ship being shaped round his rules.
 - **A roaming boss squad is a later idea** *(the user's call)*, designed once the woods exist: a known circuit through the woods between the inland places, coming to loud fights and never to a player it hasn't found, heard before seen, off the spawns early in a raid and off the top spots, not every raid.
 - **The coast guard station is the military seam** on the bluff top, as a walled compound of a few buildings with separate jobs, not Port's small station. Its high ground mustn't become a perch over the map: its walls set back from the edge, its buildings looking inward and out to sea, a gate at each ramp. The plan is `scripts/harbor-coastguard-plan.mjs`: change the plan, never the built rooms.

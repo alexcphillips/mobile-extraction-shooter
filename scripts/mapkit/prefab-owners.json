@@ -181,6 +181,7 @@
   "ship-mess-table": "scripts/harbor-ship-cabin-kit.mjs",
   "ship-office-desk": "scripts/harbor-ship-cabin-kit.mjs",
   "ship-pilot-chair": "scripts/harbor-ship-cabin-kit.mjs",
+  "ship-plan-chest": "scripts/harbor-ship-cabin-kit.mjs",
   "ship-radio-desk": "scripts/harbor-ship-cabin-kit.mjs",
   "ship-radio-rack": "scripts/harbor-ship-cabin-kit.mjs",
   "ship-serving-counter": "scripts/harbor-ship-cabin-kit.mjs",

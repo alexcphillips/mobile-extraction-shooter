@@ -41,7 +41,7 @@ const HALL_Z = 345; // the bulkhead between the trucks and the cars
 const TRUCK = [3, 12.3], TRAILER = [2.5, 13], VAN = [2.1, 7.1], CAR = [1.8, 4.2];
 const truck = (name, [w, d], lane, z) => M(name, LANES[lane], z, w, d, true);
 /** The cars: two pairs of columns, five deep; the drive lane down the east side. */
-const CARS = [579.6, 582.2, 585.6, 588.2].flatMap((x, c) => [0, 1, 2, 3].filter((k) => !(c === 1 && k === 3) && !(c === 2 && k === 0)).map((k) => M('car', x, 349.6 + k * 5.4, ...CAR, true)));
+const CARS = [579.6, 582.2, 585.6, 588.2].flatMap((x, c) => [0, 1, 2, 3].filter((k) => !(c === 1 && k === 3) && !(c === 2 && k === 0) && !(c === 3 && k === 2)).map((k) => M('car', x, 349.6 + k * 5.4, ...CAR, true)));
 
 // ---- the top deck: bays of four slots, two pairs with a lane between; how high each stands ----
 const SLOTS = [581.5, 584.5, 589.5, 592.5], BAY = 8, PITCH = 11;
@@ -79,7 +79,7 @@ export const FLOORS = {
     ],
     rooms: [
       { name: 'Hall', label: [581.3, 380.4], rect: [W, 370, 585.6, 391], kind: 'hall', minus: [WELL, [W, 382, 583, 391]], stairs: [WELL], things: [] },
-      { name: 'Mess and galley', label: [590.4, 379.1], rect: [585.6, 370, E, 381], kind: 'room', windows: [[E, 373, E, 378]], things: [T('galley range', 595.2, 371, 595.9, 379.6), T('serving counter', 592.6, 372.2, 593.3, 378.8), ...[371.2, 373.9, 376.6].map((z) => T('table', 587.2, z, 590, z + 1.6)), T('settee', 587.6, 380, 591.4, 380.9)] },
+      { name: 'Mess and galley', label: [590.4, 379.1], rect: [585.6, 370, E, 381], kind: 'room', windows: [[586.4, 370, 590.4, 370]], things: [T('galley range', 595.2, 371, 595.9, 379.6), T('serving counter', 592.6, 372.2, 593.3, 378.8), ...[371.2, 373.9, 376.6].map((z) => T('table', 587.2, z, 590, z + 1.6)), T('settee', 587.6, 380, 591.4, 380.9)] },
       { name: 'Bunk room', label: [589.4, 384.6], rect: [585.6, 381, E, 391], kind: 'room', things: [...[587.7, 589.9].map((x) => T('bunk', x, 388.9, x + 1, 390.9, true)), ...[383.4, 385.6, 387.8].map((z) => T('bunk', 593.9, z, 595.9, z + 1, true)), T('lockers', 588, 381.1, 592, 381.6, true)] },
       { name: 'Ship office', label: [580.8, 384.6], rect: [W, 382, 583, 386.5], kind: 'room', things: [T('desk', 578.2, 383, 579, 384.8), T('plan chest', 580, 382.1, 581.4, 382.9)] },
       { name: 'Washroom', label: [581.2, 388.4], rect: [W, 386.5, 583, 391], kind: 'restroom', things: [...[578.1, 579.1].map((x) => T('stall', x, 389.4, x + 1, 390.9, true)), T('shower', 578.1, 386.6, 579.1, 387.5, true), T('basins', 580.2, 386.6, 581.8, 387.1)] },

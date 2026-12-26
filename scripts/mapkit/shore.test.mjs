@@ -43,4 +43,10 @@ describe('shore', () => {
     expect(faces[0].pos[1]).toBe(-3);
     expect(faces[0].size[1]).toBe(5);
   });
+
+  it("doesn't raise a low quay's face to the height of the land at its other end", () => {
+    const h = [[8, -3], [8, -3], [2, -3], [2, -3], [2, -3]], p = { ...o, heights: h };
+    const faces = shoreFaces({ ...p, fall: shoreFall(p), color: () => '#888888' });
+    expect(faces.map((f) => f.size[1])).toEqual([11, 5]);
+  });
 });

@@ -62,6 +62,9 @@ export function shoreFall({ heights, origin, cell, bed, skip }) {
 /** The fall's cells as terrain holes, [i, j] each, sorted by j then i (the map format's order). */
 export const shoreHoles = (fall) => fall.flatMap((row, j) => row.flatMap((f, i) => (f ? [[i, j]] : [])));
 
+/** How far the land may rise or fall along one face before it's cut in two (m). */
+const LEVEL = 0.4;
+
 /**
  * The faces filling the fall's cells: solid boxes from the bed to the highest corner under
  * each rectangle. `color(x0, z0, x1, z1)` picks each one's color (concrete at a quay, rock on
@@ -71,9 +74,29 @@ export const shoreHoles = (fall) => fall.flatMap((row, j) => row.flatMap((f, i) 
  *   id?: string }} o
  */
 export function shoreFaces({ fall, heights, origin, cell, bed, color, id = 'shore' }) {
-  return mergeCells(fall).map(([i0, i1, j0, j1], k) => {
+  const topOf = ([i0, i1, j0, j1]) => {
     let top = 0;
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) top = Math.max(top, heights[j][i]);
+    return top;
+  };
+  // cut where the land's height changes along a run: one high end would raise the whole face over
+  // the quay beyond it (it walled 230 m of Harbor's east quay off from the sea)
+  const cut = (rect) => {
+    const [i0, i1, j0, j1] = rect, down = j1 - j0 >= i1 - i0, n = down ? j1 - j0 : i1 - i0;
+    const strips = Array.from({ length: n }, (_, k) => { const strip = down ? [i0, i1, j0 + k, j0 + k + 1] : [i0 + k, i0 + k + 1, j0, j1], top = topOf(strip); return { lo: top, hi: top, rect: strip }; });
+    const join = (list, ok) => list.reduce((out, p) => {
+      const last = out.at(-1);
+      if (last && ok(last, p)) Object.assign(last, { lo: Math.min(last.lo, p.lo), hi: Math.max(last.hi, p.hi), rect: [last.rect[0], p.rect[1], last.rect[2], p.rect[3]] });
+      else out.push({ ...p });
+      return out;
+    }, []);
+    // level runs first, and a long one (a quay) keeps its own height; the slopes between join in steps
+    const long = ({ rect: [a, b, c, d] }) => (down ? d - c : b - a) >= 4;
+    const parts = join(join(strips, (a, b) => Math.abs(a.lo - b.lo) < 0.02 && Math.abs(a.hi - b.hi) < 0.02), (a, b) => !(long(a) && a.hi - a.lo < 0.02) && !long(b) && Math.max(a.hi, b.hi) - Math.min(a.lo, b.lo) <= LEVEL);
+    return parts.map((p) => p.rect);
+  };
+  return mergeCells(fall).flatMap(cut).map((rect, k) => {
+    const [i0, i1, j0, j1] = rect, top = topOf(rect);
     const [x0, x1] = [origin[0] + i0 * cell, origin[0] + i1 * cell];
     const [z0, z1] = [origin[1] + j0 * cell, origin[1] + j1 * cell];
     return { id: `${id}-${k + 1}`, ...box(x0, z0, x1, z1, bed, r2(top), color(x0, z0, x1, z1)) };
