@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "id": "gate-release",
+  "name": "Gate released",
+  "gain": 0.9,
+  "range": 35,
+  "pitchJitter": 0.02,
+  "layers": [
+    {
+      "source": "tone",
+      "wave": "square",
+      "freq": [98, 98],
+      "at": 0,
+      "attack": 0.005,
+      "hold": 0.22,
+      "decay": 0.04,
+      "gain": 0.22,
+      "filter": { "type": "lowpass", "freq": [1200, 1200], "q": 0.7 }
+    },
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0.28,
+      "attack": 0.001,
+      "hold": 0.01,
+      "decay": 0.06,
+      "curve": 2,
+      "gain": 0.6,
+      "filter": { "type": "lowpass", "freq": [2600, 900], "q": 0.8 }
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [190, 120],
+      "at": 0.28,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.12,
+      "gain": 0.5
+    }
+  ]
+}

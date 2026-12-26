@@ -1,0 +1,49 @@
+{
+  "formatVersion": 3,
+  "id": "gate-release",
+  "name": "Gate release",
+  "tags": ["industrial", "electrical"],
+  "colors": {
+    "box": "#6d7a86",
+    "face": "#d8d3c2",
+    "button": "#3f9d5a",
+    "ring": "#2b2d30",
+    "conduit": "#8a9094"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0.065],
+      "size": [0.4, 0.46, 0.13],
+      "color": "box"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0.134],
+      "size": [0.32, 0.12, 0.007],
+      "color": "face",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0.138],
+      "size": [0.18, 0.18, 0.015],
+      "color": "ring",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.085, 0.162],
+      "size": [0.13, 0.13, 0.035],
+      "color": "button",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, 0.04],
+      "size": [0.04, 1.14, 0.04],
+      "color": "conduit",
+      "collide": false
+    }
+  ]
+}

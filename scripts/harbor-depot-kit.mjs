@@ -1,5 +1,5 @@
 // Harbor container depot's own pieces (HB-2): what its plan (harbor-depot-plan.mjs) needs that no
-// other kit has. No loot in either.
+// other kit has. No loot in any.
 //
 //   node scripts/harbor-depot-kit.mjs [--dry]
 //
@@ -11,6 +11,9 @@
 // - yard-gantry: the container yard's crane, the site's landmark: it straddles one double row, legs
 //   in the lanes either side, a container on its spreader. Origin the ground under its middle, its
 //   beams along z, 18 m tall.
+// - cage-gate, cage-gate-narrow: the cage's roll-up mesh gates, 1.8 and 1.4 m, the look of a door a
+//   switch opens; origin the floor under the middle. Drawn only: the door itself is what's solid.
+// - gate-release: the wall box that lets them up. Origin its back's foot, facing +z.
 // Writes through mapkit/prefab-writer.mjs.
 import { writePrefabs } from './mapkit/prefab-writer.mjs';
 
@@ -82,4 +85,18 @@ function gantry() {
   ]);
 }
 
-await writePrefabs([trailer(), panel(), gantry()], { by: 'scripts/harbor-depot-kit.mjs', dryRun: process.argv.includes('--dry') });
+const gate = (id, name, w) => {
+  const h = w / 2, bars = Math.round((w - 0.12) / 0.11), step = (w - 0.12) / bars;
+  return make(id, name, ['industrial'], { frame: '#4a5058', mesh: '#8a9094', edge: '#c9a63f' }, [
+    d(-h, 0, -0.03, -h + 0.05, 2.38, 0.03, 'frame'), d(h - 0.05, 0, -0.03, h, 2.38, 0.03, 'frame'),
+    d(-h + 0.05, 0.03, -0.025, h - 0.05, 0.13, 0.025, 'edge'), d(-h + 0.05, 1.2, -0.02, h - 0.05, 1.25, 0.02, 'frame'), d(-h + 0.05, 2.3, -0.025, h - 0.05, 2.38, 0.025, 'frame'),
+    ...Array.from({ length: bars - 1 }, (_, i) => { const x = -h + 0.06 + step * (i + 1); return d(x - 0.008, 0.13, -0.008, x + 0.008, 2.3, 0.008, 'mesh'); }),
+    ...[0.4, 0.67, 0.94, 1.5, 1.77, 2.04].map((y) => d(-h + 0.05, y, -0.006, h - 0.05, y + 0.012, 0.006, 'mesh')),
+  ]);
+};
+const release = () => make('gate-release', 'Gate release', ['industrial', 'electrical'], { box: '#6d7a86', face: '#d8d3c2', button: '#3f9d5a', ring: '#2b2d30', conduit: '#8a9094' }, [
+  b(-0.2, 0, 0, 0.2, 0.46, 0.13, 'box'), d(-0.16, 0.3, 0.13, 0.16, 0.42, 0.137, 'face'), d(-0.09, 0.06, 0.13, 0.09, 0.24, 0.145, 'ring'), d(-0.065, 0.085, 0.145, 0.065, 0.215, 0.18, 'button'),
+  d(-0.02, 0.46, 0.02, 0.02, 1.6, 0.06, 'conduit'),
+]);
+
+await writePrefabs([trailer(), panel(), gantry(), gate('cage-gate', 'Cage gate', 1.8), gate('cage-gate-narrow', 'Cage gate, narrow', 1.4), release()], { by: 'scripts/harbor-depot-kit.mjs', dryRun: process.argv.includes('--dry') });

@@ -8,7 +8,7 @@
 //   mouths and fenced on its other three sides. The fence's ways in never line up with a lane.
 // - The gantry over the middle row, its next truck in the lane.
 // - The aprons: guide lines out from every dock, staff cars in a row, empty pallets along the wall.
-import { DOCKS, FENCE, GANTRY, HALL, laneZ, ROW_Z, STACKS, YARD } from './harbor-depot-plan.mjs';
+import { DOCKS, FENCE, GANTRY, HALL, laneZ, QUEUE, ROW_Z, STACKS, YARD } from './harbor-depot-plan.mjs';
 import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { paint } from './mapkit/lettering.mjs';
 
@@ -34,10 +34,17 @@ function stacks() {
 }
 
 /** What the plan parks in the yard: [prefab, yaw, how far its origin sits off its middle along x] by its name. */
-const PARKED = { 'empty trailer': ['flatbed-trailer', 90], 'container truck': ['container-truck', 90, -2.04], 'container truck, next': ['container-truck', -90, 2.04], 'container truck, waiting': ['container-truck', 90, -2.04], 'parked trailer': ['box-trailer', -90], generator: ['container-genset', 90] };
+const PARKED = { 'loaded trailer': ['timber-trailer', 90], 'container truck': ['container-truck', 90, -2.04], 'container truck, next': ['container-truck', -90, 2.04], 'container truck, waiting': ['container-truck', 90, -2.04], 'parked trailer': ['box-trailer', -90], generator: ['container-genset', 90] };
 const parked = () => YARD.filter((t) => PARKED[t.name]).map(({ name, rect: [x0, z0, x1, z1] }, k) => {
   const [id, yaw, off = 0] = PARKED[name];
   return prefab(id, r2((x0 + x1) / 2 + off), r2((z0 + z1) / 2), { id: `depot-yard-${k + 1}-${id}`, yaw }, PAVE);
+});
+
+/** The queue for the gate office, on the road: they also close the view from the yard's lanes along the docks. */
+const queued = () => QUEUE.flatMap(([x, z, yaw], k) => {
+  const a = (yaw * Math.PI) / 180, at = [r2(x - 2.04 * Math.sin(a)), r2(z - 2.04 * Math.cos(a))], [main, shade] = LINES[k ? 0 : 3];
+  // each brings a container in, on its deck
+  return [prefab('container-truck', ...at, { id: `depot-queue-${k + 1}`, yaw }), prefab('shipping-container-sealed', ...at, { id: `depot-queue-${k + 1}-load`, yaw, colors: { 'shipping-container-red-dark': main, 'shipping-container-red-shade': shade } }, 1.3)];
 });
 
 /** The fence: 3 m concrete panels, a way in on each side. */
@@ -93,7 +100,7 @@ const PLACED = [
 
 export function depotGrounds() {
   return [
-    ...stacks(), ...parked(), prefab('yard-gantry', ...GANTRY, { id: 'depot-gantry' }, PAVE), ...fence(), ...rowEnds(), ...guides(),
+    ...stacks(), ...parked(), ...queued(), prefab('yard-gantry', ...GANTRY, { id: 'depot-gantry' }, PAVE), ...fence(), ...rowEnds(), ...guides(),
     ...PLACED.map(([name, x, z, yaw], k) => prefab(name, x, z, { id: `depot-grounds-${k + 1}-${name}`, ...(yaw && { yaw }) }, PAVE)),
   ];
 }

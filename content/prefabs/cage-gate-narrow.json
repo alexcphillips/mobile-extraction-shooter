@@ -1,0 +1,167 @@
+{
+  "formatVersion": 3,
+  "id": "cage-gate-narrow",
+  "name": "Cage gate, narrow",
+  "tags": ["industrial"],
+  "colors": {
+    "frame": "#4a5058",
+    "mesh": "#8a9094",
+    "edge": "#c9a63f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.675, 0, 0],
+      "size": [0.05, 2.38, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.675, 0, 0],
+      "size": [0.05, 2.38, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.03, 0],
+      "size": [1.3, 0.1, 0.05],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, 0],
+      "size": [1.3, 0.05, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.3, 0],
+      "size": [1.3, 0.08, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.533, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.427, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.32, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.213, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.107, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.107, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.213, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.427, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.533, 0.13, 0],
+      "size": [0.016, 2.17, 0.016],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, 0],
+      "size": [1.3, 0.012, 0.012],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.67, 0],
+      "size": [1.3, 0.012, 0.012],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.94, 0],
+      "size": [1.3, 0.012, 0.012],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 0],
+      "size": [1.3, 0.012, 0.012],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.77, 0],
+      "size": [1.3, 0.012, 0.012],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.04, 0],
+      "size": [1.3, 0.012, 0.012],
+      "color": "mesh",
+      "collide": false
+    }
+  ]
+}

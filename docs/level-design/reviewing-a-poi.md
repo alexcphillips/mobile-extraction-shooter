@@ -29,7 +29,7 @@ The checklist finds faults; this finds whether a place is worth fighting over. I
 
 **Test each fault before reporting it.** Measure it: the share of eye lines open, before and after the fix, from the places a watcher would really stand. Count heights wherever the ground isn't level; a flat plan calls a stack cover when a hill looks straight over it. Drop a fault that the numbers don't show. Check in the code that the game can do what a fix needs.
 
-**Test each fix the same way.** Would it stand there in real life? Does it break a standing rule? Can the AI use it? What does the new thing let a player abuse (a perch, a place to camp, someone else's lever)?
+**Test each fix the same way.** Would it stand there in real life? Does it break a standing rule? Can the AI use it? What does the new thing let a player abuse (a perch, a place to camp, someone else's lever)? Does it need an alarm over the whole map? Those are used very sparingly *(the user's call)*: a short noise on the spot, or none.
 
 **Report** ranked, a few lines each: the fault, what it costs in play, the fix, and what the fix costs (a plan change, a new prop, new game code). End with one recommendation: what to do now, what to leave for later and what to skip. Say what wasn't tested, since a plan can't show how a fight feels. After the user decides, put lasting calls in the map's doc.
 

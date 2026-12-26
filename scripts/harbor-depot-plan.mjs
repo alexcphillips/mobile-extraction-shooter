@@ -75,8 +75,8 @@ export const FLOORS = [
       D(162.5, 256, 4.4, 'x', 'open'), // the way out to the ramp
       D(160, 262, 1.6, 'z', 'open'), // returns' side opening
       D(162.5, 266, 3.4, 'x', 'outside'), // the ramp door, the forklifts' way down to the yard
-      D(170.5, 256, 1.8, 'x', 'gate'), // the cage, from the hall
-      D(165, 261.4, 1.4, 'z', 'gate'), // and from the ramp passage
+      D(170.5, 256, 1.8, 'x', 'gate'), // the cage, from the hall: shut until it's released from sort control
+      D(165, 261.4, 1.4, 'z', 'gate'), // and from the ramp passage, the same
     ],
     rooms: [
       { name: '', why: '', loot: '', rect: [150, 206, 155, 211], kind: 'stairwell', things: [], stairs: [[150.2, 206.2, 154.8, 210.8, 'U north']] },
@@ -112,7 +112,7 @@ export const FLOORS = [
       },
       { name: '', why: 'way to the ramp', loot: '', rect: [160, 256, 165, 266], kind: 'hall', things: [] },
       {
-        name: 'High-value cage', label: [170.5, 261.0], why: 'meshed on two sides: seen from the hall, two gates', loot: 'high-value-cage', rect: [165, 256, 176, 266], kind: 'room', walls: { n: 'mesh', w: 'mesh' }, hot: true,
+        name: 'High-value cage', label: [170.5, 261.0], why: 'meshed on two sides, two gates: released from sort control', loot: 'high-value-cage', rect: [165, 256, 176, 266], kind: 'room', walls: { n: 'mesh', w: 'mesh' }, hot: true,
         things: [T('racks', 167.4, 258.9, 174.6, 260.1, true), T('racks', 167.4, 262.7, 174.6, 263.9, true), T('desk', 166, 256.7, 167.5, 257.5)],
       },
     ],
@@ -133,7 +133,7 @@ export const FLOORS = [
         things: [T('desks', 157.4, 207.6, 160.4, 209.2), T('desk', 162, 208.4, 163.5, 209.2), T('filing', 155.05, 206.6, 155.65, 207.1), T('filing', 155.05, 207.2, 155.65, 207.7), T('map table', 162.4, 210.9, 164.6, 212.1)],
       },
       {
-        name: 'Sort control', label: [170.4, 209.2], why: 'runs the line below', loot: 'tech-desk; one server', rect: [165.5, 206, 176, 213.5], kind: 'room', windows: [[166.6, 213.5, 171.6, 213.5]],
+        name: 'Sort control', label: [170.4, 209.2], why: 'runs the line below, and releases the cage\'s gates', loot: 'tech-desk; one server', rect: [165.5, 206, 176, 213.5], kind: 'room', windows: [[166.6, 213.5, 171.6, 213.5]],
         things: [T('control desk', 167.4, 211.7, 170.8, 212.6), T('servers', 171, 206.1, 173.6, 206.9, true), T('server', 173.8, 206.1, 174.4, 206.9, true), T('desk', 167, 207.6, 168.5, 208.4)],
       },
       { name: '', why: 'catwalk', loot: '', rect: [173.5, 216, 176, 236], kind: 'hall', things: [] },
@@ -180,12 +180,16 @@ export const YARD = [
     T(what === 'load' ? 'trailer, open to the hall: searched from inside' : 'trailer, shut', x < 160 ? x - 13.8 : x + 0.2, z - 1.25, x < 160 ? x - 0.2 : x + 13.8, z + 1.25, true)),
   T('gate office', ...GATE, true),
   // one working vehicle in each lane, so no lane is a clear run end to end
-  T('empty trailer', 229, laneZ(0) - 1.25, 242, laneZ(0) + 1.25, true), T('container truck', 229.5, laneZ(1) - 1.5, 241.8, laneZ(1) + 1.5, true),
+  T('loaded trailer', 229, laneZ(0) - 1.25, 242, laneZ(0) + 1.25, true), T('container truck', 229.5, laneZ(1) - 1.5, 241.8, laneZ(1) + 1.5, true),
   T('container truck, next', 230, laneZ(2) - 1.5, 242.3, laneZ(2) + 1.5, true), T('container truck, waiting', 234, laneZ(3) - 1.5, 246.3, laneZ(3) + 1.5, true),
   // a parked trailer in the docks' own line, the generator on the cage's blank wall
   T('parked trailer', 136.2, 253.6, 149.8, 256.1, true),
   T('generator', 176.4, 257, 178.9, 263.2, true),
 ];
+/** The cage's release, on sort control's wall between its window and its door: [x, z of the wall's face]. */
+export const RELEASE = [172.2, 213.4];
+/** Trucks queued on the road behind the gate office's barrier, northbound in their own lane: [x, z, yaw]. */
+export const QUEUE = [[207.1, 228, 163.8], [202.6, 242.5, 162.8]];
 /** The shelf road through the site (scripts/harbor-plans/c.mjs), and the spawn that stood on its doorstep. */
 const ROAD = [[212, 128], [222, 170], [204, 232], [186, 290], [192, 344]];
 const SPAWN = { was: [230, 296], now: [262, 322] };
@@ -292,6 +296,7 @@ function sitePanel(ox, oy, V, k) {
     s += R(rect, `fill="${open ? '#e0b48c' : high === 2 ? '#8c4a3c' : '#bd7a62'}" stroke="#2b2d31"`);
     s += Tx((rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2 + (along === 'x' ? 0.6 : 0), open ? 'open' : `${high} high`, 9, `fill="${open ? '#222' : '#fff'}"`, along === 'z');
   }
+  for (const [x, z, yaw] of QUEUE) s += `<g transform="rotate(${180 - yaw} ${px(x)} ${py(z)})">${R([x - 1.5, z - 6.15, x + 1.5, z + 6.15], 'fill="#7f858c" stroke="#2b2d31"')}</g>`;
   for (const t of YARD) s += R(t.rect, 'fill="#7f858c" stroke="#2b2d31"') + (/^(trailer|\()/.test(t.name) ? '' : Tx((t.rect[0] + t.rect[2]) / 2 + (t.name === 'generator' ? 3 : 0), t.rect[3] - t.rect[1] < 5 ? (t.rect[1] + t.rect[3]) / 2 + 0.4 : t.rect[1] - 0.6, t.name, 8.5, `fill="${t.rect[3] - t.rect[1] < 5 ? '#fff' : '#333'}"`));
   s += R([160.8, 266, 164.2, 274], 'fill="#d8cdb8" stroke="#6b5a45"') + Tx(167.5, 272, 'ramp', 10);
   for (const [x, z, what] of DOCKS) if (what === 'open') s += L(x, z - 1.5, x, z + 1.5, 'stroke="#fff" stroke-width="5"');

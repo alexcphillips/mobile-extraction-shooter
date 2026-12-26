@@ -8,10 +8,11 @@
 // - The steps up to the doors, the ramp at the south, the high-value cage's mesh.
 // - The gate office, one room at the shelf road, drawn with y 0 the ground.
 // The furniture is harbor-depot-interior.mjs. Not yet: the outsides, the container yard, loot.
-import { DOCK, DOCKS, FLOOR, FLOORS, GATE, GATE_WAYS, HALL } from './harbor-depot-plan.mjs';
+import { DOCK, DOCKS, FLOOR, FLOORS, GATE, GATE_WAYS, HALL, RELEASE } from './harbor-depot-plan.mjs';
 import { box, prefab, r2, r3 } from './mapkit/nodes.mjs';
+import { paint } from './mapkit/lettering.mjs';
 import { railing } from './mapkit/railing.mjs';
-import { roomWalls, union } from './mapkit/rooms.mjs';
+import { FLOOR_TOP, roomWalls, union } from './mapkit/rooms.mjs';
 
 const CEIL = 3.95; // the ground floor's ceiling under the offices
 export const TOP = FLOOR + CEIL; // the roof's underside, over offices and halls alike
@@ -163,12 +164,21 @@ function cage() {
       if (rest[1] - rest[0] > 0.02) n.push({ id: `depot-cage-post-${n.length + 1}`, ...box(...(axis === 'x' ? [rest[0], line - 0.03, rest[1], line + 0.03] : [line - 0.03, rest[0], line + 0.03, rest[1]]), 0, 2.9, LOOK.steel) });
     }
     // the gateway's head
+    // the gate: shut until the release in sort control lifts it, a lamp by its head telling which
+    const out = axis === 'x' ? [0, -1] : [-1, 0], face = line - 0.03;
+    n.push({ type: 'door', id: `depot-cage-gate-${axis}`, name: 'Cage gate', pos: axis === 'x' ? [at, FLOOR_TOP, line] : [line, FLOOR_TOP, at], yaw: axis === 'x' ? 180 : -90, size: [g.w, 2.38], thickness: 0.06, color: LOOK.steel, look: g.w > 1.6 ? 'cage-gate' : 'cage-gate-narrow', rollUp: true, lamp: { pos: [0, 2.86, 0], size: [0.26, 0.12, 0.08] } });
+    n.push(...['RELEASE', 'SORT CONTROL'].flatMap((t, k) => paint(t, { at: axis === 'x' ? [at, 2.67 - k * 0.2, face] : [face, 2.67 - k * 0.2, at], out, cell: 0.024, color: '#d8d3c2', off: 0, depth: 0.008, fine: true }).map((q, i) => ({ id: `depot-cage-word-${axis}-${k + 1}-${i + 1}`, ...q }))));
     n.push({ id: `depot-cage-head-${axis}`, ...box(...(axis === 'x' ? [at - g.w / 2, line - 0.03, at + g.w / 2, line + 0.03] : [line - 0.03, at - g.w / 2, line + 0.03, at + g.w / 2]), 2.4, 2.9, LOOK.steel) });
   };
   run('x', 256, 165.03, X1 - T);
   run('z', 165, 256 - 0.03, Z1 - T);
   return n;
 }
+
+/** The cage's release: one press lifts both gates for the raid, with a short clack at the gates, never an alarm over the map (the user's call). */
+const release = () => [
+  prefab('gate-release', RELEASE[0], RELEASE[1], { id: 'depot-cage-release', yaw: 180, switch: { name: 'Cage gates', useTime: 2, rows: [{ opens: 'depot-cage-gate-x', openNoise: 'gate-release' }, { opens: 'depot-cage-gate-z' }] } }, FLOOR + 1.1),
+];
 
 /** The warehouse's bones, y 0 the hall's floor. */
 export function depotBones() {
@@ -178,7 +188,7 @@ export function depotBones() {
   return [
     ...ided('depot-plinth', union([grow(HALL, T)], [], -DOCK, 0, LOOK.plinth)),
     ...roomWalls({ rooms: [{ r: HALL, yb: 0, yt: TOP }], segs: WALLS, openings, inside: LOOK.inside, outside: LOOK.outside, floor: LOOK.floor }),
-    ...doors, ...docks(), ...stair.nodes, ...catwalk(), ...cage(),
+    ...doors, ...docks(), ...stair.nodes, ...catwalk(), ...cage(), ...release(),
     ...ided('depot-office-floor', union([inner], [stair.hole], CEIL, FLOOR, LOOK.floor)),
     ...ided('depot-roof', union([grow(HALL, 0.3)], [], TOP, TOP + 0.3, LOOK.roof)),
     ...steps('depot-steps-staff', 'z', X0, 213.5, -1), ...steps('depot-steps-returns', 'z', X0, 261, -1), ...steps('depot-steps-dispatch', 'x', Z0, 166.2, -1),
