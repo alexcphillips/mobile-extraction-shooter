@@ -14,7 +14,7 @@ import {
 } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
 import { call } from '../account';
-import { Button, Money, NumberField, Panel, QuantitySlider } from './kit';
+import { Button, Money, NumberField, Panel, QuantitySlider, Notice } from './kit';
 import { formatMoney } from './money';
 
 /*
@@ -190,10 +190,10 @@ export function ListingForm({
         </div>
       </dl>
       {(low || full) && (
-        <p className="listing-warn">
+        <Notice kind="warn">
           {low ? `Ask at least ${formatMoney(floor)} each: a vendor pays that.` : ''}
           {full ? ` Every listing slot is in use (${MARKET.maxListings}).` : ''}
-        </p>
+        </Notice>
       )}
     </Panel>
   );

@@ -75,45 +75,9 @@
   font-weight: 700;
 }
 
-/* Choices: a chip row (ui.md, Chip row), the chosen one in accent. */
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.choices label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 12px;
-  box-sizing: border-box;
-  border: 1px solid var(--line-strong);
-  background: var(--raised);
-  color: var(--text-soft);
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.choices label.checked {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
-}
-
-.choices input {
-  display: none;
-}
-
+/* A setting's hint (the kit's Notice), under its control. */
 .hint {
   margin: 6px 0 0;
-  color: var(--muted);
-  font-size: var(--fs-meta);
-}
-
-.hint.bad {
-  color: var(--danger);
 }
 
 .slider {
@@ -262,20 +226,11 @@ button.settings-key.listening {
 }
 
 .layout-share input {
-  box-sizing: border-box;
   width: 100%;
-  padding: 7px 8px;
-  border: 1px solid var(--line-strong);
-  background: var(--cell-bg);
-  color: var(--text);
-  font:
-    var(--fs-input)/1.2 ui-monospace,
-    monospace;
 }
 
-/* On touch: the kit's tap sizes for the choices and key slots. */
+/* On touch: the kit's tap size for the key slots. */
 @media not ((hover: hover) and (pointer: fine)) {
-  .choices label,
   button.settings-key {
     min-height: 40px;
   }

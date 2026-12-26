@@ -2,7 +2,7 @@ import { ACCOUNT, type ProfileResponse } from '@mes/shared';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AccountError, signIn } from '../account';
-import { Button } from './kit';
+import { Button, Notice, TextField } from './kit';
 
 type Mode = 'login' | 'register';
 
@@ -64,48 +64,49 @@ function AccountScreen({ onDone, start }: Props): ReactNode {
         <h1>Extraction</h1>
         <h2>{register ? 'Create an account' : 'Sign in'}</h2>
         <label htmlFor={`${id}-user`}>Username</label>
-        <input
+        <TextField
           id={`${id}-user`}
           name="username"
           autoComplete="username"
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
           maxLength={20}
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          onChange={setUsername}
         />
-        {register && <p className="account-hint">3 to 20 letters, digits, _ or -</p>}
+        {register && (
+          <Notice kind="hint" className="account-hint">
+            3 to 20 letters, digits, _ or -
+          </Notice>
+        )}
         <label htmlFor={`${id}-pass`}>Password</label>
-        <input
+        <TextField
           id={`${id}-pass`}
           name="password"
           type="password"
           autoComplete={register ? 'new-password' : 'current-password'}
           maxLength={ACCOUNT.maxPassword}
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={setPassword}
         />
         {register && (
           <>
-            <p className="account-hint">
+            <Notice kind="hint" className="account-hint">
               At least {ACCOUNT.minPassword} characters. There's no reset by email, so keep it safe.
-            </p>
+            </Notice>
             <label htmlFor={`${id}-confirm`}>Password again</label>
-            <input
+            <TextField
               id={`${id}-confirm`}
               name="confirm"
               type="password"
               autoComplete="new-password"
               maxLength={ACCOUNT.maxPassword}
               value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
+              onChange={setConfirm}
             />
           </>
         )}
-        <p className="account-error" role="alert">
+        <Notice kind="warn" alert className="account-error">
           {error}
-        </p>
+        </Notice>
         <Button kind="main" submit busy={busy}>
           {register ? 'Create account' : 'Sign in'}
         </Button>

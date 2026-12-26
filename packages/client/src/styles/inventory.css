@@ -140,19 +140,6 @@ body:has(#raid:not([hidden])) #vitals {
   gap: 6px;
 }
 
-/* The floor buttons (2026-11-09), top floor first; the one shown lit, yours marked •. */
-.raid-map-floors {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-}
-
-.raid-map-floors button.on {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 .raid-note {
   margin: 4px 0;
   color: var(--muted);

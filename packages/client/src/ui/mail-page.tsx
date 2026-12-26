@@ -1,7 +1,7 @@
 import { hasAttachments, itemDef, itemSize, type ItemDb, type MailMessage } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
 import { itemPortrait } from '../render/item-portrait';
-import { Button, Empty, InventoryTile, ListRow, Money, Panel, TopBar, type PageBar } from './kit';
+import { Button, Empty, InventoryTile, ListRow, Money, Panel, type PageBar, Page } from './kit';
 import { colorOf } from './levels';
 
 /** A message's day, or its time when it came today. */
@@ -72,9 +72,7 @@ export function MailPage({
   }, [unread?.id]);
 
   return (
-    <div className="raid stash mail" role="dialog" aria-label="Mail">
-      <TopBar title="Mail" onBack={onBack} current="mail" {...bar} />
-      {notice && <p className="menu-notice">{notice}</p>}
+    <Page title="Mail" className="mail" onBack={onBack} current="mail" bar={bar} notice={notice}>
       <div className="mail-layout">
         <Panel title="Messages" className="mail-panel">
           {shown.length ? (
@@ -150,6 +148,6 @@ export function MailPage({
           </Panel>
         )}
       </div>
-    </div>
+    </Page>
   );
 }

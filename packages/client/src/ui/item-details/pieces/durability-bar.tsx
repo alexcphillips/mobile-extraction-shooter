@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ProgressBar } from '../../kit';
 
 /*
  * The durability bar (armor.md → Durability): the bar's whole width is the durability the
@@ -25,16 +26,18 @@ export function DurabilityValue({
   wholeNumbers?: boolean;
 }): ReactNode {
   const n = wholeNumbers ? whole : tenths;
-  const pct = (n: number): string => `${Math.max(0, Math.min(100, (n / start) * 100))}%`;
   return (
     <span className={`idp-dur${now <= 0 ? ' is-broken' : ''}`}>
       <span>
         {n(now)}/{n(max)}
       </span>
-      <span className="idp-dur-bar" aria-hidden="true">
-        <i className="idp-dur-fill" style={{ width: pct(now) }} />
-        {max < start && <i className="idp-dur-worn" style={{ width: pct(start - max) }} />}
-      </span>
+      <ProgressBar
+        className="idp-dur-bar"
+        value={now}
+        max={start}
+        tone="soft"
+        worn={(start - max) / start}
+      />
     </span>
   );
 }

@@ -14,6 +14,7 @@ import {
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CUT_ABOVE } from '../editor/cut';
 import { formatMoney } from './money';
+import { Segmented } from './kit';
 
 /*
  * The map tab (session 11b): an SVG drawn from the map data, looking straight down with
@@ -589,18 +590,16 @@ export function MapTab({ map, sim, player }: Props): ReactNode {
       </svg>
       <div className="raid-map-tools">
         {floors && floors.length > 1 && (
-          <div className="raid-map-floors">
-            {[...floors.keys()].reverse().map((i) => (
-              <button
-                key={i}
-                className={i === floor ? 'on' : undefined}
-                onClick={() => setFloor(i)}
-              >
-                {floors[i]!.name}
-                {i === floorAt(floors, player.y) && ' •'}
-              </button>
-            ))}
-          </div>
+          <Segmented
+            stack
+            label="Floor"
+            value={floor}
+            onChange={setFloor}
+            options={[...floors.keys()].reverse().map((i) => ({
+              id: i,
+              label: `${floors[i]!.name}${i === floorAt(floors, player.y) ? ' •' : ''}`,
+            }))}
+          />
         )}
         <button onClick={() => setNear(!near)}>{near ? 'Whole map' : 'Near me'}</button>
       </div>

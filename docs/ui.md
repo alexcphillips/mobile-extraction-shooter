@@ -79,6 +79,7 @@ A screen that asks the player for things (a Hangar level's costs, a quest's obje
 
 ### Top bar
 Every page except the main menu and the raid: back icon button on the left; the title (uppercase, with an optional small overline such as VENDOR); then on the right the money, the player's level badge (neutral, not accent), and the quick links (Stash, Vendors, Market) as icon buttons, the current page's in accent. A hairline under it. One bar per page: nothing below it repeats the title, and a page's own tabs go in a tab bar under it, never in it.
+- **One shell.** A page is a `Page`: it owns the root, the top bar, the page's notice under the bar, and Escape, which does what back does. A page never writes its own root or its own Escape handler. Escape is left alone while the player types in a field or anything is open over the page, which closes first.
 - **Built once.** `TopBar` takes the page's title, overline, back and current link; the menu hands every page the rest (money, level, where the links go) as one `PageBar`, so no page wires its own.
 - **Leaving by a quick link is leaving the page.** It does whatever back does on the way out (the stash sorts and saves first).
 - **Quick links are tabs** *(the user's call)*: switching by one takes the current screen's place instead of adding a step, so back leaves the tabs for wherever you were before them, however many you switched through. Switching to the screen back would reach is back.
@@ -153,17 +154,42 @@ An offer or listing (`ItemCard`): the picture on its rarity in a 2:1 frame, a ra
 ### Button
 Secondary: strong line border, uppercase 12px tracked. Main action: accent fill with the angled corner, one per screen. States: pressed darkens; disabled at 40% opacity and ignores taps; busy swaps the label for a spinner and keeps the button's size.
 
+### Confirm button
+An action that spends, sells or hands something over asks first on the button itself (`ConfirmButton`): the first tap swaps the label for the question in the gain color, the second does it, and the button is busy until it lands. The question goes away by itself after a few seconds, when the button loses focus, or when what it asks changes (a new count or price), so nobody answers a stale question. Every tap-again confirm uses it; a screen never keeps its own "confirming" state. Something destructive (giving up a raid, removing a friend) asks with Cancel beside it or in a modal instead.
+
+### Progress bar
+How far along something is (`ProgressBar`): a sunk track filled from the left, square-ended. The fill says what it measures: accent for XP, the vendor's color for standing and quest progress, gain once it's met, soft for a plain amount (durability, a loot share). A share lost for good is hatched at the right end (a repaired armor's max). The screen gives the bar its width; the track, fill and colors are the kit's. A bar chart with text on its bars (a listing's price ladder) is not one.
+
+### Notice and toast
+One line from the page to the player (`Notice`): `info` in accent for what just happened or why something didn't, under the top bar; `hint` muted and small for a rule or a tip under the thing it's about; `warn` in danger for what stops the action beside it. A message that needs no answer and shouldn't move the page is a `Toast`: bottom center over the page, gone on a tap or when the page takes it down. A screen never styles its own notice paragraph.
+
 ### Quantity slider
 How many of something: a range slider in the accent color with minus and plus buttons at its ends (`QuantitySlider`). Every count a player picks (split, sell, list, buy) uses it, so they all work the same.
 
 ### Number field
 A typed whole number, a price or how many (`NumberField`). Every one uses it, never a bare `type="number"` input, which on a phone left a 0 in front of what was typed after emptying it. **It holds what's typed while it has focus**, empty included, and only takes the page's minimum once left; tapping in selects it, so typing replaces it. The number keypad comes up on a phone.
 
+### Pager
+A list too long for one screen that is turned a page at a time (`Pager`): Previous, the page it's on in muted, Next, kept together at the right end of the panel's foot, with any Back on the left. Every paged list uses it, never its own buttons, and it shows nothing while there's one page. A list that grows in place keeps its "Show more" button instead.
+
+### Show more
+A list that grows in place gets one button at its end (`ShowMore`): "Show 12 more items" where the list knows how many are left, "Show more" where it doesn't, busy while the rows come. It shows nothing once the list is whole.
+
+### Segmented picker
+One of a few views, picked on joined buttons (`Segmented`): a map's floors (stacked, top floor first), region or layout. The one showing is in accent. Filters that narrow a list are a chip row; a picker with pictures on it (the vendor rail) is the screen's own.
+
+### Text field
+A typed line of text, a username, a password or a code (`TextField`): the same border, fill and focus edge as a number field, in the input size so iOS doesn't zoom, taller on touch. It never capitalizes, corrects or spell-checks. A code to copy is monospace and selects itself on a tap. The screen gives it a width; every text input uses it, never a bare `<input>`.
+
 ### Badge
 Two kinds. Count: a small pill in the new color with dark text (`--well`), no glow. Tag: a small rectangle, uppercase 9–10px: NEW in the new color, a lock tag (LV II) in muted on a dark fill.
 
 ### Modal
 A panel centered over a dark scrim: title as a section head, the body, actions in the foot with the main one on the right. Tapping the scrim or Escape cancels unless the modal confirms something destructive. A modal with topics takes a tab bar under its title (outside the scrolling body) and a fixed height, so changing tab doesn't make it jump.
+- **One way to be over the page.** `Overlay` is the scrim, the dialog and how it closes, under every modal, overlay and drawer: a tap on the scrim closes it, and Escape closes only the topmost one, before the page under it hears the key. Nothing builds its own scrim or Escape handler.
+- **A modal that only shows something** (an item's Details) has no foot and a close button in its head.
+- **A drawer** (the lobby's modes and party) is an overlay against one edge, full height, under a lighter scrim.
+- **A box with its own layout** (the Sell modal's picture beside its choices) keeps it, on `Overlay` directly.
 
 ### Empty and locked states
 Empty: one muted line in the panel body saying what will fill it. Locked: the thing shown dimmed and grayscale with a lock tag naming the requirement ("Opens at level 3"), never hidden. A locked list or panel puts its lock tag in the panel head and dims the list, so the tag never covers a row; a locked card carries its own.

@@ -65,10 +65,10 @@ body:has(#layout-bar) #menu {
   opacity: 0.45;
 }
 
+/* A page's notice (the kit's Notice), under its top bar. */
 .menu-notice {
   margin: 0 0 6px;
   max-width: 560px;
-  color: var(--accent);
 }
 
 .stash {
@@ -273,23 +273,6 @@ body:has(#layout-bar) #menu {
   flex: 1;
 }
 
-/* A message over the stash that goes by itself: quick equip's "Stash full". */
-.raid .stash-toast {
-  position: fixed;
-  z-index: 30;
-  left: 50%;
-  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 40px);
-  max-width: min(520px, calc(100% - 32px));
-  height: auto;
-  padding: 8px 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--cell-bg) 96%, transparent);
-  color: var(--text);
-  font-size: var(--fs-body);
-  transform: translateX(-50%);
-}
-
 /*
  * The stash's title bar, shorter than the other panels' (2026-11-09, the user's call); the
  * loadout's beside it the same, now its Pack Mags is in the bar below (UI-4).
@@ -336,10 +319,4 @@ body:has(#layout-bar) #menu {
 
 .inv-item.dimmed {
   opacity: 0.22;
-}
-
-/* Selling from the stash: a second tap confirms. */
-.inv-bar button.confirm {
-  background: var(--gain);
-  color: var(--accent-ink);
 }

@@ -18,7 +18,7 @@ import { createRoot } from 'react-dom/client';
 import { clock } from '../hud/raid-hud';
 import type { FightHit } from '../play/damage-log';
 import { ItemTile, tallied } from './item-tile';
-import { Button, Empty, IconButton, Modal, Money, TabBar, type Tab } from './kit';
+import { Button, Empty, IconButton, Modal, Money, ProgressBar, TabBar, type Tab } from './kit';
 
 /** Someone you killed, and the tick they died on. */
 export interface RaidKill {
@@ -206,9 +206,7 @@ function LevelLine({ xp }: { xp: NonNullable<RaidResult['xp']> }) {
       </span>
       {now.need !== null && (
         <>
-          <span className="level-bar" aria-hidden>
-            <span style={{ width: `${(100 * now.into) / now.need}%` }} />
-          </span>
+          <ProgressBar className="level-bar" value={now.into} max={now.need} />
           <span className="results-muted">
             {now.into.toLocaleString()} / {now.need.toLocaleString()} XP
           </span>

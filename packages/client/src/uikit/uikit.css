@@ -80,3 +80,8 @@
 #uikit > .raid.profile > .profile-layout {
   flex: 1 1 auto;
 }
+
+/* The kit's bars, given a width as a screen would. */
+.proof-bars .ui-bar {
+  width: 90px;
+}

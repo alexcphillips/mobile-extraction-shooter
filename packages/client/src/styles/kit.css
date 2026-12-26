@@ -78,6 +78,15 @@ button.ui-btn.main:not(:disabled):active {
   background: var(--accent-deep);
 }
 
+/* A confirm button's question (ConfirmButton): the second tap, in the gain color. */
+button.ui-btn.is-asking,
+button.ui-btn.is-asking:not(:disabled):hover,
+button.ui-btn.is-asking:not(:disabled):active {
+  border-color: var(--gain);
+  background: var(--gain);
+  color: var(--accent-ink);
+}
+
 /* Confirms something destructive. */
 button.ui-btn.danger {
   border-color: var(--danger);
@@ -714,6 +723,29 @@ button.ui-card {
   background: rgb(0 0 0 / 0.65);
 }
 
+/* A drawer (Overlay's side): against its edge, full height, under a lighter scrim. */
+.ui-scrim.is-left,
+.ui-scrim.is-right {
+  align-items: stretch;
+  padding: 0;
+  background: rgb(0 0 0 / 0.45);
+  animation: ui-scrim-fade 0.15s ease-out;
+}
+
+.ui-scrim.is-left {
+  justify-content: flex-start;
+}
+
+.ui-scrim.is-right {
+  justify-content: flex-end;
+}
+
+@keyframes ui-scrim-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .ui-modal {
   width: min(420px, 100%);
   max-height: 100%;
@@ -1067,6 +1099,181 @@ button.ui-card {
   .ui-menu-list button.ui-menu-item:not(:disabled):hover {
     background: var(--line);
   }
+}
+
+/* Pager (ui.md): Previous, the page it's on, Next, kept together at the end of their bar. */
+.ui-pager {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ui-pager .ui-pager-at {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/*
+ * Text and number fields (ui.md): 16px text or more, or iOS zooms in on focus. The page's
+ * user-select: none would stop the caret, so the field turns selection back on.
+ */
+input.ui-field {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-input);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+input.ui-field:focus {
+  border-color: var(--accent);
+}
+
+input.ui-field.is-number {
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+input.ui-field.is-mono {
+  font-family: ui-monospace, monospace;
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  input.ui-field {
+    height: 40px;
+  }
+}
+
+/* Segmented picker (ui.md): one of a few views on joined buttons; the screen places it. */
+.ui-seg {
+  display: flex;
+}
+
+.ui-seg.is-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+button.ui-seg-item {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ui-seg:not(.is-stack) button.ui-seg-item + button.ui-seg-item {
+  margin-left: -1px;
+}
+
+.ui-seg.is-stack button.ui-seg-item + button.ui-seg-item {
+  margin-top: -1px;
+}
+
+/* The one showing, raised over its neighbors' borders. */
+button.ui-seg-item.on {
+  position: relative;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Notice (ui.md): one line from the page; the screen sets its margin. */
+.ui-note {
+  margin: 0;
+}
+
+.ui-note-info {
+  color: var(--accent);
+}
+
+.ui-note-hint {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.ui-note-warn {
+  color: var(--danger);
+  font-size: var(--fs-meta);
+}
+
+/* Toast (ui.md): a message over the page, bottom center; a tap sends it away. */
+button.ui-toast {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 40px);
+  max-width: min(520px, calc(100% - 32px));
+  height: auto;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--cell-bg) 96%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  transform: translateX(-50%);
+  animation: ui-toast-rise 0.18s ease-out;
+}
+
+@keyframes ui-toast-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+
+/* Progress bar (ui.md): a sunk track filled from the left; the screen sets its width. */
+.ui-bar {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 6px;
+  overflow: hidden;
+  background: var(--well);
+}
+
+.ui-bar .ui-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+}
+
+.ui-bar-vendor .ui-bar-fill {
+  background: var(--vendor);
+}
+
+.ui-bar-gain .ui-bar-fill {
+  background: var(--gain);
+}
+
+.ui-bar-soft .ui-bar-fill {
+  background: var(--text-soft);
+}
+
+/* The share lost for good, at the right end. */
+.ui-bar .ui-bar-worn {
+  position: absolute;
+  inset: 0 0 0 auto;
+  background: var(--bg);
+  background-image: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 5px);
 }
 
 /* Quantity slider (ui.md): how many, with minus and plus at its ends. */

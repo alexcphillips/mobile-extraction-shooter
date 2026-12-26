@@ -1,5 +1,6 @@
 import type { HangarModuleDef, ItemDb, Profile } from '@mes/shared';
 import { useMemo, type ReactNode } from 'react';
+import { ProgressBar } from './kit';
 import { categoryShares, hangarNeeds, mapRates, ODDS_TEXT } from './map-loot';
 
 /*
@@ -50,9 +51,7 @@ export function DeployLoot({
       {shares.map((s) => (
         <div key={s.category} className="lobby-share">
           <span className="lobby-share-name">{s.category}</span>
-          <span className="lobby-share-bar">
-            <i style={{ width: `${Math.round((100 * s.share) / top)}%` }} />
-          </span>
+          <ProgressBar className="lobby-share-bar" value={s.share} max={top} tone="soft" />
           <span className="lobby-share-pct">{Math.round(100 * s.share)}%</span>
         </div>
       ))}

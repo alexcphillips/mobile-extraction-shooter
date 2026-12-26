@@ -155,11 +155,6 @@ body.inv-dragging .item-details.docked {
   background: var(--panel);
 }
 
-.item-details-actions button.confirm {
-  background: var(--gain);
-  color: var(--accent-ink);
-}
-
 .item-details-actions .inv-bar-info {
   align-self: center;
 }
@@ -839,33 +834,9 @@ body.inv-dragging .item-details.docked {
   grid-column: 2;
 }
 
-.idp-details {
-  display: flex;
-  flex-direction: column;
+/* A type's Details: the kit's Modal, wider for a stats table. */
+.ui-modal.idp-details {
   width: min(560px, 100%);
-  max-height: 100%;
-  border: 1px solid var(--line-strong);
-  background: var(--raised);
-}
-
-.idp-details .idp-attached-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 6px 6px 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.idp-details .idp-attached-head h3 {
-  margin: 0;
-  font-size: var(--fs-title);
-}
-
-.idp-details-body {
-  min-height: 0;
-  padding: 0 12px 12px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
 .idp-details .idp-stats {
@@ -1027,25 +998,10 @@ body.inv-dragging .item-details.docked {
 }
 
 :is(.item-details, .idp-chooser) .idp-dur-bar {
-  position: relative;
-  display: block;
   width: 120px;
-  height: 6px;
+  height: 8px;
+  box-sizing: border-box;
   border: 1px solid var(--line-strong);
-  background: var(--well);
-}
-
-:is(.item-details, .idp-chooser) .idp-dur-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--text-soft);
-}
-
-:is(.item-details, .idp-chooser) .idp-dur-worn {
-  position: absolute;
-  inset: 0 0 0 auto;
-  background: var(--bg);
-  background-image: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 5px);
 }
 
 :is(.item-details, .idp-chooser) .idp-dur.is-broken {

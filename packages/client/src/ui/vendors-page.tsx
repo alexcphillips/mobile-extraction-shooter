@@ -25,15 +25,17 @@ import { ROMAN } from './kit/parts';
 import {
   Button,
   ChipRow,
+  ConfirmButton,
   Empty,
   Icon,
   ItemCard,
   Modal,
   Money,
+  ProgressBar,
   TabBar,
   Tools,
-  TopBar,
   type PageBar,
+  Page,
 } from './kit';
 import { formatMoney } from './money';
 import { TraderQuests, vendorQuestCounts } from './quests-page';
@@ -125,16 +127,6 @@ export function VendorsPage({
     const t = setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(t);
   }, []);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      // About closes itself.
-      if (e.code !== 'Escape' || about) return;
-      if (open) setOpen(null);
-      else onBack();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onBack, open, about]);
   const profile = me.profile;
   const counts = (v: VendorDef) => vendorQuestCounts(quests, profile, v.id);
   // A vendor opens on its quests when one is ready to hand in, else on its shop.
@@ -149,9 +141,14 @@ export function VendorsPage({
     const ids = new Set(within.ids);
     const shown = vendors.filter((v) => known(v) && v.sells.some((o) => ids.has(o.item)));
     return (
-      <div className="raid stash vendors traders" role="dialog" aria-label="Vendors">
-        <TopBar title="Vendors" onBack={onBack} current="vendors" {...bar} />
-        {notice && <p className="menu-notice">{notice}</p>}
+      <Page
+        title="Vendors"
+        className="vendors traders"
+        onBack={onBack}
+        current="vendors"
+        bar={bar}
+        notice={notice}
+      >
         <div className="vendors-within">
           <h2>{within.label}</h2>
           <Button onClick={() => setWithin(null)}>All vendors</Button>
@@ -189,15 +186,20 @@ export function VendorsPage({
         ) : (
           <Empty>No vendor you know sells these.</Empty>
         )}
-      </div>
+      </Page>
     );
   }
 
   if (!vendor) {
     return (
-      <div className="raid stash vendors traders" role="dialog" aria-label="Vendors">
-        <TopBar title="Vendors" onBack={onBack} current="vendors" {...bar} />
-        {notice && <p className="menu-notice">{notice}</p>}
+      <Page
+        title="Vendors"
+        className="vendors traders"
+        onBack={onBack}
+        current="vendors"
+        bar={bar}
+        notice={notice}
+      >
         <ul className="trader-hub" aria-label="Vendors">
           {vendors.map((v, i) =>
             known(v) ? (
@@ -215,22 +217,23 @@ export function VendorsPage({
             ),
           )}
         </ul>
-      </div>
+      </Page>
     );
   }
 
   const level = vendorLevel(vendor, standingOf(profile, vendor.id));
   const standing = standingOf(profile, vendor.id);
   return (
-    <div className="raid stash vendors traders" role="dialog" aria-label={vendor.name}>
-      <TopBar
-        overline="Vendor"
-        title={vendor.name}
-        onBack={() => setOpen(null)}
-        current="vendors"
-        {...bar}
-      />
-      {notice && <p className="menu-notice">{notice}</p>}
+    <Page
+      overline="Vendor"
+      title={vendor.name}
+      className="vendors traders"
+      onBack={() => setOpen(null)}
+      current="vendors"
+      bar={bar}
+      notice={notice}
+      escape={!about}
+    >
       <div className="trader-layout" style={{ ['--vendor' as string]: colorOf2(vendor) }}>
         <nav className="trader-rail" aria-label="Vendors">
           {vendors.map((v) => {
@@ -335,7 +338,7 @@ export function VendorsPage({
           </div>
         </Modal>
       )}
-    </div>
+    </Page>
   );
 }
 
@@ -731,9 +734,7 @@ function Bar({
   return (
     <span className={`vendors-bar${f >= 1 ? ' met' : ''}`}>
       <span className="vendors-bar-label">{label}</span>
-      <span className="vendors-bar-track">
-        <span className="vendors-bar-fill" style={{ transform: `scaleX(${f})` }} />
-      </span>
+      <ProgressBar className="vendors-bar-track" value={f} tone={f >= 1 ? 'gain' : 'vendor'} />
       <span className="vendors-bar-text">{text}</span>
     </span>
   );
@@ -849,8 +850,6 @@ function OfferDetails({
   const offer = vendor.sells[index]!;
   const item = useMemo(() => newStashItem(items, offer), [items, offer]);
   const [times, setTimes] = useState(1);
-  const [confirming, setConfirming] = useState(false);
-  const [buying, setBuying] = useState(false);
   const money = profile.money;
   const each = buyPrice(items, offer, vendor);
   const barter = !!offer.barter;
@@ -863,17 +862,7 @@ function OfferDetails({
   const cost = barterCost(profile, offer, times);
   const short = barter ? cost.some((c) => c.have < c.need) : money < total;
   const need = good.level;
-  const set = (n: number): void => {
-    setConfirming(false);
-    setTimes(Math.max(1, Math.min(most, n)));
-  };
-  const buy = (): void => {
-    if (buying) return;
-    if (!confirming) return setConfirming(true);
-    setConfirming(false);
-    setBuying(true);
-    void onBuy(index, times).finally(() => setBuying(false));
-  };
+  const set = (n: number): void => setTimes(Math.max(1, Math.min(most, n)));
   // What a barter takes, have / need: shown locked too, so you know what to look for.
   const barterList = barter && (
     <span className="vendors-barter" aria-label="Barter for">
@@ -903,8 +892,6 @@ function OfferDetails({
         ]}
         on={String(index)}
         onPick={(id) => {
-          if (buying) return;
-          setConfirming(false);
           setTimes(1);
           setIndex(Number(id));
         }}
@@ -944,24 +931,17 @@ function OfferDetails({
                 Max
               </button>
             </span>
-            <button
-              className={`primary${confirming ? ' confirm' : ''}`}
-              disabled={buying || short}
-              onBlur={() => setConfirming(false)}
-              onClick={buy}
-            >
-              {barter
-                ? buying
-                  ? 'Trading…'
-                  : confirming
-                    ? 'Trade these items?'
-                    : 'Trade'
-                : buying
-                  ? 'Buying…'
-                  : confirming
-                    ? `Buy for ${formatMoney(total)}?`
-                    : `Buy · ${formatMoney(total)}`}
-            </button>
+            <ConfirmButton
+              kind="main"
+              label={barter ? 'Trade' : `Buy · ${formatMoney(total)}`}
+              confirm={
+                barter
+                  ? `Trade these items${times > 1 ? ` ×${times}` : ''}?`
+                  : `Buy for ${formatMoney(total)}?`
+              }
+              disabled={short}
+              onConfirm={() => onBuy(index, times)}
+            />
           </>
         )
       }

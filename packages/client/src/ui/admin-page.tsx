@@ -1,8 +1,8 @@
 import { createItem, stackSize, type ItemDb, type ItemDef } from '@mes/shared';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { readCheats, saveCheats, type Cheats } from '../admin-cheats';
 import type { GameMode } from './last-raid';
-import { TabBar, TopBar, type PageBar } from './kit';
+import { TabBar, type PageBar, Page } from './kit';
 import { itemPortrait } from '../render/item-portrait';
 import { colorOf } from './raid-screen';
 
@@ -138,13 +138,6 @@ export function AdminPage({
 }): ReactNode {
   const [shown, setShown] = useState(0);
   const [giving, setGiving] = useState<string | null>(null);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.code === 'Escape') onBack();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onBack]);
   const tabs = MODE_TABS[mode];
   const tab = tabs[shown] ?? tabs[0]!;
   const list = [...items.values()]
@@ -156,14 +149,12 @@ export function AdminPage({
     void onGive(def, count).finally(() => setGiving(null));
   };
   return (
-    <div className="raid stash vendors" role="dialog" aria-label="Admin">
-      <TopBar title="Admin" onBack={onBack} {...bar} />
+    <Page title="Admin" className="vendors" onBack={onBack} bar={bar} notice={notice}>
       <TabBar
         tabs={tabs.map((t, i) => ({ id: String(i), label: t.label }))}
         value={String(tabs.indexOf(tab))}
         onChange={(i) => setShown(Number(i))}
       />
-      {notice && <p className="menu-notice">{notice}</p>}
       {'page' in tab ? (
         <div className="vendors-body">
           <CheatsTab />
@@ -206,6 +197,6 @@ export function AdminPage({
           </p>
         </div>
       )}
-    </div>
+    </Page>
   );
 }

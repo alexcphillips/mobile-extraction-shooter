@@ -169,10 +169,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.quests-objectives li.done .vendors-bar-fill {
-  background: var(--gain);
-}
-
 .quests-foot {
   display: flex;
   flex-wrap: wrap;

@@ -2,7 +2,8 @@ import { LAYOUT_SLOTS, equippedLayout, type Settings } from '@mes/shared';
 import { useRef, useState, type ReactNode } from 'react';
 import { decodeLayout, encodeLayout } from '../hud/layout-code';
 import { settings } from '../settings';
-import { Button } from './kit';
+import { Button, TextField } from './kit';
+import { Choice } from './settings-choice';
 
 const isDefault = (s: Settings, slot: number): boolean => {
   const l = s.layouts[slot]!;
@@ -59,54 +60,35 @@ export function LayoutSettings(props: { s: Settings; onEdit: () => void }): Reac
 
   return (
     <>
-      <fieldset>
-        <legend>Button layout</legend>
-        <div className="choices">
-          {Array.from({ length: LAYOUT_SLOTS }, (_, i) => (
-            <label key={i} className={i === slot ? 'checked' : undefined}>
-              <input
-                type="radio"
-                name="layout-slot"
-                checked={i === slot}
-                onChange={() => equip(i)}
-              />
-              Layout {i + 1}
-            </label>
-          ))}
-        </div>
-        <p className="hint">
-          Each layout keeps its own button places, sizes and hidden buttons. The one picked is used
-          in raids.
-        </p>
-      </fieldset>
+      <Choice
+        label="Button layout"
+        value={String(slot)}
+        options={Array.from(
+          { length: LAYOUT_SLOTS },
+          (_, i) => [String(i), `Layout ${i + 1}`] as const,
+        )}
+        hint="Each layout keeps its own button places, sizes and hidden buttons. The one picked is used in raids."
+        onChange={(id) => equip(Number(id))}
+      />
       <div className="settings-buttons">
         <Button onClick={props.onEdit}>Edit layout {slot + 1}</Button>
       </div>
       <div className="layout-share">
         <label>
           <span>Share code</span>
-          <input
-            ref={codeField}
-            type="text"
-            readOnly
-            value={code}
-            onFocus={(e) => e.target.select()}
-          />
+          <TextField inputRef={codeField} readOnly mono selectOnFocus value={code} />
         </label>
         <Button onClick={copy}>Copy</Button>
       </div>
       <div className="layout-share">
         <label>
           <span>Paste a code</span>
-          <input
-            type="text"
+          <TextField
+            mono
             value={pasted}
             placeholder="MES1-…"
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            onChange={(e) => {
-              setPasted(e.target.value);
+            onChange={(text) => {
+              setPasted(text);
               setConfirming(false);
               setMessage(null);
             }}

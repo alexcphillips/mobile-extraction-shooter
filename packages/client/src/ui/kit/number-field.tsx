@@ -24,7 +24,7 @@ export function NumberField({
   const [typed, setTyped] = useState<string | null>(null);
   return (
     <input
-      className={className}
+      className={`ui-field is-number ${className ?? ''}`}
       type="text"
       inputMode="numeric"
       pattern="[0-9]*"

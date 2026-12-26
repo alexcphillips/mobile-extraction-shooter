@@ -11,7 +11,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { inputMode } from '../input/mode';
 import { KEY_ACTION_GROUPS, keyLabel } from '../input/key-labels';
 import { settings } from '../settings';
-import { Button } from './kit';
+import { Button, Notice } from './kit';
 import { LayoutSettings } from './layout-settings';
 
 /**
@@ -137,16 +137,20 @@ function KeyBindings({ s }: { s: Settings }): ReactNode {
   return (
     <>
       <section className="settings-section">
-        <p className="hint">
+        <Notice kind="hint" className="hint">
           Click a slot, then press a key or mouse button. Esc cancels; Backspace clears the slot. A
           key on another action moves here.
-        </p>
-        {note && <p className="hint">{note}</p>}
+        </Notice>
+        {note && (
+          <Notice kind="hint" className="hint">
+            {note}
+          </Notice>
+        )}
         {ctrlBound && (
-          <p className="hint bad">
+          <Notice kind="warn" className="hint">
             Ctrl+W (Cmd+W on a Mac) closes the browser tab, and the game can't block it. In a raid
             the browser asks before leaving, so say Stay.
-          </p>
+          </Notice>
         )}
         <div className="settings-buttons">
           <Button

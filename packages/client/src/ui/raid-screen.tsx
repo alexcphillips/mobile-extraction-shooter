@@ -71,6 +71,8 @@ import { itemPortrait, ownPortrait } from '../render/item-portrait';
 import { refKey, type InventoryController, type OpenBag } from './inventory-controller';
 import { ItemDetails, type ArmorActions, type GunActions } from './item-details';
 import { RepairChooser } from './item-details/pieces/repair-chooser';
+import { Button } from './kit/button';
+import { ConfirmButton } from './kit/confirm-button';
 import { InventoryTile } from './kit/item-tile';
 import { MapTab } from './map-tab';
 import { formatMoney } from './money';
@@ -893,42 +895,6 @@ function RepairPick({ inv }: { inv: InventoryController }): ReactNode {
   );
 }
 
-/** A button that asks for a second tap, then runs an action that resolves when done. */
-function ConfirmButton({
-  label,
-  confirm,
-  busyLabel,
-  disabled,
-  onConfirm,
-}: {
-  label: string;
-  confirm: string;
-  busyLabel: string;
-  disabled?: boolean;
-  onConfirm: () => Promise<void>;
-}): ReactNode {
-  const [confirming, setConfirming] = useState(false);
-  const [busy, setBusy] = useState(false);
-  return (
-    <button
-      className={confirming ? 'confirm' : ''}
-      disabled={busy || disabled}
-      onBlur={() => setConfirming(false)}
-      onClick={() => {
-        if (!confirming) {
-          setConfirming(true);
-          return;
-        }
-        setConfirming(false);
-        setBusy(true);
-        void onConfirm().finally(() => setBusy(false));
-      }}
-    >
-      {busy ? busyLabel : confirming ? confirm : label}
-    </button>
-  );
-}
-
 /**
  * Picking several items to sell at once (session 13b): taps pick and unpick, and Sell
  * sells them all, or none if one can't be (a backpack must go with everything in it).
@@ -947,11 +913,11 @@ function SellBar({ inv }: { inv: InventoryController }): ReactNode {
         {n ? 'Tap one again to take it off' : 'Not the knife; a backpack goes with what is in it'}
       </span>
       <span className="raid-spacer" />
-      <button onClick={() => inv.stopSelling()}>Cancel</button>
+      <Button onClick={() => inv.stopSelling()}>Cancel</Button>
       <ConfirmButton
+        kind="main"
         label={n ? `Sell ${n}` : 'Sell'}
         confirm={`Sell ${n} for ${total}?`}
-        busyLabel="Selling…"
         disabled={!n}
         onConfirm={() => sell!([...inv.selling!])}
       />

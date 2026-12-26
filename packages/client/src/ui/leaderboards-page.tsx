@@ -8,17 +8,7 @@ import type {
   MyRanksResponse,
 } from '@mes/shared';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  Button,
-  ChipRow,
-  Empty,
-  ListRow,
-  Money,
-  Panel,
-  RowOpen,
-  TopBar,
-  type PageBar,
-} from './kit';
+import { Button, ChipRow, Empty, ListRow, Money, Panel, RowOpen, type PageBar, Page } from './kit';
 
 /*
  * The leaderboards page (features/leaderboards.md). Two panels: the
@@ -193,8 +183,7 @@ export function LeaderboardsPage({
   }
 
   return (
-    <div className="raid stash boards" role="dialog" aria-label="Rankings">
-      <TopBar title="Rankings" onBack={onBack} {...bar} />
+    <Page title="Rankings" className="boards" onBack={onBack} bar={bar}>
       <div className="boards-layout">
         <Panel title="Boards" className="boards-list">
           <ul>
@@ -255,6 +244,6 @@ export function LeaderboardsPage({
           )}
         </Panel>
       </div>
-    </div>
+    </Page>
   );
 }

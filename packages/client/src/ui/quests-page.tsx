@@ -17,7 +17,7 @@ import {
 } from '@mes/shared';
 import { useState, type ReactNode } from 'react';
 import { ItemTile } from './item-tile';
-import { Button, ChipRow, Empty, Icon, Money, Tag } from './kit';
+import { Button, ChipRow, ConfirmButton, Empty, Icon, Money, ProgressBar, Tag } from './kit';
 import { formatMoney } from './money';
 
 /*
@@ -162,14 +162,12 @@ export function TraderQuests({
   const [show, setShow] = useState<Show>(() =>
     all.some((x) => SHOWN.open(x.status)) ? 'open' : 'all',
   );
-  // Handing over asks for a second tap on the same objective: `${quest}/${objective}`.
-  const [confirming, setConfirming] = useState<string | null>(null);
+  // One action at a time: `${quest}/${objective}` of the one running.
   const [busy, setBusy] = useState<string | null>(null);
-  const run = (key: string, fn: () => Promise<void>): void => {
-    if (busy) return;
-    setConfirming(null);
+  const run = (key: string, fn: () => Promise<void>): Promise<void> => {
+    if (busy) return Promise.resolve();
     setBusy(key);
-    void fn().finally(() => setBusy(null));
+    return fn().finally(() => setBusy(null));
   };
   const list = all.filter((x) => SHOWN[show](x.status));
   if (!all.length) return <Empty>{vendor.name} has no work for you yet.</Empty>;
@@ -245,7 +243,6 @@ export function TraderQuests({
                         got < goal &&
                         stepOpen(p, q, o);
                       const later = status === 'active' && got < goal && !stepOpen(p, q, o);
-                      const asking = confirming === key;
                       return [
                         o.type === 'extract' && o.find && (
                           <li key={`${o.id}/find`} className={got >= goal ? 'done' : ''}>
@@ -259,12 +256,12 @@ export function TraderQuests({
                             {objectiveText(items, o)}
                             {status !== 'available' && (
                               <span className="quests-progress">
-                                <span className="vendors-bar-track">
-                                  <span
-                                    className="vendors-bar-fill"
-                                    style={{ transform: `scaleX(${goal ? got / goal : 1})` }}
-                                  />
-                                </span>
+                                <ProgressBar
+                                  className="vendors-bar-track"
+                                  value={got}
+                                  max={goal}
+                                  tone={got >= goal ? 'gain' : 'vendor'}
+                                />
                                 {got} / {goal}
                                 {giving && o.type === 'handOver' && (
                                   <span className="quests-have">
@@ -290,25 +287,24 @@ export function TraderQuests({
                             )}
                           </span>
                           {giving && give > 0 && (
-                            <Button
-                              busy={busy === key}
+                            <ConfirmButton
                               disabled={busy !== null}
-                              onClick={() =>
-                                asking ? run(key, () => onHandOver(q, o.id)) : setConfirming(key)
+                              label={
+                                o.type === 'pay'
+                                  ? 'Pay'
+                                  : o.type === 'build'
+                                    ? 'Hand over'
+                                    : `Hand over ${give}`
                               }
-                            >
-                              {o.type === 'pay'
-                                ? asking
+                              confirm={
+                                o.type === 'pay'
                                   ? `Pay ${formatMoney(o.amount)}?`
-                                  : 'Pay'
-                                : o.type === 'build'
-                                  ? asking
+                                  : o.type === 'build'
                                     ? 'Hand over the gun?'
-                                    : 'Hand over'
-                                  : asking
-                                    ? `Hand over ${give}?`
-                                    : `Hand over ${give}`}
-                            </Button>
+                                    : `Hand over ${give}?`
+                              }
+                              onConfirm={() => run(key, () => onHandOver(q, o.id))}
+                            />
                           )}
                         </li>,
                       ];

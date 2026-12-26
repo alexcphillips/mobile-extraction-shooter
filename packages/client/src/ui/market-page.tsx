@@ -49,12 +49,15 @@ import {
   RowOpen,
   Money,
   NumberField,
+  Pager,
   Panel,
   TabBar,
   Tag,
   Tools,
-  TopBar,
   type PageBar,
+  Notice,
+  ShowMore,
+  Page,
 } from './kit';
 import { ListingForm } from './listing-form';
 import { formatMoney } from './money';
@@ -212,14 +215,6 @@ export function MarketPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me.version, refresh]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.code === 'Escape') onBack();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onBack]);
-
   const open = mine?.listings.filter((l) => l.status === 'open').length ?? 0;
   // Wanted opened on its item picker, to place a buy order (My listings' button).
   const [picking, setPicking] = useState(false);
@@ -236,8 +231,14 @@ export function MarketPage({
     setRefresh((n) => n + 1);
   };
   return (
-    <div className="raid stash vendors market" role="dialog" aria-label="Market">
-      <TopBar title="Market" onBack={onBack} current="market" {...bar} />
+    <Page
+      title="Market"
+      className="vendors market"
+      onBack={onBack}
+      current="market"
+      bar={bar}
+      notice={error ?? notice}
+    >
       <TabBar
         tabs={[
           { id: 'browse', label: 'Browse' },
@@ -248,8 +249,6 @@ export function MarketPage({
         value={tab}
         onChange={(t) => setTab(t as Tab)}
       />
-      {notice && <p className="menu-notice">{notice}</p>}
-      {error && <p className="menu-notice">{error}</p>}
       <section className="market-main">
         {tab === 'browse' && (
           <Browse
@@ -308,7 +307,7 @@ export function MarketPage({
           />
         )}
       </section>
-    </div>
+    </Page>
   );
 }
 
@@ -539,10 +538,12 @@ function Browse({
               {!locked && !cantOrder(items, only) && (
                 <Button onClick={() => setOrdering(true)}>Create buy order</Button>
               )}
-              {result && result.listings.length < result.total && (
-                <Button onClick={() => setPages(pages + 1)}>
-                  Show {plural(result.total - result.listings.length, 'more offer')}
-                </Button>
+              {result && (
+                <ShowMore
+                  left={result.total - result.listings.length}
+                  unit="offer"
+                  onClick={() => setPages(pages + 1)}
+                />
               )}
             </>
           }
@@ -588,10 +589,11 @@ function Browse({
           foot={
             within || (groups && groups.groups.length < groups.total) ? (
               <>
-                {groups && groups.groups.length < groups.total && (
-                  <Button onClick={() => setPages(pages + 1)}>
-                    Show {plural(groups.total - groups.groups.length, 'more item')}
-                  </Button>
+                {groups && (
+                  <ShowMore
+                    left={groups.total - groups.groups.length}
+                    onClick={() => setPages(pages + 1)}
+                  />
                 )}
                 {within && (
                   <Button
@@ -1241,6 +1243,9 @@ function fillable(items: ItemDb, profile: Profile): Map<string, number> {
 /** How many items a search adds to Wanted that nobody has an order for yet. */
 const UNWANTED = 24;
 
+/** The space kept between the sticky toolbar and the picker's panel when a page turns, px. */
+const PICK_GAP = 8;
+
 /**
  * The buy orders (market.md → Buy orders): one tile per item with its best bid and how
  * many are wanted. It opens on what the player holds that buyers want; Everything shows
@@ -1357,10 +1362,16 @@ function Wanted({
   }, [items, picking, typed, category]);
   const pickPages = Math.ceil(pickable.length / MARKET.itemsPageSize);
   const pickAt = Math.min(pickPage, Math.max(0, pickPages - 1));
-  /** Turns the picker to a page, back at its top. */
+  /** Turns the picker to a page, back at its top: the panel's head just under the sticky toolbar. */
   const flip = (page: number): void => {
     setPickPage(page);
-    pickTop.current?.scrollIntoView({ block: 'start' });
+    const top = pickTop.current;
+    const scroller = top?.parentElement;
+    if (!top || !scroller) return;
+    const tools = scroller.querySelector('.ui-tools');
+    const under = (tools ?? scroller).getBoundingClientRect();
+    const edge = tools ? under.bottom + PICK_GAP : under.top;
+    scroller.scrollTop += top.getBoundingClientRect().top - edge;
   };
 
   return (
@@ -1445,20 +1456,10 @@ function Wanted({
             }
             foot={
               <>
-                <Button onClick={() => setPicking(false)}>Back</Button>
-                {pickPages > 1 && (
-                  <>
-                    <Button disabled={pickAt === 0} onClick={() => flip(pickAt - 1)}>
-                      Previous
-                    </Button>
-                    <span className="market-note">
-                      Page {pickAt + 1} of {pickPages}
-                    </span>
-                    <Button disabled={pickAt >= pickPages - 1} onClick={() => flip(pickAt + 1)}>
-                      Next
-                    </Button>
-                  </>
-                )}
+                <span className="market-foot-start">
+                  <Button onClick={() => setPicking(false)}>Back</Button>
+                </span>
+                <Pager page={pickAt} pages={pickPages} onChange={flip} />
               </>
             }
           >
@@ -1510,9 +1511,10 @@ function Wanted({
           }
           foot={
             groups && groups.groups.length < groups.total ? (
-              <Button onClick={() => setPages(pages + 1)}>
-                Show {plural(groups.total - groups.groups.length, 'more item')}
-              </Button>
+              <ShowMore
+                left={groups.total - groups.groups.length}
+                onClick={() => setPages(pages + 1)}
+              />
             ) : undefined
           }
         >
@@ -1876,7 +1878,7 @@ function OrderForm({
           </dd>
         </div>
       </dl>
-      {warn && <p className="listing-warn">{warn}</p>}
+      {warn && <Notice kind="warn">{warn}</Notice>}
       <p className="market-line">
         Runs {MARKET.durationMs / 86_400_000} days. What sellers fill waits for you to collect and
         isn't found in raid.

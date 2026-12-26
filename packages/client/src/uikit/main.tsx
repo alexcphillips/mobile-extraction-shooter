@@ -6,6 +6,7 @@ import { itemPortrait } from '../render/item-portrait';
 import {
   Button,
   ChipRow,
+  ConfirmButton,
   CountBadge,
   Empty,
   IconButton,
@@ -17,10 +18,17 @@ import {
   MenuItem,
   Modal,
   Money,
+  Notice,
   NumberField,
+  Pager,
   Panel,
+  ProgressBar,
+  Segmented,
+  ShowMore,
   RowOpen,
   TabBar,
+  TextField,
+  Toast,
   Tag,
   Tools,
   TopBar,
@@ -84,6 +92,10 @@ function Proof(): ReactNode {
   const [opened, setOpened] = useState(false);
   const [busy, setBusy] = useState(false);
   const [price, setPrice] = useState(125);
+  const [page, setPage] = useState(0);
+  const [toast, setToast] = useState(false);
+  const [seg, setSeg] = useState('region');
+  const [name, setName] = useState('');
   const [modal, setModal] = useState<null | 'plain' | 'destructive'>(
     new URLSearchParams(location.search).has('modal') ? 'plain' : null,
   );
@@ -193,6 +205,50 @@ function Proof(): ReactNode {
             </label>
             <span className="proof-number-value">{price}</span>
           </div>
+          <div className="proof-line">
+            <TextField
+              value={name}
+              onChange={setName}
+              placeholder="Their username"
+              label="Username"
+            />
+            <TextField value="MES1-4F2A" readOnly mono selectOnFocus label="Share code" />
+          </div>
+          <div className="proof-line">
+            <Pager page={page} pages={9} onChange={setPage} />
+          </div>
+          <div className="proof-line">
+            <ConfirmButton label="Sell 3" confirm="Sell 3 for $1,200?" onConfirm={() => {}} />
+            <ConfirmButton
+              kind="main"
+              label="Buy · $7,500"
+              confirm="Buy for $7,500?"
+              onConfirm={() => new Promise<void>((done) => setTimeout(done, 1200))}
+            />
+            <Button onClick={() => setToast(true)}>Show toast</Button>
+          </div>
+          <div className="proof-line">
+            <Segmented
+              label="View"
+              value={seg}
+              onChange={setSeg}
+              options={[
+                { id: 'region', label: 'Region' },
+                { id: 'layout', label: 'Layout' },
+              ]}
+            />
+            <ShowMore left={12} onClick={() => {}} />
+          </div>
+          <div className="proof-line proof-bars">
+            <ProgressBar value={0.4} />
+            <ProgressBar value={0.6} tone="vendor" />
+            <ProgressBar value={1} tone="gain" />
+            <ProgressBar value={0.5} tone="soft" worn={0.2} />
+          </div>
+          <Notice>Bought: it's in your stash.</Notice>
+          <Notice kind="hint">Taken from your stash, never your worn gear.</Notice>
+          <Notice kind="warn">Bid at least $120 each: a vendor pays that.</Notice>
+          {toast && <Toast onDismiss={() => setToast(false)}>Stash full</Toast>}
           <div className="proof-line">
             <Tag kind="new">New</Tag>
             <Tag kind="lock">LV II</Tag>

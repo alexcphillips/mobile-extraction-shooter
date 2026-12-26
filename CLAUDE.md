@@ -1,6 +1,13 @@
 # mobile-extraction-shooter
 
-A small Tarkov-style PvE extraction shooter that runs as a mobile web game (Add to Home Screen on iOS), with low-poly flat-color art like Unturned. It's a long-term project, not a throwaway experiment.
+A Tarkov-inspired extraction shooter that runs as a mobile web game (Add to Home Screen on iOS), with low-poly flat-color art like Unturned: PvP raids with AI fill. Its focuses are risk against reward, tactical PvP, progression and a player economy. It's a long-term project, not a throwaway experiment.
+
+## What the game is
+Weigh a feature or a tuning change against these before building it:
+- **Mobile first.** Designed for a phone held sideways and touch controls; a PC is the second layout.
+- **Tactics are what pay.** The raid rewards decisions (where to go, when to fight, when to leave), not carrying out the most loot or sprinting around carelessly. A mechanic that pays for loot volume alone, or lets careless movement go unpunished, works against the game.
+- **Raids need a reason.** Every raid offers objectives that matter and reasons to explore the map, not only a run to the nearest loot and out.
+- **Stylized low poly**, flat colors, in the house style ([docs/props.md](docs/props.md)).
 
 ## Read before working
 Read only what the task needs. **Code and `content/` are the source of truth;** docs hold only purpose, rules and the reasons for decisions. Start at [docs/README.md](docs/README.md), which sets what gets written, lists the feature docs, and explains the `docs-archive` tag where the old docs live.
@@ -29,6 +36,8 @@ Read only what the task needs. **Code and `content/` are the source of truth;** 
 - **Shared code is deployed to both Workers** (`npm run deploy:all`): the raid server turns away a client built from other `packages/shared` code (C30), and the deploy check refuses a client build that doesn't match the raid server last deployed.
 - **Game content is data.** Maps, items, prefabs, loot tables, quests and vendors are JSON in `content/`, validated by schemas, with a format version number and migrations. Saved profiles migrate too: prod is no longer wiped (the user's call, 2026-12-14), so a change that would break a saved profile ships with its migration and a test.
 - **Saved state names what it holds** (the user's call, 2026-12-18). Profiles, raid checkpoints, market listings and Mail never leave a field out to mean "whatever the content says" (a gun's round, a default part): store the value, even if it repeats the content. A missing field means "none". Otherwise changing a content value changes what every saved copy means, and needs a migration and stopgap fixes wherever saved data lives (as removing guns' own round did).
+- **This codebase's patterns are the authority, not the typical three.js game.** Before adding to a system, find how it's already done here and follow it: the sim at a fixed tick in `packages/shared` with rendering apart, static geometry merged by chunk, content as JSON, UI from the kit. Don't bring in a common three.js or React pattern where the project has its own.
+- **UI is built from shared components, never inline one-offs** (the user's call, 2026-12-26). Before adding a control or layout to a screen, look for it in `packages/client/src/ui/kit/` and [docs/ui.md](docs/ui.md) (Shared pieces) and use what's there. If nothing fits and the pattern could appear on a second screen (a pager, a stepper, a toolbar), make it a kit component: its CSS in `styles/kit.css`, a section in docs/ui.md, a spot on `/uikit.html`. When you find an inline copy of something the kit has, move it onto the kit piece. Copies drift apart over time.
 - **Phone performance is a requirement.** Keep draw calls low (merge static geometry by chunk), and don't allocate per frame in hot loops. The user tests on a real iPhone; don't suggest or remind about it.
 - `/Users/acp/code/node/geo-game` is an unrelated project. Don't copy from it or use it as a reference.
 - **The live maps are Port, the tutorial and Calder** (Calder being built; the user's call, 2026-12-09). **Port is frozen** (the user's call, 2026-12-18): no edits, and closed since 2026-12-23 (switched off on the admin board, skipped by the light bake unless named) until the next port map ships ([docs/features/maps/port-lessons.md](docs/features/maps/port-lessons.md)). Silver Creek, the test maps and the archived maps (Northpoint, d2, District) were deleted; don't cite or measure against them, or bring one back from git history, unless the user asks.

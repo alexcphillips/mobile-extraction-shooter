@@ -105,7 +105,7 @@ import { MarketPage, type MarketStart } from './market-page';
 import { DeployLoot } from './deploy-loot';
 import { HangarPage } from './hangar-page';
 import { MailPage } from './mail-page';
-import { Menu as DropMenu, MenuItem, TopBar, type PageBar, type QuickLink } from './kit';
+import { Menu as DropMenu, MenuItem, type PageBar, type QuickLink, Toast, Page } from './kit';
 import { hangarLine } from './hangar-text';
 
 /** A raid the menu can start. */
@@ -1123,11 +1123,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           </button>
         </div>
       </div>
-      {notice && (
-        <button className="lobby-toast" onClick={() => setNotice(null)}>
-          {notice}
-        </button>
-      )}
+      {notice && <Toast onDismiss={() => setNotice(null)}>{notice}</Toast>}
       {deploy}
       {sheet === 'modes' && (
         <Drawer side="left" title="Game mode" onClose={() => setSheet(null)}>
@@ -1336,13 +1332,6 @@ function StashPage({
     };
   };
   report();
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.code === 'Escape') close();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
   const show = (p: number): void => {
     inv.setTarget(stashOwner(p));
   };
@@ -1482,26 +1471,23 @@ function StashPage({
     tabs,
   };
   return (
-    <div className="raid stash" role="dialog" aria-label="Stash">
+    <Page
+      title="Stash"
+      onBack={close}
+      current="stash"
+      bar={{
+        ...bar,
+        money: stash.profile.money,
+        onLink: (to) => leave(() => bar.onLink(to)),
+      }}
+      notice={sortNote ?? notice}
+    >
       {/* The raid button is on the menu; selling and sorting in the bar along the stash's bottom. */}
-      <TopBar
-        title="Stash"
-        onBack={close}
-        current="stash"
-        {...bar}
-        money={stash.profile.money}
-        onLink={(to) => leave(() => bar.onLink(to))}
-      />
-      {(sortNote ?? notice) && <p className="menu-notice">{sortNote ?? notice}</p>}
       <StashSearchContext.Provider value={search}>
         <Inventory inv={inv} version={version} />
       </StashSearchContext.Provider>
-      {toast && (
-        <button className="stash-toast" role="status" onClick={() => setToast(null)}>
-          {toast}
-        </button>
-      )}
-    </div>
+      {toast && <Toast onDismiss={() => setToast(null)}>{toast}</Toast>}
+    </Page>
   );
 }
 

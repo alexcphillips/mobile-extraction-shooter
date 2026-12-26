@@ -1,5 +1,5 @@
 import { keyBindings, type Settings } from '@mes/shared';
-import { useId, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { signOut, username } from '../account';
 import { firstPad } from '../input/gamepad';
 import { diagnose, snapshot } from '../input/pad-diagnostics';
@@ -8,8 +8,9 @@ import { inputMode } from '../input/mode';
 import { PAD_GLYPHS, padLayout } from '../input/pad-labels';
 import { keysText } from '../input/key-labels';
 import { ControlsTab } from './controls-panel';
-import { Button, Modal, TabBar, type Tab } from './kit';
+import { Button, Modal, TabBar, type Tab, Notice } from './kit';
 import { settings } from '../settings';
+import { Choice } from './settings-choice';
 
 /** Signing out reloads the page, which then asks to sign in. */
 function signOutAndReload(): void {
@@ -251,7 +252,11 @@ export function SettingsPanel({
             hint="Controller only: while a controller is connected, the keyboard and mouse never switch the game away from it."
             onChange={(v) => set('inputPreference', v)}
           />
-          {padStatus.status !== 'ok' && <p className="hint">{padStatus.detail}</p>}
+          {padStatus.status !== 'ok' && (
+            <Notice kind="hint" className="hint">
+              {padStatus.detail}
+            </Notice>
+          )}
           {pad && <Toggle label="Rumble" value={s.rumble} onChange={(v) => set('rumble', v)} />}
           <div className="settings-buttons">
             {pad && (
@@ -303,7 +308,9 @@ export function SettingsPanel({
               <Button onClick={signOutAndReload}>Sign out</Button>
             </div>
           ) : (
-            <p className="hint">Not signed in: the server can't be reached.</p>
+            <Notice kind="hint" className="hint">
+              Not signed in: the server can't be reached.
+            </Notice>
           )}
           {onReplayTutorial && (
             <div className="settings-row">
@@ -356,35 +363,6 @@ export function PadKey({ name }: { name: string }): ReactNode {
     <kbd className={face ? 'pad' : undefined} data-glyph={face ? name : undefined}>
       {name}
     </kbd>
-  );
-}
-
-function Choice<T extends string>(props: {
-  label: string;
-  value: T;
-  options: readonly (readonly [T, string])[];
-  hint?: string;
-  onChange: (value: T) => void;
-}): ReactNode {
-  const name = useId();
-  return (
-    <fieldset>
-      <legend>{props.label}</legend>
-      <div className="choices">
-        {props.options.map(([value, text]) => (
-          <label key={value} className={value === props.value ? 'checked' : undefined}>
-            <input
-              type="radio"
-              name={name}
-              checked={value === props.value}
-              onChange={() => props.onChange(value)}
-            />
-            {text}
-          </label>
-        ))}
-      </div>
-      {props.hint && <p className="hint">{props.hint}</p>}
-    </fieldset>
   );
 }
 

@@ -1,5 +1,6 @@
 import { levelProgress } from '@mes/shared';
 import type { ReactNode } from 'react';
+import { ProgressBar } from './kit';
 
 /**
  * The PMC level (2026-11-11) for the lobby's top bar: the number in a badge, and a thin
@@ -14,9 +15,7 @@ export function LevelBadge({ xp }: { xp: number }): ReactNode {
   return (
     <span className="level-badge" title={title} aria-label={title}>
       <b>{level}</b>
-      <span className="level-bar" aria-hidden>
-        <span style={{ width: need === null ? '100%' : `${(100 * into) / need}%` }} />
-      </span>
+      <ProgressBar className="level-bar" value={need === null ? 1 : into} max={need ?? 1} />
     </span>
   );
 }

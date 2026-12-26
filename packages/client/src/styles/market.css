@@ -8,7 +8,14 @@
   flex-direction: column;
   min-height: 0;
   overflow-y: auto;
-  padding: 0 10px 10px;
+  padding: 0 10px;
+}
+
+/* The bottom gap is an element, not padding: a pinned panel foot sits on the screen's edge. */
+.market-main::after {
+  flex: none;
+  height: 10px;
+  content: '';
 }
 
 .market-sub {
@@ -31,6 +38,22 @@
 .market-panel .ui-panel-body {
   padding: 0;
   overflow: visible;
+}
+
+/*
+ * The foot stays at the bottom of the screen while its panel scrolls under it: Back and the
+ * panel's main action are always in reach, however long the list or short the phone.
+ */
+.market-panel .ui-panel-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+
+/* Back at the foot's left, apart from the actions grouped on its right. */
+.market-foot-start {
+  margin-right: auto;
 }
 
 .market-list {
@@ -111,27 +134,10 @@
   gap: 4px;
 }
 
+/* A price or a count (the kit's NumberField), at its width here. */
 .market-count input,
 .listing-price {
   width: 72px;
-  height: 32px;
-  box-sizing: border-box;
-  padding: 0 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  outline: none;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: var(--fs-input);
-  font-variant-numeric: tabular-nums;
-  user-select: text;
-  -webkit-user-select: text;
-}
-
-.market-count input:focus,
-.listing-price:focus {
-  border-color: var(--accent);
 }
 
 .raid .market-count button {
@@ -247,12 +253,6 @@
 
 .listing-loss {
   color: var(--danger);
-}
-
-.listing-warn {
-  margin: 0;
-  color: var(--danger);
-  font-size: var(--fs-meta);
 }
 
 /* One short muted line for the rules a player needs, under the list. */

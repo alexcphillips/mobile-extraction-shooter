@@ -7,7 +7,7 @@ import {
   type RecordStats,
 } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Button, Empty, ListRow, Money, Panel, TopBar, type PageBar } from './kit';
+import { Empty, ListRow, Money, Panel, ShowMore, type PageBar, Page } from './kit';
 
 /*
  * The profile page (features/profile-page.md), opened from your name and level on the main
@@ -200,8 +200,7 @@ export function ProfilePage({
   );
 
   return (
-    <div className="raid stash profile" role="dialog" aria-label="Profile">
-      <TopBar title="Profile" onBack={onBack} {...bar} />
+    <Page title="Profile" className="profile" onBack={onBack} bar={bar}>
       <div className="profile-layout">
         <Panel title="Stats" className="profile-stats">
           {stats ? <Stats s={stats} /> : loading}
@@ -235,15 +234,13 @@ export function ProfilePage({
               {/* At the end of the list, not in a foot: a phone keeps the height for rows. */}
               {next !== undefined && (
                 <li className="profile-more">
-                  <Button busy={busy} onClick={more}>
-                    Show more
-                  </Button>
+                  <ShowMore busy={busy} onClick={more} />
                 </li>
               )}
             </ol>
           )}
         </Panel>
       </div>
-    </div>
+    </Page>
   );
 }

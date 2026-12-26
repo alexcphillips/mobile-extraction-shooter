@@ -228,20 +228,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The level's bar is the kit's (ProgressBar), thin under the badge. */
 .level-bar {
-  display: block;
   width: 100%;
   min-width: 30px;
   height: 3px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: rgb(255 255 255 / 15%);
-}
-
-.level-bar > span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
 }
 
 .results-level {
@@ -667,31 +658,7 @@
   }
 }
 
-.lobby .lobby-toast {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 40px);
-  max-width: min(520px, calc(100% - 32px));
-  padding: 8px 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--cell-bg) 96%, transparent);
-  color: var(--text);
-  font-size: var(--fs-body);
-  transform: translateX(-50%);
-  animation: lobby-rise 0.18s ease-out;
-}
-
 /* Drawers: the modes from the left, the party from the right. */
-.lobby-drawer-wrap {
-  position: absolute;
-  z-index: 10;
-  inset: 0;
-  background: rgb(0 0 0 / 0.45);
-  animation: lobby-fade 0.15s ease-out;
-}
-
 .lobby-drawer {
   position: absolute;
   top: 0;

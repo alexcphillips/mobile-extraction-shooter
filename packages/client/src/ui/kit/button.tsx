@@ -15,6 +15,8 @@ export function Button({
   children,
   title,
   submit = false,
+  asking = false,
+  onBlur,
 }: {
   kind?: 'secondary' | 'main' | 'danger';
   busy?: boolean;
@@ -24,11 +26,15 @@ export function Button({
   title?: string | undefined;
   /** Submits its form (a field's Add), rather than a plain button. */
   submit?: boolean;
+  /** Showing its question, in the gain color: ConfirmButton's second tap. */
+  asking?: boolean;
+  onBlur?: () => void;
 }): ReactNode {
   return (
     <button
       type={submit ? 'submit' : 'button'}
-      className={`ui-btn ${kind}${busy ? ' is-busy' : ''}`}
+      className={`ui-btn ${kind}${busy ? ' is-busy' : ''}${asking ? ' is-asking' : ''}`}
+      onBlur={onBlur}
       disabled={disabled || busy}
       aria-busy={busy || undefined}
       onClick={onClick}

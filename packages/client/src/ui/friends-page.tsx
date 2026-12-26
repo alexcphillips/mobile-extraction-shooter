@@ -5,11 +5,11 @@ import {
   type Party,
   type PartyResponse,
 } from '@mes/shared';
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useState, type FormEvent, type ReactNode } from 'react';
 import { AccountError } from '../account';
 import { acceptFriend, askFriend, declineFriend, inviteFriend, unfriend } from '../social';
 import { Avatar, friendLine, useFriends, watchFriendUrl } from './friends';
-import { Button, Empty, ListRow, Panel, RowOpen, TopBar, type PageBar } from './kit';
+import { Button, Empty, ListRow, Panel, RowOpen, type PageBar, TextField, Page } from './kit';
 
 /*
  * The friends page between raids (docs/coop.md, C1–C2): your friends with what they're
@@ -63,14 +63,6 @@ export function FriendsPage({
     [setData],
   );
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.code === 'Escape' && !(e.target instanceof HTMLInputElement)) onBack();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onBack]);
-
   const add = (e: FormEvent): void => {
     e.preventDefault();
     const username = name.trim();
@@ -107,23 +99,17 @@ export function FriendsPage({
   const full = (party?.members.length ?? 1) >= SOCIAL.maxParty;
 
   return (
-    <div className="raid stash friends" role="dialog" aria-label="Friends">
-      <TopBar title="Friends" onBack={onBack} {...bar} />
-      {notice && <p className="menu-notice">{notice}</p>}
+    <Page title="Friends" className="friends" onBack={onBack} bar={bar} notice={notice}>
       {/* Two panels: adding and requests, and your friends (UI-10: kit panels and rows). */}
       <div className="friends-layout">
         <Panel title="Add a friend" className="friends-panel">
           <form className="friends-add" onSubmit={add}>
-            <input
-              type="text"
+            <TextField
               value={name}
               placeholder="Their username"
-              aria-label="Username"
-              autoCapitalize="off"
-              autoCorrect="off"
-              spellCheck={false}
+              label="Username"
               maxLength={20}
-              onChange={(e) => setName(e.target.value)}
+              onChange={setName}
             />
             <Button submit disabled={busy || !name.trim()}>
               Add
@@ -253,6 +239,6 @@ export function FriendsPage({
           )}
         </Panel>
       </div>
-    </div>
+    </Page>
   );
 }

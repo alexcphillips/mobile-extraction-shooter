@@ -10,7 +10,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { itemPortrait } from '../render/item-portrait';
 import { LobbyCharacter, type LobbyRect } from '../render/lobby-character';
 import { MapOverview } from './map-overview';
-import { IconButton } from './kit';
+import { IconButton, Overlay, Segmented } from './kit';
 import { Icon, type IconName } from './kit/icon';
 import { formatMoney } from './money';
 import { colorOf, tileName } from './raid-screen';
@@ -335,21 +335,15 @@ export function Drawer({
   onClose: () => void;
   children: ReactNode;
 }): ReactNode {
-  useEscape(onClose);
   return (
-    <div
-      className="lobby-drawer-wrap"
-      onPointerDown={(e) => e.target === e.currentTarget && onClose()}
-    >
-      <aside className={`lobby-drawer ${side}`} role="dialog" aria-label={title}>
-        <header>
-          <h2>{title}</h2>
-          <span className="raid-spacer" />
-          <IconButton icon="close" label="Close" onClick={onClose} />
-        </header>
-        <div className="lobby-drawer-body">{children}</div>
-      </aside>
-    </div>
+    <Overlay side={side} className={`lobby-drawer ${side}`} label={title} onClose={onClose}>
+      <header>
+        <h2>{title}</h2>
+        <span className="raid-spacer" />
+        <IconButton icon="close" label="Close" onClick={onClose} />
+      </header>
+      <div className="lobby-drawer-body">{children}</div>
+    </Overlay>
   );
 }
 
@@ -497,19 +491,16 @@ export function DeployScreen({
             ) : (
               overview
             )}
-            <div className="lobby-view-toggle" role="radiogroup" aria-label="View">
-              {(['region', 'layout'] as const).map((v) => (
-                <button
-                  key={v}
-                  role="radio"
-                  aria-checked={view === v}
-                  className={view === v ? 'on' : undefined}
-                  onClick={() => setView(v)}
-                >
-                  {v === 'region' ? 'Region' : 'Layout'}
-                </button>
-              ))}
-            </div>
+            <Segmented
+              className="lobby-view-toggle"
+              label="View"
+              value={view}
+              onChange={setView}
+              options={[
+                { id: 'region', label: 'Region' },
+                { id: 'layout', label: 'Layout' },
+              ]}
+            />
           </div>
         ) : (
           <>

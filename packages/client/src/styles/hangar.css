@@ -151,10 +151,3 @@
     font-size: var(--fs-title);
   }
 }
-
-/* The second tap on Upgrade, and on a quest's hand-over. */
-.raid button.confirm {
-  border-color: var(--gain);
-  background: var(--gain);
-  color: var(--accent-ink);
-}

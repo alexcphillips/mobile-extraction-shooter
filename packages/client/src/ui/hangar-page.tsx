@@ -9,8 +9,8 @@ import {
   type ItemDb,
   type Profile,
 } from '@mes/shared';
-import { useEffect, useState, type ReactNode } from 'react';
-import { Button, ListRow, Money, TopBar, type PageBar } from './kit';
+import { useState, type ReactNode } from 'react';
+import { Button, ConfirmButton, ListRow, Money, type PageBar, Page } from './kit';
 import { formatMoney } from './money';
 import { ROMAN } from './kit/parts';
 
@@ -56,20 +56,11 @@ export function HangarPage({
       modules.findIndex((m) => m.id === start),
     ),
   );
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.code === 'Escape') onBack();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onBack]);
   const module = modules[shown];
   if (!module) return null;
   const color = COLORS[shown % COLORS.length]!;
   return (
-    <div className="raid stash vendors hangar" role="dialog" aria-label="Hangar">
-      <TopBar title="Hangar" onBack={onBack} {...bar} />
-      {notice && <p className="menu-notice">{notice}</p>}
+    <Page title="Hangar" className="vendors hangar" onBack={onBack} bar={bar} notice={notice}>
       <div className="vendors-layout">
         <nav className="vendors-list" role="tablist" aria-label="Modules">
           {modules.map((m, i) => (
@@ -92,11 +83,18 @@ export function HangarPage({
             profile={profile}
             onUpgrade={() => onUpgrade(module)}
             onTurnIn={(item) => onTurnIn(module, item)}
-            onOpen={(id) => setShown(Math.max(0, modules.findIndex((m) => m.id === id)))}
+            onOpen={(id) =>
+              setShown(
+                Math.max(
+                  0,
+                  modules.findIndex((m) => m.id === id),
+                ),
+              )
+            }
           />
         </section>
       </div>
-    </div>
+    </Page>
   );
 }
 
@@ -178,18 +176,11 @@ function ModuleHead({
   /** Shows another module (the Power grid, from its row). */
   onOpen: (id: string) => void;
 }): ReactNode {
-  const [confirming, setConfirming] = useState(false);
+  // A turn-in under way: nothing else is handed over until it lands.
   const [busy, setBusy] = useState(false);
   const level = moduleLevel(profile, module.id);
   const cost = upgradeCost(profile, module);
   const bad = cantUpgrade(profile, items, module);
-  const upgrade = (): void => {
-    if (busy) return;
-    if (!confirming) return setConfirming(true);
-    setConfirming(false);
-    setBusy(true);
-    void onUpgrade().finally(() => setBusy(false));
-  };
   const needs = cost ? nextNeeds(module, items, profile, cost, level, onOpen) : [];
   const missing = needs.filter((n) => !n.met).length;
   return (
@@ -238,9 +229,7 @@ function ModuleHead({
                         ✓
                       </span>
                     ) : (
-                      <span className="hangar-short">
-                        {n.short ? `${n.short} short` : 'short'}
-                      </span>
+                      <span className="hangar-short">{n.short ? `${n.short} short` : 'short'}</span>
                     )}
                   </span>
                 }
@@ -255,9 +244,13 @@ function ModuleHead({
                   ? 'Everything is here: ready to upgrade.'
                   : 'Everything is here: ready to build.'}
             </span>
-            <Button kind="main" busy={busy} disabled={!!bad} onClick={upgrade}>
-              {confirming ? 'Use these?' : level ? `Upgrade to ${ROMAN[level + 1]}` : 'Build'}
-            </Button>
+            <ConfirmButton
+              kind="main"
+              label={level ? `Upgrade to ${ROMAN[level + 1]}` : 'Build'}
+              confirm="Use these?"
+              disabled={!!bad || busy}
+              onConfirm={onUpgrade}
+            />
           </div>
           <p className="hangar-fine">
             Taken from your stash and the rigs and bags in it, never your worn gear. Turned-in items

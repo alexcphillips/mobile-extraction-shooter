@@ -68,23 +68,9 @@ body:has(#account:not([hidden])) #portrait {
   font-weight: 700;
 }
 
-/* 16px or more, or iOS zooms in on focus. The page's user-select: none would stop typing. */
+/* The form's fields (the kit's TextField), roomy for a sign-in. */
 .account input {
-  padding: 9px 10px;
-  border: 1px solid var(--line-strong);
-  background: var(--well);
-  color: var(--text);
-  font:
-    var(--fs-input) system-ui,
-    -apple-system,
-    sans-serif;
-  user-select: text;
-  -webkit-user-select: text;
-}
-
-.account input:focus {
-  border-color: var(--accent);
-  outline: none;
+  height: 40px;
 }
 
 .account-text {
@@ -93,14 +79,12 @@ body:has(#account:not([hidden])) #portrait {
 
 .account-hint {
   margin: 4px 0 0;
-  font-size: var(--fs-meta);
-  color: var(--muted);
 }
 
+/* Keeps its line while empty, so the form doesn't jump when an error comes. */
 .account-error {
   min-height: 1.35em;
   margin: 10px 0;
-  color: var(--danger);
 }
 
 .account .ui-btn.main {

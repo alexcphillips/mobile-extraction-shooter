@@ -2,6 +2,7 @@ import type { CompiledMap } from '@mes/shared';
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { loadMap } from '../content';
 import { groundFloor, MapGround, mapLayers, northOf, zoneLabels } from './map-tab';
+import { Segmented } from './kit';
 
 /*
  * A map seen from above for the menu's deploy screen (2026-11-09): the in-raid map tab's
@@ -127,17 +128,14 @@ export function MapOverview({ map }: { map: CompiledMap }): ReactNode {
         })}
       </svg>
       {floors && floors.length > 1 && (
-        <div className="map-overview-floors raid-map-floors">
-          {[...floors.keys()].reverse().map((i) => (
-            <button
-              key={i}
-              className={i === floor ? 'on' : undefined}
-              onClick={() => setPick({ map, floor: i })}
-            >
-              {floors[i]!.name}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          stack
+          className="map-overview-floors"
+          label="Floor"
+          value={floor}
+          onChange={(i) => setPick({ map, floor: i })}
+          options={[...floors.keys()].reverse().map((i) => ({ id: i, label: floors[i]!.name }))}
+        />
       )}
     </>
   );
