@@ -7,7 +7,7 @@
 // - The hangar, 8 m tall, its mouth the width of two sliding doors: the south one shut, the north
 //   one slid back over it; the workshop and the rescue gear under a low roof down its west side.
 // The furniture is harbor-coastguard-interior.mjs; the wall, the court and what stands in it are
-// harbor-coastguard-grounds.mjs. Not yet: the outsides, loot.
+// harbor-coastguard-grounds.mjs; the outsides harbor-coastguard-exterior.mjs. Not yet: loot.
 import { CREW, FLOOR, FLOORS, HANGAR, MOUTH, OPS } from './harbor-coastguard-plan.mjs';
 import { box, r2, r3 } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';

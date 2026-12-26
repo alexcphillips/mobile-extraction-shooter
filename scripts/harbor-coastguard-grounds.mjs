@@ -8,7 +8,9 @@ import { BOTTOM, CG_RECTS, COURT } from './harbor-coastguard.mjs';
 import { CREW, GAPS, HANGAR, MAST, OPS, PAD, PLANT, YARD } from './harbor-coastguard-plan.mjs';
 import { piece } from './harbor-dorms-interior.mjs';
 import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { paint } from './mapkit/lettering.mjs';
 import { union } from './mapkit/rooms.mjs';
+import { LIVERY } from './harbor-coastguard-exterior.mjs';
 
 const C = { court: '#a19e94', stand: '#8f8e88', lane: '#4d4f51', pad: '#777a79', white: '#e2e2da', wall: '#b9b6aa', cap: '#8e8c83', steel: '#59626a', bund: '#96938a' };
 const HALF = 0.15, HIGH = 2.6; // the wall
@@ -51,6 +53,9 @@ function wall() {
   return [
     ...ided('cg-wall', runs.map(([axis, c, a, b]) => at(axis, c, a, b, HALF, BOTTOM, HIGH, C.wall))), ...ided('cg-coping', runs.map(([axis, c, a, b]) => at(axis, c, a, b, HALF + 0.06, HIGH, HIGH + 0.12, C.cap))),
     ...ided('cg-pier', [...pier(MAIN[0] - P), ...pier(MAIN[1])]),
+    // piers up its outside, and the station's name beside the main gate
+    ...ided('cg-wall-rib', runs.flatMap(([axis, c, a, b]) => { const n = Math.max(1, Math.round((b - a) / 3.2)), s = c === X0 || c === Z0 ? -1 : 1, [p, q] = s < 0 ? [c - HALF - 0.06, c - HALF] : [c + HALF, c + HALF + 0.06]; return Array.from({ length: n - 1 }, (_, k) => { const u = a + ((k + 1) * (b - a)) / n; return axis === 'x' ? drawn(u - 0.18, p, u + 0.18, q, -0.14, HIGH, C.cap) : drawn(p, u - 0.18, q, u + 0.18, -0.14, HIGH, C.cap); }); })),
+    { id: 'cg-name-board', ...drawn(X1 + HALF, 77.7, X1 + HALF + 0.09, 84.3, 0.95, 2.05, LIVERY.navy) }, ...ided('cg-name', paint('COAST GUARD', { at: [X1 + HALF + 0.09, 1.18, 81], out: [1, 0], cell: 0.13, color: LIVERY.white, off: 0 })),
     // the gates, open: the main one slid along the wall inside, the foot gates folded against it outside
     ...ided('cg-gate', [...leaf('z', X1 - 0.42, MAIN[0] - P - 7.1, MAIN[0] - P, 2.4), ...leaf('x', Z1 + 0.25, SOUTH[1] + 0.05, SOUTH[1] + 2, 2.2), ...leaf('z', X0 - 0.25, WEST[0] - 2, WEST[0] - 0.05, 2.2)]),
   ];
@@ -64,7 +69,7 @@ const PIECES = {
 };
 function plant() {
   return PLANT.flatMap(({ name, rect }, k) => {
-    if (name === 'firewall') return [{ id: 'cg-firewall', ...box(rect[0], OPS[3] + 0.1, rect[2], rect[3], COURT, HIGH, C.wall) }];
+    if (name === 'firewall') return [...ided('cg-fuel-name', paint('JET FUEL', { at: [rect[2], 1.3, 67.6], out: [1, 0], cell: 0.13, color: LIVERY.orange, off: 0 })), { id: 'cg-firewall', ...box(rect[0], OPS[3] + 0.1, rect[2], rect[3], COURT, HIGH, C.wall) }];
     const [id, yaw, extra] = PIECES[name], p = piece(id, rect, YARD, yaw == null ? {} : { yaw });
     return [prefab(p.id, p.x, p.z, { id: `cg-yard-${k + 1}-${id}`, ...(p.yaw && { yaw: p.yaw }), ...extra }, id === 'rescue-helicopter' ? 0.01 : COURT)];
   });
