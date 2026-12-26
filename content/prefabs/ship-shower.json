@@ -1,0 +1,109 @@
+{
+  "formatVersion": 3,
+  "id": "ship-shower",
+  "name": "Ship shower",
+  "tags": ["furniture"],
+  "front": 0,
+  "colors": {
+    "steel": "#a9b3a8",
+    "edge": "#86928a",
+    "metal": "#8f979a",
+    "dark": "#363d40",
+    "white": "#e2e1d9",
+    "curtain": "#8fa9a8"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1, 0.1, 0.9],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0],
+      "size": [0.16, 0.01, 0.16],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.48, 0.1, -0.025],
+      "size": [0.04, 1.95, 0.85],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.48, 0.1, -0.025],
+      "size": [0.04, 1.95, 0.85],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.43],
+      "size": [0.92, 1.95, 0.04],
+      "color": "steel"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.51, 0.38],
+      "radius": 0.015,
+      "height": 0.94,
+      "color": "metal",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.405, 0.2, 0.373],
+      "size": [0.09, 1.77, 0.035],
+      "color": "curtain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.315, 0.2, 0.393],
+      "size": [0.09, 1.77, 0.035],
+      "color": "curtain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.225, 0.2, 0.373],
+      "size": [0.09, 1.77, 0.035],
+      "color": "curtain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, -0.395],
+      "size": [0.04, 0.95, 0.03],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.92, -0.275],
+      "size": [0.04, 0.04, 0.25],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.87, -0.17],
+      "radius": 0.08,
+      "height": 0.05,
+      "color": "metal",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, -0.38],
+      "size": [0.2, 0.07, 0.06],
+      "color": "metal",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "formatVersion": 3,
+  "id": "ship-stall",
+  "name": "Ship toilet stall",
+  "tags": ["furniture"],
+  "front": 0,
+  "colors": {
+    "steel": "#a9b3a8",
+    "edge": "#86928a",
+    "metal": "#8f979a",
+    "dark": "#363d40",
+    "white": "#e2e1d9",
+    "door": "#7f9a90"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.48, 0.12, -0.015],
+      "size": [0.04, 1.88, 1.47],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.478, 0, 0.695],
+      "size": [0.055, 2.04, 0.11],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.478, 0, -0.65],
+      "size": [0.055, 0.12, 0.1],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.48, 0.12, -0.015],
+      "size": [0.04, 1.88, 1.47],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.478, 0, 0.695],
+      "size": [0.055, 2.04, 0.11],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.478, 0, -0.65],
+      "size": [0.055, 0.12, 0.1],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2, 0.7],
+      "size": [1, 0.06, 0.08],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.42, 0.14, 0.39],
+      "size": [0.04, 1.76, 0.58],
+      "color": "door"
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0.98, 0.19],
+      "size": [0.04, 0.08, 0.06],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.3],
+      "size": [0.38, 0.36, 0.4],
+      "color": "white",
+      "top": [0.38, 0.44],
+      "lean": [0, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.36, -0.25],
+      "size": [0.4, 0.06, 0.54],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, -0.24],
+      "size": [0.36, 0.03, 0.48],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, -0.635],
+      "size": [0.4, 0.44, 0.21],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, -0.635],
+      "size": [0.1, 0.025, 0.07],
+      "color": "metal",
+      "collide": false
+    }
+  ]
+}

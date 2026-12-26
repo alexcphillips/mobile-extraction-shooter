@@ -1,0 +1,162 @@
+{
+  "formatVersion": 3,
+  "id": "berth-seats",
+  "name": "Waiting seats",
+  "tags": ["furniture"],
+  "front": 0,
+  "colors": {
+    "metal": "#8f979a",
+    "dark": "#363d40",
+    "seat": "#3f6a86"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [3.4, 0.07, 0.1],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [-1.25, 0.04, 0],
+      "size": [0.08, 0.26, 0.1],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [-1.25, 0, 0],
+      "size": [0.1, 0.04, 0.66],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.04, 0],
+      "size": [0.08, 0.26, 0.1],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.1, 0.04, 0.66],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 0.04, 0],
+      "size": [0.08, 0.26, 0.1],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 0, 0],
+      "size": [0.1, 0.04, 0.66],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.36, 0.37, 0.05],
+      "size": [0.54, 0.07, 0.5],
+      "color": "seat",
+      "bulge": [0, 0, 0, 0.01, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [-1.36, 0.44, -0.25],
+      "size": [0.52, 0.46, 0.1],
+      "color": "seat",
+      "top": [0.46, 0.06],
+      "lean": [0, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.37, 0.05],
+      "size": [0.54, 0.07, 0.5],
+      "color": "seat",
+      "bulge": [0, 0, 0, 0.01, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.44, -0.25],
+      "size": [0.52, 0.46, 0.1],
+      "color": "seat",
+      "top": [0.46, 0.06],
+      "lean": [0, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.37, 0.05],
+      "size": [0.54, 0.07, 0.5],
+      "color": "seat",
+      "bulge": [0, 0, 0, 0.01, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.44, -0.25],
+      "size": [0.52, 0.46, 0.1],
+      "color": "seat",
+      "top": [0.46, 0.06],
+      "lean": [0, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.37, 0.05],
+      "size": [0.54, 0.07, 0.5],
+      "color": "seat",
+      "bulge": [0, 0, 0, 0.01, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.44, -0.25],
+      "size": [0.52, 0.46, 0.1],
+      "color": "seat",
+      "top": [0.46, 0.06],
+      "lean": [0, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [1.36, 0.37, 0.05],
+      "size": [0.54, 0.07, 0.5],
+      "color": "seat",
+      "bulge": [0, 0, 0, 0.01, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [1.36, 0.44, -0.25],
+      "size": [0.52, 0.46, 0.1],
+      "color": "seat",
+      "top": [0.46, 0.06],
+      "lean": [0, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 0.37, 0.02],
+      "size": [0.05, 0.25, 0.36],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.37, 0.02],
+      "size": [0.05, 0.25, 0.36],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0.37, 0.02],
+      "size": [0.05, 0.25, 0.36],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.37, 0.02],
+      "size": [0.05, 0.25, 0.36],
+      "color": "metal",
+      "collide": false
+    }
+  ]
+}

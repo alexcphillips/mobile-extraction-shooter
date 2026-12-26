@@ -1,0 +1,203 @@
+{
+  "formatVersion": 3,
+  "id": "ship-mess-table",
+  "name": "Ship mess table",
+  "tags": ["furniture"],
+  "front": 0,
+  "colors": {
+    "edge": "#86928a",
+    "metal": "#8f979a",
+    "dark": "#363d40",
+    "top": "#b9b49f",
+    "seat": "#8a4b38"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [2.8, 0.05, 0.72],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [-1.385, 0.7, 0],
+      "size": [0.05, 0.1, 0.74],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, -0.348],
+      "size": [2.72, 0.1, 0.045],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.385, 0.7, 0],
+      "size": [0.05, 0.1, 0.74],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, 0.348],
+      "size": [2.72, 0.1, 0.045],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 0.05, 0],
+      "size": [0.12, 0.65, 0.12],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 0, 0],
+      "size": [0.4, 0.05, 0.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0.05, 0],
+      "size": [0.12, 0.65, 0.12],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0, 0],
+      "size": [0.4, 0.05, 0.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [2.4, 0.08, 0.1],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.2, -0.345],
+      "size": [0.06, 0.06, 0.59],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.26, -0.6],
+      "size": [0.06, 0.16, 0.08],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.42, -0.6],
+      "size": [0.38, 0.07, 0.36],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.2, 0.345],
+      "size": [0.06, 0.06, 0.59],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.26, 0.6],
+      "size": [0.06, 0.16, 0.08],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.42, 0.6],
+      "size": [0.38, 0.07, 0.36],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, -0.345],
+      "size": [0.06, 0.06, 0.59],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.26, -0.6],
+      "size": [0.06, 0.16, 0.08],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, -0.6],
+      "size": [0.38, 0.07, 0.36],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.345],
+      "size": [0.06, 0.06, 0.59],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.26, 0.6],
+      "size": [0.06, 0.16, 0.08],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0.6],
+      "size": [0.38, 0.07, 0.36],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.2, -0.345],
+      "size": [0.06, 0.06, 0.59],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.26, -0.6],
+      "size": [0.06, 0.16, 0.08],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.42, -0.6],
+      "size": [0.38, 0.07, 0.36],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.2, 0.345],
+      "size": [0.06, 0.06, 0.59],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.26, 0.6],
+      "size": [0.06, 0.16, 0.08],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.42, 0.6],
+      "size": [0.38, 0.07, 0.36],
+      "color": "seat"
+    }
+  ]
+}

@@ -38,7 +38,13 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
   - **The rim over the cut must never be a free firing step onto the whole yard:** the plan sheet measures what each spot on it sees, and the track yard's rows and roofs are there to keep that down.
   - **The coaling tower is the landmark,** astride the switches with the road passing under it. The yard is gravel bank to bank, no paving, so it never reads as the container depot.
   - **Only what's open is worth walking to:** the old wagon bodies with their doors slid back and the siding's middle wagon are walked into; every other wagon is shut.
-- **The ship's pull is its best key door and the Captain, not its loot overall** *(the user's call)*: the Captain ([bosses/captain.md](../bosses/captain.md)) carries over to the new ship with his crew and his rules, and the ship isn't rolled to rival Customs or the depot. It isn't placed next to Customs.
+- **The ship's pull is its best key door and the Captain, not its loot overall** *(the user's call)*: the Captain ([bosses/captain.md](../bosses/captain.md)) carries over to the new ship with his crew and his rules, and the ship isn't rolled to rival Customs or the depot. It isn't placed next to Customs. The plan is `scripts/harbor-ship-plan.mjs`: change the plan, never the built rooms.
+  - **A vehicle and container ship** *(the user's call, over a cargo ship with open holds)*: a wide ramp from the quay onto a deck of parked vehicles, containers on the deck over it, three levels and no pit. Port's ship had pits to be caught in, narrow gangways to camp, and is not to be repeated.
+  - **Small, but ground enough for a boss** *(the user's call)*: every floor of the house loops, so his crew can come round a player while he holds a corner.
+  - **Everything stands where loading puts it:** vehicles in lanes, containers in bays, the gaps what's already been taken off. Port's ship was filled piece by piece to break up views, which read as scatter *(the user's note)*.
+  - **The bridge looks forward and out to sea, never down on the quay**, so the ship's height holds nobody down ashore.
+  - **Its props are new** *(the user's call)*: an existing prefab is used only where it's one of the best.
+  - **The Captain can change to fit the ship** *(the user's call)*, rather than the ship being shaped round his rules.
 - **A roaming boss squad is a later idea** *(the user's call)*, designed once the woods exist: a known circuit through the woods between the inland places, coming to loud fights and never to a player it hasn't found, heard before seen, off the spawns early in a raid and off the top spots, not every raid.
 - **The coast guard station is the military seam** on the bluff top, as a walled compound of a few buildings with separate jobs, not Port's small station. Its high ground mustn't become a perch over the map: its walls set back from the edge, its buildings looking inward and out to sea, a gate at each ramp. The plan is `scripts/harbor-coastguard-plan.mjs`: change the plan, never the built rooms.
   - **An air and radar station, with a hangar and a helipad and no boat store**: radar and helicopters want height, boats don't.
@@ -83,4 +89,3 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
 ## Open questions
 
 - **Where the woods go and what their landmarks are**, settled with the user in EN-6. A starting proposal: a birch grove in a hollow of the west hillside, a dark spruce wood along the north edge, a burned stand on the shelf, a split rock at the shelf's rim, a fallen tree across the gully, old field walls through the trees, a lone dead pine on the bluff's edge. Stands also screen the shelf-west spawn from the container depot and break the view from the bluff ramps.
-- **The ship's size** follows the Captain's ground (his halls, the hold, the citadel), settled when the ship is planned.

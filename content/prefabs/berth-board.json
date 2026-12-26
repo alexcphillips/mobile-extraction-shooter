@@ -1,0 +1,167 @@
+{
+  "formatVersion": 3,
+  "id": "berth-board",
+  "name": "Berth board",
+  "tags": ["office", "decor"],
+  "front": 0,
+  "colors": {
+    "dark": "#363d40",
+    "metal": "#8f979a",
+    "board": "#dcdbd2",
+    "quay": "#a9a48f",
+    "sea": "#8fb0ba",
+    "ship": "#c4512f",
+    "ship2": "#3f6a86",
+    "line": "#5a6266"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0.02],
+      "size": [3, 1.1, 0.04],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.01, 0.045],
+      "size": [2.88, 0.98, 0.01],
+      "color": "board",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, 0.053],
+      "size": [2.76, 0.33, 0.006],
+      "color": "sea",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.52, 0.054],
+      "size": [2.76, 0.08, 0.008],
+      "color": "quay",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 1.62, 0.061],
+      "size": [1, 0.14, 0.01],
+      "color": "ship",
+      "top": [0.9, 0.01],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.675, 1.62, 0.061],
+      "size": [0.65, 0.12, 0.01],
+      "color": "ship2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.09, 0.053],
+      "size": [2.76, 0.01, 0.005],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.18, 0.053],
+      "size": [2.76, 0.01, 0.005],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.27, 0.053],
+      "size": [2.76, 0.01, 0.005],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.36, 0.053],
+      "size": [2.76, 0.01, 0.005],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.45, 0.053],
+      "size": [2.76, 0.01, 0.005],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.694, 1.06, 0.054],
+      "size": [0.012, 0.42, 0.008],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.006, 1.06, 0.054],
+      "size": [0.012, 0.42, 0.008],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.706, 1.06, 0.054],
+      "size": [0.012, 0.42, 0.008],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 1.4, 0.054],
+      "size": [0.5, 0.045, 0.007],
+      "color": "ship",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.42, 1.31, 0.054],
+      "size": [0.4, 0.045, 0.007],
+      "color": "ship2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 1.4, 0.054],
+      "size": [0.54, 0.045, 0.007],
+      "color": "ship",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.005, 1.22, 0.054],
+      "size": [0.45, 0.045, 0.007],
+      "color": "ship2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.12, 1.22, 0.054],
+      "size": [0.36, 0.045, 0.007],
+      "color": "ship",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 1.13, 0.054],
+      "size": [0.4, 0.045, 0.007],
+      "color": "ship2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.89, 0.05],
+      "size": [2.8, 0.06, 0.1],
+      "color": "metal",
+      "collide": false
+    }
+  ]
+}

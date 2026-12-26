@@ -1,0 +1,92 @@
+{
+  "formatVersion": 3,
+  "id": "ship-pilot-chair",
+  "name": "Pilot chair",
+  "tags": ["furniture"],
+  "front": 0,
+  "colors": {
+    "dark": "#363d40",
+    "metal": "#8f979a",
+    "seat": "#4a4038"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.52, 0.06, 0.52],
+      "color": "metal"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.06, 0],
+      "radius": 0.07,
+      "height": 0.5,
+      "color": "metal",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.56, 0.01],
+      "size": [0.54, 0.14, 0.54],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, -0.26],
+      "size": [0.52, 0.64, 0.14],
+      "color": "seat",
+      "top": [0.42, 0.12],
+      "lean": [0, -0.07]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.34, -0.34],
+      "size": [0.34, 0.16, 0.12],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.31, 0.84, -0.01],
+      "size": [0.08, 0.06, 0.42],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.305, 0.62, -0.065],
+      "size": [0.05, 0.22, 0.07],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.31, 0.84, -0.01],
+      "size": [0.08, 0.06, 0.42],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.305, 0.62, -0.065],
+      "size": [0.05, 0.22, 0.07],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.3],
+      "size": [0.4, 0.05, 0.12],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.155],
+      "size": [0.06, 0.05, 0.21],
+      "color": "metal",
+      "collide": false
+    }
+  ]
+}

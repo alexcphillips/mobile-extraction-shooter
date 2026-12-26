@@ -1,0 +1,145 @@
+{
+  "formatVersion": 3,
+  "id": "berth-counter",
+  "name": "Check-in counter",
+  "tags": ["furniture", "office"],
+  "front": 0,
+  "colors": {
+    "wood": "#7a5a3f",
+    "edge": "#86928a",
+    "dark": "#363d40",
+    "metal": "#8f979a",
+    "front": "#3f6a86",
+    "top": "#b7a98a",
+    "stripe": "#d9a233"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.08, 0.03],
+      "size": [4, 0.94, 0.66],
+      "color": "front"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.02],
+      "size": [3.9, 0.08, 0.52],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, 0.2],
+      "size": [4.1, 0.06, 0.5],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, -0.375],
+      "size": [4, 0.06, 0.15],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [-1.95, 0, -0.37],
+      "size": [0.06, 0.7, 0.14],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0.03, 0, -0.37],
+      "size": [0.06, 0.7, 0.14],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [1.95, 0, -0.37],
+      "size": [0.06, 0.7, 0.14],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.368],
+      "size": [4, 0.1, 0.015],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.33, 0.3, 0.366],
+      "size": [0.02, 0.72, 0.012],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0.366],
+      "size": [0.02, 0.72, 0.012],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.33, 0.3, 0.366],
+      "size": [0.02, 0.72, 0.012],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.78, 1.08, 0.14],
+      "size": [0.04, 0.72, 0.04],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 1.08, 0.14],
+      "size": [0.04, 0.72, 0.04],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.8, 0.14],
+      "size": [1.6, 0.05, 0.06],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.26, 0.14],
+      "size": [1.6, 0.03, 0.05],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 1.08, 0.14],
+      "size": [0.04, 0.72, 0.04],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.78, 1.08, 0.14],
+      "size": [0.04, 0.72, 0.04],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.8, 0.14],
+      "size": [1.6, 0.05, 0.06],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.26, 0.14],
+      "size": [1.6, 0.03, 0.05],
+      "color": "metal",
+      "collide": false
+    }
+  ]
+}

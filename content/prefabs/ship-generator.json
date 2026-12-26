@@ -1,0 +1,175 @@
+{
+  "formatVersion": 3,
+  "id": "ship-generator",
+  "name": "Ship generator",
+  "tags": ["industrial"],
+  "front": 0,
+  "colors": {
+    "paint": "#6d8a97",
+    "dark": "#3a4348",
+    "steel": "#9ba19f",
+    "hot": "#8a6a52",
+    "panel": "#d5d6cf",
+    "warn": "#c7a53a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.4, 0.28, 3.7],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.28, 0.25],
+      "size": [1, 0.97, 1.9],
+      "color": "paint",
+      "top": [0.8, 1.8]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.25, -0.4],
+      "size": [0.56, 0.25, 0.34],
+      "color": "steel",
+      "top": [0.46, 0.28],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.25, 0.05],
+      "size": [0.56, 0.25, 0.34],
+      "color": "steel",
+      "top": [0.46, 0.28],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.25, 0.5],
+      "size": [0.56, 0.25, 0.34],
+      "color": "steel",
+      "top": [0.46, 0.28],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.25, 0.95],
+      "size": [0.56, 0.25, 0.34],
+      "color": "steel",
+      "top": [0.46, 0.28],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.31, -1.25],
+      "radius": 0.52,
+      "height": 1.1,
+      "color": "paint",
+      "sides": 12,
+      "collide": true,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.83, -1.82],
+      "radius": 0.36,
+      "height": 0.06,
+      "color": "dark",
+      "sides": 12,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0.28, -1.25],
+      "size": [0.08, 0.42, 0.9],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 0.28, -1.25],
+      "size": [0.08, 0.42, 0.9],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.28, 1.51],
+      "size": [1.24, 1.32, 0.42],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.45, 1.73],
+      "size": [1.04, 0.11, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.67, 1.73],
+      "size": [1.04, 0.11, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.89, 1.73],
+      "size": [1.04, 0.11, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.11, 1.73],
+      "size": [1.04, 0.11, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.33, 1.73],
+      "size": [1.04, 0.11, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.34, 0.58, 0.3],
+      "radius": 0.1,
+      "height": 1.6,
+      "color": "hot",
+      "sides": 8,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.34, 1.3, -0.5],
+      "radius": 0.12,
+      "height": 1,
+      "color": "hot",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.36, -1.3],
+      "size": [0.6, 0.44, 0.6],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.315, 1.46, -1.3],
+      "size": [0.05, 0.24, 0.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.675, 0.28, 0.25],
+      "size": [0.35, 0.08, 1.3],
+      "color": "warn",
+      "collide": false
+    }
+  ]
+}

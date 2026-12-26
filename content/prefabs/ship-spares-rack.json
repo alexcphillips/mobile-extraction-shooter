@@ -1,0 +1,263 @@
+{
+  "formatVersion": 3,
+  "id": "ship-spares-rack",
+  "name": "Engine spares rack",
+  "tags": ["industrial", "workshop"],
+  "front": 0,
+  "colors": {
+    "edge": "#86928a",
+    "metal": "#8f979a",
+    "dark": "#363d40",
+    "red": "#a8463a",
+    "ring": "#b3b6b0",
+    "brass": "#a68a4c"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-1.17, 0, -0.26],
+      "size": [0.06, 1.9, 0.06],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [-1.17, 0, 0.26],
+      "size": [0.06, 1.9, 0.06],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [1.17, 0, -0.26],
+      "size": [0.06, 1.9, 0.06],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [1.17, 0, 0.26],
+      "size": [0.06, 1.9, 0.06],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [2.28, 0.05, 0.56],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0],
+      "size": [2.28, 0.05, 0.56],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 0],
+      "size": [2.28, 0.05, 0.56],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0.265],
+      "size": [2.28, 0.03, 0.03],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, 0.265],
+      "size": [2.28, 0.03, 0.03],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.66, 0.265],
+      "size": [2.28, 0.03, 0.03],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.19, -0.272],
+      "size": [2.28, 1.69, 0.025],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.85, 0.19, -0.02],
+      "radius": 0.2,
+      "height": 0.44,
+      "color": "ring",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.85, 0.5, -0.02],
+      "radius": 0.205,
+      "height": 0.035,
+      "color": "dark",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 0.19, -0.02],
+      "radius": 0.2,
+      "height": 0.44,
+      "color": "ring",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 0.5, -0.02],
+      "radius": 0.205,
+      "height": 0.035,
+      "color": "dark",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.25, 0.19, -0.02],
+      "radius": 0.2,
+      "height": 0.44,
+      "color": "ring",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.25, 0.5, -0.02],
+      "radius": 0.205,
+      "height": 0.035,
+      "color": "dark",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.83, 0.19, 0],
+      "size": [0.46, 0.41, 0.4],
+      "color": "red"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.12, -0.02],
+      "radius": 0.25,
+      "height": 0.08,
+      "color": "ring",
+      "sides": 12,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.62, 1.12, -0.02],
+      "radius": 0.25,
+      "height": 0.08,
+      "color": "ring",
+      "sides": 12,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.34, 1.12, -0.02],
+      "radius": 0.25,
+      "height": 0.08,
+      "color": "ring",
+      "sides": 12,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 1.12, -0.02],
+      "radius": 0.25,
+      "height": 0.08,
+      "color": "ring",
+      "sides": 12,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.22, 1.12, -0.02],
+      "radius": 0.25,
+      "height": 0.08,
+      "color": "ring",
+      "sides": 12,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 0.91, 0],
+      "size": [0.6, 0.33, 0.36],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.55, 0],
+      "size": [1.8, 0.07, 0.24],
+      "color": "dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 1.6, 0],
+      "radius": 0.05,
+      "height": 0.24,
+      "color": "brass",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.6, 0],
+      "radius": 0.05,
+      "height": 0.24,
+      "color": "brass",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.15, 1.6, 0],
+      "radius": 0.05,
+      "height": 0.24,
+      "color": "brass",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.15, 1.6, 0],
+      "radius": 0.05,
+      "height": 0.24,
+      "color": "brass",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 1.6, 0],
+      "radius": 0.05,
+      "height": 0.24,
+      "color": "brass",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.75, 1.6, 0],
+      "radius": 0.05,
+      "height": 0.24,
+      "color": "brass",
+      "sides": 8,
+      "collide": false
+    }
+  ]
+}

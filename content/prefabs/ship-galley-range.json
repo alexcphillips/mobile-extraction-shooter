@@ -1,0 +1,254 @@
+{
+  "formatVersion": 3,
+  "id": "ship-galley-range",
+  "name": "Galley range",
+  "tags": ["furniture", "industrial"],
+  "front": 0,
+  "colors": {
+    "steel": "#b4b9b8",
+    "edge": "#8c9394",
+    "dark": "#363d40",
+    "metal": "#8f979a",
+    "red": "#a8463a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.02],
+      "size": [2.14, 0.78, 0.64],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.02],
+      "size": [2.04, 0.1, 0.52],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, -0.005],
+      "size": [2.14, 0.04, 0.69],
+      "color": "edge"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.8, 0.92, -0.16],
+      "radius": 0.13,
+      "height": 0.03,
+      "color": "dark",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.8, 0.92, 0.14],
+      "radius": 0.13,
+      "height": 0.03,
+      "color": "dark",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 0.92, -0.16],
+      "radius": 0.13,
+      "height": 0.03,
+      "color": "dark",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 0.92, 0.14],
+      "radius": 0.13,
+      "height": 0.03,
+      "color": "dark",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.515, 0.92, 0],
+      "size": [0.93, 0.025, 0.52],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.035, 0.92, 0.01],
+      "size": [0.03, 0.1, 0.66],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.035, 0.92, 0.01],
+      "size": [0.03, 0.1, 0.66],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.005, 0.92, 0.01],
+      "size": [0.03, 0.1, 0.62],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.99, 0.33],
+      "size": [2.1, 0.03, 0.04],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -0.33],
+      "size": [2.14, 0.38, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.18, 0.315],
+      "size": [0.9, 0.52, 0.03],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.28, 0.336],
+      "size": [0.56, 0.26, 0.012],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.63, 0.353],
+      "size": [0.72, 0.03, 0.045],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.18, 0.315],
+      "size": [0.9, 0.52, 0.03],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.28, 0.336],
+      "size": [0.56, 0.26, 0.012],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.63, 0.353],
+      "size": [0.72, 0.03, 0.045],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.85, 0.77, 0.31],
+      "radius": 0.035,
+      "height": 0.04,
+      "color": "dark",
+      "sides": 8,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.65, 0.77, 0.31],
+      "radius": 0.035,
+      "height": 0.04,
+      "color": "dark",
+      "sides": 8,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.77, 0.31],
+      "radius": 0.035,
+      "height": 0.04,
+      "color": "dark",
+      "sides": 8,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.25, 0.77, 0.31],
+      "radius": 0.035,
+      "height": 0.04,
+      "color": "dark",
+      "sides": 8,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.3, 0.77, 0.31],
+      "radius": 0.035,
+      "height": 0.04,
+      "color": "red",
+      "sides": 8,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 0.77, 0.31],
+      "radius": 0.035,
+      "height": 0.04,
+      "color": "dark",
+      "sides": 8,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.77, 0.31],
+      "radius": 0.035,
+      "height": 0.04,
+      "color": "dark",
+      "sides": 8,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, -0.075],
+      "size": [2.14, 0.35, 0.55],
+      "color": "steel",
+      "top": [1.8, 0.35],
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.69, -0.07],
+      "size": [2.18, 0.07, 0.58],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.025, 1.3, -0.33],
+      "size": [0.09, 0.4, 0.04],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.025, 1.3, -0.33],
+      "size": [0.09, 0.4, 0.04],
+      "color": "edge",
+      "collide": false
+    }
+  ]
+}

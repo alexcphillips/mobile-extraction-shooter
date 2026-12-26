@@ -1,0 +1,124 @@
+{
+  "formatVersion": 3,
+  "id": "ship-winch",
+  "name": "Ship winch",
+  "tags": ["industrial"],
+  "front": 0,
+  "colors": {
+    "paint": "#5f7d6d",
+    "dark": "#363d3b",
+    "steel": "#8b9195",
+    "rope": "#b9a57a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3.3, 0.12, 1.7],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.12, 0],
+      "size": [0.14, 1.13, 1.2],
+      "color": "paint",
+      "top": [0.14, 0.5]
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.12, 0],
+      "size": [0.14, 1.13, 1.2],
+      "color": "paint",
+      "top": [0.14, 0.5]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.35, 0.09, 0],
+      "radius": 0.34,
+      "height": 1.26,
+      "color": "rope",
+      "sides": 12,
+      "collide": true,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.94, 0.685, 0],
+      "radius": 0.56,
+      "height": 0.07,
+      "color": "steel",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.24, 0.685, 0],
+      "radius": 0.56,
+      "height": 0.07,
+      "color": "steel",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.35, 0.47, 0],
+      "radius": 0.26,
+      "height": 0.5,
+      "color": "steel",
+      "sides": 10,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.62, 0.695, 0],
+      "radius": 0.36,
+      "height": 0.05,
+      "color": "steel",
+      "sides": 12,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.775, 0.12, 0],
+      "size": [0.55, 1.03, 1],
+      "color": "paint",
+      "top": [0.5, 0.8]
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.32, 0.38, 0],
+      "radius": 0.26,
+      "height": 0.56,
+      "color": "dark",
+      "sides": 10,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [1.325, 0.12, 0],
+      "size": [0.45, 0.3, 0.5],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 1.15, 0.31],
+      "size": [0.06, 0.45, 0.06],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.65, 1.58, 0.31],
+      "radius": 0.06,
+      "height": 0.1,
+      "color": "rope",
+      "sides": 6,
+      "collide": false
+    }
+  ]
+}

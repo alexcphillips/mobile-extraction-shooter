@@ -1,0 +1,164 @@
+{
+  "formatVersion": 3,
+  "id": "ship-serving-counter",
+  "name": "Ship serving counter",
+  "tags": ["furniture", "industrial"],
+  "front": 0,
+  "colors": {
+    "steel": "#b4b9b8",
+    "edge": "#8c9394",
+    "dark": "#363d40",
+    "metal": "#8f979a",
+    "red": "#a8463a",
+    "panel": "#6f8a80"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.05],
+      "size": [2.2, 0.8, 0.5],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.05],
+      "size": [2.1, 0.1, 0.38],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.055],
+      "size": [2.2, 0.05, 0.59],
+      "color": "edge"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.24, 0.27],
+      "radius": 0.014,
+      "height": 2.16,
+      "color": "metal",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.24, 0.32],
+      "radius": 0.014,
+      "height": 2.16,
+      "color": "metal",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.24, 0.37],
+      "radius": 0.014,
+      "height": 2.16,
+      "color": "metal",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.8, 0.29],
+      "size": [0.04, 0.04, 0.18],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0.29],
+      "size": [0.04, 0.04, 0.18],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.8, 0.29],
+      "size": [0.04, 0.04, 0.18],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0.95, -0.09],
+      "size": [0.62, 0.015, 0.34],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0.965, -0.09],
+      "size": [0.54, 0.005, 0.26],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -0.09],
+      "size": [0.62, 0.015, 0.34],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.965, -0.09],
+      "size": [0.54, 0.005, 0.26],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 0.95, -0.09],
+      "size": [0.62, 0.015, 0.34],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 0.965, -0.09],
+      "size": [0.54, 0.005, 0.26],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.045, 0.95, 0.135],
+      "size": [0.03, 0.37, 0.03],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.045, 0.95, 0.135],
+      "size": [0.03, 0.37, 0.03],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.32, 0.07],
+      "size": [2.16, 0.03, 0.26],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.2, 0.21],
+      "size": [1, 0.54, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.2, 0.21],
+      "size": [1, 0.54, 0.02],
+      "color": "edge",
+      "collide": false
+    }
+  ]
+}

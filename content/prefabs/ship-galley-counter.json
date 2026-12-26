@@ -1,0 +1,153 @@
+{
+  "formatVersion": 3,
+  "id": "ship-galley-counter",
+  "name": "Galley counter",
+  "tags": ["furniture", "industrial"],
+  "front": 0,
+  "colors": {
+    "steel": "#b4b9b8",
+    "edge": "#8c9394",
+    "dark": "#363d40",
+    "metal": "#8f979a",
+    "red": "#a8463a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.03],
+      "size": [2.14, 0.78, 0.62],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.03],
+      "size": [2.04, 0.1, 0.5],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, -0.01],
+      "size": [2.14, 0.04, 0.68],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -0.33],
+      "size": [2.14, 0.58, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 0.31],
+      "size": [2.1, 0.04, 0.04],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.92, 0],
+      "size": [0.72, 0.015, 0.4],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.935, 0],
+      "size": [0.6, 0.005, 0.3],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.92, -0.27],
+      "size": [0.04, 0.24, 0.04],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.14, -0.165],
+      "size": [0.04, 0.04, 0.25],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.71, 0.16, 0.293],
+      "size": [0.66, 0.66, 0.025],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.495, 0.62, 0.318],
+      "size": [0.03, 0.16, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0.293],
+      "size": [0.66, 0.66, 0.025],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.215, 0.62, 0.318],
+      "size": [0.03, 0.16, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.71, 0.16, 0.293],
+      "size": [0.66, 0.66, 0.025],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.925, 0.62, 0.318],
+      "size": [0.03, 0.16, 0.025],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, -0.175],
+      "size": [2.14, 0.6, 0.35],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.535, 1.54, 0.01],
+      "size": [0.98, 0.52, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.535, 1.58, 0.03],
+      "size": [0.12, 0.03, 0.02],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.535, 1.54, 0.01],
+      "size": [0.98, 0.52, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.535, 1.58, 0.03],
+      "size": [0.12, 0.03, 0.02],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

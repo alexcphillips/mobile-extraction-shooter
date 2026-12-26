@@ -1,0 +1,203 @@
+{
+  "formatVersion": 3,
+  "id": "lashing-rack",
+  "name": "Lashing gear rack",
+  "tags": ["industrial"],
+  "front": 0,
+  "colors": {
+    "frame": "#4a5257",
+    "bar": "#a19c8c",
+    "bin": "#b0692f",
+    "chain": "#73787a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-1.24, 0, 0],
+      "size": [0.06, 1.9, 0.64],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.06, 1.9, 0.64],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.24, 0, 0],
+      "size": [0.06, 1.9, 0.64],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [2.42, 0.06, 0.6],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.82, 0],
+      "size": [2.42, 0.06, 0.6],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, -0.27],
+      "size": [2.42, 0.08, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, 0.27],
+      "size": [2.42, 0.06, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.08, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.96, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.84, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.72, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.6, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.48, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.36, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.24, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.12, 0.26, -0.06],
+      "radius": 0.022,
+      "height": 1.45,
+      "color": "bar",
+      "sides": 6,
+      "collide": false,
+      "pitch": -6
+    },
+    {
+      "type": "box",
+      "pos": [0.37, 0.26, 0],
+      "size": [0.5, 0.4, 0.48],
+      "color": "bin"
+    },
+    {
+      "type": "box",
+      "pos": [0.92, 0.26, 0],
+      "size": [0.48, 0.4, 0.48],
+      "color": "bin"
+    },
+    {
+      "type": "box",
+      "pos": [0.235, 0.824, 0.255],
+      "size": [0.07, 0.916, 0.11],
+      "color": "chain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.455, 0.85, 0.255],
+      "size": [0.07, 0.89, 0.11],
+      "color": "chain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.675, 0.877, 0.255],
+      "size": [0.07, 0.863, 0.11],
+      "color": "chain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.895, 0.903, 0.255],
+      "size": [0.07, 0.837, 0.11],
+      "color": "chain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.095, 0.927, 0.255],
+      "size": [0.07, 0.813, 0.11],
+      "color": "chain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 1.7, 0.23],
+      "size": [1.18, 0.08, 0.06],
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "formatVersion": 3,
+  "id": "captain-low-table",
+  "name": "Captain's low table",
+  "tags": ["furniture"],
+  "front": 0,
+  "colors": {
+    "wood": "#7a5a3f",
+    "wood-dark": "#5e4430",
+    "metal": "#8f979a",
+    "cloth": "#4d6174",
+    "brass": "#b0924e",
+    "glass": "#9fb3b2"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0],
+      "size": [1.8, 0.06, 0.8],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0],
+      "size": [1.4, 0.006, 0.52],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0, -0.3],
+      "size": [0.08, 0.36, 0.08],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0, 0.3],
+      "size": [0.08, 0.36, 0.08],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0, -0.3],
+      "size": [0.08, 0.36, 0.08],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0, 0.3],
+      "size": [0.08, 0.36, 0.08],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [1.52, 0.04, 0.56],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.88, 0.42, 0],
+      "size": [0.04, 0.03, 0.8],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.88, 0.42, 0],
+      "size": [0.04, 0.03, 0.8],
+      "color": "brass",
+      "collide": false
+    }
+  ]
+}

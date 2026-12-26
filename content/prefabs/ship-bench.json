@@ -1,0 +1,81 @@
+{
+  "formatVersion": 3,
+  "id": "ship-bench",
+  "name": "Ship bench",
+  "tags": ["furniture"],
+  "front": 0,
+  "colors": {
+    "metal": "#8f979a",
+    "dark": "#363d40",
+    "wood": "#7a5a3f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.43, -0.14],
+      "size": [2.8, 0.05, 0.12],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.43, 0.01],
+      "size": [2.8, 0.05, 0.12],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.43, 0.16],
+      "size": [2.8, 0.05, 0.12],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0.05, 0.01],
+      "size": [0.06, 0.38, 0.38],
+      "color": "metal",
+      "top": [0.06, 0.38]
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0, 0],
+      "size": [0.16, 0.05, 0.44],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 0.01],
+      "size": [0.06, 0.38, 0.38],
+      "color": "metal",
+      "top": [0.06, 0.38]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.16, 0.05, 0.44],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0.05, 0.01],
+      "size": [0.06, 0.38, 0.38],
+      "color": "metal",
+      "top": [0.06, 0.38]
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, 0],
+      "size": [0.16, 0.05, 0.44],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0.005],
+      "size": [2.2, 0.04, 0.05],
+      "color": "metal",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "formatVersion": 3,
+  "id": "ship-suit-rack",
+  "name": "Immersion suit rack",
+  "tags": ["furniture", "industrial"],
+  "front": 0,
+  "colors": {
+    "steel": "#a9b3a8",
+    "edge": "#86928a",
+    "dark": "#363d40",
+    "metal": "#8f979a",
+    "white": "#e2e1d9",
+    "suit": "#c8582c"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.01],
+      "size": [2.2, 0.12, 0.58],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, -0.275],
+      "size": [2.2, 1.88, 0.05],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.07, 0.12, 0.005],
+      "size": [0.06, 1.88, 0.51],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [1.07, 0.12, 0.005],
+      "size": [0.06, 1.88, 0.51],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2, 0],
+      "size": [2.24, 0.06, 0.6],
+      "color": "edge"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.88, -0.04],
+      "radius": 0.02,
+      "height": 2.1,
+      "color": "metal",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 0.95, -0.04],
+      "size": [0.44, 0.67, 0.28],
+      "color": "suit",
+      "bulge": [0.02, 0.02, 0, 0, 0, 0.05]
+    },
+    {
+      "type": "box",
+      "pos": [-0.89, 0.28, -0.05],
+      "size": [0.18, 0.68, 0.22],
+      "color": "suit"
+    },
+    {
+      "type": "box",
+      "pos": [-0.89, 0.12, -0.02],
+      "size": [0.18, 0.16, 0.32],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.67, 0.28, -0.05],
+      "size": [0.18, 0.68, 0.22],
+      "color": "suit"
+    },
+    {
+      "type": "box",
+      "pos": [-0.67, 0.12, -0.02],
+      "size": [0.18, 0.16, 0.32],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 1.6, -0.05],
+      "size": [0.26, 0.3, 0.22],
+      "color": "suit",
+      "top": [0.18, 0.16],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 1.26, -0.01],
+      "size": [0.45, 0.07, 0.35],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.95, -0.04],
+      "size": [0.44, 0.67, 0.28],
+      "color": "suit",
+      "bulge": [0.02, 0.02, 0, 0, 0, 0.05]
+    },
+    {
+      "type": "box",
+      "pos": [-0.37, 0.28, -0.05],
+      "size": [0.18, 0.68, 0.22],
+      "color": "suit"
+    },
+    {
+      "type": "box",
+      "pos": [-0.37, 0.12, -0.02],
+      "size": [0.18, 0.16, 0.32],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.28, -0.05],
+      "size": [0.18, 0.68, 0.22],
+      "color": "suit"
+    },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.12, -0.02],
+      "size": [0.18, 0.16, 0.32],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 1.6, -0.05],
+      "size": [0.26, 0.3, 0.22],
+      "color": "suit",
+      "top": [0.18, 0.16],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 1.26, -0.01],
+      "size": [0.45, 0.07, 0.35],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.95, -0.04],
+      "size": [0.44, 0.67, 0.28],
+      "color": "suit",
+      "bulge": [0.02, 0.02, 0, 0, 0, 0.05]
+    },
+    {
+      "type": "box",
+      "pos": [0.15, 0.28, -0.05],
+      "size": [0.18, 0.68, 0.22],
+      "color": "suit"
+    },
+    {
+      "type": "box",
+      "pos": [0.15, 0.12, -0.02],
+      "size": [0.18, 0.16, 0.32],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.37, 0.28, -0.05],
+      "size": [0.18, 0.68, 0.22],
+      "color": "suit"
+    },
+    {
+      "type": "box",
+      "pos": [0.37, 0.12, -0.02],
+      "size": [0.18, 0.16, 0.32],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 1.6, -0.05],
+      "size": [0.26, 0.3, 0.22],
+      "color": "suit",
+      "top": [0.18, 0.16],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 1.26, -0.01],
+      "size": [0.45, 0.07, 0.35],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 0.95, -0.04],
+      "size": [0.44, 0.67, 0.28],
+      "color": "suit",
+      "bulge": [0.02, 0.02, 0, 0, 0, 0.05]
+    },
+    {
+      "type": "box",
+      "pos": [0.67, 0.28, -0.05],
+      "size": [0.18, 0.68, 0.22],
+      "color": "suit"
+    },
+    {
+      "type": "box",
+      "pos": [0.67, 0.12, -0.02],
+      "size": [0.18, 0.16, 0.32],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.89, 0.28, -0.05],
+      "size": [0.18, 0.68, 0.22],
+      "color": "suit"
+    },
+    {
+      "type": "box",
+      "pos": [0.89, 0.12, -0.02],
+      "size": [0.18, 0.16, 0.32],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 1.6, -0.05],
+      "size": [0.26, 0.3, 0.22],
+      "color": "suit",
+      "top": [0.18, 0.16],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 1.26, -0.01],
+      "size": [0.45, 0.07, 0.35],
+      "color": "white",
+      "collide": false
+    }
+  ]
+}

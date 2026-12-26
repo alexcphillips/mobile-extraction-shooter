@@ -1,0 +1,110 @@
+{
+  "formatVersion": 3,
+  "id": "captain-bed",
+  "name": "Captain's bed",
+  "tags": ["furniture", "residential"],
+  "front": 0,
+  "colors": {
+    "wood": "#7a5a3f",
+    "wood-dark": "#5e4430",
+    "metal": "#8f979a",
+    "cloth": "#4d6174",
+    "brass": "#b0924e",
+    "sheet": "#dedacb",
+    "blanket": "#35495c"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0],
+      "size": [1.84, 0.34, 1.92],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.01],
+      "size": [1.72, 0.06, 1.78],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, 0.02],
+      "size": [1.72, 0.2, 1.8],
+      "color": "sheet",
+      "bulge": [0, 0, 0, 0.03, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.56, 0.32],
+      "size": [1.78, 0.11, 1.24],
+      "color": "blanket",
+      "bulge": [0.01, 0.01, 0, 0.03, 0, 0.01],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.66, -0.22],
+      "size": [1.78, 0.04, 0.28],
+      "color": "sheet",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.42, 0.6, -0.64],
+      "size": [0.64, 0.15, 0.4],
+      "color": "sheet",
+      "bulge": [0, 0, 0, 0.04, 0, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.42, 0.6, -0.64],
+      "size": [0.64, 0.15, 0.4],
+      "color": "sheet",
+      "bulge": [0, 0, 0, 0.04, 0, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, -0.97],
+      "size": [1.92, 1.09, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.15, -0.96],
+      "size": [1.96, 0.05, 0.08],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.14, 0.97],
+      "size": [0.8, 0.2, 0.02],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.225, 0.99],
+      "size": [0.16, 0.03, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.14, 0.97],
+      "size": [0.8, 0.2, 0.02],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.225, 0.99],
+      "size": [0.16, 0.03, 0.02],
+      "color": "brass",
+      "collide": false
+    }
+  ]
+}

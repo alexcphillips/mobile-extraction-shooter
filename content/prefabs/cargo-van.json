@@ -1,0 +1,298 @@
+{
+  "formatVersion": 3,
+  "id": "cargo-van",
+  "name": "Cargo van, long",
+  "tags": ["vehicle", "industrial"],
+  "front": 0,
+  "colors": {
+    "paint": "#d3d2c8",
+    "film": "#dfe3e2",
+    "glass": "#2c3e50",
+    "tire": "#232425",
+    "hub": "#9aa0a4",
+    "trim": "#2f3337",
+    "lamp": "#dcd8c6",
+    "tail": "#93302b",
+    "band": "#49657a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0],
+      "size": [2.04, 0.88, 6.4],
+      "color": "paint",
+      "top": [2.02, 6.3]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.3, -0.835],
+      "size": [2, 1.32, 4.67],
+      "color": "paint",
+      "top": [1.84, 4.5]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.3, 2.11],
+      "size": [1.96, 1.1, 1.22],
+      "color": "glass",
+      "top": [1.7, 0.5],
+      "lean": [0, -0.34]
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.4, 1.575],
+      "size": [1.8, 0.18, 0.75],
+      "color": "paint",
+      "top": [1.7, 0.5],
+      "lean": [0, -0.12],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.3, 2.785],
+      "size": [1.92, 0.12, 0.67],
+      "color": "paint",
+      "top": [1.7, 0.6],
+      "lean": [0, -0.05],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.997, 1.05, -0.05],
+      "size": [0.075, 0.19, 6.1],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.99, 0.6, 0.065],
+      "size": [0.08, 1.7, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.99, 0.6, 1.435],
+      "size": [0.08, 1.7, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.09, 1.5, 2.225],
+      "size": [0.22, 0.4, 0.15],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.62, -3.195],
+      "size": [0.1, 0.88, 0.09],
+      "color": "tail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.997, 1.05, -0.05],
+      "size": [0.075, 0.19, 6.1],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.99, 0.6, 0.065],
+      "size": [0.08, 1.7, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.99, 0.6, 1.435],
+      "size": [0.08, 1.7, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.09, 1.5, 2.225],
+      "size": [0.22, 0.4, 0.15],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.62, -3.195],
+      "size": [0.1, 0.88, 0.09],
+      "color": "tail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, -3.18],
+      "size": [0.03, 1.9, 0.06],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.08, 1.3, -3.2],
+      "size": [0.06, 0.32, 0.08],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.08, 1.3, -3.2],
+      "size": [0.06, 0.32, 0.08],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.865, 0.4, 2.1],
+      "size": [0.33, 0.52, 1],
+      "color": "trim",
+      "top": [0.33, 0.62],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.26, 2.1],
+      "radius": 0.38,
+      "height": 0.24,
+      "color": "tire",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.02, 0.36, 2.1],
+      "radius": 0.20900000000000002,
+      "height": 0.04,
+      "color": "hub",
+      "sides": 8,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.865, 0.4, -1.95],
+      "size": [0.33, 0.52, 1],
+      "color": "trim",
+      "top": [0.33, 0.62],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.26, -1.95],
+      "radius": 0.38,
+      "height": 0.24,
+      "color": "tire",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.02, 0.36, -1.95],
+      "radius": 0.20900000000000002,
+      "height": 0.04,
+      "color": "hub",
+      "sides": 8,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.865, 0.4, 2.1],
+      "size": [0.33, 0.52, 1],
+      "color": "trim",
+      "top": [0.33, 0.62],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 0.26, 2.1],
+      "radius": 0.38,
+      "height": 0.24,
+      "color": "tire",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.02, 0.36, 2.1],
+      "radius": 0.20900000000000002,
+      "height": 0.04,
+      "color": "hub",
+      "sides": 8,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.865, 0.4, -1.95],
+      "size": [0.33, 0.52, 1],
+      "color": "trim",
+      "top": [0.33, 0.62],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 0.26, -1.95],
+      "radius": 0.38,
+      "height": 0.24,
+      "color": "tire",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.02, 0.36, -1.95],
+      "radius": 0.20900000000000002,
+      "height": 0.04,
+      "color": "hub",
+      "sides": 8,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.36, 3.18],
+      "size": [2, 0.26, 0.2],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.38, -3.2],
+      "size": [2, 0.18, 0.2],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.74, 3.175],
+      "size": [1.1, 0.26, 0.11],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 0.78, 3.163],
+      "size": [0.32, 0.24, 0.125],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 0.78, 3.163],
+      "size": [0.32, 0.24, 0.125],
+      "color": "lamp",
+      "collide": false
+    }
+  ]
+}

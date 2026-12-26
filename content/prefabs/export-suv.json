@@ -1,0 +1,321 @@
+{
+  "formatVersion": 3,
+  "id": "export-suv",
+  "name": "New car, SUV",
+  "tags": ["vehicle", "industrial"],
+  "front": 0,
+  "colors": {
+    "paint": "#6f7f8a",
+    "film": "#dfe3e2",
+    "glass": "#2c3e50",
+    "tire": "#232425",
+    "hub": "#9aa0a4",
+    "trim": "#2f3337",
+    "lamp": "#dcd8c6",
+    "tail": "#93302b"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0],
+      "size": [1.8, 0.56, 4.3],
+      "color": "paint"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 1.54],
+      "size": [1.78, 0.14, 1.18],
+      "color": "paint",
+      "top": [1.6, 1.05],
+      "lean": [0, -0.05],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.06, 1.5],
+      "size": [1.44, 0.02, 0.9],
+      "color": "film",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -0.575],
+      "size": [1.72, 0.7, 3.05],
+      "color": "glass",
+      "top": [1.42, 2.4],
+      "lean": [0, -0.16]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.62, -0.76],
+      "size": [1.46, 0.06, 2.4],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.68, -0.75],
+      "size": [1.2, 0.02, 2],
+      "color": "film",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 0.42],
+      "size": [1.77, 0.71, 0.14],
+      "color": "paint",
+      "top": [1.45, 0.12],
+      "lean": [0, -0.1],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -0.62],
+      "size": [1.77, 0.71, 0.14],
+      "color": "paint",
+      "top": [1.45, 0.12],
+      "lean": [0, 0],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -1.72],
+      "size": [1.77, 0.71, 0.14],
+      "color": "paint",
+      "top": [1.45, 0.12],
+      "lean": [0, 0.06],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.59, 1.7, -0.8],
+      "size": [0.06, 0.06, 2],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.94, 1, 0.59],
+      "size": [0.16, 0.14, 0.14],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.879, 0.46, -0.44],
+      "size": [0.058, 0.44, 0.02],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.879, 0.46, 0.61],
+      "size": [0.058, 0.44, 0.02],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.59, 1.7, -0.8],
+      "size": [0.06, 0.06, 2],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.94, 1, 0.59],
+      "size": [0.16, 0.14, 0.14],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.879, 0.46, -0.44],
+      "size": [0.058, 0.44, 0.02],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.879, 0.46, 0.61],
+      "size": [0.058, 0.44, 0.02],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.756, 0.32, 1.34],
+      "size": [0.312, 0.52, 0.92],
+      "color": "trim",
+      "top": [0.312, 0.56],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.78, 0.25, 1.34],
+      "radius": 0.36,
+      "height": 0.22,
+      "color": "tire",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.89, 0.34, 1.34],
+      "radius": 0.198,
+      "height": 0.04,
+      "color": "hub",
+      "sides": 8,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.756, 0.32, -1.34],
+      "size": [0.312, 0.52, 0.92],
+      "color": "trim",
+      "top": [0.312, 0.56],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.78, 0.25, -1.34],
+      "radius": 0.36,
+      "height": 0.22,
+      "color": "tire",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.89, 0.34, -1.34],
+      "radius": 0.198,
+      "height": 0.04,
+      "color": "hub",
+      "sides": 8,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.86, 0.3, 0],
+      "size": [0.12, 0.14, 1.68],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.756, 0.32, 1.34],
+      "size": [0.312, 0.52, 0.92],
+      "color": "trim",
+      "top": [0.312, 0.56],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.78, 0.25, 1.34],
+      "radius": 0.36,
+      "height": 0.22,
+      "color": "tire",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.89, 0.34, 1.34],
+      "radius": 0.198,
+      "height": 0.04,
+      "color": "hub",
+      "sides": 8,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.756, 0.32, -1.34],
+      "size": [0.312, 0.52, 0.92],
+      "color": "trim",
+      "top": [0.312, 0.56],
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.78, 0.25, -1.34],
+      "radius": 0.36,
+      "height": 0.22,
+      "color": "tire",
+      "sides": 14,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.89, 0.34, -1.34],
+      "radius": 0.198,
+      "height": 0.04,
+      "color": "hub",
+      "sides": 8,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 0.3, 0],
+      "size": [0.12, 0.14, 1.68],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 2.11],
+      "size": [1.76, 0.22, 0.2],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, -2.11],
+      "size": [1.76, 0.24, 0.2],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 2.143],
+      "size": [1, 0.18, 0.085],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.69, 0.64, 2.125],
+      "size": [0.3, 0.16, 0.11],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.745, 0.68, -2.135],
+      "size": [0.21, 0.3, 0.09],
+      "color": "tail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.69, 0.64, 2.125],
+      "size": [0.3, 0.16, 0.11],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.745, 0.68, -2.135],
+      "size": [0.21, 0.3, 0.09],
+      "color": "tail",
+      "collide": false
+    }
+  ]
+}

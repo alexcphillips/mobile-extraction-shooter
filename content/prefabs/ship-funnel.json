@@ -1,0 +1,136 @@
+{
+  "formatVersion": 3,
+  "id": "ship-funnel",
+  "name": "Ship funnel",
+  "tags": ["industrial", "landmark"],
+  "front": 0,
+  "colors": {
+    "paint": "#c4512f",
+    "band": "#e2e2da",
+    "dark": "#2f3538",
+    "trim": "#8f9698",
+    "pipe": "#5a5f61"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3, 1, 2.8],
+      "color": "band"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, 0],
+      "size": [2.84, 6.2, 2.64],
+      "color": "paint",
+      "top": [2.3, 2.1],
+      "lean": [0, -0.15]
+    },
+    {
+      "type": "box",
+      "pos": [0, 4, -0.085],
+      "size": [2.66, 1.1, 2.55],
+      "color": "band",
+      "top": [2.52, 2.4],
+      "lean": [0, -0.03],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 7.2, -0.15],
+      "size": [2.44, 0.35, 2.24],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.55, 7.5, 0.15],
+      "radius": 0.28,
+      "height": 1,
+      "color": "pipe",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 7.5, -0.7],
+      "radius": 0.2,
+      "height": 1.2,
+      "color": "pipe",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.6, 7.5, 0.1],
+      "radius": 0.2,
+      "height": 1.4,
+      "color": "pipe",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.375, 1.5, 0],
+      "size": [0.15, 0.16, 1.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.375, 1.8, 0],
+      "size": [0.15, 0.16, 1.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.375, 2.1, 0],
+      "size": [0.15, 0.16, 1.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.375, 2.4, 0],
+      "size": [0.15, 0.16, 1.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.375, 1.5, 0],
+      "size": [0.15, 0.16, 1.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.375, 1.8, 0],
+      "size": [0.15, 0.16, 1.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.375, 2.1, 0],
+      "size": [0.15, 0.16, 1.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.375, 2.4, 0],
+      "size": [0.15, 0.16, 1.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.15, 1.41],
+      "size": [0.7, 0.8, 0.06],
+      "color": "trim",
+      "collide": false
+    }
+  ]
+}
