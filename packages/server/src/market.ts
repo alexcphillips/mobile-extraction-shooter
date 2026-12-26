@@ -16,6 +16,15 @@ import {
   type PlateRefund,
   buyFor,
   buyListing,
+  cantOrder,
+  placeOrder,
+  sellToOrders,
+  stackSize,
+  itemDef,
+  type MarketBidsResponse,
+  type MarketWantedGroup,
+  type MarketWantedResponse,
+  type MyOrder,
   fillPool,
   isPooled,
   fromEscrow,
@@ -60,6 +69,8 @@ import { profileWorth } from './worth';
  *   the profile is written, and a last check (checkStatement) rolls the whole batch back
  *   unless every one was marked.
  * The seller's profile is never written by a buyer: their money waits on the sale.
+ * Buy orders mirror this (their own section below): the buyer's money is in the order from
+ * the start, a fill writes only the seller's profile, and the buyer collects the items.
  */
 
 /** The row of batch_checks: a batch's last statement, which fails (rolling it back) unless `cond`. */
@@ -285,7 +296,7 @@ market.get('/mine', async (c) => {
   const db = c.env.DB;
   const account = c.var.account;
   const now = Date.now();
-  const [rows, sales, returns] = await Promise.all([
+  const [rows, sales, returns, orderRows, bought] = await Promise.all([
     db
       .prepare(
         `SELECT l.*, a.username FROM market_listings l JOIN accounts a ON a.id = l.seller_id
@@ -309,7 +320,37 @@ market.get('/mine', async (c) => {
       )
       .bind(account, now)
       .first<{ n: number }>(),
+    db
+      .prepare(
+        `SELECT l.* FROM market_orders l
+         WHERE l.buyer_id = ?
+           AND ((${OPEN}) OR (l.refunded_at IS NULL AND l.remaining > 0) OR l.created_at > ?)
+         ORDER BY l.created_at DESC LIMIT 100`,
+      )
+      .bind(account, now, now - MARKET.historyMs)
+      .all<OrderRow>(),
+    db
+      .prepare(
+        'SELECT coalesce(sum(count), 0) AS n FROM market_fills WHERE buyer_id = ? AND collected_at IS NULL',
+      )
+      .bind(account)
+      .first<{ n: number }>(),
   ]);
+  const orders: MyOrder[] = orderRows.results.map((r) => {
+    const status = statusOf(r, now);
+    return {
+      id: r.id,
+      item: r.item,
+      price: r.price,
+      count: r.count,
+      filled: r.count - r.remaining,
+      fee: r.fee,
+      status,
+      toRefund: status !== 'open' && r.refunded_at === null ? r.remaining * r.price : 0,
+      createdAt: r.created_at,
+      expiresAt: r.expires_at,
+    };
+  });
   // Plates' listings (ID-6) are left out: their items are gone.
   const known = loadItems();
   const listings: MyListing[] = rows.results
@@ -330,6 +371,9 @@ market.get('/mine', async (c) => {
     money: sales?.money ?? 0,
     sales: sales?.n ?? 0,
     returns: returns?.n ?? 0,
+    orders,
+    bought: bought?.n ?? 0,
+    refunds: orders.reduce((n, o) => n + o.toRefund, 0),
     now,
   } satisfies MyMarketResponse);
 });
@@ -684,6 +728,309 @@ market.post('/pool/:item/buy', async (c) => {
   return c.json(await profileResponse(db, account));
 });
 
+// --- Buy orders (features/market.md → Buy orders) ---
+
+interface OrderRow {
+  id: string;
+  buyer_id: string;
+  item: string;
+  count: number;
+  remaining: number;
+  price: number;
+  fee: number;
+  created_at: number;
+  expires_at: number;
+  canceled_at: number | null;
+  refunded_at: number | null;
+}
+
+/** An item's open buy orders, not the seller's own (binds: item, account, now). */
+const BIDS = `FROM market_orders l WHERE l.item = ? AND l.buyer_id <> ? AND ${OPEN}`;
+
+/**
+ * Browses what's wanted: one row per item with open buy orders, its best bid and how many
+ * are wanted, best bid first. Your own orders are left out: the tiles show what you can
+ * sell (yours are in My orders).
+ */
+market.get('/wanted', async (c) => {
+  const q = c.req.query();
+  const now = Date.now();
+  const open = openWhere(q, now);
+  if (!open) return c.json({ groups: [], total: 0, now } satisfies MarketWantedResponse);
+  const page = pageOf(q);
+  const db = c.env.DB;
+  const sql = `FROM market_orders l WHERE ${open.where} AND l.buyer_id <> ?`;
+  const binds = [...open.binds, c.var.account];
+  const [rows, total] = await Promise.all([
+    db
+      .prepare(
+        `SELECT l.item, max(l.price) AS price, sum(l.remaining) AS wanted, count(*) AS orders
+         ${sql} GROUP BY l.item ORDER BY price DESC, l.item ASC LIMIT ? OFFSET ?`,
+      )
+      .bind(...binds, MARKET.itemsPageSize, page * MARKET.itemsPageSize)
+      .all<MarketWantedGroup>(),
+    db
+      .prepare(`SELECT count(DISTINCT l.item) AS n ${sql}`)
+      .bind(...binds)
+      .first<{ n: number }>(),
+  ]);
+  return c.json({
+    groups: rows.results,
+    total: total?.n ?? 0,
+    now,
+  } satisfies MarketWantedResponse);
+});
+
+/** The cheapest open listing of an item by someone else, or null. */
+async function cheapestListing(
+  db: D1Database,
+  item: string,
+  account: string,
+  now: number,
+): Promise<number | null> {
+  const row = await db
+    .prepare(`SELECT min(l.price) AS price ${POOL}`)
+    .bind(item, account, now)
+    .first<{ price: number | null }>();
+  return row?.price ?? null;
+}
+
+/** An item's buy orders as one pool: its bid levels, highest first, without your own. */
+market.get('/wanted/:item', async (c) => {
+  const item = c.req.param('item');
+  const now = Date.now();
+  if (cantOrder(loadItems(), item)) return fail(c, 'not-found');
+  const db = c.env.DB;
+  const [rows, cheapest] = await Promise.all([
+    db
+      .prepare(
+        `SELECT l.price AS price, sum(l.remaining) AS count ${BIDS} GROUP BY l.price ORDER BY l.price DESC`,
+      )
+      .bind(item, c.var.account, now)
+      .all<PoolLevel>(),
+    cheapestListing(db, item, c.var.account, now),
+  ]);
+  return c.json({
+    item,
+    levels: rows.results,
+    wanted: rows.results.reduce((n, l) => n + l.count, 0),
+    cheapest,
+    now,
+  } satisfies MarketBidsResponse);
+});
+
+/**
+ * Places a buy order: the order row goes in only while the buyer's profile is at the
+ * version read, and the profile (less the cost and the fee) is written only if that row is
+ * there. A bid at or over the cheapest listing is refused: buying that is the better deal,
+ * and orders never match listings by themselves.
+ */
+market.post('/orders', async (c) => {
+  const raw = await body(c);
+  if (
+    !isObject(raw) ||
+    typeof raw.version !== 'number' ||
+    typeof raw.item !== 'string' ||
+    !Number.isInteger(raw.price) ||
+    !Number.isInteger(raw.count)
+  )
+    return fail(c, 'bad-request', 'version, item, price and count are required');
+  const price = raw.price as number;
+  const count = raw.count as number;
+  const db = c.env.DB;
+  const account = c.var.account;
+  const current = await profileResponse(db, account);
+  if (current.raid) return fail(c, 'in-raid');
+  if (current.version !== raw.version) return fail(c, 'stale');
+  const now = Date.now();
+  const up = await db
+    .prepare(`SELECT count(*) AS n FROM market_orders l WHERE l.buyer_id = ? AND ${OPEN}`)
+    .bind(account, now)
+    .first<{ n: number }>();
+  if ((up?.n ?? 0) >= MARKET.maxOrders)
+    return fail(c, 'invalid', `you can have ${MARKET.maxOrders} buy orders up at once`);
+  const { profile, version } = current;
+  const made = placeOrder(profile, loadItems(), raw.item, price, count);
+  if (typeof made === 'string') return fail(c, 'invalid', made);
+  const cheapest = await cheapestListing(db, raw.item, account, now);
+  if (cheapest !== null && price >= cheapest)
+    return fail(c, 'invalid', `one is listed at ${formatTotal(cheapest)}: buy that instead`);
+  const id = crypto.randomUUID();
+  const results = await runChecked(db, [
+    db
+      .prepare(
+        `INSERT INTO market_orders
+           (id, buyer_id, item, type, category, count, remaining, price, fee, created_at, expires_at)
+         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+         WHERE ${AT_VERSION}
+           AND (SELECT count(*) FROM market_orders l WHERE l.buyer_id = ? AND ${OPEN}) < ?`,
+      )
+      .bind(
+        id,
+        account,
+        made.def.id,
+        made.def.type,
+        (made.def.type === 'loot' ? made.def.category : undefined) ?? null,
+        count,
+        count,
+        price,
+        made.fee,
+        now,
+        now + MARKET.durationMs,
+        account,
+        version,
+        account,
+        now,
+        MARKET.maxOrders,
+      ),
+    writeProfileIf(
+      db,
+      account,
+      version,
+      profile,
+      'market-order',
+      'EXISTS (SELECT 1 FROM market_orders WHERE id = ?)',
+      id,
+    ),
+    checkStatement(
+      db,
+      `NOT EXISTS (SELECT 1 FROM market_orders WHERE id = ?)
+       OR (SELECT version FROM profiles WHERE account_id = ?) = ?`,
+      id,
+      account,
+      version + 1,
+    ),
+  ]);
+  if (!results?.[1]?.meta.changes) return fail(c, 'stale');
+  return c.json(await profileResponse(db, account), 201);
+});
+
+/**
+ * Sells `count` of an item from the stash into its buy orders, filling the best bid first,
+ * then the oldest, for no less than the total the seller saw. One batch: a fill per order
+ * it sells into, each guarded by that order's count left as read; the seller's profile
+ * (items out, money in) written only if every fill went in; and a last check rolls it all
+ * back if only some did. The buyers' profiles aren't written: their items wait on the fills.
+ */
+market.post('/wanted/:item/fill', async (c) => {
+  const raw = await body(c);
+  if (
+    !isObject(raw) ||
+    typeof raw.version !== 'number' ||
+    !Number.isInteger(raw.count) ||
+    !Number.isInteger(raw.total)
+  )
+    return fail(c, 'bad-request', 'version, count and total are required');
+  const count = raw.count as number;
+  const seen = raw.total as number;
+  if (count < 1) return fail(c, 'bad-request', 'count must be at least 1');
+  const items = loadItems();
+  const id = c.req.param('item');
+  if (cantOrder(items, id)) return fail(c, 'not-found');
+  const db = c.env.DB;
+  const account = c.var.account;
+  const now = Date.now();
+  const rows = await db
+    .prepare(`SELECT l.* ${BIDS} ORDER BY l.price DESC, l.created_at ASC, l.id ASC`)
+    .bind(id, account, now)
+    .all<OrderRow>();
+  const fills = fillPool(rows.results, count);
+  if (!fills) {
+    const left = rows.results.reduce((n, r) => n + r.remaining, 0);
+    return fail(c, 'invalid', left ? `only ${left} wanted now` : 'nobody wants any now');
+  }
+  const total = fills.reduce((n, f) => n + f.take * f.listing.price, 0);
+  if (total < seen)
+    return fail(c, 'invalid', `the total is now ${formatTotal(total)}: check it and sell again`);
+  const current = await profileResponse(db, account);
+  if (current.raid) return fail(c, 'in-raid');
+  if (current.version !== raw.version) return fail(c, 'stale');
+  const { profile, version } = current;
+  const bad = sellToOrders(profile, items, id, count, total);
+  if (bad) return fail(c, 'invalid', bad);
+  const made = JSON.stringify(fills.map(() => crypto.randomUUID()));
+  const ids = JSON.parse(made) as string[];
+  const MADE = 'SELECT count(*) FROM market_fills WHERE id IN (SELECT value FROM json_each(?))';
+  const results = await runChecked(db, [
+    ...fills.flatMap(({ listing: order, take }, i) => [
+      db
+        .prepare(
+          `INSERT INTO market_fills (id, order_id, buyer_id, seller_id, item, count, total, filled_at)
+           SELECT ?, l.id, l.buyer_id, ?, l.item, ?, ?, ? FROM market_orders l
+           WHERE l.id = ? AND l.buyer_id <> ? AND ${OPEN} AND l.remaining = ? AND l.price = ?
+             AND ${AT_VERSION}`,
+        )
+        .bind(
+          ids[i]!,
+          account,
+          take,
+          take * order.price,
+          now,
+          order.id,
+          account,
+          now,
+          order.remaining,
+          order.price,
+          account,
+          version,
+        ),
+      db
+        .prepare(
+          'UPDATE market_orders SET remaining = remaining - ? WHERE id = ? AND EXISTS (SELECT 1 FROM market_fills WHERE id = ?)',
+        )
+        .bind(take, order.id, ids[i]!),
+    ]),
+    writeProfileIf(db, account, version, profile, 'market-fill', `(${MADE}) = ?`, made, ids.length),
+    // Every fill and the profile, or none: an order that changed under the batch undoes it all.
+    checkStatement(
+      db,
+      `(${MADE}) = 0 OR ((${MADE}) = ? AND (SELECT version FROM profiles WHERE account_id = ?) = ?)`,
+      made,
+      made,
+      ids.length,
+      account,
+      version + 1,
+    ),
+  ]);
+  if (!results?.[fills.length * 2]?.meta.changes) {
+    // Nothing happened: the orders changed under it, or the profile moved on.
+    const still = await db
+      .prepare(`SELECT l.id, l.remaining ${BIDS}`)
+      .bind(id, account, Date.now())
+      .all<{ id: string; remaining: number }>();
+    const changed = fills.some(
+      ({ listing: order }) =>
+        still.results.find((r) => r.id === order.id)?.remaining !== order.remaining,
+    );
+    return changed
+      ? fail(c, 'invalid', 'the orders changed as you sold: check the total and sell again')
+      : fail(c, 'stale');
+  }
+  return c.json(await profileResponse(db, account));
+});
+
+/** Takes a buy order down; the money left in it comes back with the next collect. */
+market.post('/orders/:id/cancel', async (c) => {
+  const db = c.env.DB;
+  const account = c.var.account;
+  const now = Date.now();
+  const res = await db
+    .prepare(
+      `UPDATE market_orders SET canceled_at = ?
+       WHERE id = ? AND buyer_id = ? AND canceled_at IS NULL AND remaining > 0 AND expires_at > ?`,
+    )
+    .bind(now, c.req.param('id'), account, now)
+    .run();
+  if (!res.meta.changes) {
+    const mine = await db
+      .prepare('SELECT 1 FROM market_orders WHERE id = ? AND buyer_id = ?')
+      .bind(c.req.param('id'), account)
+      .first();
+    return mine ? fail(c, 'invalid', 'that order is already closed') : fail(c, 'not-found');
+  }
+  return c.json({ ok: true });
+});
+
 /** Takes a listing down; what's left comes back with the next collect. */
 market.post('/:id/cancel', async (c) => {
   const db = c.env.DB;
@@ -725,7 +1072,7 @@ market.post('/collect', async (c) => {
   if (current.version !== raw.version) return fail(c, 'stale');
   const { profile, version } = current;
   const now = Date.now();
-  const [sales, returns] = await Promise.all([
+  const [sales, returns, fills, refunds] = await Promise.all([
     db
       .prepare(
         'SELECT id, total FROM market_sales WHERE seller_id = ? AND collected_at IS NULL ORDER BY sold_at',
@@ -741,8 +1088,30 @@ market.post('/collect', async (c) => {
       )
       .bind(account, now)
       .all<{ id: string; data: string; remaining: number }>(),
+    db
+      .prepare(
+        'SELECT id, item, count FROM market_fills WHERE buyer_id = ? AND collected_at IS NULL ORDER BY filled_at',
+      )
+      .bind(account)
+      .all<{ id: string; item: string; count: number }>(),
+    db
+      .prepare(
+        `SELECT id, remaining, price FROM market_orders
+         WHERE buyer_id = ? AND refunded_at IS NULL AND remaining > 0
+           AND (canceled_at IS NOT NULL OR expires_at <= ?)
+         ORDER BY created_at`,
+      )
+      .bind(account, now)
+      .all<{ id: string; remaining: number; price: number }>(),
   ]);
-  const collected: MarketCollected = { money: 0, sales: 0, returned: 0, toMail: 0 };
+  const collected: MarketCollected = {
+    money: 0,
+    sales: 0,
+    returned: 0,
+    toMail: 0,
+    bought: 0,
+    refunded: 0,
+  };
   const saleIds: string[] = [];
   for (const s of sales.results) {
     if (profile.money + s.total > PROFILE.maxMoney) break;
@@ -751,6 +1120,16 @@ market.post('/collect', async (c) => {
     saleIds.push(s.id);
   }
   collected.sales = saleIds.length;
+  // Closed orders' money back, each only at the count read: a fill since would change it.
+  const refunded: [string, number][] = [];
+  for (const r of refunds.results) {
+    const sum = r.remaining * r.price;
+    if (profile.money + sum > PROFILE.maxMoney) break;
+    profile.money += sum;
+    collected.money += sum;
+    collected.refunded += sum;
+    refunded.push([r.id, r.remaining]);
+  }
   const back: [string, number][] = [];
   const items = loadItems();
   const start = Math.min(page as number, profile.stash.length - 1);
@@ -782,6 +1161,29 @@ market.post('/collect', async (c) => {
     back.push([r.id, r.remaining]);
   }
   collected.returned = back.length - collected.toMail - platesBack;
+  // What buy orders bought: never found in raid, as anything bought.
+  const fillIds: string[] = [];
+  const boughtMailed: Item[] = [];
+  let ordersMailed = 0;
+  for (const f of fills.results) {
+    fillIds.push(f.id);
+    // An item retired since it was bought has nothing to give.
+    if (!items.has(f.item)) continue;
+    collected.bought += f.count;
+    if (addItemToStash(profile, items, { item: f.item, count: f.count }, start)) continue;
+    const size = stackSize(itemDef(items, f.item));
+    for (let left = f.count; left > 0; left -= size)
+      boughtMailed.push({ item: f.item, count: Math.min(left, size) });
+    ordersMailed++;
+  }
+  collected.toMail += ordersMailed;
+  if (boughtMailed.length)
+    sendMail(profile, {
+      at: now,
+      title: 'Market orders filled',
+      text: `Your stash had no room for what ${ordersMailed} filled buy order${ordersMailed === 1 ? '' : 's'} bought, so it came here.`,
+      items: boughtMailed,
+    });
   if (mailed.length)
     sendMail(profile, {
       at: now,
@@ -792,7 +1194,7 @@ market.post('/collect', async (c) => {
   if (plates.length) sendMail(profile, plateMail(plates, now));
   // Listed before a gun's own magazine became part of it (ID-10).
   if (mags.sold.size) sendMail(profile, magazineMail(mags, now, true));
-  if (!saleIds.length && !back.length)
+  if (!saleIds.length && !back.length && !fillIds.length && !refunded.length)
     return c.json({ ...current, collected } satisfies MarketCollectResponse);
   const op = crypto.randomUUID();
   const results = await runChecked(db, [
@@ -813,16 +1215,39 @@ market.post('/collect', async (c) => {
            AND ${AT_VERSION}`,
       )
       .bind(now, op, account, JSON.stringify(back), account, version),
+    db
+      .prepare(
+        `UPDATE market_fills SET collected_at = ?, collect_op = ?
+         WHERE buyer_id = ? AND collected_at IS NULL AND id IN (SELECT value FROM json_each(?))
+           AND ${AT_VERSION}`,
+      )
+      .bind(now, op, account, JSON.stringify(fillIds), account, version),
+    db
+      .prepare(
+        `UPDATE market_orders SET refunded_at = ?, refund_op = ?
+         WHERE buyer_id = ? AND refunded_at IS NULL
+           AND (canceled_at IS NOT NULL OR expires_at <= ?)
+           AND remaining = (SELECT json_extract(j.value, '$[1]') FROM json_each(?) j
+                            WHERE json_extract(j.value, '$[0]') = market_orders.id)
+           AND ${AT_VERSION}`,
+      )
+      .bind(now, op, account, now, JSON.stringify(refunded), account, version),
     writeProfile(db, account, version, profile, 'market-collect'),
     checkStatement(
       db,
       `(SELECT count(*) FROM market_sales WHERE collect_op = ?) = ?
        AND (SELECT count(*) FROM market_listings WHERE return_op = ?) = ?
+       AND (SELECT count(*) FROM market_fills WHERE collect_op = ?) = ?
+       AND (SELECT count(*) FROM market_orders WHERE refund_op = ?) = ?
        AND (SELECT version FROM profiles WHERE account_id = ?) = ?`,
       op,
       saleIds.length,
       op,
       back.length,
+      op,
+      fillIds.length,
+      op,
+      refunded.length,
       account,
       version + 1,
     ),

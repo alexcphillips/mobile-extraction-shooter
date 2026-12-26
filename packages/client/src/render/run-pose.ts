@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { armKey, knifeTurnIn, palmOf } from './knife-hold';
 
 /*
  * How the hands carry what they hold in first person while sprinting: a long gun across the
@@ -32,6 +33,8 @@ interface Carry {
   turn: Triple;
   side: { at: Triple; turn: Triple };
   bounce: { at: Triple; turn: Triple };
+  /** Where each sleeve runs toward, out of view: the elbows, relative to the camera. */
+  elbows: { right: THREE.Vector3; left: THREE.Vector3 };
 }
 
 const CARRY: Record<'rifle' | 'pistol', Carry> = {
@@ -41,13 +44,21 @@ const CARRY: Record<'rifle' | 'pistol', Carry> = {
     turn: [0.95, 0.2, 0.25],
     side: { at: [0.022, 0.002, 0.012], turn: [0.07, 0.01, 0.08] },
     bounce: { at: [0, 0.013, 0.004], turn: [0, 0.035, 0.015] },
+    elbows: {
+      right: new THREE.Vector3(0.36, -0.42, 0),
+      left: new THREE.Vector3(-0.3, -0.5, -0.12),
+    },
   },
   // Drawn in to the chest, muzzle down to the left.
   pistol: {
-    at: [0.09, -0.12, -0.36],
-    turn: [0.6, -0.35, 0.2],
+    at: [0.1, -0.125, -0.36],
+    turn: [0.32, -0.3, 0.12],
     side: { at: [0.03, 0.006, 0.02], turn: [0.1, 0.05, 0.12] },
     bounce: { at: [0, 0.014, 0.005], turn: [0, 0.05, 0.02] },
+    elbows: {
+      right: new THREE.Vector3(0.32, -0.42, 0),
+      left: new THREE.Vector3(-0.26, -0.46, -0.08),
+    },
   },
 };
 
@@ -75,21 +86,32 @@ export function runCarry(hold: 'rifle' | 'pistol', steps: number, out: HandPose)
   return out;
 }
 
-/** The right arm at the two ends of its pump: the fist, its turn and the elbow. */
-const key = (at: Triple, turn: Triple, elbow: Triple) => ({
-  at: new THREE.Vector3(...at),
-  turn: new THREE.Quaternion().setFromEuler(new THREE.Euler(turn[1], turn[0], turn[2], 'YXZ')),
-  elbow: new THREE.Vector3(...elbow),
-});
+/** The elbows a carried gun's sleeves run toward. */
+export function runElbows(hold: 'rifle' | 'pistol'): Carry['elbows'] {
+  return CARRY[hold].elbows;
+}
+
+/**
+ * The right arm at the two ends of its pump, keyed as an arm (knife-hold.ts → armKey): the
+ * fist up ahead of the chest, the thumb up and the blade standing, then down by the hip.
+ */
+const key = (wrist: Triple, elbow: Triple, roll: number, ulnar: number) => {
+  const arm = armKey(wrist, elbow, roll, ulnar);
+  return {
+    at: palmOf(arm.wrist, arm.hand, new THREE.Vector3()),
+    turn: knifeTurnIn(arm.hand, new THREE.Quaternion()),
+    elbow: arm.elbow,
+  };
+};
 const PUMP = {
-  front: key([0.1, -0.07, -0.46], [0.6, 0.85, 0.15], [0.25, -0.34, -0.16]),
-  rear: key([0.2, -0.24, -0.34], [0.3, 0.1, -0.1], [0.32, -0.3, 0.05]),
+  front: key([0.15, -0.1, -0.43], [0.27, -0.37, -0.14], 1.25, 0.3),
+  rear: key([0.27, -0.48, -0.15], [0.31, -0.27, 0.1], 1.35, 0.3),
 } as const;
 /** How far the fist bows outward midway, so it swings past the hip and not along a line. */
 const PUMP_BOW = 0.025;
 
 /**
- * The knife fist `steps` into a run, and its elbow: forward on one step, back on the next. The
+ * The knife's grip and turn `steps` into a run, and the arm's elbow: forward on one step, back on the next. The
  * left arm is the same a step later, mirrored.
  */
 export function runPump(steps: number, out: HandPose, elbow: THREE.Vector3): HandPose {

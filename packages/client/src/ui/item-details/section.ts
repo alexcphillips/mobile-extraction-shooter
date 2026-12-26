@@ -95,6 +95,8 @@ export interface OwnActions {
     /** Why the market is shut for the player, if it is. */
     locked: string | null;
     run: (price: number, count: number) => Promise<void>;
+    /** Sells `count` into the item's buy orders for `total`; left out where it can't be (worn gear). */
+    fill?: ((count: number, total: number) => Promise<void>) | undefined;
   } | null;
   /**
    * Repair (repair-kits.md → Repairs), on armor, an armored rig or a visor: `only` limits it

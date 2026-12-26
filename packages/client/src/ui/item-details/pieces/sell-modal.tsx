@@ -116,6 +116,13 @@ export function SellModal({
                 await list.run(price, c);
                 onClose();
               }}
+              onFill={
+                list.fill &&
+                (async (c, total) => {
+                  await list.fill!(c, total);
+                  onClose();
+                })
+              }
             />
           ) : (
             <>

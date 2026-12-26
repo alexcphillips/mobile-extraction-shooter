@@ -310,7 +310,8 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     call('GET', '/market/mine').then(
       async (res) => {
         const m = (await res.json()) as MyMarketResponse;
-        if (live) setMarketWaiting(m.sales + m.returns);
+        if (live)
+          setMarketWaiting(m.sales + m.returns + (m.bought > 0 ? 1 : 0) + (m.refunds > 0 ? 1 : 0));
       },
       () => {},
     );
@@ -462,6 +463,17 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     setNotice(`${what}: ${err.message}`);
   };
 
+  /** Sells into an item's buy orders (the market's Wanted tab, and the listing screen). */
+  const fillOrders = (item: string, count: number, total: number, on: number): Promise<void> => {
+    const name = itemDef(opts.items, item).name;
+    return saver
+      .fillOrders(item, count, total)
+      .then(
+        (r) => reopen(r, on, `Sold ${name} ×${count} to buy orders for ${formatMoney(total)}.`),
+        refused(`${name} wasn't sold`),
+      );
+  };
+
   // The lobby's drawers and the deploy screen (2026-11-09).
   const [sheet, setSheet] = useState<null | 'deploy' | 'modes' | 'party'>(null);
   // A member tapped on the stage: the party drawer opens on them.
@@ -607,17 +619,37 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
               refused(`${name} wasn't bought`),
             );
         }}
+        onFill={(item, count, total) => fillOrders(item, count, total, startPage)}
+        onOrder={(item, price, count) => {
+          const name = itemDef(opts.items, item).name;
+          return saver
+            .placeOrder(item, price, count)
+            .then(
+              (r) =>
+                reopen(
+                  r,
+                  startPage,
+                  `Buy order up: ${name} ×${count} at ${formatMoney(price)} each.`,
+                ),
+              refused(`The order for ${name} wasn't placed`),
+            );
+        }}
         onCollect={() =>
           saver.collectMarket(startPage).then((r) => {
             const c = r.collected;
             const said: string[] = [];
             if (c.sales)
-              said.push(`${formatMoney(c.money)} from ${c.sales} sale${c.sales === 1 ? '' : 's'}`);
+              said.push(
+                `${formatMoney(c.money - c.refunded)} from ${c.sales} sale${c.sales === 1 ? '' : 's'}`,
+              );
             if (c.returned)
               said.push(`the items of ${c.returned} listing${c.returned === 1 ? '' : 's'}`);
-            const waiting = c.toMail
-              ? ` ${c.toMail} listing${c.toMail === 1 ? "'s" : "s'"} items had no room and went to Mail.`
-              : '';
+            if (c.bought)
+              said.push(
+                `${c.bought.toLocaleString()} item${c.bought === 1 ? '' : 's'} your buy orders bought`,
+              );
+            if (c.refunded) said.push(`${formatMoney(c.refunded)} back from closed buy orders`);
+            const waiting = c.toMail ? ` Some items had no room and went to Mail.` : '';
             if (said.length) reopen(r, startPage, `Collected ${said.join(' and ')}.${waiting}`);
             else if (waiting) setNotice(waiting.trim());
           }, refused('Nothing was collected'))
@@ -690,9 +722,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     );
   }
   if (page === 'friends') {
-    return (
-      <FriendsPage party={party} onBack={goBack} bar={bar} onParty={setPartyRes} />
-    );
+    return <FriendsPage party={party} onBack={goBack} bar={bar} onParty={setPartyRes} />;
   }
   // Dev builds only (T3): the check lets a production build leave the page out.
   if (page === 'leaderboards') {
@@ -780,6 +810,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
               refused(`${name} wasn't listed`),
             );
         }}
+        onFill={(item, count, total, on) => fillOrders(item, count, total, on)}
         onUpgradePage={
           opts.hangar.some((m) => m.id === STASH_MODULE)
             ? () => navigate('hangar', { hangarStart: STASH_MODULE })
@@ -1186,6 +1217,7 @@ function StashPage({
   onUpgradePage,
   onSell,
   onList,
+  onFill,
   startPage,
   view,
   reselect,
@@ -1204,6 +1236,8 @@ function StashPage({
   onSell: (refs: ItemRef[], page: number, count?: number) => Promise<void>;
   /** Lists `count` of an item on the market at `price` each. Resolves when listed or refused. */
   onList: (from: ItemRef, price: number, count: number, page: number) => Promise<void>;
+  /** Sells `count` of an item into its buy orders for `total`. Resolves when sold or refused. */
+  onFill: (item: string, count: number, total: number, page: number) => Promise<void>;
   /** The page to show when the stash is (re)opened. */
   startPage: number;
   /** Where the stash tells the menu its page and selection, for Back to bring them back. */
@@ -1269,6 +1303,7 @@ function StashPage({
         stash: true,
         sell: (refs, count) => onSell(refs, pageOf(), count),
         list: (ref, price, count) => onList(ref, price, count, pageOf()),
+        fill: (item, count, total) => onFill(item, count, total, pageOf()),
         market: () => ({ money: stash.profile.money, locked: marketLocked(stash.profile) }),
         get account(): PlayerView {
           // The links are new each render but do the same (they only set the menu's state).

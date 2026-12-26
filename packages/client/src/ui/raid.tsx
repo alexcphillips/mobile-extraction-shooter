@@ -38,6 +38,8 @@ export interface InventoryContext {
   sell?: (refs: ItemRef[], count?: number) => Promise<void>;
   /** Between raids: lists `count` of an item on the market at `price` each; resolves when done or refused. */
   list?: (ref: ItemRef, price: number, count: number) => Promise<void>;
+  /** Sells `count` of an item in the stash into its buy orders, for no less than `total`. */
+  fill?: (item: string, count: number, total: number) => Promise<void>;
   /** Between raids: the money there is for a listing's fee, and why the market is shut, if it is. */
   market?: () => { money: number; locked: string | null };
   /** Between raids: the player, for an item's Usage and Source. */

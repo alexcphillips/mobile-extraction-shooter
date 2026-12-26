@@ -1,7 +1,11 @@
 import {
   MARKET,
   MARKET_CATEGORIES,
+  bidBounds,
   cantList,
+  cantOrder,
+  marketFee,
+  orderStock,
   condition,
   createItem,
   isPooled,
@@ -17,6 +21,11 @@ import {
   type MarketCategory,
   type MarketItemGroup,
   type MarketItemsResponse,
+  type MarketBidsResponse,
+  type MarketWantedGroup,
+  type MarketWantedResponse,
+  type MyOrder,
+  type Profile,
   type MarketPoolResponse,
   type MarketListing,
   type MarketSearchResponse,
@@ -55,11 +64,13 @@ import { colorOf } from './raid-screen';
  * listing, with a search, category chips (and the loot categories under Loot), a sort
  * and an item's own offers a tap away. Sell: what in the stash can be listed, with the
  * vendor's price as the floor and the fee shown. My listings: yours, to cancel, and the
- * money and items waiting are collected whenever the page opens. Each list is one panel of
+ * money and items waiting are collected whenever the page opens. Wanted: the buy orders
+ * (market.md → Buy orders), one tile per item, opening on what the player holds that
+ * buyers want; an item's page sells into its orders and places one. Each list is one panel of
  * list rows (ui.md); tapping a row opens what can be done with it under it.
  */
 
-type Tab = 'browse' | 'sell' | 'mine';
+type Tab = 'browse' | 'wanted' | 'sell' | 'mine';
 
 const SORTS: readonly (readonly [MarketSort, string])[] = [
   ['cheap', 'Price ↑'],
@@ -153,6 +164,8 @@ export function MarketPage({
   onBuy,
   onBuyPool,
   onCollect,
+  onFill,
+  onOrder,
   start,
 }: {
   items: ItemDb;
@@ -166,6 +179,10 @@ export function MarketPage({
   /** Buys `count` of a stackable item from its pool, for no more than `total`. */
   onBuyPool: (item: string, count: number, total: number) => Promise<void>;
   onCollect: () => Promise<void>;
+  /** Sells `count` of an item from the stash into its buy orders, for no less than `total`. */
+  onFill: (item: string, count: number, total: number) => Promise<void>;
+  /** Places a buy order for `count` of an item at `price` each. */
+  onOrder: (item: string, price: number, count: number) => Promise<void>;
   /** Opens Browse on an item (an item's Source), or on a set of them (a gun's rounds). */
   start?: MarketStart;
 }): ReactNode {
@@ -183,7 +200,8 @@ export function MarketPage({
       (m) => {
         if (!live) return;
         setMine(m);
-        if ((m.sales > 0 || m.returns > 0) && !me.raid) void onCollect();
+        if ((m.sales > 0 || m.returns > 0 || m.bought > 0 || m.refunds > 0) && !me.raid)
+          void onCollect();
       },
       (err: unknown) => live && setError(err instanceof AccountError ? err.message : String(err)),
     );
@@ -202,12 +220,25 @@ export function MarketPage({
   }, [onBack]);
 
   const open = mine?.listings.filter((l) => l.status === 'open').length ?? 0;
+  const ordersOpen = mine?.orders.filter((o) => o.status === 'open').length ?? 0;
+  const ordersFull = ordersOpen >= MARKET.maxOrders;
+  /** Cancels a listing or an order; collecting brings back what was in it. */
+  const cancel = async (path: string): Promise<void> => {
+    try {
+      await call('POST', path);
+    } catch (err) {
+      if (!(err instanceof AccountError)) throw err;
+      setError(err.message);
+    }
+    setRefresh((n) => n + 1);
+  };
   return (
     <div className="raid stash vendors market" role="dialog" aria-label="Market">
       <TopBar title="Market" onBack={onBack} current="market" {...bar} />
       <TabBar
         tabs={[
           { id: 'browse', label: 'Browse' },
+          { id: 'wanted', label: 'Wanted' },
           { id: 'sell', label: 'Sell' },
           { id: 'mine', label: 'My listings' },
         ]}
@@ -225,6 +256,18 @@ export function MarketPage({
             start={start}
             onBuy={onBuy}
             onBuyPool={onBuyPool}
+            ordersFull={ordersFull}
+            onOrder={onOrder}
+          />
+        )}
+        {tab === 'wanted' && (
+          <Wanted
+            items={items}
+            me={me}
+            locked={locked}
+            ordersFull={ordersFull}
+            onFill={onFill}
+            onOrder={onOrder}
           />
         )}
         {tab === 'sell' && (
@@ -234,6 +277,7 @@ export function MarketPage({
             locked={locked}
             slotsLeft={MARKET.maxListings - open}
             onList={onList}
+            onFill={onFill}
           />
         )}
         {tab === 'mine' && (
@@ -241,16 +285,9 @@ export function MarketPage({
             items={items}
             mine={mine}
             open={open}
-            onCancel={async (l) => {
-              try {
-                await call('POST', `/market/${encodeURIComponent(l.id)}/cancel`);
-              } catch (err) {
-                if (!(err instanceof AccountError)) throw err;
-                setError(err.message);
-              }
-              // Collecting brings the items back; the listings are read afresh.
-              setRefresh((n) => n + 1);
-            }}
+            ordersOpen={ordersOpen}
+            onCancel={(l) => cancel(`/market/${encodeURIComponent(l.id)}/cancel`)}
+            onCancelOrder={(o) => cancel(`/market/orders/${encodeURIComponent(o.id)}/cancel`)}
           />
         )}
       </section>
@@ -265,6 +302,8 @@ function Browse({
   start,
   onBuy,
   onBuyPool,
+  ordersFull,
+  onOrder,
 }: {
   items: ItemDb;
   me: ProfileResponse;
@@ -272,7 +311,11 @@ function Browse({
   start?: MarketStart;
   onBuy: (listing: MarketListing, count: number) => Promise<void>;
   onBuyPool: (item: string, count: number, total: number) => Promise<void>;
+  ordersFull: boolean;
+  onOrder: (item: string, price: number, count: number) => Promise<void>;
 }): ReactNode {
+  // The item's order form, in place of its pool.
+  const [ordering, setOrdering] = useState(false);
   const [query, setQuery] = useState('');
   const [typed, setTyped] = useState('');
   const [category, setCategory] = useState<MarketCategory>('all');
@@ -420,7 +463,20 @@ function Browse({
           />
         </div>
       )}
-      {only && isPooled(items, only) ? (
+      {only && ordering ? (
+        <OrderForm
+          key={only}
+          items={items}
+          item={only}
+          money={me.profile.money}
+          full={ordersFull}
+          onCancel={() => setOrdering(false)}
+          onOrder={async (price, count) => {
+            await onOrder(only, price, count);
+            setOrdering(false);
+          }}
+        />
+      ) : only && isPooled(items, only) ? (
         <Pool
           key={only}
           items={items}
@@ -428,6 +484,7 @@ function Browse({
           me={me}
           locked={locked}
           onBuy={(count, total) => onBuyPool(only, count, total)}
+          onOrder={cantOrder(items, only) ? undefined : () => setOrdering(true)}
           onBack={() => {
             setOnly(null);
             setPages(1);
@@ -570,6 +627,7 @@ function Pool({
   me,
   locked,
   onBuy,
+  onOrder,
   onBack,
 }: {
   items: ItemDb;
@@ -577,6 +635,8 @@ function Pool({
   me: ProfileResponse;
   locked: boolean;
   onBuy: (count: number, total: number) => Promise<void>;
+  /** Opens the item's buy-order form; left out where it can't have orders. */
+  onOrder?: (() => void) | undefined;
   onBack: () => void;
 }): ReactNode {
   const [pool, setPool] = useState<MarketPoolResponse | null>(null);
@@ -615,6 +675,7 @@ function Pool({
       foot={
         <>
           <Button onClick={onBack}>All items</Button>
+          {!locked && onOrder && <Button onClick={onOrder}>Place buy order</Button>}
           {!locked && available > 0 && (
             <>
               {total > money && (
@@ -824,12 +885,14 @@ function Sell({
   locked,
   slotsLeft,
   onList,
+  onFill,
 }: {
   items: ItemDb;
   me: ProfileResponse;
   locked: boolean;
   slotsLeft: number;
   onList: (from: ItemRef, price: number, count: number) => Promise<void>;
+  onFill: (item: string, count: number, total: number) => Promise<void>;
 }): ReactNode {
   const profile = me.profile;
   const all = useMemo(() => {
@@ -861,6 +924,10 @@ function Sell({
         onCancel={() => setPicked(null)}
         onList={async (price, count) => {
           await onList(picked.ref, price, count);
+          setPicked(null);
+        }}
+        onFill={async (count, total) => {
+          await onFill(picked.item.item, count, total);
           setPicked(null);
         }}
       />
@@ -944,82 +1011,711 @@ function Mine({
   items,
   mine,
   open,
+  ordersOpen,
   onCancel,
+  onCancelOrder,
 }: {
   items: ItemDb;
   mine: MyMarketResponse | null;
   open: number;
+  ordersOpen: number;
   onCancel: (listing: MyListing) => Promise<void>;
+  onCancelOrder: (order: MyOrder) => Promise<void>;
 }): ReactNode {
   const [busy, setBusy] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
+  // An order for an item retired since has nothing to show.
+  const orders = mine?.orders.filter((o) => items.has(o.item)) ?? [];
+  return (
+    <>
+      <Panel
+        className="market-panel"
+        title="Your listings"
+        meta={
+          <>
+            <b>{open}</b> of {MARKET.maxListings} up
+          </>
+        }
+      >
+        {mine && (mine.money > 0 || mine.returns > 0) && (
+          <p className="market-line">
+            Waiting to collect: <Money amount={mine.money} /> from {plural(mine.sales, 'sale')}
+            {mine.returns > 0 && `, items from ${plural(mine.returns, 'listing')}`}. Make room in
+            your stash if they don't come in.
+          </p>
+        )}
+        {!mine ? (
+          <Empty>Loading…</Empty>
+        ) : !mine.listings.length ? (
+          <Empty>Nothing listed. What you list from Sell shows here.</Empty>
+        ) : (
+          <ul className="market-list">
+            {mine.listings.map((l) => (
+              <li key={l.id} className="market-item">
+                <ListRow
+                  lead={<Art items={items} item={{ ...l.item, count: l.count }} />}
+                  name={<ItemName items={items} item={l.item} />}
+                  meta={
+                    <>
+                      {STATUS[l.status]}
+                      {l.status === 'open' && ` · ${timeLeft(l.expiresAt - mine.now)}`} · sold{' '}
+                      {l.sold} of {l.count}
+                      {l.toReturn > 0 && ` · ${l.toReturn} to come back`}
+                    </>
+                  }
+                  value={<Price amount={l.price} each={l.count > 1} />}
+                  dim={l.status !== 'open'}
+                  open={opened === l.id}
+                  onClick={
+                    l.status === 'open' ? () => setOpened(opened === l.id ? null : l.id) : undefined
+                  }
+                />
+                {opened === l.id && (
+                  <RowOpen>
+                    <span className="market-note">
+                      The fee isn't refunded; what hasn't sold comes back to your stash.
+                    </span>
+                    <Button
+                      kind="danger"
+                      busy={busy === l.id}
+                      onClick={() => {
+                        setBusy(l.id);
+                        void onCancel(l).finally(() => {
+                          setBusy(null);
+                          setOpened(null);
+                        });
+                      }}
+                    >
+                      Cancel listing
+                    </Button>
+                  </RowOpen>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+      <Panel
+        className="market-panel"
+        title="Your buy orders"
+        meta={
+          <>
+            <b>{ordersOpen}</b> of {MARKET.maxOrders} up
+          </>
+        }
+      >
+        {mine && (mine.bought > 0 || mine.refunds > 0) && (
+          <p className="market-line">
+            Waiting to collect:{' '}
+            {[
+              mine.bought > 0 && `${plural(mine.bought, 'item')} bought`,
+              mine.refunds > 0 && `${formatMoney(mine.refunds)} back from closed orders`,
+            ]
+              .filter(Boolean)
+              .join(' and ')}
+            .
+          </p>
+        )}
+        {!mine ? (
+          <Empty>Loading…</Empty>
+        ) : !orders.length ? (
+          <Empty>No buy orders. Place one from an item's page in Browse or Wanted.</Empty>
+        ) : (
+          <ul className="market-list">
+            {orders.map((o) => (
+              <li key={o.id} className="market-item">
+                <ListRow
+                  lead={<Art items={items} item={createItem(items, o.item, o.count)} />}
+                  name={itemDef(items, o.item).name}
+                  meta={
+                    <>
+                      {o.status === 'sold' ? 'Filled' : STATUS[o.status]}
+                      {o.status === 'open' && ` · ${timeLeft(o.expiresAt - mine.now)}`} · filled{' '}
+                      {o.filled} of {o.count}
+                      {o.toRefund > 0 && ` · ${formatMoney(o.toRefund)} to come back`}
+                    </>
+                  }
+                  value={<Price amount={o.price} each />}
+                  dim={o.status !== 'open'}
+                  open={opened === o.id}
+                  onClick={
+                    o.status === 'open' ? () => setOpened(opened === o.id ? null : o.id) : undefined
+                  }
+                />
+                {opened === o.id && (
+                  <RowOpen>
+                    <span className="market-note">
+                      The fee isn't refunded; the money for what hasn't been filled comes back.
+                    </span>
+                    <Button
+                      kind="danger"
+                      busy={busy === o.id}
+                      onClick={() => {
+                        setBusy(o.id);
+                        void onCancelOrder(o).finally(() => {
+                          setBusy(null);
+                          setOpened(null);
+                        });
+                      }}
+                    >
+                      Cancel order
+                    </Button>
+                  </RowOpen>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+    </>
+  );
+}
+
+/** What in the stash can fill buy orders: how many of each item, found in raid and plain. */
+function fillable(items: ItemDb, profile: Profile): Map<string, number> {
+  const ids = new Set<string>();
+  const add = (grid: Profile['stash'][number]): void => {
+    for (const g of grid.items) {
+      ids.add(g.item.item);
+      if (g.item.grid) add(g.item.grid);
+    }
+  };
+  profile.stash.forEach(add);
+  const out = new Map<string, number>();
+  for (const id of ids) {
+    if (cantOrder(items, id)) continue;
+    const n = orderStock(profile, items, id);
+    if (n > 0) out.set(id, n);
+  }
+  return out;
+}
+
+/** How many items a search adds to Wanted that nobody has an order for yet. */
+const UNWANTED = 24;
+
+/**
+ * The buy orders (market.md → Buy orders): one tile per item with its best bid and how
+ * many are wanted. It opens on what the player holds that buyers want; Everything shows
+ * every order, and a search there also finds items without one, to place the first.
+ */
+function Wanted({
+  items,
+  me,
+  locked,
+  ordersFull,
+  onFill,
+  onOrder,
+}: {
+  items: ItemDb;
+  me: ProfileResponse;
+  locked: boolean;
+  ordersFull: boolean;
+  onFill: (item: string, count: number, total: number) => Promise<void>;
+  onOrder: (item: string, price: number, count: number) => Promise<void>;
+}): ReactNode {
+  const [query, setQuery] = useState('');
+  const [typed, setTyped] = useState('');
+  const [category, setCategory] = useState<MarketCategory>('all');
+  const [show, setShow] = useState<'mine' | 'all'>('mine');
+  const [groups, setGroups] = useState<MarketWantedResponse | null>(null);
+  const [pages, setPages] = useState(1);
+  const [only, setOnly] = useState<string | null>(null);
+  const have = useMemo(() => fillable(items, me.profile), [items, me.profile]);
+
+  useEffect(() => {
+    const t = setTimeout(() => setQuery(typed), 300);
+    return () => clearTimeout(t);
+  }, [typed]);
+
+  useEffect(() => {
+    if (only) return;
+    let live = true;
+    const none: MarketWantedResponse = { groups: [], total: 0, now: Date.now() };
+    void (async () => {
+      if (show === 'mine' && !have.size) return none;
+      const all: MarketWantedResponse = { groups: [], total: 0, now: Date.now() };
+      for (let page = 0; page < pages; page++) {
+        const q = new URLSearchParams({ page: String(page) });
+        if (query.trim()) q.set('q', query.trim());
+        if (category !== 'all') q.set('category', category);
+        if (show === 'mine')
+          q.set('items', [...have.keys()].slice(0, MARKET.maxItemFilter).join(','));
+        const r = await getJson<MarketWantedResponse>(`/market/wanted?${q}`);
+        all.groups.push(...r.groups);
+        all.total = r.total;
+        all.now = r.now;
+        if (r.groups.length < MARKET.itemsPageSize) break;
+      }
+      return all;
+    })().then(
+      (r) => live && setGroups(r),
+      () => live && setGroups(none),
+    );
+    return () => {
+      live = false;
+    };
+    // The profile's version: a sale changes what's wanted and what's held.
+  }, [query, category, show, pages, only, have, me.version]);
+
+  const words = normalize(typed).split(/\s+/).filter(Boolean);
+  const named = (id: string): boolean => {
+    if (!words.length) return true;
+    const def = itemDef(items, id);
+    const names = normalize(`${def.name} ${def.shortName ?? ''}`);
+    return words.every((w) => names.includes(w));
+  };
+  const tiles = (groups?.groups ?? []).filter((g) => items.has(g.item) && named(g.item));
+  // A search over everything also finds items nobody has ordered yet.
+  const unwanted = useMemo(() => {
+    if (show !== 'all' || !words.length || !groups) return [];
+    const wanted = new Set(groups.groups.map((g) => g.item));
+    const out: MarketWantedGroup[] = [];
+    for (const def of items.values()) {
+      if (out.length >= UNWANTED) break;
+      if (wanted.has(def.id) || cantOrder(items, def.id) || !named(def.id)) continue;
+      out.push({ item: def.id, price: 0, wanted: 0, orders: 0 });
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, groups, show, typed]);
+  const all = [...tiles, ...unwanted];
+
+  return (
+    <>
+      <Tools
+        search={{
+          value: typed,
+          onChange: (text) => {
+            setTyped(text);
+            setOnly(null);
+            setPages(1);
+          },
+          label: 'Search what is wanted',
+        }}
+        chips={{
+          chips: MARKET_CATEGORIES,
+          on: category,
+          onPick: (id) => {
+            setCategory(id as MarketCategory);
+            setOnly(null);
+            setPages(1);
+          },
+          label: 'Show',
+        }}
+      />
+      <div className="market-sub">
+        <ChipRow
+          chips={[
+            { id: 'mine', label: 'In my stash' },
+            { id: 'all', label: 'Everything' },
+          ]}
+          on={show}
+          onPick={(id) => {
+            setShow(id as 'mine' | 'all');
+            setGroups(null);
+            setOnly(null);
+            setPages(1);
+          }}
+          label="Whose"
+        />
+      </div>
+      {only ? (
+        <Bids
+          key={only}
+          items={items}
+          item={only}
+          me={me}
+          locked={locked}
+          have={have.get(only) ?? 0}
+          ordersFull={ordersFull}
+          onFill={(count, total) => onFill(only, count, total)}
+          onOrder={(price, count) => onOrder(only, price, count)}
+          onBack={() => setOnly(null)}
+        />
+      ) : (
+        <Panel
+          className="market-panel"
+          title={show === 'mine' ? 'Wanted from your stash' : 'Wanted'}
+          meta={
+            locked ? (
+              <LockTag />
+            ) : groups ? (
+              <>
+                <b>{groups.total.toLocaleString()}</b> {groups.total === 1 ? 'item' : 'items'}
+              </>
+            ) : undefined
+          }
+          foot={
+            groups && groups.groups.length < groups.total ? (
+              <Button onClick={() => setPages(pages + 1)}>
+                Show {plural(groups.total - groups.groups.length, 'more item')}
+              </Button>
+            ) : undefined
+          }
+        >
+          {!groups ? (
+            <Empty>Loading…</Empty>
+          ) : !all.length ? (
+            <Empty>
+              {show === 'mine'
+                ? have.size
+                  ? 'Nobody has a buy order up for what you hold. Everything shows what buyers want.'
+                  : 'Nothing in your stash can fill a buy order. Items that stack and were found in raid can.'
+                : words.length || category !== 'all'
+                  ? 'No buy orders match. Try another search or category.'
+                  : 'No buy orders yet. Search for an item to place the first.'}
+            </Empty>
+          ) : (
+            <ul className="vendors-grid market-tiles">
+              {all.map((g) => (
+                <WantedTile
+                  key={g.item}
+                  items={items}
+                  group={g}
+                  have={have.get(g.item) ?? 0}
+                  onClick={() => setOnly(g.item)}
+                />
+              ))}
+            </ul>
+          )}
+        </Panel>
+      )}
+      <p className="market-line">
+        Buy orders are filled from your stash with items found in raid. The buyer's money is already
+        held, so you're paid at once, with no fee.
+      </p>
+    </>
+  );
+}
+
+/** One item buyers want: its picture, name, best bid, how many are wanted and how many you hold. */
+function WantedTile({
+  items,
+  group,
+  have,
+  onClick,
+}: {
+  items: ItemDb;
+  group: MarketWantedGroup;
+  have: number;
+  onClick: () => void;
+}): ReactNode {
+  const def = itemDef(items, group.item);
+  const art = useMemo(() => {
+    const item = createItem(items, group.item, 1);
+    return itemPortrait(items, item, itemSize(items, item));
+  }, [items, group.item]);
+  const held = have > 0 ? ` · you have ${have.toLocaleString()}` : '';
+  return (
+    <li>
+      <ItemCard
+        name={def.name}
+        rarity={colorOf(def)}
+        art={art}
+        label={
+          group.orders
+            ? `${def.name}, best bid ${formatMoney(group.price)}, ${group.wanted.toLocaleString()} wanted${held}`
+            : `${def.name}, no buy orders yet`
+        }
+        price={
+          group.orders ? (
+            <>
+              <Money amount={group.price} />
+              <span className="market-listed">
+                {group.wanted.toLocaleString()} wanted{held}
+              </span>
+            </>
+          ) : (
+            <span className="market-listed">No orders yet</span>
+          )
+        }
+        onClick={onClick}
+      />
+    </li>
+  );
+}
+
+/**
+ * An item's buy orders as one pool: the seller picks a count on the slider, up to what
+ * they hold and what's wanted, and the total fills the best bid first; the bid levels are
+ * listed under it. Your own orders are left out (cancel them from My listings).
+ */
+function Bids({
+  items,
+  item,
+  me,
+  locked,
+  have,
+  ordersFull,
+  onFill,
+  onOrder,
+  onBack,
+}: {
+  items: ItemDb;
+  item: string;
+  me: ProfileResponse;
+  locked: boolean;
+  /** How many the stash holds that can fill an order. */
+  have: number;
+  ordersFull: boolean;
+  onFill: (count: number, total: number) => Promise<void>;
+  onOrder: (price: number, count: number) => Promise<void>;
+  onBack: () => void;
+}): ReactNode {
+  const [bids, setBids] = useState<MarketBidsResponse | null>(null);
+  const [count, setCount] = useState(have);
+  const [busy, setBusy] = useState(false);
+  const [ordering, setOrdering] = useState(false);
+  // Read again after every sale, done or refused: a refusal comes with a new total.
+  const [reads, setReads] = useState(0);
+  useEffect(() => {
+    let live = true;
+    getJson<MarketBidsResponse>(`/market/wanted/${encodeURIComponent(item)}`).then(
+      (b) => live && setBids(b),
+      () => live && setBids({ item, levels: [], wanted: 0, cheapest: null, now: Date.now() }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [item, me.version, reads]);
+  const def = itemDef(items, item);
+  if (ordering) {
+    return (
+      <OrderForm
+        items={items}
+        item={item}
+        money={me.profile.money}
+        full={ordersFull}
+        onCancel={() => setOrdering(false)}
+        onOrder={async (price, n) => {
+          await onOrder(price, n);
+          setOrdering(false);
+        }}
+      />
+    );
+  }
+  const wanted = bids?.wanted ?? 0;
+  const most = Math.min(have, wanted);
+  const n = Math.max(1, Math.min(count, most));
+  const total = bids && most > 0 ? (poolTotal(bids.levels, n) ?? 0) : 0;
   return (
     <Panel
       className="market-panel"
-      title="Your listings"
+      title={def.name}
       meta={
+        locked ? (
+          <LockTag />
+        ) : bids ? (
+          <>
+            <b>{wanted.toLocaleString()}</b> wanted
+          </>
+        ) : undefined
+      }
+      foot={
         <>
-          <b>{open}</b> of {MARKET.maxListings} up
+          <Button onClick={onBack}>All wanted</Button>
+          {!locked && <Button onClick={() => setOrdering(true)}>Place buy order</Button>}
+          {!locked && most > 0 && (
+            <Button
+              kind="main"
+              busy={busy}
+              onClick={() => {
+                setBusy(true);
+                void onFill(n, total).finally(() => {
+                  setBusy(false);
+                  setReads((r) => r + 1);
+                });
+              }}
+            >
+              Sell {n.toLocaleString()} for {formatMoney(total)}
+            </Button>
+          )}
         </>
       }
     >
-      {mine && (mine.money > 0 || mine.returns > 0) && (
-        <p className="market-line">
-          Waiting to collect: <Money amount={mine.money} /> from {plural(mine.sales, 'sale')}
-          {mine.returns > 0 && `, items from ${plural(mine.returns, 'listing')}`}. Make room in your
-          stash if they don't come in.
-        </p>
-      )}
-      {!mine ? (
+      {!bids ? (
         <Empty>Loading…</Empty>
-      ) : !mine.listings.length ? (
-        <Empty>Nothing listed. What you list from Sell shows here.</Empty>
+      ) : !wanted ? (
+        <Empty>Nobody else has a buy order up for this now.</Empty>
       ) : (
-        <ul className="market-list">
-          {mine.listings.map((l) => (
-            <li key={l.id} className="market-item">
-              <ListRow
-                lead={<Art items={items} item={{ ...l.item, count: l.count }} />}
-                name={<ItemName items={items} item={l.item} />}
-                meta={
-                  <>
-                    {STATUS[l.status]}
-                    {l.status === 'open' && ` · ${timeLeft(l.expiresAt - mine.now)}`} · sold{' '}
-                    {l.sold} of {l.count}
-                    {l.toReturn > 0 && ` · ${l.toReturn} to come back`}
-                  </>
-                }
-                value={<Price amount={l.price} each={l.count > 1} />}
-                dim={l.status !== 'open'}
-                open={opened === l.id}
-                onClick={
-                  l.status === 'open' ? () => setOpened(opened === l.id ? null : l.id) : undefined
-                }
-              />
-              {opened === l.id && (
-                <RowOpen>
-                  <span className="market-note">
-                    The fee isn't refunded; what hasn't sold comes back to your stash.
-                  </span>
-                  <Button
-                    kind="danger"
-                    busy={busy === l.id}
-                    onClick={() => {
-                      setBusy(l.id);
-                      void onCancel(l).finally(() => {
-                        setBusy(null);
-                        setOpened(null);
-                      });
-                    }}
-                  >
-                    Cancel listing
-                  </Button>
-                </RowOpen>
-              )}
-            </li>
-          ))}
-        </ul>
+        <>
+          {!locked && most > 0 ? (
+            <div className="market-pool">
+              <span className="market-pool-qty">
+                {n.toLocaleString()} / {most.toLocaleString()}
+              </span>
+              <QuantitySlider value={n} min={1} max={most} onChange={setCount} />
+              <span className="market-pool-avg">
+                avg <Money amount={Math.round(total / n)} /> each
+              </span>
+            </div>
+          ) : (
+            !locked && (
+              <p className="market-line">
+                You have none of this found in raid in your stash to sell.
+              </p>
+            )
+          )}
+          <ul className="market-list">
+            {bids.levels.map((l) => (
+              <li key={l.price} className="market-item">
+                <ListRow
+                  name={
+                    <>
+                      <Money amount={l.price} /> each
+                    </>
+                  }
+                  value={`${l.count.toLocaleString()} wanted`}
+                />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
+    </Panel>
+  );
+}
+
+/**
+ * The buy-order form (market.md → Buy orders): how many, at what bid, between what a
+ * vendor pays and the cap, and under the cheapest listing (buying that is the better
+ * deal). The whole cost is held with the order, and the fee is paid on top.
+ */
+function OrderForm({
+  items,
+  item,
+  money,
+  full,
+  onCancel,
+  onOrder,
+}: {
+  items: ItemDb;
+  item: string;
+  money: number;
+  /** Every order slot is in use. */
+  full: boolean;
+  onCancel: () => void;
+  onOrder: (price: number, count: number) => Promise<void>;
+}): ReactNode {
+  const def = itemDef(items, item);
+  const { floor, cap } = bidBounds(items, item);
+  const [bids, setBids] = useState<MarketBidsResponse | null>(null);
+  const [price, setPrice] = useState(floor);
+  const [count, setCount] = useState(1);
+  const [busy, setBusy] = useState(false);
+  // The bids now and the cheapest listing: the bid starts just over the best one.
+  useEffect(() => {
+    let live = true;
+    getJson<MarketBidsResponse>(`/market/wanted/${encodeURIComponent(item)}`).then(
+      (b) => {
+        if (!live) return;
+        setBids(b);
+        const most = b.cheapest === null ? cap : Math.min(cap, b.cheapest - 1);
+        const best = b.levels[0]?.price;
+        if (best !== undefined) setPrice(Math.max(floor, Math.min(most, best + 1)));
+      },
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, [item, floor, cap]);
+  const cheapest = bids?.cheapest ?? null;
+  const most = cheapest === null ? cap : Math.min(cap, cheapest - 1);
+  const n = Math.max(1, Math.min(count, MARKET.maxOrderCount));
+  const held = price * n;
+  const fee = marketFee(price, n);
+  const whole = Number.isInteger(price);
+  const warn =
+    most < floor
+      ? `One is listed at ${formatMoney(cheapest!)}, what a vendor pays: buy that instead.`
+      : !whole || price < floor
+        ? `Bid at least ${formatMoney(floor)} each: a vendor pays that.`
+        : price > most
+          ? cheapest !== null && most < cap
+            ? `One is listed at ${formatMoney(cheapest)}: bid under that, or buy it.`
+            : `Bid at most ${formatMoney(cap)} each.`
+          : held + fee > money
+            ? `That takes ${formatMoney(held + fee)}, and you have ${formatMoney(money)}.`
+            : full
+              ? `Every buy order slot is in use (${MARKET.maxOrders}).`
+              : null;
+  return (
+    <Panel
+      className="market-panel listing-form"
+      title="Place a buy order"
+      meta={def.name}
+      foot={
+        <>
+          <Button onClick={onCancel}>Back</Button>
+          <Button
+            kind="main"
+            busy={busy}
+            disabled={!!warn}
+            onClick={() => {
+              setBusy(true);
+              void onOrder(price, n).finally(() => setBusy(false));
+            }}
+          >
+            Order {n.toLocaleString()} for {formatMoney(held)}
+          </Button>
+        </>
+      }
+    >
+      <label className="listing-row">
+        <span className="listing-label">How many</span>
+        <NumberField
+          className="listing-price"
+          value={n}
+          max={MARKET.maxOrderCount}
+          onChange={setCount}
+        />
+        <span className="listing-ref">Up to {MARKET.maxOrderCount.toLocaleString()}</span>
+      </label>
+      <label className="listing-row">
+        <span className="listing-label">Bid each</span>
+        <NumberField className="listing-price" value={price} onChange={setPrice} />
+        <span className="listing-ref">
+          {bids?.levels[0] ? (
+            <>
+              Best bid now <Money amount={bids.levels[0].price} />
+            </>
+          ) : (
+            'No one else has an order up'
+          )}
+          {cheapest !== null && (
+            <>
+              {' · '}cheapest listed <Money amount={cheapest} />
+            </>
+          )}
+          {' · '}vendor pays <Money amount={floor} />
+        </span>
+      </label>
+      <dl className="listing-sum">
+        <div>
+          <dt>Held for the order, back for what isn't filled</dt>
+          <dd>
+            <Money amount={held} />
+          </dd>
+        </div>
+        <div>
+          <dt>Fee, paid now and not refunded</dt>
+          <dd>
+            <Money amount={fee} />
+          </dd>
+        </div>
+        <div>
+          <dt>You pay now</dt>
+          <dd>
+            <Money amount={held + fee} short={held + fee > money} />
+          </dd>
+        </div>
+      </dl>
+      {warn && <p className="listing-warn">{warn}</p>}
+      <p className="market-line">
+        Runs {MARKET.durationMs / 86_400_000} days. What sellers fill waits for you to collect and
+        isn't found in raid.
+      </p>
     </Panel>
   );
 }

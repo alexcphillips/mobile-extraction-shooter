@@ -59,6 +59,9 @@ export function wipeSql(target: WipeTarget, now: number): string[] {
     // Their listings go with the stash they came from, and so does money not yet collected.
     `DELETE FROM market_sales WHERE seller_id IN (${ids})`,
     `DELETE FROM market_listings WHERE seller_id IN (${ids})`,
+    // Their buy orders too, with the money in them and what they bought and hadn't collected.
+    `DELETE FROM market_fills WHERE buyer_id IN (${ids})`,
+    `DELETE FROM market_orders WHERE buyer_id IN (${ids})`,
     // A reset player starts the leaderboards over too (features/leaderboards.md).
     `DELETE FROM board_stats WHERE account_id IN (${ids})`,
     `DELETE FROM enemy_kills WHERE account_id IN (${ids})`,

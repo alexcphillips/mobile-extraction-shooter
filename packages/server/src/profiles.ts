@@ -110,6 +110,8 @@ export type Why =
   | 'market-list'
   | 'market-buy'
   | 'market-collect'
+  | 'market-order'
+  | 'market-fill'
   | 'mail'
   | 'raid-start'
   | 'raid-abandon'

@@ -30,7 +30,69 @@ const TURN = new THREE.Matrix4().makeBasis(
 /** The hand's turn in the knife's frame. */
 export const HAND_ON_KNIFE = new THREE.Quaternion().setFromRotationMatrix(TURN).invert();
 
+/** The knife's turn in the hand's frame. */
+const KNIFE_IN_HAND = new THREE.Quaternion().setFromRotationMatrix(TURN);
+
 const v = new THREE.Vector3();
+
+/** A right arm in first person, relative to the camera. */
+export interface ArmKey {
+  wrist: THREE.Vector3;
+  /** Where the sleeve runs toward, out of view. */
+  elbow: THREE.Vector3;
+  /** The hand's turn. */
+  hand: THREE.Quaternion;
+}
+
+const UP = new THREE.Vector3(0, 1, 0);
+const about = (x: number, y: number, z: number, angle: number): THREE.Quaternion =>
+  new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(x, y, z), angle);
+
+/**
+ * An arm keyed as an arm, so a wrist can't be keyed broken: the hand lies along the forearm
+ * (elbow to wrist), rolled about it (0 the palm down, a quarter turn the thumb up, a half
+ * turn the palm up), then bent at the wrist toward the little finger (`ulnar`) and toward
+ * the palm (`flex`), in radians. What's in the hand follows from that.
+ */
+export function armKey(wrist: Point, elbow: Point, roll: number, ulnar = 0, flex = 0): ArmKey {
+  const w = new THREE.Vector3(...wrist);
+  const e = new THREE.Vector3(...elbow);
+  const x = w.clone().sub(e).normalize();
+  const z = x.clone().cross(UP).normalize();
+  const y = z.clone().cross(x);
+  const hand = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+  hand
+    .multiply(about(1, 0, 0, roll))
+    .multiply(about(0, 1, 0, -ulnar))
+    .multiply(about(0, 0, 1, -flex));
+  return { wrist: w, elbow: e, hand };
+}
+
+/** The knife's turn in a hand turned `hand`. */
+export function knifeTurnIn(hand: THREE.Quaternion, out: THREE.Quaternion): THREE.Quaternion {
+  return out.copy(hand).multiply(KNIFE_IN_HAND);
+}
+
+/** Where the handle's middle is, in the fist of a hand turned `hand` at `wrist`. */
+export function palmOf(
+  wrist: THREE.Vector3,
+  hand: THREE.Quaternion,
+  out: THREE.Vector3,
+): THREE.Vector3 {
+  return out.copy(PALM).applyQuaternion(hand).add(wrist);
+}
+
+const FOREARM = new THREE.Vector3(-1, 0, 0);
+const hq = new THREE.Quaternion();
+
+/**
+ * How far a wrist is bent (radians): between the forearm a knife's hand lies along and the
+ * drawn one, from its wrist toward `toElbow` (a unit vector).
+ */
+export function wristBend(knifeTurn: THREE.Quaternion, toElbow: THREE.Vector3): number {
+  hq.copy(knifeTurn).multiply(HAND_ON_KNIFE);
+  return v.copy(FOREARM).applyQuaternion(hq).angleTo(toElbow);
+}
 
 /** The knife relative to the right hand, its grip (in its own frame) in the fist. */
 export function knifeInHand(grip: Point, out: THREE.Matrix4): THREE.Matrix4 {
@@ -43,7 +105,7 @@ export function knifeInHand(grip: Point, out: THREE.Matrix4): THREE.Matrix4 {
 const WRIST = PALM.clone().negate().applyQuaternion(HAND_ON_KNIFE);
 
 /** Rings about the line from a to b, each at a share of it: [share, width, depth]. */
-function tube(
+export function tube(
   name: string,
   a: THREE.Vector3,
   b: THREE.Vector3,
@@ -182,7 +244,7 @@ function fistParts(grip: Point, glove: string, dark: string): ModelPart[] {
 }
 
 /** A darker shade of a glove's color, for its strap. */
-function darker(hex: string): string {
+export function darker(hex: string): string {
   return `#${new THREE.Color(hex).multiplyScalar(0.6).getHexString()}`;
 }
 

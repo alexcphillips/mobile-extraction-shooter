@@ -10,10 +10,19 @@ import * as THREE from 'three';
 import { DEFAULT_OUTFIT } from './character';
 import { TriangleBuilder } from './geometry';
 import { scopeEyeDistance } from '../hud/optic';
+import { gunHands, magazineHand, type Hand } from './gun-hands';
 import { gunKey, gunModel, knifeModel } from './gun-model';
-import { fistShapes, sleeveShapes, wristOnKnife } from './knife-hold';
+import {
+  armKey,
+  fistShapes,
+  knifeTurnIn,
+  palmOf,
+  sleeveShapes,
+  wristBend,
+  wristOnKnife,
+} from './knife-hold';
 import { itemMaterial } from './material';
-import { handPose, runCarry, runPump, type RunHold } from './run-pose';
+import { handPose, runCarry, runElbows, runPump, type RunHold } from './run-pose';
 
 /** A box from one point to another (in the gun's frame), as thick as given: a limb. */
 function limb(
@@ -47,35 +56,26 @@ const hex = (c: string): number => parseInt(c.slice(1), 16);
 type Point = readonly [number, number, number];
 
 /**
- * Low-poly forearms and hands on the gun: the right hand on the grip, the left on the
- * support point (if any), the sleeves running back and down out of view.
+ * The elbow each sleeve runs toward from the hip, in the gun's frame: the right from the
+ * grip, the left from the hand's place. The hands themselves are gun-hands.ts.
  */
-function arms(grip: Point, support: Point | null, outfit: Outfit): ModelShape[] {
-  const sleeve = hex(outfit.top);
-  const glove = hex(outfit.hands);
-  const [gx, gy, gz] = grip;
-  const right = [
-    limb([gx, gy - 0.01, gz - 0.02], [gx + 0.01, gy - 0.02, gz + 0.06], 0.022, 0.032, glove),
-    limb([gx + 0.01, gy - 0.03, gz + 0.06], [gx + 0.1, gy - 0.22, gz + 0.36], 0.03, 0.034, sleeve),
-  ];
-  return support ? [...right, ...leftArm(support, outfit)] : right;
-}
+const RIGHT_ELBOW: Point = [0.1, -0.22, 0.36];
+const LEFT_ELBOW: Point = [-0.22, -0.26, 0.26];
 
-/** The left forearm and hand, the hand at `support`, the sleeve back and down out of view. */
-function leftArm(support: Point, outfit: Outfit): ModelShape[] {
-  const sleeve = hex(outfit.top);
-  const glove = hex(outfit.hands);
-  const [sx, sy, sz] = support;
-  return [
-    limb([sx, sy - 0.02, sz + 0.035], [sx, sy - 0.02, sz - 0.045], 0.026, 0.03, glove),
-    limb(
-      [sx - 0.005, sy - 0.04, sz + 0.03],
-      [sx - 0.22, sy - 0.26, sz + 0.26],
-      0.03,
-      0.034,
-      sleeve,
-    ),
-  ];
+/** Along a curve from a to b through m at its middle. */
+function arc(
+  out: THREE.Vector3,
+  a: THREE.Vector3,
+  m: THREE.Vector3,
+  b: THREE.Vector3,
+  t: number,
+): THREE.Vector3 {
+  const k = 2 * t * (1 - t);
+  return out
+    .lerpVectors(a, b, t)
+    .addScaledVector(m, 2 * k)
+    .addScaledVector(a, -k)
+    .addScaledVector(b, -k);
 }
 
 /** 0 at a, 1 at b, eased between. */
@@ -86,9 +86,9 @@ function ease(a: number, b: number, t: number): number {
 
 /**
  * Where the left hand holds a magazine taken out for a check (MC-1), from its top (the
- * mount): down its left side, so the top faces up to the eye.
+ * mount): round it lower down, so the top faces up to the eye.
  */
-const MAG_HOLD: Point = [-0.028, -0.065, 0.01];
+const MAG_HOLD: Point = [0, -0.065, 0.01];
 /** How far the magazine comes down out of the well, then left, up and back to be seen (m). */
 const MAG_PULL = 0.07;
 const MAG_SHOW: Point = [0.1, 0.13, 0.08];
@@ -105,31 +105,23 @@ const BUTT_BEHIND_EYE = 0.12;
 const PISTOL_HIP = new THREE.Vector3(0.12, -0.13, -0.38);
 /** Aimed, nearer than arm's length, so the notch and post read on a phone. */
 const PISTOL_AIMED_Z = -0.26;
-/** Where the knife is and how it's turned, relative to the camera. */
-interface KnifeKey {
-  at: THREE.Vector3;
-  turn: THREE.Quaternion;
-}
-const knifeKey = (at: Point, yaw: number, pitch: number, roll: number): KnifeKey => ({
-  at: new THREE.Vector3(...at),
-  turn: new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, roll, 'YXZ')),
-});
 /**
- * The knife is never aimed. Held, it's low on the right, the point up and in and the blade's
- * side to the eye. A swing draws it back over the right shoulder, cuts down across the view
- * with the edge leading and the palm turned up, and comes back.
+ * The knife is never aimed. It's keyed by the arm (knife-hold.ts → armKey), the knife
+ * following from the fist. Held, the forearm comes up from the lower right, the thumb up and
+ * the blade standing, leaning in. A swing cocks it back by the right shoulder, chops down
+ * across the view with the edge leading and the palm turned up, and comes back.
  */
 const KNIFE = {
-  rest: knifeKey([0.135, -0.105, -0.44], 0.75, 0.6, 0.1),
-  back: knifeKey([0.2, 0, -0.4], -0.35, 0.95, -0.5),
-  through: knifeKey([0.03, -0.02, -0.5], 0.35, 0.2, -1),
-  end: knifeKey([-0.15, -0.12, -0.42], 1.25, -0.15, -1.1),
+  rest: armKey([0.16, -0.11, -0.45], [0.27, -0.4, -0.14], 0.3, 0.15),
+  back: armKey([0.22, -0.01, -0.38], [0.31, -0.31, -0.08], 2.17, -0.2),
+  through: armKey([0.05, -0.05, -0.52], [0.3, -0.3, -0.1], 1.3, 0.1),
+  end: armKey([-0.14, -0.13, -0.46], [0.2, -0.2, -0.05], 0.5, 0.25),
 } as const;
 /** The shares of a swing at which the knife is drawn back, and at the end of its cut. */
 const SWING_BACK = 0.16;
 const SWING_CUT = 0.55;
-/** The elbow, relative to the camera: the sleeve runs from the wrist toward it, out of view. */
-const KNIFE_ELBOW = new THREE.Vector3(0.27, -0.36, -0.04);
+/** How far the left hand drops off a pistol at a sprint, out of view (m). */
+const PISTOL_LEFT_DROP = 0.3;
 /** How far under its pump the left arm waits, out of view (m). */
 const LEFT_ARM_UNDER = 0.3;
 const SLEEVE_LENGTH = 0.55;
@@ -207,13 +199,31 @@ export class Viewmodel {
   /** A knife is shown, not a gun or a tool. */
   private knife = false;
   private readonly knifeTurn = new THREE.Quaternion();
-  /** The knife arm's sleeve, its own piece so the wrist bends through a swing. */
+  /** The knife's arm as posed: its wrist and the hand's turn, relative to the camera. */
+  private readonly armWrist = new THREE.Vector3();
+  private readonly armHand = new THREE.Quaternion();
+  /**
+   * The right sleeve, its own piece: it runs from the wrist toward an elbow relative to the
+   * camera, so the forearm comes from the body however the gun or knife is turned.
+   */
   private readonly sleeve: THREE.Mesh;
-  /** Running with a knife, the left fist and sleeve pump too: the right's, mirrored. */
+  /**
+   * The left sleeve and hand. On a gun the hand is fitted to it and follows it. Running with
+   * a knife the left arm pumps too: the right's fist, mirrored (the group's scale).
+   */
   private readonly leftArm = new THREE.Group();
   private readonly leftFist: THREE.Mesh;
   private readonly leftSleeve: THREE.Mesh;
+  /** The knife's wrist, in its frame. */
   private readonly wrist = new THREE.Vector3();
+  /** A gun's wrists and its elbows from the hip, in its frame; no left without a support. */
+  private readonly rightWrist = new THREE.Vector3();
+  private readonly rightElbow = new THREE.Vector3();
+  private readonly leftWrist = new THREE.Vector3();
+  private readonly leftElbow = new THREE.Vector3();
+  private readonly magWrist = new THREE.Vector3();
+  private leftHand = false;
+  private readonly wristAt = new THREE.Vector3();
   private readonly toElbow = new THREE.Vector3();
 
   constructor(private readonly outfit: Outfit = DEFAULT_OUTFIT) {
@@ -237,8 +247,11 @@ export class Viewmodel {
     this.leftFist = new THREE.Mesh(new THREE.BufferGeometry(), this.model.material);
     this.leftSleeve = new THREE.Mesh(new THREE.BufferGeometry(), this.sleeve.material);
     this.leftArm.add(this.leftFist, this.leftSleeve);
-    this.leftArm.scale.x = -1;
-    this.leftArm.visible = false;
+    this.sleeve.name = 'right sleeve';
+    this.leftSleeve.name = 'left sleeve';
+    const sleeve = sleeveShapes(SLEEVE_LENGTH, this.outfit.top);
+    this.build(sleeve, this.sleeve);
+    this.build(sleeve, this.leftSleeve);
     this.flash = new THREE.Mesh(
       new THREE.BoxGeometry(0.06, 0.06, 0.08),
       new THREE.MeshBasicMaterial({ color: 0xffd36b }),
@@ -278,7 +291,17 @@ export class Viewmodel {
     this.knife = false;
     const gun = gunModel(w, items);
     this.suppressed = gun.suppressed;
-    const hands = arms(gun.grip, gun.support, this.outfit);
+    const { right, left } = gunHands(
+      gun.shapes,
+      gun.hold,
+      gun.grip,
+      gun.support,
+      this.outfit.hands,
+    );
+    // The left hand is its own piece: it comes off a pistol at a sprint.
+    const hands = right.shapes;
+    this.build(left?.shapes ?? [], this.leftFist);
+    this.gunArms(gun.grip, right, gun.support, left);
     this.build([...gun.shapes, ...hands]);
     this.build([...(gun.scope?.shapes ?? []), ...hands], this.scopedModel);
     // The magazine check's two parts (MC-1): the gun without its magazine or left hand, and
@@ -288,11 +311,13 @@ export class Viewmodel {
     if (m) {
       const [ax, ay, az] = m.at;
       const own = gun.shapes.filter((_, i) => i < m.from || i >= m.to);
-      this.build([...own, ...arms(gun.grip, null, this.outfit)], this.checkModel);
+      this.build([...own, ...right.shapes], this.checkModel);
       const magShapes = gun.shapes
         .slice(m.from, m.to)
         .map((s) => ({ ...s, x: s.x - ax, y: s.y - ay, z: s.z - az }));
-      this.build([...magShapes, ...leftArm(MAG_HOLD, this.outfit)], this.magModel);
+      const hand = magazineHand(MAG_HOLD, this.outfit.hands);
+      this.magWrist.copy(hand.wrist);
+      this.build([...magShapes, ...hand.shapes], this.magModel);
       this.magHand.position.set(ax, ay, az);
     }
     // Looking through a scope, its eyepiece (the sight point) comes up to the eye.
@@ -348,9 +373,9 @@ export class Viewmodel {
     this.knife = true;
     const { shapes, grip } = knifeModel();
     const fist = fistShapes(grip, this.outfit.hands);
-    const sleeve = sleeveShapes(SLEEVE_LENGTH, this.outfit.top);
     this.build([...shapes, ...fist]);
-    this.build(sleeve, this.sleeve);
+    this.leftArm.scale.x = -1;
+    this.leftFist.visible = true;
     // Nothing in the left fist: the palm fills it.
     const [gx, gy, gz] = grip;
     const palm = limb(
@@ -361,14 +386,13 @@ export class Viewmodel {
       hex(this.outfit.hands),
     );
     this.build([...fist, palm], this.leftFist);
-    this.build(sleeve, this.leftSleeve);
     wristOnKnife(grip, this.wrist);
     this.scopeAim = null;
     this.magAt = null;
     this.runHold = 'knife';
     this.grip.set(...grip);
-    this.hip.copy(KNIFE.rest.at);
-    this.aimed.copy(KNIFE.rest.at);
+    this.hip.set(0, 0, 0);
+    this.aimed.set(0, 0, 0);
     this.aimRoll = 0;
   }
 
@@ -381,7 +405,10 @@ export class Viewmodel {
     this.suppressed = true;
     for (const l of this.lasers) this.gun.remove(l);
     this.lasers.length = 0;
-    this.build([...shapes, ...arms(grip, null, this.outfit)]);
+    const { right } = gunHands(shapes, 'pistol', grip, null, this.outfit.hands);
+    this.build([...shapes, ...right.shapes]);
+    this.build([], this.leftFist);
+    this.gunArms(grip, right, null, null);
     this.scopeAim = null;
     this.magAt = null;
     this.runHold = 'pistol';
@@ -389,6 +416,18 @@ export class Viewmodel {
     this.hip.copy(PISTOL_HIP);
     this.aimed.copy(PISTOL_HIP);
     this.aimRoll = 0;
+  }
+
+  /** A gun's wrists, from its hands, and its hip elbows, from its grip and support point. */
+  private gunArms(grip: Point, right: Hand, support: Point | null, left: Hand | null): void {
+    this.rightWrist.copy(right.wrist);
+    this.rightElbow.fromArray(RIGHT_ELBOW).add(this.wristAt.fromArray(grip));
+    this.leftHand = !!left;
+    if (left && support) {
+      this.leftWrist.copy(left.wrist);
+      this.leftElbow.fromArray(LEFT_ELBOW).add(this.wristAt.fromArray(support));
+    }
+    this.leftArm.scale.x = 1;
   }
 
   private build(shapes: readonly ModelShape[], mesh = this.model): void {
@@ -492,20 +531,23 @@ export class Viewmodel {
       this.kick * 0.04 * (1 - aim) - dip * 0.35 - down * 1.1 - lowered * 0.7 - look * 0.12;
     this.gun.rotation.y = look * 0.15;
     this.gun.rotation.z = dip * 0.5 + roll - look * 0.45;
-    this.sleeve.visible = this.knife;
-    if (this.knife) this.gun.quaternion.multiply(this.knifeTurn);
-    this.elbow.copy(KNIFE_ELBOW);
+    if (this.knife) {
+      // Drawn or lowered, the whole forearm drops about the elbow: the wrist keeps its bend.
+      this.elbow.y -= down * 0.3 + lowered * 0.14;
+      this.gun.position.sub(this.elbow).applyQuaternion(this.gun.quaternion).add(this.elbow);
+      this.gun.quaternion.multiply(this.knifeTurn);
+    }
     // A swing or a reload takes the hands back from the run while it lasts.
     const slash = this.knife ? (now - this.slashAt) / this.slashMs : 1;
     const busy = Math.max(dip, slash >= 0 && slash < 1 ? Math.sin(Math.PI * slash) : 0);
     const run = this.running * (1 - busy);
     if (run > 0) this.poseRun(run);
-    this.leftArm.visible = this.knife && run > 0;
-    if (this.leftArm.visible) this.poseLeftArm(run);
+    this.sleeve.visible = !through;
+    this.leftArm.visible = !through && (this.knife ? run > 0 : this.leftHand);
     if (this.knife) {
-      this.elbow.y -= down * 0.3 + lowered * 0.14;
-      this.poseSleeve(this.sleeve, this.gun, this.elbow);
-    }
+      this.aimSleeve(this.sleeve, this.knifeWrist(this.gun), this.elbow);
+      if (this.leftArm.visible) this.poseLeftArm(run);
+    } else if (!through) this.poseGunSleeves(run, magOut);
     this.flash.visible = now < this.flashUntil;
   }
 
@@ -531,44 +573,92 @@ export class Viewmodel {
     this.runElbow.y -= under;
     this.leftFist.quaternion.copy(turn);
     this.leftFist.position.copy(this.grip).applyQuaternion(turn).negate().add(at);
-    this.poseSleeve(this.leftSleeve, this.leftFist, this.runElbow);
+    this.aimSleeve(this.leftSleeve, this.knifeWrist(this.leftFist), this.runElbow);
   }
 
-  /** Runs a sleeve from the wrist of the fist drawn with `hand` toward the elbow. */
-  private poseSleeve(sleeve: THREE.Mesh, hand: THREE.Object3D, elbow: THREE.Vector3): void {
-    const at = sleeve.position.copy(this.wrist).applyQuaternion(hand.quaternion);
-    at.add(hand.position);
-    this.toElbow.copy(elbow).sub(at).normalize();
+  /** The wrist of the fist drawn with `hand`, a knife or the left fist. */
+  private knifeWrist(hand: THREE.Object3D): THREE.Vector3 {
+    return this.wristAt.copy(this.wrist).applyQuaternion(hand.quaternion).add(hand.position);
+  }
+
+  /**
+   * Runs a gun's sleeves from its hands' wrists toward the elbows: the hip's, which move with
+   * the gun, or the run's, which stay with the body. A magazine out for a check takes the
+   * left wrist with it.
+   */
+  private poseGunSleeves(run: number, magOut: boolean): void {
+    const { gun, wristAt, elbow } = this;
+    const to = run > 0 && this.runHold !== 'knife' ? runElbows(this.runHold) : null;
+    gun.updateMatrix();
+    wristAt.copy(this.rightWrist).applyMatrix4(gun.matrix);
+    elbow.copy(this.rightElbow).applyMatrix4(gun.matrix);
+    if (to) elbow.lerp(to.right, run);
+    this.aimSleeve(this.sleeve, wristAt, elbow);
+    if (!this.leftHand) return;
+    if (magOut) {
+      this.magHand.updateMatrix();
+      wristAt.copy(this.magWrist).applyMatrix4(this.magHand.matrix);
+    } else wristAt.copy(this.leftWrist);
+    wristAt.applyMatrix4(gun.matrix);
+    elbow.copy(this.leftElbow).applyMatrix4(gun.matrix);
+    if (to) elbow.lerp(to.left, run);
+    // The hand on the gun; a pistol is carried in the right alone, the left down out of view.
+    const drop = this.runHold === 'pistol' ? run * PISTOL_LEFT_DROP : 0;
+    this.leftFist.visible = !magOut;
+    this.leftFist.quaternion.copy(gun.quaternion);
+    this.leftFist.position.copy(gun.position).y -= drop;
+    wristAt.y -= drop;
+    elbow.y -= drop;
+    this.aimSleeve(this.leftSleeve, wristAt, elbow);
+  }
+
+  /** Runs a sleeve from a wrist toward an elbow. */
+  private aimSleeve(sleeve: THREE.Mesh, wrist: THREE.Vector3, elbow: THREE.Vector3): void {
+    sleeve.position.copy(wrist);
+    this.toElbow.copy(elbow).sub(wrist).normalize();
     sleeve.quaternion.setFromUnitVectors(SLEEVE_AXIS, this.toElbow);
   }
 
-  /** Places the knife `p` through a swing (0 to 1), or at rest outside one. */
+  /** How far the knife hand's wrist is bent as last posed (radians). */
+  get knifeWristBend(): number {
+    this.toElbow.copy(this.elbow).sub(this.knifeWrist(this.gun)).normalize();
+    return wristBend(this.gun.quaternion, this.toElbow);
+  }
+
+  /**
+   * Places the knife's arm `p` through a swing (0 to 1), or at rest outside one, and the
+   * knife in its fist.
+   */
   private poseKnife(p: number): void {
     const { rest, back, through, end } = KNIFE;
-    const { position } = this.gun;
-    const turn = this.knifeTurn;
+    const { armWrist: wrist, armHand: hand, elbow } = this;
     if (!(p >= 0 && p < 1)) {
-      position.copy(rest.at);
-      turn.copy(rest.turn);
+      wrist.copy(rest.wrist);
+      elbow.copy(rest.elbow);
+      hand.copy(rest.hand);
     } else if (p < SWING_BACK) {
       const t = ease(0, SWING_BACK, p);
-      position.lerpVectors(rest.at, back.at, t);
-      turn.slerpQuaternions(rest.turn, back.turn, t);
+      wrist.lerpVectors(rest.wrist, back.wrist, t);
+      elbow.lerpVectors(rest.elbow, back.elbow, t);
+      hand.slerpQuaternions(rest.hand, back.hand, t);
     } else if (p < SWING_CUT) {
       // An arc through the middle key, slowing at its end.
       const u = 1 - (p - SWING_BACK) / (SWING_CUT - SWING_BACK);
       const t = 1 - u * u;
-      position.lerpVectors(back.at, end.at, t);
-      position.addScaledVector(through.at, 4 * t * (1 - t));
-      position.addScaledVector(back.at, -2 * t * (1 - t));
-      position.addScaledVector(end.at, -2 * t * (1 - t));
-      if (t < 0.5) turn.slerpQuaternions(back.turn, through.turn, t * 2);
-      else turn.slerpQuaternions(through.turn, end.turn, t * 2 - 1);
+      arc(wrist, back.wrist, through.wrist, end.wrist, t);
+      arc(elbow, back.elbow, through.elbow, end.elbow, t);
+      if (t < 0.5) hand.slerpQuaternions(back.hand, through.hand, t * 2);
+      else hand.slerpQuaternions(through.hand, end.hand, t * 2 - 1);
     } else {
       const t = ease(SWING_CUT, 1, p);
-      position.lerpVectors(end.at, rest.at, t);
-      turn.slerpQuaternions(end.turn, rest.turn, t);
+      wrist.lerpVectors(end.wrist, rest.wrist, t);
+      elbow.lerpVectors(end.elbow, rest.elbow, t);
+      hand.slerpQuaternions(end.hand, rest.hand, t);
     }
+    knifeTurnIn(hand, this.knifeTurn);
+    // The knife's own origin, its grip in the fist.
+    this.gripAt.copy(this.grip).applyQuaternion(this.knifeTurn);
+    palmOf(wrist, hand, this.gun.position).sub(this.gripAt);
   }
 
   /** How many lasers the gun has. */

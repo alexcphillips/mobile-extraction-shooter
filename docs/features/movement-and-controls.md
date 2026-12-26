@@ -22,6 +22,8 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 
 ### Hands at a sprint
 - In first person a sprint shows in the hands: a long gun carried across the chest, a pistol drawn in close, a knife in a pumping fist with the empty left one swinging opposite. The hands move with the footfalls you hear, not on a clock.
+- In first person an arm comes from the body, however what it holds is turned: each sleeve is its own piece, run from the wrist toward an elbow placed relative to the camera, never fixed to the gun. Check a hold, a swing or a carry on the hands sheet (`node scripts/hands-shot.mjs`) before showing it.
+- The hands on a gun are hands, fitted to that gun: no gun says how thick its grip or handguard is, so each hand is measured onto the gun's own model where it holds (a fist round the grip, a cupped hand under a handguard, a fist round a vertical grip, a second wrap over the right hand on a pistol). A pistol is carried in the right hand alone at a sprint, the left down out of view.
 - The carry stays low enough to see where you're running, on a phone too.
 - It's only drawn. When the gun can fire again is the sim's (weapon-stats.md), and the carry lasts until then. Your own laser is off while the gun is across the chest.
 
@@ -34,5 +36,5 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 ## Where it lives
 
 - Code: `packages/shared/src/sim/body-fit.ts` (the body's circles and the fit), `packages/shared/src/sim/movement.ts` (`roomToLie`, `fitMovedBody`), `packages/shared/src/sim/head-offset.ts` (where the head sits), `packages/client/src/play/index.ts` (the view following a refused turn, the message)
-- Hands at a sprint: `packages/client/src/render/run-pose.ts` (the poses), `packages/client/src/render/viewmodel.ts`, `packages/client/src/audio/cues.ts` (`steps`)
+- Hands at a sprint: `packages/client/src/render/run-pose.ts` (the poses), `packages/client/src/render/viewmodel.ts`, `packages/client/src/audio/cues.ts` (`steps`), `packages/client/src/render/gun-hands.ts` (the hands on a gun), `packages/client/src/bodies/hands.ts` (the hands sheet)
 - Tests: `packages/shared/src/sim/body-fit.test.ts` (every prone hit zone and the crouched head stay inside the circles, with any hold, aim and pitch), `packages/shared/src/sim/movement.test.ts`

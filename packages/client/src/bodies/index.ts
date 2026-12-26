@@ -21,6 +21,7 @@ import { OwnBody } from '../render/own-body';
 import { startOwnBodies } from './own';
 import { startClipFilm } from './film';
 import { startBodySheet } from './sheet';
+import { startHandsSheet } from './hands';
 
 /** One pose to show: a character set up in that state. */
 interface Pose {
@@ -174,7 +175,8 @@ function character(id: number, x: number): Character {
  * hides the hit zones, ?close frames the head, ?t=<seconds> stops time there (for screenshots).
  * ?body=pack shows the pack's body for comparing; ?body=own our body in the fit check's poses
  * (bodies/own.ts); ?body=sheet the body sheet (bodies/sheet.ts);
- * ?body=film&clip=<id> a clip's filmstrip (bodies/film.ts).
+ * ?body=film&clip=<id> a clip's filmstrip (bodies/film.ts); ?body=hands the first-person
+ * hands (bodies/hands.ts).
  */
 export async function startBodies(canvas: HTMLCanvasElement, status: HTMLElement): Promise<void> {
   const q = new URLSearchParams(location.search);
@@ -182,6 +184,8 @@ export async function startBodies(canvas: HTMLCanvasElement, status: HTMLElement
   if (q.get('body') === 'own') return startOwnBodies(canvas, status, q);
   // CH-3e: kits by poses, close and at range (scripts/body-sheet.mjs).
   if (q.get('body') === 'sheet') return startBodySheet(canvas, status, q);
+  // The first-person hands, a still per cell (scripts/hands-shot.mjs).
+  if (q.get('body') === 'hands') return startHandsSheet(canvas, status, q);
   // CH-4a: a clip's filmstrip (scripts/anim-shot.mjs).
   if (q.get('body') === 'film') return startClipFilm(canvas, status, q);
   const items = loadItems();

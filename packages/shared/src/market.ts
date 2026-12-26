@@ -4,7 +4,7 @@ import { PROFILE, nameOwnRounds, unfitOwnMagazines, type Profile } from './profi
 import type { ProfileResponse } from './protocol';
 import { settleHand } from './sim/knife';
 import type { ItemRef } from './sim/looting';
-import { addToStash } from './stash';
+import { addToStash, stashCount, takeFromStash } from './stash';
 import { findToSell, isMoney, sellPrice } from './vendors';
 import { levelOf } from './xp';
 
@@ -43,6 +43,12 @@ export const MARKET = {
   priceMinListings: 3,
   /** How long the server keeps the market prices before working them out again. */
   priceCacheMs: 5 * 60 * 1000,
+  /** Buy orders a player can have up at once. */
+  maxOrders: 10,
+  /** The most of an item one buy order asks for. */
+  maxOrderCount: 1000,
+  /** A buy order's bid is at most this many times what a vendor pays for the item. */
+  bidCapRate: 10,
 } as const;
 
 /** The market's category filters, Tarkov's broad groups: each picks out kinds of item. */
@@ -280,6 +286,104 @@ export function marketPrice(cheapest: readonly number[]): number | null {
   return few.length % 2 ? few[mid]! : Math.round((few[mid - 1]! + few[mid]!) / 2);
 }
 
+// --- Buy orders ---
+
+/*
+ * A buy order (features/market.md → Buy orders) is the mirror of a listing: the buyer's
+ * money goes into escrow when it's placed, a seller fills it from their stash and is paid
+ * at once, and the buyer's items wait on the fill until they collect them. So a fill writes
+ * only the seller's profile, as a purchase writes only the buyer's.
+ */
+
+/** Why an item can't have buy orders at all, or null if it can. */
+export function cantOrder(items: ItemDb, id: string): string | null {
+  const def = items.get(id);
+  if (!def) return 'there is no such item';
+  if (def.type === 'quest') return "quest items can't be ordered";
+  if (isMoney(items, id)) return "money can't be ordered";
+  if (!isPooled(items, id)) return 'only items that stack can be ordered';
+  return null;
+}
+
+/** The lowest and highest bid for one of an item: a vendor's price, and bidCapRate times it. */
+export function bidBounds(items: ItemDb, id: string): { floor: number; cap: number } {
+  const floor = marketFloor(items, { item: id, count: 1 });
+  return { floor, cap: floor * MARKET.bidCapRate };
+}
+
+/** A buy order about to be made: its fee, and the money that goes into escrow. */
+export interface NewOrder {
+  def: ItemDef;
+  fee: number;
+  escrow: number;
+}
+
+/**
+ * Pays for a buy order of `count` of an item at `price` each: the whole cost goes into
+ * escrow and the fee is charged. Returns why it can't be (locked, not orderable, count or
+ * bid out of bounds, can't pay), or the order; refused, nothing changes.
+ */
+export function placeOrder(
+  profile: Profile,
+  items: ItemDb,
+  id: string,
+  price: number,
+  count: number,
+): NewOrder | string {
+  const locked = marketLocked(profile);
+  if (locked) return locked;
+  const bad = cantOrder(items, id);
+  if (bad) return bad;
+  if (!Number.isInteger(count) || count < 1 || count > MARKET.maxOrderCount)
+    return `order between 1 and ${MARKET.maxOrderCount.toLocaleString('en')}`;
+  if (!Number.isInteger(price) || price < 1) return 'the bid must be a whole number';
+  const { floor, cap } = bidBounds(items, id);
+  if (price < floor) return `bid at least ${floor.toLocaleString('en')} each: a vendor pays that`;
+  if (price > cap) return `bid at most ${cap.toLocaleString('en')} each`;
+  const escrow = price * count;
+  const fee = marketFee(price, count);
+  if (profile.money < escrow + fee)
+    return `that takes ${(escrow + fee).toLocaleString('en')} with the fee, and you have ${profile.money.toLocaleString('en')}`;
+  profile.money -= escrow + fee;
+  return { def: itemDef(items, id), fee, escrow };
+}
+
+/** Whether a stash item can fill a buy order for `id`: found in raid, and nothing in or on it. */
+const fillsOrder = (items: ItemDb, id: string) => (item: Item) =>
+  item.item === id && cantList(items, item) === null;
+
+/** How many of an item the stash holds that can fill a buy order. */
+export function orderStock(profile: Profile, items: ItemDb, id: string): number {
+  return stashCount(profile, fillsOrder(items, id));
+}
+
+/**
+ * Sells `count` of an item out of the stash to buy orders for `total`: the items go, the
+ * money comes in at once. Returns why it can't be, or null once sold; refused, nothing
+ * changes.
+ */
+export function sellToOrders(
+  profile: Profile,
+  items: ItemDb,
+  id: string,
+  count: number,
+  total: number,
+): string | null {
+  const locked = marketLocked(profile);
+  if (locked) return locked;
+  const bad = cantOrder(items, id);
+  if (bad) return bad;
+  const have = orderStock(profile, items, id);
+  if (count > have)
+    return have
+      ? `you have ${have.toLocaleString('en')} found in raid in your stash`
+      : 'you have none found in raid in your stash';
+  if (profile.money + total > PROFILE.maxMoney) return 'you are at the money limit';
+  takeFromStash(profile, fillsOrder(items, id), count);
+  profile.money += total;
+  return null;
+}
+
 // --- The API ---
 
 /** A listing as a search shows it. */
@@ -369,7 +473,79 @@ export interface MyMarketResponse {
   sales: number;
   /** Listings with items waiting to come back. */
   returns: number;
+  /** Your buy orders: open, waiting to refund, or closed lately. */
+  orders: MyOrder[];
+  /** Items bought by your orders and not yet collected. */
+  bought: number;
+  /** Money waiting to come back from closed orders. */
+  refunds: number;
   now: number;
+}
+
+/** One item's open buy orders, as a Wanted tile shows them. */
+export interface MarketWantedGroup {
+  /** The item's id. */
+  item: string;
+  /** The best bid, each. */
+  price: number;
+  /** How many are wanted, over every order. */
+  wanted: number;
+  /** How many orders. */
+  orders: number;
+}
+
+/** GET /api/market/wanted?q=&category=&loot=&items=&page=: one row per item, best bid first. */
+export interface MarketWantedResponse {
+  groups: MarketWantedGroup[];
+  /** How many items match, over every page. */
+  total: number;
+  now: number;
+}
+
+/** GET /api/market/wanted/:item: an item's buy orders as one pool, your own left out. */
+export interface MarketBidsResponse {
+  item: string;
+  /** Bid levels, highest first. */
+  levels: PoolLevel[];
+  /** How many are wanted, over every level. */
+  wanted: number;
+  /** The cheapest open listing by someone else, if any: a bid must stay under it. */
+  cheapest: number | null;
+  now: number;
+}
+
+/** POST /api/market/orders: places a buy order, paying its cost into escrow and the fee. */
+export interface MarketOrderRequest {
+  version: number;
+  item: string;
+  /** Each. */
+  price: number;
+  count: number;
+}
+
+/** POST /api/market/wanted/:item/fill: sells `count` from the stash to the best bids. */
+export interface MarketFillRequest {
+  version: number;
+  count: number;
+  /** The total the seller saw: the server refuses if filling now pays less. */
+  total: number;
+}
+
+/** One of your buy orders, as My orders shows it. */
+export interface MyOrder {
+  id: string;
+  item: string;
+  /** Each. */
+  price: number;
+  /** How many were ordered, and how many have been filled. */
+  count: number;
+  filled: number;
+  fee: number;
+  status: MyListingStatus;
+  /** Money still to come back (canceled or expired, not yet collected). */
+  toRefund: number;
+  createdAt: number;
+  expiresAt: number;
 }
 
 /** POST /api/market/list: lists an item from the gear or stash, or part of a stack. */
@@ -396,12 +572,15 @@ export interface MarketCollectRequest {
   page?: number;
 }
 
-/** What a collect brought in; `toMail` listings' items had no room and went to Mail. */
+/** What a collect brought in; `toMail` counts the listings and orders whose items had no room and went to Mail. */
 export interface MarketCollected {
   money: number;
   sales: number;
   returned: number;
   toMail: number;
+  /** Items your buy orders bought, and money back from closed ones (in `money` too). */
+  bought: number;
+  refunded: number;
 }
 
 /** POST /api/market/collect's reply: the profile, and what came in. */

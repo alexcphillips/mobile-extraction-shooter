@@ -371,11 +371,17 @@ export class InventoryController implements DragHost {
     );
   }
 
-  /** Whether a ref is to gear in one of your grids that a gear slot of yours takes. */
+  /**
+   * Whether a ref is to gear in one of your grids that a gear slot of yours takes. Not a
+   * bag lying in the one you wear in its only slot: it can't swap with what it's in, so
+   * its double-tap goes to what's open, as any other item's.
+   */
   private wearable(ref: ItemRef): boolean {
     if (!('index' in ref) || ref.owner.kind !== 'self') return false;
     const found = this.find(ref);
-    return !!found && GEAR_SLOTS.some((slot) => fitsSlot(this.ctx.items, slot, found.item));
+    if (!found) return false;
+    const grid: string = ref.grid;
+    return GEAR_SLOTS.some((slot) => slot !== grid && fitsSlot(this.ctx.items, slot, found.item));
   }
 
   /** Whether a stack in a grid can be split there: it's more than one, and there's room. */

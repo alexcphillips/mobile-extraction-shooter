@@ -6,6 +6,8 @@ import type {
   ItemRef,
   MarketBuyRequest,
   MarketPoolBuyRequest,
+  MarketFillRequest,
+  MarketOrderRequest,
   MarketCollectRequest,
   MailTakeResponse,
   MarketCollectResponse,
@@ -124,6 +126,25 @@ export class StashSaver {
       total,
       page,
     } satisfies MarketPoolBuyRequest);
+  }
+
+  /** Places a buy order for `count` of an item at `price` each, paying it and the fee, like upgradeModule. */
+  placeOrder(item: string, price: number, count: number): Promise<ProfileResponse> {
+    return this.post('/market/orders', {
+      version: this.me.version,
+      item,
+      price,
+      count,
+    } satisfies MarketOrderRequest);
+  }
+
+  /** Sells `count` of an item from the stash into its buy orders, for no less than `total`, like upgradeModule. */
+  fillOrders(item: string, count: number, total: number): Promise<ProfileResponse> {
+    return this.post(`/market/wanted/${encodeURIComponent(item)}/fill`, {
+      version: this.me.version,
+      count,
+      total,
+    } satisfies MarketFillRequest);
   }
 
   /** Collects market sale money and returned items into the profile, like upgradeModule. */

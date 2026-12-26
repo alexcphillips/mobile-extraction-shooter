@@ -1,10 +1,13 @@
 import {
   MARKET,
+  cantOrder,
   itemDef,
   marketFee,
   marketFloor,
+  poolTotal,
   type Item,
   type ItemDb,
+  type MarketBidsResponse,
   type MarketListing,
   type MarketSearchResponse,
 } from '@mes/shared';
@@ -17,7 +20,8 @@ import { formatMoney } from './money';
  * The listing screen (features/market.md → Browsing by item; roadmap MR-3): how many of
  * the stack, at what price, against the cheapest few listings now, and what the seller gets
  * after the fee next to what a vendor pays. The market's Sell tab uses it, and the item
- * panel's Sell modal (item-details.md → Sell).
+ * panel's Sell modal (item-details.md → Sell). Where buyers have orders up for the item
+ * (market.md → Buy orders), it offers selling to them at once, above the listing's fields.
  */
 
 /** How many of the cheapest listings the chart shows. */
@@ -32,6 +36,7 @@ export function ListingForm({
   title = 'List an item',
   onCancel,
   onList,
+  onFill,
 }: {
   items: ItemDb;
   /** The stack in the stash, as it is. */
@@ -44,6 +49,8 @@ export function ListingForm({
   title?: string;
   onCancel: () => void;
   onList: (price: number, count: number) => Promise<void>;
+  /** Sells `count` into the item's buy orders for `total`; left out where that can't be. */
+  onFill?: ((count: number, total: number) => Promise<void>) | undefined;
 }): ReactNode {
   const def = itemDef(items, item.item);
   const floor = marketFloor(items, item);
@@ -51,6 +58,23 @@ export function ListingForm({
   const [count, setCount] = useState(start ?? item.count);
   const [cheapest, setCheapest] = useState<MarketListing[] | null>(null);
   const [busy, setBusy] = useState(false);
+  const [bids, setBids] = useState<MarketBidsResponse | null>(null);
+  const [filling, setFilling] = useState(false);
+  // What buyers pay now: the item's buy orders, if it can have any.
+  const canFill = !!onFill && cantOrder(items, item.item) === null;
+  useEffect(() => {
+    if (!canFill) return;
+    let live = true;
+    call('GET', `/market/wanted/${encodeURIComponent(item.item)}`)
+      .then((res) => res.json() as Promise<MarketBidsResponse>)
+      .then(
+        (r) => live && setBids(r),
+        () => {},
+      );
+    return () => {
+      live = false;
+    };
+  }, [item.item, canFill]);
   // The going rate: the cheapest few listings of the item by others, and a price just under.
   useEffect(() => {
     let live = true;
@@ -75,6 +99,9 @@ export function ListingForm({
   const vendor = floor * n;
   const low = !Number.isInteger(price) || price < floor;
   const ok = !low && fee <= money && !full;
+  // Sold to buyers now: as many of the count as they want, best bid first.
+  const sellNow = bids && bids.wanted > 0 ? Math.min(n, bids.wanted) : 0;
+  const nowTotal = sellNow ? (poolTotal(bids!.levels, sellNow) ?? 0) : 0;
   return (
     <Panel
       className="market-panel listing-form"
@@ -97,6 +124,24 @@ export function ListingForm({
         </>
       }
     >
+      {sellNow > 0 && (
+        <div className="listing-row listing-now">
+          <span className="listing-label">Sell now</span>
+          <span className="listing-ref">
+            {bids!.wanted.toLocaleString()} wanted, best bid{' '}
+            <Money amount={bids!.levels[0]!.price} /> each. No fee, paid at once.
+          </span>
+          <Button
+            busy={filling}
+            onClick={() => {
+              setFilling(true);
+              void onFill!(sellNow, nowTotal).finally(() => setFilling(false));
+            }}
+          >
+            Sell {sellNow > 1 ? `${sellNow.toLocaleString()} ` : ''}now for {formatMoney(nowTotal)}
+          </Button>
+        </div>
+      )}
       <PriceChart listings={cheapest} price={price} />
       {item.count > 1 && (
         <div className="listing-row">

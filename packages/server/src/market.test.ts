@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MARKET,
+  bidBounds,
   addItem,
   countOf,
   createItem,
@@ -11,7 +12,9 @@ import {
   stashOwner,
   xpForLevel,
   type Item,
+  type MarketBidsResponse,
   type MarketCollectResponse,
+  type MarketWantedResponse,
   type MarketItemsResponse,
   type MarketPoolResponse,
   type MarketPricesResponse,
@@ -627,6 +630,168 @@ describe('market', () => {
     expect(over.message).toMatch(`${MARKET.maxListings} listings`);
     await env.DB.batch(wipeSql(['ana'], Date.now()).map((sql) => env.DB.prepare(sql)));
     const n = await env.DB.prepare('SELECT count(*) AS n FROM market_listings').first<{
+      n: number;
+    }>();
+    expect(n!.n).toBe(0);
+  });
+});
+
+describe('buy orders', () => {
+  const { floor, cap } = bidBounds(items, AMMO);
+  const low = floor * 2;
+  const high = floor * 3;
+
+  async function order(client: TestClient, price: number, count: number, item = AMMO) {
+    const me = await client.ok('GET', '/profile');
+    return client.request('POST', '/market/orders', { version: me.version, item, price, count });
+  }
+
+  async function fill(client: TestClient, count: number, total: number) {
+    const me = await client.ok('GET', '/profile');
+    return client.request('POST', `/market/wanted/${AMMO}/fill`, {
+      version: me.version,
+      count,
+      total,
+    });
+  }
+
+  const message = async (res: Response) => ((await res.json()) as { message: string }).message;
+
+  it('holds the money, fills the best bid first, pays the seller at once, and the buyer collects', async () => {
+    const env = testEnv();
+    const ana = await player(env, 'ana');
+    const ben = await player(env, 'ben');
+    const cyd = await player(env, 'cyd', [found(AMMO, 30), createItem(items, AMMO, 20)]);
+    expect((await order(ana, low, 10)).status).toBe(201);
+    expect((await order(ben, high, 4)).status).toBe(201);
+    const anaPlaced = await ana.ok('GET', '/profile');
+    expect(anaPlaced.profile.money).toBe(100_000 - low * 10 - marketFee(low, 10));
+
+    const wanted = await get<MarketWantedResponse>(cyd, '/market/wanted');
+    expect(wanted.groups).toEqual([{ item: AMMO, price: high, wanted: 14, orders: 2 }]);
+    // Your own orders aren't in what you can sell into.
+    expect((await get<MarketWantedResponse>(ana, '/market/wanted')).groups[0]!.wanted).toBe(4);
+    const bids = await get<MarketBidsResponse>(cyd, `/market/wanted/${AMMO}`);
+    expect(bids.levels).toEqual([
+      { price: high, count: 4 },
+      { price: low, count: 10 },
+    ]);
+
+    // Six: Ben's four at the high bid, then two of Ana's.
+    const total = 4 * high + 2 * low;
+    expect(await message(await fill(cyd, 6, total + 1))).toMatch('the total is now');
+    expect((await fill(cyd, 6, total)).status).toBe(200);
+    const sold = await cyd.ok('GET', '/profile');
+    expect(sold.profile.money).toBe(100_000 + total);
+    // Only found-in-raid ones went: the 20 that aren't are still there.
+    expect(countOf(sold.profile.stash[0]!, AMMO)).toBe(44);
+
+    // The buyers' profiles aren't touched by the fill.
+    expect((await ana.ok('GET', '/profile')).version).toBe(anaPlaced.version);
+    const mine = await get<MyMarketResponse>(ana, '/market/mine');
+    expect(mine.bought).toBe(2);
+    expect(mine.orders[0]).toMatchObject({ count: 10, filled: 2, status: 'open' });
+    expect((await get<MyMarketResponse>(ben, '/market/mine')).orders[0]!.status).toBe('sold');
+
+    const got = (await ana.ok('POST', '/market/collect', {
+      version: anaPlaced.version,
+    })) as MarketCollectResponse;
+    expect(got.collected).toMatchObject({ bought: 2, money: 0 });
+    const item = got.profile.stash[0]!.items.find((g) => g.item.item === AMMO)!.item;
+    expect(item.count).toBe(2);
+    expect(item.found).toBeUndefined();
+    // Collecting again brings nothing more.
+    const again = (await ana.ok('POST', '/market/collect', {
+      version: got.version,
+    })) as MarketCollectResponse;
+    expect(again.collected.bought).toBe(0);
+  });
+
+  it('refuses bids out of bounds, items that do not stack, a bid a listing already meets, and stock not found in raid', async () => {
+    const env = testEnv();
+    const ana = await player(env, 'ana', [], 10_000_000);
+    const ben = await player(env, 'ben', [createItem(items, AMMO, 20)]);
+    expect(await message(await order(ana, floor - 1, 5))).toMatch('a vendor pays that');
+    expect(await message(await order(ana, cap + 1, 5))).toMatch('bid at most');
+    expect(await message(await order(ana, low, MARKET.maxOrderCount + 1))).toMatch('between 1');
+    const one = [...items.values()].find((d) => d.type === 'loot' && !d.stack && !d.money)!.id;
+    expect(await message(await order(ana, cap, 1, one))).toMatch('stack');
+    const poor = await player(env, 'dee', [], low);
+    expect(await message(await order(poor, low, 1))).toMatch('with the fee');
+    const young = new TestClient(env);
+    await young.register('eve');
+    expect(await message(await order(young, low, 1))).toMatch('level');
+
+    expect((await order(ana, low, 5)).status).toBe(201);
+    // Ana can't fill her own, and Ben's aren't found in raid.
+    expect(await message(await fill(ana, 1, low))).toMatch('nobody wants');
+    expect(await message(await fill(ben, 1, low))).toMatch('none found in raid');
+
+    // Someone lists at the bid: a new order there is pointed at the listing instead.
+    const cyd = await player(env, 'cyd', [found(AMMO, 10)]);
+    await list(cyd, high);
+    expect(await message(await order(ana, high, 5))).toMatch('buy that instead');
+    expect((await order(ana, high - 1, 5)).status).toBe(201);
+  });
+
+  it('refunds what is left of a canceled or expired order on collect, and sells into neither', async () => {
+    const env = testEnv();
+    const ana = await player(env, 'ana');
+    const ben = await player(env, 'ben', [found(AMMO, 30)]);
+    await order(ana, low, 10);
+    await order(ana, high, 10);
+    expect((await fill(ben, 4, 4 * high)).status).toBe(200);
+    const orders = (await get<MyMarketResponse>(ana, '/market/mine')).orders;
+    const top = orders.find((o) => o.price === high)!;
+    await ana.ok('POST', `/market/orders/${top.id}/cancel`);
+    expect((await ana.fails('POST', `/market/orders/${top.id}/cancel`)).message).toMatch('closed');
+    await env.DB.prepare('UPDATE market_orders SET expires_at = 0 WHERE id <> ?')
+      .bind(top.id)
+      .run();
+    expect(await message(await fill(ben, 1, 1))).toMatch('nobody wants');
+
+    const mine = await get<MyMarketResponse>(ana, '/market/mine');
+    expect(mine.refunds).toBe(6 * high + 10 * low);
+    const me = await ana.ok('GET', '/profile');
+    const back = (await ana.ok('POST', '/market/collect', {
+      version: me.version,
+    })) as MarketCollectResponse;
+    expect(back.collected).toMatchObject({ refunded: 6 * high + 10 * low, bought: 4 });
+    // All the money back but the four bought and the two fees.
+    expect(back.profile.money).toBe(100_000 - 4 * high - marketFee(low, 10) - marketFee(high, 10));
+    const after = await get<MyMarketResponse>(ana, '/market/mine');
+    expect(after.refunds).toBe(0);
+    expect(after.bought).toBe(0);
+  });
+
+  it('rolls a fill back whole if an order changed under it', async () => {
+    const env = testEnv();
+    const ana = await player(env, 'ana');
+    const ben = await player(env, 'ben', [found(AMMO, 30)]);
+    await order(ana, low, 10);
+    const id = (await get<MyMarketResponse>(ana, '/market/mine')).orders[0]!.id;
+    // Someone else fills one of it between the fill's read and its batch.
+    const before = await ben.ok('GET', '/profile');
+    const batch = env.DB.batch.bind(env.DB);
+    env.DB.batch = (async (stmts: D1PreparedStatement[]) => {
+      await env.DB.prepare('UPDATE market_orders SET remaining = 9 WHERE id = ?').bind(id).run();
+      return batch(stmts);
+    }) as typeof env.DB.batch;
+    const res = await fill(ben, 5, 5 * low);
+    env.DB.batch = batch;
+    expect(await message(res)).toMatch('orders changed');
+    const same = await ben.ok('GET', '/profile');
+    expect(same.version).toBe(before.version);
+    expect(countOf(same.profile.stash[0]!, AMMO)).toBe(30);
+  });
+
+  it("caps the orders up at once, and a wipe takes a player's orders", async () => {
+    const env = testEnv();
+    const ana = await player(env, 'ana', [], 10_000_000);
+    for (let i = 0; i < MARKET.maxOrders; i++) expect((await order(ana, low, 1)).status).toBe(201);
+    expect(await message(await order(ana, low, 1))).toMatch(`${MARKET.maxOrders} buy orders`);
+    await env.DB.batch(wipeSql(['ana'], Date.now()).map((sql) => env.DB.prepare(sql)));
+    const n = await env.DB.prepare('SELECT count(*) AS n FROM market_orders').first<{
       n: number;
     }>();
     expect(n!.n).toBe(0);

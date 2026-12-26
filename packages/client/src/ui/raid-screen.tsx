@@ -497,6 +497,11 @@ export function Inventory({ inv, version }: Props): ReactNode {
                     ? {
                         ...ctx.market(),
                         run: (price, n) => ctx.list!(selected, price, n),
+                        // Buy orders are filled from the stash, never from worn gear.
+                        fill:
+                          ctx.fill && selected.owner.kind === 'container'
+                            ? (n, total) => ctx.fill!(selected.item, n, total)
+                            : undefined,
                       }
                     : null,
               }}

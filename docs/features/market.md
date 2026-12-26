@@ -29,6 +29,19 @@ A player market after Tarkov's flea market: players list items for money and buy
 - Every item's market price comes from one server summary, worked out for all items at once and cached for minutes: the rules are in [item-details.md](item-details.md) → Market price.
 - One listing screen serves every place that lists (the Sell tab, the item panel's Sell modal): the cheapest few listings by others as a small chart with the seller's price among them, how many, the price against the cheapest and the vendor's, and what the seller gets after the fee next to what a vendor would pay.
 
+### Buy orders
+- A buy order asks for a count of one item at a bid each. It's the mirror of a listing: the whole cost leaves the buyer's profile into escrow when the order is placed, with the same fee a listing pays, not refunded. Orders are capped per player and run as long as a listing.
+- Only items that stack can be ordered: their copies are alike, so an order is a count at a price. Quest items and money never.
+- A bid is never under what a vendor pays for the item, and never over a set multiple of it (`MARKET.bidCapRate`).
+- Orders never match listings by themselves. A bid at or over the cheapest listing by someone else is refused, pointing at the listing: buying it is the better deal.
+- A seller fills orders from their stash, never from worn gear, with plain copies found in raid. An item's orders are one pool: the seller picks a count and it fills the best bid first, then the oldest. Your own orders are left out.
+- A seller never gets less than the total they saw: the server fills from the best bids at that moment and refuses, with the new total, if it has gone down.
+- A fill writes only the seller's profile (items out, money in at once, no fee) and the orders, never the buyer's. It is one batch across every order it touches, each guarded by its count left; if any changed under it, nothing happens.
+- What an order bought waits on its fills until the buyer collects, and is never found in raid. Canceling or expiry closes the order, and the money for what wasn't filled comes back through the same collect, each order only at the count read. Items with no room go to Mail; money over the profile's limit waits.
+- The Wanted tab shows one tile per item with its best bid and how many are wanted. It opens on what the player's stash can fill; a search over everything also finds items nobody has ordered yet, to place the first.
+- Wherever an item is listed (the listing screen), the best bid is offered beside it as a sale at once.
+- A wipe deletes the player's orders and what they bought and hadn't collected.
+
 ## Decisions
 - **Pooled buying** *(user's call)*: listings of one stackable item are one supply, as an exchange's order book is. A partial buy leaves the rest listed, and the fee isn't refunded for what doesn't sell, a mild push to price sensibly.
 - **Listing part of a stack** *(user's call)*: so a player needn't split a stack before selling some of it.
@@ -38,13 +51,21 @@ A player market after Tarkov's flea market: players list items for money and buy
 - **Canceling only closes the listing**; the items come back through the same collect as an expiry does. That's one return path, and it handles a full stash.
 - **Partial buys and partial listings** of a stack are allowed.
 - **Search runs on the server** over item names from content, so it covers every listing, not just one page. The categories are Tarkov's broad groups, and Loot splits by the loot items' own categories.
+- **Buy orders hold the money, and the buyer collects the items** *(user's call)*: the mirror of sellers collecting their money, for the same reason. A fill must not write a buyer's profile that's in a raid or open on another device.
+- **No automatic matching** *(user's call)*: an order fills only when a seller chooses to, so no trade happens without one side confirming it, and listing and ordering stay single-table batches.
+- **Stackable items only** *(user's call)*: an order for an item whose copies differ would be filled with the worst copy anyone has.
+- **One pool, best bid first** *(user's call)*: a seller can't pick whose order to fill, which keeps the price fair and makes feeding a chosen account harder.
+- **A cap on the bid** *(user's call)*: an overpriced order is the most direct way to move money to another account.
 - **No barter listings** (asking items instead of money) yet.
 
 ## Where it lives
 - Code: `packages/shared/src/market.ts` (rules, limits, API types), `packages/server/src/market.ts` (routes and transactions), `packages/client/src/ui/market-page.tsx`, `packages/client/src/ui/listing-form.tsx` (the listing screen)
-- Database: `packages/server/migrations/0007_market.sql`
+- Database: `packages/server/migrations/0007_market.sql`, `0022_market_orders.sql` (buy orders and their fills)
 - Tests: `packages/server/src/market.test.ts`, including races forced inside the batch
 
 ## Open questions
 - NPC listings to keep a small market stocked.
-- Pruning old closed listings and sales from the database.
+- Pruning old closed listings, sales, orders and fills from the database.
+- The admin board's market pages show listings and sales only, not buy orders and fills.
+- Listing prices have no cap, so an overpriced listing still moves money between accounts (roadmap MO-5).
+- Buy orders for items whose copies differ, and placing one from a quest's or a Hangar upgrade's missing items.
