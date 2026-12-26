@@ -45,26 +45,27 @@ const PIECES = [
   // Offices
   // the hunting store manager's computer (the user's note)
   ['hunting', 'pc', 'office-computer', 'hunting-f49-metal-desk', 43.95, 304.0, 0, DESK],
-  ['office', 'pc-1', 'office-computer', 'office-f27-metal-desk', 174.2, 202, 0, DESK],
-  ['office', 'pc-2', 'office-computer', 'office-f59-metal-desk', 148.8, 199, 180, DESK],
-  ['office', 'pc-3', 'office-computer', 'office-f81-metal-desk', 155.7, 225.4, -90, DESK],
-  ['office', 'pc-4', 'office-computer', 'office-f88-metal-desk', 167.1, 225.4, 90, DESK],
-  ['office', 'server-1', 'loot-server', 'office-f48-ops-table', 174.4, 196.4, 0],
-  ['office', 'server-2', 'loot-server', 'office-f48-ops-table', 178.6, 196.4, 0],
-  ['office', 'voltex-rack', 'loot-server', 'office-f48-ops-table', 176.5, 196.4, 0],
-  // the server room's safe in its south-west corner and the technicians' toolbox by the UPS
-  // (the user's notes)
-  ['office', 'voltex-safe', 'office-safe', 'office-f48-ops-table', 174.1, 207.45, 180],
-  ['office', 'voltex-toolbox', 'toolbox', 'office-f48-ops-table', 177.7, 207.55, 8],
-  ['office', 'server-3', 'loot-server', 'office-f48-ops-table', 179.4, 217, -90],
-  ['office', 'partner-safe', 'office-safe', 'office-f48-ops-table', 140.8, 227.3, 180],
-  ['office', 'voltex-laptop', 'laptop-bag', 'office-f48-ops-table', 163.1, 200.2, 0],
-  ['office', 'board-laptop', 'laptop-bag', 'office-f48-ops-table', 179.2, 219.2, 180],
-  ['office', 'archive-toolbox', 'toolbox', 'office-f67-packing-bench', 144, 221.4, 180],
-  ['office', 'archive-files', 'filing-cabinet', 'office-f67-packing-bench', 144.5, 217.3, -90],
-  ['office', 'archive-files-2', 'filing-cabinet', 'office-f67-packing-bench', 144.5, 216.7, -90],
-  // the law firm's associates: their clients' files
-  ['office', 'associates-files', 'filing-cabinet', 'office-f48-ops-table', 150.65, 196.9, -90],
+  // the guards' desk, two of Voltex's sales desks, the mail room's desk
+  ['office', 'pc-1', 'office-computer', 'office-security-metal-desk-1', 178.55, 219.28, 180, DESK],
+  ['office', 'pc-2', 'office-computer', 'office-sales-metal-desk-1', 159.25, 198.37, 180, DESK],
+  ['office', 'pc-3', 'office-computer', 'office-sales-metal-desk-5', 161.35, 199.13, 0, DESK],
+  ['office', 'pc-4', 'office-computer', 'office-mail-metal-desk-1', 149.25, 208.68, 0, DESK],
+  // Voltex's server room: three racks to search along its south wall
+  ['office', 'server-1', 'loot-server', 'office-servers-server-row-1', 174.31, 207.52, 180],
+  ['office', 'voltex-rack', 'loot-server', 'office-servers-server-row-1', 175.31, 207.52, 180],
+  ['office', 'server-2', 'loot-server', 'office-servers-server-row-1', 176.31, 207.52, 180],
+  // its safe on the east wall and the technicians' toolbox by the UPS (the user's notes)
+  ['office', 'voltex-safe', 'office-safe', 'office-servers-server-row-1', 179.5, 204.05, -90],
+  ['office', 'voltex-toolbox', 'toolbox', 'office-servers-server-row-1', 177.5, 207.4, 8],
+  // the boardroom's own machine, outside the locked room
+  ['office', 'server-3', 'loot-server', 'office-board-conference-table-long-1', 179.6, 212.6, -90],
+  ['office', 'voltex-laptop', 'laptop-bag', 'office-sales-ops-table-1', 171.2, 200, 0],
+  ['office', 'board-laptop', 'laptop-bag', 'office-board-conference-table-long-1', 177.6, 219.3, 180],
+  // the law firm's files: two drawers in the records room, two on the associates' floor
+  ['office', 'archive-files', 'filing-cabinet', 'office-records-plan-chest-1', 144.6, 216.77, -90],
+  ['office', 'archive-files-2', 'filing-cabinet', 'office-records-plan-chest-1', 144.6, 217.47, -90],
+  ['office', 'associates-files', 'filing-cabinet', 'office-associates-desk-1', 140.52, 196.54, 90],
+  ['office', 'associates-files-2', 'filing-cabinet', 'office-associates-desk-1', 140.52, 197.24, 90],
   // Bank
   // the bank's safe, in the locked deposit room (the user's call)
   ['bank', 'manager-safe', 'office-safe', 'bank-f36-deposit-boxes', 119.4, 161.5, 180],
@@ -167,7 +168,7 @@ const GROUND_SPOTS = [
   [
     'office-voltex-mythic',
     { blend: 'server-highend' },
-    'office-f48-ops-table',
+    'office-servers-server-row-1',
     177.95,
     201.99,
     0.4,
@@ -266,11 +267,10 @@ export function calderLoot(nodes, lib, prefabs) {
   // plain record drawers: the law firm's, the shopkeeper's
   L.fill(
     [
-      'office-f94-filing-cabinet',
-      'office-f113-filing-cabinet',
       'office-loot-archive-files',
       'office-loot-archive-files-2',
       'office-loot-associates-files',
+      'office-loot-associates-files-2',
       'grocery-loot-office-files',
     ],
     blend('records-cabinet'),
@@ -314,43 +314,44 @@ export function calderLoot(nodes, lib, prefabs) {
 
   // ---- Offices: electronics and desk things; Voltex's server room (key) one good item.
   const clerk = blend('office-desk');
-  onDesk(['office-f29-metal-desk', 'office-f65-metal-desk', 'office-f84-metal-desk'], clerk);
+  // Voltex's sales desks, the associates' and the mail room's
+  onDesk(L.ids(/^office-sales-metal-desk-[246]$/), clerk);
+  onDesk(L.ids(/^office-associates-desk-[135]$/), clerk);
+  onDesk('office-mail-metal-desk-1', clerk);
   L.fill(
     [1, 2, 3, 4].map((n) => `office-loot-pc-${n}`),
     pc,
   );
-  L.spotLoot('office-f71-executive-desk', blend('executive-desk'));
-  L.fill('office-loot-partner-safe', blend('private-safe'), SAFE);
-  L.spots(['office-f20-metal-shelving', 'office-f25-metal-shelving'], blend('office-desk'), {
-    chance: 0.6,
-    under: 1.3,
-  }); // mail and parcels
-  L.spots(['office-f34-metal-shelving'], blend('office-desk'), {
-    chance: 0.5,
-    under: 1.3,
-  }); // the copy room's supplies
-  // the law firm's front office: papers left on the waiting corner's table
-  L.spotLoot('office-f135-coffee-table', 'documents');
-  // the law firm's case files: papers being sorted on the bench
-  L.spot('office-f67-packing-bench', 'office-cases-loot', 'documents', {
+  L.spotLoot('office-partner-executive-desk-1', blend('executive-desk'));
+  // mail and parcels, the ground floor's draw: what came in by the dock, shelved and half sorted
+  // (parcels for a tower of offices: electronics and parts, not freight)
+  L.spots(L.ids(/^office-mail-bond-shelf-\d+$/), blend('tech-shop'), { chance: 0.7, under: 1.3 });
+  L.spots(L.ids(/^office-mail-packing-bench-\d+$/), blend('tech-shop'), {
     at: [-0.5, 0.15],
     chance: 0.6,
     under: 1.3,
   });
-  L.spot('office-f102-packing-bench', 'office-copy-loot', clerk, {
-    at: [-0.5, 0.15],
-    chance: 0.6,
-    under: 1.3,
-  });
-  L.spot('office-f9-cafe-counter', 'office-cafe-loot', blend('shop-counter'), {
+  // the signed-for parcels, caged till their tenant comes down for them
+  L.spots(L.ids(/^office-mail-roll-cage-\d+$/), blend('high-value-cage'), { chance: 0.5 });
+  // the print shop's paper and toner, and what was left on its counter
+  L.spots(L.ids(/^office-print-metal-shelving-\d+$/), clerk, { chance: 0.5, under: 1.3 });
+  L.spotLoot('office-print-till-counter-1', blend('service-counter'));
+  // the guards' cabinet
+  L.fill('office-security-metal-cabinet-1', blend('office-desk', 0.3));
+  // the law firm: papers on the waiting corner's table, its records on the plan chest
+  L.spotLoot('office-law-coffee-table-1', 'documents');
+  L.spots(['office-records-plan-chest-1'], blend('records-cabinet'), { chance: 0.6 });
+  L.spot('office-cafe-cafe-counter-1', 'office-cafe-loot', blend('shop-counter'), {
     at: [0.35, -0.2],
     chance: 0.6,
   });
-  L.fill('office-f10-fridge-v2', mix({ groceries: 1 }, { empty: 0.4 }));
-  onDesk('office-f19-metal-desk', blend('office-desk'));
-  L.spot('office-f49-ops-table', 'office-f56-loot', blend('tech-desk'), { chance: 0.7 });
+  for (const f of L.ids(/^office-cafe-fridge-v2-\d+$/))
+    L.fill(f, mix({ groceries: 1 }, { empty: 0.4 }));
+  L.spot('office-sales-ops-table-1', 'office-demo-loot', blend('tech-desk'), { chance: 0.7 });
   L.fill(['office-loot-voltex-laptop', 'office-loot-board-laptop'], blend('tech-desk', 0.1));
-  L.spot('office-f75-ops-table', 'office-f83-loot', blend('office-intel'), { chance: 0.7 });
+  L.spot('office-board-conference-table-long-1', 'office-board-loot', blend('office-intel'), {
+    chance: 0.7,
+  });
   L.fill('office-loot-server-1', blend('server-highend'));
   // the boardroom's, outside the locked room
   L.fill('office-loot-server-3', blend('office-pc'));

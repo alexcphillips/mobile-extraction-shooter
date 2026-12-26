@@ -1,14 +1,28 @@
 {
   "calder": [
     {
-      "at": [143.1, 44.2],
+      "at": [
+        143.1,
+        44.2
+      ],
       "y": 0.15,
-      "why": "The decon point's belongings booth: a locked plywood booth inside the bag room, not a room of the building (the user's call, docs/features/maps/calder.md → Minor places)"
+      "why": "The decon point's belongings booth: a locked plywood booth inside the bag room, not a room of the building (the user's call, docs/features/maps/calder.md \u2192 Minor places)"
     },
     {
-      "at": [146.3, 44.5],
+      "at": [
+        146.3,
+        44.5
+      ],
       "y": 0.15,
-      "why": "The decon point's quarantine booth: a locked plywood booth inside the bag room, not a room of the building (the user's call, docs/features/maps/calder.md → Minor places)"
+      "why": "The decon point's quarantine booth: a locked plywood booth inside the bag room, not a room of the building (the user's call, docs/features/maps/calder.md \u2192 Minor places)"
+    },
+    {
+      "at": [
+        178.5,
+        221.6
+      ],
+      "y": 0.15,
+      "why": "The office's fire exit: the east stair's foot run on to the outside door through a 3 m opening, not a room of its own (scripts/calder-office-plan.mjs)"
     }
   ]
 }

@@ -4,10 +4,15 @@
 // only way up is two emergency stairs, which pass floor 2's blocked doors. The bridge from
 // the garage's deck 2 runs through the mass into the west stair's landing.
 //
-// Both enterable floors are a loop of corridors round the elevator core, tenants off it. Voltex,
-// one tenant, has floor 3's north-east wing: sales office, server room and boardroom.
+// Its rooms, ways through, windows and every piece of furniture are read from the plan the
+// user approved (scripts/calder-office-plan.mjs): change the plan, not this. The ground is one
+// lobby hall round the elevator core with the cafe, the print shop, the mail room, the dock and
+// security off it; floor 3 is Voltex north and east and the law firm down the west, a passage
+// each side of the core joined only through Voltex's sales floor. What the plan closes off is
+// walled all round with no way in.
 // Map meters. The ground floor stands on the block slab.
 import { VOLTEX_KEY } from './calder-loot.mjs';
+import { FLOORS, FOOT } from './calder-office-plan.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
@@ -31,11 +36,9 @@ const C = {
   voltex: '#3fa0e0',
   walnut: '#4f3728',
   rug: '#5f2f2c',
-  rugMiddle: '#74413a',
   yellow: '#d9b43a',
 };
 
-const FOOT = [140, 196, 180, 228];
 const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];
 const SLAB_T = 0.3;
 /** The stairwells' inside corners: 5.8 × 7.8 m, landings at the north. */
@@ -43,44 +46,6 @@ const WELL = { w: 5.8, d: 7.8, landing: 2.5, run: 2.9, lane: 2.7 };
 const WEST = [145.1, 214.1];
 const EAST = [171.1, 220.1];
 const wellRect = ([x, z]) => [x, z, x + WELL.w, z + WELL.d];
-
-const CORE = [155, 208, 167, 218];
-const GROUND = {
-  coffee: [140, 196, 151, 208],
-  lobby: [151, 196, 171, 208],
-  insurance: [171, 196, 180, 212],
-  security: [140, 208, 151, 214],
-  parcels: [140, 214, 145, 222],
-  westStair: [145, 214, 151, 222],
-  mail: [140, 222, 151, 228],
-  corrW: [151, 208, 155, 222],
-  corrE: [167, 208, 171, 222],
-  corrS: [155, 218, 167, 222],
-  core: CORE,
-  copy: [171, 212, 180, 220],
-  eastStair: [171, 220, 177, 228],
-  exit: [177, 220, 180, 223.2],
-  riser: [177, 223.2, 180, 228],
-  rear: [151, 222, 171, 228],
-};
-const THIRD = {
-  law: [140, 207, 151, 214],
-  meeting: [140, 196, 145.5, 207],
-  associates: [145.5, 196, 151, 207],
-  voltex: [151, 196, 173, 208],
-  servers: [173, 196, 180, 208],
-  archive: [140, 214, 145, 222],
-  westStair: GROUND.westStair,
-  partner: GROUND.mail,
-  corrW: GROUND.corrW,
-  corrE: GROUND.corrE,
-  corrS: GROUND.corrS,
-  core: CORE,
-  board: GROUND.copy.with(1, 208),
-  eastStair: GROUND.eastStair,
-  riser: [177, 220, 180, 228],
-  accounts: GROUND.rear,
-};
 
 /** `street`: the block slab's top. */
 export function office(street) {
@@ -93,80 +58,68 @@ export function office(street) {
   const id = (s) => `office-${s}`;
 
   // ------------------------------------------------------------ walls
-  const g = (r) => ({ r, yb: F, yt: CEIL });
-  const u = (r) => ({ r, yb: U3, yt: TOP });
+  const LEVEL = [F, U3];
+  const HEAD = [CEIL, TOP];
   const op = (axis, c, at, w, y = F, h = 2.4, extra = {}) => ({ axis, c, at, w, y, h, ...extra });
-  const door = (axis, c, at, y = F) => op(axis, c, at, 1.4, y, 2.2, { door: { color: '#59666e' } });
+  const door = (axis, c, at, y = F, w = 1.4) =>
+    op(axis, c, at, w, y, 2.2, { door: { color: '#59666e' } });
   const win = (axis, c, at, w) => op(axis, c, at, w, F + 1.2, 1.6, { glass: C.glass });
   // the third floor's windows: slots too narrow to climb through, either way
   const slot = (axis, c, at) => op(axis, c, at, 0.6, U3 + 0.9, 1.7, { glass: C.glass });
-  const openings = [
-    // ways in
-    op('x', 196, 161, 4, F, 2.8),
-    op('x', 228, 161, 3, F, 2.6),
-    op('x', 228, 144, 4, F, 2.9),
-    op('z', 180, 221.5, 1.6),
-    // ground
-    op('z', 151, 202, 2.2),
-    op('z', 171, 204, 1.6),
-    op('x', 208, 153, 2.4),
-    op('x', 208, 169, 2.4),
-    door('z', 151, 211),
-    door('x', 208, 145),
-    door('x', 214, 142.5),
-    op('x', 222, 142.5, 2.4),
-    op('z', 151, 215.4, 1.6),
-    op('z', 151, 225, 1.8),
-    op('z', 171, 215.2, 1.6),
-    door('x', 212, 176),
-    op('z', 171, 221.2, 1.4),
-    op('z', 177, 221.5, 1.6),
-    op('x', 222, 161, 4, F, 2.6),
-    op('z', 155, 220, 3, F, 2.6),
-    op('z', 167, 220, 3, F, 2.6),
-    ...[143, 148].map((x) => win('x', 196, x, 3)),
-    ...[155, 167].map((x) => win('x', 196, x, 4)),
-    win('x', 196, 175.5, 4),
-    ...[156, 166].map((x) => win('x', 228, x, 2.4)),
-    win('z', 180, 200, 3),
-    win('z', 180, 207, 3),
-    win('z', 140, 202, 3),
-    // third floor
-    door('z', 151, 205, U3),
-    door('x', 214, 142.5, U3),
-    // the law firm's reception to its meeting room and its desks, and between them
-    op('x', 207, 142.6, 1.6, U3),
-    op('x', 207, 148.6, 1.6, U3),
-    door('z', 145.5, 200, U3),
-    // the accountants' wall, down along the corridor
-    op('x', 222, 161, 11.8, U3, TOP - U3),
-    door('z', 151, 225, U3),
-    op('x', 208, 153, 2, U3),
-    op('x', 208, 169, 2, U3),
-    op('z', 173, 202, 1.4, U3, 2.2, {
-      door: { color: '#3f7fc4', name: 'Voltex server room', key: VOLTEX_KEY },
-    }),
-    op('x', 208, 172, 1.2, U3), // Voltex's own way to its boardroom
-    op('z', 151, 215.4, 1.6, U3),
-    op('z', 151, 211.4, 1.6, U3),
-    op('z', 171, 212, 1.6, U3),
-    op('z', 171, 221.2, 1.4, U3),
-    op('x', 222, 153, 2, U3),
-    op('x', 222, 169, 2, U3),
-    op('z', 155, 220, 3, U3, 2.6),
-    op('z', 167, 220, 3, U3, 2.6),
-    ...[141.6, 143.9, 147.4, 149.6, 153.5, 157, 160.5, 164, 167.5, 171, 176.5].map((x) =>
-      slot('x', 196, x),
+  /** Every space the plan draws, the closed-off ones too; a room of several parts is each part. */
+  const planned = FLOORS.flatMap((f, i) =>
+    f.rooms.flatMap((r) =>
+      (r.parts ?? [r.rect]).map((rect) => ({ kind: r.kind, r: rect, yb: LEVEL[i], yt: HEAD[i] })),
     ),
-    ...[143, 148, 155, 159, 163, 167].map((x) => slot('x', 228, x)),
-    ...[199, 204, 209, 218, 225].map((z) => slot('z', 140, z)),
-    ...[202, 211, 215].map((z) => slot('z', 180, z)),
+  );
+  const spaces = planned.map(({ r, yb, yt }) => ({ r, yb, yt }));
+  const openSpaces = planned.filter((q) => q.kind !== 'sealed').map(({ r, yb, yt }) => ({ r, yb, yt }));
+  /** Halls run into each other, and a room's parts are one room: no wall where two meet. */
+  const joins = FLOORS.flatMap((f, i) => {
+    const found = [];
+    const sets = [
+      f.rooms.filter((r) => r.kind === 'hall').map((r) => r.rect),
+      ...f.rooms.filter((r) => r.parts).map((r) => r.parts),
+    ];
+    const tall = HEAD[i] - LEVEL[i];
+    for (const set of sets)
+      for (const m of set)
+        for (const n of set) {
+          const [x0, x1] = [Math.max(m[0], n[0]), Math.min(m[2], n[2])];
+          const [z0, z1] = [Math.max(m[1], n[1]), Math.min(m[3], n[3])];
+          if (m[3] === n[1] && x1 - x0 > 0.5)
+            found.push(op('x', m[3], (x0 + x1) / 2, x1 - x0 - 0.2, LEVEL[i], tall));
+          if (m[2] === n[0] && z1 - z0 > 0.5)
+            found.push(op('z', m[2], (z0 + z1) / 2, z1 - z0 - 0.2, LEVEL[i], tall));
+        }
+    return found;
+  });
+  const openings = [
+    ...joins,
+    ...FLOORS.flatMap((f, i) => {
+      const y = LEVEL[i];
+      const line = (d) => (d.axis === 'x' ? [d.z, d.x] : [d.x, d.z]);
+      return [
+        ...f.doors.map((d) => {
+          const [c, at] = line(d);
+          if (d.style === 'door') return door(d.axis, c, at, y, d.w);
+          if (d.style === 'locked')
+            return op(d.axis, c, at, d.w, y, 2.2, {
+              door: { color: '#3f7fc4', name: 'Voltex server room', key: VOLTEX_KEY },
+            });
+          return op(d.axis, c, at, d.w, y, d.h ?? 2.4);
+        }),
+        ...f.windows.map((w) => {
+          const [c, at] = line(w);
+          return i ? slot(w.axis, c, at) : win(w.axis, c, at, w.w);
+        }),
+      ];
+    }),
   ];
-  const spaces = [...Object.values(GROUND).map(g), ...Object.values(THIRD).map(u)];
   const walls = roomWalls({ rooms: spaces, openings, inside: C.inside, outside: C.base }).map(
     (n, k) => ({ id: id(`wall-${k + 1}`), ...n }),
   );
-  const trims = wallTrims({ walls, spaces, ground: F, id: id('trim'), trim: C.trim });
+  const trims = wallTrims({ walls, spaces: openSpaces, ground: F, id: id('trim'), trim: C.trim });
 
   // ------------------------------------------------------------ floors, the sealed floor 2
   const wells = [wellRect(WEST), wellRect(EAST)];
@@ -299,144 +252,42 @@ export function office(street) {
           id: id(`lift-${f}-${k}-tape`),
         }),
       );
-  // Voltex's name inside its own wing only, on the wall behind its reception (the building is general
-  // offices: calder.md → Decisions)
+  // Voltex's name inside its own wing only, on the wall behind its reception, facing the
+  // lifts (the building is general offices: calder.md → Decisions)
+  const [sx0, sz0, sx1, sz1] = FLOORS[1].rooms.flatMap((r) => r.things).find((t) => t.sign).rect;
   stairs.push(
+    box(sx0, sz0, sx1, sz1, U3, U3 + 3, C.base, { id: id('voltex-wall') }),
     ...paint('VOLTEX', {
-      at: [161, U3 + 2.3, 199.2],
+      at: [(sx0 + sx1) / 2, U3 + 2.3, sz1],
       out: [0, 1],
       cell: 0.12,
       color: C.voltex,
     }).map((n, k) => ({ id: id(`sign-${k + 1}`), ...n })),
   );
-  stairs.push(box(158, 199, 164, 199.2, U3, U3 + 3, C.base, { id: id('voltex-wall') }));
-  // the lobby's columns
-  for (const [k, [x, z]] of [
-    [156, 200.4],
-    [166, 200.4],
-    [154.6, 205.2],
-    [167.4, 205.2],
-  ].entries())
-    stairs.push(
-      box(x - 0.35, z - 0.35, x + 0.35, z + 0.35, F, CEIL, C.base, { id: id(`column-${k + 1}`) }),
-    );
 
   // ------------------------------------------------------------ furniture (no loot: CA-7)
+  // every piece the plan draws, named by its room: office-<room>-<prefab>-<n>
   const furniture = [];
-  let fn = 0;
-  const put = (name, x, z, yaw = 0, y = F) =>
-    furniture.push(prefab(name, x, z, { id: id(`f${++fn}-${name}`), ...(yaw ? { yaw } : {}) }, y));
-  /** A piece taken out: its number stays its own, so the loot pass's ids hold. */
-  const gone = (k = 1) => (fn += k);
-  // lobby: the scanners inside the doors, the desk before the elevators
-  put('metal-detector-arch', 159.4, 199.4);
-  put('metal-detector-arch', 162.6, 199.4);
-  put('reception-desk', 161, 203.6, 180);
-  put('couch', 169.4, 199, -90);
-  put('couch', 166.2, 198, 90);
-  put('lounge-table', 167.8, 198.6);
-  put('potted-plant', 152, 197);
-  put('potted-plant', 170, 197);
-  // coffee bar
-  put('cafe-counter', 142.6, 201, 90);
-  put('fridge-v2', 140.95, 204.6, 90);
-  put('cafe-back-counter', 140.4, 201.2, 90);
-  put('cafe-table', 147, 198.4);
-  put('cafe-table', 148.6, 203.6, 90);
-  put('cafe-table', 145.4, 205.4);
-  put('vending-machine', 149.8, 207.4, 180);
-  // security
-  put('console-bank', 147, 213.2, 180);
-  put('cctv-wall', 147, 213.86, 180, F + 0.2);
-  put('metal-shelving', 140.5, 210.4, 90);
-  put('metal-desk', 141.6, 208.6);
-  // parcels and the mail room
-  put('metal-shelving', 144.5, 217, 90);
-  put('metal-shelving', 144.5, 218.4, 90);
-  put('stock-cartons', 140.9, 219.6, 90);
-  put('stock-cartons', 149.6, 223.2);
-  put('crate-pallet', 147.4, 225.4, 90);
-  put('metal-shelving', 148.4, 227.5);
-  // insurance: two bays of desks between screens
-  put('office-screen', 174.6, 201, 0);
-  put('metal-desk', 174.2, 202);
-  put('metal-desk', 174.2, 199.8, 180);
-  put('metal-desk', 177.2, 206, -90);
-  put('office-chair', 174.2, 198.8);
-  put('metal-shelving', 172.4, 211.5);
-  put('metal-shelving', 179.4, 209.6, 90);
-  put('potted-plant', 179.2, 197);
-  // copy room
-  put('metal-shelving', 179.4, 214, 90);
-  put('metal-shelving', 179.4, 216, 90);
-  put('stock-cartons', 173.4, 218.8);
-  // corridors: what people left in the rush
-  put('water-cooler', 154.6, 213);
-  put('stock-cartons', 170.2, 212.4, 90);
-  // rear lobby
-  put('vending-machine', 152, 222.6);
-  put('vending-machine', 153.2, 222.6);
-  put('couch', 166.2, 227.3, 180);
-  put('potted-plant', 170, 227);
-  // third floor. Voltex: its desk faces the elevators, its name behind it, the showroom past
-  put('reception-desk', 161, 201.3, 0, U3);
-  gone(2);
-  put('display-partition', 166.6, 198.2, 90, U3);
-  put('display-partition', 166.6, 202.4, 90, U3);
-  put('ops-table', 155.8, 199, 90, U3);
-  put('ops-table', 170, 200.6, 0, U3);
-  gone();
-  put('couch', 153.2, 199.4, 90, U3);
-  put('potted-plant', 152, 197, 0, U3);
-  // servers
-  put('server-row', 177, 199.6, 0, U3);
-  put('server-row', 177, 204.4, 0, U3);
-  put('ups-cabinet', 179.2, 207.4, 180, U3);
-  // law firm: a small front office off the corridor (the user's note: a hotel's reception desk
-  // made no sense here), its receptionist facing the door; a meeting room and two associates'
-  // desks behind
-  put('desk', 147.6, 209.9, 90, U3);
-  put('leather-sofa', 147.2, 213.35, 180, U3);
-  put('potted-plant', 150.4, 207.7, 0, U3);
-  put('metal-desk', 148.8, 199, 180, U3);
-  put('office-chair', 148.8, 198.1, 0, U3);
-  put('conference-table', 142.6, 200.6, 90, U3);
-  put('metal-shelving', 146, 203.4, 90, U3);
-  put('bookcase-tall', 145.15, 204.4, -90, U3);
-  put('framed-painting', 146.5, 207.1, 0, U3);
-  put('metal-desk', 148.8, 202.8, 180, U3);
-  put('office-chair', 148.8, 201.9, 0, U3);
-  // the case files room (the user's note: bare shelves made a bad room): a bench to sort files
-  // on under the window, the boxed cases, the two filing cabinets (calder-loot); the partner's
-  put('packing-bench', 140.55, 217.2, 90, U3);
-  put('stock-cartons', 144.3, 219.4, 0, U3);
-  gone(2);
-  put('executive-desk', 143.5, 225.1, 90, U3);
-  put('office-chair', 142.2, 225.1, 90, U3);
-  put('leather-sofa', 147.4, 227.3, 180, U3);
-  put('potted-plant', 150, 227, 0, U3);
-  // Voltex's boardroom
-  put('ops-table', 175.6, 212.4, 90, U3);
-  put('ops-table', 175.6, 215.6, 90, U3);
-  put('office-chair', 177.6, 213, -90, U3);
-  put('office-chair', 173.8, 215, 90, U3);
-  put('scan-display-wall', 175.6, 208.14, 0, U3 + 1.2);
-  // accountants: desks in pairs between screens
-  for (const x of [156.6, 161.4, 166.2]) {
-    put('office-screen', x, 225.4, 90, U3);
-    put('metal-desk', x - 0.9, 225.4, -90, U3);
-    put('metal-desk', x + 0.9, 225.4, 90, U3);
-  }
-  put('metal-shelving', 161, 227.6, 180, U3);
-  // corridors
-  put('stock-cartons', 154.2, 216.8, 0, U3);
-  // more of the partner's office: books, drinks, pictures over a panelled wall
-  put('bookcase-tall', 145.6, 222.42, 0, U3);
-  put('drinks-cabinet', 148.6, 222.42, 0, U3);
-  put('framed-painting', 148.6, 222.1, 0, U3);
-  put('filing-cabinet', 150.4, 222.52, 0, U3);
-  put('framed-painting', 150.9, 226.9, -90, U3);
-  put('coffee-table', 147.4, 226.1, 0, U3);
+  const count = new Map();
+  const put = (room, name, x, z, yaw = 0, y = F) => {
+    const k = `${room}-${name}`;
+    count.set(k, (count.get(k) ?? 0) + 1);
+    furniture.push(
+      prefab(name, x, z, { id: id(`${k}-${count.get(k)}`), ...(yaw ? { yaw } : {}) }, y),
+    );
+  };
+  FLOORS.forEach((f, i) => {
+    for (const r of f.rooms)
+      for (const t of r.things)
+        if (t.prefab) put(r.key, t.prefab, t.at[0], t.at[1], t.yaw, LEVEL[i]);
+  });
+  // what hangs on the walls (not on the plan: nothing to walk round): the guards' screens over
+  // their desk, the rear lobby's notice board, the boardroom's screen, the server room's keypad
+  put('security', 'cctv-wall', 175.32, 212.14, 0, F + 0.2);
+  put('rear', 'notice-board', 157.2, 222.1, 0, F);
+  put('board', 'scan-display-wall', 175.6, 208.14, 0, U3 + 1.2);
+  put('sales', 'door-keypad', 172.9, 203.1, -90, U3 + 1.3);
+  // the partner's office: walnut panels, a rug, and sometimes a painting worth taking
   furniture.push(
     ...[
       [140.1, 222.1, 150.9, 222.13],
@@ -445,73 +296,17 @@ export function office(street) {
       [150.87, 222.13, 150.9, 224.1],
       [150.87, 225.9, 150.9, 227.87],
     ].map((r, k) => drawn(...r, U3 + 0.02, U3 + 0.85, C.walnut, { id: id(`panel-${k + 1}`) })),
-    drawn(145, 224.4, 149.8, 226.7, U3 + 0.02, U3 + 0.04, C.rug, { id: id('partner-rug') }),
-    drawn(145.2, 224.6, 149.6, 226.5, U3 + 0.04, U3 + 0.05, C.rugMiddle, {
-      id: id('partner-rug-middle'),
-    }),
+    drawn(146.6, 222.4, 149.8, 224.8, U3 + 0.02, U3 + 0.04, C.rug, { id: id('partner-rug') }),
+    {
+      type: 'lootSpawn',
+      id: id('partner-painting'),
+      pos: [140.195, U3 + 0.02, 223.4],
+      yaw: 90,
+      lootTable: 'house-paintings',
+      chance: 0.2,
+    },
   );
-  // the server room's keypad
-  put('door-keypad', 172.9, 203.1, -90, U3 + 1.3);
-  // the copy room's machines, a table to collate on
-  for (const x of [175.6, 177.2, 178.8]) put('photocopier', x, 219.5, 180);
-  put('plotter', 171.5, 213.1, 90);
-  put('packing-bench', 175.4, 216, 90);
-  put('mail-pigeonholes', 173.6, 212.28);
-  put('paper-pile', 177, 217.6, 30, F + 0.04);
-  put('paper-pile', 174, 214.2, -20, F + 0.04);
-  put('paper-stacks', 179.3, 218, 90, F + 0.04);
 
-  // more of the law firm: chairs round its table, files, more books
-  for (const z of [199.8, 201.4]) {
-    put('office-chair', 141.1, z, 90, U3);
-    put('office-chair', 144.1, z, -90, U3);
-  }
-  put('bookcase-tall', 140.35, 201.5, 90, U3);
-  put('bookcase-tall', 140.35, 211.3, 90, U3);
-  put('filing-cabinet', 146.1, 206.5, 90, U3);
-  put('potted-plant', 144.8, 196.7, 0, U3);
-  put('office-screen', 148.8, 200.9, 0, U3);
-
-  // Voltex's reception: seats facing the elevators, the demo table behind its wall
-  put('office-chair', 160.4, 200.1, 0, U3);
-  put('tech-display-table', 161, 198.2, 0, U3);
-  put('couch', 155.4, 204.6, 90, U3);
-  put('coffee-table', 156.8, 204.6, 90, U3);
-  put('potted-plant', 165.2, 203.2, 0, U3);
-  // pictures on the third floor's long blank walls
-  put('wall-art-triptych', 161, 218.1, 0, U3);
-  put('console-table', 161, 218.34, 0, U3);
-  put('wall-art-triptych', 167.1, 212.8, 90, U3);
-  put('wall-art-triptych', 174.8, 219.9, 180, U3);
-  // the rear lobby: a sitting area by its windows, a table by the way in
-  furniture.push(
-    drawn(165.4, 223.8, 168.8, 226.6, F + 0.04, F + 0.06, '#4b5560', { id: id('rear-rug') }),
-    drawn(165.6, 224, 168.6, 226.4, F + 0.06, F + 0.07, '#5f6a72', { id: id('rear-rug-middle') }),
-  );
-  // a painting, some raids, leaning on the partner's wall
-  furniture.push({
-    type: 'lootSpawn',
-    id: id('partner-painting'),
-    pos: [140.195, U3 + 0.02, 223.4],
-    yaw: 90,
-    lootTable: 'house-paintings',
-    chance: 0.2,
-  });
-  put('leather-sofa', 169.9, 225, -90);
-  put('coffee-table', 167.2, 225.2);
-  put('console-table', 165.4, 222.36);
-  put('wall-art-triptych', 165.4, 222.1);
-  put('couch', 155.2, 227.3, 180);
-  put('couch', 152.6, 227.3, 180);
-  put('potted-plant', 157.2, 227.3);
-  put('notice-board', 157.2, 222.1, 0, F);
-  put('floor-lamp', 163.6, 227.2);
-  // added last, so the pieces before keep the ids calder-loot names: the law firm's
-  // receptionist's chair and its waiting corner's table
-  put('office-chair', 146.8, 209.9, 90, U3);
-  put('coffee-table', 147.2, 212.3, 0, U3);
-
-  // ------------------------------------------------------------ outside
   const look = [];
   const [x0, z0, x1, z1] = out(FOOT, 0.1);
   // floor 2's dark windows, round the base

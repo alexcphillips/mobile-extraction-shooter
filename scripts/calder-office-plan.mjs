@@ -5,13 +5,16 @@
 // and the five ways in stay where scripts/calder-office.mjs built them; the rooms change.
 // - Ground: one lobby hall from the plaza doors to the rear doors, round the core, with no wall
 //   or door across it; a screening line of partitions, x-ray belts and arches stands between
-//   the public lobby and the lifts, its two open gates facing the lifts and off the passages'
-//   lines. Off the hall: the cafe, the print shop, the mail and parcels room (the floor's
-//   hook, fed from the dock) and the security room.
-// - Floor 3: a hall round the core, Voltex north and east of it (sales floor, boardroom, the
-//   locked server room with no window left in its outside walls), the law firm down the west.
-// - Floor with no reason is closed off: the link south of the core on the ground, the south
-//   suite on floor 3.
+//   the public lobby and the lifts, its open gates facing the lifts and off the passages'
+//   lines. Off the hall: the cafe, the print shop (its north half; the user's call), the mail
+//   and parcels room (the floor's hook, fed from the dock) and the security room.
+// - Floor 3: a passage each side of the core, joined only through Voltex's sales floor (the
+//   hall behind the lifts is closed off, the user's call: one player there watched both stair
+//   heads). Voltex north and east (sales floor, boardroom, the locked server room with no
+//   window in its outside walls), the law firm down the west, no safe of its own.
+// - Floor with no reason is closed off: the link south of the core on both floors, the print
+//   shop's south half, the south suite on floor 3.
+// Every piece names its prefab, middle and yaw: scripts/calder-office.mjs builds from this.
 // Rooms are held to the room rule as Harbor's are (harbor-customs-plan.mjs).
 //
 //   node scripts/calder-office-plan.mjs [out.png]   (default node_modules/.cache/calder-office-plan.png)
@@ -37,117 +40,141 @@ export const W = (x, z, w, axis) => ({ x, z, w, axis });
 export const space = (name, kind, rect, extra = {}) => ({ name, why: '', loot: '', rect, kind, things: [], ...extra });
 export const chair = (x, z) => P('', x, z, 0.6, 0.65);
 
-/** The screening line across the lobby, west to east. */
-const LINE = 205.1;
+/**
+ * A maker of pieces from a table of prefab footprints at yaw 0 ([x, z, blocks a standing eye]):
+ * a piece by its prefab, its middle and its yaw (its front faces south at 0, east at 90), which
+ * the building's script places as it stands here.
+ */
+export const placer = (SIZE) => (prefab, x, z, yaw = 0, name = '') => {
+  const [w, d, tall = false] = SIZE[prefab];
+  const [sx, sz] = Math.abs(yaw) === 90 ? [d, w] : [w, d];
+  return { ...P(name, x - sx / 2, z - sz / 2, sx, sz, tall), prefab, at: [x, z], yaw };
+};
+const T = placer({
+  'reception-desk': [4.1, 1.1], 'leather-sofa': [2.34, 1.02], 'lounge-table': [1, 0.95], couch: [1.5, 0.82], 'potted-plant': [0.95, 0.97], 'display-partition': [3.04, 0.3, true],
+  'metal-detector-arch': [1.2, 0.66, true], 'baggage-xray': [2, 1.25, true], 'mall-bench': [2.3, 0.57], 'vending-machine': [1, 0.81, true], 'water-cooler': [0.42, 0.41], 'roll-cage': [0.86, 0.76, true],
+  'cafe-table': [0.9, 1.86], 'cafe-counter': [3.76, 0.88], 'cafe-back-counter': [3.1, 0.55], 'fridge-v2': [0.86, 0.83, true], photocopier: [1.22, 0.73], 'till-counter': [3.09, 0.85],
+  plotter: [1.7, 0.66], 'metal-shelving': [1.2, 0.5, true], 'stock-cartons': [1.2, 1], 'mail-pigeonholes': [1.66, 0.34, true], 'packing-bench': [2, 0.9, true], 'metal-desk': [1.5, 0.76],
+  'office-chair': [0.62, 0.65], 'bond-shelf': [3.02, 0.9, true], 'crate-pallet': [1.2, 1, true], 'pallet-jack': [0.56, 1.63], 'console-bank': [3.64, 0.9], 'metal-cabinet': [1.32, 0.64],
+  'tech-display-table': [2.8, 1.1], 'ops-table': [3.1, 1.7], 'server-row': [4, 0.86, true], 'ups-cabinet': [1.2, 0.86, true], 'conference-table-long': [5.6, 1.2], 'drinks-cabinet': [1.88, 0.55],
+  desk: [1.6, 0.76], 'bookcase-tall': [3.08, 0.46, true], 'conference-table': [3.2, 1.25], 'coffee-table': [1.1, 0.6], 'compact-shelving': [2.8, 2.04, true], 'plan-chest': [1.3, 1.34], 'executive-desk': [3.2, 1.31],
+});
+
+/** The screening line across the lobby, west to east: partitions, an arch and a belt each side of the directory. */
+const LINE = 205.25;
 const SCREENING = [
-  P('partition', 151.15, LINE, 3.04, 0.3, true),
-  P('arch', 154.19, LINE - 0.18, 1.2, 0.66, true),
-  P('x-ray belt', 155.7, LINE - 0.48, 2, 1.25, true),
-  P('directory', 159.48, LINE, 3.04, 0.3, true),
-  P('x-ray belt', 164.3, LINE - 0.48, 2, 1.25, true),
-  P('arch', 166.5, LINE - 0.18, 1.2, 0.66, true),
-  P('partition', 167.7, LINE, 3.04, 0.3, true),
+  T('display-partition', 152.67, LINE, 0, 'partition'),
+  T('metal-detector-arch', 154.79, LINE, 0, 'arch'),
+  T('baggage-xray', 156.7, LINE, 0, 'x-ray belt'),
+  T('display-partition', 161, LINE, 0, 'directory'),
+  T('baggage-xray', 165.3, LINE, 0, 'x-ray belt'),
+  T('metal-detector-arch', 167.1, LINE, 0, 'arch'),
+  T('display-partition', 169.22, LINE, 0, 'partition'),
 ];
 /** A seating group on the plaza side, centered on a window: a sofa, a table, two couches. */
-const seating = (x) => [
-  P('sofa', x - 1.17, 197.2, 2.34, 1.02),
-  P('', x - 0.5, 198.7, 1, 0.95),
-  P('couch', x - 1.7, 200.2, 1.5, 0.82),
-  P('couch', x + 0.2, 200.2, 1.5, 0.82),
-];
+const seating = (x) => [T('leather-sofa', x, 197.71, 0, 'sofa'), T('lounge-table', x, 199.18), T('couch', x - 0.95, 200.61, 180, 'couch'), T('couch', x + 0.95, 200.61, 180, 'couch')];
+const plant = (x, z) => T('potted-plant', x, z);
+const seat = (x, z, yaw = 0) => T('office-chair', x, z, yaw);
 
 export const FLOORS = [
   {
     name: 'Ground floor',
     doors: [
-      D(161, 196, 4, 'x', 'outside'), // the plaza doors
-      D(161, 228, 3, 'x', 'outside'), // the rear doors, onto the motor pool's court
-      D(144, 228, 4, 'x', 'outside'), // the dock's shutter
+      { ...D(161, 196, 4, 'x', 'outside'), h: 2.8 }, // the plaza doors
+      { ...D(161, 228, 3, 'x', 'outside'), h: 2.6 }, // the rear doors, onto the motor pool's court
+      { ...D(144, 228, 4, 'x', 'outside'), h: 2.9 }, // the dock's shutter
       D(180, 221.5, 1.6, 'z', 'outside'), // the fire exit, at the east stair's foot
       D(151, 199.5, 4, 'z', 'open'), // the cafe, open to the lobby
-      D(171, 203.1, 2.6, 'z', 'open'), // the print shop, its opening off the cafe's line
+      D(171, 202.6, 2.2, 'z', 'open'), // the print shop, its opening off the cafe's line
       D(151, 211, 1.4, 'z'), // mail room, from the west passage
       D(142.5, 222, 3, 'x', 'open'), // mail room, from the dock: the cages roll through
       D(151, 225, 2.4, 'z', 'open'), // the dock, onto the rear lobby
       D(151, 215.4, 1.6, 'z', 'open'), // west stair's foot
       D(171, 215.2, 1.4, 'z'), // security room
       D(171, 221.2, 1.4, 'z', 'open'), // east stair's foot
-      D(177, 221.6, 3.2, 'z', 'open'), // the stair's foot runs on to the fire exit: no vestibule
+      D(177, 221.6, 2.8, 'z', 'open'), // the stair's foot runs on to the fire exit: no vestibule
     ],
-    windows: [W(143, 196, 3, 'x'), W(148, 196, 3, 'x'), W(155, 196, 4, 'x'), W(167, 196, 4, 'x'), W(175.5, 196, 4, 'x'), W(156, 228, 2.4, 'x'), W(166, 228, 2.4, 'x'), W(180, 200, 3, 'z'), W(180, 207, 3, 'z'), W(140, 202, 3, 'z')],
+    windows: [W(143, 196, 3, 'x'), W(148, 196, 3, 'x'), W(155, 196, 4, 'x'), W(167, 196, 4, 'x'), W(175.5, 196, 4, 'x'), W(156, 228, 2.4, 'x'), W(166, 228, 2.4, 'x'), W(180, 200, 3, 'z'), W(140, 202, 3, 'z')],
     rooms: [
       space('Lobby', 'hall', [151, 196, 171, 208], {
+        key: 'lobby',
         label: [161, 203.3],
-        things: [P('reception', 158.95, 200.6, 4.1, 1.1), ...seating(155), ...seating(167), P('', 157.4, 197.1, 0.95, 0.97), P('', 163.65, 197.1, 0.95, 0.97), ...SCREENING],
+        things: [T('reception-desk', 161, 201.15, 180, 'reception'), ...seating(155), ...seating(167), plant(157.88, 197.59), plant(164.13, 197.59), ...SCREENING],
       }),
       space('', 'hall', [151, 208, 155, 222]),
       space('', 'hall', [167, 208, 171, 222]),
       space('Rear lobby', 'hall', [151, 222, 171, 228], {
+        key: 'rear',
         label: [161, 225.6],
-        things: [P('bench', 156, 222.2, 2.3, 0.57), P('bench', 163.7, 222.2, 2.3, 0.57), P('vending', 169.95, 223, 0.81, 1, true), P('vending', 169.95, 224.2, 0.81, 1, true), P('', 170.4, 225.5, 0.42, 0.41), P('cage', 151.4, 226.9, 0.86, 0.76, true)],
+        things: [T('mall-bench', 157.15, 222.49, 0, 'bench'), T('mall-bench', 164.85, 222.49, 0, 'bench'), T('vending-machine', 170.4, 223.5, -90, 'vending'), T('vending-machine', 170.4, 224.7, -90, 'vending'), T('water-cooler', 170.61, 225.7), T('roll-cage', 151.83, 227.28, 0, 'cage')],
       }),
       space('Lifts (out of order)', 'sealed', [155, 208, 167, 222], { label: [161, 215] }),
       space('Cafe', 'room', [140, 196, 151, 208], {
+        key: 'cafe',
         why: 'the lobby cafe, open to it',
         loot: 'plain: the counter, the fridges',
         label: [145.5, 203.6],
         things: [
-          ...row(4, 2.5, (o) => P('table', 141.3 + o, 197.2, 0.9, 1.86)),
-          ...row(3, 2.5, (o) => P('table', 141.3 + o, 200.6, 0.9, 1.86)),
-          P('counter', 143, 205, 3.76, 0.88),
-          P('back counter', 143.3, 207.25, 3.1, 0.55),
-          P('fridge', 147, 207, 0.86, 0.83, true),
-          P('fridge', 148, 207, 0.86, 0.83, true),
-          P('', 149.8, 204.2, 0.95, 0.97),
+          ...row(4, 2.5, (o) => T('cafe-table', 141.75 + o, 198.13, 0, 'table')),
+          ...row(3, 2.5, (o) => T('cafe-table', 141.75 + o, 201.53, 0, 'table')),
+          T('cafe-counter', 144.88, 205.44, 180, 'counter'),
+          T('cafe-back-counter', 144.85, 207.53, 180, 'back counter'),
+          T('fridge-v2', 147.43, 207.22, 180),
+          T('fridge-v2', 148.43, 207.22, 180),
+          plant(150.28, 204.69),
         ],
       }),
-      space('Print shop', 'room', [171, 196, 180, 212], {
-        why: 'the tower\'s copy and print shop: customers in front of the counter, production behind',
-        loot: 'office supplies, toner; plain',
-        label: [175.5, 200.3],
+      space('Print shop', 'room', [171, 196, 180, 204], {
+        key: 'print',
+        why: 'the tower\'s copy and print shop: customers west of the counter, production east of it',
+        loot: 'office supplies; plain',
+        label: [173.3, 200.4],
         things: [
-          P('copier', 172, 196.4, 1.22, 0.73),
-          P('copier', 179.1, 202, 0.73, 1.22),
-          P('couch', 178.1, 196.5, 1.5, 0.82),
-          P('counter', 174.5, 204.2, 3.09, 0.85),
-          P('finishing', 174.5, 207.5, 2, 0.9, true),
-          ...row(3, 1.4, (o) => P('paper', 171.2, 206 + o, 0.5, 1.2, true)),
-          P('plotter', 172, 211.1, 1.7, 0.66),
-          P('copier', 174.2, 211.07, 1.22, 0.73),
-          P('copier', 175.8, 211.07, 1.22, 0.73),
-          P('cartons', 178.6, 209.5, 1.2, 1),
-          P('cartons', 178.6, 210.7, 1.2, 1),
+          T('till-counter', 175.6, 200.05, -90, 'counter'),
+          T('couch', 172.95, 196.91, 0, 'couch'),
+          T('photocopier', 171.56, 198.4, 90),
+          T('plotter', 178, 196.63, 0, 'plotter'),
+          T('photocopier', 179.44, 201.9, -90, 'copier'),
+          T('photocopier', 179.44, 203.2, -90, 'copier'),
+          T('metal-shelving', 177, 203.6, 180, 'paper'),
+          T('metal-shelving', 178.3, 203.6, 180),
+          T('stock-cartons', 179.2, 197.9),
         ],
       }),
+      space('Closed off', 'sealed', [171, 204, 180, 212], { label: [175.5, 208] }),
       space('Mail and parcels', 'room', [140, 208, 151, 222], {
+        key: 'mail',
         why: 'what the dock brings in is shelved here and sorted to the tenants\' pigeonholes',
-        loot: 'the hook: parcels (shelves, cages)',
+        loot: 'the hook: parcels (shelves, benches)',
         hot: true,
-        label: [148, 212.4],
+        label: [148, 212.6],
         minus: [WEST_STAIR],
+        parts: [[140, 208, 151, 214], [140, 214, 145, 222]],
         things: [
-          ...row(4, 1.8, (o) => P('slots', 141 + o, 208.2, 1.66, 0.34, true)),
-          P('sorting', 142, 210.6, 2, 0.9, true),
-          P('sorting', 144.4, 210.6, 2, 0.9, true),
-          P('desk', 148.5, 208.3, 1.5, 0.76),
-          chair(149, 209.3),
-          P('parcel shelf', 140.2, 214.4, 0.9, 3.02, true),
-          P('parcel shelf', 140.2, 217.6, 0.9, 3.02, true),
-          P('parcel shelf', 143.9, 214.4, 0.92, 3.03, true),
-          ...row(3, 1, (o) => P('cage', 144.1, 218 + o, 0.76, 0.86, true)),
+          ...row(4, 1.8, (o) => T('mail-pigeonholes', 141.83 + o, 208.37, 0, 'slots')),
+          T('packing-bench', 143, 211.05, 0, 'sorting'),
+          T('packing-bench', 145.4, 211.05, 0, 'sorting'),
+          T('metal-desk', 149.25, 208.68, 0, 'desk'),
+          seat(149.3, 209.63, 180),
+          T('bond-shelf', 140.65, 215.91, 90, 'parcel shelf'),
+          T('bond-shelf', 140.65, 219.11, 90, 'parcel shelf'),
+          T('bond-shelf', 144.4, 215.91, -90, 'parcel shelf'),
+          ...row(3, 1, (o) => T('roll-cage', 144.48, 218.43 + o, 90, 'cage')),
         ],
       }),
       space('Dock', 'room', [140, 222, 151, 228], {
+        key: 'dock',
         why: 'deliveries come in by the shutter and go north to the mail room or east to the lifts',
         loot: 'plain: a pallet or two',
         label: [144.6, 223.6],
-        things: [P('pallet', 147.5, 222.3, 1.2, 1, true), P('pallet', 149, 222.3, 1.2, 1, true), P('jack', 146.6, 225.6, 0.56, 1.63), P('cartons', 140.3, 226.6, 1.2, 1), P('cage', 140.3, 224.6, 0.86, 0.76, true), P('shelving', 149.3, 227.3, 1.2, 0.5, true)],
+        things: [T('crate-pallet', 148.1, 222.8, 0, 'pallet'), T('crate-pallet', 149.6, 222.8, 0, 'pallet'), T('pallet-jack', 146.88, 226.42), T('stock-cartons', 140.9, 227.1, 0, 'cartons'), T('roll-cage', 140.73, 224.98, 0, 'cage'), T('metal-shelving', 149.9, 227.55, 180, 'shelving')],
       }),
       space('Security', 'room', [171, 212, 180, 220], {
-        why: 'the guards\' room: the cameras, the key cabinet, their lockers',
-        loot: 'a kept keys spot; plain',
+        key: 'security',
+        why: 'the guards\' room: the cameras, their cabinet and kit',
+        loot: 'plain: the cabinet, the desk',
         label: [175.5, 216.9],
-        things: [P('camera desk', 173.5, 213.3, 3.64, 0.9), chair(174.4, 214.4), chair(176.2, 214.4), P('lockers', 172, 219.3, 1.8, 0.53, true), P('lockers', 174, 219.3, 1.8, 0.53, true), P('keys', 179.2, 216.5, 0.65, 1.33), P('desk', 177.8, 218.9, 1.5, 0.76), P('', 179.4, 212.3, 0.42, 0.41)],
+        things: [T('console-bank', 175.32, 213.75, 0, 'camera desk'), seat(174.7, 214.72, 180), seat(176.5, 214.72, 180), T('metal-shelving', 172.9, 219.6, 180, 'kit'), T('metal-shelving', 174.3, 219.6, 180, 'kit'), T('metal-cabinet', 179.53, 217.16, -90, 'cabinet'), T('metal-desk', 178.55, 219.28, 180, 'desk'), T('water-cooler', 179.61, 212.5)],
       }),
       space('West stair', 'stairwell', WEST_STAIR),
       space('East stair', 'stairwell', EAST_STAIR),
@@ -159,92 +186,104 @@ export const FLOORS = [
     name: 'Floor 3 (floor 2 is sealed)',
     doors: [
       D(153, 208, 2, 'x', 'open'), // the sales floor, from the west passage
-      D(169, 208, 2, 'x', 'open'), // and from the east one: it is the loop's north side
+      D(169, 208, 2, 'x', 'open'), // and from the east one: the only way between the two stairs
       D(173, 202, 1.4, 'z', 'locked'), // Voltex server room
       D(172, 208, 1.2, 'x'), // Voltex's own door to its boardroom
       D(171, 212, 1.6, 'z', 'open'), // the boardroom, from the east passage
       D(151, 210.6, 4.8, 'z', 'open'), // the law firm's reception, a bay off the west passage
       D(148, 207, 3, 'x', 'open'), // reception to the associates' floor
       D(142.5, 214, 1.4, 'x'), // records room
-      D(151, 225, 1.4, 'z'), // the partner's office
+      D(151, 225, 1.4, 'z'), // the partner's office, at the west passage's end
       D(151, 215.4, 1.6, 'z', 'open'), // west stair's head
       D(171, 221.2, 1.4, 'z', 'open'), // east stair's head
     ],
-    // slots too narrow to climb through (the user's call); none left in the server room's walls
+    // slots too narrow to climb through (the user's call); none in the server room's walls
     windows: [...[141.6, 143.9, 147.4, 149.6, 153.5, 157, 160.5, 164, 167.5, 171].map((x) => W(x, 196, 0.6, 'x')), ...[143, 148].map((x) => W(x, 228, 0.6, 'x')), ...[199, 204, 209, 218, 225].map((z) => W(140, z, 0.6, 'z')), ...[211, 215].map((z) => W(180, z, 0.6, 'z'))],
     rooms: [
       space('', 'hall', [151, 208, 155, 222]),
-      space('', 'hall', [155, 218, 167, 222], { name: 'Hall', label: [161, 220.3] }),
+      space('', 'hall', [151, 222, 155, 228]),
       space('', 'hall', [167, 208, 171, 222]),
-      space('Lifts (out of order)', 'sealed', CORE, { label: [161, 213.2] }),
-      space('Shut suite', 'sealed', [151, 222, 171, 228], { label: [161, 225.2] }),
+      space('Lifts (out of order)', 'sealed', [155, 208, 167, 222], { label: [161, 215] }),
+      space('Shut suite', 'sealed', [155, 222, 171, 228], { label: [163, 225.2] }),
       space('', 'sealed', [177, 220, 180, 228]),
       space('Voltex sales floor', 'room', [151, 196, 173, 208], {
-        why: 'Voltex\'s front of house: a showroom, the sales desks, a demo table; the loop\'s north side',
-        loot: 'desk electronics; a laptop on the demo table',
-        label: [162, 203.2],
+        key: 'sales',
+        why: 'Voltex\'s front of house: a showroom, the sales desks, a demo table, reception facing the lifts; the only way between the two stairs',
+        loot: 'desk electronics; a laptop by the demo table',
+        label: [167, 203.6],
         things: [
-          P('display table', 152.5, 198, 2.8, 1.1),
-          P('display table', 152.5, 201, 2.8, 1.1),
-          P('screen', 156.4, 197.6, 0.3, 3.04, true),
-          P('screen', 156.4, 200.9, 0.3, 3.04, true),
-          ...row(3, 2.1, (o) => P('desk', 158.5 + o, 198, 1.5, 0.75)),
-          ...row(3, 2.1, (o) => P('desk', 158.5 + o, 198.75, 1.5, 0.75)),
-          ...row(3, 2.1, (o) => chair(158.95 + o, 197.2)),
-          ...row(3, 2.1, (o) => chair(158.95 + o, 199.65)),
-          P('demo table', 167.5, 198, 3.1, 1.7),
-          P('reception', 158.95, 206.6, 4.1, 1.1),
-          P('sofa', 163.6, 206.7, 2.34, 1.02),
-          P('', 151.3, 205, 0.95, 0.97),
-          P('', 171.8, 196.3, 0.95, 0.97),
+          T('tech-display-table', 153.9, 198.55, 0, 'display table'),
+          T('tech-display-table', 153.9, 201.55, 0, 'display table'),
+          T('display-partition', 156.55, 199.12, 90, 'screen'),
+          T('display-partition', 156.55, 202.42, 90, 'screen'),
+          ...row(3, 2.1, (o) => T('metal-desk', 159.25 + o, 198.37, 180, 'desk')),
+          ...row(3, 2.1, (o) => T('metal-desk', 159.25 + o, 199.13, 0, 'desk')),
+          ...row(3, 2.1, (o) => seat(159.25 + o, 197.52)),
+          ...row(3, 2.1, (o) => seat(159.25 + o, 199.98, 180)),
+          T('ops-table', 169.05, 198.85, 0, 'demo table'),
+          // the wall Voltex's name is on, behind its reception: built as a wall, not a prefab
+          { ...P('sign wall', 158, 202.5, 6, 0.2, true), sign: true },
+          T('reception-desk', 161, 204.2, 0, 'reception'),
+          T('leather-sofa', 155.5, 207.2, 180, 'sofa'),
+          // a showroom wall facing those who come in from the west passage: it ends the passage's line
+          T('display-partition', 152.87, 204.4, 0, 'screen'),
+          plant(172.28, 196.79),
         ],
       }),
       space('Server room', 'room', [173, 196, 180, 208], {
+        key: 'servers',
         why: 'Voltex\'s servers: the key room, one locked door behind the sales floor',
         loot: 'the key room: the racks, the safe',
         hot: true,
         label: [176.5, 202.4],
-        things: [P('rack row', 175.2, 196.6, 0.86, 4, true), P('rack row', 177.8, 196.6, 0.86, 4, true), ...row(3, 1, (o) => P('server', 174 + o, 207.2, 0.62, 0.65, true)), P('UPS', 178.4, 206.95, 1.2, 0.86, true), P('safe', 179.1, 203.6, 0.8, 0.9)],
+        // the three racks to search, the safe and the toolbox are the loot pass's (calder-loot)
+        things: [T('server-row', 175.63, 198.6, 90, 'rack row'), T('server-row', 177.8, 198.6, 90, 'rack row'), ...row(3, 1, (o) => P('server', 174 + o, 207.2, 0.62, 0.65, true)), T('ups-cabinet', 179, 207.38, 180, 'UPS'), P('safe', 179.1, 203.6, 0.8, 0.9)],
       }),
       space('Boardroom', 'room', [171, 208, 180, 220], {
-        why: 'Voltex\'s boardroom, reached from its own floor and from the hall',
+        key: 'board',
+        why: 'Voltex\'s boardroom, reached from its own floor and from the east passage',
         loot: 'plain: a laptop, a drinks cabinet',
         label: [175.5, 218.6],
-        things: [P('board table', 174.9, 211.2, 1.2, 5.6), ...row(5, 1.1, (o) => chair(174.1, 211.5 + o)), ...row(5, 1.1, (o) => chair(176.3, 211.5 + o)), P('cabinet', 179.2, 209, 0.65, 1.33), P('', 171.3, 218.8, 0.95, 0.97), P('', 178.8, 218.8, 0.95, 0.97)],
+        things: [T('conference-table-long', 175.5, 214, 90, 'board table'), ...row(5, 1.1, (o) => seat(174.4, 211.83 + o, 90)), ...row(5, 1.1, (o) => seat(176.6, 211.83 + o, -90)), T('drinks-cabinet', 179.6, 209.9, -90, 'drinks'), plant(171.78, 219.29), plant(179.28, 219.29)],
       }),
       space('Law firm reception', 'room', [140, 207, 151, 214], {
-        why: 'the law firm\'s front desk, a bay open to the hall',
+        key: 'law',
+        why: 'the law firm\'s front desk, a bay open to the west passage',
         loot: 'plain',
         label: [148.2, 209.4],
-        things: [P('reception', 144.5, 208.4, 1.1, 4.1), P('bookcase', 140.2, 208.6, 0.46, 3.08, true), P('sofa', 146.5, 212.8, 2.34, 1.02), P('', 147.1, 211.8, 1.1, 0.6), P('', 149.9, 207.3, 0.95, 0.97)],
+        things: [T('reception-desk', 145.05, 210.45, 90, 'reception'), T('bookcase-tall', 140.43, 210.14, 90, 'bookcase'), T('leather-sofa', 147.67, 213.31, 180, 'sofa'), T('coffee-table', 147.65, 212.1), plant(150.38, 207.79)],
       }),
       space('Associates', 'room', [140, 196, 151, 207], {
+        key: 'associates',
         why: 'the firm\'s working floor: two rows of desks and a meeting table',
         loot: 'desk electronics; two records drawers',
-        label: [146, 200.3],
+        label: [146, 200.6],
         things: [
-          ...row(3, 2.2, (o) => P('desk', 141 + o, 198.5, 1.6, 0.76)),
-          ...row(3, 2.2, (o) => P('desk', 141 + o, 202, 1.6, 0.76)),
-          ...row(3, 2.2, (o) => chair(141.5 + o, 199.45)),
-          ...row(3, 2.2, (o) => chair(141.5 + o, 202.95)),
-          P('bookcase', 150.4, 197, 0.46, 3.08, true),
-          P('bookcase', 150.4, 200.4, 0.46, 3.08, true),
-          P('meeting table', 141, 204.6, 3.2, 1.25),
+          ...row(3, 2.2, (o) => T('desk', 141.8 + o, 198.88, 0, 'desk')),
+          ...row(3, 2.2, (o) => T('desk', 141.8 + o, 202.38, 0, 'desk')),
+          ...row(3, 2.2, (o) => seat(141.8 + o, 199.78, 180)),
+          ...row(3, 2.2, (o) => seat(141.8 + o, 203.28, 180)),
+          T('bookcase-tall', 150.63, 198.54, -90, 'bookcase'),
+          T('bookcase-tall', 150.63, 201.94, -90, 'bookcase'),
+          T('conference-table', 142.6, 205.23, 0, 'meeting table'),
+          // the two records drawers are the loot pass's
           P('', 140.2, 196.3, 0.64, 0.47),
           P('', 140.2, 197, 0.64, 0.47),
         ],
       }),
       space('Records', 'room', [140, 214, 145, 222], {
+        key: 'records',
         why: 'the firm\'s files',
         loot: 'records',
-        label: [143.4, 218.6],
-        things: [P('shelving', 140.3, 215.2, 2.8, 2.04, true), P('plan chest', 140.3, 220.4, 1.3, 1.34), P('', 143.8, 221, 0.94, 0.84)],
+        label: [143.4, 219],
+        things: [T('compact-shelving', 141.7, 216.22, 0, 'shelving'), T('plan-chest', 140.95, 221.07, 180, 'plan chest'), T('roll-cage', 144.3, 221.3), P('', 144.36, 216.77, 0.47, 0.64), P('', 144.36, 217.47, 0.47, 0.64)],
       }),
       space('Partner', 'room', [140, 222, 151, 228], {
+        key: 'partner',
         why: 'the senior partner\'s office',
-        loot: 'the desk; the firm\'s safe',
-        label: [148, 225.6],
-        things: [P('desk', 143, 224.6, 3.2, 1.31), chair(144.3, 226.2), P('bookcase', 141, 222.2, 3.08, 0.46, true), P('sofa', 147, 222.3, 2.34, 1.02), P('', 147.6, 223.7, 1.1, 0.6), P('safe', 140.2, 226.9, 0.9, 0.8), P('', 149.9, 226.8, 0.95, 0.97)],
+        loot: 'the desk; a painting on the wall',
+        label: [148, 226],
+        things: [T('executive-desk', 144.6, 225.26, 180, 'desk'), seat(144.6, 226.52, 180), T('bookcase-tall', 142.54, 222.43, 0, 'bookcase'), T('leather-sofa', 148.17, 222.81, 0, 'sofa'), T('coffee-table', 148.15, 224), plant(150.38, 227.29)],
       }),
       space('West stair', 'stairwell', WEST_STAIR),
       space('East stair', 'stairwell', EAST_STAIR),

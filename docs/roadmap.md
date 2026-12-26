@@ -1,7 +1,5 @@
 # Roadmap to v1
 
-- [ ] **CA-11. The office, re-planned inside its shell.** The plan sheet (`node scripts/calder-office-plan.mjs`) waits on the user's approval; nothing is rebuilt before it. Then build `scripts/calder-office.mjs` from the plan's data, as `harbor-customs.mjs` builds from its plan, move the AI's stops, the quest marker and the loot pass with the rooms, and settle the law firm's safe: an unlocked safe on the floor of Voltex's locked one makes the key matter less (looting/map-loot.md → Keys and key rooms).
-  - **Read:** map-work.md; calder.md → Office building.
 **v1 =** PvP raids with AI fill that are fun to play on an iPhone (the plan for going online is [coop.md](coop.md)):
 - one handmade map, built in the map editor;
 - the full loop: stash → vendors and quests → raid → extract or die;
