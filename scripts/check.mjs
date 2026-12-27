@@ -40,6 +40,7 @@
 //              scripts/uikit); packages/shared touches every package's tests
 //   rules      anything in content/ or scripts/: the user's standing rules as tests (RULES:
 //              no churches or schools, lootable all or nothing, two filing cabinets a room,
+//              a planned shop's closed-off floor solid,
 //              prefabs written only through the guarded writer) and the content tests that
 //              validate every item, gun and prefab. Left out when vitest runs them anyway.
 //   loot       items, loot tables, blends, container kinds, maps, prefabs, enemies or the loot
@@ -159,7 +160,7 @@ function mapsPlacing(ids) {
 }
 
 /** The standing-rule tests in scripts/mapkit, and the shared content tests, as vitest filters. */
-const RULES = ['standing-rules', 'loot-rules', 'filing-cabinets'];
+const RULES = ['standing-rules', 'loot-rules', 'filing-cabinets', 'shop-plans'];
 const CONTENT_TESTS = 'src/content/';
 let rules = false;
 /** Loot content or its scripts changed: loot-check's errors fail the run (its warnings don't). */

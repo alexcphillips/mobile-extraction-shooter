@@ -110,57 +110,9 @@ const SHOPS = {
       floor: '#6b4f3a',
       sign: '#e8c98a',
     },
-    rooms: [
-      [216, 278, 234, 302],
-      [234, 278, 246, 291],
-      [234, 291, 246, 302],
-    ],
-    open: [
-      ['z', 216, 294, 2.2, 'way'],
-      ['x', 278, 240, 1.8, 'way'],
-      ['x', 302, 225, 2, 'way'],
-      ['z', 234, 284, 1.8, 'way'],
-      ['z', 234, 297, 1.6, 'way'],
-      ['x', 291, 242, 1.6, 'way'],
-      ['z', 216, 283, 4, 'win'],
-      ['z', 216, 289, 4, 'win'],
-      ['x', 278, 222, 4, 'win'],
-      ['x', 278, 229, 4, 'win'],
-    ],
-    sign: ['DINER', 'w', 289, 0.34],
-    awning: ['w', 280, 300],
-    furn: [
-      ['booth-seat', 218.2, 283, 90],
-      ['booth-seat', 218.2, 289, 90],
-      ['booth-seat', 222, 279.8, 90],
-      ['booth-seat', 226.4, 279.8, 90],
-      ['booth-seat', 219, 299.8, 90],
-      ['diner-table', 224.2, 285.4],
-      ['diner-table', 224, 296.4, 90],
-      ['bar-counter', 230.4, 289, -90],
-      ['bar-counter', 230.4, 293.1, -90],
-      ['metal-shelving', 233.5, 289.6, 90],
-      ['metal-shelving', 233.5, 292, 90],
-      ['potted-plant', 217, 279],
-      ['kitchen-range', 245.4, 281.4, -90],
-      ['kitchen-range', 245.4, 284.1, -90],
-      ['kitchen-range', 245.4, 286.8, -90],
-      ['prep-table', 240, 283.6, 90],
-      ['prep-table', 240, 286.4, 90],
-      ['steel-sink', 237, 290.55, 180],
-      ['metal-shelving', 236, 278.6],
-      ['fridge-v2', 235.4, 301.2, 180],
-      ['frozen-pallet', 244.6, 301.2],
-      ['frozen-pallet', 244.6, 299.8],
-      ['steel-sink', 239.4, 301.55, 180],
-      ['metal-shelving', 238, 294],
-      ['metal-shelving', 239.2, 294],
-      ['crate-pallet', 241, 297, 90],
-      // the kitchen's fridges, along the wall from the dining room
-      ['fridge-v2', 234.8, 287.2, 90],
-      ['fridge-v2', 234.8, 288.2, 90],
-      ['fridge-v2', 234.8, 289.2, 90],
-    ],
+    plan: 'restaurant',
+    sign: ['DINER', 'w', 295, 0.34],
+    awning: ['w', 289, 301],
   },
   pawn: {
     look: {
@@ -319,7 +271,15 @@ export function shop(p, street) {
     [Infinity, Infinity, -Infinity, -Infinity],
   );
   nodes.push(
-    ...union([out(p.r, 0.1)], [out(bbox, 0.1)], F, top, look.wall).map((n, k) => ({
+    // a planned shop's closed-off floor is solid too, wherever it lies in the rooms' outline:
+    // left as the outline's inside, it stood open to the street under the roof
+    ...union(
+      [out(p.r, 0.1)],
+      s.plan ? s.rooms.map((r) => out(r, 0.1)) : [out(bbox, 0.1)],
+      F,
+      top,
+      look.wall,
+    ).map((n, k) => ({
       id: id(`sealed-${k + 1}`),
       ...n,
     })),

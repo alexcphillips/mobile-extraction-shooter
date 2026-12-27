@@ -39216,14 +39216,21 @@
                 {
                   "id": "pharmacy-sealed-1",
                   "type": "box",
-                  "pos": [35.4, 0.15, 114],
-                  "size": [25, 3.8, 32.2],
+                  "pos": [35.4, 0.15, 109],
+                  "size": [25, 3.8, 22.2],
+                  "color": "#dfe3dd"
+                },
+                {
+                  "id": "pharmacy-sealed-2",
+                  "type": "box",
+                  "pos": [39.4, 0.15, 125.1],
+                  "size": [33, 3.8, 10],
                   "color": "#dfe3dd"
                 },
                 {
                   "type": "box",
-                  "pos": [58.999, 0.15, 114],
-                  "size": [22.198, 0.04, 32.2],
+                  "pos": [58.999, 0.15, 113.999],
+                  "size": [22.198, 0.04, 32.198],
                   "color": "#c9d0cb",
                   "collide": false,
                   "id": "pharmacy-floor"
@@ -42661,76 +42668,136 @@
                 {
                   "id": "restaurant-wall-1",
                   "type": "wall",
-                  "pos": [231, 0.15, 278],
-                  "size": [30.2, 3.8, 0.2],
+                  "pos": [224.9, 0.15, 288],
+                  "size": [18, 3.8, 0.2],
                   "color": "#7d3f34",
-                  "openings": [
-                    { "along": 9, "width": 1.8, "bottom": 0, "top": 2.4 },
-                    { "along": -9, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" },
-                    { "along": -2, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
-                  ]
+                  "openings": []
                 },
                 {
                   "id": "restaurant-wall-2",
                   "type": "wall",
-                  "pos": [231, 0.15, 302],
-                  "size": [30.2, 3.8, 0.2],
+                  "pos": [229, 0.15, 302],
+                  "size": [26.2, 3.8, 0.2],
                   "color": "#7d3f34",
-                  "openings": [{ "along": -6, "width": 2, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    { "along": -4, "width": 2, "bottom": 0, "top": 2.4 },
+                    { "along": -9.5, "width": 3.4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
+                  ]
                 },
                 {
                   "id": "restaurant-wall-3",
                   "type": "wall",
-                  "pos": [240, 0.15, 291],
-                  "size": [11.8, 3.8, 0.2],
-                  "color": "#cdb894",
-                  "openings": [{ "along": 2, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "pos": [238.5, 0.15, 278],
+                  "size": [9.2, 3.8, 0.2],
+                  "color": "#7d3f34",
+                  "openings": [{ "along": 1.5, "width": 1.8, "bottom": 0, "top": 2.4 }]
                 },
                 {
                   "id": "restaurant-wall-4",
                   "type": "wall",
-                  "pos": [216, 0.15, 290],
-                  "yaw": 90,
-                  "size": [23.8, 3.8, 0.2],
+                  "pos": [238.6, 0.15, 292],
+                  "size": [9, 3.8, 0.2],
                   "color": "#7d3f34",
-                  "openings": [
-                    { "along": -4, "width": 2.2, "bottom": 0, "top": 2.4 },
-                    { "along": 7, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" },
-                    { "along": 1, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
-                  ]
+                  "openings": [{ "along": -0.6, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
                   "id": "restaurant-wall-5",
                   "type": "wall",
-                  "pos": [234, 0.15, 290],
+                  "pos": [216, 0.15, 295],
                   "yaw": 90,
-                  "size": [23.8, 3.8, 0.2],
-                  "color": "#cdb894",
+                  "size": [13.8, 3.8, 0.2],
+                  "color": "#7d3f34",
                   "openings": [
-                    { "along": 6, "width": 1.8, "bottom": 0, "top": 2.4 },
-                    { "along": -7, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    { "along": 1, "width": 2.2, "bottom": 0, "top": 2.4 },
+                    { "along": 4.8, "width": 3, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" },
+                    { "along": -3.5, "width": 3.4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
                   ]
                 },
                 {
                   "id": "restaurant-wall-6",
                   "type": "wall",
-                  "pos": [246, 0.15, 290],
+                  "pos": [234, 0.15, 290],
                   "yaw": 90,
                   "size": [23.8, 3.8, 0.2],
+                  "color": "#7d3f34",
+                  "openings": [
+                    { "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 },
+                    { "along": -7, "width": 1.4, "bottom": 0, "top": 2.2 }
+                  ]
+                },
+                {
+                  "id": "restaurant-wall-7",
+                  "type": "wall",
+                  "pos": [243, 0.15, 285],
+                  "yaw": 90,
+                  "size": [13.8, 3.8, 0.2],
                   "color": "#7d3f34",
                   "openings": []
                 },
                 {
+                  "id": "restaurant-wall-8",
+                  "type": "wall",
+                  "pos": [242, 0.15, 297],
+                  "yaw": 90,
+                  "size": [9.8, 3.8, 0.2],
+                  "color": "#7d3f34",
+                  "openings": []
+                },
+                {
+                  "id": "restaurant-wall-9",
+                  "type": "door",
+                  "pos": [234, 0.15, 290],
+                  "yaw": 90,
+                  "size": [1.36, 2.18],
+                  "color": "#3d2a24"
+                },
+                {
+                  "id": "restaurant-wall-10",
+                  "type": "door",
+                  "pos": [234, 0.15, 297],
+                  "yaw": 90,
+                  "size": [1.36, 2.18],
+                  "color": "#3d2a24"
+                },
+                {
+                  "id": "restaurant-wall-11",
+                  "type": "door",
+                  "pos": [238, 0.15, 292],
+                  "size": [1.36, 2.18],
+                  "color": "#3d2a24"
+                },
+                {
                   "id": "restaurant-sealed-1",
                   "type": "box",
-                  "pos": [252.1, 0.15, 290],
-                  "size": [12, 3.8, 24.2],
+                  "pos": [224.9, 0.15, 282.9],
+                  "size": [18, 3.8, 10],
+                  "color": "#7d3f34"
+                },
+                {
+                  "id": "restaurant-sealed-2",
+                  "type": "box",
+                  "pos": [250.6, 0.15, 282.9],
+                  "size": [15, 3.8, 10],
+                  "color": "#7d3f34"
+                },
+                {
+                  "id": "restaurant-sealed-3",
+                  "type": "box",
+                  "pos": [250.6, 0.15, 290],
+                  "size": [15, 3.8, 4.2],
+                  "color": "#7d3f34"
+                },
+                {
+                  "id": "restaurant-sealed-4",
+                  "type": "box",
+                  "pos": [250.1, 0.15, 297.1],
+                  "size": [16, 3.8, 10],
                   "color": "#7d3f34"
                 },
                 {
                   "type": "box",
-                  "pos": [231.001, 0.15, 290],
-                  "size": [30.198, 0.038, 24.2],
+                  "pos": [229.501, 0.15, 290],
+                  "size": [27.198, 0.038, 24.196],
                   "color": "#6b4f3a",
                   "collide": false,
                   "id": "restaurant-floor"
@@ -42744,67 +42811,11 @@
                 },
                 {
                   "type": "box",
-                  "pos": [231, 3.91, 290],
-                  "size": [29.8, 0.04, 23.8],
+                  "pos": [229.5, 3.91, 290],
+                  "size": [26.8, 0.04, 23.8],
                   "color": "#d5d2c8",
                   "collide": false,
                   "id": "restaurant-ceiling"
-                },
-                {
-                  "type": "box",
-                  "pos": [225, 0.15, 277.86],
-                  "size": [18, 0.7, 0.08],
-                  "color": "#3d2a24",
-                  "collide": false,
-                  "id": "restaurant-trim-1"
-                },
-                {
-                  "type": "box",
-                  "pos": [236.55, 0.15, 277.86],
-                  "size": [5.1, 0.7, 0.08],
-                  "color": "#3d2a24",
-                  "collide": false,
-                  "id": "restaurant-trim-2"
-                },
-                {
-                  "type": "box",
-                  "pos": [243.45, 0.15, 277.86],
-                  "size": [5.1, 0.7, 0.08],
-                  "color": "#3d2a24",
-                  "collide": false,
-                  "id": "restaurant-trim-3"
-                },
-                {
-                  "type": "box",
-                  "pos": [222, 1.02, 277.85],
-                  "size": [4.4, 0.18, 0.1],
-                  "color": "#3d2a24",
-                  "collide": false,
-                  "id": "restaurant-trim-4"
-                },
-                {
-                  "type": "box",
-                  "pos": [222, 2.9, 277.85],
-                  "size": [4.4, 0.22, 0.1],
-                  "color": "#3d2a24",
-                  "collide": false,
-                  "id": "restaurant-trim-5"
-                },
-                {
-                  "type": "box",
-                  "pos": [229, 1.02, 277.85],
-                  "size": [4.4, 0.18, 0.1],
-                  "color": "#3d2a24",
-                  "collide": false,
-                  "id": "restaurant-trim-6"
-                },
-                {
-                  "type": "box",
-                  "pos": [229, 2.9, 277.85],
-                  "size": [4.4, 0.22, 0.1],
-                  "color": "#3d2a24",
-                  "collide": false,
-                  "id": "restaurant-trim-7"
                 },
                 {
                   "type": "box",
@@ -42812,7 +42823,7 @@
                   "size": [8, 0.7, 0.08],
                   "color": "#3d2a24",
                   "collide": false,
-                  "id": "restaurant-trim-8"
+                  "id": "restaurant-trim-2"
                 },
                 {
                   "type": "box",
@@ -42820,28 +42831,68 @@
                   "size": [8, 0.7, 0.08],
                   "color": "#3d2a24",
                   "collide": false,
+                  "id": "restaurant-trim-3"
+                },
+                {
+                  "type": "box",
+                  "pos": [238, 0.15, 302.14],
+                  "size": [8, 0.7, 0.08],
+                  "color": "#3d2a24",
+                  "collide": false,
+                  "id": "restaurant-trim-4"
+                },
+                {
+                  "type": "box",
+                  "pos": [219.5, 1.02, 302.15],
+                  "size": [3.8, 0.18, 0.1],
+                  "color": "#3d2a24",
+                  "collide": false,
+                  "id": "restaurant-trim-5"
+                },
+                {
+                  "type": "box",
+                  "pos": [219.5, 2.9, 302.15],
+                  "size": [3.8, 0.22, 0.1],
+                  "color": "#3d2a24",
+                  "collide": false,
+                  "id": "restaurant-trim-6"
+                },
+                {
+                  "type": "box",
+                  "pos": [236.55, 0.15, 277.86],
+                  "size": [5.1, 0.7, 0.08],
+                  "color": "#3d2a24",
+                  "collide": false,
+                  "id": "restaurant-trim-7"
+                },
+                {
+                  "type": "box",
+                  "pos": [241.45, 0.15, 277.86],
+                  "size": [1.1, 0.7, 0.08],
+                  "color": "#3d2a24",
+                  "collide": false,
+                  "id": "restaurant-trim-8"
+                },
+                {
+                  "type": "box",
+                  "pos": [242.5, 0.15, 277.86],
+                  "size": [1, 0.7, 0.08],
+                  "color": "#3d2a24",
+                  "collide": false,
                   "id": "restaurant-trim-9"
                 },
                 {
                   "type": "box",
-                  "pos": [240, 0.15, 302.14],
-                  "size": [12, 0.7, 0.08],
-                  "color": "#3d2a24",
-                  "collide": false,
-                  "id": "restaurant-trim-10"
-                },
-                {
-                  "type": "box",
-                  "pos": [215.86, 0.15, 284.55],
-                  "size": [0.08, 0.7, 12.9],
+                  "pos": [215.86, 0.15, 290.05],
+                  "size": [0.08, 0.7, 3.9],
                   "color": "#3d2a24",
                   "collide": false,
                   "id": "restaurant-trim-11"
                 },
                 {
                   "type": "box",
-                  "pos": [215.86, 0.15, 291.95],
-                  "size": [0.08, 0.7, 1.9],
+                  "pos": [215.86, 0.15, 292.45],
+                  "size": [0.08, 0.7, 0.9],
                   "color": "#3d2a24",
                   "collide": false,
                   "id": "restaurant-trim-12"
@@ -42856,39 +42907,39 @@
                 },
                 {
                   "type": "box",
-                  "pos": [215.85, 1.02, 283],
-                  "size": [0.1, 0.18, 4.4],
+                  "pos": [215.85, 1.02, 290.2],
+                  "size": [0.1, 0.18, 3.4],
                   "color": "#3d2a24",
                   "collide": false,
                   "id": "restaurant-trim-14"
                 },
                 {
                   "type": "box",
-                  "pos": [215.85, 2.9, 283],
-                  "size": [0.1, 0.22, 4.4],
+                  "pos": [215.85, 2.9, 290.2],
+                  "size": [0.1, 0.22, 3.4],
                   "color": "#3d2a24",
                   "collide": false,
                   "id": "restaurant-trim-15"
                 },
                 {
                   "type": "box",
-                  "pos": [215.85, 1.02, 289],
-                  "size": [0.1, 0.18, 4.4],
+                  "pos": [215.85, 1.02, 298.5],
+                  "size": [0.1, 0.18, 3.8],
                   "color": "#3d2a24",
                   "collide": false,
                   "id": "restaurant-trim-16"
                 },
                 {
                   "type": "box",
-                  "pos": [215.85, 2.9, 289],
-                  "size": [0.1, 0.22, 4.4],
+                  "pos": [215.85, 2.9, 298.5],
+                  "size": [0.1, 0.22, 3.8],
                   "color": "#3d2a24",
                   "collide": false,
                   "id": "restaurant-trim-17"
                 },
                 {
                   "type": "box",
-                  "pos": [215.84, 2.98, 289],
+                  "pos": [215.84, 2.98, 295],
                   "size": [0.12, 1.94, 8.16],
                   "color": "#3d2a24",
                   "collide": false,
@@ -42897,7 +42948,7 @@
                 {
                   "id": "restaurant-sign-1",
                   "type": "box",
-                  "pos": [215.75, 4.46, 285.94],
+                  "pos": [215.75, 4.46, 291.94],
                   "size": [0.02, 0.34, 0.68],
                   "color": "#e8c98a",
                   "collide": false
@@ -42905,7 +42956,7 @@
                 {
                   "id": "restaurant-sign-2",
                   "type": "box",
-                  "pos": [215.75, 3.44, 285.77],
+                  "pos": [215.75, 3.44, 291.77],
                   "size": [0.02, 1.02, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -42913,7 +42964,7 @@
                 {
                   "id": "restaurant-sign-3",
                   "type": "box",
-                  "pos": [215.75, 3.44, 286.45],
+                  "pos": [215.75, 3.44, 292.45],
                   "size": [0.02, 1.02, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -42921,7 +42972,7 @@
                 {
                   "id": "restaurant-sign-4",
                   "type": "box",
-                  "pos": [215.75, 3.1, 285.94],
+                  "pos": [215.75, 3.1, 291.94],
                   "size": [0.02, 0.34, 0.68],
                   "color": "#e8c98a",
                   "collide": false
@@ -42929,7 +42980,7 @@
                 {
                   "id": "restaurant-sign-5",
                   "type": "box",
-                  "pos": [215.75, 4.46, 287.47],
+                  "pos": [215.75, 4.46, 293.47],
                   "size": [0.02, 0.34, 1.02],
                   "color": "#e8c98a",
                   "collide": false
@@ -42937,7 +42988,7 @@
                 {
                   "id": "restaurant-sign-6",
                   "type": "box",
-                  "pos": [215.75, 3.44, 287.47],
+                  "pos": [215.75, 3.44, 293.47],
                   "size": [0.02, 1.02, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -42945,7 +42996,7 @@
                 {
                   "id": "restaurant-sign-7",
                   "type": "box",
-                  "pos": [215.75, 3.1, 287.47],
+                  "pos": [215.75, 3.1, 293.47],
                   "size": [0.02, 0.34, 1.02],
                   "color": "#e8c98a",
                   "collide": false
@@ -42953,7 +43004,7 @@
                 {
                   "id": "restaurant-sign-8",
                   "type": "box",
-                  "pos": [215.75, 4.46, 288.49],
+                  "pos": [215.75, 4.46, 294.49],
                   "size": [0.02, 0.34, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -42961,7 +43012,7 @@
                 {
                   "id": "restaurant-sign-9",
                   "type": "box",
-                  "pos": [215.75, 4.12, 289.51],
+                  "pos": [215.75, 4.12, 295.51],
                   "size": [0.02, 0.68, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -42969,7 +43020,7 @@
                 {
                   "id": "restaurant-sign-10",
                   "type": "box",
-                  "pos": [215.75, 4.12, 288.66],
+                  "pos": [215.75, 4.12, 294.66],
                   "size": [0.02, 0.34, 0.68],
                   "color": "#e8c98a",
                   "collide": false
@@ -42977,7 +43028,7 @@
                 {
                   "id": "restaurant-sign-11",
                   "type": "box",
-                  "pos": [215.75, 3.1, 288.49],
+                  "pos": [215.75, 3.1, 294.49],
                   "size": [0.02, 1.02, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -42985,7 +43036,7 @@
                 {
                   "id": "restaurant-sign-12",
                   "type": "box",
-                  "pos": [215.75, 3.78, 289.34],
+                  "pos": [215.75, 3.78, 295.34],
                   "size": [0.02, 0.34, 0.68],
                   "color": "#e8c98a",
                   "collide": false
@@ -42993,7 +43044,7 @@
                 {
                   "id": "restaurant-sign-13",
                   "type": "box",
-                  "pos": [215.75, 3.1, 289.51],
+                  "pos": [215.75, 3.1, 295.51],
                   "size": [0.02, 0.68, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -43001,7 +43052,7 @@
                 {
                   "id": "restaurant-sign-14",
                   "type": "box",
-                  "pos": [215.75, 4.46, 290.53],
+                  "pos": [215.75, 4.46, 296.53],
                   "size": [0.02, 0.34, 1.02],
                   "color": "#e8c98a",
                   "collide": false
@@ -43009,7 +43060,7 @@
                 {
                   "id": "restaurant-sign-15",
                   "type": "box",
-                  "pos": [215.75, 4.12, 290.19],
+                  "pos": [215.75, 4.12, 296.19],
                   "size": [0.02, 0.34, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -43017,7 +43068,7 @@
                 {
                   "id": "restaurant-sign-16",
                   "type": "box",
-                  "pos": [215.75, 3.78, 290.36],
+                  "pos": [215.75, 3.78, 296.36],
                   "size": [0.02, 0.34, 0.68],
                   "color": "#e8c98a",
                   "collide": false
@@ -43025,7 +43076,7 @@
                 {
                   "id": "restaurant-sign-17",
                   "type": "box",
-                  "pos": [215.75, 3.44, 290.19],
+                  "pos": [215.75, 3.44, 296.19],
                   "size": [0.02, 0.34, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -43033,7 +43084,7 @@
                 {
                   "id": "restaurant-sign-18",
                   "type": "box",
-                  "pos": [215.75, 3.1, 290.53],
+                  "pos": [215.75, 3.1, 296.53],
                   "size": [0.02, 0.34, 1.02],
                   "color": "#e8c98a",
                   "collide": false
@@ -43041,7 +43092,7 @@
                 {
                   "id": "restaurant-sign-19",
                   "type": "box",
-                  "pos": [215.75, 4.46, 291.72],
+                  "pos": [215.75, 4.46, 297.72],
                   "size": [0.02, 0.34, 0.68],
                   "color": "#e8c98a",
                   "collide": false
@@ -43049,7 +43100,7 @@
                 {
                   "id": "restaurant-sign-20",
                   "type": "box",
-                  "pos": [215.75, 4.12, 291.55],
+                  "pos": [215.75, 4.12, 297.55],
                   "size": [0.02, 0.34, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -43057,7 +43108,7 @@
                 {
                   "id": "restaurant-sign-21",
                   "type": "box",
-                  "pos": [215.75, 4.12, 292.23],
+                  "pos": [215.75, 4.12, 298.23],
                   "size": [0.02, 0.34, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -43065,7 +43116,7 @@
                 {
                   "id": "restaurant-sign-22",
                   "type": "box",
-                  "pos": [215.75, 3.78, 291.72],
+                  "pos": [215.75, 3.78, 297.72],
                   "size": [0.02, 0.34, 0.68],
                   "color": "#e8c98a",
                   "collide": false
@@ -43073,7 +43124,7 @@
                 {
                   "id": "restaurant-sign-23",
                   "type": "box",
-                  "pos": [215.75, 3.1, 291.55],
+                  "pos": [215.75, 3.1, 297.55],
                   "size": [0.02, 0.68, 0.34],
                   "color": "#e8c98a",
                   "collide": false
@@ -43081,15 +43132,15 @@
                 {
                   "id": "restaurant-sign-24",
                   "type": "box",
-                  "pos": [215.75, 3.1, 292.23],
+                  "pos": [215.75, 3.1, 298.23],
                   "size": [0.02, 0.68, 0.34],
                   "color": "#e8c98a",
                   "collide": false
                 },
                 {
                   "type": "box",
-                  "pos": [215.09, 2.97, 290],
-                  "size": [1.38, 0.08, 20],
+                  "pos": [215.09, 2.97, 295],
+                  "size": [1.38, 0.08, 12],
                   "color": "#e8c98a",
                   "id": "restaurant-awning"
                 },
@@ -43833,138 +43884,212 @@
                 {
                   "type": "prefab",
                   "prefab": "booth-seat",
-                  "pos": [218.2, 0.15, 283],
-                  "id": "restaurant-f1-booth-seat",
+                  "pos": [217.3, 0.15, 290.2],
+                  "id": "restaurant-dining-booth-seat-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "booth-seat",
-                  "pos": [218.2, 0.15, 289],
-                  "id": "restaurant-f2-booth-seat",
+                  "pos": [217.3, 0.15, 291.9],
+                  "id": "restaurant-dining-booth-seat-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "booth-seat",
-                  "pos": [222, 0.15, 279.8],
-                  "id": "restaurant-f3-booth-seat",
+                  "pos": [217.3, 0.15, 296.2],
+                  "id": "restaurant-dining-booth-seat-3",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "booth-seat",
-                  "pos": [226.4, 0.15, 279.8],
-                  "id": "restaurant-f4-booth-seat",
+                  "pos": [217.3, 0.15, 297.9],
+                  "id": "restaurant-dining-booth-seat-4",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "booth-seat",
-                  "pos": [219, 0.15, 299.8],
-                  "id": "restaurant-f5-booth-seat",
+                  "pos": [217.3, 0.15, 299.6],
+                  "id": "restaurant-dining-booth-seat-5",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "diner-table",
-                  "pos": [224.2, 0.15, 285.4],
-                  "id": "restaurant-f6-diner-table"
+                  "prefab": "booth-seat",
+                  "pos": [221, 0.15, 289.3],
+                  "id": "restaurant-dining-booth-seat-6"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "diner-table",
-                  "pos": [224, 0.15, 296.4],
-                  "id": "restaurant-f7-diner-table",
-                  "yaw": 90
+                  "prefab": "booth-seat",
+                  "pos": [222.9, 0.15, 289.3],
+                  "id": "restaurant-dining-booth-seat-7"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "booth-seat",
+                  "pos": [224.8, 0.15, 289.3],
+                  "id": "restaurant-dining-booth-seat-8"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "booth-seat",
+                  "pos": [226.7, 0.15, 289.3],
+                  "id": "restaurant-dining-booth-seat-9"
                 },
                 {
                   "type": "prefab",
                   "prefab": "bar-counter",
-                  "pos": [230.4, 0.15, 289],
-                  "id": "restaurant-f8-bar-counter",
+                  "pos": [231.2, 0.15, 292.6],
+                  "id": "restaurant-dining-bar-counter-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "bar-counter",
-                  "pos": [230.4, 0.15, 293.1],
-                  "id": "restaurant-f9-bar-counter",
+                  "pos": [231.2, 0.15, 296.7],
+                  "id": "restaurant-dining-bar-counter-2",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [233.5, 0.15, 289.6],
-                  "id": "restaurant-f10-metal-shelving",
-                  "yaw": 90
+                  "pos": [233.65, 0.15, 292.6],
+                  "id": "restaurant-dining-metal-shelving-1",
+                  "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [233.5, 0.15, 292],
-                  "id": "restaurant-f11-metal-shelving",
-                  "yaw": 90
+                  "pos": [233.65, 0.15, 293.8],
+                  "id": "restaurant-dining-metal-shelving-2",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "diner-table",
+                  "pos": [223.5, 0.15, 295],
+                  "id": "restaurant-dining-diner-table-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "diner-table",
+                  "pos": [223.5, 0.15, 298.6],
+                  "id": "restaurant-dining-diner-table-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "diner-table",
+                  "pos": [227.5, 0.15, 295],
+                  "id": "restaurant-dining-diner-table-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "diner-table",
+                  "pos": [227.5, 0.15, 298.6],
+                  "id": "restaurant-dining-diner-table-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [217, 0.15, 279],
-                  "id": "restaurant-f12-potted-plant"
+                  "pos": [217, 0.15, 301.2],
+                  "id": "restaurant-dining-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "kitchen-range",
-                  "pos": [245.4, 0.15, 281.4],
-                  "id": "restaurant-f13-kitchen-range",
+                  "pos": [242.45, 0.15, 281.4],
+                  "id": "restaurant-kitchen-kitchen-range-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "kitchen-range",
-                  "pos": [245.4, 0.15, 284.1],
-                  "id": "restaurant-f14-kitchen-range",
+                  "pos": [242.45, 0.15, 284],
+                  "id": "restaurant-kitchen-kitchen-range-2",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "kitchen-range",
-                  "pos": [245.4, 0.15, 286.8],
-                  "id": "restaurant-f15-kitchen-range",
+                  "pos": [242.45, 0.15, 286.6],
+                  "id": "restaurant-kitchen-kitchen-range-3",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "prep-table",
-                  "pos": [240, 0.15, 283.6],
-                  "id": "restaurant-f16-prep-table",
+                  "pos": [238.8, 0.15, 283.2],
+                  "id": "restaurant-kitchen-prep-table-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "prep-table",
-                  "pos": [240, 0.15, 286.4],
-                  "id": "restaurant-f17-prep-table",
+                  "pos": [238.8, 0.15, 285.8],
+                  "id": "restaurant-kitchen-prep-table-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fridge-v2",
+                  "pos": [234.8, 0.15, 281],
+                  "id": "restaurant-kitchen-fridge-v2-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fridge-v2",
+                  "pos": [234.8, 0.15, 282],
+                  "id": "restaurant-kitchen-fridge-v2-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fridge-v2",
+                  "pos": [234.8, 0.15, 283],
+                  "id": "restaurant-kitchen-fridge-v2-3",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "steel-sink",
-                  "pos": [237, 0.15, 290.55],
-                  "id": "restaurant-f18-steel-sink",
+                  "pos": [240.9, 0.15, 291.55],
+                  "id": "restaurant-kitchen-steel-sink-1",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [236, 0.15, 278.6],
-                  "id": "restaurant-f19-metal-shelving"
+                  "pos": [236, 0.15, 278.5],
+                  "id": "restaurant-kitchen-metal-shelving-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [242, 0.15, 278.5],
+                  "id": "restaurant-kitchen-metal-shelving-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "frozen-pallet",
+                  "pos": [241.2, 0.15, 301.2],
+                  "id": "restaurant-cold-frozen-pallet-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "frozen-pallet",
+                  "pos": [241.2, 0.15, 299.9],
+                  "id": "restaurant-cold-frozen-pallet-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "fridge-v2",
-                  "pos": [235.4, 0.15, 301.2],
-                  "id": "restaurant-f20-fridge-v2",
+                  "pos": [235.4, 0.15, 301.1],
+                  "id": "restaurant-cold-fridge-v2-1",
                   "yaw": 180,
                   "loot": {
                     "container": "fridge",
@@ -43978,67 +44103,33 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "frozen-pallet",
-                  "pos": [244.6, 0.15, 301.2],
-                  "id": "restaurant-f21-frozen-pallet"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "frozen-pallet",
-                  "pos": [244.6, 0.15, 299.8],
-                  "id": "restaurant-f22-frozen-pallet"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "steel-sink",
-                  "pos": [239.4, 0.15, 301.55],
-                  "id": "restaurant-f23-steel-sink",
-                  "yaw": 180
+                  "prefab": "metal-shelving",
+                  "pos": [235.2, 0.15, 292.4],
+                  "id": "restaurant-cold-metal-shelving-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [238, 0.15, 294],
-                  "id": "restaurant-f24-metal-shelving"
+                  "pos": [239.9, 0.15, 292.4],
+                  "id": "restaurant-cold-metal-shelving-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [239.2, 0.15, 294],
-                  "id": "restaurant-f25-metal-shelving"
+                  "pos": [241.1, 0.15, 292.4],
+                  "id": "restaurant-cold-metal-shelving-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "crate-pallet",
-                  "pos": [241, 0.15, 297],
-                  "id": "restaurant-f26-crate-pallet",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fridge-v2",
-                  "pos": [234.8, 0.15, 287.2],
-                  "id": "restaurant-f27-fridge-v2",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fridge-v2",
-                  "pos": [234.8, 0.15, 288.2],
-                  "id": "restaurant-f28-fridge-v2",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fridge-v2",
-                  "pos": [234.8, 0.15, 289.2],
-                  "id": "restaurant-f29-fridge-v2",
+                  "pos": [238.6, 0.15, 301.2],
+                  "id": "restaurant-cold-crate-pallet-1",
                   "yaw": 90
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "restaurant-f9-loot",
-                  "pos": [230.4, 1.27, 289],
+                  "id": "restaurant-counter-loot",
+                  "pos": [231.2, 1.27, 292.6],
                   "mix": {
                     "blend": "diner"
                   },
@@ -44046,8 +44137,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "restaurant-f6-diner-table-loot",
-                  "pos": [224.2, 0.94, 285.4],
+                  "id": "restaurant-dining-diner-table-1-loot",
+                  "pos": [223.5, 0.94, 295],
                   "mix": {
                     "tables": {
                       "personal-kit": 1
@@ -44057,8 +44148,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "restaurant-f7-diner-table-loot",
-                  "pos": [224, 0.94, 296.4],
+                  "id": "restaurant-dining-diner-table-3-loot",
+                  "pos": [227.5, 0.94, 295],
                   "mix": {
                     "tables": {
                       "personal-kit": 1
@@ -44068,22 +44159,22 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "restaurant-f10-metal-shelving-loot",
-                  "pos": [233.5, 1.12, 289.6],
+                  "id": "restaurant-dining-metal-shelving-1-loot",
+                  "pos": [233.65, 1.12, 292.6],
                   "lootTable": "bar",
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "restaurant-f11-metal-shelving-loot",
-                  "pos": [233.5, 1.12, 292],
+                  "id": "restaurant-dining-metal-shelving-2-loot",
+                  "pos": [233.65, 1.12, 293.8],
                   "lootTable": "bar",
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "restaurant-f19-metal-shelving-loot",
-                  "pos": [236, 1.12, 278.6],
+                  "id": "restaurant-kitchen-metal-shelving-1-loot",
+                  "pos": [236, 1.12, 278.5],
                   "mix": {
                     "blend": "diner"
                   },
@@ -44091,15 +44182,15 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "restaurant-f16-prep-table-loot",
-                  "pos": [240, 1.09, 283.6],
+                  "id": "restaurant-kitchen-prep-table-1-loot",
+                  "pos": [238.8, 1.09, 283.2],
                   "lootTable": "diner",
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "restaurant-f24-metal-shelving-loot",
-                  "pos": [238, 1.12, 294],
+                  "id": "restaurant-cold-metal-shelving-1-loot",
+                  "pos": [235.2, 1.12, 292.4],
                   "lootTable": "diner",
                   "chance": 0.5
                 }
@@ -47966,14 +48057,42 @@
                 {
                   "id": "pawn-sealed-1",
                   "type": "box",
+                  "pos": [29.4, 0.15, 177.9],
+                  "size": [13, 3.8, 4],
+                  "color": "#6f6040"
+                },
+                {
+                  "id": "pawn-sealed-2",
+                  "type": "box",
+                  "pos": [50.1, 0.15, 177.9],
+                  "size": [12, 3.8, 4],
+                  "color": "#6f6040"
+                },
+                {
+                  "id": "pawn-sealed-3",
+                  "type": "box",
                   "pos": [29.4, 0.15, 188],
-                  "size": [13, 3.8, 24.2],
+                  "size": [13, 3.8, 16.2],
+                  "color": "#6f6040"
+                },
+                {
+                  "id": "pawn-sealed-4",
+                  "type": "box",
+                  "pos": [29.4, 0.15, 198.1],
+                  "size": [13, 3.8, 4],
+                  "color": "#6f6040"
+                },
+                {
+                  "id": "pawn-sealed-5",
+                  "type": "box",
+                  "pos": [50.1, 0.15, 198.1],
+                  "size": [12, 3.8, 4],
                   "color": "#6f6040"
                 },
                 {
                   "type": "box",
                   "pos": [45.999, 0.15, 188],
-                  "size": [20.198, 0.038, 24.2],
+                  "size": [20.198, 0.038, 24.196],
                   "color": "#6f604c",
                   "collide": false,
                   "id": "pawn-floor"
@@ -49350,8 +49469,15 @@
                 {
                   "id": "phone-repair-sealed-2",
                   "type": "box",
-                  "pos": [305.1, 0.15, 186],
-                  "size": [6, 3.8, 16.2],
+                  "pos": [300.1, 0.15, 179.9],
+                  "size": [16, 3.8, 4],
+                  "color": "#55665a"
+                },
+                {
+                  "id": "phone-repair-sealed-3",
+                  "type": "box",
+                  "pos": [305.1, 0.15, 188],
+                  "size": [6, 3.8, 12.2],
                   "color": "#55665a"
                 },
                 {
@@ -103665,7 +103791,7 @@
         {
           "type": "prefab",
           "prefab": "cash-register",
-          "pos": [230.4, 1.25, 290.2],
+          "pos": [231.2, 1.25, 291.4],
           "id": "restaurant-loot-till",
           "yaw": 90,
           "loot": {
@@ -103681,7 +103807,7 @@
         {
           "type": "prefab",
           "prefab": "chest-freezer",
-          "pos": [245.4, 0.15, 296.6],
+          "pos": [241.5, 0.15, 295.2],
           "id": "restaurant-loot-freezer",
           "yaw": -90,
           "loot": {
@@ -104073,7 +104199,7 @@
       "places/garage/garage-bridge": "e37eb8dad530",
       "places/garage/garage-outside": "05fcc6944913",
       "places/garage": "3899b7128ce6",
-      "places/pharmacy/pharmacy-building": "1715ca04d4b9",
+      "places/pharmacy/pharmacy-building": "e50eb33a1515",
       "places/pharmacy/pharmacy-furniture": "1b4222002b51",
       "places/pharmacy": "768a621f2793",
       "places/liquor/liquor-building": "dfdbbfe9c094",
@@ -104082,17 +104208,17 @@
       "places/gas/gas-building": "9042162eaec5",
       "places/gas/gas-furniture": "d20d942fbad0",
       "places/gas": "7e102fbab868",
-      "places/restaurant/restaurant-building": "df6ace3674bc",
-      "places/restaurant/restaurant-furniture": "7a9b9a17cde1",
+      "places/restaurant/restaurant-building": "992e179d122c",
+      "places/restaurant/restaurant-furniture": "dca444d13da2",
       "places/restaurant": "adb18ea79bc6",
       "places/laundromat/laundromat-inside": "9723dd33c13e",
       "places/laundromat/laundromat-furniture": "62a42474da10",
       "places/laundromat/laundromat-outside": "1699c55d3a4f",
       "places/laundromat": "d455ddbdd394",
-      "places/pawn/pawn-building": "88189a34fb0a",
+      "places/pawn/pawn-building": "6535329a2aca",
       "places/pawn/pawn-furniture": "a0dd76e65cc6",
       "places/pawn": "13b2c1224d35",
-      "places/phone-repair/phone-repair-building": "a82a27ce95c5",
+      "places/phone-repair/phone-repair-building": "1890287e50c7",
       "places/phone-repair/phone-repair-furniture": "8f7a9ca83198",
       "places/phone-repair": "81df8f185fae",
       "places/bus-lot": "1933880ecbf7",
@@ -104147,7 +104273,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "11c7a7f88358"
+      "loot-furniture": "75862d7fa702"
     }
   }
 }

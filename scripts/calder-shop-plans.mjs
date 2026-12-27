@@ -23,6 +23,7 @@ const T = placer({
   'pharmacy-gondola': [3, 0.79, true], 'retail-gondola': [3, 0.91], 'retail-wall-shelf': [3, 0.5, true], 'exam-bed': [0.8, 1.9], 'frosted-screen': [2.4, 0.3, true], 'steel-sink': [1.9, 0.62], 'waiting-seats': [2.7, 1.06],
   'pawn-case': [2.44, 0.64], 'pawn-gondola': [3, 0.71, true], 'round-rack': [1.25, 1.26, true], 'evidence-shelf': [1.2, 0.5, true], workbench: [2.44, 0.87], crate: [0.85, 0.85],
   'hardware-shelf': [2.44, 0.8, true], 'tech-display-table': [2.8, 1.1], 'repair-bench': [2.3, 0.8], 'bin-shelving': [2.86, 0.58, true],
+  'booth-seat': [1.62, 2.19], 'diner-table': [1.13, 2.1], 'kitchen-range': [2.5, 0.87, true], 'prep-table': [2.2, 0.8], 'frozen-pallet': [1.2, 1, true],
   'floor-lamp': [0.48, 0.48], 'potted-plant': [0.95, 0.97], 'mirror-stand': [0.76, 0.34, true], armchair: [0.86, 0.76],
 });
 
@@ -390,6 +391,70 @@ export const SHOPS = {
       }),
       space('Closed off', 'sealed', [282, 174, 292, 178], { label: [287, 176] }),
       space('Closed off', 'sealed', [292, 174, 302, 182], { label: [297, 178] }),
+    ],
+  },
+  // The diner: the west end of its block. Doors on three sides (the front, the side, the
+  // kitchen's), so it is a way through the block as much as a place to search.
+  restaurant: {
+    name: 'Restaurant',
+    foot: [216, 278, 246, 302],
+    was: 720,
+    doors: [
+      D(216, 294, 2.2, 'z', 'outside'), // the front
+      D(225, 302, 2, 'x', 'outside'), // the side door
+      D(240, 278, 1.8, 'x', 'outside'), // the kitchen door
+      D(234, 290, 1.4, 'z'), // the kitchen's swing door (a door, not an open pass: open, it gave a 33 m line corner to corner)
+      D(234, 297, 1.4, 'z'), // dining room to the cold store
+      D(238, 292, 1.4, 'x'), // kitchen to the cold store
+    ],
+    windows: [W(216, 290.2, 3, 'z'), W(216, 298.5, 3.4, 'z'), W(219.5, 302, 3.4, 'x')],
+    rooms: [
+      space('Dining room', 'room', [216, 288, 234, 302], {
+        key: 'dining',
+        why: 'booths under the windows and along the back wall, tables down the middle, the counter along the kitchen\'s side with the staff\'s aisle behind it',
+        loot: 'the till; what was left on the tables and behind the counter',
+        label: [225.5, 292],
+        things: [
+          ...[290.2, 291.9, 296.2, 297.9, 299.6].map((z) => T('booth-seat', 217.3, z, 90, 'booth')),
+          ...row(4, 1.9, (o) => T('booth-seat', 221 + o, 289.3, 0, 'booth')),
+          ...row(2, 4.1, (o) => T('bar-counter', 231.2, 292.6 + o, -90, 'counter')),
+          ...row(2, 1.2, (o) => T('metal-shelving', 233.65, 292.6 + o, -90)),
+          ...[223.5, 227.5].flatMap((x) => row(2, 3.6, (o) => T('diner-table', x, 295 + o, 0, 'table'))),
+          T('potted-plant', 217, 301.2),
+        ],
+      }),
+      space('Kitchen', 'room', [234, 278, 243, 292], {
+        key: 'kitchen',
+        why: 'the range line on the outside wall, prep tables down the middle, fridges by the pass; its own door to the street',
+        loot: 'the draw: the fridges, the prep tables',
+        hot: true,
+        label: [238.6, 288.8],
+        things: [
+          ...row(3, 2.6, (o) => T('kitchen-range', 242.45, 281.4 + o, -90, 'range')),
+          ...row(2, 2.6, (o) => T('prep-table', 238.8, 283.2 + o, 90, 'prep')),
+          ...row(3, 1, (o) => T('fridge-v2', 234.8, 281 + o, 90)),
+          T('steel-sink', 240.9, 291.55, 180, 'sink'),
+          T('metal-shelving', 236, 278.5),
+          T('metal-shelving', 242, 278.5),
+        ],
+      }),
+      space('Cold store', 'room', [234, 292, 242, 302], {
+        key: 'cold',
+        why: 'frozen stock on pallets, dry goods on shelving; a door to the kitchen and one to the dining room',
+        loot: 'the freezer, the fridge',
+        label: [238, 296.6],
+        things: [
+          T('frozen-pallet', 241.2, 301.2, 0, 'frozen'),
+          T('frozen-pallet', 241.2, 299.9, 0, 'frozen'),
+          T('fridge-v2', 235.4, 301.1, 180),
+          T('metal-shelving', 235.2, 292.4),
+          ...row(2, 1.2, (o) => T('metal-shelving', 239.9 + o, 292.4)),
+          T('crate-pallet', 238.6, 301.2, 90, 'pallet'),
+        ],
+      }),
+      space('Closed off', 'sealed', [216, 278, 234, 288], { label: [225, 283] }),
+      space('', 'sealed', [242, 292, 246, 302], {}),
+      space('', 'sealed', [243, 278, 246, 292], {}),
     ],
   },
 };

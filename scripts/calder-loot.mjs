@@ -120,8 +120,8 @@ const PIECES = [
   // the shop's books, by the bedroom desk
   ['grocery', 'office-files', 'filing-cabinet', 'grocery-bedroom-bed-double-1', 185.2, 52.45, 0],
   // Restaurant: the till, the cold store's freezer
-  ['restaurant', 'till', 'cash-register', 'restaurant-f1-booth-seat', 230.4, 290.2, 90, 1.1],
-  ['restaurant', 'freezer', 'chest-freezer', 'restaurant-f1-booth-seat', 245.4, 296.6, -90],
+  ['restaurant', 'till', 'cash-register', 'restaurant-dining-booth-seat-1', 231.2, 291.4, 90, 1.1],
+  ['restaurant', 'freezer', 'chest-freezer', 'restaurant-dining-booth-seat-1', 241.5, 295.2, -90],
   // Inner checkpoint: the rounds and one crate of arms, by its tents
   ['checkpoint', 'arms', 'weapon-crate', 'checkpoint-26-tent-shelter', 131.6, 125.8, 43],
   ['checkpoint', 'ammo', 'ammo-crate', 'checkpoint-27-tent-shelter', 132.4, 121.4, -137],
@@ -508,24 +508,24 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('gas-loot-tool-chest', blend('fuel-store', 0.06));
   L.fill('gas-loot-toolbox', blend('mechanic', 0.12));
 
-  L.spot('restaurant-f8-bar-counter', 'restaurant-f9-loot', blend('diner'), {
+  L.spot('restaurant-dining-bar-counter-1', 'restaurant-counter-loot', blend('diner'), {
     chance: 0.6,
   });
-  L.fill('restaurant-f20-fridge-v2', mix({ 'fridge-food': 1 }, { empty: 0.25 }));
+  L.fill('restaurant-cold-fridge-v2-1', mix({ 'fridge-food': 1 }, { empty: 0.25 }));
   L.fill('restaurant-loot-till', mix({ till: 1 }, { empty: 0.5 }));
   L.fill('restaurant-loot-freezer', mix({ 'fridge-food': 1 }, { empty: 0.25 }));
-  L.spots(['restaurant-f6-diner-table', 'restaurant-f7-diner-table'], mix({ 'personal-kit': 1 }), {
+  L.spots(['restaurant-dining-diner-table-1', 'restaurant-dining-diner-table-3'], mix({ 'personal-kit': 1 }), {
     chance: 0.4,
   });
-  L.spots(['restaurant-f10-metal-shelving', 'restaurant-f11-metal-shelving'], 'bar', {
+  L.spots(['restaurant-dining-metal-shelving-1', 'restaurant-dining-metal-shelving-2'], 'bar', {
     chance: 0.5,
     under: 1.3,
   });
-  L.spots(['restaurant-f19-metal-shelving'], blend('diner'), {
+  L.spots(['restaurant-kitchen-metal-shelving-1'], blend('diner'), {
     chance: 0.6,
     under: 1.3,
   });
-  L.spots(['restaurant-f16-prep-table', 'restaurant-f24-metal-shelving'], 'diner', {
+  L.spots(['restaurant-kitchen-prep-table-1', 'restaurant-cold-metal-shelving-1'], 'diner', {
     chance: 0.5,
     under: 1.3,
   });
