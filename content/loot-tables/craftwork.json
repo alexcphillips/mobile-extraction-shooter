@@ -6,68 +6,51 @@
   "items": [
     {
       "item": "moon-ornament",
-      "weight": 4
+      "weight": 2.4
     },
     {
       "item": "turtle-carving",
-      "weight": 4
+      "weight": 2.4
     },
     {
       "item": "shattered-pocketwatch",
-      "weight": 4
-    },
-    {
-      "item": "ornate-teacup",
-      "weight": 2
+      "weight": 2.4
     },
     {
       "item": "handcrafted-music-box",
-      "weight": 2
+      "weight": 3.4
     },
     {
       "item": "wedding-band",
-      "weight": 1.8
+      "weight": 3.2
     },
     {
       "item": "antique-telescope",
-      "weight": 1.5
+      "weight": 2.2
     },
     {
-      "item": "antique-chess-set",
-      "weight": 1
+      "item": "ornate-teacup",
+      "weight": 2.2
     },
     {
       "item": "crystal-swan-ornament",
-      "weight": 1.5
+      "weight": 2.2
     },
     {
       "item": "gold-coin",
-      "weight": 1,
-      "count": [1, 2]
+      "weight": 1.2
+    },
+    {
+      "item": "antique-chess-set",
+      "weight": 1.2
     },
     {
       "item": "porcelain-koi-fish",
-      "weight": 0.8
-    },
-    {
-      "item": "golden-harvest",
-      "weight": 0.5
-    },
-    {
-      "item": "waterfall-painting",
-      "weight": 0.35
-    },
-    {
-      "item": "malachite-money-frog",
-      "weight": 0.5
+      "weight": 1.2
     },
     {
       "item": "apache-helicopter-model",
-      "weight": 0.4
-    },
-    {
-      "item": "lighthouse-painting",
-      "weight": 0.35
+      "weight": 0.75
     }
   ]
 }

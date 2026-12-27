@@ -2,13 +2,20 @@
   "formatVersion": 1,
   "id": "command-safe",
   "name": "Command post safe",
-  "about": "A military command post's safe: a vault with the post's own plans and crypto gear in it, two picks in three the post's.",
+  "about": "A military command post's safe: mostly the post's own plans and crypto gear, with a strongroom's valuables beside them.",
   "mix": {
     "tables": {
-      "command-safe": 2,
-      "vault": 1
+      "classified-files": 0.7,
+      "military-tech": 0.42,
+      "craftwork-fine": 0.1,
+      "legendary-electronics": 0.1,
+      "safekeeping": 0.3,
+      "top-shelf": 0.15,
+      "craftwork": 0.1,
+      "red-valuables": 0.003,
+      "strongroom-files": 0.0022
     },
     "each": true,
-    "rolls": [1, 2]
+    "rolls": [2, 3]
   }
 }

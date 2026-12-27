@@ -2,13 +2,20 @@
   "formatVersion": 1,
   "id": "voltex-safe",
   "name": "Voltex safe",
-  "about": "Voltex's server room safe: a vault with the company's own hardware in it, two picks in three Voltex's.",
+  "about": "Voltex's head-office safe: mostly the company's crypto gear and top hardware, with a strongroom's valuables beside it.",
   "mix": {
     "tables": {
-      "voltex-safe": 2,
-      "vault": 1
+      "legendary-electronics": 0.45,
+      "military-tech": 0.5,
+      "classified-files": 0.15,
+      "craftwork-fine": 0.1,
+      "safekeeping": 0.3,
+      "top-shelf": 0.15,
+      "craftwork": 0.1,
+      "red-valuables": 0.003,
+      "strongroom-files": 0.0022
     },
     "each": true,
-    "rolls": [1, 2]
+    "rolls": [2, 3]
   }
 }

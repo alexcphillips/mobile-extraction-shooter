@@ -2,10 +2,12 @@
   "formatVersion": 1,
   "id": "deposit-box",
   "name": "Deposit box",
-  "about": "A safe-deposit box: one or two things put away for good, jewelry, papers, cash and the odd keepsake.",
+  "about": "A bank's deposit box: what people lock away. Mostly keepsakes, then papers and cash, and now and then a fine piece.",
   "mix": {
     "tables": {
-      "deposit-box": 1
+      "craftwork": 1,
+      "safekeeping": 0.5,
+      "craftwork-fine": 0.11
     },
     "each": true,
     "rolls": [1, 2]

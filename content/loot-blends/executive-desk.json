@@ -2,14 +2,15 @@
   "formatVersion": 1,
   "id": "executive-desk",
   "name": "Executive desk",
-  "about": "A boss's desk: papers, a good machine, a watch in the drawer.",
+  "about": "A boss's desk: papers, a good machine, now and then a fine piece in the drawer. Loose spots only: it rolls `red-valuables`.",
   "mix": {
     "tables": {
       "documents": 0.4,
-      "jewelry": 0.3,
-      "mythic-electronics": 0.009,
       "gadgets": 1,
-      "legendary-electronics": 0.08
+      "legendary-electronics": 0.08,
+      "mythic-electronics": 0.009,
+      "craftwork-fine": 0.1,
+      "red-valuables": 0.02
     },
     "each": true
   }

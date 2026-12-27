@@ -17,8 +17,9 @@ The two containers with the most rules: the safe, a locked room's reward, and th
 - **Every safe is a loot container** *(user's call)*: no safe stands on a map as a prop. The safe prefab holds no container of its own, so its opened look can swap in; each placement makes it one, with its searched look.
 - **A safe has no loot of its own** *(user's call)*: every safe names the table or blend its room calls for. One placed without stops a raid from starting (`loot-roll.ts`), and `loot-rules.test.mjs` catches it first.
 - **A safe never opens empty** *(user's call)*: its `maxEmpty` is zero.
-- **A safe holds a broad mix of what people lock away** *(user's call)*: jewelry and craftwork, cash, papers (bonds, deeds, passports), a sensitive file or drive, a good bottle, not craftwork alone. No paintings, which lean against walls, loose.
-- **A personal safe rolls the `private-safe` blend.** **A themed safe is a vault with the place's own loot in it** *(user's call)*: its blend rolls the place's table most picks and `vault` the rest (`command-safe`, `voltex-safe`), so it keeps its subject and can still surprise. Only a strongroom rolls `vault` alone, the richest and widest.
+- **A safe holds a broad mix of what people lock away** *(user's call)*: jewelry and craftwork, cash, papers (bonds, deeds, passports), a sensitive file or drive, a good bottle, not craftwork alone. No paintings, which lean against walls, loose. A safe gets that breadth from a blend of tier tables (`craftwork-fine`, `safekeeping`, `top-shelf`, `classified-files`), never from a table of its own.
+- **A personal safe rolls the `private-safe` blend.** **A themed safe is a strongroom's safe with the place's own loot in it** *(user's call)*: its blend rolls the place's themes most picks and a strongroom's valuables the rest (`command-safe`, `voltex-safe`), so it keeps its subject and can still surprise. Only a strongroom's safe rolls the `strongroom` blend, the richest and widest.
+- **A deposit box is mostly keepsakes, papers and cash** (`deposit-box`): `craftwork` and `safekeeping`, with `craftwork-fine` now and then, so a wall of boxes doesn't pay out jewelry box after box.
 - **A safe is the one container that can hold a mythic valuable**: see top-finds.md → Loose only.
 - **A safe's grid holds its worst ordinary roll**; it's sized for several big items, not for two of the largest at once.
 
@@ -28,5 +29,5 @@ None beyond the rules above.
 
 ## Where it lives
 
-- Content: `content/loot-containers/office-safe.json`, the safe blends in `content/loot-blends/` (`private-safe`, `command-safe`, `voltex-safe`), `vault` in `content/loot-tables/`.
+- Content: `content/loot-containers/office-safe.json`, the safe blends in `content/loot-blends/` (`private-safe`, `command-safe`, `voltex-safe`, `strongroom`, `deposit-box`), the tier tables they roll in `content/loot-tables/`.
 - Tests: `scripts/mapkit/loot-rules.test.mjs` (every safe a container that names its loot), `scripts/mapkit/filing-cabinets.test.mjs`.

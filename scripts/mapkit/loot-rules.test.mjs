@@ -109,8 +109,8 @@ describe('loot rules', () => {
     const bad = [];
     for (const id of rolled) {
       // a safe may hold a red (the user's calls): now and then a small one in any safe
-      // (`safe-reds`), and mythic intel and craftwork in the Customs director's (`vault`)
-      if (id === 'vault' || id === 'safe-reds') continue;
+      // (`red-valuables`), and mythic intel in a strongroom's (`strongroom-files`)
+      if (id === 'red-valuables' || id === 'strongroom-files') continue;
       const t = tables.get(id);
       for (const i of t?.items ?? []) if (looseOnly(i.item)) bad.push(`${id}: ${i.item}`);
     }

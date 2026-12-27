@@ -1,0 +1,21 @@
+{
+  "formatVersion": 1,
+  "id": "strongroom",
+  "name": "Strongroom safe",
+  "about": "A strongroom's safe, the richest there is: fine craftwork, secret files, crypto gear, papers and a bottle, with a small chance of a red, mythic intel among them.",
+  "mix": {
+    "tables": {
+      "craftwork-fine": 0.25,
+      "classified-files": 0.3,
+      "legendary-electronics": 0.12,
+      "military-tech": 0.1,
+      "safekeeping": 0.1,
+      "top-shelf": 0.1,
+      "craftwork": 0.05,
+      "red-valuables": 0.0032,
+      "strongroom-files": 0.0032
+    },
+    "each": true,
+    "rolls": [2, 3]
+  }
+}

@@ -11,8 +11,6 @@
     { "item": "account-ledger", "weight": 1.4 },
     { "item": "label-maker", "weight": 0.3 },
     { "item": "property-deed", "weight": 0.3 },
-    { "item": "midnight-onyx-fountain-pen", "weight": 0.15 },
-    { "item": "executive-blackmail-file", "weight": 0.1 },
-    { "item": "bearer-bonds", "weight": 0.08 }
+    { "item": "midnight-onyx-fountain-pen", "weight": 0.15 }
   ]
 }

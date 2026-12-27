@@ -5,36 +5,36 @@
   "rolls": [1, 1],
   "items": [
     {
-      "item": "gold-watch",
-      "weight": 4
-    },
-    {
-      "item": "royal-heirloom-tiara",
+      "item": "marine-compass",
       "weight": 3
     },
     {
-      "item": "marble-toad-sculpture",
-      "weight": 3
-    },
-    {
-      "item": "autumn-overlook",
-      "weight": 2
-    },
-    {
-      "item": "lavender-fields",
-      "weight": 1.5
+      "item": "malachite-money-frog",
+      "weight": 2.6
     },
     {
       "item": "ruby-ring",
-      "weight": 2
+      "weight": 2.4
     },
     {
-      "item": "diamond-necklace",
-      "weight": 0.8
+      "item": "gold-watch",
+      "weight": 1.3
+    },
+    {
+      "item": "royal-heirloom-tiara",
+      "weight": 0.65
+    },
+    {
+      "item": "marble-toad-sculpture",
+      "weight": 0.6
     },
     {
       "item": "mantel-clock",
-      "weight": 0.8
+      "weight": 0.55
+    },
+    {
+      "item": "diamond-necklace",
+      "weight": 0.55
     }
   ]
 }

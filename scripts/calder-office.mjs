@@ -302,7 +302,7 @@ export function office(street) {
       id: id('partner-painting'),
       pos: [140.195, U3 + 0.02, 223.4],
       yaw: 90,
-      lootTable: 'house-paintings',
+      lootTable: 'all-paintings',
       chance: 0.2,
     },
   );

@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "id": "classified-files",
+  "name": "Classified files",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "radar-system-designs",
+      "weight": 1.7
+    },
+    {
+      "item": "weapons-development-files",
+      "weight": 1.7
+    },
+    {
+      "item": "executive-blackmail-file",
+      "weight": 1.3
+    },
+    {
+      "item": "nuclear-facility-schematics",
+      "weight": 1.2
+    },
+    {
+      "item": "strategic-defense-plans",
+      "weight": 1.1
+    }
+  ]
+}

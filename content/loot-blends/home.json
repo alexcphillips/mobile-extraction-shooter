@@ -6,8 +6,7 @@
   "mix": {
     "tables": {
       "household": 1,
-      "craftwork": 0.6,
-      "keepsakes": 0.6,
+      "craftwork": 1.2,
       "mythic-household": 0.003
     },
     "each": true

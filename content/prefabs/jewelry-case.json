@@ -183,7 +183,9 @@
       "type": "lootSpawn",
       "pos": [0, 0.042, -0.02],
       "yaw": 0,
-      "lootTable": "jewelry",
+      "mix": {
+        "blend": "jewelry-case"
+      },
       "chance": 0.85
     }
   ]

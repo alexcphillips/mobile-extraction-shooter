@@ -2,11 +2,12 @@
   "formatVersion": 1,
   "id": "smugglers-haul",
   "name": "Smugglers' haul",
-  "about": "Goods laid out loose: contraband with real jewelry among it. Loose spots only: its jewelry holds mythic valuables, which never go in a container.",
+  "about": "Goods laid out loose: contraband with fine jewelry among it. Loose spots only: it rolls `red-valuables`, which never go in a container but a safe.",
   "mix": {
     "tables": {
       "contraband": 1,
-      "jewelry": 0.6,
+      "craftwork-fine": 0.3,
+      "red-valuables": 0.04,
       "documents": 0.3
     },
     "each": true

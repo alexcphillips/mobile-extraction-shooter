@@ -285,7 +285,7 @@ function lay(thing, r, v) {
       return [piece('workbench', rect, room)];
     case 'safe':
       // a safe is always a loot container (the user's rule); the plan names its table
-      return [{ ...piece('office-safe', rect, room), loot: { container: 'office-safe', mix: { tables: { 'private-safe': 1 } }, searched: 'office-safe-open' } }];
+      return [{ ...piece('office-safe', rect, room), loot: { container: 'office-safe', mix: { blend: 'private-safe' }, searched: 'office-safe-open' } }];
     // left out on purpose (see the header)
     case 'fridge':
     case 'baskets':

@@ -24973,9 +24973,7 @@
             "container": "office-safe",
             "searched": "office-safe-open",
             "mix": {
-              "tables": {
-                "vault": 1
-              }
+              "blend": "strongroom"
             }
           }
         },

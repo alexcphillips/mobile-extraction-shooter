@@ -2,11 +2,12 @@
   "formatVersion": 1,
   "id": "pawn-case",
   "name": "Pawn case",
-  "about": "A pawnbroker's glass case: crafted pieces and jewelry. Loose spots only: it rolls `jewelry`, which holds mythic valuables.",
+  "about": "A pawnbroker's glass case: crafted pieces, a fine one now and then. Loose spots only: it rolls `red-valuables`, which never go in a container but a safe.",
   "mix": {
     "tables": {
       "craftwork": 1,
-      "jewelry": 0.15
+      "craftwork-fine": 0.11,
+      "red-valuables": 0.009
     },
     "each": true
   }

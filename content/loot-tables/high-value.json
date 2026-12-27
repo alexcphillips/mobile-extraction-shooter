@@ -9,10 +9,6 @@
       "weight": 0.16
     },
     {
-      "item": "diamond-necklace",
-      "weight": 0.14
-    },
-    {
       "item": "executive-blackmail-file",
       "weight": 0.18
     },
@@ -25,16 +21,8 @@
       "weight": 0.18
     },
     {
-      "item": "gold-watch",
-      "weight": 0.19
-    },
-    {
       "item": "high-yield-solar-module",
       "weight": 0.15
-    },
-    {
-      "item": "marble-toad-sculpture",
-      "weight": 0.16
     },
     {
       "item": "military-binoculars",
@@ -55,10 +43,6 @@
     {
       "item": "portable-satcom",
       "weight": 0.16
-    },
-    {
-      "item": "royal-heirloom-tiara",
-      "weight": 0.18
     },
     {
       "item": "satellite-crypto-terminal",

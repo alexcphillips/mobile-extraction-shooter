@@ -16,7 +16,7 @@
     "calder": {
       "reason": "Calder is not a beginner map in loot: its targets are its own, set for its size and its locked rooms' safes and servers, never another map's marked down (the user's call).",
       "mythic": [0.12, 0.3],
-      "legendary": [11, 17],
+      "legendary": [8, 14],
       "storage-shuttle-robot": [0.03, 0.08]
     }
   },
@@ -26,7 +26,6 @@
     "luxuries": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
     "marine-kit": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
     "rail-cargo": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
-    "seized-valuables": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
     "ships-provisions": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in."
   },
   "never-rolled": {
@@ -54,8 +53,6 @@
       "cash": "Cheap everyday find worth little: the most rolled of its rarity by design, and within a rarity a cheaper item is never less likely, so it can't be cut below the pricier ones beside it.",
       "rechargeable-battery": "Cheap everyday find worth little: the most rolled of its rarity by design, and within a rarity a cheaper item is never less likely, so it can't be cut below the pricier ones beside it.",
       "thermobrew": "Cheap everyday find worth little: the most rolled of its rarity by design, and within a rarity a cheaper item is never less likely, so it can't be cut below the pricier ones beside it.",
-      "ruby-ring": "The only epic piece of jewelry, so every table of valuables holds it, and a barter and Hangar input wanted in numbers: common for an epic on purpose (the user's call).",
-      "gold-watch": "The cheapest of its rarity in most tables that hold it, so the price rule stops it being cut further; it was trimmed as far as the rule allows.",
       "ram-stick": "The cheapest of its rarity in most tables that hold it, so the price rule stops it being cut further; it was trimmed as far as the rule allows.",
       "ledx": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
       "medical-ventilator": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
@@ -75,22 +72,13 @@
       "autumn-overlook": "Rolls from painting spots (`all-paintings`); more come with LB-2's painting boxes. Out of the keep file once they are placed.",
       "lavender-fields": "Rolls from painting spots (`all-paintings`); more come with LB-2's painting boxes. Out of the keep file once they are placed.",
       "storage-shuttle-robot": "Rare on purpose: its count a raid is set by each map's `rarity-targets`.",
-      "moon-ornament": "The cheapest commons, a craftwork stall's trinkets: added anywhere else they would have to be that table's likeliest item.",
-      "turtle-carving": "The cheapest commons, a craftwork stall's trinkets: added anywhere else they would have to be that table's likeliest item.",
       "engine-oil": "Fuel and oil lie loose around industrial places (freight floors, rail freight) and in fuel stores, never in trunks or toolboxes: uncommon on purpose (the user's call).",
       "fuel-filter": "Fuel and oil lie loose around industrial places (freight floors, rail freight) and in fuel stores, never in trunks or toolboxes: uncommon on purpose (the user's call).",
       "fuel-jerrycan": "Fuel and oil lie loose around industrial places (freight floors, rail freight) and in fuel stores, never in trunks or toolboxes: uncommon on purpose (the user's call).",
       "premix-concrete-bag": "The priciest common in its tables, so the price rule keeps it their least likely common; it turns up in building sites, warehouse goods and ship's cargo.",
       "global-surveillance-database": "The Customs director's safe rolls mythic intel on purpose (the user's call, about one raid in 30), so it sits above the few loose-only mythics.",
       "project-nightfall-archive": "The Customs director's safe rolls mythic intel on purpose (the user's call, about one raid in 30), so it sits above the few loose-only mythics.",
-      "malachite-money-frog": "Cheapest epic in safe valuables and the director's safe, so the price rule keeps it their likeliest epic.",
-      "midnight-onyx-fountain-pen": "Cheapest epic craftwork in the director's safe, so the price rule keeps it its likeliest epic.",
-      "jade-dragon": "A small red that safes may hold now and then (the user's call), so it turns up more often than the loose-only mythics.",
       "oximeter": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
-      "ornate-teacup": "The cheapest rares in keepsakes and craftwork, so the price rule keeps them the likeliest rares there.",
-      "antique-chess-set": "The cheapest rares in keepsakes and craftwork, so the price rule keeps them the likeliest rares there.",
-      "crystal-swan-ornament": "The cheapest rares in keepsakes, which every safe rolls, so the price rule keeps them the likeliest rares there.",
-      "porcelain-koi-fish": "The cheapest rares in keepsakes, which every safe rolls, so the price rule keeps them the likeliest rares there.",
       "heavy-duty-chain-hoist": "A gun vendor barter and the Hangar stash take it, so it is common for an epic factory part on purpose; the other epic factory parts barely roll in a town.",
       "compressed-air-tank": "Two vendors' barters and the Hangar stash take it, so it is common for a rare factory part on purpose.",
       "dark-rum": "Bar stock: it belongs behind the bar and in the wine store, not in homes, so it stays rarer than the household finds of its rarity.",

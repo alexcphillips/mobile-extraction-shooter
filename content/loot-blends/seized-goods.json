@@ -8,7 +8,8 @@
       "contraband": 1,
       "high-value": 0.6,
       "documents": 0.4,
-      "seized-valuables": 0.15
+      "craftwork-fine": 0.1,
+      "safekeeping": 0.08
     },
     "each": true
   }

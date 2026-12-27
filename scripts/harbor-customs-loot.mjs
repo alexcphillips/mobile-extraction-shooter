@@ -79,7 +79,7 @@ export function customsLoot(nodes, lib, prefabs) {
   spots(ids('2-director', 'bookcase-tall'), 'documents', { ...SHELF, chance: 0.4 });
 
   // the strongroom, locked: the safe, the jewelry case (its own roll), high-value goods on the shelves
-  fill(ids('2-strongroom', 'office-safe'), mix({ vault: 1 }));
+  fill(ids('2-strongroom', 'office-safe'), blend('strongroom'));
   spots(ids('2-strongroom', 'dorm-shelving'), 'high-value', { ...SHELF, chance: 0.4 });
 
   // ---- the seizure building, ground floor

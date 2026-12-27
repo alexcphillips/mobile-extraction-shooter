@@ -84,8 +84,8 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 
 ### Loot by place
 
-- **Items rather than cash** *(user's call)*: safes hold `keepsakes`, counters the shop's goods, with cash only now and then.
-- **Evacuees carried their valuables** *(user's call)*: their cases and bags name `evacuee-bag`, so keepsakes and the odd valuable turn up across the streets, not only in rich rooms.
+- **Items rather than cash** *(user's call)*: safes hold valuables and papers, counters the shop's goods, with cash only now and then.
+- **Evacuees carried their keepsakes** *(user's call)*: their cases and bags name `evacuee-bag`, so `craftwork` keepsakes turn up across the streets, not only in rich rooms. **Fine jewelry is not in them** *(user's call)*: it stays in the locked and top spots (the bank's boxes and safe, the museum's cases, the pawn shop's case, the locked booth at the decon point, the safes), so it is a find and not street loot.
 - **Records are kept where business was done** *(user's call)*: the offices and the grocery owner's desk hold `records-cabinet` drawers (plain records and office supplies), the bank its own paperwork (`bank-records`), with no household goods or state secrets in either; the hotel command room's cabinet is the map's one drawer of secrets (`intel-files`); the hotel desk a safe, its server racks `military-server`.
 - **The bank isn't the map's richest place in total** *(user's call)*: the hotel and the offices come to more. Its deposit room is worth a lot for one room, and sometimes holds a legendary.
 - **Safes only at the hotel, the offices and the bank** *(user's call)*: every other place's worth comes from other containers and loose spots. The bank's safe is downstairs, with the vault.
@@ -97,7 +97,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 |---|---|
 | Hotel | evacuees' things (`personal-kit`, `household`), the bar's bottles; the command room `intel`, `military-tech` |
 | Offices | desk electronics; the parcels room; Voltex's servers (`computer-parts`, `legendary-electronics`) |
-| Bank | the bank's own things, never borrowed tables: `bank-records` in the drawers, `bank-cash` in the cash room and the vault, the deposit room `deposit-box` |
+| Bank | `bank-records` in the drawers, `bank-cash` in the cash room and the vault, the deposit room's boxes `deposit-box` (keepsakes, papers and cash, a fine piece now and then) |
 | Supermarket | `groceries`, `household`; the aid depot `meds` |
 | Checkpoint | entry-level `weapons`, `ammo`, `rigs` |
 | Plaza | the army's aid, the stalls' food |
@@ -111,7 +111,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 | Pawn shop | `craftwork`, now and then jewelry or tools; the jewelry at the counter in line with the open front door, and a line of tall shelves between the barred windows and the cases, so nobody watches them from the sidewalk through the bars (check with `poi-review.mjs --zone` after moving a case or a shelf) |
 | Phone repair | `gadgets`; a small trade, so a small shop: a quick stop with no draw of its own, the museum being the southeast's place |
 | Hunting store | outdoor kit (`personal-kit`, `rigs`, camping food), `ammo` and a few scopes (`optics`) at the counter and in the gunsmith's cabinet upstairs, a gunsmith's bench. The army emptied its racks, but each can hold a gun it missed (`hunting-guns`: civilian guns, the cheap ones likeliest) *(user's call)*. Its scopes are the draw, but a few a raid and mostly unmagnified, never a bagful ([optics.md](../../optics.md) → Value and odds); as the southwest spawn's own place it holds about what the southeast's museum does *(user's calls)* |
-| City museum | paintings leaning on the title wall, the collection store's racks and the packing crates, the city's silver and coins in the cases (`museum-case`), `documents` with the charters and in the director's room; its worth spread over its floors, no one hot room *(user's call)*, and no safe |
+| City museum | paintings leaning on the title wall, the collection store's racks and the packing crates, the city's silver and coins in the cases, with its fine pieces among them (`museum-case`), `documents` with the charters and in the director's room; its worth spread over its floors, no one hot room *(user's call)*, and no safe |
 | Restaurant, grocery | the `diner` table (its own kitchen food, not the shops' `groceries`); food and the flat's things. The restaurant's doors on three sides make it a way through its block more than a place to search, so it has no draw; the kitchen's door is a door, not an open pass, which would give a line corner to corner |
 | Laundromat (the decon point) | what evacuees handed over: tagged bags (`confiscated-bag`), the better bags in the locked booths (`confiscated-valuables`), a long shot at `high-value` in quarantine; coats (`coat-pockets`); the crew's kit (`decon-crew`); `decon-samples`. No medical |
 | Bus lot | dropped bags |
@@ -144,7 +144,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 - **Major places in the center, minor ones round them, the edge kept clear**: five parties need more than a handful of places to spread over, and spawns stay clear of the big places.
 
 - **The hotel's gallery doorways upstairs are centered in their walls** *(user's call)*, though it gives the gallery one long line: they were staggered to break it.
-- **The locked rooms' safes hold what the room is for** *(user's call)*: the hotel command room's, mostly rare and epic intel and military gear; the bank's stands in the locked deposit room. **A themed safe is a vault with the place's own loot in it** *(user's call)*: the command room's and Voltex's roll their own table two picks in three and `vault` the third, so each keeps its subject and can still surprise.
+- **The locked rooms' safes hold what the room is for** *(user's call)*: the hotel command room's, mostly rare and epic intel and military gear; the bank's stands in the locked deposit room. **A themed safe is a strongroom's safe with the place's own loot in it** *(user's call)*: the command room's and Voltex's blends roll their own themes most picks and a strongroom's valuables the rest, so each keeps its subject and can still surprise.
 - **No subway** *(user's call)*: the map is simpler without it. The bank's vault is the only place below the street.
 
 ## Where it lives

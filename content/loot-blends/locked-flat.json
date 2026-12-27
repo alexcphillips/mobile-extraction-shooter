@@ -5,11 +5,12 @@
   "about": "A flat its owner locked behind them: what they could not carry.",
   "mix": {
     "tables": {
-      "valuables": 1,
-      "keepsakes": 1.2,
+      "craftwork": 1.6,
+      "craftwork-fine": 0.3,
       "household": 0.4,
       "mythic-household": 0.003,
-      "gadgets": 0.4
+      "gadgets": 0.4,
+      "safekeeping": 0.3
     },
     "each": true
   }

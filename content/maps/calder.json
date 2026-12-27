@@ -26835,7 +26835,7 @@
                   "id": "office-partner-painting",
                   "pos": [140.195, 7.37, 223.4],
                   "yaw": 90,
-                  "lootTable": "house-paintings",
+                  "lootTable": "all-paintings",
                   "chance": 0.2
                 },
                 {

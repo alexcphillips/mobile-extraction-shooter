@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "jewelry-case",
+  "name": "Jewelry case",
+  "about": "A jeweler's display case: fine pieces, and now and then a small red. Loose spots only: it rolls `red-valuables`, which never go in a container but a safe.",
+  "mix": {
+    "tables": {
+      "craftwork-fine": 1,
+      "red-valuables": 0.07
+    },
+    "each": true
+  }
+}

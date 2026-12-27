@@ -21,9 +21,15 @@ Where mythics, paintings and the few items the Hangar leans on may turn up, so a
 ### Loose only
 
 - **Mythic valuables, and legendary and mythic paintings, are loose loot only** *(user's call)*: never in a container or on a body. Epic and lower paintings may roll in containers.
-- **The one exception is a safe** *(user's call)*: the `private-safe` blend carries `safe-reds` (`gold-bar`, `jade-dragon`) at a low weight, and `vault` holds them along with mythic intel, so a strongroom's safe and the themed safes that blend `vault` can turn one up.
+- **The one exception is a safe** *(user's call)*: the `private-safe` blend carries `red-valuables` (`gold-bar`, `jade-dragon`) at a low weight, and the `strongroom` blend carries it along with `strongroom-files` (mythic intel), as the themed safes do, so a strongroom's safe and a themed safe can turn one up. Loose jewelry spots (`jewelry-case`, `pawn-case`, `executive-desk`) roll `red-valuables` too.
 - **A painting spot rolls `all-paintings`** *(user's call)*: every painting, the red ones far rarer than the epics, so every such spot has the same odds. A spot never carries its own painting weights.
 - **`storage-shuttle-robot` is loose loot only, in warehouse and cargo places** *(user's call)*: it rolls from its own table, `warehouse-robotics`, which only freight blends carry (`freight-floor`, `rail-freight`, `stock-room`), never a container or a body. A town's freight is where goods come in *(user's call)*: loading docks roll `freight-floor`, and a shop's stock room or receiving rolls `stock-room` (deliveries waiting to be shelved, no fuel), so a map without a warehouse still has freight spots.
+
+### Fine jewelry
+
+- **Fine jewelry and fine craftwork are a locked or top spot's find, never everyday loot** *(user's call)*: `craftwork-fine` is named only by safes, deposit boxes, a jeweler's or pawnbroker's case, a museum's cases and crates, a boss's desk and the bags locked away at a decon point. A bag, a pocket, a home or a body never rolls it: found all over a map it stops feeling scarce and reads as free money.
+- **A bag carries keepsakes** (`craftwork`): what anyone might own, with nothing above rare in it.
+- **Secret files worth a safe are `classified-files`**, the richer tier of `intel`, and papers and cash someone locked away are `safekeeping`, the richer tier of `documents`: safes and locked rooms name them, an everyday drawer never does.
 
 ### Wanted in numbers
 
@@ -37,6 +43,6 @@ None beyond the rules above.
 
 ## Where it lives
 
-- Content: the `mythic-*` tables, `safe-reds`, `vault`, `all-paintings` and `warehouse-robotics` in `content/loot-tables/`; the blends that carry them in `content/loot-blends/`.
+- Content: the `mythic-*` tables, `red-valuables`, `strongroom-files`, `craftwork-fine`, `classified-files`, `all-paintings` and `warehouse-robotics` in `content/loot-tables/`; the blends that carry them in `content/loot-blends/`.
 - Targets: `rarity-targets` in `scripts/loot-check-keep.json`.
 - Tests: `scripts/mapkit/loot-rules.test.mjs` (what may never roll in a container or on a body; mythic tables loose-only and never alone).
