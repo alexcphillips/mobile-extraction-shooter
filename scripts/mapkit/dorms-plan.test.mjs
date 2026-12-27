@@ -98,3 +98,25 @@ describe('Harbor Dorms washrooms', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('Harbor Dorms upstairs halls', () => {
+  it("what's been dragged into a hall leaves a way past, clear of every door that opens and the stair", () => {
+    const bad = [];
+    for (const b of BLOCKS)
+      for (const f of b.floors)
+        for (const t of f.hall ?? []) {
+          const [x0, z0, x1, z1] = t.rect;
+          const h = f.halls.find((q) => q[0] <= x0 && q[2] >= x1 && q[1] <= z0 && q[3] >= z1);
+          if (!h || h[3] - h[1] - 2 * T - (z1 - z0) < 0.99) bad.push(`${b.id} ${f.name}: no way past the ${t.name}`);
+          for (const r of layoutFloor(b, f))
+            for (const d of r.closed ? [] : r.doors) {
+              if (d.style === 'boarded') continue;
+              const [a, c, e, g] = d.rect;
+              // the lounge's wide side is no door: only its edge matters, and a piece may stand across from it
+              if (e - a > 3.7 || c > h[3] + 0.3 || g < h[1] - 0.3) continue;
+              if (a < x1 + 0.6 && e > x0 - 0.6) bad.push(`${b.id} ${f.name}: the ${t.name} by ${r.num || r.name}`);
+            }
+        }
+    expect(bad).toEqual([]);
+  });
+});

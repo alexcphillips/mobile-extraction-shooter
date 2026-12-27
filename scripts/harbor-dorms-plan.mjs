@@ -172,6 +172,12 @@ function alongZ(side, D, xHall, list) {
   });
 }
 
+/**
+ * A piece dragged out of a closed room into an upstairs hall, against its north or south wall: something to
+ * stop behind on the way along. Two to a long hall, on opposite sides, never by a door that opens or the stair.
+ */
+const H = (name, wall, x0, z0, x1, z1) => ({ name, wall, rect: [x0, z0, x1, z1] });
+
 const OPEN = (w) => ({ door: { w, open: true } });
 
 /** Block 1: two floors, the singles; a straight bar 29 x 12 m. One room size: 4 x 4.8. */
@@ -209,6 +215,7 @@ const B1 = {
     {
       name: 'floor 2 (+3.6 m)',
       halls: [[0, 4.8, 29, 7.2]],
+      hall: [H('beds on end', 'n', 8.5, 4.9, 9.6, 6.06), H('loaded shelves', 's', 22.6, 5.9, 23.1, 7.1)],
       rooms: [
         ...alongX('n', B1D, 4.8, [
           ['', "Men's washroom", '', 0, 4, 'washroom', 2.7],
@@ -289,6 +296,7 @@ const B2 = {
     {
       name: 'floor 2 (+3.6 m)',
       halls: B2HALLS,
+      hall: [H('couch on end', 's', 8.4, 6.14, 9.6, 7.3), H('loaded shelves', 'n', 21.6, 5.1, 22.1, 6.3)],
       rooms: [
         ...wingW(
           [
@@ -320,6 +328,7 @@ const B2 = {
     {
       name: 'floor 3 (+7.2 m)',
       halls: B2HALLS,
+      hall: [H('beds on end', 'n', 8.3, 5.1, 9.4, 6.26), H('couch on end', 's', 21.6, 6.14, 22.8, 7.3)],
       rooms: [
         ...wingW(
           [
@@ -480,6 +489,7 @@ function panel(b, f, ox, oy) {
       ? `<rect x="${px(x0) - k}" y="${py(z0) + 1.5}" width="${2 * k}" height="${(z1 - z0) * S - 3}" fill="${FILL.hall}"/>`
       : `<rect x="${px(x0) + 1.5}" y="${py(z0) - k}" width="${(x1 - x0) * S - 3}" height="${2 * k}" fill="${FILL.hall}"/>`;
   }
+  for (const t of f.hall ?? []) s += R(t.rect, 'fill="#8a8f96" stroke="#555"') + T(px((t.rect[0] + t.rect[2]) / 2), py(t.wall === 'n' ? t.rect[3] : t.rect[1]) + (t.wall === 'n' ? 12 : -5), t.name, 9);
   // hall-end doors, the outside stairs, fire doors across the hall
   for (const d of [...b.endDoors, ...(b.groundDoors ?? [])]) s += R(d, 'fill="#e8842c"');
   for (const o of b.outside) {

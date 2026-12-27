@@ -1,0 +1,175 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-couch-on-end",
+  "name": "Dorm couch, stood on end",
+  "tags": ["home", "debris"],
+  "front": 0,
+  "colors": {
+    "fabric": "#7b5a47",
+    "fabric-dark": "#5e4537",
+    "leg": "#2f302d",
+    "web": "#8a7a62",
+    "mattress": "#a49a84",
+    "mattress-2": "#8c8f88",
+    "stripe": "#5f6b74",
+    "piping": "#c1b9a6"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.13, 0.02, -0.31],
+      "size": [0.88, 1.96, 0.38],
+      "color": "fabric-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 0, 0],
+      "size": [0.9, 0.18, 0.24],
+      "color": "fabric"
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 1.82, 0],
+      "size": [0.9, 0.18, 0.24],
+      "color": "fabric"
+    },
+    {
+      "type": "box",
+      "pos": [-0.49, 0.18, 0.09],
+      "size": [0.18, 1.64, 0.42],
+      "color": "fabric-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.04, 0.19, -0.055],
+      "size": [0.7, 0.8, 0.13],
+      "color": "fabric",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.04, 1.01, -0.055],
+      "size": [0.7, 0.8, 0.13],
+      "color": "fabric",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.495, 0.06, -0.55],
+      "size": [0.05, 0.05, 0.1],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.495, 1.88, -0.55],
+      "size": [0.05, 0.05, 0.1],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.235, 0.06, -0.55],
+      "size": [0.05, 0.05, 0.1],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.235, 1.88, -0.55],
+      "size": [0.05, 0.05, 0.1],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0.1, -0.504],
+      "size": [0.08, 1.8, 0.008],
+      "color": "web",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 0.1, -0.504],
+      "size": [0.08, 1.8, 0.008],
+      "color": "web",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 0.1, -0.504],
+      "size": [0.08, 1.8, 0.008],
+      "color": "web",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 0.36, -0.511],
+      "size": [0.74, 0.08, 0.006],
+      "color": "web",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 0.76, -0.511],
+      "size": [0.74, 0.08, 0.006],
+      "color": "web",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 1.16, -0.511],
+      "size": [0.74, 0.08, 0.006],
+      "color": "web",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 1.56, -0.511],
+      "size": [0.74, 0.08, 0.006],
+      "color": "web",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0, 0.395],
+      "size": [0.86, 1.9, 0.17],
+      "color": "mattress"
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0.02, 0.395],
+      "size": [0.88, 1.89, 0.03],
+      "color": "piping",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.16, 0.03, 0.395],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.04, 0.03, 0.395],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0.03, 0.395],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.44, 0.03, 0.395],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    }
+  ]
+}

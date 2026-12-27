@@ -1,0 +1,328 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-beds-on-end",
+  "name": "Dorm beds, stood on end",
+  "tags": ["home", "debris"],
+  "front": 0,
+  "colors": {
+    "frame": "#5b6866",
+    "frame-dark": "#434d4c",
+    "mattress": "#a49a84",
+    "mattress-2": "#8c8f88",
+    "stripe": "#5f6b74",
+    "piping": "#c1b9a6"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.56, 0, -0.52],
+      "size": [0.04, 2, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0, -0.52],
+      "size": [0.04, 2, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 0.02, -0.52],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 0.5, -0.52],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 1, -0.52],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 1.5, -0.52],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 1.94, -0.52],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0, -0.375],
+      "size": [0.86, 1.9, 0.17],
+      "color": "mattress"
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0.02, -0.375],
+      "size": [0.88, 1.89, 0.03],
+      "color": "piping",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.16, 0.03, -0.375],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.04, 0.03, -0.375],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0.03, -0.375],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.44, 0.03, -0.375],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0, -0.185],
+      "size": [0.86, 1.86, 0.17],
+      "color": "mattress-2"
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0.02, -0.185],
+      "size": [0.88, 1.85, 0.03],
+      "color": "piping",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.44, 0.03, -0.185],
+      "size": [0.05, 1.8, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.03, -0.185],
+      "size": [0.05, 1.8, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.04, 0.03, -0.185],
+      "size": [0.05, 1.8, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.16, 0.03, -0.185],
+      "size": [0.05, 1.8, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.32, 0, -0.04],
+      "size": [0.04, 2, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 0, -0.04],
+      "size": [0.04, 2, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 0.02, -0.04],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 0.5, -0.04],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 1, -0.04],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 1.5, -0.04],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 1.94, -0.04],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 0, 0.105],
+      "size": [0.86, 1.88, 0.17],
+      "color": "mattress"
+    },
+    {
+      "type": "box",
+      "pos": [-0.13, 0.02, 0.105],
+      "size": [0.88, 1.87, 0.03],
+      "color": "piping",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.43, 0.03, 0.105],
+      "size": [0.05, 1.82, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.23, 0.03, 0.105],
+      "size": [0.05, 1.82, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.03, 0.03, 0.105],
+      "size": [0.05, 1.82, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 0.03, 0.105],
+      "size": [0.05, 1.82, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.13, 0, 0.305],
+      "size": [0.86, 1.9, 0.17],
+      "color": "mattress-2"
+    },
+    {
+      "type": "box",
+      "pos": [0.13, 0.02, 0.305],
+      "size": [0.88, 1.89, 0.03],
+      "color": "piping",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 0.03, 0.305],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.03, 0.03, 0.305],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.23, 0.03, 0.305],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.43, 0.03, 0.305],
+      "size": [0.05, 1.84, 0.178],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.54, 0, 0.45],
+      "size": [0.04, 2, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0, 0.45],
+      "size": [0.04, 2, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.02, 0.45],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.5, 0.45],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 1, 0.45],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 1.5, 0.45],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 1.94, 0.45],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame-dark",
+      "collide": false
+    }
+  ]
+}

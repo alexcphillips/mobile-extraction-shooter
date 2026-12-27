@@ -8,7 +8,7 @@
 //   the plots, the boat over the cove, the parked cars; the water tower, the landmark.
 // - Hedges and single trees by hand from the plan; the woods up to the lot by the forest's own rule.
 // The containers go in with the map's loot pass (SEARCH on the plan).
-import { GATES, ONE, PATHS, PIECES, POWER, STAIRS, SWITCH, TOWER, TWO, WOODS } from './harbor-dorms-grounds-plan.mjs';
+import { GATES, NORTH_WOODS, ONE, PATHS, PIECES, POWER, STAIRS, SWITCH, TOWER, TWO, WOODS } from './harbor-dorms-grounds-plan.mjs';
 import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { union } from './mapkit/rooms.mjs';
@@ -91,16 +91,17 @@ function pieces(ground) {
   // the planted row, and the woods' edge by the tower
   const own = PIECES.filter((t) => !inPoly(WOODS, ...mid(t.rect)));
   own.filter((t) => t.name === 'tree').forEach((t, k) => put(t.rect[1] > 371 && t.rect[1] < 372 ? 'tree-oak-1' : ['tree-birch-2', 'tree-pine-1', 'tree-spruce-1', 'tree-birch-1'][k % 4], t.rect, `dorms-tree-${k + 1}`, { yaw: (k * 67) % 360, ...(k < 4 && { scale: [0.8, 0.86, 0.78, 0.84][k] }) }, -0.05));
+  named('screen tree').forEach((r, k) => put('tree-oak-1', r, `dorms-screen-${k + 1}`, { yaw: 75 * k + 20, scale: 0.85 }));
   own.filter((t) => t.name === 'undergrowth').forEach(({ rect: [a, b, c, d] }, k) => [0.2, 0.75].forEach((t, i) => n.push(prefab('bush-tall', a + (c - a) * t, (b + d) / 2, { id: `dorms-under-${k + 1}-${i + 1}`, yaw: 80 * i + 30 * k }))));
   return n;
 }
 
-/** The woods from the east up to the lot, laid by the forest's rule in the plan's outline; `P` is the map's plan. */
-function woods(P) {
-  const Q = { ...P, sites: P.sites.filter((s) => s.n !== 'M6'), clearings: [], buildings: [...P.buildings, { rect: grow(LOT_RECT, -2) }, { rect: grow(POWER, -1) }], forest: { seed: 418, density: 'medium', mix: 'mixed', poly: WOODS } };
-  const trees = layTrees(Q), sit = (kind, y) => ({ prefab: name, x, z, yaw, scale }, k) => prefab(name, x, z, { id: `dorms-wood-${kind}-${k + 1}`, yaw, ...(scale !== 1 && { scale }) }, y);
+/** The woods from the east up to the lot, and past the tower, laid by the forest's rule in the plan's outline; `P` is the map's plan. */
+function woods(P, poly, tag, density = 'medium') {
+  const Q = { ...P, sites: P.sites.filter((s) => s.n !== 'M6'), clearings: [], buildings: [...P.buildings, { rect: grow(LOT_RECT, -2) }, { rect: grow(POWER, -1) }], forest: { seed: 418, density, mix: 'mixed', poly } };
+  const trees = layTrees(Q), sit = (kind, y) => ({ prefab: name, x, z, yaw, scale }, k) => prefab(name, x, z, { id: `dorms-${tag}-${kind}-${k + 1}`, yaw, ...(scale !== 1 && { scale }) }, y);
   return [...trees.map(sit('tree', -0.1)), ...layUnder(Q, trees).map(sit('under', -0.06)), ...layClutter(Q, trees).map(sit('clutter', -0.02))];
 }
 
 /** `ground(x, z)` is the ground's height over the Dorms' own. */
-export const dormsGrounds = (P, ground) => [...paving(), ...power(), ...pieces(ground), ...woods(P)];
+export const dormsGrounds = (P, ground) => [...paving(), ...power(), ...pieces(ground), ...woods(P, WOODS, 'wood'), ...woods(P, NORTH_WOODS, 'north-wood', 'dense')];

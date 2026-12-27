@@ -31,6 +31,8 @@ export const SWITCH = [98, 399, 102.4, 405];
 export const GATES = [[105.25, 402.2, 1.6, 'z'], [98.15, 407.8, 1.6, 'z'], [100.9, 404.85, 1.1, 'x']];
 /** The woods let in from the east, up to the lot: laid by the forest's own rule inside this outline when built. */
 export const WOODS = [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]];
+/** The same woods carried down past the water tower to the lot, so the north-east way in has cover. */
+export const NORTH_WOODS = [[104.5, 368], [127, 366.5], [127, 384], [121, 387.5], [106, 387.5], [104.5, 383]];
 export const PIECES = [
   // the yard: the moving van backed up toward block 1's front door, one tree in a raised bed each side of the compound's path
   T('moving van', 83.4, 398.8, 85.5, 405.4, true), T('ramp', 83.7, 396.6, 85.2, 398.8), T('raised bed, oak', 92.8, 400.6, 96, 403.8, true, 'tree'), T('raised bed, birch', 93, 410, 95.8, 412.8, true, 'tree'),
@@ -39,6 +41,9 @@ export const PIECES = [
   ...[399.5, 402.1].map((z) => T('switchgear', 98.3, z, 99.1, z + 2.4, true)), T('transformer', 102.1, 408.1, 105.1, 411.1, true), T('generator', 98.3, 409.4, 102, 411.1, true),
   // parking: nose in to the walls, one trunk left open; the shuttle where it stopped, across the look down the drive
   ...[107.4, 110.2, 115.8, 121.4, 124.2].map((x) => T('car', x, 389.3, x + 1.8, 393.5, true)), ...[110.2, 113, 118.6, 124.2].map((x) => T('car', x, 400.5, x + 1.8, 404.7, true)),
+  // four oaks between block 1's outside stair and the lot: their crowns stand at the height of its top landing, which
+  // else watches the whole lot, the drive and the tower
+  ...[[106, 384.6], [107, 387.7], [106.8, 381.4], [102, 392.4]].map(([x, z]) => T('screen tree', x - 0.6, z - 0.6, x + 0.6, z + 0.6, true, 'tree')),
   T('shuttle bus, open', 131, 394.3, 143, 396.9, true), T('low wall', 105.2, 386.6, 105.6, 393.6),
   // the west side: the shed at the head of the residents' plots, and a fishing boat pulled up on the bank over the cove
   T('garden shed', 64.4, 393.4, 67.4, 397, true), ...[399, 402, 405, 408].map((z) => T('plot', 62.8, z, 67.6, z + 1.5)), T('fishing boat', 60.3, 387.4, 62.6, 393.8),
@@ -46,8 +51,9 @@ export const PIECES = [
   T('hedge', 74, 437, 85.5, 438, true, 'soft'), T('hedge', 89.5, 437, 101, 438, true, 'soft'),
   // the north side: one planted row
   ...[74.5, 82, 89.5, 97].map((x) => T('tree', x - 0.6, 371.4, x + 0.6, 372.6, true, 'tree')), ...[76.2, 83.7, 91.2].map((x) => T('hedge', x, 371.4, x + 4.6, 372.4, true, 'soft')),
-  // the woods' edge carried down to the tower
-  ...[[107, 367], [114, 372.6], [120.5, 367], [142, 374]].map(([x, z]) => T('tree', x - 0.6, z - 0.6, x + 0.6, z + 0.6, true, 'tree')), T('undergrowth', 108.6, 369.4, 113, 370.6, true, 'soft'), T('undergrowth', 121.6, 369, 126, 370.2, true, 'soft'),
+  // eye-height undergrowth through the north woods, and one tree east of the tower
+  ...[[108.6, 369.4], [121.6, 369], [112.6, 373.6], [119.6, 378.4], [109.4, 378.6], [116, 383.6]].map(([x, z]) => T('undergrowth', x, z, x + 4.4, z + 1.2, true, 'soft')),
+  T('tree', 141.4, 373.4, 142.6, 374.6, true, 'tree'),
   // the east woods, up to the lot
   ...[[109.5, 410], [116, 411.5], [122.5, 408.6], [129.5, 405.6], [136, 408], [142.5, 404.6], [149, 408], [111.5, 417], [118.5, 418.5], [125.5, 415], [132, 414], [139, 415], [145.5, 416], [109, 424.5], [115.5, 426], [122, 423.5], [129, 422], [135.5, 422.5], [142.5, 424], [112.5, 433], [119.5, 433.5], [126.5, 430.5], [133.5, 431], [140, 432]].map(([x, z]) => T('tree', x - 0.6, z - 0.6, x + 0.6, z + 0.6, true, 'tree')),
   ...[[111, 413, 115, 414.2], [125.6, 410.6, 129.6, 411.8], [119.6, 421, 124, 422.2], [134, 417.6, 138.4, 418.8], [111.4, 428.4, 115.8, 429.6], [128.4, 426, 132.8, 427.2]].map((r) => T('undergrowth', ...r, true, 'soft')),
@@ -63,7 +69,7 @@ function site(ox, oy, V, k) {
   const line = (pts, w, color) => `<polyline points="${pts.map(([x, z]) => `${px(x)},${py(z)}`).join(' ')}" stroke="${color}" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`;
   let s = R(V, 'fill="#cdd6b4"') + `<path d="M${px(44)} ${py(360)}L${px(47)} ${py(376)}L${px(57)} ${py(392)}L${px(57)} ${py(400)}L${px(50)} ${py(412)}L${px(48)} ${py(424)}L${px(56)} ${py(438)}L${px(72)} ${py(445)}L${px(100)} ${py(446)}L${px(100)} ${py(460)}L${px(44)} ${py(460)}Z" fill="#dccfa6"/>`;
   s += line([[186, 356], [172, 374], [154, 424], [148, 446]], 8 * k, '#9a9a96') + DRIVE.map((r) => R(r, 'fill="#a9a8a3"')).join('') + PATHS.map((r) => R(r, 'fill="#dedacd"')).join('');
-  s += `<path d="M${WOODS.map(([x, z]) => `${px(x)} ${py(z)}`).join('L')}Z" fill="#a9bb86"/>` + R(POWER, 'fill="#c9c7c0"') + R(SWITCH, 'fill="#e9dcb8"');
+  s += [WOODS, NORTH_WOODS].map((q) => `<path d="M${q.map(([x, z]) => `${px(x)} ${py(z)}`).join('L')}Z" fill="#a9bb86"/>`).join('') + R(POWER, 'fill="#c9c7c0"') + R(SWITCH, 'fill="#e9dcb8"');
   for (let x = 107; x <= 128; x += 2.8) s += L(x, 389, x, 393.8, 'stroke="#fff" stroke-width="1.3"') + L(x, 400.2, x, 405, 'stroke="#fff" stroke-width="1.3"');
   s += R(TOWER, 'fill="#c9c7c0" stroke="#55524c" stroke-width="2" stroke-dasharray="7 4"') + `<circle cx="${px(132.5)}" cy="${py(376.5)}" r="${4 * k}" fill="#a8483d" fill-opacity="0.3" stroke="#a8483d" stroke-width="2"/>` + LEGS.map((r) => R(r, 'fill="#7f858c" stroke="#2b2d31"')).join('') + Tx(132.5, 370.8, 'water tower, the landmark', 11, 'fill="#8a342b" font-weight="700"');
   for (const [i, r] of [ONE, ...TWO].entries()) s += R(r, `fill="#e3d6b4" stroke="#2b2d31" stroke-width="${i ? 0 : 3}"`);

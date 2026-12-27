@@ -17,7 +17,7 @@ import { mergeCells, shoreFaces, shoreFall, shoreHoles } from './mapkit/shore.mj
 import { floorAt, layClutter, layEdge, layTrees, layUnder } from './mapkit/tree-layout.mjs';
 import { DORM_BLOCKS, dormBlock, dormFootprints, dormRoofTop } from './harbor-dorms.mjs';
 import { dormsExterior } from './harbor-dorms-exterior.mjs';
-import { dormsInterior } from './harbor-dorms-interior.mjs';
+import { dormsHalls, dormsInterior } from './harbor-dorms-interior.mjs';
 import { dormsGrounds } from './harbor-dorms-grounds.mjs';
 import { CUSTOMS_RECTS, customsBones } from './harbor-customs.mjs';
 import { customsInterior } from './harbor-customs-interior.mjs';
@@ -821,6 +821,8 @@ const map = {
       const outside = dormsExterior(b, bones, { rects: dormFootprints(b), top: dormRoofTop(b), pave: 0.12 });
       return group(`Dorms block ${block}`, [...bones, ...outside, ...dormsInterior(b)], { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) });
     }),
+    // what's been dragged into their upstairs halls, apart from the blocks so their hand edits stay
+    ...P.dorms.map(({ block, at: [x, z], yaw = 0 }) => group(`Dorms halls ${block}`, dormsHalls(DORM_BLOCKS.find((d) => d.id === block)), { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) })),
     // Customs, drawn in the map's own coordinates: only its height is the ground's
     ...(P.customs ? [group('Customs', customsLoot([...customsBones(), ...customsInterior(), ...customsExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.customs.at)), 0] }), group('Customs grounds', customsGrounds(), { pos: [0, r2(groundAt(...P.customs.at)), 0] })] : []),
     // the container depot, in the map's own coordinates too: the warehouse's y 0 is its floor, a dock over the ground

@@ -329,6 +329,13 @@ export function settle(laid, room) {
       }
 }
 
+/**
+ * What stands in one block's upstairs halls, in its plan frame. Kept out of dormsInterior, in a group of its
+ * own on the map: block 2's group holds the user's hand edits and isn't laid again.
+ */
+const IN_HALL = { 'beds on end': 'dorm-beds-on-end', 'couch on end': 'dorm-couch-on-end', 'loaded shelves': 'dorm-shelving-loaded' };
+export const dormsHalls = (b) => b.floors.flatMap((f, k) => (f.hall ?? []).map(({ name, wall, rect: [x0, z0, x1, z1] }, i) => prefab(IN_HALL[name], r2((x0 + x1) / 2), r2((z0 + z1) / 2), { id: `dorms-${b.id}-${k + 1}-hall-${i + 1}`, yaw: wall === 'n' ? 270 : 90 }, r2(k * STOREY))));
+
 /** One block's furniture, in its plan frame. */
 export function dormsInterior(b) {
   const id = `dorms-${b.id}`;

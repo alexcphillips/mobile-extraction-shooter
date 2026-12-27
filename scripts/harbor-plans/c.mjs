@@ -179,9 +179,9 @@ export default terrainPlan({
   // Three more on the bluff top, from the ramps' heads to the coast guard's foot gates and the crew's own door.
   trails: [{ id: 'bluff-west-path', w: 1.8, pts: [[66, 112], [60, 102], [57, 88], [58, 74], [61, 69], [63.7, 69]] }, { id: 'bluff-south-path', w: 1.8, pts: [[124, 130], [118, 116], [108, 106], [106, 96.4]] }, { id: 'bluff-east-path', w: 1.8, pts: [[200, 72], [180, 68], [160, 62], [147.6, 61.5]] }, { id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
   // the rail yard's floor, bank to bank: gravel and cinders, no paving
-  // and grass round the Dorms, the woods' floor east of the Dorms' lot (WOODS on their grounds' plan)
+  // and grass round the Dorms, the woods' floor east of the Dorms' lot and past the tower (WOODS and NORTH_WOODS on their grounds' plan)
   // and gravel along the branch, the platform and the cut to the west portal
-  groundPatches: [{ kind: 'gravel', pts: [[356, 145], [392, 145], [392, 155], [376, 158], [370, 168], [372, 192], [386, 203], [386, 238], [356, 240], [356, 178], [364, 158], [356, 155]] }, { kind: 'litter', pts: [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]] }, { kind: 'grass', pts: [[62, 370], [150, 370], [150, 436], [62, 436]] }, { kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
+  groundPatches: [{ kind: 'gravel', pts: [[356, 145], [392, 145], [392, 155], [376, 158], [370, 168], [372, 192], [386, 203], [386, 238], [356, 240], [356, 178], [364, 158], [356, 155]] }, { kind: 'litter', pts: [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]] }, { kind: 'litter', pts: [[104.5, 368], [127, 366.5], [127, 384], [121, 387.5], [106, 387.5], [104.5, 383]] }, { kind: 'grass', pts: [[62, 370], [150, 370], [150, 436], [62, 436]] }, { kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
   // the woods (EN-6): one forest across the north and the west, its trees laid by a fixed rule
   // (scripts/mapkit/tree-layout.mjs) inside the outline and the zones drawn here; roads, ramps,
   // trails, rails, places, the spawn and cliffs are cleared by rule, and the clearings below by
