@@ -25,6 +25,7 @@ import {
   MARKET,
   type MyMarketResponse,
   type HangarModuleDef,
+  turnInReady,
   type QuestDef,
   type SortKey,
   type StashState,
@@ -863,7 +864,9 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       label: 'Vendors',
       icon: 'vendors',
       disabled: !opts.vendors.length,
-      // Quests live inside the vendors (2026-11-10), so their badge and line are here.
+      // Quests live inside the vendors (2026-11-10), so their badges and line are here:
+      // green for ready to hand in, red for new.
+      ready: questCounts(opts.quests, me).ready,
       badge: questCounts(opts.quests, me).fresh,
       title: opts.quests.length
         ? questsLine(opts.quests, me)
@@ -889,6 +892,8 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       label: 'Hangar',
       icon: 'hangar',
       disabled: !opts.hangar.length,
+      // The stash's items a module's next level would take (shared turnInReady).
+      ready: turnInReady(me.profile, opts.hangar).length,
       title: hangarLine(opts.hangar, me),
       onClick: () => navigate('hangar'),
     },

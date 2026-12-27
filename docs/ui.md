@@ -182,7 +182,7 @@ One of a few views, picked on joined buttons (`Segmented`): a map's floors (stac
 A typed line of text, a username, a password or a code (`TextField`): the same border, fill and focus edge as a number field, in the input size so iOS doesn't zoom, taller on touch. It never capitalizes, corrects or spell-checks. A code to copy is monospace and selects itself on a tap. The screen gives it a width; every text input uses it, never a bare `<input>`.
 
 ### Badge
-Two kinds. Count: a small pill in the new color with dark text (`--well`), no glow. Tag: a small rectangle, uppercase 9–10px: NEW in the new color, a lock tag (LV II) in muted on a dark fill.
+Two kinds. Count: a small pill in the new color with dark text (`--well`), no glow; a count of things ready to claim (quests to hand in, items the Hangar would take) is the same pill in `--gain`, and sits before the new count where both show. Tag: a small rectangle, uppercase 9–10px: NEW in the new color, a lock tag (LV II) in muted on a dark fill.
 
 ### Modal
 A panel centered over a dark scrim: title as a section head, the body, actions in the foot with the main one on the right. Tapping the scrim or Escape cancels unless the modal confirms something destructive. A modal with topics takes a tab bar under its title (outside the scrolling body) and a fixed height, so changing tab doesn't make it jump.

@@ -1014,6 +1014,7 @@ export {
   moduleLevel,
   sameHangar,
   turnIn,
+  turnInReady,
   turnedIn,
   upgradeCost,
   upgradeModule,

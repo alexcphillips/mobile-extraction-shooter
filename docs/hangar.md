@@ -15,6 +15,7 @@ The player's base between raids: modules you upgrade with loot for stash and vau
 - **A page of module cards, not a 3D space**, like the vendors page. A static low-poly diorama you tap into (modular and industrial, in the props style) can come later.
 - **Upgrades are instant** (no build timer).
 - **Items go in as you find them** *(user's call)*: each item of the next level's cost has a Turn in button that takes as many as the stash has, up to what's still needed. What's turned in stays towards that level, and Upgrade takes the rest from the stash. So big or rare inputs needn't sit in the stash, and every find is progress through bad runs.
+- **A badge says the stash holds something to turn in** *(user's call)*: the menu's Hangar entry counts the stash's items that Turn in would take now, each item once, and each module in the Hangar's list counts its own. A level still waiting on the Power grid counts, as its items can go in already; a later level's never do. Stash tiles carry no mark for it.
 - **Only the level you're working on** *(user's call)*: its costs are the only ones shown or taken. Later levels list what they unlock, never what they cost, and their items can't be turned in early.
 - **Few modules** (the pillar "short and readable"), more only when something needs them. **No limit on levels** *(user's call)*: a module has as many as it needs, the Power grid included. A level needs the grid at its own level unless it says the power it needs (never less than the level before); the Secure locker uses that for a level per vault cell.
 

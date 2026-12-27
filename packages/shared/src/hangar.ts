@@ -80,6 +80,19 @@ export function turnIn(
 }
 
 /**
+ * The items in the stash that Turn in would take now, each once: those a module's next
+ * level still needs. For the menu's Hangar badge. A level waiting on the Power grid counts,
+ * as its items can go in already.
+ */
+export function turnInReady(profile: Profile, modules: readonly HangarModuleDef[]): string[] {
+  const ready = new Set<string>();
+  for (const m of modules)
+    for (const c of upgradeCost(profile, m) ?? [])
+      if (c.have > 0 && c.turned < c.need) ready.add(c.item);
+  return [...ready];
+}
+
+/**
  * Upgrades a module a level, taking what isn't turned in yet out of the stash (all or
  * nothing). Instant. What the level gives in stash space (the Stash module's rows, the
  * Secure locker's vault: H4) comes with it. Returns why it can't, or null.

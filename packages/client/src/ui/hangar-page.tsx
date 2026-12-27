@@ -4,13 +4,14 @@ import {
   itemDef,
   moduleLevel,
   powerNeeded,
+  turnInReady,
   upgradeCost,
   type HangarModuleDef,
   type ItemDb,
   type Profile,
 } from '@mes/shared';
 import { useState, type ReactNode } from 'react';
-import { Button, ConfirmButton, ListRow, Money, type PageBar, Page } from './kit';
+import { Button, ConfirmButton, CountBadge, ListRow, Money, type PageBar, Page } from './kit';
 import { formatMoney } from './money';
 import { ROMAN } from './kit/parts';
 
@@ -70,6 +71,7 @@ export function HangarPage({
               color={COLORS[i % COLORS.length]!}
               level={moduleLevel(profile, m.id)}
               ready={!cantUpgrade(profile, items, m)}
+              toTurnIn={turnInReady(profile, [m]).length}
               active={i === shown}
               onClick={() => setShown(i)}
             />
@@ -98,12 +100,16 @@ export function HangarPage({
   );
 }
 
-/** A module in the list down the side: its initial, name and level, and Ready when it can go up. */
+/**
+ * A module in the list down the side: its initial, name and level, Ready when it can go up,
+ * and a count of the stash's items its next level would take.
+ */
 function ModuleCard({
   module,
   color,
   level,
   ready,
+  toTurnIn,
   active,
   onClick,
 }: {
@@ -111,6 +117,7 @@ function ModuleCard({
   color: string;
   level: number;
   ready: boolean;
+  toTurnIn: number;
   active: boolean;
   onClick: () => void;
 }): ReactNode {
@@ -132,6 +139,7 @@ function ModuleCard({
           {ready && <span className="hangar-ready"> · Ready</span>}
         </span>
       </span>
+      <CountBadge n={toTurnIn} ready />
     </button>
   );
 }

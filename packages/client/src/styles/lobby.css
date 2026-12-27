@@ -274,6 +274,12 @@
   line-height: 1;
 }
 
+/* Ready to claim, in the vendors page's ready pill's colors. */
+.lobby-badge.ready {
+  background: var(--gain);
+  color: var(--accent-ink);
+}
+
 /* The body: buttons down the left, loadout and Deploy down the right. */
 .lobby-main {
   display: flex;

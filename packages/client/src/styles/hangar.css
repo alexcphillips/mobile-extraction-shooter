@@ -9,6 +9,11 @@
   opacity: 0.6;
 }
 
+.hangar .vendors-card .ui-count {
+  flex: none;
+  margin-left: auto;
+}
+
 .hangar-ready {
   color: var(--gain);
 }

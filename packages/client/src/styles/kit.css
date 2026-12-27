@@ -208,6 +208,12 @@ button.ui-card:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* Ready to claim or turn in. */
+.ui-count.ready {
+  background: var(--gain);
+  color: var(--accent-ink);
+}
+
 .ui-tag {
   display: inline-flex;
   align-items: center;

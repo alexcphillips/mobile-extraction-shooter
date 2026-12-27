@@ -208,6 +208,8 @@ export interface NavItem {
   onClick: () => void;
   /** A count in a red pill (new quests, friend requests). */
   badge?: number;
+  /** A count in a green pill, before the red one: things ready to claim or turn in (quests to hand in, items the Hangar takes). */
+  ready?: number;
   /** Shown but not ready yet: a lock and a "Soon" tag (the Hangar). */
   soon?: boolean;
   /** Shown but not open to you yet: a lock and this tag ("PMC level 3"), and it can't be opened. */
@@ -234,6 +236,11 @@ export function LobbyNav({ items }: { items: readonly NavItem[] }): ReactNode {
             <span className="lobby-soon">
               <Icon name="lock" size={11} /> {n.locked || 'Soon'}
             </span>
+          )}
+          {!!n.ready && (
+            <b className="lobby-badge ready" aria-label={`${n.ready} ready`}>
+              {n.ready}
+            </b>
           )}
           {!!n.badge && <b className="lobby-badge">{n.badge}</b>}
         </button>
