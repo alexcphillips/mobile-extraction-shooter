@@ -23,30 +23,31 @@ const room = (name, rect, things, windows = []) => ({ name, rect, kind: 'room', 
 
 /** Each building: its rooms, doors (`outside`, `door`, `open`) and wide windows; `h` its wall height. */
 export const BUILDINGS = [
-  { id: 'canteen', name: 'Dockers\' canteen', h: 3.6, note: 'food', doors: [D(340, 289, 1.6, 'z', 'outside'), D(322, 283.4, 1.4, 'z', 'outside'), D(329, 284.6, 1.6, 'z', 'open'), D(325.6, 286.6, 1.4, 'x')],
+  { id: 'canteen', name: 'Dockers\' canteen', h: 3.6, note: 'food', doors: [D(341, 287.6, 1.6, 'z', 'outside'), D(323, 289.6, 1.4, 'z', 'outside'), D(331.5, 284.4, 1.6, 'z', 'open'), D(329.4, 286.6, 1.4, 'x')],
     rooms: [
-      room('Dining room', [329, 280, 340, 292], [
-        T('serving counter', 330.8, 282.2, 331.8, 287.4), ...[281.4, 285, 288.6].map((z) => T('table', 334, z, 336.2, z + 1.4)), T('dresser', 331, 291, 334.4, 291.8, true)], [[340, 281.4, 340, 286.6]]),
-      room('Kitchen', [322, 280, 329, 286.6], [T('ranges', 323.6, 280.2, 328, 281.2), T('prep table', 324.8, 283.2, 327.2, 284.2)]),
-      room('Dry store', [322, 286.6, 329, 292], [T('shelves', 322.2, 288.4, 323, 291.6, true), T('shelves', 325, 291, 328.6, 291.8, true)]),
+      room('Dining room', [331.5, 280, 341, 289.5], [
+        T('serving counter', 333.4, 280.8, 334.3, 286.6), ...[[335.6, 281], [338.4, 281], [335.6, 284], [335.6, 287.2]].map(([x, z]) => T('table', x, z, x + 1.8, z + 1.4))], [[341, 281.4, 341, 285.4]]),
+      room('Kitchen', [323, 280, 331.5, 286.6], [T('ranges', 325, 280.2, 330, 281.1), T('prep table', 326, 283.2, 328.6, 284.2)]),
+      room('Dry store', [323, 286.6, 331.5, 292.5], [T('shelves', 325, 291.6, 330.6, 292.4, true), T('shelves', 325.4, 288.6, 328, 289.4, true)]),
     ] },
-  { id: 'pilots', name: 'Pilots\' office', h: 3.4, note: 'radios, charts', doors: [D(340, 299.2, 1.4, 'z', 'outside'), D(331.5, 306.8, 1.4, 'z', 'outside'), D(338, 303, 1.4, 'x', 'open')],
+  { id: 'pilots', name: 'Pilots\' office', h: 3.4, note: 'radios, charts', doors: [D(334.5, 299.6, 1.4, 'z', 'outside'), D(326, 305.4, 1.4, 'z', 'outside'), D(332.4, 304, 1.4, 'x', 'open')],
     rooms: [
-      room('Duty room', [331.5, 297, 340, 303], [T('duty desk', 334.4, 298.6, 335.4, 301.4), T('settle', 332, 302.2, 335, 302.8), T('tide board', 331.7, 298.4, 332, 301.4, true)], [[340, 300.4, 340, 302.4]]),
-      room('Chart and radio room', [331.5, 303, 340, 309], [T('chart table', 334.6, 305, 336.8, 306.6), T('radio desk', 334, 308, 338, 308.8), T('plan chest', 339, 304.6, 339.8, 307)]),
+      room('Duty room', [326, 298, 334.5, 304], [T('duty desk', 329, 299.6, 330, 302.4), T('settle', 326.6, 303.2, 329.6, 303.8), T('tide board', 326.2, 299.4, 326.5, 302.4, true)], [[334.5, 301.2, 334.5, 303.2]]),
+      room('Chart and radio room', [326, 304, 334.5, 310], [T('chart table', 329.2, 306, 331.6, 307.2), T('radio desk', 328, 309, 331.6, 309.8), T('plan chest', 333.1, 306.6, 334.4, 308)]),
     ] },
-  { id: 'divers', name: 'Divers\' workshop', h: 6, note: 'tools, salvage', doors: [D(337, 318, 4, 'z', 'outside'), D(328, 330, 1.6, 'x', 'outside'), D(318, 318, 1.4, 'z', 'outside'), D(325, 316, 1.6, 'z'), D(325, 327, 2, 'z', 'open')],
+  { id: 'divers', name: 'Divers\' workshop', h: 6, note: 'tools, salvage', doors: [D(338.5, 319, 4, 'z', 'outside'), D(336.8, 331, 1.6, 'x', 'outside'), D(316.5, 317.6, 1.4, 'z', 'outside'), D(325.5, 321.4, 1.6, 'z'), D(325.5, 328, 2, 'z', 'open'), D(331.6, 325, 5, 'x', 'open')],
     rooms: [
-      room('Workshop', [325, 314, 337, 330], [
-        T('decompression chamber', 329, 321.4, 334.6, 323.6, true), T('workbench', 336, 324, 336.8, 329), T('workbench', 326.6, 314.2, 332, 315)]),
-      room('Compressor room', [318, 314, 325, 321.5], [T('compressor', 320.6, 316.4, 322.8, 317.8, true), T('bottle racks', 319.4, 320.6, 323.8, 321.3, true)]),
-      room('Suit store', [318, 321.5, 325, 330], [T('suit rack', 319.6, 324.2, 323, 325, true), T('suit rack', 319.6, 327.4, 323, 328.2, true)], [[318, 323.6, 318, 326]]),
+      room('Workshop', [325.5, 315, 338.5, 325], [
+        T('salvaged propeller', 330.6, 318.6, 333.2, 320, true), T('workbench', 327.4, 315.2, 330.6, 316.2), T('workbench', 331, 315.2, 334.2, 316.2), T('salvage racks', 335.2, 324, 338, 324.8, true)]),
+      room('Chamber bay', [325.5, 325, 338.5, 331], [T('decompression chamber', 329, 328.6, 334.4, 330.7, true)]),
+      room('Compressor room', [316.5, 315, 325.5, 323], [T('compressor', 319.6, 319.4, 321, 320.1), T('compressor', 321.6, 319.4, 323, 320.1), T('bottle racks', 318, 322.2, 320.6, 322.8), T('bottle racks', 320.8, 322.2, 323.4, 322.8)]),
+      room('Suit store', [316.5, 323, 325.5, 331], [T('suit rack', 318.6, 325.4, 320.9, 326, true), T('suit rack', 321.1, 325.4, 323.4, 326, true), T('suit rack', 318.6, 328.2, 320.9, 328.8, true), T('suit rack', 321.1, 328.2, 323.4, 328.8, true)]),
     ] },
-  { id: 'chandler', name: 'Ship chandler', h: 4, note: 'rope, hardware', doors: [D(340, 348, 1.6, 'z', 'outside'), D(322, 343.6, 1.6, 'z', 'outside'), D(329, 340.4, 1.6, 'z')],
+  { id: 'chandler', name: 'Ship chandler', h: 4, note: 'rope, hardware', doors: [D(332, 350, 1.6, 'z', 'outside'), D(321, 339.4, 1.6, 'z', 'outside'), D(328.6, 342, 1.6, 'x')],
     rooms: [
-      room('Shop', [329, 337, 340, 352], [
-        T('shelves', 331.6, 339, 332.4, 344.4, true), T('shelves', 335, 341, 335.8, 346.4, true), T('counter', 331, 348.4, 335, 349.4), T('shelves', 330.6, 351.1, 336, 351.8, true)], [[340, 338.6, 340, 344]]),
-      room('Rope store', [322, 338.4, 329, 347], [T('rope pallets', 324, 345.4, 328.6, 346.7), T('rope pallets', 324.4, 341, 326.8, 342.3)]),
+      room('Shop', [321, 342, 332, 354], [
+        T('shelves', 323.4, 344, 324.2, 350, true), T('shelves', 326.8, 344.6, 327.6, 350.6, true), T('counter', 329, 346, 329.8, 349), T('shelves', 323, 353.1, 329, 353.8, true)], [[332, 344.4, 332, 348]]),
+      room('Rope store', [321, 336.6, 330, 342], [T('rope pallets', 323.4, 340.9, 326.8, 341.9), T('rope pallets', 324, 336.8, 327.4, 337.8)]),
     ] },
   { id: 'transit-shed', name: 'Transit shed', h: 7, note: 'goods for the ship', doors: [
     D(448, 314.8, 4.4, 'z', 'outside'), D(470, 325.2, 4.4, 'z', 'outside'), D(448, 341.6, 4.4, 'z', 'outside'), D(470, 348.2, 4.4, 'z', 'outside'), D(462, 332, 4, 'x', 'open'), D(454, 353, 1.4, 'z'), D(448, 354, 1.4, 'z', 'outside')],
@@ -64,16 +65,20 @@ export const BUILDINGS = [
         T('splicing bench', 464, 411.9, 467.2, 412.9), T('rope coils', 467.7, 411.8, 468.8, 412.8)]),
     ] },
 ];
-/** Out of doors, each in its owner's row: buoys up for paint behind the divers', anchors behind the chandler's,
- * a pilot cutter on her cradle, and the timber ground: two rows of stacks, each with a way through, not opposite. */
+/** Out of doors, each in its owner's yard, on one side of the lane and then the other so no line runs its length:
+ * the canteen's delivery van, the pilots' cutter on her cradle, square across the lane's line so it goes round her bow, the divers' buoys stood close for paint with the
+ * way to their door between, the chandler's crated stock behind and his anchors out front.
+ * The timber ground: two rows of stacks, each with a way through, not opposite. */
 export const PIECES = [
-  ...[312, 316.5, 321, 325.5, 330].map((z) => T('buoy', 310, z, 312.4, z + 2.4, true)),
-  ...[338, 342.2, 346.4].map((z) => T('anchor', 312, z, 315.5, z + 3.5)),
-  T('cutter', 312, 293, 315.4, 303, true),
+  T('van', 312, 281.4, 314.2, 287.6, true),
+  T('cutter', 302.6, 296, 312.6, 299.4, true),
+  ...[[309.4, 308.4], [311.6, 308.4], [321, 311.6], [323.2, 311.6], [325.4, 311.6]].flatMap(([z, x0]) => [x0, x0 + 2.2].map((x) => T('buoy', x, z, x + 2.1, z + 2.1, true))),
+  T('crated stock', 316.4, 342.4, 319, 349.4, true),
+  ...[332.2, 336].map((x) => T('anchor', x, 337, x + 3.5, 340.5)),
   ...[[480, 4], [490, 9]].flatMap(([x, gap]) => Array.from({ length: 13 }, (_, i) => i).filter((i) => i !== gap).map((i) => T('timber', x, 312 + i * 5.4, x + 2.4, 312 + i * 5.4 + 4.8, true))),
 ];
-/** The back lane, for walking and for the cart: from the cross road to the west quay. */
-export const LANE = [[318, 243], [312, 262], [306.5, 284], [306.5, 336], [310, 352], [318, 364]];
+/** The back lane, for walking and for the cart: from the cross road to the west quay, round each yard. */
+export const LANE = [[318, 243], [312, 262], [308, 276], [308.6, 287], [316.6, 293], [316.6, 302], [304.6, 309], [304.6, 328], [308, 336], [312.6, 343], [312.6, 351], [318, 364]];
 
 /** The woods this plan added, by their zone in the site plan's forest (scripts/harbor-plans/c.mjs). */
 export const NEW_WOODS = ['slope-pines', 'tunnel-birch', 'east-stand', 'quay-birch'];
@@ -128,8 +133,8 @@ function close(list, V, k, ox, oy) {
 }
 /** Where a room's name goes when its middle is taken. */
 const LABEL = {
-  'Dining room': [335.2, 283.6], Kitchen: [325.5, 282.3], 'Dry store': [326, 289], 'Duty room': [337.4, 301.2], 'Chart and radio room': [335.4, 304.1], Workshop: [331, 318.4], 'Compressor room': [321.6, 319.3],
-  'Suit store': [321.6, 326.2], Shop: [333.8, 346.8], 'Rope store': [325.6, 344], 'Timber hall': [459, 314.6], 'Paper hall': [460, 342], 'Tally office': [451, 353.4], Mess: [459.2, 406.6], 'Gear store': [466, 406.9],
+  'Dining room': [338.2, 287.8], Kitchen: [327.2, 282.2], 'Dry store': [327.4, 290.6], 'Duty room': [332, 299.8], 'Chart and radio room': [330.2, 305.1], Workshop: [331.6, 322], 'Chamber bay': [331.8, 327], 'Compressor room': [321, 317],
+  'Suit store': [321, 327.2], Shop: [325.6, 352.2], 'Rope store': [325.4, 339.2], 'Timber hall': [459, 314.6], 'Paper hall': [460, 342], 'Tally office': [451, 353.4], Mess: [457.6, 406.4], 'Gear store': [466, 406.6],
 };
 /** The whole map, with what is new in color. */
 function whole(ox, oy, k) {
