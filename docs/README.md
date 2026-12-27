@@ -83,6 +83,7 @@ Each feature doc gets written in its own session: read the code for that feature
   - ☑ [maps/port-lessons](features/maps/port-lessons.md): what Port taught, good and bad, as rules for the maps after it
   - ◐ [maps/harbor](features/maps/harbor.md): the next port map, a dock basin with a few places each worth the trip (draft)
   - ◐ [maps/calder](features/maps/calder.md): the five-party city map, an abandoned evacuation point in a business district (planned, not built)
+  - ◐ [maps/serova-lab](features/maps/serova-lab.md): the third map, an enclosed biotech lab on three levels where medical loot comes from (planned, not built)
 
 ## Other docs (older format, to be trimmed)
 
