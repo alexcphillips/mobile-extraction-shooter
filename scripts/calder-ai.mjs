@@ -12,6 +12,8 @@ const F = 0.15;
 const U = 3.75;
 const U3 = 7.35;
 const V = -3.85;
+/** The hunting store's upstairs. */
+const HU = 4.35;
 /** The museum's upper floors. */
 const MU2 = 4.45;
 const MU3 = 8.75;
@@ -121,6 +123,26 @@ export const SECTORS = [
       [122, F, 216],
       [122, U, 244],
       [114, U, 222],
+    ],
+  },
+  {
+    // both floors: the sales floor, the stockroom, then up to the gunsmith, the office and
+    // the mezzanine
+    id: 'hunting',
+    area: 'south',
+    chance: 0.7,
+    spawns: [
+      [36, F, 289],
+      [32.5, HU, 303],
+    ],
+    stops: [
+      [36, F, 289],
+      [29.5, F, 283],
+      [28, F, 310],
+      [45.5, F, 312.3],
+      [32.5, HU, 303],
+      [40, HU, 302.5],
+      [26.5, HU, 296.5],
     ],
   },
   {

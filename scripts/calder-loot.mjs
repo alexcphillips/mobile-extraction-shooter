@@ -44,7 +44,7 @@ const PIECES = [
   ['hotel', 'post-arms', 'weapon-crate', 'hotel-command-ops-table-1', 189.8, 95.35, 90],
   // Offices
   // the hunting store manager's computer (the user's note)
-  ['hunting', 'pc', 'office-computer', 'hunting-f49-metal-desk', 43.95, 304.0, 0, DESK],
+  ['hunting', 'pc', 'office-computer', 'hunting-office-metal-desk-1', 39.85, 305.6, 180, DESK],
   // the guards' desk, two of Voltex's sales desks, the mail room's desk
   ['office', 'pc-1', 'office-computer', 'office-security-metal-desk-1', 178.55, 219.28, 180, DESK],
   ['office', 'pc-2', 'office-computer', 'office-sales-metal-desk-1', 159.25, 198.37, 180, DESK],
@@ -749,10 +749,10 @@ export function calderLoot(nodes, lib, prefabs) {
   // counters, camping kit and the odd rig on the shelves and racks, the gunsmith's parts.
   L.spots(
     [
-      'hunting-f4-pawn-case',
-      'hunting-f5-pawn-case',
-      'hunting-f6-pawn-case',
-      'hunting-f7-pawn-case',
+      'hunting-sales-pawn-case-1',
+      'hunting-sales-pawn-case-2',
+      'hunting-sales-pawn-case-3',
+      'hunting-sales-pawn-case-4',
     ],
     blend('gun-counter'),
     // the store's draw: every case holds something, mostly rounds, a scope in some
@@ -761,51 +761,51 @@ export function calderLoot(nodes, lib, prefabs) {
   );
   L.spots(
     [
-      'hunting-f11-outdoor-shelf-low',
-      'hunting-f12-outdoor-shelf-low',
-      'hunting-f13-outdoor-shelf-low',
-      'hunting-f23-retail-wall-shelf',
-      'hunting-f24-retail-wall-shelf',
-      'hunting-f42-retail-wall-shelf',
-      'hunting-f41-boot-wall',
+      'hunting-sales-outdoor-shelf-low-1',
+      'hunting-sales-outdoor-shelf-low-2',
+      'hunting-sales-outdoor-shelf-low-3',
+      'hunting-sales-retail-wall-shelf-1',
+      'hunting-sales-retail-wall-shelf-2',
+      'hunting-mezzanine-retail-wall-shelf-1',
+      'hunting-mezzanine-boot-wall-1',
     ],
     blend('outdoor-shelf'),
     { chance: 0.5, under: 1.3 },
   );
   // its boards are full of stock: what's for the taking stands in front of it
   // (out far enough that a rig or a pack lying flat clears it: loot-spots-clear.test.mjs)
-  L.lean('hunting-f14-store-shelf', 'hunting-f14-store-shelf-loot', blend('outdoor-shelf'), {
+  L.lean('hunting-sales-store-shelf-1', 'hunting-sales-store-shelf-1-loot', blend('outdoor-shelf'), {
     chance: 0.5,
     gap: 0.4,
   });
-  L.spots(['hunting-f15-camp-display'], blend('outdoor-shelf'), { chance: 0.5 });
+  L.spots(['hunting-sales-camp-display-1'], blend('outdoor-shelf'), { chance: 0.5 });
   // the emptied gun racks: now and then a gun the army missed, cheap ones likeliest
   // (hunting-guns: civilian guns, odds falling with value), out in the aisle behind the
   // counter so a rifle lying flat clears the wall (loot-spots-clear.test.mjs)
-  for (const r of ['hunting-f8-gun-rack-empty', 'hunting-f9-gun-rack-empty'])
+  for (const r of ['hunting-gun-rack-empty-1', 'hunting-gun-rack-empty-2'])
     L.lean(r, `${r}-gun`, 'hunting-guns', { chance: 0.3, gap: 0.8 });
   // the decoys' stand is all ducks: nothing to set loot among
   // the clothing racks: a vest or a rig among the jackets
   for (const r of [
-    'hunting-f20-round-rack',
-    'hunting-f21-round-rack',
-    'hunting-f37-round-rack',
-    'hunting-f38-round-rack',
+    'hunting-sales-round-rack-1',
+    'hunting-sales-round-rack-2',
+    'hunting-mezzanine-round-rack-1',
+    'hunting-mezzanine-round-rack-2',
   ])
     // the mezzanine's a little likelier: the user found it bare
-    L.lean(r, `${r}-rig`, 'rigs', { chance: /f3[78]/.test(r) ? 0.6 : 0.45 });
+    L.lean(r, `${r}-rig`, 'rigs', { chance: /mezzanine/.test(r) ? 0.6 : 0.45 });
   // the mezzanine's wall shelf stocks both ends
-  L.spot('hunting-f42-retail-wall-shelf', 'hunting-f42-shelf-end', blend('outdoor-shelf'), {
+  L.spot('hunting-mezzanine-retail-wall-shelf-1', 'hunting-mezzanine-shelf-end', blend('outdoor-shelf'), {
     at: [1, 0],
     chance: 0.5,
     under: 1.3,
   });
   L.spots(
     [
-      'hunting-f28-bond-shelf',
-      'hunting-f29-bond-shelf',
-      'hunting-f30-bond-shelf',
-      'hunting-f57-bond-shelf',
+      'hunting-stock-bond-shelf-1',
+      'hunting-stock-bond-shelf-2',
+      'hunting-stock-bond-shelf-3',
+      'hunting-stock-bond-shelf-4',
     ],
     blend('outdoor-shelf'),
     {
@@ -813,37 +813,34 @@ export function calderLoot(nodes, lib, prefabs) {
       under: 1.3,
     },
   );
-  L.spotLoot('hunting-f1-till-counter', blend('shop-counter'));
-  L.spotLoot('hunting-f34-issue-counter', blend('returns-counter'));
-  L.spots(['hunting-f36-workbench'], blend('repair-bench'), { chance: 0.5, under: 1.3 });
+  L.spotLoot('hunting-sales-till-counter-1', blend('shop-counter'));
+  L.spotLoot('hunting-service-issue-counter-1', blend('returns-counter'));
+  L.spots(['hunting-service-workbench-1'], blend('repair-bench'), { chance: 0.5, under: 1.3 });
   // the gunsmith's bench: scopes being fitted, parts in the drawers
-  L.spots(['hunting-f45-workbench'], blend('gunsmith-bench'), {
+  L.spots(['hunting-gunsmith-workbench-1'], blend('gunsmith-bench'), {
     chance: 0.8,
     under: 1.3,
   });
-  L.spots(['hunting-f46-repair-bench'], blend('gunsmith-bench'), { chance: 0.8, under: 1.3 });
-  L.lean('hunting-f48-hardware-shelf', 'hunting-f48-hardware-shelf-loot', 'attachments', {
+  L.spots(['hunting-gunsmith-repair-bench-1'], blend('gunsmith-bench'), { chance: 0.8, under: 1.3 });
+  L.lean('hunting-gunsmith-hardware-shelf-1', 'hunting-gunsmith-hardware-shelf-1-loot', 'attachments', {
     chance: 0.8,
     gap: 0.3,
   });
-  L.fill('hunting-f47-tool-chest', blend('tool-chest'));
-  L.fill('hunting-f51-filing-cabinet', blend('records-cabinet'));
-  // the stockroom's cabinets: the counter's stock (scopes, boxed rounds) in one, outdoor stock in the other
+  L.fill('hunting-gunsmith-tool-chest-1', blend('tool-chest'));
+  L.fill('hunting-office-filing-cabinet-1', blend('records-cabinet'));
+  // the scopes are kept upstairs where the gunsmith fits them, so the draw is up a stair;
+  // the stockroom's cabinet holds the outdoor stock
   // the counter's stock: boxed rounds and the odd scope (the southwest spawn's own
   // place holds as much as the southeast's museum: calder.md → Edge band and spawns)
-  L.fill('hunting-f55-metal-cabinet', blend('scope-stock'));
+  L.fill('hunting-gunsmith-metal-cabinet-1', blend('scope-stock'));
   // and the outdoor stock: vests and packs, camping kit
-  L.fill('hunting-f56-metal-cabinet', blend('outdoor-stock'));
+  L.fill('hunting-stock-metal-cabinet-1', blend('outdoor-stock'));
   // the manager's office: the desks, the store's safe
-  L.spots(['hunting-f58-monitor-desk'], blend('office-desk'), { chance: 0.4 });
+  L.spots(['hunting-office-monitor-desk-1'], blend('office-desk'), { chance: 0.4 });
   // the manager's desk: the computer, and what's on the desk's other end (no safe: the
   // user's note, one too many on the map)
-  onDesk('hunting-f49-metal-desk', blend('office-desk'), 0.4);
+  onDesk('hunting-office-metal-desk-1', blend('office-desk'), 0.4);
   L.fill('hunting-loot-pc', pc);
-  // the break room: someone's things on the table, food on the counter
-  L.spots(['hunting-f52-wooden-table'], blend('personal-bag'), { chance: 0.5 });
-  L.spots(['hunting-f63-kitchen-run'], 'groceries', { chance: 0.4, under: 1.3 });
-  L.fill('hunting-f53-fridge-v2', mix({ groceries: 1 }, { empty: 0.35 }));
 
   // ---- City museum (CA-10, cut down in CA-15): its worth spread over three floors (the
   // user's call: no one hot room). Paintings lean against the title wall, the store's racks
@@ -920,7 +917,7 @@ export function calderLoot(nodes, lib, prefabs) {
       'liquor-stock-crate-pallet-1',
       'grocery-sales-crate-pallet-1',
       'phone-repair-workshop-stock-cartons-3',
-      'hunting-f31-stock-crate',
+      'hunting-stock-stock-crate-1',
     ],
     blend('stock-room'),
     { chance: 0.5 },

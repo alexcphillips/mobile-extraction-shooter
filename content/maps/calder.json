@@ -2317,6 +2317,42 @@
             },
             {
               "type": "patrol",
+              "id": "pt-hunting",
+              "points": [
+                { "pos": [36, 0.15, 289], "wait": 4, "radius": 1.5 },
+                { "pos": [29.5, 0.15, 283], "wait": 4, "radius": 1.5 },
+                { "pos": [28, 0.15, 310], "wait": 4, "radius": 1.5 },
+                { "pos": [45.5, 0.15, 312.3], "wait": 4, "radius": 1.5 },
+                { "pos": [32.5, 4.35, 303], "wait": 4, "radius": 1.5 },
+                { "pos": [40, 4.35, 302.5], "wait": 4, "radius": 1.5 },
+                { "pos": [26.5, 4.35, 296.5], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-hunting-1",
+              "pos": [36, 0.15, 289],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-hunting",
+              "oneOf": "calder-hunting",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-hunting-2",
+              "pos": [32.5, 4.35, 303],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-hunting",
+              "oneOf": "calder-hunting",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "patrol",
               "id": "pt-museum",
               "points": [
                 { "pos": [301, 0.15, 232], "wait": 4, "radius": 1.5 },
@@ -2654,6 +2690,22 @@
               "type": "poi",
               "id": "poi-garage-2",
               "pos": [122, 3.75, 244],
+              "kind": "loot",
+              "radius": 10,
+              "area": "south"
+            },
+            {
+              "type": "poi",
+              "id": "poi-hunting-1",
+              "pos": [36, 0.15, 289],
+              "kind": "loot",
+              "radius": 10,
+              "area": "south"
+            },
+            {
+              "type": "poi",
+              "id": "poi-hunting-2",
+              "pos": [32.5, 4.35, 303],
               "kind": "loot",
               "radius": 10,
               "area": "south"
@@ -52676,36 +52728,42 @@
                   "pos": [43, 0.15, 309],
                   "size": [9.8, 3.9, 0.2],
                   "color": "#d9d2c2",
-                  "openings": [{ "along": 2.5, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": [{ "along": 3.6, "width": 1.8, "bottom": 0, "top": 2.4 }]
                 },
                 {
                   "id": "hunting-wall-3",
                   "type": "wall",
-                  "pos": [35.5, 0.15, 317],
-                  "size": [25.2, 3.9, 0.2],
+                  "pos": [30.5, 0.15, 317],
+                  "size": [15.2, 3.9, 0.2],
                   "color": "#6b4f36",
-                  "openings": [
-                    { "along": 8.5, "width": 1.2, "bottom": 1.9, "top": 2.5, "glass": "#c2cdc8" }
-                  ]
+                  "openings": []
                 },
                 {
                   "id": "hunting-wall-4",
                   "type": "wall",
-                  "pos": [35.5, 4.35, 317],
-                  "size": [25.2, 3.4, 0.2],
+                  "pos": [43.1, 0.15, 313.5],
+                  "size": [10, 3.9, 0.2],
                   "color": "#6b4f36",
                   "openings": []
                 },
                 {
                   "id": "hunting-wall-5",
                   "type": "wall",
-                  "pos": [42, 4.35, 308],
-                  "size": [11.8, 3.4, 0.2],
-                  "color": "#d9d2c2",
-                  "openings": [{ "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "pos": [36.6, 4.35, 306],
+                  "size": [15, 3.4, 0.2],
+                  "color": "#6b4f36",
+                  "openings": [{ "along": -3.5, "width": 1.2, "bottom": 0, "top": 2.4 }]
                 },
                 {
                   "id": "hunting-wall-6",
+                  "type": "wall",
+                  "pos": [32.5, 4.35, 317],
+                  "size": [7.2, 3.4, 0.2],
+                  "color": "#6b4f36",
+                  "openings": []
+                },
+                {
+                  "id": "hunting-wall-7",
                   "type": "wall",
                   "pos": [35.5, 0.15, 276],
                   "size": [25.2, 7.6, 0.2],
@@ -52717,7 +52775,7 @@
                   ]
                 },
                 {
-                  "id": "hunting-wall-7",
+                  "id": "hunting-wall-8",
                   "type": "wall",
                   "pos": [35.5, 0.15, 300],
                   "size": [24.8, 7.6, 0.2],
@@ -52725,12 +52783,12 @@
                   "openings": [
                     { "along": -8.5, "width": 2, "bottom": 0, "top": 2.4 },
                     { "along": 9.5, "width": 1.2, "bottom": 0, "top": 2.2 },
-                    { "along": -4.5, "width": 1.2, "bottom": 4.2, "top": 6.4 },
+                    { "along": -4.8, "width": 1.2, "bottom": 4.2, "top": 6.4 },
                     { "along": 5, "width": 1.2, "bottom": 4.2, "top": 6.4 }
                   ]
                 },
                 {
-                  "id": "hunting-wall-8",
+                  "id": "hunting-wall-9",
                   "type": "wall",
                   "pos": [23, 0.15, 308.45],
                   "yaw": 90,
@@ -52739,19 +52797,16 @@
                   "openings": [{ "along": -2.55, "width": 3, "bottom": 0, "top": 3 }]
                 },
                 {
-                  "id": "hunting-wall-9",
+                  "id": "hunting-wall-10",
                   "type": "wall",
-                  "pos": [48, 0.15, 308.45],
+                  "pos": [48, 0.15, 306.7],
                   "yaw": 90,
-                  "size": [16.9, 3.9, 0.2],
+                  "size": [13.4, 3.9, 0.2],
                   "color": "#6b4f36",
-                  "openings": [
-                    { "along": 1.95, "width": 1.2, "bottom": 0, "top": 2.2 },
-                    { "along": -6.55, "width": 1.2, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
-                  ]
+                  "openings": [{ "along": 0.2, "width": 1.2, "bottom": 0, "top": 2.2 }]
                 },
                 {
-                  "id": "hunting-wall-10",
+                  "id": "hunting-wall-11",
                   "type": "wall",
                   "pos": [43, 0.15, 306.5],
                   "yaw": 90,
@@ -52760,48 +52815,43 @@
                   "openings": []
                 },
                 {
-                  "id": "hunting-wall-11",
+                  "id": "hunting-wall-12",
                   "type": "wall",
                   "pos": [38, 0.15, 310.5],
                   "yaw": 90,
                   "size": [12.8, 3.9, 0.2],
-                  "color": "#d9d2c2",
-                  "openings": [{ "along": -5.4, "width": 1, "bottom": 0, "top": 2.2 }]
-                },
-                {
-                  "id": "hunting-wall-12",
-                  "type": "wall",
-                  "pos": [23, 4.35, 308.45],
-                  "yaw": 90,
-                  "size": [16.9, 3.4, 0.2],
                   "color": "#6b4f36",
-                  "openings": [
-                    { "along": 4.95, "width": 1.6, "bottom": 1, "top": 2.3, "glass": "#c2cdc8" }
-                  ]
+                  "openings": [{ "along": -2.1, "width": 1, "bottom": 0, "top": 2.2 }]
                 },
                 {
                   "id": "hunting-wall-13",
                   "type": "wall",
-                  "pos": [36, 4.35, 308.5],
+                  "pos": [29, 4.35, 308.5],
                   "yaw": 90,
                   "size": [16.8, 3.4, 0.2],
-                  "color": "#d9d2c2",
-                  "openings": [{ "along": -7.5, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "color": "#6b4f36",
+                  "openings": []
                 },
                 {
                   "id": "hunting-wall-14",
                   "type": "wall",
-                  "pos": [48, 4.35, 308.45],
+                  "pos": [36, 4.35, 308.5],
                   "yaw": 90,
-                  "size": [16.9, 3.4, 0.2],
+                  "size": [16.8, 3.4, 0.2],
                   "color": "#6b4f36",
-                  "openings": [
-                    { "along": 4.95, "width": 1.6, "bottom": 1, "top": 2.3, "glass": "#c2cdc8" },
-                    { "along": -3.05, "width": 1.6, "bottom": 1, "top": 2.3, "glass": "#c2cdc8" }
-                  ]
+                  "openings": [{ "along": 6.9, "width": 1.2, "bottom": 0, "top": 2.2 }]
                 },
                 {
                   "id": "hunting-wall-15",
+                  "type": "wall",
+                  "pos": [44, 4.35, 303],
+                  "yaw": 90,
+                  "size": [5.8, 3.4, 0.2],
+                  "color": "#6b4f36",
+                  "openings": []
+                },
+                {
+                  "id": "hunting-wall-16",
                   "type": "wall",
                   "pos": [23, 0.15, 288.05],
                   "yaw": 90,
@@ -52813,7 +52863,7 @@
                   ]
                 },
                 {
-                  "id": "hunting-wall-16",
+                  "id": "hunting-wall-17",
                   "type": "wall",
                   "pos": [48, 0.15, 288.05],
                   "yaw": 90,
@@ -52825,7 +52875,7 @@
                   ]
                 },
                 {
-                  "id": "hunting-wall-17",
+                  "id": "hunting-wall-18",
                   "type": "door",
                   "pos": [48, 0.15, 306.5],
                   "yaw": 90,
@@ -52833,30 +52883,23 @@
                   "color": "#2f4a38"
                 },
                 {
-                  "id": "hunting-wall-18",
+                  "id": "hunting-wall-19",
                   "type": "door",
                   "pos": [45, 0.15, 300],
                   "size": [1.16, 2.18],
                   "color": "#2f4a38"
                 },
                 {
-                  "id": "hunting-wall-19",
+                  "id": "hunting-wall-20",
                   "type": "door",
                   "pos": [40.5, 0.15, 304],
                   "size": [0.86, 2.18],
                   "color": "#2f4a38"
                 },
                 {
-                  "id": "hunting-wall-20",
-                  "type": "door",
-                  "pos": [45.5, 0.15, 309],
-                  "size": [1.16, 2.18],
-                  "color": "#2f4a38"
-                },
-                {
                   "id": "hunting-wall-21",
                   "type": "door",
-                  "pos": [38, 0.15, 315.9],
+                  "pos": [38, 0.15, 312.6],
                   "yaw": 90,
                   "size": [0.96, 2.18],
                   "color": "#2f4a38"
@@ -52864,7 +52907,7 @@
                 {
                   "id": "hunting-wall-22",
                   "type": "door",
-                  "pos": [31, 4.35, 300],
+                  "pos": [30.7, 4.35, 300],
                   "size": [1.16, 2.18],
                   "color": "#2f4a38"
                 },
@@ -52878,25 +52921,54 @@
                 {
                   "id": "hunting-wall-24",
                   "type": "door",
-                  "pos": [42, 4.35, 308],
-                  "size": [1.16, 2.18],
-                  "color": "#2f4a38"
-                },
-                {
-                  "id": "hunting-wall-25",
-                  "type": "door",
-                  "pos": [36, 4.35, 316],
+                  "pos": [36, 4.35, 301.6],
                   "yaw": 90,
                   "size": [1.16, 2.18],
                   "color": "#2f4a38"
                 },
                 {
                   "type": "box",
-                  "pos": [26.45, 0.18, 303.885],
-                  "size": [6.7, 0.818, 0.03],
+                  "pos": [43.1, 0.15, 315.35],
+                  "size": [10, 3.9, 3.5],
+                  "color": "#6b4f36",
+                  "id": "hunting-sealed-1-1"
+                },
+                {
+                  "type": "box",
+                  "pos": [25.9, 4.35, 308.6],
+                  "size": [6, 3.4, 17],
+                  "color": "#6b4f36",
+                  "id": "hunting-sealed-2-1"
+                },
+                {
+                  "type": "box",
+                  "pos": [42.1, 4.35, 311.6],
+                  "size": [12, 3.4, 11],
+                  "color": "#6b4f36",
+                  "id": "hunting-sealed-2-2"
+                },
+                {
+                  "type": "box",
+                  "pos": [46.1, 4.35, 303],
+                  "size": [4, 3.4, 5.8],
+                  "color": "#6b4f36",
+                  "id": "hunting-sealed-2-3"
+                },
+                {
+                  "type": "box",
+                  "pos": [26.05, 0.18, 303.885],
+                  "size": [5.9, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-1"
+                },
+                {
+                  "type": "box",
+                  "pos": [29.4, 0.18, 303.885],
+                  "size": [0.8, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-2"
                 },
                 {
                   "type": "box",
@@ -52904,7 +52976,7 @@
                   "size": [3.8, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-2"
+                  "id": "hunting-trim-3"
                 },
                 {
                   "type": "box",
@@ -52912,7 +52984,7 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-3"
+                  "id": "hunting-trim-4"
                 },
                 {
                   "type": "box",
@@ -52920,7 +52992,7 @@
                   "size": [2.05, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-4"
+                  "id": "hunting-trim-5"
                 },
                 {
                   "type": "box",
@@ -52928,15 +53000,23 @@
                   "size": [2.05, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-5"
+                  "id": "hunting-trim-6"
                 },
                 {
                   "type": "box",
-                  "pos": [26.45, 0.18, 304.115],
-                  "size": [6.7, 0.82, 0.03],
+                  "pos": [26.05, 0.18, 304.115],
+                  "size": [5.9, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-6"
+                  "id": "hunting-trim-7"
+                },
+                {
+                  "type": "box",
+                  "pos": [29.4, 0.18, 304.115],
+                  "size": [0.8, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-8"
                 },
                 {
                   "type": "box",
@@ -52944,7 +53024,7 @@
                   "size": [3.8, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-7"
+                  "id": "hunting-trim-9"
                 },
                 {
                   "type": "box",
@@ -52952,7 +53032,7 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-8"
+                  "id": "hunting-trim-10"
                 },
                 {
                   "type": "box",
@@ -52960,7 +53040,7 @@
                   "size": [2.05, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-9"
+                  "id": "hunting-trim-11"
                 },
                 {
                   "type": "box",
@@ -52968,7 +53048,7 @@
                   "size": [2.05, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-10"
+                  "id": "hunting-trim-12"
                 },
                 {
                   "type": "box",
@@ -52976,23 +53056,31 @@
                   "size": [4.9, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-11"
-                },
-                {
-                  "type": "box",
-                  "pos": [43.95, 0.18, 308.885],
-                  "size": [1.9, 0.82, 0.03],
-                  "color": "#4a3a2c",
-                  "collide": false,
-                  "id": "hunting-trim-12"
-                },
-                {
-                  "type": "box",
-                  "pos": [47, 0.18, 308.885],
-                  "size": [1.8, 0.82, 0.03],
-                  "color": "#4a3a2c",
-                  "collide": false,
                   "id": "hunting-trim-13"
+                },
+                {
+                  "type": "box",
+                  "pos": [43.5, 0.18, 308.885],
+                  "size": [1, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-14"
+                },
+                {
+                  "type": "box",
+                  "pos": [44.85, 0.18, 308.885],
+                  "size": [1.7, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-15"
+                },
+                {
+                  "type": "box",
+                  "pos": [47.7, 0.18, 308.885],
+                  "size": [0.4, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-16"
                 },
                 {
                   "type": "box",
@@ -53000,31 +53088,47 @@
                   "size": [4.9, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-14"
-                },
-                {
-                  "type": "box",
-                  "pos": [43.95, 0.18, 309.115],
-                  "size": [1.9, 0.82, 0.03],
-                  "color": "#4a3a2c",
-                  "collide": false,
-                  "id": "hunting-trim-15"
-                },
-                {
-                  "type": "box",
-                  "pos": [47, 0.18, 309.115],
-                  "size": [1.8, 0.82, 0.03],
-                  "color": "#4a3a2c",
-                  "collide": false,
-                  "id": "hunting-trim-16"
-                },
-                {
-                  "type": "box",
-                  "pos": [29.5, 0.18, 316.885],
-                  "size": [13, 0.82, 0.03],
-                  "color": "#4a3a2c",
-                  "collide": false,
                   "id": "hunting-trim-17"
+                },
+                {
+                  "type": "box",
+                  "pos": [43.5, 0.18, 309.115],
+                  "size": [1, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-18"
+                },
+                {
+                  "type": "box",
+                  "pos": [44.85, 0.18, 309.115],
+                  "size": [1.7, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-19"
+                },
+                {
+                  "type": "box",
+                  "pos": [47.7, 0.18, 309.115],
+                  "size": [0.4, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-20"
+                },
+                {
+                  "type": "box",
+                  "pos": [26, 0.18, 316.885],
+                  "size": [6, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-21"
+                },
+                {
+                  "type": "box",
+                  "pos": [32.5, 0.18, 316.885],
+                  "size": [7, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-22"
                 },
                 {
                   "type": "box",
@@ -53032,31 +53136,23 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-18"
+                  "id": "hunting-trim-23"
                 },
                 {
                   "type": "box",
-                  "pos": [40.5, 0.18, 316.885],
-                  "size": [5, 0.82, 0.03],
-                  "color": "#4a3a2c",
-                  "collide": false,
-                  "id": "hunting-trim-19"
-                },
-                {
-                  "type": "box",
-                  "pos": [45.5, 0.18, 316.885],
-                  "size": [5, 0.82, 0.03],
-                  "color": "#4a3a2c",
-                  "collide": false,
-                  "id": "hunting-trim-20"
-                },
-                {
-                  "type": "box",
-                  "pos": [29.5, 0.15, 317.14],
-                  "size": [13, 0.698, 0.08],
+                  "pos": [26, 0.15, 317.14],
+                  "size": [6, 0.698, 0.08],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-21"
+                  "id": "hunting-trim-24"
+                },
+                {
+                  "type": "box",
+                  "pos": [32.5, 0.15, 317.14],
+                  "size": [7, 0.698, 0.08],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-trim-25"
                 },
                 {
                   "type": "box",
@@ -53064,135 +53160,119 @@
                   "size": [2, 0.698, 0.08],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-22"
-                },
-                {
-                  "type": "box",
-                  "pos": [40.5, 0.15, 317.14],
-                  "size": [5, 0.698, 0.08],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-23"
-                },
-                {
-                  "type": "box",
-                  "pos": [45.5, 0.15, 317.14],
-                  "size": [5, 0.698, 0.08],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-24"
-                },
-                {
-                  "type": "box",
-                  "pos": [44, 1.87, 317.15],
-                  "size": [1.6, 0.18, 0.1],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-25"
-                },
-                {
-                  "type": "box",
-                  "pos": [44, 2.65, 317.15],
-                  "size": [1.6, 0.22, 0.1],
-                  "color": "#2f4a38",
-                  "collide": false,
                   "id": "hunting-trim-26"
                 },
                 {
                   "type": "box",
-                  "pos": [29.5, 4.38, 316.885],
-                  "size": [13, 0.82, 0.03],
+                  "pos": [40.55, 0.18, 313.385],
+                  "size": [4.9, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-27"
                 },
                 {
                   "type": "box",
-                  "pos": [37, 4.38, 316.885],
-                  "size": [2, 0.82, 0.03],
+                  "pos": [43.5, 0.18, 313.385],
+                  "size": [1, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-28"
                 },
                 {
                   "type": "box",
-                  "pos": [40.5, 4.38, 316.885],
-                  "size": [5, 0.82, 0.03],
+                  "pos": [46, 0.18, 313.385],
+                  "size": [4, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-29"
                 },
                 {
                   "type": "box",
-                  "pos": [45.5, 4.38, 316.885],
-                  "size": [5, 0.82, 0.03],
-                  "color": "#4a3a2c",
+                  "pos": [40.55, 0.15, 313.64],
+                  "size": [4.9, 0.7, 0.08],
+                  "color": "#2f4a38",
                   "collide": false,
                   "id": "hunting-trim-30"
                 },
                 {
                   "type": "box",
-                  "pos": [37.05, 4.38, 307.885],
-                  "size": [1.9, 0.82, 0.03],
-                  "color": "#4a3a2c",
+                  "pos": [43.5, 0.15, 313.64],
+                  "size": [1, 0.7, 0.08],
+                  "color": "#2f4a38",
                   "collide": false,
                   "id": "hunting-trim-31"
                 },
                 {
                   "type": "box",
-                  "pos": [39.7, 4.38, 307.885],
-                  "size": [3.4, 0.82, 0.03],
-                  "color": "#4a3a2c",
+                  "pos": [46, 0.15, 313.64],
+                  "size": [4, 0.7, 0.08],
+                  "color": "#2f4a38",
                   "collide": false,
                   "id": "hunting-trim-32"
                 },
                 {
                   "type": "box",
-                  "pos": [42.8, 4.38, 307.885],
-                  "size": [0.4, 0.82, 0.03],
+                  "pos": [30.8, 4.38, 305.885],
+                  "size": [3.4, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-33"
                 },
                 {
                   "type": "box",
-                  "pos": [45.45, 4.38, 307.885],
-                  "size": [4.9, 0.82, 0.03],
+                  "pos": [34.85, 4.38, 305.885],
+                  "size": [2.3, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-34"
                 },
                 {
                   "type": "box",
-                  "pos": [37.05, 4.38, 308.115],
-                  "size": [1.9, 0.82, 0.03],
+                  "pos": [37, 4.38, 305.885],
+                  "size": [2, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-35"
                 },
                 {
                   "type": "box",
-                  "pos": [39.7, 4.38, 308.115],
-                  "size": [3.4, 0.82, 0.03],
+                  "pos": [40.5, 4.38, 305.885],
+                  "size": [5, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-36"
                 },
                 {
                   "type": "box",
-                  "pos": [42.8, 4.38, 308.115],
-                  "size": [0.4, 0.82, 0.03],
+                  "pos": [43.5, 4.38, 305.885],
+                  "size": [1, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-37"
                 },
                 {
                   "type": "box",
-                  "pos": [45.45, 4.38, 308.115],
-                  "size": [4.9, 0.82, 0.03],
+                  "pos": [30.8, 4.38, 306.115],
+                  "size": [3.4, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-38"
+                },
+                {
+                  "type": "box",
+                  "pos": [34.85, 4.38, 306.115],
+                  "size": [2.3, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-39"
+                },
+                {
+                  "type": "box",
+                  "pos": [32.5, 4.38, 316.885],
+                  "size": [7, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-40"
                 },
                 {
                   "type": "box",
@@ -53200,7 +53280,7 @@
                   "size": [1.4, 0.7, 0.08],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-39"
+                  "id": "hunting-trim-41"
                 },
                 {
                   "type": "box",
@@ -53208,7 +53288,7 @@
                   "size": [1.5, 0.7, 0.08],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-40"
+                  "id": "hunting-trim-42"
                 },
                 {
                   "type": "box",
@@ -53216,7 +53296,7 @@
                   "size": [1.5, 0.7, 0.08],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-41"
+                  "id": "hunting-trim-43"
                 },
                 {
                   "type": "box",
@@ -53224,7 +53304,7 @@
                   "size": [1.3, 0.7, 0.08],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-42"
+                  "id": "hunting-trim-44"
                 },
                 {
                   "type": "box",
@@ -53232,7 +53312,7 @@
                   "size": [2.7, 0.7, 0.08],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-43"
+                  "id": "hunting-trim-45"
                 },
                 {
                   "type": "box",
@@ -53240,7 +53320,7 @@
                   "size": [6, 0.18, 0.1],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-44"
+                  "id": "hunting-trim-46"
                 },
                 {
                   "type": "box",
@@ -53248,7 +53328,7 @@
                   "size": [6, 0.22, 0.1],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-45"
+                  "id": "hunting-trim-47"
                 },
                 {
                   "type": "box",
@@ -53256,7 +53336,7 @@
                   "size": [8.4, 0.18, 0.1],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-46"
+                  "id": "hunting-trim-48"
                 },
                 {
                   "type": "box",
@@ -53264,7 +53344,7 @@
                   "size": [8.4, 0.22, 0.1],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-47"
+                  "id": "hunting-trim-49"
                 },
                 {
                   "type": "box",
@@ -53272,7 +53352,7 @@
                   "size": [1.4, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-48"
+                  "id": "hunting-trim-50"
                 },
                 {
                   "type": "box",
@@ -53280,7 +53360,7 @@
                   "size": [1.5, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-49"
+                  "id": "hunting-trim-51"
                 },
                 {
                   "type": "box",
@@ -53288,7 +53368,7 @@
                   "size": [1.5, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-50"
+                  "id": "hunting-trim-52"
                 },
                 {
                   "type": "box",
@@ -53296,7 +53376,7 @@
                   "size": [1.3, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-51"
+                  "id": "hunting-trim-53"
                 },
                 {
                   "type": "box",
@@ -53304,7 +53384,7 @@
                   "size": [2.7, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-52"
+                  "id": "hunting-trim-54"
                 },
                 {
                   "type": "box",
@@ -53312,15 +53392,23 @@
                   "size": [2.9, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-53"
+                  "id": "hunting-trim-55"
                 },
                 {
                   "type": "box",
-                  "pos": [32, 0.18, 299.885],
-                  "size": [8, 0.82, 0.03],
+                  "pos": [28.5, 0.18, 299.885],
+                  "size": [1, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-54"
+                  "id": "hunting-trim-56"
+                },
+                {
+                  "type": "box",
+                  "pos": [32.5, 0.18, 299.885],
+                  "size": [7, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-57"
                 },
                 {
                   "type": "box",
@@ -53328,7 +53416,7 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-55"
+                  "id": "hunting-trim-58"
                 },
                 {
                   "type": "box",
@@ -53336,15 +53424,23 @@
                   "size": [5, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-56"
+                  "id": "hunting-trim-59"
                 },
                 {
                   "type": "box",
-                  "pos": [43.7, 0.18, 299.885],
-                  "size": [1.4, 0.82, 0.03],
+                  "pos": [43.5, 0.18, 299.885],
+                  "size": [1, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-57"
+                  "id": "hunting-trim-60"
+                },
+                {
+                  "type": "box",
+                  "pos": [44.2, 0.18, 299.885],
+                  "size": [0.4, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-61"
                 },
                 {
                   "type": "box",
@@ -53352,7 +53448,7 @@
                   "size": [2.3, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-58"
+                  "id": "hunting-trim-62"
                 },
                 {
                   "type": "box",
@@ -53360,15 +53456,23 @@
                   "size": [2.9, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-59"
+                  "id": "hunting-trim-63"
                 },
                 {
                   "type": "box",
-                  "pos": [32, 0.18, 300.115],
-                  "size": [8, 0.82, 0.03],
+                  "pos": [28.5, 0.18, 300.115],
+                  "size": [1, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-60"
+                  "id": "hunting-trim-64"
+                },
+                {
+                  "type": "box",
+                  "pos": [32.5, 0.18, 300.115],
+                  "size": [7, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-65"
                 },
                 {
                   "type": "box",
@@ -53376,7 +53480,7 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-61"
+                  "id": "hunting-trim-66"
                 },
                 {
                   "type": "box",
@@ -53384,15 +53488,23 @@
                   "size": [5, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-62"
+                  "id": "hunting-trim-67"
                 },
                 {
                   "type": "box",
-                  "pos": [43.7, 0.18, 300.115],
-                  "size": [1.4, 0.82, 0.03],
+                  "pos": [43.5, 0.18, 300.115],
+                  "size": [1, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-63"
+                  "id": "hunting-trim-68"
+                },
+                {
+                  "type": "box",
+                  "pos": [44.2, 0.18, 300.115],
+                  "size": [0.4, 0.82, 0.03],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-69"
                 },
                 {
                   "type": "box",
@@ -53400,7 +53512,7 @@
                   "size": [2.3, 0.82, 0.03],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-64"
+                  "id": "hunting-trim-70"
                 },
                 {
                   "type": "box",
@@ -53408,23 +53520,23 @@
                   "size": [0.08, 0.7, 4],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-65"
+                  "id": "hunting-trim-71"
                 },
                 {
                   "type": "box",
-                  "pos": [22.86, 0.15, 306],
-                  "size": [0.08, 0.7, 4],
+                  "pos": [22.86, 0.15, 305],
+                  "size": [0.08, 0.7, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-66"
+                  "id": "hunting-trim-72"
                 },
                 {
                   "type": "box",
-                  "pos": [22.86, 0.15, 308.5],
-                  "size": [0.08, 0.7, 1],
+                  "pos": [22.86, 0.15, 307.5],
+                  "size": [0.08, 0.7, 3],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-67"
+                  "id": "hunting-trim-73"
                 },
                 {
                   "type": "box",
@@ -53432,15 +53544,23 @@
                   "size": [0.08, 0.7, 0.5],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-68"
+                  "id": "hunting-trim-74"
                 },
                 {
                   "type": "box",
-                  "pos": [22.86, 0.15, 314.7],
-                  "size": [0.08, 0.7, 4.4],
+                  "pos": [22.86, 0.15, 313],
+                  "size": [0.08, 0.7, 1],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-69"
+                  "id": "hunting-trim-75"
+                },
+                {
+                  "type": "box",
+                  "pos": [22.86, 0.15, 315.2],
+                  "size": [0.08, 0.7, 3.4],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-trim-76"
                 },
                 {
                   "type": "box",
@@ -53448,23 +53568,23 @@
                   "size": [0.03, 0.82, 4],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-70"
+                  "id": "hunting-trim-77"
                 },
                 {
                   "type": "box",
-                  "pos": [23.115, 0.18, 306],
-                  "size": [0.03, 0.82, 4],
+                  "pos": [23.115, 0.18, 305],
+                  "size": [0.03, 0.82, 2],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-71"
+                  "id": "hunting-trim-78"
                 },
                 {
                   "type": "box",
-                  "pos": [23.115, 0.18, 308.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [23.115, 0.18, 307.5],
+                  "size": [0.03, 0.82, 3],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-72"
+                  "id": "hunting-trim-79"
                 },
                 {
                   "type": "box",
@@ -53472,15 +53592,23 @@
                   "size": [0.03, 0.82, 0.5],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-73"
+                  "id": "hunting-trim-80"
                 },
                 {
                   "type": "box",
-                  "pos": [23.115, 0.18, 314.7],
-                  "size": [0.03, 0.82, 4.4],
+                  "pos": [23.115, 0.18, 313],
+                  "size": [0.03, 0.82, 1],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-74"
+                  "id": "hunting-trim-81"
+                },
+                {
+                  "type": "box",
+                  "pos": [23.115, 0.18, 315.2],
+                  "size": [0.03, 0.82, 3.4],
+                  "color": "#4a3a2c",
+                  "collide": false,
+                  "id": "hunting-trim-82"
                 },
                 {
                   "type": "box",
@@ -53488,7 +53616,7 @@
                   "size": [0.03, 0.82, 4],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-75"
+                  "id": "hunting-trim-83"
                 },
                 {
                   "type": "box",
@@ -53496,31 +53624,23 @@
                   "size": [0.03, 0.82, 1.9],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-76"
+                  "id": "hunting-trim-84"
                 },
                 {
                   "type": "box",
-                  "pos": [47.885, 0.18, 307.55],
-                  "size": [0.03, 0.82, 0.9],
+                  "pos": [47.885, 0.18, 308.05],
+                  "size": [0.03, 0.82, 1.9],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-77"
+                  "id": "hunting-trim-85"
                 },
                 {
                   "type": "box",
-                  "pos": [47.885, 0.18, 308.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [47.885, 0.18, 311.2],
+                  "size": [0.03, 0.82, 4.4],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-78"
-                },
-                {
-                  "type": "box",
-                  "pos": [47.885, 0.18, 312.95],
-                  "size": [0.03, 0.82, 7.9],
-                  "color": "#4a3a2c",
-                  "collide": false,
-                  "id": "hunting-trim-79"
+                  "id": "hunting-trim-86"
                 },
                 {
                   "type": "box",
@@ -53528,7 +53648,7 @@
                   "size": [0.08, 0.7, 4],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-80"
+                  "id": "hunting-trim-87"
                 },
                 {
                   "type": "box",
@@ -53536,195 +53656,139 @@
                   "size": [0.08, 0.7, 1.9],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-81"
-                },
-                {
-                  "type": "box",
-                  "pos": [48.14, 0.15, 307.55],
-                  "size": [0.08, 0.7, 0.9],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-82"
-                },
-                {
-                  "type": "box",
-                  "pos": [48.14, 0.15, 308.5],
-                  "size": [0.08, 0.7, 1],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-83"
-                },
-                {
-                  "type": "box",
-                  "pos": [48.14, 0.15, 312.95],
-                  "size": [0.08, 0.7, 7.9],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-84"
-                },
-                {
-                  "type": "box",
-                  "pos": [48.15, 0.87, 315],
-                  "size": [0.1, 0.18, 1.6],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-85"
-                },
-                {
-                  "type": "box",
-                  "pos": [48.15, 2.65, 315],
-                  "size": [0.1, 0.22, 1.6],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-86"
-                },
-                {
-                  "type": "box",
-                  "pos": [42.885, 0.18, 306.05],
-                  "size": [0.03, 0.82, 3.9],
-                  "color": "#4a3a2c",
-                  "collide": false,
-                  "id": "hunting-trim-87"
-                },
-                {
-                  "type": "box",
-                  "pos": [42.885, 0.18, 308.45],
-                  "size": [0.03, 0.82, 0.9],
-                  "color": "#4a3a2c",
-                  "collide": false,
                   "id": "hunting-trim-88"
                 },
                 {
                   "type": "box",
-                  "pos": [43.115, 0.18, 306.05],
-                  "size": [0.03, 0.82, 3.9],
-                  "color": "#4a3a2c",
+                  "pos": [48.14, 0.15, 308.05],
+                  "size": [0.08, 0.7, 1.9],
+                  "color": "#2f4a38",
                   "collide": false,
                   "id": "hunting-trim-89"
                 },
                 {
                   "type": "box",
-                  "pos": [43.115, 0.18, 308.45],
-                  "size": [0.03, 0.82, 0.9],
-                  "color": "#4a3a2c",
+                  "pos": [48.14, 0.15, 311.2],
+                  "size": [0.08, 0.7, 4.4],
+                  "color": "#2f4a38",
                   "collide": false,
                   "id": "hunting-trim-90"
                 },
                 {
                   "type": "box",
-                  "pos": [37.885, 0.18, 306.05],
-                  "size": [0.03, 0.82, 3.9],
+                  "pos": [42.885, 0.18, 305.05],
+                  "size": [0.03, 0.82, 1.9],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-91"
                 },
                 {
                   "type": "box",
-                  "pos": [37.885, 0.18, 308.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [42.885, 0.18, 307.45],
+                  "size": [0.03, 0.82, 2.9],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-92"
                 },
                 {
                   "type": "box",
-                  "pos": [37.885, 0.18, 312.2],
-                  "size": [0.03, 0.82, 6.4],
+                  "pos": [43.115, 0.18, 305.05],
+                  "size": [0.03, 0.82, 1.9],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-93"
                 },
                 {
                   "type": "box",
-                  "pos": [37.885, 0.18, 316.65],
-                  "size": [0.03, 0.82, 0.5],
+                  "pos": [43.115, 0.18, 307.45],
+                  "size": [0.03, 0.82, 2.9],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-94"
                 },
                 {
                   "type": "box",
-                  "pos": [38.114, 0.18, 306.05],
-                  "size": [0.028, 0.82, 3.9],
+                  "pos": [37.885, 0.18, 305.05],
+                  "size": [0.03, 0.82, 1.9],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-95"
                 },
                 {
                   "type": "box",
-                  "pos": [38.115, 0.18, 308.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [37.885, 0.18, 307.5],
+                  "size": [0.03, 0.82, 3],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-96"
                 },
                 {
                   "type": "box",
-                  "pos": [38.115, 0.18, 312.2],
-                  "size": [0.03, 0.82, 6.4],
+                  "pos": [37.885, 0.18, 310.55],
+                  "size": [0.03, 0.82, 3.1],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-97"
                 },
                 {
                   "type": "box",
-                  "pos": [38.115, 0.18, 316.65],
-                  "size": [0.03, 0.82, 0.5],
+                  "pos": [37.885, 0.18, 313.3],
+                  "size": [0.03, 0.82, 0.4],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-98"
                 },
                 {
                   "type": "box",
-                  "pos": [22.85, 5.17, 303.5],
-                  "size": [0.1, 0.18, 2],
-                  "color": "#2f4a38",
+                  "pos": [37.885, 0.18, 315.2],
+                  "size": [0.03, 0.82, 3.4],
+                  "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-99"
                 },
                 {
                   "type": "box",
-                  "pos": [22.85, 6.65, 303.5],
-                  "size": [0.1, 0.22, 2],
-                  "color": "#2f4a38",
+                  "pos": [38.115, 0.18, 305.05],
+                  "size": [0.03, 0.82, 1.9],
+                  "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-100"
                 },
                 {
                   "type": "box",
-                  "pos": [23.115, 4.38, 302],
-                  "size": [0.03, 0.82, 4],
+                  "pos": [38.115, 0.18, 307.5],
+                  "size": [0.03, 0.82, 3],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-101"
                 },
                 {
                   "type": "box",
-                  "pos": [23.115, 4.38, 306],
-                  "size": [0.03, 0.82, 4],
+                  "pos": [38.115, 0.18, 310.55],
+                  "size": [0.03, 0.82, 3.1],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-102"
                 },
                 {
                   "type": "box",
-                  "pos": [23.115, 4.38, 308.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [38.115, 0.18, 313.3],
+                  "size": [0.03, 0.82, 0.4],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-103"
                 },
                 {
                   "type": "box",
-                  "pos": [23.115, 4.38, 312.95],
-                  "size": [0.03, 0.82, 7.9],
-                  "color": "#4a3a2c",
+                  "pos": [38.14, 0.15, 315.2],
+                  "size": [0.08, 0.7, 3.4],
+                  "color": "#2f4a38",
                   "collide": false,
                   "id": "hunting-trim-104"
                 },
                 {
                   "type": "box",
-                  "pos": [35.885, 4.38, 302.05],
+                  "pos": [29.115, 4.38, 302.05],
                   "size": [0.03, 0.82, 3.9],
                   "color": "#4a3a2c",
                   "collide": false,
@@ -53732,139 +53796,123 @@
                 },
                 {
                   "type": "box",
-                  "pos": [35.885, 4.38, 306],
-                  "size": [0.03, 0.82, 4],
+                  "pos": [29.115, 4.38, 305],
+                  "size": [0.03, 0.82, 2],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-106"
                 },
                 {
                   "type": "box",
-                  "pos": [35.885, 4.38, 308.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [29.115, 4.38, 307.5],
+                  "size": [0.03, 0.82, 3],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-107"
                 },
                 {
                   "type": "box",
-                  "pos": [35.885, 4.38, 312.2],
-                  "size": [0.03, 0.82, 6.4],
+                  "pos": [29.115, 4.38, 311.25],
+                  "size": [0.03, 0.82, 4.5],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-108"
                 },
                 {
                   "type": "box",
-                  "pos": [35.885, 4.38, 316.75],
-                  "size": [0.03, 0.82, 0.3],
+                  "pos": [29.115, 4.38, 315.2],
+                  "size": [0.03, 0.82, 3.4],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-109"
                 },
                 {
                   "type": "box",
-                  "pos": [36.115, 4.38, 302.05],
-                  "size": [0.03, 0.82, 3.9],
+                  "pos": [35.885, 4.38, 300.55],
+                  "size": [0.03, 0.82, 0.9],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-110"
                 },
                 {
                   "type": "box",
-                  "pos": [36.115, 4.38, 306],
-                  "size": [0.03, 0.82, 4],
+                  "pos": [35.885, 4.38, 303.1],
+                  "size": [0.03, 0.82, 1.8],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-111"
                 },
                 {
                   "type": "box",
-                  "pos": [36.115, 4.38, 308.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [35.885, 4.38, 305],
+                  "size": [0.03, 0.82, 2],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-112"
                 },
                 {
                   "type": "box",
-                  "pos": [36.115, 4.38, 312.2],
-                  "size": [0.03, 0.82, 6.4],
+                  "pos": [35.885, 4.38, 307.5],
+                  "size": [0.03, 0.82, 3],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-113"
                 },
                 {
                   "type": "box",
-                  "pos": [36.115, 4.38, 316.75],
-                  "size": [0.03, 0.82, 0.3],
+                  "pos": [35.885, 4.38, 311.25],
+                  "size": [0.03, 0.82, 4.5],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-114"
                 },
                 {
                   "type": "box",
-                  "pos": [47.885, 4.38, 302],
-                  "size": [0.03, 0.82, 4],
+                  "pos": [35.885, 4.38, 315.2],
+                  "size": [0.03, 0.82, 3.4],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-115"
                 },
                 {
                   "type": "box",
-                  "pos": [47.885, 4.38, 306],
-                  "size": [0.03, 0.82, 4],
+                  "pos": [36.115, 4.38, 300.55],
+                  "size": [0.03, 0.82, 0.9],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-116"
                 },
                 {
                   "type": "box",
-                  "pos": [47.885, 4.38, 308.5],
-                  "size": [0.03, 0.82, 1],
+                  "pos": [36.115, 4.38, 303.1],
+                  "size": [0.03, 0.82, 1.8],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-117"
                 },
                 {
                   "type": "box",
-                  "pos": [47.885, 4.38, 312.95],
-                  "size": [0.03, 0.82, 7.9],
+                  "pos": [36.115, 4.38, 305],
+                  "size": [0.03, 0.82, 2],
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-118"
                 },
                 {
                   "type": "box",
-                  "pos": [48.15, 5.17, 303.5],
-                  "size": [0.1, 0.18, 2],
-                  "color": "#2f4a38",
+                  "pos": [43.885, 4.38, 302.05],
+                  "size": [0.03, 0.82, 3.9],
+                  "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-119"
                 },
                 {
                   "type": "box",
-                  "pos": [48.15, 6.65, 303.5],
-                  "size": [0.1, 0.22, 2],
-                  "color": "#2f4a38",
+                  "pos": [43.885, 4.38, 304.95],
+                  "size": [0.03, 0.82, 1.9],
+                  "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-trim-120"
-                },
-                {
-                  "type": "box",
-                  "pos": [48.15, 5.17, 311.5],
-                  "size": [0.1, 0.18, 2],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-121"
-                },
-                {
-                  "type": "box",
-                  "pos": [48.15, 6.65, 311.5],
-                  "size": [0.1, 0.22, 2],
-                  "color": "#2f4a38",
-                  "collide": false,
-                  "id": "hunting-trim-122"
                 },
                 {
                   "type": "box",
@@ -53872,7 +53920,7 @@
                   "size": [0.08, 0.7, 23.9],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-123"
+                  "id": "hunting-trim-121"
                 },
                 {
                   "type": "box",
@@ -53880,7 +53928,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-124"
+                  "id": "hunting-trim-122"
                 },
                 {
                   "type": "box",
@@ -53888,7 +53936,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-125"
+                  "id": "hunting-trim-123"
                 },
                 {
                   "type": "box",
@@ -53896,7 +53944,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-126"
+                  "id": "hunting-trim-124"
                 },
                 {
                   "type": "box",
@@ -53904,7 +53952,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-127"
+                  "id": "hunting-trim-125"
                 },
                 {
                   "type": "box",
@@ -53912,7 +53960,7 @@
                   "size": [0.03, 0.82, 23.9],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-128"
+                  "id": "hunting-trim-126"
                 },
                 {
                   "type": "box",
@@ -53920,7 +53968,7 @@
                   "size": [0.03, 0.82, 23.9],
                   "color": "#4a3a2c",
                   "collide": false,
-                  "id": "hunting-trim-129"
+                  "id": "hunting-trim-127"
                 },
                 {
                   "type": "box",
@@ -53928,7 +53976,7 @@
                   "size": [0.08, 0.7, 23.9],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-130"
+                  "id": "hunting-trim-128"
                 },
                 {
                   "type": "box",
@@ -53936,7 +53984,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-131"
+                  "id": "hunting-trim-129"
                 },
                 {
                   "type": "box",
@@ -53944,7 +53992,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-132"
+                  "id": "hunting-trim-130"
                 },
                 {
                   "type": "box",
@@ -53952,7 +54000,7 @@
                   "size": [0.1, 0.18, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-133"
+                  "id": "hunting-trim-131"
                 },
                 {
                   "type": "box",
@@ -53960,7 +54008,7 @@
                   "size": [0.1, 0.22, 2],
                   "color": "#2f4a38",
                   "collide": false,
-                  "id": "hunting-trim-134"
+                  "id": "hunting-trim-132"
                 },
                 {
                   "id": "hunting-floor-1",
@@ -54531,47 +54579,6 @@
                   "pitch": 0,
                   "color": "#3d4448",
                   "collide": false
-                },
-                {
-                  "id": "hunting-rail-well-n-post-1",
-                  "type": "box",
-                  "pos": [33.8, 4.35, 305.95],
-                  "size": [0.06, 1, 0.06],
-                  "color": "#3d4448"
-                },
-                {
-                  "id": "hunting-rail-well-n-post-2",
-                  "type": "box",
-                  "pos": [34.8, 4.35, 305.95],
-                  "size": [0.06, 1, 0.06],
-                  "color": "#3d4448"
-                },
-                {
-                  "id": "hunting-rail-well-n-post-3",
-                  "type": "box",
-                  "pos": [35.8, 4.35, 305.95],
-                  "size": [0.06, 1, 0.06],
-                  "color": "#3d4448"
-                },
-                {
-                  "id": "hunting-rail-well-n-top",
-                  "type": "box",
-                  "pos": [34.8, 5.35, 305.95],
-                  "size": [0.06, 0.05, 2],
-                  "yaw": 90,
-                  "pitch": 0,
-                  "color": "#3d4448",
-                  "collide": true
-                },
-                {
-                  "id": "hunting-rail-well-n-mid",
-                  "type": "box",
-                  "pos": [34.8, 4.83, 305.95],
-                  "size": [0.04, 0.04, 2],
-                  "yaw": 90,
-                  "pitch": 0,
-                  "color": "#3d4448",
-                  "collide": false
                 }
               ]
             },
@@ -54585,7 +54592,7 @@
                   "type": "prefab",
                   "prefab": "till-counter",
                   "pos": [40.5, 0.15, 279.5],
-                  "id": "hunting-f1-till-counter",
+                  "id": "hunting-sales-till-counter-1",
                   "yaw": 180,
                   "spotLoot": {
                     "blend": "shop-counter"
@@ -54595,395 +54602,197 @@
                   "type": "prefab",
                   "prefab": "canoe-rack",
                   "pos": [41, 0.15, 282.5],
-                  "id": "hunting-f2-canoe-rack"
+                  "id": "hunting-sales-canoe-rack-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "ridge-tent",
                   "pos": [32.6, 0.15, 283.6],
-                  "id": "hunting-f3-ridge-tent",
+                  "id": "hunting-sales-ridge-tent-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "pawn-case",
                   "pos": [39, 0.15, 286.2],
-                  "id": "hunting-f4-pawn-case"
+                  "id": "hunting-sales-pawn-case-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "pawn-case",
                   "pos": [44.6, 0.15, 284],
-                  "id": "hunting-f5-pawn-case",
+                  "id": "hunting-sales-pawn-case-2",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "pawn-case",
                   "pos": [44.6, 0.15, 287],
-                  "id": "hunting-f6-pawn-case",
+                  "id": "hunting-sales-pawn-case-3",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "pawn-case",
                   "pos": [44.6, 0.15, 291.6],
-                  "id": "hunting-f7-pawn-case",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "gun-rack-empty",
-                  "pos": [47.9, 0.15, 286.5],
-                  "id": "hunting-f8-gun-rack-empty",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "gun-rack-empty",
-                  "pos": [47.9, 0.15, 290.6],
-                  "id": "hunting-f9-gun-rack-empty",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "deer-mount",
-                  "pos": [47.9, 0.95, 288.55],
-                  "id": "hunting-f10-deer-mount",
+                  "id": "hunting-sales-pawn-case-4",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "outdoor-shelf-low",
                   "pos": [32.2, 0.15, 290.4],
-                  "id": "hunting-f11-outdoor-shelf-low"
+                  "id": "hunting-sales-outdoor-shelf-low-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "outdoor-shelf-low",
                   "pos": [35.8, 0.15, 292.4],
-                  "id": "hunting-f12-outdoor-shelf-low"
+                  "id": "hunting-sales-outdoor-shelf-low-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "outdoor-shelf-low",
                   "pos": [39.4, 0.15, 290.4],
-                  "id": "hunting-f13-outdoor-shelf-low"
+                  "id": "hunting-sales-outdoor-shelf-low-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "store-shelf",
                   "pos": [33.2, 0.15, 294.4],
-                  "id": "hunting-f14-store-shelf"
+                  "id": "hunting-sales-store-shelf-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "camp-display",
                   "pos": [33, 0.15, 287.6],
-                  "id": "hunting-f15-camp-display"
+                  "id": "hunting-sales-camp-display-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "decoy-shelf",
                   "pos": [36, 0.15, 279.6],
-                  "id": "hunting-f16-decoy-shelf"
+                  "id": "hunting-sales-decoy-shelf-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "archery-target",
                   "pos": [32.5, 0.15, 299.4],
-                  "id": "hunting-f17-archery-target",
+                  "id": "hunting-sales-archery-target-1",
                   "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bow-rack",
-                  "pos": [47.9, 0.15, 297.5],
-                  "id": "hunting-f18-bow-rack",
-                  "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "bear-mount",
                   "pos": [25.6, 0.15, 297.3],
-                  "id": "hunting-f19-bear-mount",
+                  "id": "hunting-sales-bear-mount-1",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "round-rack",
                   "pos": [26.6, 0.15, 280.6],
-                  "id": "hunting-f20-round-rack"
+                  "id": "hunting-sales-round-rack-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "round-rack",
                   "pos": [26.6, 0.15, 285.4],
-                  "id": "hunting-f21-round-rack"
+                  "id": "hunting-sales-round-rack-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "mannequin",
                   "pos": [28.8, 0.15, 278.2],
-                  "id": "hunting-f22-mannequin"
+                  "id": "hunting-sales-mannequin-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mannequin",
+                  "pos": [28.6, 0.15, 291.4],
+                  "id": "hunting-sales-mannequin-2",
+                  "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "retail-wall-shelf",
                   "pos": [23.35, 0.15, 286],
-                  "id": "hunting-f23-retail-wall-shelf",
+                  "id": "hunting-sales-retail-wall-shelf-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "retail-wall-shelf",
                   "pos": [23.35, 0.15, 296.4],
-                  "id": "hunting-f24-retail-wall-shelf",
+                  "id": "hunting-sales-retail-wall-shelf-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "mannequin",
-                  "pos": [28.6, 0.15, 291.4],
-                  "id": "hunting-f25-mannequin",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
                   "prefab": "carton-display",
-                  "pos": [29.2, 0.15, 303.4],
-                  "id": "hunting-f26-carton-display"
+                  "pos": [29.2, 0.15, 303.3],
+                  "id": "hunting-hall-carton-display-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "pallet-jack",
                   "pos": [38, 0.15, 300.9],
-                  "id": "hunting-f27-pallet-jack",
+                  "id": "hunting-hall-pallet-jack-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "toilet",
+                  "pos": [42.4, 0.15, 306.5],
+                  "id": "hunting-wc-toilet-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "restroom-basin",
+                  "pos": [38.33, 0.15, 306.5],
+                  "id": "hunting-wc-restroom-basin-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "bond-shelf",
                   "pos": [27, 0.15, 316.4],
-                  "id": "hunting-f28-bond-shelf",
+                  "id": "hunting-stock-bond-shelf-1",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "bond-shelf",
                   "pos": [30.4, 0.15, 316.4],
-                  "id": "hunting-f29-bond-shelf",
+                  "id": "hunting-stock-bond-shelf-2",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "bond-shelf",
                   "pos": [25.9, 0.15, 307],
-                  "id": "hunting-f30-bond-shelf",
+                  "id": "hunting-stock-bond-shelf-3",
                   "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bond-shelf",
+                  "pos": [37.45, 0.15, 310],
+                  "id": "hunting-stock-bond-shelf-4",
+                  "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "stock-crate",
                   "pos": [30.8, 0.15, 309.6],
-                  "id": "hunting-f31-stock-crate"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "toilet",
-                  "pos": [42.4, 0.15, 306.5],
-                  "id": "hunting-f32-toilet",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "restroom-basin",
-                  "pos": [38.36, 0.15, 306.5],
-                  "id": "hunting-f33-restroom-basin",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "issue-counter",
-                  "pos": [42.6, 0.15, 311.6],
-                  "id": "hunting-f34-issue-counter",
-                  "spotLoot": {
-                    "blend": "returns-counter"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "store-shelf",
-                  "pos": [43, 0.15, 316.4],
-                  "id": "hunting-f35-store-shelf",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "workbench",
-                  "pos": [38.5, 0.15, 313.4],
-                  "id": "hunting-f36-workbench",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "round-rack",
-                  "pos": [26.2, 4.35, 284.5],
-                  "id": "hunting-f37-round-rack"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "round-rack",
-                  "pos": [26.2, 4.35, 289],
-                  "id": "hunting-f38-round-rack"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "kayak-rack",
-                  "pos": [27.5, 4.35, 280.5],
-                  "id": "hunting-f39-kayak-rack",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fishing-rod-rack",
-                  "pos": [23.35, 4.35, 279.2],
-                  "id": "hunting-f40-fishing-rod-rack",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "boot-wall",
-                  "pos": [23.3, 4.35, 292],
-                  "id": "hunting-f41-boot-wall",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "retail-wall-shelf",
-                  "pos": [23.35, 4.35, 285.6],
-                  "id": "hunting-f42-retail-wall-shelf",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "mannequin",
-                  "pos": [28.4, 4.35, 294.2],
-                  "id": "hunting-f43-mannequin",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "deer-mount",
-                  "pos": [26.5, 4.35, 276.1],
-                  "id": "hunting-f44-deer-mount"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "workbench",
-                  "pos": [23.6, 4.35, 307],
-                  "id": "hunting-f45-workbench",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "repair-bench",
-                  "pos": [27, 4.35, 316.5],
-                  "id": "hunting-f46-repair-bench",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "tool-chest",
-                  "pos": [30.6, 4.35, 316.6],
-                  "id": "hunting-f47-tool-chest",
-                  "yaw": 180,
-                  "loot": {
-                    "container": "tool-cabinet",
-                    "mix": {
-                      "blend": "tool-chest"
-                    }
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "hardware-shelf",
-                  "pos": [26.5, 4.35, 300.505],
-                  "id": "hunting-f48-hardware-shelf"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-desk",
-                  "pos": [43.8, 4.35, 304.2],
-                  "id": "hunting-f49-metal-desk"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "office-chair",
-                  "pos": [43.8, 4.35, 305.2],
-                  "id": "hunting-f50-office-chair",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "filing-cabinet",
-                  "pos": [47.55, 4.35, 301],
-                  "id": "hunting-f51-filing-cabinet",
-                  "yaw": -90,
-                  "loot": {
-                    "container": "filing-drawer",
-                    "mix": {
-                      "blend": "records-cabinet"
-                    }
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wooden-table",
-                  "pos": [42, 4.35, 312.6],
-                  "id": "hunting-f52-wooden-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fridge-v2",
-                  "pos": [47.2, 4.35, 309.1],
-                  "id": "hunting-f53-fridge-v2",
-                  "yaw": -90,
-                  "loot": {
-                    "container": "fridge",
-                    "mix": {
-                      "tables": {
-                        "groceries": 1
-                      },
-                      "empty": 0.35
-                    }
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [40, 4.35, 316.5],
-                  "id": "hunting-f54-couch",
-                  "yaw": 180
+                  "id": "hunting-stock-stock-crate-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-cabinet",
-                  "pos": [32.7, 0.15, 316.585],
-                  "id": "hunting-f55-metal-cabinet",
-                  "yaw": 180,
-                  "loot": {
-                    "container": "metal-cabinet",
-                    "mix": {
-                      "blend": "scope-stock"
-                    }
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-cabinet",
-                  "pos": [23.415, 0.15, 305],
-                  "id": "hunting-f56-metal-cabinet",
+                  "pos": [23.45, 0.15, 305],
+                  "id": "hunting-stock-metal-cabinet-1",
                   "yaw": 90,
                   "loot": {
                     "container": "metal-cabinet",
@@ -54994,74 +54803,239 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bond-shelf",
-                  "pos": [37.455, 0.15, 310],
-                  "id": "hunting-f57-bond-shelf",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [24.4, 0.15, 314.9],
+                  "id": "hunting-stock-wood-pallet-boxes-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [25.9, 0.15, 314.9],
+                  "id": "hunting-stock-wood-pallet-boxes-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "issue-counter",
+                  "pos": [45.5, 0.15, 311],
+                  "id": "hunting-service-issue-counter-1",
+                  "spotLoot": {
+                    "blend": "returns-counter"
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "workbench",
+                  "pos": [40.2, 0.15, 309.6],
+                  "id": "hunting-service-workbench-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "store-shelf",
+                  "pos": [41.6, 0.15, 312.9],
+                  "id": "hunting-service-store-shelf-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "round-rack",
+                  "pos": [26.2, 4.35, 284.5],
+                  "id": "hunting-mezzanine-round-rack-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "round-rack",
+                  "pos": [26.2, 4.35, 289],
+                  "id": "hunting-mezzanine-round-rack-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "kayak-rack",
+                  "pos": [27.5, 4.35, 280.5],
+                  "id": "hunting-mezzanine-kayak-rack-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fishing-rod-rack",
+                  "pos": [23.35, 4.35, 279.2],
+                  "id": "hunting-mezzanine-fishing-rod-rack-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "boot-wall",
+                  "pos": [23.3, 4.35, 292],
+                  "id": "hunting-mezzanine-boot-wall-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "retail-wall-shelf",
+                  "pos": [23.35, 4.35, 285.6],
+                  "id": "hunting-mezzanine-retail-wall-shelf-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mannequin",
+                  "pos": [28.4, 4.35, 294.2],
+                  "id": "hunting-mezzanine-mannequin-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "monitor-desk",
-                  "pos": [36.505, 4.35, 304],
-                  "id": "hunting-f58-monitor-desk",
+                  "prefab": "hardware-shelf",
+                  "pos": [32.75, 4.35, 300.55],
+                  "id": "hunting-gunsmith-hardware-shelf-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "repair-bench",
+                  "pos": [35.45, 4.35, 304.3],
+                  "id": "hunting-gunsmith-repair-bench-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-cabinet",
+                  "pos": [34.75, 4.35, 300.47],
+                  "id": "hunting-gunsmith-metal-cabinet-1",
+                  "loot": {
+                    "container": "metal-cabinet",
+                    "mix": {
+                      "blend": "scope-stock"
+                    }
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "workbench",
+                  "pos": [30.9, 4.35, 305.42],
+                  "id": "hunting-gunsmith-workbench-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "lathe",
+                  "pos": [29.6, 4.35, 303.2],
+                  "id": "hunting-gunsmith-lathe-1",
                   "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "tool-chest",
+                  "pos": [29.4, 4.35, 305.3],
+                  "id": "hunting-gunsmith-tool-chest-1",
+                  "yaw": 90,
+                  "loot": {
+                    "container": "tool-cabinet",
+                    "mix": {
+                      "blend": "tool-chest"
+                    }
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [29.75, 4.35, 316.3],
+                  "id": "hunting-back-wood-pallet-boxes-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [29.75, 4.35, 315.1],
+                  "id": "hunting-back-wood-pallet-boxes-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-desk",
+                  "pos": [40, 4.35, 305.4],
+                  "id": "hunting-office-metal-desk-1",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-chair",
-                  "pos": [37.4, 4.35, 304],
-                  "id": "hunting-f59-office-chair",
+                  "pos": [40, 4.35, 304.5],
+                  "id": "hunting-office-office-chair-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "monitor-desk",
+                  "pos": [43.5, 4.35, 302.5],
+                  "id": "hunting-office-monitor-desk-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "notice-board",
-                  "pos": [38.6, 4.35, 307.88],
-                  "id": "hunting-f61-notice-board",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "water-cooler",
-                  "pos": [36.45, 4.35, 300.5],
-                  "id": "hunting-f62-water-cooler"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "kitchen-run",
-                  "pos": [45.3, 4.35, 308.415],
-                  "id": "hunting-f63-kitchen-run"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "folding-chair",
-                  "pos": [41.2, 4.35, 312.6],
-                  "id": "hunting-f64-folding-chair",
+                  "prefab": "office-chair",
+                  "pos": [42.7, 4.35, 302.5],
+                  "id": "hunting-office-office-chair-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "folding-chair",
-                  "pos": [42.8, 4.35, 312.6],
-                  "id": "hunting-f65-folding-chair",
+                  "prefab": "filing-cabinet",
+                  "pos": [36.45, 4.35, 305.3],
+                  "id": "hunting-office-filing-cabinet-1",
+                  "yaw": 90,
+                  "loot": {
+                    "container": "filing-drawer",
+                    "mix": {
+                      "blend": "records-cabinet"
+                    }
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "water-cooler",
+                  "pos": [36.4, 4.35, 300.5],
+                  "id": "hunting-office-water-cooler-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "gun-rack-empty",
+                  "pos": [47.9, 0.15, 286.5],
+                  "id": "hunting-gun-rack-empty-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "folding-chair",
-                  "pos": [42, 4.35, 313.45],
-                  "id": "hunting-f66-folding-chair",
-                  "yaw": 180
+                  "prefab": "gun-rack-empty",
+                  "pos": [47.9, 0.15, 290.6],
+                  "id": "hunting-gun-rack-empty-2",
+                  "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "coffee-table",
-                  "pos": [40, 4.35, 315.3],
-                  "id": "hunting-f67-coffee-table"
+                  "prefab": "deer-mount",
+                  "pos": [47.9, 0.95, 288.55],
+                  "id": "hunting-deer-mount-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bow-rack",
+                  "pos": [47.9, 0.15, 297.5],
+                  "id": "hunting-bow-rack-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "deer-mount",
+                  "pos": [26.5, 4.35, 276.1],
+                  "id": "hunting-deer-mount-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "notice-board",
+                  "pos": [42.35, 4.35, 305.88],
+                  "id": "hunting-notice-board-1",
+                  "yaw": 180
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f4-pawn-case-loot",
+                  "id": "hunting-sales-pawn-case-1-loot",
                   "pos": [39, 0.72, 286.35],
                   "mix": {
                     "blend": "gun-counter"
@@ -55070,7 +55044,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f5-pawn-case-loot",
+                  "id": "hunting-sales-pawn-case-2-loot",
                   "pos": [44.45, 0.72, 284],
                   "mix": {
                     "blend": "gun-counter"
@@ -55079,7 +55053,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f6-pawn-case-loot",
+                  "id": "hunting-sales-pawn-case-3-loot",
                   "pos": [44.45, 0.72, 287],
                   "mix": {
                     "blend": "gun-counter"
@@ -55088,7 +55062,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f7-pawn-case-loot",
+                  "id": "hunting-sales-pawn-case-4-loot",
                   "pos": [44.45, 0.72, 291.6],
                   "mix": {
                     "blend": "gun-counter"
@@ -55097,7 +55071,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f11-outdoor-shelf-low-loot",
+                  "id": "hunting-sales-outdoor-shelf-low-1-loot",
                   "pos": [32.2, 1.42, 290.4],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55106,7 +55080,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f12-outdoor-shelf-low-loot",
+                  "id": "hunting-sales-outdoor-shelf-low-2-loot",
                   "pos": [35.8, 1.42, 292.4],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55115,7 +55089,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f13-outdoor-shelf-low-loot",
+                  "id": "hunting-sales-outdoor-shelf-low-3-loot",
                   "pos": [39.4, 1.42, 290.4],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55124,7 +55098,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f23-retail-wall-shelf-loot",
+                  "id": "hunting-sales-retail-wall-shelf-1-loot",
                   "pos": [23.25, 1.29, 285.1],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55133,7 +55107,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f24-retail-wall-shelf-loot",
+                  "id": "hunting-sales-retail-wall-shelf-2-loot",
                   "pos": [23.25, 1.29, 295.5],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55142,7 +55116,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f42-retail-wall-shelf-loot",
+                  "id": "hunting-mezzanine-retail-wall-shelf-1-loot",
                   "pos": [23.25, 5.49, 284.7],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55151,7 +55125,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f41-boot-wall-loot",
+                  "id": "hunting-mezzanine-boot-wall-1-loot",
                   "pos": [23.3, 5.4, 292],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55160,7 +55134,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f14-store-shelf-loot",
+                  "id": "hunting-sales-store-shelf-1-loot",
                   "pos": [33.2, 0.17, 295.25],
                   "yaw": 0,
                   "mix": {
@@ -55170,7 +55144,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f15-camp-display-loot",
+                  "id": "hunting-sales-camp-display-1-loot",
                   "pos": [32.6, 0.61, 287.6],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55179,7 +55153,23 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f20-round-rack-rig",
+                  "id": "hunting-gun-rack-empty-1-gun",
+                  "pos": [46.94, 0.17, 286.5],
+                  "yaw": -90,
+                  "lootTable": "hunting-guns",
+                  "chance": 0.3
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hunting-gun-rack-empty-2-gun",
+                  "pos": [46.94, 0.17, 290.6],
+                  "yaw": -90,
+                  "lootTable": "hunting-guns",
+                  "chance": 0.3
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hunting-sales-round-rack-1-rig",
                   "pos": [26.6, 0.17, 281.08],
                   "yaw": 0,
                   "lootTable": "rigs",
@@ -55187,7 +55177,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f21-round-rack-rig",
+                  "id": "hunting-sales-round-rack-2-rig",
                   "pos": [26.6, 0.17, 285.88],
                   "yaw": 0,
                   "lootTable": "rigs",
@@ -55195,7 +55185,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f37-round-rack-rig",
+                  "id": "hunting-mezzanine-round-rack-1-rig",
                   "pos": [26.2, 4.37, 284.98],
                   "yaw": 0,
                   "lootTable": "rigs",
@@ -55203,7 +55193,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f38-round-rack-rig",
+                  "id": "hunting-mezzanine-round-rack-2-rig",
                   "pos": [26.2, 4.37, 289.48],
                   "yaw": 0,
                   "lootTable": "rigs",
@@ -55211,7 +55201,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f42-shelf-end",
+                  "id": "hunting-mezzanine-shelf-end",
                   "pos": [23.25, 5.49, 284.6],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55220,7 +55210,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f28-bond-shelf-loot",
+                  "id": "hunting-stock-bond-shelf-1-loot",
                   "pos": [27, 1.23, 316.4],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55229,7 +55219,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f29-bond-shelf-loot",
+                  "id": "hunting-stock-bond-shelf-2-loot",
                   "pos": [30.4, 1.23, 316.4],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55238,7 +55228,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f30-bond-shelf-loot",
+                  "id": "hunting-stock-bond-shelf-3-loot",
                   "pos": [25.9, 1.23, 307],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -55247,8 +55237,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f57-bond-shelf-loot",
-                  "pos": [37.55, 1.23, 310],
+                  "id": "hunting-stock-bond-shelf-4-loot",
+                  "pos": [37.45, 1.23, 310],
                   "mix": {
                     "blend": "outdoor-shelf"
                   },
@@ -55256,8 +55246,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f36-workbench-loot",
-                  "pos": [38.5, 1.09, 313.4],
+                  "id": "hunting-service-workbench-1-loot",
+                  "pos": [40.2, 1.09, 309.6],
                   "mix": {
                     "blend": "repair-bench"
                   },
@@ -55265,8 +55255,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f45-workbench-loot",
-                  "pos": [23.6, 5.29, 307],
+                  "id": "hunting-gunsmith-workbench-1-loot",
+                  "pos": [30.9, 5.29, 305.42],
                   "mix": {
                     "blend": "gunsmith-bench"
                   },
@@ -55274,8 +55264,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f46-repair-bench-loot",
-                  "pos": [27, 5.3, 316.6],
+                  "id": "hunting-gunsmith-repair-bench-1-loot",
+                  "pos": [35.55, 5.3, 304.3],
                   "mix": {
                     "blend": "gunsmith-bench"
                   },
@@ -55283,32 +55273,16 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f48-hardware-shelf-loot",
-                  "pos": [26.5, 4.37, 301.15],
+                  "id": "hunting-gunsmith-hardware-shelf-1-loot",
+                  "pos": [32.75, 4.37, 301.25],
                   "yaw": 0,
                   "lootTable": "attachments",
                   "chance": 0.8
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f8-gun-rack-empty-gun",
-                  "pos": [46.94, 0.17, 286.5],
-                  "yaw": -90,
-                  "lootTable": "hunting-guns",
-                  "chance": 0.3
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hunting-f9-gun-rack-empty-gun",
-                  "pos": [46.94, 0.17, 290.6],
-                  "yaw": -90,
-                  "lootTable": "hunting-guns",
-                  "chance": 0.3
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hunting-f58-monitor-desk-loot",
-                  "pos": [36.45, 5.14, 304],
+                  "id": "hunting-office-monitor-desk-1-loot",
+                  "pos": [43.5, 5.14, 302.5],
                   "mix": {
                     "blend": "office-desk"
                   },
@@ -55316,8 +55290,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f49-metal-desk-loot",
-                  "pos": [43.25, 5.13, 304.3],
+                  "id": "hunting-office-metal-desk-1-loot",
+                  "pos": [40.55, 5.13, 305.3],
                   "mix": {
                     "blend": "office-desk"
                   },
@@ -55325,23 +55299,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-f52-wooden-table-loot",
-                  "pos": [42, 5.12, 312.6],
-                  "mix": {
-                    "blend": "personal-bag"
-                  },
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hunting-f63-kitchen-run-loot",
-                  "pos": [45.3, 5.27, 308.35],
-                  "lootTable": "groceries",
-                  "chance": 0.4
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hunting-f31-stock-crate-loot",
+                  "id": "hunting-stock-stock-crate-1-loot",
                   "pos": [30.8, 1.33, 309.6],
                   "mix": {
                     "blend": "stock-room"
@@ -56082,6 +56040,102 @@
                   "color": "#4a3a2c",
                   "collide": false,
                   "id": "hunting-ext-plinth-s"
+                },
+                {
+                  "type": "box",
+                  "pos": [22.88, 5.35, 303.5],
+                  "size": [0.04, 1.3, 1.6],
+                  "color": "#c2cdc8",
+                  "collide": false,
+                  "id": "hunting-blind-w-up"
+                },
+                {
+                  "type": "box",
+                  "pos": [22.85, 5.23, 303.5],
+                  "size": [0.1, 0.12, 1.9],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-blind-w-up-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [22.85, 6.65, 303.5],
+                  "size": [0.1, 0.12, 1.9],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-blind-w-up-head"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.12, 5.35, 303.5],
+                  "size": [0.04, 1.3, 1.6],
+                  "color": "#c2cdc8",
+                  "collide": false,
+                  "id": "hunting-blind-e-up-1"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.15, 5.23, 303.5],
+                  "size": [0.1, 0.12, 1.9],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-blind-e-up-1-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.15, 6.65, 303.5],
+                  "size": [0.1, 0.12, 1.9],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-blind-e-up-1-head"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.12, 5.35, 311.5],
+                  "size": [0.04, 1.3, 1.6],
+                  "color": "#c2cdc8",
+                  "collide": false,
+                  "id": "hunting-blind-e-up-2"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.15, 5.23, 311.5],
+                  "size": [0.1, 0.12, 1.9],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-blind-e-up-2-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.15, 6.65, 311.5],
+                  "size": [0.1, 0.12, 1.9],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-blind-e-up-2-head"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.12, 1.05, 315],
+                  "size": [0.04, 1.6, 1.2],
+                  "color": "#c2cdc8",
+                  "collide": false,
+                  "id": "hunting-blind-e-ground"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.15, 0.93, 315],
+                  "size": [0.1, 0.12, 1.5],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-blind-e-ground-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [48.15, 2.65, 315],
+                  "size": [0.1, 0.12, 1.5],
+                  "color": "#2f4a38",
+                  "collide": false,
+                  "id": "hunting-blind-e-ground-head"
                 }
               ]
             }
@@ -103267,8 +103321,9 @@
         {
           "type": "prefab",
           "prefab": "office-computer",
-          "pos": [43.95, 5.11, 304],
+          "pos": [39.85, 5.11, 305.6],
           "id": "hunting-loot-pc",
+          "yaw": 180,
           "loot": {
             "container": "office-computer",
             "mix": {
@@ -104373,9 +104428,9 @@
     "groups": {
       "spawns": "9c45b02ba3e7",
       "quests": "b13fe5dd9570",
-      "ai/scavs-at-the-places": "57865db5abd2",
+      "ai/scavs-at-the-places": "1aefabcf77da",
       "ai/roaming-scavs": "88c9fd9c36cd",
-      "ai/points-of-interest": "818d4c56ff5f",
+      "ai/points-of-interest": "ba6db931d293",
       "ai": "b9ae3b4b3576",
       "blocks": "ce26a115c8ca",
       "plaza": "2ef2a5b3c5e7",
@@ -104429,9 +104484,9 @@
       "places/grocery/grocery-building": "1b1131fbe3de",
       "places/grocery/grocery-furniture": "45bb0e7edb2e",
       "places/grocery": "6b431cc7d5e5",
-      "places/hunting/hunting-inside": "b677865959d4",
-      "places/hunting/hunting-furniture": "a7b9ad4d0d2a",
-      "places/hunting/hunting-outside": "cceb1c466366",
+      "places/hunting/hunting-inside": "5f63cabcf8b1",
+      "places/hunting/hunting-furniture": "0e3df8453cf4",
+      "places/hunting/hunting-outside": "ec5aa36606a3",
       "places/hunting": "5d7369c88781",
       "places/museum/museum-inside": "5c404ade173e",
       "places/museum/museum-furniture": "edb0da7ba1d4",
@@ -104477,7 +104532,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "c1c0358d41bf"
+      "loot-furniture": "e496871285c2"
     }
   }
 }

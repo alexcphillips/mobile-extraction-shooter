@@ -1,12 +1,14 @@
-// Calder's hunting store (CA-10), built for scripts/gen-calder.mjs from the plan the user
-// approved (scripts/calder-south-plan.mjs): two storeys, a pretty open sales floor (the
-// user's call) with a mezzanine of clothing down its west side, the stockroom, restroom and
-// returns behind, the gunsmith's bench, office and staff room upstairs. Two ways up: the open
-// stair off the sales floor and the stockroom's back stair. Three ways in: the front on
-// Delmar Street, the delivery roller on the west sidewalk and the side door into the gap.
-// The south wall, toward the south-west spawn, has no door and no window you can see out of.
-// The gun racks are empty: the army took the guns, though the loot pass can leave one it missed.
-// No loot here (scripts/calder-loot.mjs). Map meters.
+// Calder's hunting store (CA-10), built for scripts/gen-calder.mjs: two storeys, a pretty
+// open sales floor (the user's call) with a mezzanine of clothing down its west side, the
+// stockroom, restroom and service desk behind, the gunsmith's workshop and the office
+// upstairs. Two ways up: the open stair off the sales floor and the stockroom's back stair.
+// Three ways in: the front on Delmar Street, the delivery roller on the west sidewalk and the
+// side door into the gap. The south wall, toward the south-west spawn, has no door or window.
+// The rooms, the ways through, the windows and every piece are the plan's
+// (scripts/calder-hunting-plan.mjs): change the plan, not this builder. What the plan closes
+// off is solid. The gun racks are empty: the army took the guns, though the loot pass can
+// leave one it missed. No loot here (scripts/calder-loot.mjs). Map meters.
+import { BACK, FEATURE, FOOT, HUNTING } from './calder-hunting-plan.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { buildingKit } from './mapkit/building.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
@@ -31,11 +33,9 @@ const C = {
   dado: '#4a3a2c',
 };
 
-export const FOOT = [23, 276, 48, 317];
+export { FOOT };
 const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];
 /** The open stair off the sales floor (climbing west) and the stockroom's (climbing south). */
-const FEATURE = [36, 295.8, 46, 297.9];
-const BACK = [33.8, 306, 35.8, 315];
 
 /** `street`: the block slab's top. */
 export function hunting(street) {
@@ -52,60 +52,77 @@ export function hunting(street) {
     op(axis, c, at, w, y, h, { glass: C.glass });
 
   // ------------------------------------------------------------ rooms
-  const G = {
-    hall: [23, 300, 48, 304],
-    nook: [43, 304, 48, 309],
-    stock: [23, 304, 38, 317],
-    wc: [38, 304, 43, 309],
-    returns: [38, 309, 48, 317],
-  };
-  const UP = {
-    gunsmith: [23, 300, 36, 317],
-    office: [36, 300, 48, 308],
-    staff: [36, 308, 48, 317],
-  };
-  const SALES = [23, 276, 48, 300];
+  // the plan's rooms: the sales floor is two storeys, and the mezzanine, landing and walk are
+  // its upper level, so none of them is a room of its own here
+  const [GROUND, UPSTAIRS] = HUNTING.floors;
+  const open = (f, keys) =>
+    f.rooms.filter((r) => r.kind !== 'sealed' && !keys.includes(r.key)).map((r) => r.rect);
+  const SALES = GROUND.rooms.find((r) => r.key === 'sales').rect;
   const spaces = [
-    ...Object.values(G).map((r) => ({ r, yb: F, yt: CEIL })),
-    ...Object.values(UP).map((r) => ({ r, yb: U, yt: TOP })),
+    ...open(GROUND, ['sales']).map((r) => ({ r, yb: F, yt: CEIL })),
+    ...open(UPSTAIRS, ['mezzanine', 'landing', 'walk', 'feature']).map((r) => ({ r, yb: U, yt: TOP })),
     { r: SALES, yb: F, yt: TOP },
   ];
+  const cw = (d) => (d.axis === 'x' ? [d.z, d.x] : [d.x, d.z]);
+  const through = (d, y) => {
+    const [c, at] = cw(d);
+    if (d.style === 'door' || (d.style === 'outside' && d.w < 3)) return door(d.axis, c, at, y, d.w);
+    if (d.style === 'outside') return op(d.axis, c, at, d.w, y, d.axis === 'z' ? 3 : 2.6);
+    return op(d.axis, c, at, d.w, y, d.w >= 4 ? 2.9 : d.w >= 2.4 ? 2.6 : 2.4);
+  };
   const walls = roomWalls({
     rooms: spaces,
     openings: [
-      // ways in
-      op('x', 276, 33, 3, F, 2.6),
-      op('z', 23, 311, 3, F, 3),
-      door('z', 48, 306.5),
-      // the shop front: low enough that the mezzanine sees only the sidewalk through it
-      win('x', 276, 27.2, 5.6, F + 0.4, 2.6),
-      win('x', 276, 41.3, 8, F + 0.4, 2.6),
-      // ground, inside
-      op('x', 300, 27, 2, F, 2.4),
-      door('x', 300, 45),
-      op('x', 304, 31, 2.4, F, 2.6),
-      door('x', 304, 40.5, F, 0.9),
-      op('x', 304, 45.5, 4.6, F, 2.9),
-      door('x', 309, 45.5),
-      // the stockroom's back aisle, past the stair, comes out in returns: no dead end
-      door('z', 38, 315.9, F, 1),
-      // ground windows
-      ...[280, 292].map((z) => win('z', 23, z, 1.6)),
-      ...[282, 294].map((z) => win('z', 48, z, 1.6)),
-      win('z', 48, 315, 1.2),
-      win('x', 317, 44, 1.2, F + 1.9, 0.6),
-      // upstairs, off the rail walk, and between the rooms
-      door('x', 300, 31, U),
-      door('x', 300, 40.5, U),
-      door('x', 308, 42, U),
-      door('z', 36, 316, U),
-      win('z', 23, 303.5, 1.6, U + 1, 1.3),
-      win('z', 48, 303.5, 1.6, U + 1, 1.3),
-      win('z', 48, 311.5, 1.6, U + 1, 1.3),
+      ...GROUND.doors.map((d) => through(d, F)),
+      ...UPSTAIRS.doors.map((d) => through(d, U)),
+      // the front's two shop windows stand taller than the side ones
+      ...GROUND.windows.map((w) =>
+        w.axis === 'x' ? win('x', w.z, w.x, w.w, F + 0.4, 2.6) : win('z', w.x, w.z, w.w),
+      ),
     ],
     inside: C.inside,
     outside: C.timber,
   }).map((n, k) => ({ id: id(`wall-${k + 1}`), ...n }));
+  // what the plan closes off is solid, out to the building's face
+  const edge = (v, lo, hi, side) => (v === lo ? v - 0.1 : v === hi ? v + 0.1 : v + side * 0.1);
+  const sealed = [
+    [GROUND, F, CEIL],
+    [UPSTAIRS, U, TOP],
+  ].flatMap(([f, yb, yt], level) =>
+    f.rooms
+      .filter((r) => r.kind === 'sealed' && r.name)
+      .map(({ rect: [x0, z0, x1, z1] }, i) =>
+        box(
+          edge(x0, FOOT[0], FOOT[2], 1),
+          edge(z0, FOOT[1], FOOT[3], 1),
+          edge(x1, FOOT[0], FOOT[2], -1),
+          edge(z1, FOOT[1], FOOT[3], -1),
+          yb,
+          yt,
+          C.timber,
+          { id: id(`sealed-${level + 1}-${i + 1}`) },
+        ),
+      ),
+  );
+  // blind windows where the floor behind is closed off, so the walls keep their rhythm
+  const blind = (k, axis, c, at, w, y, h) => {
+    const o = c === FOOT[0] || c === FOOT[1] ? -1 : 1;
+    const [f0, f1] = [c + o * 0.1, c + o * 0.14].sort((a, b) => a - b);
+    const r = axis === 'z' ? [f0, at - w / 2, f1, at + w / 2] : [at - w / 2, f0, at + w / 2, f1];
+    const [b0, b1] = [c + o * 0.1, c + o * 0.2].sort((p, q) => p - q);
+    const bar = axis === 'z' ? [b0, at - w / 2 - 0.15, b1, at + w / 2 + 0.15] : [at - w / 2 - 0.15, b0, at + w / 2 + 0.15, b1];
+    return [
+      drawn(...r, y, y + h, C.glass, { id: id(`blind-${k}`) }),
+      drawn(...bar, y - 0.12, y, C.green, { id: id(`blind-${k}-sill`) }),
+      drawn(...bar, y + h, y + h + 0.12, C.green, { id: id(`blind-${k}-head`) }),
+    ];
+  };
+  const blinds = [
+    ...blind('w-up', 'z', 23, 303.5, 1.6, U + 1, 1.3),
+    ...blind('e-up-1', 'z', 48, 303.5, 1.6, U + 1, 1.3),
+    ...blind('e-up-2', 'z', 48, 311.5, 1.6, U + 1, 1.3),
+    ...blind('e-ground', 'z', 48, 315, 1.2, F + 0.9, 1.6),
+  ];
   const trims = wallTrims({
     walls,
     spaces,
@@ -176,99 +193,44 @@ export function hunting(street) {
     ...railing(id('rail-stair'), [46, FEATURE[1] - 0.05], [36, FEATURE[1] - 0.05], F, C.steel, U),
     ...railing(id('rail-walk'), [36, 297.95], [47.9, 297.95], U, C.steel),
     ...railing(id('rail-well-w'), [BACK[0] - 0.05, BACK[1]], [BACK[0] - 0.05, BACK[3]], U, C.steel),
-    ...railing(id('rail-well-n'), [BACK[0], BACK[1] - 0.05], [BACK[2], BACK[1] - 0.05], U, C.steel),
   ];
 
   // ------------------------------------------------------------ furniture (no loot: calder-loot)
+  // every piece is the plan's, named hunting-<room>-<prefab>-<n>
   const furniture = [];
-  let fn = 0;
-  const put = (name, x, z, yaw = 0, y = F) =>
-    furniture.push(prefab(name, x, z, { id: id(`f${++fn}-${name}`), ...(yaw ? { yaw } : {}) }, y));
-  // the sales floor: the till by the door, a canoe and tents to walk round, the optics case,
-  // the gun counter with its emptied racks, shelving islands staggered so no aisle runs through
-  put('till-counter', 40.5, 279.5, 180);
-  put('canoe-rack', 41, 282.5);
-  put('ridge-tent', 32.6, 283.6, 90);
-  put('pawn-case', 39, 286.2);
-  for (const z of [284, 287, 291.6]) put('pawn-case', 44.6, z, -90);
-  for (const z of [286.5, 290.6]) put('gun-rack-empty', 47.9, z, -90);
-  put('deer-mount', 47.9, 288.55, -90, F + 0.8);
-  put('outdoor-shelf-low', 32.2, 290.4);
-  put('outdoor-shelf-low', 35.8, 292.4);
-  put('outdoor-shelf-low', 39.4, 290.4);
-  put('store-shelf', 33.2, 294.4);
-  // the camp set up by the tent, the decoys by the till, the target under the landing, the
-  // bows by the stair's foot, the bear at the back
-  put('camp-display', 33, 287.6);
-  put('decoy-shelf', 36, 279.6);
-  put('archery-target', 32.5, 299.4, 180);
-  put('bow-rack', 47.9, 297.5, -90);
-  put('bear-mount', 25.6, 297.3, 180);
-  // under the mezzanine: clothing on racks, boots on the wall
-  for (const z of [280.6, 285.4]) put('round-rack', 26.6, z);
-  put('mannequin', 28.8, 278.2);
-  put('retail-wall-shelf', 23.35, 286, 90);
-  put('retail-wall-shelf', 23.35, 296.4, 90);
-  put('mannequin', 28.6, 291.4, -90);
-  // the staff hall: dropped stock along it, from alternate sides
-  put('carton-display', 29.2, 303.4);
-  put('pallet-jack', 38, 300.9, 90);
-  // the stockroom
-  put('bond-shelf', 27, 316.4, 180);
-  put('bond-shelf', 30.4, 316.4, 180);
-  put('bond-shelf', 25.9, 307, 90);
-  put('stock-crate', 30.8, 309.6);
-  // the restroom: one, for everyone
-  put('toilet', 42.4, 306.5, -90);
-  put('restroom-basin', 38.3, 306.5, 90);
-  // returns and repairs
-  put('issue-counter', 42.6, 311.6);
-  put('store-shelf', 43, 316.4, 180);
-  put('workbench', 38.5, 313.4, 90);
-  // upstairs: the mezzanine's racks and the trophies over them
-  for (const z of [284.5, 289]) put('round-rack', 26.2, z, 0, U);
-  put('kayak-rack', 27.5, 280.5, 90, U);
-  put('fishing-rod-rack', 23.35, 279.2, 90, U);
-  put('boot-wall', 23.3, 292, 90, U);
-  put('retail-wall-shelf', 23.35, 285.6, 90, U);
-  put('mannequin', 28.4, 294.2, -90, U);
-  put('deer-mount', 26.5, 276.1, 0, U);
-  // the gunsmith's bench: scopes being fitted
-  put('workbench', 23.6, 307, 90, U);
-  put('repair-bench', 27, 316.5, 180, U);
-  put('tool-chest', 30.6, 316.6, 180, U);
-  put('hardware-shelf', 26.5, 300.45, 0, U);
-  // the office
-  put('metal-desk', 43.8, 304.2, 0, U);
-  put('office-chair', 43.8, 305.2, 180, U);
-  put('filing-cabinet', 47.55, 301, -90, U);
-  // the staff room
-  put('wooden-table', 42, 312.6, 0, U);
-  put('fridge-v2', 47.2, 309.1, -90, U);
-  put('couch', 40, 316.5, 180, U);
-  // added after the user's notes (new pieces go last: calder-loot names them by number).
-  // The stockroom: two stock cabinets, a shelf down the back aisle
-  put('metal-cabinet', 32.7, 316.66, 180);
-  put('metal-cabinet', 23.35, 305, 90);
-  put('bond-shelf', 37.55, 310, -90);
-  // the office is the manager's: the store's cameras, the notices (its safe taken out: the
-  // user's note, one safe too many on the map)
-  put('monitor-desk', 36.45, 304, 90, U);
-  put('office-chair', 37.4, 304, -90, U);
-  ++fn;
-  put('notice-board', 38.6, 307.96, 180, U);
-  put('water-cooler', 36.45, 300.5, 0, U);
-  // the staff room is the break room: its kitchen, chairs round the table, a low table
-  put('kitchen-run', 45.3, 308.35, 0, U);
-  put('folding-chair', 41.2, 312.6, 90, U);
-  put('folding-chair', 42.8, 312.6, -90, U);
-  put('folding-chair', 42, 313.45, 180, U);
-  put('coffee-table', 40, 315.3, 0, U);
+  const count = new Map();
+  for (const [f, y] of [
+    [GROUND, F],
+    [UPSTAIRS, U],
+  ])
+    for (const r of f.rooms)
+      for (const t of r.things.filter((q) => q.prefab)) {
+        const k = `${r.key}-${t.prefab}`;
+        count.set(k, (count.get(k) ?? 0) + 1);
+        furniture.push(
+          prefab(
+            t.prefab,
+            t.at[0],
+            t.at[1],
+            { id: id(`${k}-${count.get(k)}`), ...(t.yaw ? { yaw: t.yaw } : {}) },
+            y,
+          ),
+        );
+      }
+  // what hangs on a wall is placed by its back, so it stays here
+  const hang = (name, n, x, z, yaw, y) =>
+    furniture.push(prefab(name, x, z, { id: id(`${name}-${n}`), ...(yaw ? { yaw } : {}) }, y));
+  hang('gun-rack-empty', 1, 47.9, 286.5, -90, F);
+  hang('gun-rack-empty', 2, 47.9, 290.6, -90, F);
+  hang('deer-mount', 1, 47.9, 288.55, -90, F + 0.8);
+  hang('bow-rack', 1, 47.9, 297.5, -90, F);
+  hang('deer-mount', 2, 26.5, 276.1, 0, U);
+  hang('notice-board', 1, 42.35, 305.88, 180, U);
 
   return group('hunting', [
-    group('hunting-inside', [...walls, ...trims, ...floors, ...stairs, ...rails]),
+    group('hunting-inside', [...walls, ...sealed, ...trims, ...floors, ...stairs, ...rails]),
     group('hunting-furniture', furniture),
-    group('hunting-outside', huntingOutside(F, ROOF)),
+    group('hunting-outside', [...huntingOutside(F, ROOF), ...blinds]),
   ]);
 }
 

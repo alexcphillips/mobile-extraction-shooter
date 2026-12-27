@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { BANK } from '../calder-bank-plan.mjs';
 import { HOTEL } from '../calder-hotel-plan.mjs';
+import { HUNTING } from '../calder-hunting-plan.mjs';
 import { SHOPS } from '../calder-shop-plans.mjs';
 import { loadLib, loadMaps, loadPrefabs } from './catalog.mjs';
 
@@ -56,6 +57,14 @@ describe('shop plans', () => {
     const prefabs = await loadPrefabs();
     const ground = { rooms: HOTEL.floors[0].rooms.filter((r) => r.name) };
     expect(openSealed(lib.compileNodes(calder.nodes, prefabs, calder.colors), ground)).toEqual([]);
+  });
+
+  // the hunting store's upstairs stands higher than a shop flat's, inside the same solids
+  it("Calder's hunting store: what its plan closes off on either floor is solid", async () => {
+    const lib = await loadLib();
+    const prefabs = await loadPrefabs();
+    const named = { floors: HUNTING.floors.map((f) => ({ rooms: f.rooms.filter((r) => r.name) })) };
+    expect(openSealed(lib.compileNodes(calder.nodes, prefabs, calder.colors), named)).toEqual([]);
   });
 
   // the bank's plan is in the shops' shape; below the street its closed-off floor is never dug
