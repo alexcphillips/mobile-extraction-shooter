@@ -68,17 +68,17 @@ const PIECES = [
   ['office', 'associates-files-2', 'filing-cabinet', 'office-associates-desk-1', 140.52, 197.24, 90],
   // Bank
   // the bank's safe, in the locked deposit room (the user's call)
-  ['bank', 'manager-safe', 'office-safe', 'bank-f36-deposit-boxes', 119.4, 161.5, 180],
-  ['bank', 'pc', 'office-computer', 'bank-f13-metal-desk', 104.4, 144.4, 90, DESK],
-  ['bank', 'bay-toolbox', 'toolbox', 'bank-f24-armored-van', 123.55, 144.4, -90],
-  ['bank', 'staff-pack', 'loot-backpack', 'bank-f28-folding-table-set', 126.4, 166.5, 20],
-  ['bank', 'vault-bag', 'duffle-bag', 'bank-f36-deposit-boxes', 122.4, 153.6, 60],
-  ['bank', 'manager-desk', 'executive-desk', 'bank-f18-metal-shelving', 116, 171.6, 180],
-  ['bank', 'manager-files', 'filing-cabinet', 'bank-f18-metal-shelving', 113.6, 173.5, 180],
+  ['bank', 'manager-safe', 'office-safe', 'bank-deposit-deposit-boxes-1', 119.4, 161.5, 180],
+  ['bank', 'pc', 'office-computer', 'bank-accounts-metal-desk-1', 104.4, 144.4, 90, DESK],
+  ['bank', 'bay-toolbox', 'toolbox', 'bank-bay-armored-van-1', 123.55, 144.4, -90],
+  ['bank', 'staff-pack', 'loot-backpack', 'bank-staff-folding-table-set-1', 126.4, 166.5, 20],
+  ['bank', 'vault-bag', 'duffle-bag', 'bank-deposit-deposit-boxes-1', 122.4, 153.6, 60],
+  ['bank', 'manager-desk', 'executive-desk', 'bank-manager-metal-shelving-1', 116, 171.6, 180],
+  ['bank', 'manager-files', 'filing-cabinet', 'bank-manager-metal-shelving-1', 113.6, 173.5, 180],
   // the accounts office's ledgers, the loans office's files
-  ['bank', 'accounts-files-1', 'filing-cabinet', 'bank-f18-metal-shelving', 108.6, 142.35, 0],
-  ['bank', 'accounts-files-2', 'filing-cabinet', 'bank-f18-metal-shelving', 109.15, 142.35, 0],
-  ['bank', 'loans-files', 'filing-cabinet', 'bank-f18-metal-shelving', 107.6, 173.65, 180],
+  ['bank', 'accounts-files-1', 'filing-cabinet', 'bank-accounts-metal-shelving-1', 108.6, 142.35, 0],
+  ['bank', 'accounts-files-2', 'filing-cabinet', 'bank-accounts-metal-shelving-1', 109.15, 142.35, 0],
+  ['bank', 'loans-files', 'filing-cabinet', 'bank-manager-metal-shelving-1', 113.0, 173.5, 180],
   // Laundromat, the decon point: the crew's footlockers by their cots
   ['laundromat', 'crew-locker-1', 'footlocker', 'laundromat-f14-army-cot', 147.35, 55.9, 0],
   ['laundromat', 'crew-locker-2', 'footlocker', 'laundromat-f14-army-cot', 144.1, 55.9, 0],
@@ -365,16 +365,16 @@ export function calderLoot(nodes, lib, prefabs) {
   // ---- Bank: customers' things and a little cash; the safe deposit room (key) the map's best
   // single room, sometimes a legendary, but the bank as a whole under the hotel and offices.
   L.spots(
-    ['bank-f2-teller-counter', 'bank-f3-teller-counter', 'bank-f4-teller-counter'],
+    ['bank-hall-teller-counter-2', 'bank-hall-teller-counter-3', 'bank-hall-teller-counter-4'],
     blend('bank-teller'),
     { at: [0.2, -0.2], chance: 0.5, under: 1.3 }, // the staff's side, clear of the grille
   );
   L.spots(
-    ['bank-f26-cash-counting-table'],
+    ['bank-counting-cash-counting-table-1'],
     blend('bank-cash'),
     { at: [-0.06, 0.32], chance: 0.6, under: 0.9 }, // its front edge, clear of the machines
   );
-  L.spots(['bank-f27-cash-shelf'], blend('bank-cash'), {
+  L.spots(['bank-counting-cash-shelf-1'], blend('bank-cash'), {
     chance: 0.6,
     under: 1.3,
   });
@@ -382,18 +382,17 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('bank-loot-staff-pack', blend('personal-bag', 0.11));
   L.fill('bank-loot-bay-toolbox', mix({ 'hand-tools': 1 }, { empty: 0.25 }));
   L.spotLoot('bank-loot-manager-desk', clerk);
-  L.spot('bank-f18-metal-shelving', 'bank-f18-loot', clerk, { chance: 0.4, under: 1.3 });
-  L.spot('bank-f25-cash-pallet', 'bank-f25-loot', blend('bank-cash'), {
+  L.spot('bank-manager-metal-shelving-1', 'bank-manager-shelving-loot', clerk, { chance: 0.4, under: 1.3 });
+  L.spot('bank-bay-cash-pallet-1', 'bank-bay-pallet-loot', blend('bank-cash'), {
     at: [0.3, -0.25],
     chance: 0.5,
   });
-  onDesk('bank-f16-metal-desk', clerk);
   L.fill('bank-loot-manager-safe', blend('private-safe'), SAFE);
-  L.spots(['bank-f48-cash-shelf', 'bank-f50-cash-shelf'], blend('bank-cash'), {
+  L.spots(['bank-cash-cash-shelf-1', 'bank-cash-cash-shelf-3'], blend('bank-cash'), {
     chance: 0.6,
     under: 1.3,
   });
-  L.spot('bank-f53-cash-counting-table', 'bank-f53-cash-loot', blend('bank-cash'), {
+  L.spot('bank-cash-cash-counting-table-1', 'bank-cash-table-loot', blend('bank-cash'), {
     at: [-0.06, 0.32],
     chance: 0.6,
     under: 0.9,
@@ -401,11 +400,11 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('bank-loot-vault-bag', blend('bank-cash', 0.06));
   L.fill(
     [
-      'bank-f36-deposit-boxes',
-      'bank-f37-deposit-boxes',
-      'bank-f38-deposit-boxes',
-      'bank-f39-deposit-boxes',
-      'bank-f40-deposit-boxes',
+      'bank-deposit-deposit-boxes-1',
+      'bank-deposit-deposit-boxes-2',
+      'bank-deposit-deposit-boxes-3',
+      'bank-deposit-deposit-boxes-4',
+      'bank-deposit-deposit-boxes-5',
     ],
     blend('deposit-box', 0.55),
     { kind: 'deposit-boxes', searched: 'deposit-boxes-open' },

@@ -3,6 +3,7 @@
 // outline solid, so a closed-off corner inside it stood open to the street under the roof,
 // and no overlap, void or leak check saw it.
 import { describe, expect, it } from 'vitest';
+import { BANK } from '../calder-bank-plan.mjs';
 import { SHOPS } from '../calder-shop-plans.mjs';
 import { loadLib, loadMaps, loadPrefabs } from './catalog.mjs';
 
@@ -48,4 +49,12 @@ describe('shop plans', () => {
       const prefabs = await loadPrefabs();
       expect(openSealed(lib.compileNodes(calder.nodes, prefabs, calder.colors), shop)).toEqual([]);
     });
+
+  // the bank's plan is in the shops' shape; below the street its closed-off floor is never dug
+  it("Calder's bank: what its plan closes off on the street floor is solid", async () => {
+    const lib = await loadLib();
+    const prefabs = await loadPrefabs();
+    const street = { rooms: BANK.floors[0].rooms.filter((r) => r.name) };
+    expect(openSealed(lib.compileNodes(calder.nodes, prefabs, calder.colors), street)).toEqual([]);
+  });
 });

@@ -563,7 +563,11 @@ const DOOR = { door: '#e8842c', outside: '#c0392b', locked: '#8e44ad' };
 if (import.meta.filename === process.argv[1]) {
   const shop = SHOPS[process.argv[2]];
   if (!shop) throw new Error(`calder-shop-plans: which shop? ${Object.keys(SHOPS).join(', ')}`);
-  const out = resolve(process.argv[3] ?? `node_modules/.cache/calder-${process.argv[2]}-plan.png`);
+  await sheet(shop, resolve(process.argv[3] ?? `node_modules/.cache/calder-${process.argv[2]}-plan.png`));
+}
+
+/** Draws a plan in this file's shape (a shop's, or another building's: calder-bank-plan.mjs) as its review sheet. */
+export async function sheet(shop, out) {
   mkdirSync(dirname(out), { recursive: true });
   const { foot } = shop;
   const floors = shop.floors ?? [shop];

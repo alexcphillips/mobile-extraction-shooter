@@ -1857,26 +1857,6 @@
       [74, 88],
       [74, 89],
       [74, 90],
-      [68, 91],
-      [68, 92],
-      [68, 93],
-      [68, 94],
-      [68, 95],
-      [69, 91],
-      [69, 92],
-      [69, 93],
-      [69, 94],
-      [69, 95],
-      [70, 91],
-      [70, 92],
-      [70, 93],
-      [70, 94],
-      [70, 95],
-      [71, 91],
-      [71, 92],
-      [71, 93],
-      [71, 94],
-      [71, 95],
       [72, 91],
       [72, 92],
       [72, 93],
@@ -2211,9 +2191,9 @@
               "points": [
                 { "pos": [109, 0.15, 158], "wait": 4, "radius": 1.5 },
                 { "pos": [122, 0.15, 158], "wait": 4, "radius": 1.5 },
-                { "pos": [110, 0.15, 166], "wait": 4, "radius": 1.5 },
-                { "pos": [112, -3.85, 149.5], "wait": 4, "radius": 1.5 },
-                { "pos": [123, -3.85, 150], "wait": 4, "radius": 1.5 }
+                { "pos": [112, 0.15, 165], "wait": 4, "radius": 1.5 },
+                { "pos": [112, -3.85, 147.5], "wait": 4, "radius": 1.5 },
+                { "pos": [125, -3.85, 154.5], "wait": 4, "radius": 1.5 }
               ],
               "loop": true
             },
@@ -2230,7 +2210,7 @@
             {
               "type": "enemySpawn",
               "id": "scav-bank-2",
-              "pos": [112, -3.85, 149],
+              "pos": [112, -3.85, 147.5],
               "yaw": 0,
               "enemy": "scav",
               "patrol": "pt-bank",
@@ -2620,7 +2600,7 @@
             {
               "type": "poi",
               "id": "poi-bank-2",
-              "pos": [112, -3.85, 149],
+              "pos": [112, -3.85, 147.5],
               "kind": "loot",
               "radius": 10,
               "area": "west",
@@ -27561,48 +27541,31 @@
                 {
                   "id": "bank-wall-3",
                   "type": "wall",
-                  "pos": [104, 0.15, 168],
-                  "size": [4.2, 3.6, 0.2],
+                  "pos": [121, 0.15, 174],
+                  "size": [18.2, 3.6, 0.2],
                   "color": "#a3a09a",
-                  "openings": []
+                  "openings": [
+                    { "along": -5, "width": 2.2, "bottom": 1.2, "top": 2.8, "glass": "#c2cdc8" }
+                  ]
                 },
                 {
                   "id": "bank-wall-4",
                   "type": "wall",
-                  "pos": [116, 0.15, 174],
-                  "size": [28.2, 3.6, 0.2],
-                  "color": "#a3a09a",
-                  "openings": [
-                    { "along": -10, "width": 2.2, "bottom": 1.2, "top": 2.8, "glass": "#c2cdc8" },
-                    { "along": 0, "width": 2.2, "bottom": 1.2, "top": 2.8, "glass": "#c2cdc8" }
-                  ]
+                  "pos": [125, 0.15, 154],
+                  "size": [9.8, 3.6, 0.2],
+                  "color": "#d3cbb9",
+                  "openings": [{ "along": -3, "width": 1.6, "bottom": 0, "top": 2.4 }]
                 },
                 {
                   "id": "bank-wall-5",
                   "type": "wall",
-                  "pos": [122, 0.15, 153],
-                  "size": [3.8, 3.6, 0.2],
-                  "color": "#d3cbb9",
-                  "openings": [{ "along": -0.8, "width": 1.4, "bottom": 0, "top": 2.4 }]
-                },
-                {
-                  "id": "bank-wall-6",
-                  "type": "wall",
                   "pos": [125, 0.15, 164],
                   "size": [9.8, 3.6, 0.2],
                   "color": "#d3cbb9",
-                  "openings": [{ "along": -2.2, "width": 1.4, "bottom": 0, "top": 2.4 }]
+                  "openings": [{ "along": 0.8, "width": 1.6, "bottom": 0, "top": 2.4 }]
                 },
                 {
-                  "id": "bank-wall-7",
-                  "type": "wall",
-                  "pos": [127, 0.15, 154],
-                  "size": [5.8, 3.6, 0.2],
-                  "color": "#d3cbb9",
-                  "openings": []
-                },
-                {
-                  "id": "bank-wall-8",
+                  "id": "bank-wall-6",
                   "type": "wall",
                   "pos": [112.9, 0.15, 148],
                   "size": [14, 8, 0.2],
@@ -27613,18 +27576,42 @@
                   ]
                 },
                 {
-                  "id": "bank-wall-9",
+                  "id": "bank-wall-7",
                   "type": "wall",
                   "pos": [112.9, 0.15, 168],
                   "size": [14, 8, 0.2],
                   "color": "#a3a09a",
-                  "openings": [
-                    { "along": -3.9, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 3.1, "width": 1.4, "bottom": 0, "top": 2.2 }
-                  ]
+                  "openings": [{ "along": 3.1, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                },
+                {
+                  "id": "bank-wall-8",
+                  "type": "wall",
+                  "pos": [110, 0.15, 145],
+                  "yaw": 90,
+                  "size": [5.8, 3.6, 0.2],
+                  "color": "#d3cbb9",
+                  "openings": []
+                },
+                {
+                  "id": "bank-wall-9",
+                  "type": "wall",
+                  "pos": [120, 0.15, 145.05],
+                  "yaw": 90,
+                  "size": [5.9, 3.6, 0.2],
+                  "color": "#d3cbb9",
+                  "openings": []
                 },
                 {
                   "id": "bank-wall-10",
+                  "type": "wall",
+                  "pos": [120, 0.15, 170.95],
+                  "yaw": 90,
+                  "size": [5.9, 3.6, 0.2],
+                  "color": "#d3cbb9",
+                  "openings": [{ "along": -0.05, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                },
+                {
+                  "id": "bank-wall-11",
                   "type": "wall",
                   "pos": [102, 0.15, 145],
                   "yaw": 90,
@@ -27635,67 +27622,16 @@
                   ]
                 },
                 {
-                  "id": "bank-wall-11",
-                  "type": "wall",
-                  "pos": [102, 0.15, 171],
-                  "yaw": 90,
-                  "size": [5.8, 3.6, 0.2],
-                  "color": "#a3a09a",
-                  "openings": [
-                    { "along": 0, "width": 2.2, "bottom": 1.2, "top": 2.8, "glass": "#c2cdc8" }
-                  ]
-                },
-                {
                   "id": "bank-wall-12",
-                  "type": "wall",
-                  "pos": [110, 0.15, 145],
-                  "yaw": 90,
-                  "size": [5.8, 3.6, 0.2],
-                  "color": "#d3cbb9",
-                  "openings": []
-                },
-                {
-                  "id": "bank-wall-13",
-                  "type": "wall",
-                  "pos": [120, 0.15, 145.05],
-                  "yaw": 90,
-                  "size": [5.9, 3.6, 0.2],
-                  "color": "#d3cbb9",
-                  "openings": []
-                },
-                {
-                  "id": "bank-wall-14",
-                  "type": "wall",
-                  "pos": [120, 0.15, 170.95],
-                  "yaw": 90,
-                  "size": [5.9, 3.6, 0.2],
-                  "color": "#d3cbb9",
-                  "openings": [{ "along": -0.05, "width": 1.4, "bottom": 0, "top": 2.2 }]
-                },
-                {
-                  "id": "bank-wall-15",
                   "type": "wall",
                   "pos": [112, 0.15, 171],
                   "yaw": 90,
                   "size": [5.8, 3.6, 0.2],
-                  "color": "#d3cbb9",
+                  "color": "#a3a09a",
                   "openings": []
                 },
                 {
-                  "id": "bank-wall-16",
-                  "type": "wall",
-                  "pos": [124, 0.15, 158],
-                  "yaw": 90,
-                  "size": [31.8, 3.6, 0.2],
-                  "color": "#d3cbb9",
-                  "openings": [
-                    { "along": 7.5, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -4.4, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -10.5, "width": 1.4, "bottom": 0, "top": 2.2 }
-                  ]
-                },
-                {
-                  "id": "bank-wall-17",
+                  "id": "bank-wall-13",
                   "type": "wall",
                   "pos": [130, 0.15, 158],
                   "yaw": 90,
@@ -27704,7 +27640,7 @@
                   "openings": [{ "along": -12, "width": 1.6, "bottom": 0, "top": 2.4 }]
                 },
                 {
-                  "id": "bank-wall-18",
+                  "id": "bank-wall-14",
                   "type": "wall",
                   "pos": [106, 0.15, 158],
                   "yaw": 90,
@@ -27717,43 +27653,35 @@
                   ]
                 },
                 {
-                  "id": "bank-wall-19",
+                  "id": "bank-wall-15",
                   "type": "wall",
                   "pos": [120, 0.15, 158],
                   "yaw": 90,
                   "size": [20, 8, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": -8, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 8, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    { "along": 8, "width": 1.6, "bottom": 0, "top": 2.4 },
+                    { "along": -8, "width": 1.6, "bottom": 0, "top": 2.4 }
                   ]
                 },
                 {
-                  "id": "bank-wall-20",
+                  "id": "bank-wall-16",
                   "type": "door",
                   "pos": [108, 0.15, 148],
                   "size": [1.36, 2.18],
                   "color": "#4f3a2a"
                 },
                 {
-                  "id": "bank-wall-21",
+                  "id": "bank-wall-17",
                   "type": "door",
                   "pos": [116, 0.15, 168],
                   "size": [1.36, 2.18],
                   "color": "#4f3a2a"
                 },
                 {
-                  "id": "bank-wall-22",
+                  "id": "bank-wall-18",
                   "type": "door",
                   "pos": [120, 0.15, 171],
-                  "yaw": 90,
-                  "size": [1.36, 2.18],
-                  "color": "#4f3a2a"
-                },
-                {
-                  "id": "bank-wall-23",
-                  "type": "door",
-                  "pos": [124, 0.15, 168.5],
                   "yaw": 90,
                   "size": [1.36, 2.18],
                   "color": "#4f3a2a"
@@ -27792,19 +27720,11 @@
                 },
                 {
                   "type": "box",
-                  "pos": [122, 0.15, 141.86],
-                  "size": [4, 0.7, 0.08],
+                  "pos": [122.45, 0.15, 141.86],
+                  "size": [4.9, 0.7, 0.08],
                   "color": "#55575a",
                   "collide": false,
                   "id": "bank-trim-5"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.45, 0.15, 141.86],
-                  "size": [0.9, 0.7, 0.08],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-6"
                 },
                 {
                   "type": "box",
@@ -27812,7 +27732,7 @@
                   "size": [0.9, 0.7, 0.08],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-7"
+                  "id": "bank-trim-6"
                 },
                 {
                   "type": "box",
@@ -27820,7 +27740,7 @@
                   "size": [2.6, 0.18, 0.1],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-8"
+                  "id": "bank-trim-7"
                 },
                 {
                   "type": "box",
@@ -27828,7 +27748,7 @@
                   "size": [2.6, 0.22, 0.1],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-9"
+                  "id": "bank-trim-8"
                 },
                 {
                   "type": "box",
@@ -27836,7 +27756,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-10"
+                  "id": "bank-trim-9"
                 },
                 {
                   "type": "box",
@@ -27844,7 +27764,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-11"
+                  "id": "bank-trim-10"
                 },
                 {
                   "type": "box",
@@ -27852,7 +27772,7 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-12"
+                  "id": "bank-trim-11"
                 },
                 {
                   "type": "box",
@@ -27860,23 +27780,15 @@
                   "size": [8, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
+                  "id": "bank-trim-12"
+                },
+                {
+                  "type": "box",
+                  "pos": [122.45, 0.18, 142.115],
+                  "size": [4.9, 0.82, 0.03],
+                  "color": "#55575a",
+                  "collide": false,
                   "id": "bank-trim-13"
-                },
-                {
-                  "type": "box",
-                  "pos": [122, 0.18, 142.115],
-                  "size": [4, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-14"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.45, 0.18, 142.115],
-                  "size": [0.9, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-15"
                 },
                 {
                   "type": "box",
@@ -27884,7 +27796,7 @@
                   "size": [0.9, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-16"
+                  "id": "bank-trim-14"
                 },
                 {
                   "type": "box",
@@ -27892,7 +27804,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-17"
+                  "id": "bank-trim-15"
                 },
                 {
                   "type": "box",
@@ -27900,47 +27812,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-18"
-                },
-                {
-                  "type": "box",
-                  "pos": [104, 0.15, 167.86],
-                  "size": [4, 0.7, 0.08],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-19"
-                },
-                {
-                  "type": "box",
-                  "pos": [104, 0.18, 168.115],
-                  "size": [4, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-20"
-                },
-                {
-                  "type": "box",
-                  "pos": [104, 0.18, 173.885],
-                  "size": [4, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-21"
-                },
-                {
-                  "type": "box",
-                  "pos": [108, 0.18, 173.885],
-                  "size": [4, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-22"
-                },
-                {
-                  "type": "box",
-                  "pos": [111, 0.18, 173.885],
-                  "size": [2, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-23"
+                  "id": "bank-trim-16"
                 },
                 {
                   "type": "box",
@@ -27948,47 +27820,15 @@
                   "size": [8, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-24"
+                  "id": "bank-trim-17"
                 },
                 {
                   "type": "box",
-                  "pos": [122, 0.18, 173.885],
-                  "size": [4, 0.82, 0.03],
+                  "pos": [125, 0.18, 173.885],
+                  "size": [10, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-25"
-                },
-                {
-                  "type": "box",
-                  "pos": [127, 0.18, 173.885],
-                  "size": [6, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-26"
-                },
-                {
-                  "type": "box",
-                  "pos": [104, 0.15, 174.14],
-                  "size": [4, 0.7, 0.08],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-27"
-                },
-                {
-                  "type": "box",
-                  "pos": [108, 0.15, 174.14],
-                  "size": [4, 0.7, 0.08],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-28"
-                },
-                {
-                  "type": "box",
-                  "pos": [111, 0.15, 174.14],
-                  "size": [2, 0.7, 0.08],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-29"
+                  "id": "bank-trim-18"
                 },
                 {
                   "type": "box",
@@ -27996,39 +27836,15 @@
                   "size": [8, 0.7, 0.08],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-30"
+                  "id": "bank-trim-19"
                 },
                 {
                   "type": "box",
-                  "pos": [122, 0.15, 174.14],
-                  "size": [4, 0.7, 0.08],
+                  "pos": [125, 0.15, 174.14],
+                  "size": [10, 0.7, 0.08],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-31"
-                },
-                {
-                  "type": "box",
-                  "pos": [127, 0.15, 174.14],
-                  "size": [6, 0.7, 0.08],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-32"
-                },
-                {
-                  "type": "box",
-                  "pos": [106, 1.17, 174.15],
-                  "size": [2.6, 0.18, 0.1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-33"
-                },
-                {
-                  "type": "box",
-                  "pos": [106, 2.95, 174.15],
-                  "size": [2.6, 0.22, 0.1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-34"
+                  "id": "bank-trim-20"
                 },
                 {
                   "type": "box",
@@ -28036,7 +27852,7 @@
                   "size": [2.6, 0.18, 0.1],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-35"
+                  "id": "bank-trim-21"
                 },
                 {
                   "type": "box",
@@ -28044,103 +27860,71 @@
                   "size": [2.6, 0.22, 0.1],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-36"
+                  "id": "bank-trim-22"
                 },
                 {
                   "type": "box",
-                  "pos": [120.3, 0.18, 152.885],
-                  "size": [0.4, 0.82, 0.03],
+                  "pos": [120.65, 0.18, 153.885],
+                  "size": [1.1, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-37"
+                  "id": "bank-trim-23"
                 },
                 {
                   "type": "box",
-                  "pos": [122.9, 0.18, 152.885],
-                  "size": [2, 0.82, 0.03],
+                  "pos": [126.35, 0.18, 153.885],
+                  "size": [7.1, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-38"
+                  "id": "bank-trim-24"
                 },
                 {
                   "type": "box",
-                  "pos": [120.3, 0.18, 153.115],
-                  "size": [0.4, 0.82, 0.03],
+                  "pos": [120.65, 0.18, 154.115],
+                  "size": [1.1, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-39"
+                  "id": "bank-trim-25"
                 },
                 {
                   "type": "box",
-                  "pos": [122.9, 0.18, 153.115],
-                  "size": [2, 0.82, 0.03],
+                  "pos": [126.35, 0.18, 154.115],
+                  "size": [7.1, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-40"
+                  "id": "bank-trim-26"
                 },
                 {
                   "type": "box",
-                  "pos": [121.1, 0.18, 163.885],
-                  "size": [2, 0.82, 0.03],
+                  "pos": [122.55, 0.18, 163.885],
+                  "size": [4.9, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-41"
+                  "id": "bank-trim-27"
                 },
                 {
                   "type": "box",
-                  "pos": [123.75, 0.18, 163.885],
-                  "size": [0.5, 0.82, 0.03],
+                  "pos": [128.25, 0.18, 163.885],
+                  "size": [3.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-42"
+                  "id": "bank-trim-28"
                 },
                 {
                   "type": "box",
-                  "pos": [126.95, 0.18, 163.885],
-                  "size": [5.9, 0.82, 0.03],
+                  "pos": [122.55, 0.18, 164.115],
+                  "size": [4.9, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-43"
+                  "id": "bank-trim-29"
                 },
                 {
                   "type": "box",
-                  "pos": [121.1, 0.18, 164.115],
-                  "size": [2, 0.82, 0.03],
+                  "pos": [128.25, 0.18, 164.115],
+                  "size": [3.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-44"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.75, 0.18, 164.115],
-                  "size": [0.5, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-45"
-                },
-                {
-                  "type": "box",
-                  "pos": [126.95, 0.18, 164.115],
-                  "size": [5.9, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-46"
-                },
-                {
-                  "type": "box",
-                  "pos": [127, 0.18, 153.885],
-                  "size": [5.8, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-47"
-                },
-                {
-                  "type": "box",
-                  "pos": [127, 0.18, 154.115],
-                  "size": [5.8, 0.82, 0.03],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-48"
+                  "id": "bank-trim-30"
                 },
                 {
                   "type": "box",
@@ -28148,7 +27932,7 @@
                   "size": [1.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-49"
+                  "id": "bank-trim-31"
                 },
                 {
                   "type": "box",
@@ -28156,7 +27940,7 @@
                   "size": [1.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-50"
+                  "id": "bank-trim-32"
                 },
                 {
                   "type": "box",
@@ -28164,7 +27948,7 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-51"
+                  "id": "bank-trim-33"
                 },
                 {
                   "type": "box",
@@ -28172,7 +27956,7 @@
                   "size": [0.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-52"
+                  "id": "bank-trim-34"
                 },
                 {
                   "type": "box",
@@ -28180,7 +27964,7 @@
                   "size": [2.6, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-53"
+                  "id": "bank-trim-35"
                 },
                 {
                   "type": "box",
@@ -28188,7 +27972,7 @@
                   "size": [1.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-54"
+                  "id": "bank-trim-36"
                 },
                 {
                   "type": "box",
@@ -28196,7 +27980,7 @@
                   "size": [1.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-55"
+                  "id": "bank-trim-37"
                 },
                 {
                   "type": "box",
@@ -28204,7 +27988,7 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-56"
+                  "id": "bank-trim-38"
                 },
                 {
                   "type": "box",
@@ -28212,7 +27996,7 @@
                   "size": [0.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-57"
+                  "id": "bank-trim-39"
                 },
                 {
                   "type": "box",
@@ -28220,15 +28004,15 @@
                   "size": [2.6, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-58"
+                  "id": "bank-trim-40"
                 },
                 {
                   "type": "box",
-                  "pos": [107.1, 0.18, 167.885],
-                  "size": [2.2, 0.82, 0.03],
+                  "pos": [108, 0.18, 167.885],
+                  "size": [4, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-59"
+                  "id": "bank-trim-41"
                 },
                 {
                   "type": "box",
@@ -28236,7 +28020,7 @@
                   "size": [2, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-60"
+                  "id": "bank-trim-42"
                 },
                 {
                   "type": "box",
@@ -28244,7 +28028,7 @@
                   "size": [3.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-61"
+                  "id": "bank-trim-43"
                 },
                 {
                   "type": "box",
@@ -28252,23 +28036,23 @@
                   "size": [3.2, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-62"
+                  "id": "bank-trim-44"
                 },
                 {
                   "type": "box",
-                  "pos": [107.1, 0.18, 168.115],
-                  "size": [2.2, 0.82, 0.03],
+                  "pos": [108, 0.15, 168.14],
+                  "size": [4, 0.7, 0.08],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-63"
+                  "id": "bank-trim-45"
                 },
                 {
                   "type": "box",
-                  "pos": [111, 0.18, 168.115],
-                  "size": [2, 0.82, 0.03],
+                  "pos": [111, 0.15, 168.14],
+                  "size": [2, 0.7, 0.08],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-64"
+                  "id": "bank-trim-46"
                 },
                 {
                   "type": "box",
@@ -28276,7 +28060,7 @@
                   "size": [3.3, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-65"
+                  "id": "bank-trim-47"
                 },
                 {
                   "type": "box",
@@ -28284,71 +28068,7 @@
                   "size": [3.2, 0.82, 0.03],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-66"
-                },
-                {
-                  "type": "box",
-                  "pos": [101.86, 0.15, 145],
-                  "size": [0.08, 0.7, 5.8],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-67"
-                },
-                {
-                  "type": "box",
-                  "pos": [101.85, 0.87, 145],
-                  "size": [0.1, 0.18, 2.6],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-68"
-                },
-                {
-                  "type": "box",
-                  "pos": [101.85, 2.75, 145],
-                  "size": [0.1, 0.22, 2.6],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-69"
-                },
-                {
-                  "type": "box",
-                  "pos": [102.115, 0.18, 145],
-                  "size": [0.03, 0.82, 5.8],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-70"
-                },
-                {
-                  "type": "box",
-                  "pos": [101.86, 0.15, 171],
-                  "size": [0.08, 0.7, 5.8],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-71"
-                },
-                {
-                  "type": "box",
-                  "pos": [101.85, 1.17, 171],
-                  "size": [0.1, 0.18, 2.6],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-72"
-                },
-                {
-                  "type": "box",
-                  "pos": [101.85, 2.95, 171],
-                  "size": [0.1, 0.22, 2.6],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-73"
-                },
-                {
-                  "type": "box",
-                  "pos": [102.115, 0.18, 171],
-                  "size": [0.03, 0.82, 5.8],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-74"
+                  "id": "bank-trim-48"
                 },
                 {
                   "type": "box",
@@ -28356,7 +28076,7 @@
                   "size": [0.03, 0.82, 5.8],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-75"
+                  "id": "bank-trim-49"
                 },
                 {
                   "type": "box",
@@ -28364,7 +28084,7 @@
                   "size": [0.03, 0.82, 5.8],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-76"
+                  "id": "bank-trim-50"
                 },
                 {
                   "type": "box",
@@ -28372,7 +28092,7 @@
                   "size": [0.03, 0.82, 5.9],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-77"
+                  "id": "bank-trim-51"
                 },
                 {
                   "type": "box",
@@ -28380,7 +28100,7 @@
                   "size": [0.03, 0.82, 5.9],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-78"
+                  "id": "bank-trim-52"
                 },
                 {
                   "type": "box",
@@ -28388,7 +28108,7 @@
                   "size": [0.03, 0.82, 2.3],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-79"
+                  "id": "bank-trim-53"
                 },
                 {
                   "type": "box",
@@ -28396,7 +28116,7 @@
                   "size": [0.03, 0.82, 2.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-80"
+                  "id": "bank-trim-54"
                 },
                 {
                   "type": "box",
@@ -28404,7 +28124,7 @@
                   "size": [0.03, 0.82, 2.3],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-81"
+                  "id": "bank-trim-55"
                 },
                 {
                   "type": "box",
@@ -28412,15 +28132,47 @@
                   "size": [0.03, 0.82, 2.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-82"
+                  "id": "bank-trim-56"
                 },
                 {
                   "type": "box",
-                  "pos": [111.885, 0.18, 171],
+                  "pos": [101.86, 0.15, 145],
+                  "size": [0.08, 0.7, 5.8],
+                  "color": "#55575a",
+                  "collide": false,
+                  "id": "bank-trim-57"
+                },
+                {
+                  "type": "box",
+                  "pos": [101.85, 0.87, 145],
+                  "size": [0.1, 0.18, 2.6],
+                  "color": "#55575a",
+                  "collide": false,
+                  "id": "bank-trim-58"
+                },
+                {
+                  "type": "box",
+                  "pos": [101.85, 2.75, 145],
+                  "size": [0.1, 0.22, 2.6],
+                  "color": "#55575a",
+                  "collide": false,
+                  "id": "bank-trim-59"
+                },
+                {
+                  "type": "box",
+                  "pos": [102.115, 0.18, 145],
                   "size": [0.03, 0.82, 5.8],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-83"
+                  "id": "bank-trim-60"
+                },
+                {
+                  "type": "box",
+                  "pos": [111.86, 0.15, 171],
+                  "size": [0.08, 0.7, 5.8],
+                  "color": "#55575a",
+                  "collide": false,
+                  "id": "bank-trim-61"
                 },
                 {
                   "type": "box",
@@ -28428,135 +28180,7 @@
                   "size": [0.03, 0.82, 5.8],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-84"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.885, 0.18, 145.05],
-                  "size": [0.03, 0.82, 5.9],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-85"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.885, 0.18, 148.85],
-                  "size": [0.03, 0.82, 1.7],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-86"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.885, 0.18, 152.15],
-                  "size": [0.03, 0.82, 1.7],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-87"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.885, 0.18, 153.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-88"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.885, 0.18, 157.8],
-                  "size": [0.03, 0.82, 7.6],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-89"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.885, 0.18, 163.6],
-                  "size": [0.03, 0.82, 0.8],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-90"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.885, 0.18, 165.9],
-                  "size": [0.03, 0.82, 3.8],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-91"
-                },
-                {
-                  "type": "box",
-                  "pos": [123.885, 0.18, 171.55],
-                  "size": [0.03, 0.82, 4.7],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-92"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.115, 0.18, 145.05],
-                  "size": [0.03, 0.82, 5.9],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-93"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.115, 0.18, 148.85],
-                  "size": [0.03, 0.82, 1.7],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-94"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.115, 0.18, 152.15],
-                  "size": [0.03, 0.82, 1.7],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-95"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.115, 0.18, 153.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-96"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.115, 0.18, 157.8],
-                  "size": [0.03, 0.82, 7.6],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-97"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.115, 0.18, 163.6],
-                  "size": [0.03, 0.82, 0.8],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-98"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.115, 0.18, 165.9],
-                  "size": [0.03, 0.82, 3.8],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-99"
-                },
-                {
-                  "type": "box",
-                  "pos": [124.115, 0.18, 171.55],
-                  "size": [0.03, 0.82, 4.7],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-100"
+                  "id": "bank-trim-62"
                 },
                 {
                   "type": "box",
@@ -28564,23 +28188,15 @@
                   "size": [0.03, 0.82, 5.9],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-101"
+                  "id": "bank-trim-63"
                 },
                 {
                   "type": "box",
-                  "pos": [129.885, 0.18, 150.5],
-                  "size": [0.03, 0.82, 5],
+                  "pos": [129.885, 0.18, 151],
+                  "size": [0.03, 0.82, 6],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-102"
-                },
-                {
-                  "type": "box",
-                  "pos": [129.885, 0.18, 153.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-103"
+                  "id": "bank-trim-64"
                 },
                 {
                   "type": "box",
@@ -28588,7 +28204,7 @@
                   "size": [0.03, 0.82, 10],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-104"
+                  "id": "bank-trim-65"
                 },
                 {
                   "type": "box",
@@ -28596,7 +28212,7 @@
                   "size": [0.03, 0.82, 4],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-105"
+                  "id": "bank-trim-66"
                 },
                 {
                   "type": "box",
@@ -28604,7 +28220,7 @@
                   "size": [0.03, 0.82, 1.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-106"
+                  "id": "bank-trim-67"
                 },
                 {
                   "type": "box",
@@ -28612,7 +28228,7 @@
                   "size": [0.03, 0.82, 3.1],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-107"
+                  "id": "bank-trim-68"
                 },
                 {
                   "type": "box",
@@ -28620,23 +28236,15 @@
                   "size": [0.08, 0.7, 5.9],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-108"
+                  "id": "bank-trim-69"
                 },
                 {
                   "type": "box",
-                  "pos": [130.14, 0.15, 150.5],
-                  "size": [0.08, 0.7, 5],
+                  "pos": [130.14, 0.15, 151],
+                  "size": [0.08, 0.7, 6],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-109"
-                },
-                {
-                  "type": "box",
-                  "pos": [130.14, 0.15, 153.5],
-                  "size": [0.08, 0.7, 1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-110"
+                  "id": "bank-trim-70"
                 },
                 {
                   "type": "box",
@@ -28644,7 +28252,7 @@
                   "size": [0.08, 0.7, 10],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-111"
+                  "id": "bank-trim-71"
                 },
                 {
                   "type": "box",
@@ -28652,7 +28260,7 @@
                   "size": [0.08, 0.7, 4],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-112"
+                  "id": "bank-trim-72"
                 },
                 {
                   "type": "box",
@@ -28660,7 +28268,7 @@
                   "size": [0.08, 0.7, 1.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-113"
+                  "id": "bank-trim-73"
                 },
                 {
                   "type": "box",
@@ -28668,23 +28276,15 @@
                   "size": [0.08, 0.7, 3.1],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-114"
+                  "id": "bank-trim-74"
                 },
                 {
                   "type": "box",
-                  "pos": [105.86, 0.15, 150.55],
-                  "size": [0.08, 0.7, 4.9],
+                  "pos": [105.86, 0.15, 151.05],
+                  "size": [0.08, 0.7, 5.9],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-115"
-                },
-                {
-                  "type": "box",
-                  "pos": [105.86, 0.15, 153.5],
-                  "size": [0.08, 0.7, 1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-116"
+                  "id": "bank-trim-75"
                 },
                 {
                   "type": "box",
@@ -28692,7 +28292,7 @@
                   "size": [0.08, 0.7, 2.698],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-117"
+                  "id": "bank-trim-76"
                 },
                 {
                   "type": "box",
@@ -28700,7 +28300,7 @@
                   "size": [0.08, 0.7, 4.698],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-118"
+                  "id": "bank-trim-77"
                 },
                 {
                   "type": "box",
@@ -28708,7 +28308,7 @@
                   "size": [0.08, 0.7, 3.9],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-119"
+                  "id": "bank-trim-78"
                 },
                 {
                   "type": "box",
@@ -28716,7 +28316,7 @@
                   "size": [0.1, 0.18, 2.6],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-120"
+                  "id": "bank-trim-79"
                 },
                 {
                   "type": "box",
@@ -28724,7 +28324,7 @@
                   "size": [0.1, 0.22, 2.6],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-121"
+                  "id": "bank-trim-80"
                 },
                 {
                   "type": "box",
@@ -28732,7 +28332,7 @@
                   "size": [0.1, 0.18, 2.6],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-122"
+                  "id": "bank-trim-81"
                 },
                 {
                   "type": "box",
@@ -28740,23 +28340,15 @@
                   "size": [0.1, 0.22, 2.6],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-123"
+                  "id": "bank-trim-82"
                 },
                 {
                   "type": "box",
-                  "pos": [106.115, 0.18, 150.55],
-                  "size": [0.03, 0.82, 4.9],
+                  "pos": [106.115, 0.18, 151.05],
+                  "size": [0.03, 0.82, 5.9],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-124"
-                },
-                {
-                  "type": "box",
-                  "pos": [106.115, 0.18, 153.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-125"
+                  "id": "bank-trim-83"
                 },
                 {
                   "type": "box",
@@ -28764,7 +28356,7 @@
                   "size": [0.03, 0.82, 2.7],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-126"
+                  "id": "bank-trim-84"
                 },
                 {
                   "type": "box",
@@ -28772,7 +28364,7 @@
                   "size": [0.03, 0.82, 4.7],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-127"
+                  "id": "bank-trim-85"
                 },
                 {
                   "type": "box",
@@ -28780,7 +28372,7 @@
                   "size": [0.03, 0.82, 3.9],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-128"
+                  "id": "bank-trim-86"
                 },
                 {
                   "type": "box",
@@ -28788,23 +28380,15 @@
                   "size": [0.03, 0.82, 1.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-129"
+                  "id": "bank-trim-87"
                 },
                 {
                   "type": "box",
-                  "pos": [119.885, 0.18, 151.9],
-                  "size": [0.03, 0.82, 2.2],
+                  "pos": [119.885, 0.18, 152.4],
+                  "size": [0.03, 0.82, 3.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-130"
-                },
-                {
-                  "type": "box",
-                  "pos": [119.885, 0.18, 153.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-131"
+                  "id": "bank-trim-88"
                 },
                 {
                   "type": "box",
@@ -28812,7 +28396,7 @@
                   "size": [0.03, 0.82, 10],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-132"
+                  "id": "bank-trim-89"
                 },
                 {
                   "type": "box",
@@ -28820,7 +28404,7 @@
                   "size": [0.03, 0.82, 1.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-133"
+                  "id": "bank-trim-90"
                 },
                 {
                   "type": "box",
@@ -28828,7 +28412,7 @@
                   "size": [0.03, 0.82, 1.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-134"
+                  "id": "bank-trim-91"
                 },
                 {
                   "type": "box",
@@ -28836,23 +28420,15 @@
                   "size": [0.03, 0.82, 1.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-135"
+                  "id": "bank-trim-92"
                 },
                 {
                   "type": "box",
-                  "pos": [120.115, 0.18, 151.9],
-                  "size": [0.03, 0.82, 2.2],
+                  "pos": [120.115, 0.18, 152.4],
+                  "size": [0.03, 0.82, 3.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-136"
-                },
-                {
-                  "type": "box",
-                  "pos": [120.115, 0.18, 153.5],
-                  "size": [0.03, 0.82, 1],
-                  "color": "#55575a",
-                  "collide": false,
-                  "id": "bank-trim-137"
+                  "id": "bank-trim-93"
                 },
                 {
                   "type": "box",
@@ -28860,7 +28436,7 @@
                   "size": [0.03, 0.82, 10],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-138"
+                  "id": "bank-trim-94"
                 },
                 {
                   "type": "box",
@@ -28868,7 +28444,7 @@
                   "size": [0.03, 0.82, 1.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-139"
+                  "id": "bank-trim-95"
                 },
                 {
                   "type": "box",
@@ -28876,7 +28452,7 @@
                   "size": [0.03, 0.82, 1.2],
                   "color": "#55575a",
                   "collide": false,
-                  "id": "bank-trim-140"
+                  "id": "bank-trim-96"
                 },
                 {
                   "type": "box",
@@ -29013,6 +28589,36 @@
                   "size": [14.2, 2.85, 20.2],
                   "color": "#b9b6ae",
                   "id": "bank-hall-ceiling"
+                },
+                {
+                  "type": "box",
+                  "pos": [101.86, 0.15, 171.09],
+                  "size": [0.08, 0.7, 6.18],
+                  "color": "#55575a",
+                  "collide": false,
+                  "id": "bank-sealed-1-base-w"
+                },
+                {
+                  "type": "box",
+                  "pos": [106.9, 0.15, 174.14],
+                  "size": [10, 0.7, 0.08],
+                  "color": "#55575a",
+                  "collide": false,
+                  "id": "bank-sealed-1-base-s"
+                },
+                {
+                  "id": "bank-sealed-1-1",
+                  "type": "box",
+                  "pos": [103.9, 0.15, 168],
+                  "size": [4, 3.6, 0.2],
+                  "color": "#a3a09a"
+                },
+                {
+                  "id": "bank-sealed-1-2",
+                  "type": "box",
+                  "pos": [106.9, 0.15, 171.1],
+                  "size": [10, 3.6, 6],
+                  "color": "#a3a09a"
                 },
                 {
                   "type": "box",
@@ -29390,252 +28996,304 @@
                   "type": "prefab",
                   "prefab": "teller-counter",
                   "pos": [116, 0.15, 152.6],
-                  "id": "bank-f1-teller-counter",
+                  "id": "bank-hall-teller-counter-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "teller-counter",
                   "pos": [116, 0.15, 155.6],
-                  "id": "bank-f2-teller-counter",
+                  "id": "bank-hall-teller-counter-2",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "teller-counter",
                   "pos": [116, 0.15, 158.6],
-                  "id": "bank-f3-teller-counter",
+                  "id": "bank-hall-teller-counter-3",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "teller-counter",
                   "pos": [116, 0.15, 161.6],
-                  "id": "bank-f4-teller-counter",
+                  "id": "bank-hall-teller-counter-4",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "writing-island",
                   "pos": [110.2, 0.15, 153],
-                  "id": "bank-f5-writing-island",
+                  "id": "bank-hall-writing-island-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "writing-island",
                   "pos": [110.2, 0.15, 163.4],
-                  "id": "bank-f6-writing-island",
+                  "id": "bank-hall-writing-island-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "velvet-rope",
                   "pos": [113.2, 0.15, 156.4],
-                  "id": "bank-f7-velvet-rope",
+                  "id": "bank-hall-velvet-rope-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "velvet-rope",
                   "pos": [113.2, 0.15, 159.4],
-                  "id": "bank-f8-velvet-rope",
+                  "id": "bank-hall-velvet-rope-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mall-bench",
+                  "pos": [113, 0.15, 166.9],
+                  "id": "bank-hall-mall-bench-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mall-bench",
+                  "pos": [106.5, 0.15, 151.4],
+                  "id": "bank-hall-mall-bench-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "couch",
-                  "pos": [106.7, 0.15, 166.2],
-                  "id": "bank-f9-couch",
+                  "pos": [106.7, 0.15, 165.6],
+                  "id": "bank-hall-couch-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "coffee-table",
+                  "pos": [107.9, 0.15, 165.6],
+                  "id": "bank-hall-coffee-table-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [107, 0.15, 149],
-                  "id": "bank-f10-potted-plant"
+                  "pos": [106.6, 0.15, 149],
+                  "id": "bank-hall-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [119.2, 0.15, 149.2],
-                  "id": "bank-f11-potted-plant"
+                  "pos": [119.4, 0.15, 148.7],
+                  "id": "bank-hall-potted-plant-2"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "chandelier",
-                  "pos": [112.4, 8.15, 158],
-                  "id": "bank-f12-chandelier"
+                  "prefab": "potted-plant",
+                  "pos": [119.3, 0.15, 167.4],
+                  "id": "bank-hall-potted-plant-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [104.4, 0.15, 144.4],
-                  "id": "bank-f13-metal-desk",
+                  "id": "bank-accounts-metal-desk-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-chair",
                   "pos": [103.4, 0.15, 144.4],
-                  "id": "bank-f14-office-chair",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-desk",
-                  "pos": [104.8, 0.15, 171.6],
-                  "id": "bank-f15-metal-desk"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-desk",
-                  "pos": [110.4, 0.15, 171.8],
-                  "id": "bank-f16-metal-desk"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [102.5, 0.15, 173.295],
-                  "id": "bank-f17-metal-shelving",
+                  "id": "bank-accounts-office-chair-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [112.5, 0.15, 172.8],
-                  "id": "bank-f18-metal-shelving",
+                  "pos": [109.55, 0.15, 146],
+                  "id": "bank-accounts-metal-shelving-1",
                   "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [116, 0.15, 172.8],
+                  "id": "bank-manager-office-chair-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wooden-chair",
+                  "pos": [115.2, 0.15, 170.3],
+                  "id": "bank-manager-wooden-chair-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wooden-chair",
+                  "pos": [116.8, 0.15, 170.3],
+                  "id": "bank-manager-wooden-chair-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [112.45, 0.15, 172.6],
+                  "id": "bank-manager-metal-shelving-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [118.6, 0.15, 169.2],
+                  "id": "bank-manager-couch-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [119.2, 0.15, 173.2],
-                  "id": "bank-f19-potted-plant"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cash-bag-cage",
-                  "pos": [123.3, 0.15, 146],
-                  "id": "bank-f20-cash-bag-cage"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [120.5, 0.15, 144.4],
-                  "id": "bank-f21-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cash-bag-cage",
-                  "pos": [120.8, 0.15, 160.4],
-                  "id": "bank-f22-cash-bag-cage",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [123.5, 0.15, 172.6],
-                  "id": "bank-f23-metal-shelving",
-                  "yaw": 90
+                  "pos": [119.3, 0.15, 173.3],
+                  "id": "bank-manager-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "armored-van",
                   "pos": [127.2, 0.15, 148.6],
-                  "id": "bank-f24-armored-van"
+                  "id": "bank-bay-armored-van-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-bag-cage",
+                  "pos": [121.6, 0.15, 143.6],
+                  "id": "bank-bay-cash-bag-cage-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-bag-cage",
+                  "pos": [122.7, 0.15, 143.6],
+                  "id": "bank-bay-cash-bag-cage-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [120.45, 0.15, 146],
+                  "id": "bank-bay-metal-shelving-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [120.45, 0.15, 147.3],
+                  "id": "bank-bay-metal-shelving-2",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-pallet",
-                  "pos": [129.2, 0.15, 153.2],
-                  "id": "bank-f25-cash-pallet",
+                  "pos": [124.6, 0.15, 153.2],
+                  "id": "bank-bay-cash-pallet-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-counting-table",
-                  "pos": [125.4, 0.15, 156.6],
-                  "id": "bank-f26-cash-counting-table",
+                  "pos": [124, 0.15, 157.6],
+                  "id": "bank-counting-cash-counting-table-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-shelf",
-                  "pos": [124.5, 0.15, 159.2],
-                  "id": "bank-f27-cash-shelf",
+                  "pos": [120.45, 0.15, 157],
+                  "id": "bank-counting-cash-shelf-1",
                   "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-shelf",
+                  "pos": [120.45, 0.15, 158.3],
+                  "id": "bank-counting-cash-shelf-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-shelf",
+                  "pos": [120.45, 0.15, 159.6],
+                  "id": "bank-counting-cash-shelf-3",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-bag-cage",
+                  "pos": [121, 0.15, 163.3],
+                  "id": "bank-counting-cash-bag-cage-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-pallet",
+                  "pos": [122.8, 0.15, 163.2],
+                  "id": "bank-counting-cash-pallet-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table-set",
-                  "pos": [127.6, 0.15, 166.6],
-                  "id": "bank-f28-folding-table-set"
+                  "pos": [126, 0.15, 168],
+                  "id": "bank-staff-folding-table-set-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "vending-machine",
-                  "pos": [129.4, 0.15, 165],
-                  "id": "bank-f29-vending-machine",
+                  "pos": [129.5, 0.15, 165.4],
+                  "id": "bank-staff-vending-machine-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [124.9, 0.15, 172.6],
-                  "id": "bank-f30-couch",
-                  "yaw": 90
+                  "prefab": "water-cooler",
+                  "pos": [129.6, 0.15, 166.6],
+                  "id": "bank-staff-water-cooler-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "kitchen-run",
+                  "pos": [127.2, 0.15, 173.58],
+                  "id": "bank-staff-kitchen-run-1",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "fridge-v2",
-                  "pos": [126.6, 0.15, 173.2],
-                  "id": "bank-f31-fridge-v2",
+                  "pos": [125.2, 0.15, 173.2],
+                  "id": "bank-staff-fridge-v2-1",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "office-chair",
-                  "pos": [104.8, 0.15, 172.55],
-                  "id": "bank-f64-office-chair",
+                  "prefab": "couch",
+                  "pos": [122.6, 0.15, 173.4],
+                  "id": "bank-staff-couch-1",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "office-chair",
-                  "pos": [110.4, 0.15, 172.75],
-                  "id": "bank-f65-office-chair",
-                  "yaw": 180
+                  "prefab": "coffee-table",
+                  "pos": [122.6, 0.15, 172.2],
+                  "id": "bank-staff-coffee-table-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [104.8, 0.15, 170.45],
-                  "id": "bank-f66-wooden-chair"
+                  "prefab": "metal-shelving",
+                  "pos": [120.45, 0.15, 168.6],
+                  "id": "bank-staff-metal-shelving-1",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "wooden-chair",
-                  "pos": [110.4, 0.15, 170.65],
-                  "id": "bank-f67-wooden-chair"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "potted-plant",
-                  "pos": [102.7, 0.15, 168.7],
-                  "id": "bank-f68-potted-plant"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "notice-board",
-                  "pos": [111.88, 0.15, 170.6],
-                  "id": "bank-f69-notice-board",
-                  "yaw": -90
+                  "prefab": "chandelier",
+                  "pos": [112.4, 8.15, 158],
+                  "id": "bank-hall-chandelier"
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f2-teller-counter-loot",
+                  "id": "bank-hall-teller-counter-2-loot",
                   "pos": [116.2, 1.32, 155.8],
                   "mix": {
                     "blend": "bank-teller"
@@ -29644,7 +29302,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f3-teller-counter-loot",
+                  "id": "bank-hall-teller-counter-3-loot",
                   "pos": [116.2, 1.32, 158.8],
                   "mix": {
                     "blend": "bank-teller"
@@ -29653,7 +29311,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f4-teller-counter-loot",
+                  "id": "bank-hall-teller-counter-4-loot",
                   "pos": [116.2, 1.32, 161.8],
                   "mix": {
                     "blend": "bank-teller"
@@ -29662,8 +29320,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f26-cash-counting-table-loot",
-                  "pos": [125.72, 0.93, 156.66],
+                  "id": "bank-counting-cash-counting-table-1-loot",
+                  "pos": [124.32, 0.93, 157.66],
                   "mix": {
                     "blend": "bank-cash"
                   },
@@ -29671,8 +29329,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f27-cash-shelf-loot",
-                  "pos": [124.5, 1.22, 159.2],
+                  "id": "bank-counting-cash-shelf-1-loot",
+                  "pos": [120.45, 1.22, 157],
                   "mix": {
                     "blend": "bank-cash"
                   },
@@ -29680,8 +29338,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f18-loot",
-                  "pos": [112.5, 1.12, 172.8],
+                  "id": "bank-manager-shelving-loot",
+                  "pos": [112.45, 1.12, 172.6],
                   "mix": {
                     "blend": "office-desk"
                   },
@@ -29689,19 +29347,10 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f25-loot",
-                  "pos": [128.95, 1.17, 152.9],
+                  "id": "bank-bay-pallet-loot",
+                  "pos": [124.35, 1.17, 152.9],
                   "mix": {
                     "blend": "bank-cash"
-                  },
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "bank-f16-metal-desk-loot",
-                  "pos": [109.85, 0.93, 171.9],
-                  "mix": {
-                    "blend": "office-desk"
                   },
                   "chance": 0.5
                 }
@@ -29724,19 +29373,16 @@
                 {
                   "id": "bank-vault-wall-2",
                   "type": "wall",
-                  "pos": [113, -3.85, 152],
-                  "size": [13.8, 3.85, 0.2],
+                  "pos": [112.9, -3.85, 152],
+                  "size": [14, 3.85, 0.2],
                   "color": "#8b9094",
-                  "openings": [
-                    { "along": -3, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 4, "width": 1.4, "bottom": 0, "top": 2.2 }
-                  ]
+                  "openings": [{ "along": 4.1, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
                   "id": "bank-vault-wall-3",
                   "type": "wall",
-                  "pos": [112.9, -3.85, 162],
-                  "size": [14, 3.85, 0.2],
+                  "pos": [116.9, -3.85, 162],
+                  "size": [6, 3.85, 0.2],
                   "color": "#8b9094",
                   "openings": []
                 },
@@ -29759,9 +29405,9 @@
                 {
                   "id": "bank-vault-wall-6",
                   "type": "wall",
-                  "pos": [106, -3.85, 152],
+                  "pos": [106, -3.85, 147],
                   "yaw": 90,
-                  "size": [19.8, 3.85, 0.2],
+                  "size": [9.8, 3.85, 0.2],
                   "color": "#8b9094",
                   "openings": []
                 },
@@ -29811,24 +29457,17 @@
                 },
                 {
                   "type": "box",
-                  "pos": [110, -4.25, 157],
-                  "size": [8, 0.4, 10],
-                  "color": "#6f7376",
-                  "id": "bank-vault-floor-2"
-                },
-                {
-                  "type": "box",
                   "pos": [117, -4.25, 157],
                   "size": [6, 0.4, 10],
                   "color": "#6f7376",
-                  "id": "bank-vault-floor-3"
+                  "id": "bank-vault-floor-2"
                 },
                 {
                   "type": "box",
                   "pos": [125, -4.25, 156],
                   "size": [10, 0.4, 16],
                   "color": "#6f7376",
-                  "id": "bank-vault-floor-4"
+                  "id": "bank-vault-floor-3"
                 },
                 {
                   "id": "bank-vault-ceiling-1",
@@ -29875,68 +29514,47 @@
                 {
                   "id": "bank-vault-ceiling-7",
                   "type": "box",
-                  "pos": [110, -0.95, 153.3],
-                  "size": [7.8, 0.95, 2.4],
-                  "color": "#8b9094"
-                },
-                {
-                  "id": "bank-vault-ceiling-8",
-                  "type": "box",
                   "pos": [117, -0.95, 153.3],
                   "size": [5.8, 0.95, 2.4],
                   "color": "#8b9094"
                 },
                 {
-                  "id": "bank-vault-ceiling-9",
+                  "id": "bank-vault-ceiling-8",
                   "type": "box",
                   "pos": [125, -0.95, 153.3],
                   "size": [9.8, 0.95, 2.4],
                   "color": "#8b9094"
                 },
                 {
-                  "id": "bank-vault-ceiling-10",
-                  "type": "box",
-                  "pos": [110, -0.95, 157.7],
-                  "size": [7.8, 0.95, 6.4],
-                  "color": "#8b9094"
-                },
-                {
-                  "id": "bank-vault-ceiling-11",
+                  "id": "bank-vault-ceiling-9",
                   "type": "box",
                   "pos": [117, -0.95, 157.7],
                   "size": [5.8, 0.95, 6.4],
                   "color": "#8b9094"
                 },
                 {
-                  "id": "bank-vault-ceiling-12",
+                  "id": "bank-vault-ceiling-10",
                   "type": "box",
                   "pos": [123.7, -0.95, 157.7],
                   "size": [7.2, 0.95, 6.4],
                   "color": "#8b9094"
                 },
                 {
-                  "id": "bank-vault-ceiling-13",
-                  "type": "box",
-                  "pos": [110, -0.95, 161.4],
-                  "size": [7.8, 0.95, 1],
-                  "color": "#8b9094"
-                },
-                {
-                  "id": "bank-vault-ceiling-14",
+                  "id": "bank-vault-ceiling-11",
                   "type": "box",
                   "pos": [117, -0.95, 161.4],
                   "size": [5.8, 0.95, 1],
                   "color": "#8b9094"
                 },
                 {
-                  "id": "bank-vault-ceiling-15",
+                  "id": "bank-vault-ceiling-12",
                   "type": "box",
                   "pos": [125, -0.95, 161.4],
                   "size": [9.8, 0.95, 1],
                   "color": "#8b9094"
                 },
                 {
-                  "id": "bank-vault-ceiling-16",
+                  "id": "bank-vault-ceiling-13",
                   "type": "box",
                   "pos": [125, -0.95, 162.9],
                   "size": [9.8, 0.95, 2],
@@ -29975,110 +29593,30 @@
                 },
                 {
                   "type": "box",
-                  "pos": [110, -3.85, 157],
-                  "size": [7.8, 0.02, 9.8],
+                  "pos": [109.309, -3.85, 150.7],
+                  "size": [6.418, 0.02, 2.4],
                   "color": "#5b3f3c",
                   "collide": false,
                   "id": "bank-viewing-carpet"
                 },
                 {
                   "type": "box",
-                  "pos": [107.35, -3.85, 153.4],
-                  "size": [2.5, 2.3, 0.12],
+                  "pos": [109.26, -3.85, 150.7],
+                  "size": [0.12, 2.3, 2.4],
                   "color": "#553a2a",
                   "id": "bank-booth-side-1"
                 },
                 {
                   "type": "box",
-                  "pos": [107.35, -3.85, 156.2],
-                  "size": [2.5, 2.3, 0.12],
+                  "pos": [112.46, -3.85, 150.7],
+                  "size": [0.12, 2.3, 2.4],
                   "color": "#553a2a",
                   "id": "bank-booth-side-2"
                 },
                 {
-                  "type": "box",
-                  "pos": [107.35, -3.85, 159],
-                  "size": [2.5, 2.3, 0.12],
-                  "color": "#553a2a",
-                  "id": "bank-booth-side-3"
-                },
-                {
-                  "type": "box",
-                  "pos": [107.35, -3.85, 161.8],
-                  "size": [2.5, 2.3, 0.12],
-                  "color": "#553a2a",
-                  "id": "bank-booth-side-4"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -3.85, 153.8],
-                  "size": [0.12, 2.3, 0.68],
-                  "color": "#553a2a",
-                  "id": "bank-booth-1-l"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -3.85, 155.8],
-                  "size": [0.12, 2.3, 0.68],
-                  "color": "#553a2a",
-                  "id": "bank-booth-1-r"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -1.65, 154.8],
-                  "size": [0.16, 0.1, 1.32],
-                  "color": "#b08d45",
-                  "collide": false,
-                  "id": "bank-booth-1-rail"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -3.85, 156.6],
-                  "size": [0.12, 2.3, 0.68],
-                  "color": "#553a2a",
-                  "id": "bank-booth-2-l"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -3.85, 158.6],
-                  "size": [0.12, 2.3, 0.68],
-                  "color": "#553a2a",
-                  "id": "bank-booth-2-r"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -1.65, 157.6],
-                  "size": [0.16, 0.1, 1.32],
-                  "color": "#b08d45",
-                  "collide": false,
-                  "id": "bank-booth-2-rail"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -3.85, 159.4],
-                  "size": [0.12, 2.3, 0.68],
-                  "color": "#553a2a",
-                  "id": "bank-booth-3-l"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -3.85, 161.4],
-                  "size": [0.12, 2.3, 0.68],
-                  "color": "#553a2a",
-                  "id": "bank-booth-3-r"
-                },
-                {
-                  "type": "box",
-                  "pos": [108.54, -1.65, 160.4],
-                  "size": [0.16, 0.1, 1.32],
-                  "color": "#b08d45",
-                  "collide": false,
-                  "id": "bank-booth-3-rail"
-                },
-                {
                   "id": "bank-viewing-sign-1",
                   "type": "box",
-                  "pos": [111.715, -1.32, 151.87],
+                  "pos": [111.015, -1.32, 151.87],
                   "size": [0.07, 0.28, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30086,7 +29624,7 @@
                 {
                   "id": "bank-viewing-sign-2",
                   "type": "box",
-                  "pos": [111.575, -1.32, 151.87],
+                  "pos": [110.875, -1.32, 151.87],
                   "size": [0.07, 0.28, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30094,7 +29632,7 @@
                 {
                   "id": "bank-viewing-sign-3",
                   "type": "box",
-                  "pos": [111.645, -1.39, 151.87],
+                  "pos": [110.945, -1.39, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30102,7 +29640,7 @@
                 {
                   "id": "bank-viewing-sign-4",
                   "type": "box",
-                  "pos": [111.365, -1.11, 151.87],
+                  "pos": [110.665, -1.11, 151.87],
                   "size": [0.21, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30110,7 +29648,7 @@
                 {
                   "id": "bank-viewing-sign-5",
                   "type": "box",
-                  "pos": [111.365, -1.32, 151.87],
+                  "pos": [110.665, -1.32, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30118,7 +29656,7 @@
                 {
                   "id": "bank-viewing-sign-6",
                   "type": "box",
-                  "pos": [111.365, -1.39, 151.87],
+                  "pos": [110.665, -1.39, 151.87],
                   "size": [0.21, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30126,7 +29664,7 @@
                 {
                   "id": "bank-viewing-sign-7",
                   "type": "box",
-                  "pos": [111.085, -1.11, 151.87],
+                  "pos": [110.385, -1.11, 151.87],
                   "size": [0.21, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30134,7 +29672,7 @@
                 {
                   "id": "bank-viewing-sign-8",
                   "type": "box",
-                  "pos": [111.155, -1.18, 151.87],
+                  "pos": [110.455, -1.18, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30142,7 +29680,7 @@
                 {
                   "id": "bank-viewing-sign-9",
                   "type": "box",
-                  "pos": [111.12, -1.25, 151.87],
+                  "pos": [110.42, -1.25, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30150,7 +29688,7 @@
                 {
                   "id": "bank-viewing-sign-10",
                   "type": "box",
-                  "pos": [111.155, -1.32, 151.87],
+                  "pos": [110.455, -1.32, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30158,7 +29696,7 @@
                 {
                   "id": "bank-viewing-sign-11",
                   "type": "box",
-                  "pos": [111.085, -1.39, 151.87],
+                  "pos": [110.385, -1.39, 151.87],
                   "size": [0.21, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30166,7 +29704,7 @@
                 {
                   "id": "bank-viewing-sign-12",
                   "type": "box",
-                  "pos": [110.875, -1.25, 151.87],
+                  "pos": [110.175, -1.25, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30174,7 +29712,7 @@
                 {
                   "id": "bank-viewing-sign-13",
                   "type": "box",
-                  "pos": [110.595, -1.25, 151.87],
+                  "pos": [109.895, -1.25, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30182,7 +29720,7 @@
                 {
                   "id": "bank-viewing-sign-14",
                   "type": "box",
-                  "pos": [110.735, -1.25, 151.87],
+                  "pos": [110.035, -1.25, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30190,7 +29728,7 @@
                 {
                   "id": "bank-viewing-sign-15",
                   "type": "box",
-                  "pos": [110.84, -1.32, 151.87],
+                  "pos": [110.14, -1.32, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30198,7 +29736,7 @@
                 {
                   "id": "bank-viewing-sign-16",
                   "type": "box",
-                  "pos": [110.63, -1.32, 151.87],
+                  "pos": [109.93, -1.32, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30206,7 +29744,7 @@
                 {
                   "id": "bank-viewing-sign-17",
                   "type": "box",
-                  "pos": [110.875, -1.39, 151.87],
+                  "pos": [110.175, -1.39, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30214,7 +29752,7 @@
                 {
                   "id": "bank-viewing-sign-18",
                   "type": "box",
-                  "pos": [110.595, -1.39, 151.87],
+                  "pos": [109.895, -1.39, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30222,7 +29760,7 @@
                 {
                   "id": "bank-viewing-sign-19",
                   "type": "box",
-                  "pos": [110.385, -1.11, 151.87],
+                  "pos": [109.685, -1.11, 151.87],
                   "size": [0.21, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30230,7 +29768,7 @@
                 {
                   "id": "bank-viewing-sign-20",
                   "type": "box",
-                  "pos": [110.385, -1.32, 151.87],
+                  "pos": [109.685, -1.32, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30238,7 +29776,7 @@
                 {
                   "id": "bank-viewing-sign-21",
                   "type": "box",
-                  "pos": [110.385, -1.39, 151.87],
+                  "pos": [109.685, -1.39, 151.87],
                   "size": [0.21, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30246,7 +29784,7 @@
                 {
                   "id": "bank-viewing-sign-22",
                   "type": "box",
-                  "pos": [110.175, -1.11, 151.87],
+                  "pos": [109.475, -1.11, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30254,7 +29792,7 @@
                 {
                   "id": "bank-viewing-sign-23",
                   "type": "box",
-                  "pos": [109.965, -1.18, 151.87],
+                  "pos": [109.265, -1.18, 151.87],
                   "size": [0.07, 0.14, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30262,7 +29800,7 @@
                 {
                   "id": "bank-viewing-sign-24",
                   "type": "box",
-                  "pos": [110.14, -1.18, 151.87],
+                  "pos": [109.44, -1.18, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30270,7 +29808,7 @@
                 {
                   "id": "bank-viewing-sign-25",
                   "type": "box",
-                  "pos": [110.175, -1.39, 151.87],
+                  "pos": [109.475, -1.39, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30278,7 +29816,7 @@
                 {
                   "id": "bank-viewing-sign-26",
                   "type": "box",
-                  "pos": [110, -1.25, 151.87],
+                  "pos": [109.3, -1.25, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30286,7 +29824,7 @@
                 {
                   "id": "bank-viewing-sign-27",
                   "type": "box",
-                  "pos": [109.965, -1.39, 151.87],
+                  "pos": [109.265, -1.39, 151.87],
                   "size": [0.07, 0.14, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30294,7 +29832,7 @@
                 {
                   "id": "bank-viewing-sign-28",
                   "type": "box",
-                  "pos": [109.72, -1.11, 151.87],
+                  "pos": [109.02, -1.11, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30302,7 +29840,7 @@
                 {
                   "id": "bank-viewing-sign-29",
                   "type": "box",
-                  "pos": [109.825, -1.32, 151.87],
+                  "pos": [109.125, -1.32, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30310,7 +29848,7 @@
                 {
                   "id": "bank-viewing-sign-30",
                   "type": "box",
-                  "pos": [109.685, -1.32, 151.87],
+                  "pos": [108.985, -1.32, 151.87],
                   "size": [0.07, 0.14, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30318,7 +29856,7 @@
                 {
                   "id": "bank-viewing-sign-31",
                   "type": "box",
-                  "pos": [109.72, -1.39, 151.87],
+                  "pos": [109.02, -1.39, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30326,7 +29864,7 @@
                 {
                   "id": "bank-viewing-sign-32",
                   "type": "box",
-                  "pos": [109.37, -1.11, 151.87],
+                  "pos": [108.67, -1.11, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30334,7 +29872,7 @@
                 {
                   "id": "bank-viewing-sign-33",
                   "type": "box",
-                  "pos": [109.405, -1.18, 151.87],
+                  "pos": [108.705, -1.18, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30342,7 +29880,7 @@
                 {
                   "id": "bank-viewing-sign-34",
                   "type": "box",
-                  "pos": [109.265, -1.18, 151.87],
+                  "pos": [108.565, -1.18, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30350,7 +29888,7 @@
                 {
                   "id": "bank-viewing-sign-35",
                   "type": "box",
-                  "pos": [109.37, -1.25, 151.87],
+                  "pos": [108.67, -1.25, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30358,7 +29896,7 @@
                 {
                   "id": "bank-viewing-sign-36",
                   "type": "box",
-                  "pos": [109.405, -1.39, 151.87],
+                  "pos": [108.705, -1.39, 151.87],
                   "size": [0.07, 0.14, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30366,7 +29904,7 @@
                 {
                   "id": "bank-viewing-sign-37",
                   "type": "box",
-                  "pos": [109.265, -1.39, 151.87],
+                  "pos": [108.565, -1.39, 151.87],
                   "size": [0.07, 0.14, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30374,7 +29912,7 @@
                 {
                   "id": "bank-viewing-sign-38",
                   "type": "box",
-                  "pos": [109.055, -1.11, 151.87],
+                  "pos": [108.355, -1.11, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30382,7 +29920,7 @@
                 {
                   "id": "bank-viewing-sign-39",
                   "type": "box",
-                  "pos": [109.125, -1.32, 151.87],
+                  "pos": [108.425, -1.32, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30390,7 +29928,7 @@
                 {
                   "id": "bank-viewing-sign-40",
                   "type": "box",
-                  "pos": [108.985, -1.32, 151.87],
+                  "pos": [108.285, -1.32, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30398,7 +29936,7 @@
                 {
                   "id": "bank-viewing-sign-41",
                   "type": "box",
-                  "pos": [109.055, -1.39, 151.87],
+                  "pos": [108.355, -1.39, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30406,7 +29944,7 @@
                 {
                   "id": "bank-viewing-sign-42",
                   "type": "box",
-                  "pos": [108.775, -1.11, 151.87],
+                  "pos": [108.075, -1.11, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30414,7 +29952,7 @@
                 {
                   "id": "bank-viewing-sign-43",
                   "type": "box",
-                  "pos": [108.845, -1.32, 151.87],
+                  "pos": [108.145, -1.32, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30422,7 +29960,7 @@
                 {
                   "id": "bank-viewing-sign-44",
                   "type": "box",
-                  "pos": [108.705, -1.32, 151.87],
+                  "pos": [108.005, -1.32, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30430,7 +29968,7 @@
                 {
                   "id": "bank-viewing-sign-45",
                   "type": "box",
-                  "pos": [108.775, -1.39, 151.87],
+                  "pos": [108.075, -1.39, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30438,7 +29976,7 @@
                 {
                   "id": "bank-viewing-sign-46",
                   "type": "box",
-                  "pos": [108.565, -1.11, 151.87],
+                  "pos": [107.865, -1.11, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30446,7 +29984,7 @@
                 {
                   "id": "bank-viewing-sign-47",
                   "type": "box",
-                  "pos": [108.285, -1.11, 151.87],
+                  "pos": [107.585, -1.11, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30454,7 +29992,7 @@
                 {
                   "id": "bank-viewing-sign-48",
                   "type": "box",
-                  "pos": [108.53, -1.18, 151.87],
+                  "pos": [107.83, -1.18, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30462,7 +30000,7 @@
                 {
                   "id": "bank-viewing-sign-49",
                   "type": "box",
-                  "pos": [108.32, -1.18, 151.87],
+                  "pos": [107.62, -1.18, 151.87],
                   "size": [0.14, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30470,7 +30008,7 @@
                 {
                   "id": "bank-viewing-sign-50",
                   "type": "box",
-                  "pos": [108.565, -1.39, 151.87],
+                  "pos": [107.865, -1.39, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30478,7 +30016,7 @@
                 {
                   "id": "bank-viewing-sign-51",
                   "type": "box",
-                  "pos": [108.425, -1.25, 151.87],
+                  "pos": [107.725, -1.25, 151.87],
                   "size": [0.07, 0.07, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30486,7 +30024,7 @@
                 {
                   "id": "bank-viewing-sign-52",
                   "type": "box",
-                  "pos": [108.285, -1.39, 151.87],
+                  "pos": [107.585, -1.39, 151.87],
                   "size": [0.07, 0.21, 0.02],
                   "color": "#b08d45",
                   "collide": false
@@ -30494,35 +30032,65 @@
                 {
                   "type": "prefab",
                   "prefab": "reception-desk",
-                  "pos": [109.4, -3.85, 148],
-                  "id": "bank-f32-reception-desk",
+                  "pos": [106.75, -3.85, 146.6],
+                  "id": "bank-lobby-reception-desk-1",
                   "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "desk",
+                  "pos": [107.6, -3.85, 151.4],
+                  "id": "bank-lobby-desk-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [107.6, -3.85, 150.5],
+                  "id": "bank-lobby-office-chair-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "desk",
+                  "pos": [110.8, -3.85, 151.4],
+                  "id": "bank-lobby-desk-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [110.8, -3.85, 150.5],
+                  "id": "bank-lobby-office-chair-2",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "vault-drill",
+                  "pos": [114.7, -3.85, 150.481],
+                  "id": "bank-lobby-vault-drill-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cable-drum-small",
+                  "pos": [113.4, -3.85, 148.6],
+                  "id": "bank-lobby-cable-drum-small-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [118.9, -3.85, 146],
+                  "id": "bank-lobby-wood-pallet-boxes-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "velvet-rope",
-                  "pos": [113.4, -3.85, 148.4],
-                  "id": "bank-f33-velvet-rope",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "potted-plant",
-                  "pos": [106.8, -3.85, 151.2],
-                  "id": "bank-f34-potted-plant"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-desk",
-                  "pos": [112.8, -3.85, 160.6],
-                  "id": "bank-f35-metal-desk",
-                  "yaw": 180
+                  "pos": [116.4, -3.85, 147.4],
+                  "id": "bank-lobby-velvet-rope-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [119.6, -3.85, 155.2],
-                  "id": "bank-f36-deposit-boxes",
+                  "id": "bank-deposit-deposit-boxes-1",
                   "yaw": -90,
                   "loot": {
                     "container": "deposit-boxes",
@@ -30537,7 +30105,7 @@
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [119.6, -3.85, 158.3],
-                  "id": "bank-f37-deposit-boxes",
+                  "id": "bank-deposit-deposit-boxes-2",
                   "yaw": -90,
                   "loot": {
                     "container": "deposit-boxes",
@@ -30552,7 +30120,7 @@
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [114.4, -3.85, 156.4],
-                  "id": "bank-f38-deposit-boxes",
+                  "id": "bank-deposit-deposit-boxes-3",
                   "yaw": 90,
                   "loot": {
                     "container": "deposit-boxes",
@@ -30567,7 +30135,7 @@
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [114.4, -3.85, 159.5],
-                  "id": "bank-f39-deposit-boxes",
+                  "id": "bank-deposit-deposit-boxes-4",
                   "yaw": 90,
                   "loot": {
                     "container": "deposit-boxes",
@@ -30582,7 +30150,7 @@
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [117, -3.85, 161.6],
-                  "id": "bank-f40-deposit-boxes",
+                  "id": "bank-deposit-deposit-boxes-5",
                   "yaw": 180,
                   "loot": {
                     "container": "deposit-boxes",
@@ -30595,156 +30163,119 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "vault-door-frame",
-                  "pos": [120, -3.85, 150],
-                  "id": "bank-f41-vault-door-frame",
+                  "prefab": "crate-pallet",
+                  "pos": [123.4, -3.85, 149.65],
+                  "id": "bank-cash-crate-pallet-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "vault-door-open",
-                  "pos": [120.75, -3.85, 151.93],
-                  "id": "bank-f42-vault-door-open",
-                  "yaw": 105
+                  "prefab": "crate-pallet",
+                  "pos": [123.4, -3.85, 150.9],
+                  "id": "bank-cash-crate-pallet-2",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "cash-pallet",
-                  "pos": [124, -3.85, 151],
-                  "id": "bank-f43-cash-pallet"
+                  "prefab": "crate-pallet",
+                  "pos": [123.4, -3.85, 152.15],
+                  "id": "bank-cash-crate-pallet-3",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "cash-pallet",
-                  "pos": [125.4, -3.85, 151.2],
-                  "id": "bank-f44-cash-pallet",
-                  "yaw": 6
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cash-pallet",
-                  "pos": [123.4, -3.85, 155.8],
-                  "id": "bank-f45-cash-pallet",
+                  "prefab": "crate-pallet",
+                  "pos": [123.4, -3.85, 153.4],
+                  "id": "bank-cash-crate-pallet-4",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-pallet",
-                  "pos": [123.4, -3.85, 157.2],
-                  "id": "bank-f46-cash-pallet",
-                  "yaw": 84
+                  "pos": [125.2, -3.85, 150.2],
+                  "id": "bank-cash-cash-pallet-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-pallet",
+                  "pos": [125.2, -3.85, 151.8],
+                  "id": "bank-cash-cash-pallet-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-pallet",
+                  "pos": [122.6, -3.85, 156.4],
+                  "id": "bank-cash-cash-pallet-3",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cash-pallet",
+                  "pos": [122.6, -3.85, 157.8],
+                  "id": "bank-cash-cash-pallet-4",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-pallet",
                   "pos": [124.2, -3.85, 161.6],
-                  "id": "bank-f47-cash-pallet"
+                  "id": "bank-cash-cash-pallet-5"
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-shelf",
                   "pos": [120.5, -3.85, 157],
-                  "id": "bank-f48-cash-shelf",
+                  "id": "bank-cash-cash-shelf-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-shelf",
                   "pos": [120.5, -3.85, 158.4],
-                  "id": "bank-f49-cash-shelf",
+                  "id": "bank-cash-cash-shelf-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-shelf",
-                  "pos": [126.4, -3.85, 149],
-                  "id": "bank-f50-cash-shelf"
+                  "pos": [128, -3.85, 148.4],
+                  "id": "bank-cash-cash-shelf-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-shelf",
-                  "pos": [127.8, -3.85, 149],
-                  "id": "bank-f51-cash-shelf"
+                  "pos": [129.25, -3.85, 148.4],
+                  "id": "bank-cash-cash-shelf-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-bag-cage",
                   "pos": [125.4, -3.85, 157.4],
-                  "id": "bank-f52-cash-bag-cage",
-                  "yaw": 20
+                  "id": "bank-cash-cash-bag-cage-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "cash-counting-table",
                   "pos": [126, -3.85, 162.6],
-                  "id": "bank-f53-cash-counting-table"
+                  "id": "bank-cash-cash-counting-table-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "desk",
-                  "pos": [106.52, -3.85, 154.8],
-                  "id": "bank-f55-desk",
+                  "prefab": "vault-door-frame",
+                  "pos": [120, -3.85, 150],
+                  "id": "bank-vault-door-frame",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "office-chair",
-                  "pos": [107.4, -3.85, 154.8],
-                  "id": "bank-f56-office-chair",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "desk",
-                  "pos": [106.52, -3.85, 157.6],
-                  "id": "bank-f57-desk",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "office-chair",
-                  "pos": [107.4, -3.85, 157.6],
-                  "id": "bank-f58-office-chair",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "desk",
-                  "pos": [106.52, -3.85, 160.4],
-                  "id": "bank-f59-desk",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "office-chair",
-                  "pos": [107.4, -3.85, 160.4],
-                  "id": "bank-f60-office-chair",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "vault-drill",
-                  "pos": [113.9, -3.85, 156.6],
-                  "id": "bank-f61-vault-drill",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cable-drum-small",
-                  "pos": [113, -3.85, 153.8],
-                  "id": "bank-f62-cable-drum-small",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wood-pallet-boxes",
-                  "pos": [113.2, -3.85, 158.8],
-                  "id": "bank-f63-wood-pallet-boxes",
-                  "yaw": 90
+                  "prefab": "vault-door-open",
+                  "pos": [120.75, -3.85, 151.93],
+                  "id": "bank-vault-door-open",
+                  "yaw": 105
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f48-cash-shelf-loot",
+                  "id": "bank-cash-cash-shelf-1-loot",
                   "pos": [120.5, -2.78, 157],
                   "mix": {
                     "blend": "bank-cash"
@@ -30753,8 +30284,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f50-cash-shelf-loot",
-                  "pos": [126.4, -2.78, 149],
+                  "id": "bank-cash-cash-shelf-3-loot",
+                  "pos": [128, -2.78, 148.4],
                   "mix": {
                     "blend": "bank-cash"
                   },
@@ -30762,7 +30293,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "bank-f53-cash-loot",
+                  "id": "bank-cash-table-loot",
                   "pos": [125.94, -3.07, 162.92],
                   "mix": {
                     "blend": "bank-cash"
@@ -103657,7 +103188,7 @@
         {
           "type": "prefab",
           "prefab": "filing-cabinet",
-          "pos": [107.6, 0.15, 173.585],
+          "pos": [113, 0.15, 173.5],
           "id": "bank-loot-loans-files",
           "yaw": 180,
           "loot": {
@@ -104415,7 +103946,7 @@
     "fields": {
       "name": "db56fd805947",
       "environment": "bed72e2d2df0",
-      "terrain": "828019747223",
+      "terrain": "a16dc2891f32",
       "hearingScale": "fbccebab4a05",
       "scavStartShare": "7177575ab526",
       "scavPerSlot": "77de68daecd8",
@@ -104425,9 +103956,9 @@
     "groups": {
       "spawns": "9c45b02ba3e7",
       "quests": "bc15771b9400",
-      "ai/scavs-at-the-places": "1ce23d442fd9",
+      "ai/scavs-at-the-places": "dcbfa6935c3a",
       "ai/roaming-scavs": "88c9fd9c36cd",
-      "ai/points-of-interest": "0aa4d835eed0",
+      "ai/points-of-interest": "818d4c56ff5f",
       "ai": "b9ae3b4b3576",
       "blocks": "ce26a115c8ca",
       "plaza": "2ef2a5b3c5e7",
@@ -104442,8 +103973,8 @@
       "places/office/office-furniture": "b064875e6872",
       "places/office/office-outside": "e2659ffec3b2",
       "places/office": "ecef38c9229b",
-      "places/bank/bank-ground": "7ece4c10c45c",
-      "places/bank/bank-vault": "4c9cabf9cd2e",
+      "places/bank/bank-ground": "1f1946d347c6",
+      "places/bank/bank-vault": "7561b159df11",
       "places/bank/bank-outside": "a3b2c7713f09",
       "places/bank": "efb0ead9b093",
       "places/supermarket/market-structure": "aacb9e719127",
@@ -104529,7 +104060,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "75862d7fa702"
+      "loot-furniture": "5955da056872"
     }
   }
 }

@@ -7,6 +7,11 @@
 // The vault level stands in terrain holes: its walls run up to the
 // street, its ceilings fill between them, and the block slab above is open only over the two
 // stairs (`bankOpenings`). Its rooms are on the terrain's 2 m cells. Map meters.
+//
+// The rooms, the ways through and every piece are the plan's (scripts/calder-bank-plan.mjs):
+// change the plan, not this builder. What the plan closes off is solid on the street floor
+// and never dug on the vault level.
+import { BANK, FOOT, PUBLIC, STAFF } from './calder-bank-plan.mjs';
 import { DEPOSIT_KEY } from './calder-loot.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
@@ -32,20 +37,14 @@ const C = {
   carpet: '#5b3f3c',
 };
 
-const FOOT = [102, 142, 130, 174];
-const HALL = [106, 148, 120, 168];
+const [GROUND, VAULT] = BANK.floors;
+const open = (f) => f.rooms.filter((r) => r.kind !== 'sealed');
+const HALL = GROUND.rooms.find((r) => r.key === 'hall').rect;
 const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];
 /** The vault floor, below the block slab's top. */
 export const RISE = 4;
-/** The stairs' wells: the public one climbs east, the staff one south. */
-const PUBLIC = [112, 142.1, 118.4, 144.7];
-const STAFF = [127.3, 154.5, 129.9, 160.9];
-const BELOW = {
-  lobby: [106, 142, 120, 152],
-  booths: [106, 152, 114, 162],
-  deposit: [114, 152, 120, 162],
-  cash: [120, 148, 130, 164],
-};
+/** The vault level's rooms: the terrain is dug out under these only. */
+const BELOW = Object.fromEntries(open(VAULT).map((r) => [r.key, r.rect]));
 
 /** Where the vault's stairs open in the street slab. */
 export const bankOpenings = () => [{ r: PUBLIC }, { r: STAFF }];
@@ -74,18 +73,12 @@ export function bank(street) {
     op(axis, c, at, w, y, h, { glass: C.glass });
 
   // ------------------------------------------------------------ the ground floor
-  const G = {
-    accounts: [102, 142, 110, 148],
-    stair: [110, 142, 120, 148],
-    loans: [102, 168, 112, 174],
-    manager: [112, 168, 120, 174],
-    corrN: [120, 142, 124, 153],
-    corrM: [120, 153, 124, 164],
-    corrS: [120, 164, 124, 174],
-    truck: [124, 142, 130, 154],
-    cash: [124, 154, 130, 164],
-    staff: [124, 164, 130, 174],
-  };
+  // the portico is outside, the hall two storeys: the rest are the plan's rooms
+  const G = Object.fromEntries(
+    open(GROUND)
+      .filter((r) => r.key !== 'hall' && r.key !== 'portico')
+      .map((r) => [r.key, r.rect]),
+  );
   const spaces = [
     ...Object.values(G).map((r) => ({ r, yb: F, yt: CEIL })),
     { r: HALL, yb: F, yt: HALL_TOP },
@@ -93,29 +86,21 @@ export function bank(street) {
   const walls = roomWalls({
     rooms: spaces,
     openings: [
-      // ways in: the portico's doors, the truck bay's shutter, the staff door
-      op('z', 106, 158, 2.6, F, 3),
-      op('x', 142, 127, 4.2, F, 3.1),
-      op('z', 130, 170, 1.6),
-      // the accounts office's low window onto the avenue: a way in for a player
-      win('z', 102, 145, 2.2, F + 0.9, 1.7),
-      // inside
-      door('x', 148, 108),
-      op('x', 148, 114.8, 5, F, 2.9),
-      op('x', 168, 109, 1.6),
-      door('x', 168, 116),
-      door('z', 120, 171),
-      op('z', 120, 166, 1.6),
-      op('z', 120, 150, 1.6),
-      op('x', 153, 121.2, 1.4),
-      op('x', 164, 122.8, 1.4),
-      op('z', 124, 150.5, 1.6),
-      op('z', 124, 162.4, 1.6),
-      door('z', 124, 168.5),
-      // windows
-      win('z', 102, 171, 2.2),
-      ...[106, 116].map((x) => win('x', 174, x, 2.2)),
-      win('x', 142, 106, 2.2),
+      // the plan's ways through: the portico's doors and the truck bay's shutter stand taller,
+      // and the way in on the avenue's wall is the accounts office's low window
+      ...GROUND.doors
+        .filter((d) => !(d.x === FOOT[0] && d.w > 10)) // the portico's open side has no wall
+        .map((d) => {
+          const [c, at] = d.axis === 'x' ? [d.z, d.x] : [d.x, d.z];
+          if (d.x === FOOT[0]) return win(d.axis, c, at, d.w, F + 0.9, 1.7);
+          if (d.style === 'door') return door(d.axis, c, at);
+          const h = d.style === 'outside' && d.w > 2 ? (d.w > 4 ? 3.1 : 3) : d.w >= 5 ? 2.9 : 2.4;
+          return op(d.axis, c, at, d.w, F, h);
+        }),
+      ...GROUND.windows.map((w) =>
+        w.axis === 'x' ? win('x', w.z, w.x, w.w) : win('z', w.x, w.z, w.w),
+      ),
+      // the hall's high windows over the portico
       ...[154, 162].map((z) => win('z', 106, z, 2.2, F + 4.2, 2.8)),
     ],
     inside: C.inside,
@@ -142,6 +127,28 @@ export function bank(street) {
       ...n,
     })),
     box(...out(HALL, 0.1), HALL_TOP, ROOF, C.pale, { id: id('hall-ceiling') }),
+    // and its faces on the street carry the walls' base course
+    ...GROUND.rooms
+      .filter((r) => r.kind === 'sealed' && r.name)
+      .flatMap((r, i) => {
+        const [x0, z0, x1, z1] = r.rect;
+        const [a, b, c, d] = out(FOOT, 0.1);
+        const base = (k, rect) => drawn(...rect, F, F + 0.7, C.base, { id: id(`sealed-${i + 1}-base-${k}`) });
+        return [
+          x0 === FOOT[0] && base('w', [a - 0.08, z0, a, z1 + 0.18]),
+          x1 === FOOT[2] && base('e', [c, z0, c + 0.08, z1 + 0.18]),
+          z0 === FOOT[1] && base('n', [x0, b - 0.08, x1, b]),
+          z1 === FOOT[3] && base('s', [x0 - 0.1, d, x1 - 0.1, d + 0.08]),
+        ].filter(Boolean);
+      }),
+    // what the plan closes off on the street floor is solid, out to the building's face
+    ...GROUND.rooms
+      .filter((r) => r.kind === 'sealed' && r.name)
+      .flatMap((r, i) =>
+        union([[r.rect[0] - 0.1, r.rect[1] - 0.1, r.rect[2] - 0.1, r.rect[3] + 0.1]], [out(HALL, 0.1)], F, CEIL, C.granite).map(
+          (n, k) => ({ id: id(`sealed-${i + 1}-${k + 1}`), ...n }),
+        ),
+      ),
     // the portico's solid ends, its columns and what they carry
     box(101.9, 148.1, 105.9, 152, F, CEIL, C.granite, { id: id('end-n') }),
     box(101.9, 164, 105.9, 167.9, F, CEIL, C.granite, { id: id('end-s') }),
@@ -163,13 +170,14 @@ export function bank(street) {
   // ------------------------------------------------------------ the vault level
   const below = roomWalls({
     rooms: Object.values(BELOW).map((r) => ({ r, yb: V, yt: 0 })),
-    openings: [
-      op('x', 152, 110, 1.6, V),
-      op('x', 152, 117, 1.4, V, 2.2, {
-        door: { color: C.bronze, name: 'Safe deposit room', key: DEPOSIT_KEY },
-      }),
-      op('z', 120, 150, 2, V, 2.3),
-    ],
+    openings: VAULT.doors.map((d) => {
+      const [c, at] = d.axis === 'x' ? [d.z, d.x] : [d.x, d.z];
+      return d.style === 'locked'
+        ? op(d.axis, c, at, d.w, V, 2.2, {
+            door: { color: C.bronze, name: 'Safe deposit room', key: DEPOSIT_KEY },
+          })
+        : op(d.axis, c, at, d.w, V, 2.3);
+    }),
     inside: C.vault,
     outside: C.vault,
   }).map((n, k) => ({ id: id(`vault-wall-${k + 1}`), ...n }));
@@ -240,125 +248,61 @@ export function bank(street) {
 
   // the viewing room: booths where customers opened their boxes, until looters set up a drill
   // against the deposit room's wall
-  const booths = [153.4, 156.2, 159, 161.8];
+  // the viewing booths in the lobby: the plan's screens, on their carpet under the sign
+  const lobby = VAULT.rooms.find((r) => r.key === 'lobby');
+  const screens = lobby.things.filter((t) => !t.prefab && !t.name);
   vault.push(
-    drawn(106.1, 152.1, 113.9, 161.9, V, V + 0.02, C.carpet, { id: id('viewing-carpet') }),
-    ...booths.map((z, k) =>
-      box(106.1, z - 0.06, 108.6, z + 0.06, V, V + 2.3, C.walnut, {
-        id: id(`booth-side-${k + 1}`),
-      }),
-    ),
-    ...booths.slice(0, 3).flatMap((z, k) => [
-      box(108.48, z + 0.06, 108.6, z + 0.74, V, V + 2.3, C.walnut, { id: id(`booth-${k + 1}-l`) }),
-      box(108.48, z + 2.06, 108.6, z + 2.74, V, V + 2.3, C.walnut, { id: id(`booth-${k + 1}-r`) }),
-      drawn(108.46, z + 0.74, 108.62, z + 2.06, V + 2.2, V + 2.3, C.brass, {
-        id: id(`booth-${k + 1}-rail`),
-      }),
-    ]),
+    drawn(106.1, screens[0].rect[1], screens.at(-1).rect[2], 151.9, V, V + 0.02, C.carpet, {
+      id: id('viewing-carpet'),
+    }),
+    ...screens.map((t, k) => box(...t.rect, V, V + 2.3, C.walnut, { id: id(`booth-side-${k + 1}`) })),
     ...paint('VIEWING ROOM', {
-      at: [110, V + 2.46, 151.9],
+      at: [109.3, V + 2.46, 151.9],
       out: [0, -1],
       cell: 0.07,
       color: C.brass,
     }).map((n, k) => ({ id: id(`viewing-sign-${k + 1}`), ...n })),
   );
 
-  // ------------------------------------------------------------ furniture (no loot: CA-7)
+  // every piece is the plan's, named bank-<room>-<prefab>-<n>
   const furniture = [];
   const deep = [];
-  let fn = 0;
-  const put = (name, x, z, yaw = 0, y = F) =>
-    (y === V ? deep : furniture).push(
-      prefab(name, x, z, { id: id(`f${++fn}-${name}`), ...(yaw ? { yaw } : {}) }, y),
-    );
-  // the hall: the teller line, open at both ends, the queue and the writing desks before it
-  for (const z of [152.6, 155.6, 158.6, 161.6]) put('teller-counter', 116, z, -90);
-  put('writing-island', 110.2, 153, 90);
-  put('writing-island', 110.2, 163.4, 90);
-  for (const z of [156.4, 159.4]) put('velvet-rope', 113.2, z, 90);
-  put('couch', 106.7, 166.2, 90);
-  put('potted-plant', 107, 149);
-  put('potted-plant', 119.2, 149.2);
-  for (const [k, [x, z]] of [
-    [109, 151],
-    [109, 165.6],
-    [118.4, 154.2],
-    [118.4, 162.2],
-  ].entries())
+  const count = new Map();
+  for (const [f, y, list] of [
+    [GROUND, F, furniture],
+    [VAULT, V, deep],
+  ])
+    for (const r of f.rooms)
+      for (const t of r.things.filter((q) => q.prefab)) {
+        const k = `${r.key}-${t.prefab}`;
+        count.set(k, (count.get(k) ?? 0) + 1);
+        list.push(
+          prefab(
+            t.prefab,
+            t.at[0],
+            t.at[1],
+            { id: id(`${k}-${count.get(k)}`), ...(t.yaw ? { yaw: t.yaw } : {}) },
+            y,
+          ),
+        );
+      }
+  // the hall's pillars, where the plan stands them
+  const hall = GROUND.rooms.find((r) => r.key === 'hall');
+  for (const [k, t] of hall.things.filter((q) => !q.prefab && !q.name).entries()) {
+    const [x0, z0, x1, z1] = t.rect;
     mass.push(
-      box(x - 0.4, z - 0.4, x + 0.4, z + 0.4, F, HALL_TOP, C.pale, { id: id(`pillar-${k + 1}`) }),
-      drawn(x - 0.46, z - 0.46, x + 0.46, z + 0.46, F, F + 0.5, C.base, {
+      box(x0, z0, x1, z1, F, HALL_TOP, C.pale, { id: id(`pillar-${k + 1}`) }),
+      drawn(x0 - 0.06, z0 - 0.06, x1 + 0.06, z1 + 0.06, F, F + 0.5, C.base, {
         id: id(`pillar-${k + 1}-foot`),
       }),
     );
-  put('chandelier', 112.4, 158, 0, HALL_TOP);
-  // offices
-  put('metal-desk', 104.4, 144.4, 90);
-  put('office-chair', 103.4, 144.4, 90);
-  put('metal-desk', 104.8, 171.6);
-  put('metal-desk', 110.4, 171.8);
-  put('metal-shelving', 102.5, 173.4, 90);
-  put('metal-shelving', 112.5, 172.8, 90);
-  put('potted-plant', 119.2, 173.2);
-  // the staff's side
-  put('cash-bag-cage', 123.3, 146, 0);
-  put('metal-shelving', 120.5, 144.4, 90);
-  put('cash-bag-cage', 120.8, 160.4, 90);
-  put('metal-shelving', 123.5, 172.6, 90);
-  put('armored-van', 127.2, 148.6);
-  put('cash-pallet', 129.2, 153.2, 90);
-  put('cash-counting-table', 125.4, 156.6, 90);
-  put('cash-shelf', 124.5, 159.2, 90);
-  put('folding-table-set', 127.6, 166.6);
-  put('vending-machine', 129.4, 165, -90);
-  put('couch', 124.9, 172.6, 90);
-  put('fridge-v2', 126.6, 173.2, 180);
-  // below: the lobby's desk and gate, the booths
-  put('reception-desk', 109.4, 148, 90, V);
-  put('velvet-rope', 113.4, 148.4, 90, V);
-  put('potted-plant', 106.8, 151.2, 0, V);
-  put('metal-desk', 112.8, 160.6, 180, V);
-  // the safe deposit room: boxes on its walls, a row down the middle
-  put('deposit-boxes', 119.6, 155.2, -90, V);
-  put('deposit-boxes', 119.6, 158.3, -90, V);
-  put('deposit-boxes', 114.4, 156.4, 90, V);
-  put('deposit-boxes', 114.4, 159.5, 90, V);
-  put('deposit-boxes', 117, 161.6, 180, V);
-  // the cash vault: its door hangs open, its stacks half carried off
-  put('vault-door-frame', 120, 150, 90, V);
-  put('vault-door-open', 120.75, 151.93, 105, V);
-  for (const [x, z, yaw] of [
-    [124, 151, 0],
-    [125.4, 151.2, 6],
-    [123.4, 155.8, 90],
-    [123.4, 157.2, 84],
-    [124.2, 161.6, 0],
-  ])
-    put('cash-pallet', x, z, yaw, V);
-  put('cash-shelf', 120.5, 157, 90, V);
-  put('cash-shelf', 120.5, 158.4, 90, V);
-  put('cash-shelf', 126.4, 149, 0, V);
-  put('cash-shelf', 127.8, 149, 0, V);
-  put('cash-bag-cage', 125.4, 157.4, 20, V);
-  put('cash-counting-table', 126, 162.6, 0, V);
-  fn++; // a box bank taken out: its number stays its own
-  for (const z of [154.8, 157.6, 160.4]) {
-    put('desk', 106.52, z, 90, V);
-    put('office-chair', 107.4, z, -90, V);
   }
-  put('vault-drill', 113.9, 156.6, -90, V);
-  put('cable-drum-small', 113, 153.8, 90, V);
-  put('wood-pallet-boxes', 113.2, 158.8, 90, V);
-  // added after the user's notes (new pieces go last: calder-loot names them by number).
-  // The loans office: each officer at their desk facing the door, a client's chair across it
-  put('office-chair', 104.8, 172.55, 180);
-  put('office-chair', 110.4, 172.75, 180);
-  put('wooden-chair', 104.8, 170.45);
-  put('wooden-chair', 110.4, 170.65);
-  put('potted-plant', 102.7, 168.7);
-  put('notice-board', 111.96, 170.6, -90);
+  furniture.push(prefab('chandelier', 112.4, 158, { id: id('hall-chandelier') }, HALL_TOP));
+  deep.push(
+    prefab('vault-door-frame', 120, 150, { id: id('vault-door-frame'), yaw: 90 }, V),
+    prefab('vault-door-open', 120.75, 151.93, { id: id('vault-door-open'), yaw: 105 }, V),
+  );
 
-  // ------------------------------------------------------------ outside
   const look = [];
   const [x0, z0, x1, z1] = out(FOOT, 0.1);
   look.push(
