@@ -102,9 +102,9 @@ const PIECES = [
   ['liquor', 'bag', 'duffle-bag', 'liquor-stock-metal-desk-1', 222.4, 63.8, 30],
   ['gas', 'tool-chest', 'tool-chest', 'gas-f15-workbench', 322.4, 65.5, 180],
   ['gas', 'toolbox', 'toolbox', 'gas-f15-workbench', 316.4, 51.2, 0],
-  ['pawn', 'tools', 'tool-chest', 'pawn-f1-pawn-case', 43.3, 176.5, 0],
-  ['pawn', 'cabinet', 'metal-cabinet', 'pawn-f1-pawn-case', 43.6, 184.1, -90],
-  ['pawn', 'toolbox', 'toolbox', 'pawn-f1-pawn-case', 41.9, 199, 160],
+  ['pawn', 'tools', 'tool-chest', 'pawn-sales-pawn-case-1', 36.5, 191, 90],
+  ['pawn', 'cabinet', 'metal-cabinet', 'pawn-sales-pawn-case-1', 36.45, 185, 90],
+  ['pawn', 'toolbox', 'toolbox', 'pawn-sales-pawn-case-1', 42, 199, 160],
   // Phone repair's back room
   ['phone-repair', 'toolbox-1', 'toolbox', 'phone-repair-f1-pawn-case', 299.9, 188.5, 0],
   ['phone-repair', 'toolbox-2', 'toolbox', 'phone-repair-f1-pawn-case', 295.2, 193.4, 180],
@@ -612,26 +612,26 @@ export function calderLoot(nodes, lib, prefabs) {
   L.spots([lm('f40-metal-shelving')], 'decon-samples', { chance: 0.4, under: 1.3 });
 
   // inside the glass cases, on the felt toward the front pane (pawn-case: break it to take it)
-  L.spots(['pawn-f1-pawn-case', 'pawn-f3-pawn-case'], blend('pawn-case'), {
+  L.spots(['pawn-sales-pawn-case-2', 'pawn-sales-pawn-case-3'], blend('pawn-case'), {
     chance: 0.6,
     ...IN_CASE,
   });
   L.spots(
-    ['pawn-f14-evidence-shelf', 'pawn-f16-evidence-shelf', 'pawn-f18-evidence-shelf'],
+    L.ids(/^pawn-pledge-evidence-shelf-(2|4|7)$/),
     blend('pawn-shelf'),
     { chance: 0.5, under: 1.3 },
   );
   // the workshop behind: what was being mended to sell
   L.spots(
-    ['pawn-f20-workbench', 'pawn-f21-workbench', 'pawn-f22-metal-shelving'],
+    ['pawn-workshop-workbench-1', 'pawn-workshop-workbench-2', 'pawn-workshop-metal-shelving-1'],
     blend('repair-bench'),
     { chance: 0.5, under: 1.3 },
   );
   L.fill('pawn-loot-cabinet', blend('pawn-shelf', 0.11));
-  L.spotLoot('pawn-f26-jewelry-case', blend('pawn-case'));
-  L.spotLoot('pawn-f24-till-counter', blend('pawn-shelf'));
+  L.spotLoot('pawn-sales-jewelry-case-1', blend('pawn-case'));
+  L.spotLoot('pawn-sales-till-counter-1', blend('pawn-shelf'));
   L.fill('pawn-loot-toolbox', blend('repair-bench', 0.12));
-  L.fill('pawn-f12-wardrobe', blend('home', 0.17));
+  L.fill('pawn-sales-wardrobe-1', blend('home', 0.17));
   L.fill('pawn-loot-tools', blend('tool-chest'));
 
   L.spots(['phone-repair-f1-pawn-case'], 'electronics', { chance: 0.6, ...IN_CASE });

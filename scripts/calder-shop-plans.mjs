@@ -21,6 +21,7 @@ const T = placer({
   'bed-double': [1.76, 2.16], wardrobe: [1.9, 0.66, true], nightstand: [0.5, 0.42], 'kitchen-run': [2.44, 0.64, true], bathtub: [0.8, 1.71], toilet: [0.44, 0.61], 'wash-basin': [0.55, 0.42],
   'tv-unit': [1.9, 0.47], couch: [1.5, 0.81], 'coffee-table': [1.1, 0.59], 'table-and-chairs': [1.4, 1.85], 'bookcase-tall': [3.08, 0.46, true], desk: [1.6, 0.75], 'coat-rack': [1.46, 0.52, true],
   'pharmacy-gondola': [3, 0.79, true], 'retail-gondola': [3, 0.91], 'retail-wall-shelf': [3, 0.5, true], 'exam-bed': [0.8, 1.9], 'frosted-screen': [2.4, 0.3, true], 'steel-sink': [1.9, 0.62], 'waiting-seats': [2.7, 1.06],
+  'pawn-case': [2.44, 0.64], 'pawn-gondola': [3, 0.71, true], 'round-rack': [1.25, 1.26, true], 'evidence-shelf': [1.2, 0.5, true], workbench: [2.44, 0.87], crate: [0.85, 0.85],
   'floor-lamp': [0.48, 0.48], 'potted-plant': [0.95, 0.97], 'mirror-stand': [0.76, 0.34, true], armchair: [0.86, 0.76],
 });
 
@@ -269,6 +270,72 @@ export const SHOPS = {
         ],
       }),
       space('Closed off', 'sealed', [48, 120, 56, 130], { label: [52, 125] }),
+    ],
+  },
+  // The pawn shop: the east end of a block whose west is shut. A line of tall shelves stands
+  // between the barred windows and the counter's side, so the cases can't be watched from the
+  // sidewalk through the bars; the counter's side is reached through the gap at the door or
+  // round through the back rooms.
+  pawn: {
+    name: 'Pawn shop',
+    foot: [36, 176, 56, 200],
+    was: 480,
+    barred: true,
+    doors: [
+      D(56, 188, 2, 'z', 'outside'), // the front
+      D(40, 200, 1.8, 'x', 'outside'), // the workshop's back door
+      D(44, 184, 1.4, 'z'), // counter's side to the pledge store
+      D(44, 192, 1.4, 'z'), // counter's side to the workshop
+      D(41.6, 188, 1.4, 'x'), // pledge store to the workshop
+    ],
+    windows: [W(56, 183, 3, 'z'), W(56, 193, 3, 'z')],
+    rooms: [
+      space('Sales floor', 'room', [44, 180, 56, 196], {
+        key: 'sales',
+        why: 'the counter faces the door through a gap in a line of tall shelves; the glass cases stand behind the shelf line, the front strip is the customers\'',
+        loot: 'the draw: jewelry, the cases',
+        hot: true,
+        label: [47.7, 184.6],
+        things: [
+          T('till-counter', 46.3, 188, 90, 'counter'),
+          T('pawn-case', 44.45, 188, 90, 'jewelry'),
+          // in the shelf line's shadow: the gap at the door shows the far windows only the back wall
+          T('pawn-case', 49.2, 180.45, 0, 'case'),
+          T('pawn-case', 49.2, 195.55, 180, 'case'),
+          ...row(2, 3, (o) => T('pawn-gondola', 51, 182.3 + o, 90, 'shelf')),
+          ...row(2, 3, (o) => T('pawn-gondola', 51, 190.7 + o, 90, 'shelf')),
+          T('wardrobe', 44.43, 181.7, 90, 'wardrobe'),
+          ...row(2, 1.2, (o) => T('metal-shelving', 44.35, 193.9 + o, 90)),
+          T('couch', 55.3, 185.6, -90, 'couch'),
+          T('round-rack', 53.6, 181.2),
+          T('round-rack', 53.6, 194.8),
+          T('crate', 55.4, 190.4),
+        ],
+      }),
+      space('Pledge store', 'room', [36, 176, 44, 188], {
+        key: 'pledge',
+        why: 'what was pawned and never redeemed, tagged on two rows of shelves',
+        loot: 'the shelves; the cabinet',
+        label: [40, 185.4],
+        things: [
+          ...row(4, 1.2, (o) => T('evidence-shelf', 37.8 + o, 178.4)),
+          ...row(4, 1.2, (o) => T('evidence-shelf', 37.8 + o, 181)),
+        ],
+      }),
+      space('Workshop', 'room', [36, 188, 44, 200], {
+        key: 'workshop',
+        why: 'what was being mended to sell: two benches, parts shelving; the back door',
+        loot: 'the benches, the tool chest',
+        label: [40.6, 195.4],
+        things: [
+          T('workbench', 38.2, 188.55, 0, 'bench'),
+          T('workbench', 36.56, 193.6, 90, 'bench'),
+          ...row(2, 1.2, (o) => T('metal-shelving', 36.4, 196.8 + o, 90)),
+          T('crate', 43.3, 199.3),
+        ],
+      }),
+      space('Closed off', 'sealed', [44, 176, 56, 180], { label: [50, 178] }),
+      space('Closed off', 'sealed', [44, 196, 56, 200], { label: [50, 198] }),
     ],
   },
 };

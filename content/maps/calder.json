@@ -2761,7 +2761,7 @@
             {
               "type": "poi",
               "id": "poi-pawn-1",
-              "pos": [50, 0.15, 190],
+              "pos": [48.5, 0.15, 188],
               "kind": "loot",
               "radius": 10,
               "area": "west"
@@ -47743,21 +47743,29 @@
                 {
                   "id": "pawn-wall-1",
                   "type": "wall",
-                  "pos": [46, 0.15, 176],
-                  "size": [20.2, 3.8, 0.2],
+                  "pos": [50.1, 0.15, 180],
+                  "size": [12, 3.8, 0.2],
                   "color": "#6f6040",
                   "openings": []
                 },
                 {
                   "id": "pawn-wall-2",
                   "type": "wall",
-                  "pos": [46, 0.15, 200],
-                  "size": [20.2, 3.8, 0.2],
+                  "pos": [50.1, 0.15, 196],
+                  "size": [12, 3.8, 0.2],
                   "color": "#6f6040",
-                  "openings": [{ "along": -6, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": []
                 },
                 {
                   "id": "pawn-wall-3",
+                  "type": "wall",
+                  "pos": [40, 0.15, 176],
+                  "size": [8.2, 3.8, 0.2],
+                  "color": "#6f6040",
+                  "openings": []
+                },
+                {
+                  "id": "pawn-wall-4",
                   "type": "wall",
                   "pos": [40, 0.15, 188],
                   "size": [7.8, 3.8, 0.2],
@@ -47765,32 +47773,40 @@
                   "openings": [{ "along": 1.6, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
-                  "id": "pawn-wall-4",
+                  "id": "pawn-wall-5",
+                  "type": "wall",
+                  "pos": [40, 0.15, 200],
+                  "size": [8.2, 3.8, 0.2],
+                  "color": "#6f6040",
+                  "openings": [{ "along": 0, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                },
+                {
+                  "id": "pawn-wall-6",
                   "type": "wall",
                   "pos": [44, 0.15, 188],
                   "yaw": 90,
                   "size": [23.8, 3.8, 0.2],
                   "color": "#6f6040",
                   "openings": [
-                    { "along": 6, "width": 1.4, "bottom": 0, "top": 2.4 },
-                    { "along": -6, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    { "along": 4, "width": 1.4, "bottom": 0, "top": 2.2 },
+                    { "along": -4, "width": 1.4, "bottom": 0, "top": 2.2 }
                   ]
                 },
                 {
-                  "id": "pawn-wall-5",
+                  "id": "pawn-wall-7",
                   "type": "wall",
                   "pos": [56, 0.15, 188],
                   "yaw": 90,
-                  "size": [23.8, 3.8, 0.2],
+                  "size": [15.8, 3.8, 0.2],
                   "color": "#6f6040",
                   "openings": [
                     { "along": 0, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 6.6, "width": 3, "bottom": 1.05, "top": 2.55, "glass": "#c2cdc8" },
-                    { "along": -6.6, "width": 3, "bottom": 1.05, "top": 2.55, "glass": "#c2cdc8" }
+                    { "along": 5, "width": 3, "bottom": 1.05, "top": 2.55, "glass": "#c2cdc8" },
+                    { "along": -5, "width": 3, "bottom": 1.05, "top": 2.55, "glass": "#c2cdc8" }
                   ]
                 },
                 {
-                  "id": "pawn-wall-6",
+                  "id": "pawn-wall-8",
                   "type": "wall",
                   "pos": [36, 0.15, 188],
                   "yaw": 90,
@@ -47799,15 +47815,23 @@
                   "openings": []
                 },
                 {
-                  "id": "pawn-wall-7",
+                  "id": "pawn-wall-9",
                   "type": "door",
-                  "pos": [44, 0.15, 194],
+                  "pos": [44, 0.15, 184],
                   "yaw": 90,
                   "size": [1.36, 2.18],
                   "color": "#3f3828"
                 },
                 {
-                  "id": "pawn-wall-8",
+                  "id": "pawn-wall-10",
+                  "type": "door",
+                  "pos": [44, 0.15, 192],
+                  "yaw": 90,
+                  "size": [1.36, 2.18],
+                  "color": "#3f3828"
+                },
+                {
+                  "id": "pawn-wall-11",
                   "type": "door",
                   "pos": [41.6, 0.15, 188],
                   "size": [1.36, 2.18],
@@ -47815,126 +47839,126 @@
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 180.1],
+                  "pos": [55.95, 1.2, 181.7],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-0"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 180.45],
+                  "pos": [55.95, 1.2, 182.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-1"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 180.8],
+                  "pos": [55.95, 1.2, 182.4],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-2"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 181.15],
+                  "pos": [55.95, 1.2, 182.75],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-3"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 181.5],
+                  "pos": [55.95, 1.2, 183.1],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-4"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 181.85],
+                  "pos": [55.95, 1.2, 183.45],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-5"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 182.2],
+                  "pos": [55.95, 1.2, 183.8],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-6"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 182.55],
+                  "pos": [55.95, 1.2, 184.15],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-7"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 182.9],
+                  "pos": [55.95, 1.2, 184.5],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-0-8"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 193.3],
+                  "pos": [55.95, 1.2, 191.7],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-0"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 193.65],
+                  "pos": [55.95, 1.2, 192.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-1"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 194],
+                  "pos": [55.95, 1.2, 192.4],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-2"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 194.35],
+                  "pos": [55.95, 1.2, 192.75],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-3"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 194.7],
+                  "pos": [55.95, 1.2, 193.1],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-4"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 195.05],
+                  "pos": [55.95, 1.2, 193.45],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-5"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 195.4],
+                  "pos": [55.95, 1.2, 193.8],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-6"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 195.75],
+                  "pos": [55.95, 1.2, 194.15],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-7"
                 },
                 {
                   "type": "box",
-                  "pos": [55.95, 1.2, 196.1],
+                  "pos": [55.95, 1.2, 194.5],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "pawn-bar-1-8"
@@ -47975,15 +47999,7 @@
                   "size": [8, 0.7, 0.08],
                   "color": "#3f3828",
                   "collide": false,
-                  "id": "pawn-trim-1"
-                },
-                {
-                  "type": "box",
-                  "pos": [50, 0.15, 175.86],
-                  "size": [12, 0.7, 0.08],
-                  "color": "#3f3828",
-                  "collide": false,
-                  "id": "pawn-trim-2"
+                  "id": "pawn-trim-3"
                 },
                 {
                   "type": "box",
@@ -47991,7 +48007,7 @@
                   "size": [3.1, 0.7, 0.08],
                   "color": "#3f3828",
                   "collide": false,
-                  "id": "pawn-trim-3"
+                  "id": "pawn-trim-4"
                 },
                 {
                   "type": "box",
@@ -47999,51 +48015,27 @@
                   "size": [3.1, 0.7, 0.08],
                   "color": "#3f3828",
                   "collide": false,
-                  "id": "pawn-trim-4"
-                },
-                {
-                  "type": "box",
-                  "pos": [50, 0.15, 200.14],
-                  "size": [12, 0.7, 0.08],
-                  "color": "#3f3828",
-                  "collide": false,
                   "id": "pawn-trim-5"
                 },
                 {
                   "type": "box",
-                  "pos": [56.14, 0.15, 181.55],
-                  "size": [0.08, 0.7, 10.9],
-                  "color": "#3f3828",
-                  "collide": false,
-                  "id": "pawn-trim-6"
-                },
-                {
-                  "type": "box",
-                  "pos": [56.14, 0.15, 194.45],
-                  "size": [0.08, 0.7, 10.9],
-                  "color": "#3f3828",
-                  "collide": false,
-                  "id": "pawn-trim-7"
-                },
-                {
-                  "type": "box",
-                  "pos": [56.15, 1.02, 181.4],
-                  "size": [0.1, 0.18, 3.4],
+                  "pos": [56.14, 0.15, 183.55],
+                  "size": [0.08, 0.7, 6.9],
                   "color": "#3f3828",
                   "collide": false,
                   "id": "pawn-trim-8"
                 },
                 {
                   "type": "box",
-                  "pos": [56.15, 2.7, 181.4],
-                  "size": [0.1, 0.22, 3.4],
+                  "pos": [56.14, 0.15, 192.45],
+                  "size": [0.08, 0.7, 6.9],
                   "color": "#3f3828",
                   "collide": false,
                   "id": "pawn-trim-9"
                 },
                 {
                   "type": "box",
-                  "pos": [56.15, 1.02, 194.6],
+                  "pos": [56.15, 1.02, 183],
                   "size": [0.1, 0.18, 3.4],
                   "color": "#3f3828",
                   "collide": false,
@@ -48051,11 +48043,27 @@
                 },
                 {
                   "type": "box",
-                  "pos": [56.15, 2.7, 194.6],
+                  "pos": [56.15, 2.7, 183],
                   "size": [0.1, 0.22, 3.4],
                   "color": "#3f3828",
                   "collide": false,
                   "id": "pawn-trim-11"
+                },
+                {
+                  "type": "box",
+                  "pos": [56.15, 1.02, 193],
+                  "size": [0.1, 0.18, 3.4],
+                  "color": "#3f3828",
+                  "collide": false,
+                  "id": "pawn-trim-12"
+                },
+                {
+                  "type": "box",
+                  "pos": [56.15, 2.7, 193],
+                  "size": [0.1, 0.22, 3.4],
+                  "color": "#3f3828",
+                  "collide": false,
+                  "id": "pawn-trim-13"
                 },
                 {
                   "type": "box",
@@ -48976,76 +48984,67 @@
               "nodes": [
                 {
                   "type": "prefab",
+                  "prefab": "till-counter",
+                  "pos": [46.3, 0.15, 188],
+                  "id": "pawn-sales-till-counter-1",
+                  "yaw": 90,
+                  "spotLoot": {
+                    "blend": "pawn-shelf"
+                  }
+                },
+                {
+                  "type": "prefab",
                   "prefab": "pawn-case",
-                  "pos": [52.6, 0.15, 180],
-                  "id": "pawn-f1-pawn-case",
+                  "pos": [44.45, 0.15, 188],
+                  "id": "pawn-sales-pawn-case-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "pawn-case",
-                  "pos": [52.6, 0.15, 182.5],
-                  "id": "pawn-f2-pawn-case",
-                  "yaw": 90
+                  "pos": [49.2, 0.15, 180.45],
+                  "id": "pawn-sales-pawn-case-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "pawn-case",
-                  "pos": [50.4, 0.15, 185.4],
-                  "id": "pawn-f3-pawn-case"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "pawn-gondola",
-                  "pos": [49, 0.15, 189],
-                  "id": "pawn-f4-pawn-gondola",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "pawn-gondola",
-                  "pos": [52.8, 0.15, 193.8],
-                  "id": "pawn-f5-pawn-gondola",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "pawn-case",
-                  "pos": [49.2, 0.15, 195.8],
-                  "id": "pawn-f6-pawn-case"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [46, 0.15, 199.5],
-                  "id": "pawn-f7-metal-shelving",
+                  "pos": [49.2, 0.15, 195.55],
+                  "id": "pawn-sales-pawn-case-3",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [47.2, 0.15, 199.5],
-                  "id": "pawn-f8-metal-shelving",
-                  "yaw": 180
+                  "prefab": "pawn-gondola",
+                  "pos": [51, 0.15, 182.3],
+                  "id": "pawn-sales-pawn-gondola-1",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "round-rack",
-                  "pos": [53.4, 0.15, 198.2],
-                  "id": "pawn-f9-round-rack"
+                  "prefab": "pawn-gondola",
+                  "pos": [51, 0.15, 185.3],
+                  "id": "pawn-sales-pawn-gondola-2",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [55.2, 0.15, 177.6],
-                  "id": "pawn-f11-couch",
-                  "yaw": -90
+                  "prefab": "pawn-gondola",
+                  "pos": [51, 0.15, 190.7],
+                  "id": "pawn-sales-pawn-gondola-3",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "pawn-gondola",
+                  "pos": [51, 0.15, 193.7],
+                  "id": "pawn-sales-pawn-gondola-4",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "wardrobe",
-                  "pos": [45.4, 0.15, 178.6],
-                  "id": "pawn-f12-wardrobe",
+                  "pos": [44.43, 0.15, 181.7],
+                  "id": "pawn-sales-wardrobe-1",
                   "yaw": 90,
                   "loot": {
                     "container": "cabinet",
@@ -49057,89 +49056,129 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "evidence-shelf",
-                  "pos": [36.6, 0.15, 179],
-                  "id": "pawn-f14-evidence-shelf",
+                  "prefab": "metal-shelving",
+                  "pos": [44.35, 0.15, 193.9],
+                  "id": "pawn-sales-metal-shelving-1",
                   "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "evidence-shelf",
-                  "pos": [36.6, 0.15, 180.4],
-                  "id": "pawn-f15-evidence-shelf",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "evidence-shelf",
-                  "pos": [40, 0.15, 176.6],
-                  "id": "pawn-f16-evidence-shelf"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "evidence-shelf",
-                  "pos": [41.2, 0.15, 176.6],
-                  "id": "pawn-f17-evidence-shelf"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "evidence-shelf",
-                  "pos": [38.4, 0.15, 184.4],
-                  "id": "pawn-f18-evidence-shelf"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "evidence-shelf",
-                  "pos": [39.6, 0.15, 184.4],
-                  "id": "pawn-f19-evidence-shelf"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "workbench",
-                  "pos": [36.7, 0.15, 194],
-                  "id": "pawn-f20-workbench",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "workbench",
-                  "pos": [41, 0.15, 190.4],
-                  "id": "pawn-f21-workbench"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [37, 0.15, 188.6],
-                  "id": "pawn-f22-metal-shelving"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "crate",
-                  "pos": [43, 0.15, 198.8],
-                  "id": "pawn-f23-crate"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "till-counter",
-                  "pos": [46.3, 0.15, 188.4],
-                  "id": "pawn-f24-till-counter",
-                  "yaw": 90,
-                  "spotLoot": {
-                    "blend": "pawn-shelf"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "pawn-case",
-                  "pos": [44.45, 0.15, 188.4],
-                  "id": "pawn-f25-pawn-case",
+                  "pos": [44.35, 0.15, 195.1],
+                  "id": "pawn-sales-metal-shelving-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [55.3, 0.15, 185.6],
+                  "id": "pawn-sales-couch-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "round-rack",
+                  "pos": [53.6, 0.15, 181.2],
+                  "id": "pawn-sales-round-rack-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "round-rack",
+                  "pos": [53.6, 0.15, 194.8],
+                  "id": "pawn-sales-round-rack-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "crate",
+                  "pos": [55.4, 0.15, 190.4],
+                  "id": "pawn-sales-crate-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "evidence-shelf",
+                  "pos": [37.8, 0.15, 178.4],
+                  "id": "pawn-pledge-evidence-shelf-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "evidence-shelf",
+                  "pos": [39, 0.15, 178.4],
+                  "id": "pawn-pledge-evidence-shelf-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "evidence-shelf",
+                  "pos": [40.2, 0.15, 178.4],
+                  "id": "pawn-pledge-evidence-shelf-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "evidence-shelf",
+                  "pos": [41.4, 0.15, 178.4],
+                  "id": "pawn-pledge-evidence-shelf-4"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "evidence-shelf",
+                  "pos": [37.8, 0.15, 181],
+                  "id": "pawn-pledge-evidence-shelf-5"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "evidence-shelf",
+                  "pos": [39, 0.15, 181],
+                  "id": "pawn-pledge-evidence-shelf-6"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "evidence-shelf",
+                  "pos": [40.2, 0.15, 181],
+                  "id": "pawn-pledge-evidence-shelf-7"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "evidence-shelf",
+                  "pos": [41.4, 0.15, 181],
+                  "id": "pawn-pledge-evidence-shelf-8"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "workbench",
+                  "pos": [38.2, 0.15, 188.55],
+                  "id": "pawn-workshop-workbench-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "workbench",
+                  "pos": [36.56, 0.15, 193.6],
+                  "id": "pawn-workshop-workbench-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [36.4, 0.15, 196.8],
+                  "id": "pawn-workshop-metal-shelving-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [36.4, 0.15, 198],
+                  "id": "pawn-workshop-metal-shelving-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "crate",
+                  "pos": [43.3, 0.15, 199.3],
+                  "id": "pawn-workshop-crate-1"
+                },
+                {
+                  "type": "prefab",
                   "prefab": "jewelry-case",
-                  "pos": [44.45, 1.2, 188.9],
-                  "id": "pawn-f26-jewelry-case",
+                  "pos": [44.45, 1.2, 188.5],
+                  "id": "pawn-sales-jewelry-case-1",
                   "yaw": 90,
                   "spotLoot": {
                     "blend": "pawn-case"
@@ -49147,8 +49186,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pawn-f1-pawn-case-loot",
-                  "pos": [52.75, 0.72, 180],
+                  "id": "pawn-sales-pawn-case-2-loot",
+                  "pos": [49.2, 0.72, 180.6],
                   "mix": {
                     "blend": "pawn-case"
                   },
@@ -49156,8 +49195,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pawn-f3-pawn-case-loot",
-                  "pos": [50.4, 0.72, 185.55],
+                  "id": "pawn-sales-pawn-case-3-loot",
+                  "pos": [49.2, 0.72, 195.4],
                   "mix": {
                     "blend": "pawn-case"
                   },
@@ -49165,8 +49204,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pawn-f14-evidence-shelf-loot",
-                  "pos": [36.6, 1.22, 179],
+                  "id": "pawn-pledge-evidence-shelf-2-loot",
+                  "pos": [39, 1.22, 178.4],
                   "mix": {
                     "blend": "pawn-shelf"
                   },
@@ -49174,8 +49213,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pawn-f16-evidence-shelf-loot",
-                  "pos": [40, 1.22, 176.6],
+                  "id": "pawn-pledge-evidence-shelf-4-loot",
+                  "pos": [41.4, 1.22, 178.4],
                   "mix": {
                     "blend": "pawn-shelf"
                   },
@@ -49183,8 +49222,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pawn-f18-evidence-shelf-loot",
-                  "pos": [38.4, 1.22, 184.4],
+                  "id": "pawn-pledge-evidence-shelf-7-loot",
+                  "pos": [40.2, 1.22, 181],
                   "mix": {
                     "blend": "pawn-shelf"
                   },
@@ -49192,8 +49231,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pawn-f20-workbench-loot",
-                  "pos": [36.7, 1.09, 194],
+                  "id": "pawn-workshop-workbench-1-loot",
+                  "pos": [38.2, 1.09, 188.55],
                   "mix": {
                     "blend": "repair-bench"
                   },
@@ -49201,8 +49240,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pawn-f21-workbench-loot",
-                  "pos": [41, 1.09, 190.4],
+                  "id": "pawn-workshop-workbench-2-loot",
+                  "pos": [36.56, 1.09, 193.6],
                   "mix": {
                     "blend": "repair-bench"
                   },
@@ -49210,8 +49249,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pawn-f22-metal-shelving-loot",
-                  "pos": [37, 1.12, 188.6],
+                  "id": "pawn-workshop-metal-shelving-1-loot",
+                  "pos": [36.4, 1.12, 196.8],
                   "mix": {
                     "blend": "repair-bench"
                   },
@@ -103491,8 +103530,9 @@
         {
           "type": "prefab",
           "prefab": "tool-chest",
-          "pos": [43.3, 0.15, 176.5],
+          "pos": [36.5, 0.15, 191],
           "id": "pawn-loot-tools",
+          "yaw": 90,
           "loot": {
             "container": "tool-cabinet",
             "mix": {
@@ -103503,9 +103543,9 @@
         {
           "type": "prefab",
           "prefab": "metal-cabinet",
-          "pos": [43.6, 0.15, 184.1],
+          "pos": [36.45, 0.15, 185],
           "id": "pawn-loot-cabinet",
-          "yaw": -90,
+          "yaw": 90,
           "loot": {
             "container": "metal-cabinet",
             "mix": {
@@ -103517,7 +103557,7 @@
         {
           "type": "prefab",
           "prefab": "toolbox",
-          "pos": [41.9, 0.15, 199],
+          "pos": [42, 0.15, 199],
           "id": "pawn-loot-toolbox",
           "yaw": 160,
           "loot": {
@@ -104034,7 +104074,7 @@
       "quests": "bc15771b9400",
       "ai/scavs-at-the-places": "c06f5215b049",
       "ai/roaming-scavs": "88c9fd9c36cd",
-      "ai/points-of-interest": "d2a87f25ba78",
+      "ai/points-of-interest": "e1676565ccf9",
       "ai": "b9ae3b4b3576",
       "blocks": "ce26a115c8ca",
       "plaza": "2ef2a5b3c5e7",
@@ -104078,8 +104118,8 @@
       "places/laundromat/laundromat-furniture": "62a42474da10",
       "places/laundromat/laundromat-outside": "1699c55d3a4f",
       "places/laundromat": "d455ddbdd394",
-      "places/pawn/pawn-building": "8131a5f503f0",
-      "places/pawn/pawn-furniture": "efe16d1a8e45",
+      "places/pawn/pawn-building": "88189a34fb0a",
+      "places/pawn/pawn-furniture": "a0dd76e65cc6",
       "places/pawn": "13b2c1224d35",
       "places/phone-repair/phone-repair-building": "a17048aaa798",
       "places/phone-repair/phone-repair-furniture": "27722ae91552",
@@ -104136,7 +104176,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "60e9c7c11d12"
+      "loot-furniture": "fe47ff755b3d"
     }
   }
 }

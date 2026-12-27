@@ -223,7 +223,7 @@ export const SECTORS = [
 /** Points of interest with no scav of their own: the PMCs' stops at the smaller places. */
 const STOPS = [
   { id: 'phone', area: 'east', spawns: [[284, F, 187]] },
-  { id: 'pawn', area: 'west', spawns: [[50, F, 190]] },
+  { id: 'pawn', area: 'west', spawns: [[48.5, F, 188]] },
   { id: 'restaurant', area: 'south', spawns: [[222, F, 293]] },
   { id: 'buses', area: 'south', spawns: [[176, F, 298]] },
 ];
