@@ -185,6 +185,22 @@ A new port map built on what Port taught (port-lessons.md): smaller than Port, l
 - [ ] **HB-4. The roaming boss squad.** After the woods (EN-6): its circuit, how it comes to fights and its rules (features/maps/harbor.md), with its own doc under bosses/ and tests, like the Captain's.
 - [ ] **HB-5. Opening Harbor.** Before the map ships: quests of its own, part of redoing all of them (the user's call: there are too few, and their difficulty climbs wrong). The ones that ran on Port are out of the game, kept as examples in [reference/quest-examples](reference/quest-examples/README.md), each with how it could work on Harbor. A new quest takes a new id, never one of theirs: a player who finished the old one has it saved as done. Its loot pass takes the tables and items waiting on it out of `scripts/loot-check-keep.json`. Then the raid stops being a draft.
 
+## The Serova lab (planned 2026-12-27 with the user)
+The third map: an enclosed biotech lab on three levels for five squads, where medical loot comes from. Purpose, rules and open questions: [features/maps/serova-lab.md](features/maps/serova-lab.md). A concept sketch of all three levels, to scale, is [reference/serova-lab-sketch.svg](reference/serova-lab-sketch.svg). Nothing is built.
+
+- [ ] **SL-1. The calls that shape the plan.** With the user, before any drawing: the map's name and id, its tier and whether entering costs something, which of Port's lessons bend here (draws apart, map-wide alarms), and the three ideas the sketch leans on (fog, water, machine noise). Each goes into serova-lab.md.
+  - **Read:** maps/serova-lab.md → Open questions.
+- [ ] **SL-2. What an indoor map costs.** A test block of stacked rooms with glass, measured before the map is planned to depend on it: draw calls with levels above and below, the light bake with no sun indoors, the nav bake across stairs and a gantry.
+  - **Read:** features/rendering-and-performance.md; features/lighting.md; features/ai.md.
+- [ ] **SL-3. The plan sheet, block by block.** The sketch redrawn as plan scripts and sheets at scale, one block of one level at a time (the clean-room block, the chamber block, the middle, the freight hall, then the levels above and below). Each is judged for its play before the next, starting with the faults the sketch still has, and goes to the user as ranked findings with the sheet.
+  - **Read:** map-work.md; maps/serova-lab.md; level-design/planning-a-building.md; level-design/reviewing-a-poi.md → Judging the play.
+- [ ] **SL-4. Building it.** After SL-3: each block from its own plan script and builder, as Harbor's buildings are, with the map gates and before and after shots on every hand-over.
+  - **Read:** map-work.md; props.md.
+- [ ] **SL-5. Serova's look.** The brand color and sign, the stripe on the medical items that carry it, and the keys as items. `ledx` takes a display name of our own; its id stays, since a new id needs a profile migration.
+  - **Read:** props.md; maps/serova-lab.md → The company.
+- [ ] **SL-6. Loot and opening.** Loot last, for the whole map: the medical, electronics and intel lean, the key rooms and where their keys turn up, `node scripts/loot-check.mjs`. Then the spawns, the ways out and their switches, the raid file, and quests of its own.
+  - **Read:** features/looting/map-loot.md; features/raids.md.
+
 ## Environment: woods, ground and rocks (planned 2026-12-19 with the user)
 The natural ground between places, made with care: a new kit, authored woods, blended ground. Rules in [features/environment.md](features/environment.md). First used on the next port map (draft C).
 
@@ -241,7 +257,12 @@ The user's brief: **a few dollars** for extra vault squares, an extra stash page
 - **Later, not scheduled:** opt-in rewarded ads for a convenience (say a shorter scav cooldown), only once there are a lot of players, never forced, never needed to progress. It would add an ad SDK, Apple's tracking prompt and privacy labels.
 
 ## Quests (planned 2026-11-13 with the user; re-planned 2026-12-09)
-Every vendor's six-quest chain is written (QC-1 to QC-6). Rules: features/vendors-and-quests.md (Quests, Quest chains, Objectives). Quests are rewritten in place, never migrated.
+The whole set is being redone: the plan is [reference/quest-plan.md](reference/quest-plan.md), its shape agreed with the user. Rules: features/vendors-and-quests.md (Quests, Quest chains, Objectives); its Quest chains part is rewritten with QR-3.
+
+- [ ] **QR-1. What the plan needs from the code.** A real player's death counts as a PMC kill for quests and gives XP, own party left out (`isTarget` in shared quests.ts, `count` in net/raid-loop.ts); a quest reward can be a key with fewer uses. The Objectives part of vendors-and-quests.md still says raid results are PvE only and trusted from the phone: check it against the raid server and correct it. Shared code: `deploy:all`. **Read:** reference/quest-plan.md.
+- [ ] **QR-2. Checks for the climb.** A script that works out each quest's raids and fails one outside its band, and the content test for strands, spare reputation and PMC levels in place of the one-chain test. Check the share of a map one player searches against real raids.
+- [ ] **QR-3. The quests that don't need Harbor**, with Calder's new spots (`scripts/calder-quests.mjs`) and the vendor levels' new reputation needs. A quest whose id goes leaves any vendor lock that names it.
+- **Harbor's quests** are HB-5's.
 
 - [ ] **Category pages (cases) as quest rewards** (the user's call): a reward that unlocks one case, one per kind. Guns, Ammo and Meds exist; add Materials, Documents and Treasures (which item categories each takes is to settle with the user), then the rewards. The pages, their checks and auto sort exist (hangar.md → Stash); `categoryPages` in shared profile.ts returns none until a reward sets them. **Read:** hangar.md → The modules, Sizes.
 - [ ] **Map names in objective text:** shared `objectiveText` writes map ids as words ("on calder"), not the map's name; give it the raids' display names so the Quests tab, the raid's Quests tab and the editors read right.
