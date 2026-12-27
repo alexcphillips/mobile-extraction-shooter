@@ -102,8 +102,8 @@ export const PLANT = [
   S(['low-loader'], 'low-loader, a transformer on it', 343, 77.2, 352, 80.8, true), S(['yard oil store'], 'oil shelter', 330.4, 78.7, 339.5, 87.5, true),
   S(['yard works', 2], 'container', 354.5, 66.7, 362.5, 69.7, true), S(['yard works', 5], 'crane mats', 349.5, 84.8, 354.5, 87.4, true), S(['yard works', 6], 'steel rack', 340.6, 66.1, 343.4, 67.4, true),
   S(['yard works', 1], 'barrier', 367.5, 76.3, 370.5, 76.9),
-  // the court before the house: its south end screened from the main gate, the house's own transformer between its two doors, so no one spot holds both
-  S('shipping-container-sealed', 'sealed container', 365.3, 67.8, 373.3, 70.8, true), S('transformer-enclosure', 'house transformer', 366.75, 46.95, 369.75, 49.95, true),
+  // the court before the house: its south end screened from the main gate, so nobody outside the walls holds both of the house's doors
+  S('shipping-container-sealed', 'sealed container', 365.3, 67.8, 373.3, 70.8, true),
   // the strip behind the house, from the pedestrian gate to the front yard: one piece each side
   S(['yard works', 5], 'crane mats', 389.55, 45.2, 392.15, 50.3, true), S('container-genset', 'standby genset', 390.7, 66, 393.2, 72.2, true),
   // the hub: the platform, and one solid piece before each way in

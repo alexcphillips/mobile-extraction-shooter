@@ -45482,17 +45482,10 @@
           "color": "#85847f"
         },
         {
-          "id": "rail-apron-1",
+          "id": "rail-apron",
           "type": "box",
-          "pos": [519.95, -0.44, 143],
-          "size": [3.9, 0.44, 4],
-          "color": "#85847f"
-        },
-        {
-          "id": "rail-apron-2",
-          "type": "box",
-          "pos": [519.95, -0.44, 150],
-          "size": [3.9, 0.44, 4],
+          "pos": [519.95, -0.44, 148.4],
+          "size": [3.9, 0.44, 14.8],
           "color": "#85847f"
         },
         {
@@ -59041,21 +59034,8 @@
         },
         {
           "type": "group",
-          "name": "substation house transformer 11",
-          "gen": "substation/substation-house-transformer-11",
-          "pos": [0, 0, 0],
-          "nodes": [
-            {
-              "type": "prefab",
-              "prefab": "transformer-enclosure",
-              "pos": [-23.25, 0.05, 9.55]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "name": "substation crane mats 12",
-          "gen": "substation/substation-crane-mats-12",
+          "name": "substation crane mats 11",
+          "gen": "substation/substation-crane-mats-11",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59068,8 +59048,8 @@
         },
         {
           "type": "group",
-          "name": "substation standby genset 13",
-          "gen": "substation/substation-standby-genset-13",
+          "name": "substation standby genset 12",
+          "gen": "substation/substation-standby-genset-12",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59082,8 +59062,8 @@
         },
         {
           "type": "group",
-          "name": "substation van 14",
-          "gen": "substation/substation-van-14",
+          "name": "substation van 13",
+          "gen": "substation/substation-van-13",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59099,8 +59079,8 @@
         },
         {
           "type": "group",
-          "name": "substation crane mats 15",
-          "gen": "substation/substation-crane-mats-15",
+          "name": "substation crane mats 14",
+          "gen": "substation/substation-crane-mats-14",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59113,8 +59093,8 @@
         },
         {
           "type": "group",
-          "name": "substation oil tank 16",
-          "gen": "substation/substation-oil-tank-16",
+          "name": "substation oil tank 15",
+          "gen": "substation/substation-oil-tank-15",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59127,8 +59107,8 @@
         },
         {
           "type": "group",
-          "name": "substation cable drum 17",
-          "gen": "substation/substation-cable-drum-17",
+          "name": "substation cable drum 16",
+          "gen": "substation/substation-cable-drum-16",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59141,8 +59121,8 @@
         },
         {
           "type": "group",
-          "name": "substation cable drum 18",
-          "gen": "substation/substation-cable-drum-18",
+          "name": "substation cable drum 17",
+          "gen": "substation/substation-cable-drum-17",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59155,8 +59135,8 @@
         },
         {
           "type": "group",
-          "name": "substation breaker 19",
-          "gen": "substation/substation-breaker-19",
+          "name": "substation breaker 18",
+          "gen": "substation/substation-breaker-18",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59169,8 +59149,8 @@
         },
         {
           "type": "group",
-          "name": "substation transformer 20",
-          "gen": "substation/substation-transformer-20",
+          "name": "substation transformer 19",
+          "gen": "substation/substation-transformer-19",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59211,8 +59191,8 @@
         },
         {
           "type": "group",
-          "name": "substation breaker 21",
-          "gen": "substation/substation-breaker-21",
+          "name": "substation breaker 20",
+          "gen": "substation/substation-breaker-20",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59225,8 +59205,8 @@
         },
         {
           "type": "group",
-          "name": "substation transformer 22",
-          "gen": "substation/substation-transformer-22",
+          "name": "substation transformer 21",
+          "gen": "substation/substation-transformer-21",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59267,8 +59247,8 @@
         },
         {
           "type": "group",
-          "name": "substation genset 23",
-          "gen": "substation/substation-genset-23",
+          "name": "substation genset 22",
+          "gen": "substation/substation-genset-22",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -60757,8 +60737,21 @@
             },
             {
               "type": "box",
-              "pos": [-19.5, 0, -34.625],
-              "size": [15, 0.05, 9.55],
+              "pos": [-19.5, 0, -33.725],
+              "size": [15, 0.05, 7.75],
+              "color": "#4a4b4d"
+            },
+            {
+              "type": "hull",
+              "pos": [-19.5, 0, -37.6],
+              "points": [
+                [-7.5, 0, 0],
+                [-7.5, 0.05, 0],
+                [7.5, 0, 0],
+                [7.5, 0.05, 0],
+                [7.5, 0, -5.2],
+                [7.5, 0.05, -5.2]
+              ],
               "color": "#4a4b4d"
             }
           ]
@@ -230183,7 +230176,7 @@
         {
           "id": "tunnel-fit-65",
           "type": "box",
-          "pos": [397, 6, 153.94],
+          "pos": [399.5, 6, 153.94],
           "size": [0.9, 0.14, 0.12],
           "color": "#4a5056",
           "collide": false
@@ -230191,7 +230184,7 @@
         {
           "id": "tunnel-fit-66",
           "type": "box",
-          "pos": [397, 5.92, 153.92],
+          "pos": [399.5, 5.92, 153.92],
           "size": [0.8, 0.08, 0.12],
           "color": "#c9c6b4",
           "collide": false
@@ -230199,7 +230192,7 @@
         {
           "id": "tunnel-fit-67",
           "type": "box",
-          "pos": [404.5, 6, 153.94],
+          "pos": [407, 6, 153.94],
           "size": [0.9, 0.14, 0.12],
           "color": "#4a5056",
           "collide": false
@@ -230207,7 +230200,7 @@
         {
           "id": "tunnel-fit-68",
           "type": "box",
-          "pos": [404.5, 5.92, 153.92],
+          "pos": [407, 5.92, 153.92],
           "size": [0.8, 0.08, 0.12],
           "color": "#c9c6b4",
           "collide": false
@@ -230215,7 +230208,7 @@
         {
           "id": "tunnel-fit-69",
           "type": "box",
-          "pos": [412, 6, 153.94],
+          "pos": [414.5, 6, 153.94],
           "size": [0.9, 0.14, 0.12],
           "color": "#4a5056",
           "collide": false
@@ -230223,7 +230216,7 @@
         {
           "id": "tunnel-fit-70",
           "type": "box",
-          "pos": [412, 5.92, 153.92],
+          "pos": [414.5, 5.92, 153.92],
           "size": [0.8, 0.08, 0.12],
           "color": "#c9c6b4",
           "collide": false
@@ -230231,7 +230224,7 @@
         {
           "id": "tunnel-fit-71",
           "type": "box",
-          "pos": [419.5, 6, 153.94],
+          "pos": [422, 6, 153.94],
           "size": [0.9, 0.14, 0.12],
           "color": "#4a5056",
           "collide": false
@@ -230239,7 +230232,7 @@
         {
           "id": "tunnel-fit-72",
           "type": "box",
-          "pos": [419.5, 5.92, 153.92],
+          "pos": [422, 5.92, 153.92],
           "size": [0.8, 0.08, 0.12],
           "color": "#c9c6b4",
           "collide": false
@@ -230247,7 +230240,7 @@
         {
           "id": "tunnel-fit-73",
           "type": "box",
-          "pos": [427, 6, 153.94],
+          "pos": [429.5, 6, 153.94],
           "size": [0.9, 0.14, 0.12],
           "color": "#4a5056",
           "collide": false
@@ -230255,7 +230248,7 @@
         {
           "id": "tunnel-fit-74",
           "type": "box",
-          "pos": [427, 5.92, 153.92],
+          "pos": [429.5, 5.92, 153.92],
           "size": [0.8, 0.08, 0.12],
           "color": "#c9c6b4",
           "collide": false
@@ -230263,7 +230256,7 @@
         {
           "id": "tunnel-fit-75",
           "type": "box",
-          "pos": [434.5, 6, 153.94],
+          "pos": [437, 6, 153.94],
           "size": [0.9, 0.14, 0.12],
           "color": "#4a5056",
           "collide": false
@@ -230271,7 +230264,7 @@
         {
           "id": "tunnel-fit-76",
           "type": "box",
-          "pos": [434.5, 5.92, 153.92],
+          "pos": [437, 5.92, 153.92],
           "size": [0.8, 0.08, 0.12],
           "color": "#c9c6b4",
           "collide": false
@@ -230279,7 +230272,7 @@
         {
           "id": "tunnel-fit-77",
           "type": "box",
-          "pos": [442, 6, 153.94],
+          "pos": [444.5, 6, 153.94],
           "size": [0.9, 0.14, 0.12],
           "color": "#4a5056",
           "collide": false
@@ -230287,7 +230280,7 @@
         {
           "id": "tunnel-fit-78",
           "type": "box",
-          "pos": [442, 5.92, 153.92],
+          "pos": [444.5, 5.92, 153.92],
           "size": [0.8, 0.08, 0.12],
           "color": "#c9c6b4",
           "collide": false
@@ -230295,7 +230288,7 @@
         {
           "id": "tunnel-fit-79",
           "type": "box",
-          "pos": [449.5, 6, 153.94],
+          "pos": [452, 6, 153.94],
           "size": [0.9, 0.14, 0.12],
           "color": "#4a5056",
           "collide": false
@@ -230303,7 +230296,7 @@
         {
           "id": "tunnel-fit-80",
           "type": "box",
-          "pos": [449.5, 5.92, 153.92],
+          "pos": [452, 5.92, 153.92],
           "size": [0.8, 0.08, 0.12],
           "color": "#c9c6b4",
           "collide": false
@@ -231028,8 +231021,8 @@
         {
           "id": "tunnel-room-stair-roof",
           "type": "box",
-          "pos": [443.25, 7.48, 158.3],
-          "size": [2.1, 0.6, 3.6],
+          "pos": [443.25, 7.48, 159.5],
+          "size": [2.1, 0.6, 6],
           "color": "#9a978d"
         },
         {
@@ -231330,13 +231323,6 @@
         },
         {
           "id": "vent-step-1",
-          "type": "box",
-          "pos": [443.95, 7.8, 161.2],
-          "size": [0.7, 0.27, 1.8],
-          "color": "#b3ab98"
-        },
-        {
-          "id": "vent-step-2",
           "type": "box",
           "pos": [452.4, 7.8, 163.25],
           "size": [1.8, 0.27, 0.7],
@@ -255755,7 +255741,7 @@
       "depot-warehouse": "fb0655545c40",
       "depot-gate": "a732a627b0ff",
       "depot-grounds": "df945acbbab7",
-      "rail-depot": "43f5aa6902be",
+      "rail-depot": "d6254d834cdf",
       "rail-signal-box": "acdac3fe217c",
       "rail-yard": "2b2b8a1c6aab",
       "substation/control-house/house-shell": "0772fc32f1d8",
@@ -255781,26 +255767,25 @@
       "substation/substation-steel-rack-8": "e6f23acc2b66",
       "substation/substation-barrier-9": "08c09c7e1910",
       "substation/substation-sealed-container-10": "e0624d25d830",
-      "substation/substation-house-transformer-11": "e27979d258a8",
-      "substation/substation-crane-mats-12": "0d7a1147dcfe",
-      "substation/substation-standby-genset-13": "7bea939291cb",
-      "substation/substation-van-14": "3d5042f42ac6",
-      "substation/substation-crane-mats-15": "89b0629b2e0d",
-      "substation/substation-oil-tank-16": "d947a065e521",
-      "substation/substation-cable-drum-17": "e961430f21dc",
-      "substation/substation-cable-drum-18": "822e2799d1cb",
-      "substation/substation-breaker-19": "e132877c24f4",
-      "substation/substation-transformer-20": "2639f43e92d3",
-      "substation/substation-breaker-21": "f8be5f90d238",
-      "substation/substation-transformer-22": "e6dbadd25619",
-      "substation/substation-genset-23": "6ce3227acbb2",
+      "substation/substation-crane-mats-11": "c50f86500b1c",
+      "substation/substation-standby-genset-12": "7d0a6db005b0",
+      "substation/substation-van-13": "68ecb3a5e67f",
+      "substation/substation-crane-mats-14": "4ec722a903f6",
+      "substation/substation-oil-tank-15": "9c2cf5beaf23",
+      "substation/substation-cable-drum-16": "c5a4db0ff7b0",
+      "substation/substation-cable-drum-17": "1979ab2c2da7",
+      "substation/substation-breaker-18": "f9dcfb64047d",
+      "substation/substation-transformer-19": "f8d443adca41",
+      "substation/substation-breaker-20": "59b6ec11ba43",
+      "substation/substation-transformer-21": "50feb65965e2",
+      "substation/substation-genset-22": "002a7939f69d",
       "substation/substation-relay-building": "63bcd48dd77a",
       "substation/substation-platform": "cddf0e433b11",
       "substation/substation-gate": "de4a767eff7f",
       "substation/substation-wall": "7eaf28a5d928",
       "substation/substation-fence": "fc8f7697b233",
-      "substation/substation-ground": "a272c22d166e",
-      "substation": "73427b707681",
+      "substation/substation-ground": "bfaa97857aac",
+      "substation": "eed9a0080188",
       "substation-line/substation-wires": "8eee3fc7a417",
       "substation-line": "8110548ffa34",
       "coast-guard-station": "a7829929acb0",
@@ -255823,8 +255808,8 @@
       "rock-faces": "13c3aebd0877",
       "landmarks": "9fb28cbcc779",
       "railways": "379302cf9826",
-      "rail-tunnel": "5ef5b4553bb4",
-      "tunnel-ventilation-house": "6b0be32a6dcc",
+      "rail-tunnel": "9c05db13b625",
+      "tunnel-ventilation-house": "e9e23befdde2",
       "bridges": "f0c69fac1bb6",
       "pilot-boat": "8facffa2b699",
       "lock-keeper": "8cd20bce58ed",

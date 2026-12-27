@@ -116,14 +116,17 @@ const less = ([x0, z0, x1, z1], [a, b, c, d]) => {
   const [m0, m1] = [Math.max(z0, b), Math.min(z1, d)];
   return [[x0, z0, x1, b], [x0, d, x1, z1], [x0, m0, a, m1], [c, m0, x1, m1]].filter(([p, q, r, s]) => r - p > 0.01 && s - q > 0.01);
 };
+/** Where the main gate's apron meets the road, at its east side and its west (this file's z runs north). */
+const APRON_END = [-37.6, -42.8];
 /** The ground: asphalt where trucks go, concrete elsewhere, cut round every floor that lies on it. */
 function ground(floors) {
   const slab = (r, color) => floors.reduce((left, c) => left.flatMap((q) => less(q, c)), [r]).map((q) => box(...q, 0, GROUND, color));
   const [w, e, s, n] = [-48.35, 14.85, -29.85, 26.85];
   return [
     ...slab([w, s, e, -7.5], C.asphalt), ...slab([9, -7.5, e, n], C.asphalt), ...slab([w, -7.5, 9, n], C.concrete),
-    // the apron, from under the booms out to the road's shoulder
-    box(-27, -39.4, -12, s, 0, GROUND, C.asphalt),
+    // the apron, from under the booms right up to the road: the road runs aslant there, so its end does too
+    box(-27, APRON_END[0], -12, s, 0, GROUND, C.asphalt),
+    { type: 'hull', pos: [-19.5, 0, APRON_END[0]], points: [[-7.5, 0], [7.5, 0], [7.5, APRON_END[1] - APRON_END[0]]].flatMap(([x, z]) => [[x, 0, r3(z)], [x, GROUND, r3(z)]]), color: C.asphalt },
   ];
 }
 /** Every floor lying on the ground, from the pieces themselves. */

@@ -63,8 +63,8 @@ function fittings() {
   const y = LOW + 2.75;
   for (const [i, h] of [0, 0.16, 0.32].entries()) n.push(drawn(W0, Z0 + 0.06, W1, Z0 + 0.15, y + h, y + h + 0.08, i === 1 ? C.steel : C.cable));
   for (let x = W0 + 1.4; x < W1; x += 3.2) n.push(drawn(x - 0.03, Z0, x + 0.03, Z0 + 0.19, y - 0.06, y - 0.01, C.steel), drawn(x - 0.03, Z0 + 0.151, x + 0.03, Z0 + 0.19, y - 0.01, y + 0.46, C.steel));
-  // lamps, all out, down the south wall
-  for (let x = W0 + 3; x < W1; x += 7.5) n.push(drawn(x - 0.45, Z1 - 0.12, x + 0.45, Z1, LOW + 3, LOW + 3.14, C.steel), drawn(x - 0.4, Z1 - 0.14, x + 0.4, Z1 - 0.02, LOW + 2.92, LOW + 3, C.lamp));
+  // lamps, all out, down the south wall, spaced to miss the pump room's sign
+  for (let x = W0 + 5.5; x < W1; x += 7.5) n.push(drawn(x - 0.45, Z1 - 0.12, x + 0.45, Z1, LOW + 3, LOW + 3.14, C.steel), drawn(x - 0.4, Z1 - 0.14, x + 0.4, Z1 - 0.02, LOW + 2.92, LOW + 3, C.lamp));
   // a pale edge round each refuge, and the distance plates
   for (const [s, x] of REFUGE.at) { const h = REFUGE.w / 2, [a, b] = s === 'n' ? [Z0, Z0 + 0.03] : [Z1 - 0.03, Z1]; n.push(drawn(x - h - 0.12, a, x - h, b, LOW + 0.02, LOW + HIGH + 0.12, C.plate), drawn(x + h, a, x + h + 0.12, b, LOW + 0.02, LOW + HIGH + 0.12, C.plate), drawn(x - h, a, x + h, b, LOW + HIGH, LOW + HIGH + 0.12, C.plate)); }
   for (const [k, x] of [401, 421, 441].entries()) n.push(drawn(x - 0.32, Z0, x + 0.32, Z0 + 0.03, LOW + 1.75, LOW + 2.3, C.plate), ...paint(`${k + 1}`, { at: [x, LOW + 1.85, Z0 + 0.03], out: [0, 1], cell: 0.07, color: C.word, off: 0, depth: 0.012, fine: true }));
@@ -82,7 +82,7 @@ function room() {
   // the stair's bay: its walls stand under the house's floor
   const end = SC + 0.6, w = 0.4, from = c + WALL;
   add('stair-floor', c, SB, SC, SD, FOOT, LOW, C.floor); add('stair-n', from, SB - w, end, SB, FOOT, UNDER, C.lining); add('stair-s', from, SD, end, SD + w, FOOT, UNDER, C.lining); add('stair-e', SC, SB, end, SD, FOOT, UNDER, C.lining);
-  add('stair-roof', c + WALL + 1, Z1 + OVER, HOUSE[0] - T, SD + 0.8, CEIL, LID, C.concrete);
+  add('stair-roof', c + WALL + 1, Z1 + OVER, HOUSE[0] - T, d + WALL + 1.3, CEIL, LID, C.concrete); // right up to the house's west door
   // one flight, laid as two where it comes out from under the roof into the well, solid below
   const [bx, by] = [WELL[0], r3(LOW + ((F - LOW) * (WELL[0] - SA)) / (SC - SA))];
   for (const [k, x0, x1, y0, y1] of [[1, SA, bx, LOW, by], [2, bx, SC, by, F]]) n.push({ type: 'stairs', id: `tunnel-stair-${k}`, color: C.stair, pos: [r3((x0 + x1) / 2), y0, r3((SB + SD) / 2)], yaw: 90, size: [r2(SD - SB), r3(y1 - y0), r3(x1 - x0)] });
@@ -106,7 +106,7 @@ function ventHouse() {
     ...railing('vent-rail-w', [WELL[0] - 0.02, WELL[1] - 0.1], [WELL[0] - 0.02, WELL[3] + 0.02], F, C.steel), ...railing('vent-rail-s', [WELL[0], WELL[3] + 0.02], [WELL[2], WELL[3] + 0.02], F, C.steel),
     // the wall thickened along the stair, or a lip of floor beside it carries whoever hugs the wall down
     { id: 'vent-upstand', ...box(WELL[0], b + T, WELL[2], WELL[1] + 0.01, F, F + 1.1, C.stone) },
-    ...ided('vent-step', [box(a - 0.8, 160.3, a - T, 162.1, SHELF - 0.2, SHELF + 0.07, C.stone), box(451.5, d + T, 453.3, d + 0.8, SHELF - 0.2, SHELF + 0.07, C.stone)]),
+    ...ided('vent-step', [box(451.5, d + T, 453.3, d + 0.8, SHELF - 0.2, SHELF + 0.07, C.stone)]),
     ...ided('vent-roof', union([grow(HOUSE, 0.35)], [], TOP, TOP + 0.25, C.roof)),
   ];
   const D = dresser({ id: 'vent', nodes: bones, rooms: [{ r: HOUSE, yb: F, yt: TOP }], colors: [C.brick] });

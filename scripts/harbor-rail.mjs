@@ -9,7 +9,7 @@
 //   the footbridge over the engines and the stair down the south wall; the locked parts store.
 // - The signal box, relays below and the lever room above.
 // The furniture is harbor-rail-interior.mjs. Not yet: the outsides, the yard, loot.
-import { FLOOR, FLOORS, PIT_DEPTH, PITS, RANGE, ROADS, SHED, SIGNAL, SIGNAL_FLOOR, WING } from './harbor-rail-plan.mjs';
+import { FLOOR, FLOORS, PIT_DEPTH, PITS, RANGE, ROADS, SHED, SIDING, SIGNAL, SIGNAL_FLOOR, WING } from './harbor-rail-plan.mjs';
 import { box, r2, r3 } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
@@ -32,8 +32,10 @@ export const LOOK = {
 
 const grow = ([a, b, c, d], by) => [a - by, b - by, c + by, d + by];
 const BOX = SIGNAL[0].rect;
+/** One slab before the shed's doors, both roads and the ground to the siding's bed: a strip each left bare earth between. */
+const SHED_APRON = [APRON, ROADS[0] - 2, SHED[0] - T, SIDING - 1.6];
 /** The outlines the site's paving stops at. */
-export const RAIL_RECTS = [grow(SHED, T), grow(RANGE, T), grow(WING, T), grow(BOX, T), ...ROADS.map((z) => [APRON, z - 2, SHED[0] - T, z + 2])];
+export const RAIL_RECTS = [grow(SHED, T), grow(RANGE, T), grow(WING, T), grow(BOX, T), SHED_APRON];
 /** The ground opened for the pits, in map meters on the terrain's 2 m cells. */
 export const RAIL_HOLES = PITS.map(([road, a, b]) => {
   const [lo, hi] = [ROADS[road] - HALF - 0.2, ROADS[road] + HALF + 0.2];
@@ -104,7 +106,7 @@ function ground() {
   const holes = PITS.map(([road, a, b]) => [a, ROADS[road] - HALF, b, ROADS[road] + HALF]);
   return [
     ...ided('rail-floor', union([grow(SHED, T), grow(RANGE, T), grow(WING, T)], holes, bottom, 0, LOOK.floor)),
-    ...ROADS.map((z, k) => ({ id: `rail-apron-${k + 1}`, ...box(APRON, z - 2, X0 - T, z + 2, bottom, 0, LOOK.floor) })),
+    { id: 'rail-apron', ...box(...SHED_APRON, bottom, 0, LOOK.floor) },
     ...ROADS.flatMap((z, k) => [-0.72, 0.72].map((o, i) => ({ id: `rail-road-${k + 1}-${i + 1}`, ...box(APRON, z + o - 0.04, 558.6, z + o + 0.04, 0, RAIL_TOP, LOOK.rail) }))),
     // yellow lines along the pits
     ...PITS.flatMap(([road, a, b], k) => [-0.9, 0.9].map((o, i) => ({ id: `rail-pit-line-${k + 1}-${i + 1}`, ...box(a, ROADS[road] + o - 0.05, b, ROADS[road] + o + 0.05, 0, 0.012, LOOK.warn, { collide: false }) }))),
