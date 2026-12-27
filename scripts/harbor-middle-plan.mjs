@@ -59,8 +59,9 @@ export const BUILDINGS = [
     ] },
   { id: 'mooring-store', name: 'Mooring gang\'s store', h: 3.6, note: 'work gear', doors: [D(456, 407, 1.4, 'z', 'outside'), D(470, 410.4, 1.6, 'z', 'outside'), D(462, 406.2, 1.4, 'z')],
     rooms: [
-      room('Mess', [456, 404, 462, 413], [T('table', 458.2, 408.6, 460.4, 410), T('bench', 457.4, 412.2, 461, 412.8)], [[456, 409, 456, 411.6]]),
-      room('Gear store', [462, 404, 470, 413], [T('hawser reels', 464.4, 408.4, 467.8, 409.8, true), T('shelves', 464, 404.2, 469, 405, true)]),
+      room('Mess', [456, 404, 462, 413], [T('table', 458.6, 408.2, 460, 409), T('table', 458.6, 410.2, 460, 411), T('bench', 457.4, 412.4, 460.2, 412.9), T('oilskins', 458, 404.1, 459.5, 404.7, true), T('board', 460.4, 404.1, 461.4, 404.2)], [[456, 409, 456, 411.6]]),
+      room('Gear store', [462, 404, 470, 413], [T('hawser drum', 465.1, 407.6, 467.9, 409.4, true), T('lashing rack', 463.6, 404.1, 466.15, 404.8, true), T('lashing rack', 466.3, 404.1, 468.85, 404.8, true), T('hoist rack', 462.1, 408.2, 463.2, 411.2, true),
+        T('splicing bench', 464, 411.9, 467.2, 412.9), T('rope coils', 467.7, 411.8, 468.8, 412.8)]),
     ] },
 ];
 /** Out of doors, each in its owner's row: buoys up for paint behind the divers', anchors behind the chandler's,
@@ -75,7 +76,7 @@ export const PIECES = [
 export const LANE = [[318, 243], [312, 262], [306.5, 284], [306.5, 336], [310, 352], [318, 364]];
 
 /** The woods this plan added, by their zone in the site plan's forest (scripts/harbor-plans/c.mjs). */
-export const NEW_WOODS = ['slope-pines', 'tunnel-birch', 'east-stand'];
+export const NEW_WOODS = ['slope-pines', 'tunnel-birch', 'east-stand', 'quay-birch'];
 
 /** The pool of spawns, one squad to each (scripts/harbor-plans/c.mjs); `out` the ways out its squad may use besides the portal. */
 export const SPAWNS = PLAN.spawns;

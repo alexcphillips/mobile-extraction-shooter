@@ -154,6 +154,8 @@ export default terrainPlan({
   cable: true,
   // the way out in the south-east (scripts/harbor-boat.mjs)
   pilotBoat: true,
+  // the mooring gang's store on the south-east quay (scripts/harbor-mooring.mjs)
+  mooringStore: true,
   // its two levels: the yard, and the terrace cut into the bank below, its west side the bank the steps climb
   pads: [
     { rect: [20, 284, 53, 308], level: 3.86 }, { rect: [48, 308, 53, 310], level: 3.86, bank: 0.5 }, { rect: [52, 282, 54, 310], level: 3.86, bank: 0.5 },
@@ -212,17 +214,18 @@ export default terrainPlan({
     mix: 'mixed',
     // the slope over the harbor row, the shelf over the tunnel and the east shelf came in with the
     // middle's plan (scripts/harbor-middle-plan.mjs); the neck to the east shelf runs through the
-    // rail depot, which keeps it clear
+    // rail depot, which keeps it clear; the one to the south-west quay crosses the quay's road
     poly: [
       [0, 0], [536, 0], [536, 92], [540, 92], [540, 174], [570, 174], [572, 204], [568, 234], [552, 240], [536, 234], [536, 94], [488, 104],
       [490, 196], [468, 206], [420, 202], [398, 176], [374, 158], [350, 140], [350, 104], [328, 150],
-      [332, 178], [334, 222], [312, 246], [303, 270], [300, 300], [300, 340], [290, 356], [206, 358], [182, 344],
+      [332, 178], [334, 222], [312, 246], [303, 270], [300, 300], [300, 340], [290, 356], [232, 357], [232, 390], [240, 398], [240, 442], [176, 442], [178, 398], [212, 390], [212, 358], [206, 358], [182, 344],
       [176, 330], [156, 352], [112, 366], [60, 368], [0, 366],
     ],
     zones: [
       { id: 'slope-pines', density: 'medium', mix: 'pine', job: 'Pines down the slope to the quay: the careful way between the depot, Customs and the rail end', poly: [[252, 192], [302, 180], [332, 176], [336, 224], [303, 270], [300, 340], [290, 358], [200, 360], [176, 330], [200, 312], [262, 292], [262, 250], [238, 206]] },
       { id: 'tunnel-birch', density: 'medium', mix: 'birch', job: 'Birch grown back over the tunnel: cover from the Substation to the ventilation house. None on the rim over the basin, or it would be a perch over all of it', poly: [[384, 92], [420, 102], [480, 106], [490, 102], [492, 198], [468, 208], [418, 204], [396, 176], [348, 142], [348, 104]] },
       { id: 'east-stand', density: 'medium', mix: 'pine', job: 'Pines on the east shelf, between the rail depot and the berth: cover for a spawn there', poly: [[534, 170], [574, 170], [574, 242], [534, 242]] },
+      { id: 'quay-birch', density: 'medium', mix: 'birch', job: 'Birch on the waste ground between the Dorms and Customs: cover for a spawn, with the straight way between the two left open', poly: [[172, 374], [242, 374], [242, 444], [172, 444]] },
       { id: 'hillside-edge', density: 'sparse', mix: 'mixed', job: 'The forest thinning out down the lower hillside toward the coast and the Dorms', poly: [[0, 300], [70, 290], [160, 300], [176, 330], [156, 352], [112, 366], [0, 366]] },
       { id: 'bluff-top', density: 'sparse', mix: 'pine', job: 'Wind-bent pines on the bluff: the cliff top is not a bare sniper\'s table', poly: [[18, 52], [70, 24], [150, 14], [200, 30], [212, 70], [192, 108], [150, 134], [100, 140], [60, 122], [30, 92]] },
       { id: 'dark-spruce', density: 'dense', mix: 'spruce', job: 'The dark wood along the north edge: short sight lines, quiet; hides the way from the bluff to the Substation', poly: [[150, 0], [300, 0], [298, 34], [262, 54], [222, 50], [204, 22]] },
@@ -265,7 +268,8 @@ export default terrainPlan({
   spawns: [
     { id: 'west-wood', x: 16, z: 170, clear: 4, out: ['pilot-boat', 'north-gate'] }, { id: 'field-walls', x: 108, z: 316, clear: 4, out: ['pilot-boat', 'north-gate'] },
     { id: 'north-spruce', x: 240, z: 14, clear: 4, out: ['pilot-boat', 'cable-jetty'] }, { id: 'north-east-wood', x: 520, z: 20, clear: 4, out: ['cable-jetty', 'pilot-boat'] },
-    { id: 'east-shelf', x: 556, z: 216, clear: 4, out: ['cable-jetty', 'north-gate'] }, { id: 'lock-quay', x: 452, z: 419, out: ['north-gate', 'cable-jetty'] },
+    { id: 'east-shelf', x: 556, z: 216, clear: 4, out: ['cable-jetty', 'north-gate'] }, { id: 'lock-quay', x: 463, z: 416, out: ['north-gate', 'cable-jetty'] },
+    { id: 'south-west-quay', x: 217, z: 427.5, clear: 4, out: ['north-gate', 'pilot-boat'] },
   ],
   extract: { id: 'north-gate', name: 'North gate', points: [[300, 2], [314, 2], [314, 14], [300, 14]] },
   labels: [],
