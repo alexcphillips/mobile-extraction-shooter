@@ -52,7 +52,7 @@ export function questMarkers(street) {
     // the Voltex server room (floor 3, behind its key): just inside the door, by the racks
     marker('calder-quest-servers', 175.2, street + 2 * DECK, 202),
     // the hotel ballroom's registration desks
-    marker('calder-quest-registration', 166.5, street, 110.6),
+    marker('calder-quest-registration', 168, street, 110.2),
     // the supermarket's aid depot: among the pallets off the trucks
     marker('calder-quest-aid-depot', 239.6, street, 98.6),
     // the bank's safe deposit room (the vault level, behind its key): inside the door

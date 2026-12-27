@@ -26,22 +26,22 @@ const IN_CASE = { at: [0, 0.15], under: 1 };
  */
 const PIECES = [
   // Hotel: the evacuees' bags, the command post's records and rounds
-  ['hotel', 'lobby-case', 'suitcase', 'hotel-f1-reception-desk', 180.2, 85.4, 20],
-  ['hotel', 'hall-bag-1', 'duffle-bag', 'hotel-f1-reception-desk', 160.8, 107, 90],
-  ['hotel', 'hall-bag-2', 'duffle-bag', 'hotel-f1-reception-desk', 174.8, 108.6, -90],
-  ['hotel', 'bag-room-case-1', 'suitcase', 'hotel-f1-reception-desk', 207.2, 102.4, 70],
-  ['hotel', 'bag-room-case-2', 'suitcase', 'hotel-f1-reception-desk', 210.6, 106.6, -30],
-  ['hotel', 'command-safe', 'office-safe', 'hotel-f66-ops-table', 160.58, 86.52, 90],
-  ['hotel', 'command-files', 'filing-cabinet', 'hotel-f66-ops-table', 172.5, 88, -90],
-  ['hotel', 'command-ammo', 'ammo-crate', 'hotel-f66-ops-table', 169.2, 84.8, 0],
-  ['hotel', 'bunk-locker-1', 'footlocker', 'hotel-f66-ops-table', 195.6, 84.6, 0],
-  ['hotel', 'bunk-locker-2', 'footlocker', 'hotel-f66-ops-table', 201, 84.6, 0],
-  ['hotel', 'waiting-case-1', 'suitcase', 'hotel-f1-reception-desk', 198.4, 107.3, 70],
-  ['hotel', 'waiting-case-2', 'suitcase', 'hotel-f1-reception-desk', 201.6, 102.9, -15],
-  ['hotel', 'upstairs-bag', 'duffle-bag', 'hotel-f66-ops-table', 177.6, 94.6, 25],
+  ['hotel', 'lobby-case', 'suitcase', 'hotel-lobby-reception-desk-1', 180.2, 85.4, 20],
+  ['hotel', 'hall-bag-1', 'duffle-bag', 'hotel-lobby-reception-desk-1', 160.8, 107, 90],
+  ['hotel', 'hall-bag-2', 'duffle-bag', 'hotel-lobby-reception-desk-1', 174.8, 108.6, -90],
+  ['hotel', 'bag-room-case-1', 'suitcase', 'hotel-lobby-reception-desk-1', 207.2, 102.4, 70],
+  ['hotel', 'bag-room-case-2', 'suitcase', 'hotel-lobby-reception-desk-1', 210.6, 106.6, -30],
+  ['hotel', 'command-safe', 'office-safe', 'hotel-command-ops-table-1', 160.58, 86.52, 90],
+  ['hotel', 'command-files', 'filing-cabinet', 'hotel-command-ops-table-1', 172.5, 88, -90],
+  ['hotel', 'command-ammo', 'ammo-crate', 'hotel-command-ops-table-1', 169.2, 84.8, 0],
+  ['hotel', 'bunk-locker-1', 'footlocker', 'hotel-command-ops-table-1', 195.6, 84.6, 0],
+  ['hotel', 'bunk-locker-2', 'footlocker', 'hotel-command-ops-table-1', 199.6, 84.6, 0],
+  ['hotel', 'waiting-case-1', 'suitcase', 'hotel-lobby-reception-desk-1', 198.4, 107.3, 70],
+  ['hotel', 'waiting-case-2', 'suitcase', 'hotel-lobby-reception-desk-1', 201.6, 102.9, -15],
+  ['hotel', 'upstairs-bag', 'duffle-bag', 'hotel-command-ops-table-1', 177.6, 94.6, 25],
   // the army's arms upstairs: one in the command room, one at the post over the stairs
-  ['hotel', 'command-arms', 'weapon-crate', 'hotel-f66-ops-table', 170.3, 95.35, 90],
-  ['hotel', 'post-arms', 'weapon-crate', 'hotel-f66-ops-table', 189.8, 95.35, 90],
+  ['hotel', 'command-arms', 'weapon-crate', 'hotel-command-ops-table-1', 170.3, 95.35, 90],
+  ['hotel', 'post-arms', 'weapon-crate', 'hotel-command-ops-table-1', 189.8, 95.35, 90],
   // Offices
   // the hunting store manager's computer (the user's note)
   ['hunting', 'pc', 'office-computer', 'hunting-f49-metal-desk', 43.95, 304.0, 0, DESK],
@@ -221,11 +221,11 @@ export function calderLoot(nodes, lib, prefabs) {
   // ---- Hotel: the evacuees' papers and things; the command room (key) intel and kit.
   const belongings = blend('personal-bag');
   L.spots(
-    ['hotel-f2-luggage-cart', 'hotel-f44-luggage-cart', 'hotel-f52-luggage-cart'],
+    ['hotel-lobby-luggage-cart-1', 'hotel-dock-luggage-cart-1', 'hotel-bags-luggage-cart-1'],
     belongings,
     { chance: 0.6 },
   );
-  L.spots(['hotel-f49-metal-shelving', 'hotel-f51-metal-shelving'], belongings, {
+  L.spots(['hotel-bags-metal-shelving-1', 'hotel-bags-metal-shelving-3'], belongings, {
     chance: 0.6,
     under: 1.3,
   });
@@ -233,12 +233,12 @@ export function calderLoot(nodes, lib, prefabs) {
   const tables = (ids, loot) => ids.forEach((t) => L.spotLoot(t, loot));
   tables(
     [
-      'hotel-f9-folding-table-set',
-      'hotel-f15-folding-table-set',
-      'hotel-f16-folding-table-set',
-      'hotel-f21-folding-table-set',
-      'hotel-f79-folding-table-set',
-      'hotel-f84-folding-table-set',
+      'hotel-lobby-folding-table-set-1',
+      'hotel-ballroom-folding-table-set-1',
+      'hotel-ballroom-folding-table-set-3',
+      'hotel-ballroom-folding-table-set-4',
+      'hotel-hall-folding-table-set-1',
+      'hotel-hall-folding-table-set-2',
     ],
     blend('camp-table'),
   );
@@ -253,15 +253,21 @@ export function calderLoot(nodes, lib, prefabs) {
     blend('evacuee-bag', 0.1),
   );
   L.fill(['hotel-loot-hall-bag-1', 'hotel-loot-hall-bag-2'], blend('evacuee-bag', 0.1));
-  L.fill('hotel-f39-fridge-v2', mix({ groceries: 1 }, { empty: 0.35 }));
-  L.spots(['hotel-f55-bar-counter', 'hotel-f62-metal-shelving'], 'bar', {
+  L.fill('hotel-kitchen-fridge-v2-1', mix({ groceries: 1 }, { empty: 0.35 }));
+  L.spots(['hotel-bar-bar-counter-1', 'hotel-bar-metal-shelving-2'], 'bar', {
     chance: 0.5,
     under: 1.3,
   });
   L.fill(['hotel-loot-bunk-locker-1', 'hotel-loot-bunk-locker-2'], blend('soldier-kit', 0.14));
-  L.swap(['hotel-f91-server-rack', 'hotel-f67-server-rack'], 'loot-server');
-  L.fill('hotel-f91-server-rack', blend('military-server'));
-  tables(['hotel-f90-folding-table-set'], blend('camp-table'));
+  L.swap(['hotel-command-server-rack-1'], 'loot-server');
+  tables(['hotel-signals-folding-table-set-1'], blend('camp-table'));
+  // the post's radios: military kit lying at the sets, where a second server once matched the
+  // locked room's
+  L.spots(
+    ['hotel-signals-field-radio-desk-1', 'hotel-signals-field-radio-desk-2'],
+    blend('signals-desk'),
+    { chance: 0.85 },
+  );
   L.fill('hotel-loot-command-safe', blend('command-safe'), SAFE);
   // the command post's files are the one cabinet of secrets on the map
   L.fill('hotel-loot-command-files', blend('intel-files'));
@@ -286,10 +292,10 @@ export function calderLoot(nodes, lib, prefabs) {
     ],
     blend('bank-records'),
   );
-  L.spot('hotel-f66-ops-table', 'hotel-f70-loot', 'intel');
-  tables(['hotel-f69-folding-table-set'], blend('office-intel'));
-  onDesk('hotel-f71-metal-desk', blend('office-intel'), 0.9);
-  L.fill('hotel-f67-server-rack', blend('military-server'));
+  L.spot('hotel-command-ops-table-1', 'hotel-command-ops-loot', 'intel');
+  tables(['hotel-command-folding-table-set-1'], blend('office-intel'));
+  onDesk('hotel-command-metal-desk-1', blend('office-intel'), 0.9);
+  L.fill('hotel-command-server-rack-1', blend('military-server'));
   L.fill('hotel-loot-command-arms', blend('armory', 0.05));
   L.fill('hotel-loot-post-arms', blend('armory', 0.05));
   // papers on the command room's side table, behind its key; the blend carries mythic intel
@@ -305,13 +311,13 @@ export function calderLoot(nodes, lib, prefabs) {
   });
 
   // the registration hall upstairs: what the queue and the shelves were left with
-  L.spots(['hotel-f93-metal-shelving'], belongings, {
+  L.spots(['hotel-landing-metal-shelving-1'], belongings, {
     chance: 0.5,
     under: 1.3,
   });
   L.fill('hotel-loot-upstairs-bag', blend('personal-bag', 0.11));
 
-  L.spot('hotel-f106-bar-counter', 'hotel-upstairs-bar-loot', 'bar', { chance: 0.5, under: 1.3 });
+  L.spot('hotel-hall-bar-counter-1', 'hotel-upstairs-bar-loot', 'bar', { chance: 0.5, under: 1.3 });
 
   // ---- Offices: electronics and desk things; Voltex's server room (key) one good item.
   const clerk = blend('office-desk');
@@ -902,8 +908,8 @@ export function calderLoot(nodes, lib, prefabs) {
     [
       'market-f51-crate-pallet',
       'market-f53-wood-pallet-boxes',
-      'hotel-f42-wood-pallet-boxes',
-      'hotel-f45-crate-pallet',
+      'hotel-dock-wood-pallet-boxes-1',
+      'hotel-dock-crate-pallet-3',
     ],
     blend('freight-floor'),
     { chance: 0.5 },

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "signals-desk",
+  "name": "Signals desk",
+  "about": "A radio operator's set in an army post: radios and electronics, military kit, a top piece now and then.",
+  "mix": {
+    "tables": {
+      "electronics": 1,
+      "military-tech": 0.6,
+      "legendary-electronics": 0.5
+    },
+    "each": true
+  }
+}

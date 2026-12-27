@@ -7,6 +7,11 @@
 // the command room, the stair hall, the signals suite, and the gallery over the court.
 //
 // Map meters. The ground floor stands on the block slab.
+//
+// The rooms, the ways through, the windows and every piece are the plan's
+// (scripts/calder-hotel-plan.mjs): change the plan, not this builder. What the plan closes
+// off is solid.
+import { HOTEL } from './calder-hotel-plan.mjs';
 import { COMMAND_KEY } from './calder-loot.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
@@ -65,75 +70,46 @@ export function hotel(street) {
   // ------------------------------------------------------------ walls
   const g = (r) => ({ r, yb: F, yt: CEIL });
   const u = (r) => ({ r, yb: U, yt: TOP });
-  const R = {
-    kitchen: [160, 84, 176, 96],
-    lobby: [176, 84, 196, 100],
-    dock: [196, 84, 212, 96],
-    galleryW: [160, 96, 176, 100],
-    galleryE: [196, 96, 212, 100],
-    waiting: [196, 100, 212, 113],
-    bar: [196, 113, 212, 122],
-  };
-  const UP = {
-    command: [160, 84, 173, 96],
-    hall: [173, 84, 192, 96],
-    signals: [192, 84, 205, 96],
-    landing: [205, 84, 212, 96],
-    galleryW: [160, 96, 176, 100],
-    galleryM: [176, 96, 196, 100],
-    galleryE: [196, 96, 212, 100],
-  };
+  // the plan's rooms: the ballroom is two storeys and the court is outside, so neither is here;
+  // upstairs the balcony is the ballroom's own
+  const [GROUND, UPSTAIRS] = HOTEL.floors;
+  const rects = (f, skip) =>
+    Object.fromEntries(
+      f.rooms.filter((r) => r.kind !== 'sealed' && !skip.includes(r.key)).map((r) => [r.key, r.rect]),
+    );
+  const R = rects(GROUND, ['ballroom', 'court']);
+  const UP = rects(UPSTAIRS, ['balcony']);
   const op = (axis, c, at, w, y, h, extra = {}) => ({ axis, c, at, w, y, h, ...extra });
   const door = (axis, c, at, y = F) => op(axis, c, at, 1.4, y, 2.2, { door: { color: '#5a4030' } });
   const win = (axis, c, at, w, y, h) => op(axis, c, at, w, y, h, { glass: C.glass });
   const gw = (axis, c, at, w = 1.8) => win(axis, c, at, w, F + 1.2, 1.5);
   const uw = (axis, c, at, w = 1.8) => win(axis, c, at, w, U + 0.9, 1.6);
+  const cw = (d) => (d.axis === 'x' ? [d.z, d.x] : [d.x, d.z]);
+  // a ballroom window stands the hall's two storeys
+  const tall = (w) => (w.axis === 'z' ? w.x <= 176 && w.z > 100 : w.z === 122 && w.x < 176);
   const openings = [
-    // ways in: the lobby, the ballroom's court and plaza doors, the bar, the alley, the dock
-    op('x', 100, 186, 4, F, 2.8),
-    op('z', 176, 112, 2.2, F, 2.6),
-    op('x', 122, 168, 2.4, F, 2.6),
-    op('z', 196, 118, 2.2, F, 2.6),
-    op('z', 212, 110.6, 2.2, F, 2.4),
-    op('x', 84, 201, 4.2, F, 3),
-    // ground, inside. The gallery's two ends are staggered: no line runs its length.
-    op('z', 176, 97.1, 1.8, F, 2.6),
-    op('z', 196, 98.9, 1.8, F, 2.6),
-    door('x', 96, 166),
-    door('z', 176, 88.5),
-    op('x', 100, 163.5, 2, F, 2.6),
-    op('x', 100, 172.5, 2, F, 2.6),
-    door('x', 96, 204),
-    op('x', 100, 200, 3.4, F, 2.8),
-    op('x', 113, 207.5, 2.2, F, 2.6),
-    // ground windows
-    ...[164, 172].map((x) => gw('x', 84, x)),
-    ...[179.5, 192.5].map((x) => gw('x', 100, x, 3)),
-    ...[181, 191].map((x) => gw('x', 84, x, 2.4)),
-    ...[200.5, 207.5].map((x) => gw('x', 122, x, 2.6)),
-    gw('z', 212, 118),
-    gw('z', 160, 98),
-    ...[106.2, 111.2, 116.2].map((z) => win('z', 160, z, 2.2, F + 1.2, 3.8)),
-    ...[164, 172].map((x) => win('x', 122, x, 2, F + 1.2, 3.8)),
-    win('z', 176, 105.5, 2, F + 1.2, 3.8),
-    win('z', 176, 118, 2, F + 1.2, 3.8),
-    // upstairs: the balcony over the ballroom, the gallery's ends (centered: the user's call),
-    // the rooms
-    op('x', 100, 168, 4, U, 2.4),
-    op('z', 176, 98, 1.8, U, 2.4),
-    op('z', 196, 98, 1.8, U, 2.4),
-    op('z', 173, 93.5, 1.4, U, 2.2, {
-      door: { color: C.army, name: 'Command room', key: COMMAND_KEY },
+    // the plan's ways through on the ground: the dock's and the lobby's stand tallest
+    ...GROUND.doors
+      .filter((d) => d.w < 10) // the court's open side has no wall
+      .map((d) => {
+        const [c, at] = cw(d);
+        if (d.style === 'door') return door(d.axis, c, at);
+        const h = d.style === 'outside' ? (d.z === 84 ? 3 : d.w >= 4 ? 2.8 : d.x === 212 ? 2.4 : 2.6) : d.w >= 3 ? 2.8 : 2.6;
+        return op(d.axis, c, at, d.w, F, h);
+      }),
+    ...GROUND.windows.map((w) =>
+      tall(w) ? win(w.axis, ...cw(w), w.w, F + 1.2, 3.8) : gw(w.axis, ...cw(w), w.w),
+    ),
+    // upstairs: the command room's door is the key's
+    ...UPSTAIRS.doors.map((d) => {
+      const [c, at] = cw(d);
+      if (d.style === 'locked')
+        return op(d.axis, c, at, d.w, U, 2.2, {
+          door: { color: C.army, name: 'Command room', key: COMMAND_KEY },
+        });
+      return op(d.axis, c, at, d.w, U, d.w >= 9 ? 2.8 : d.w <= 1.4 ? 2.2 : 2.4);
     }),
-    op('x', 96, 182, 9, U, 2.8),
-    op('x', 96, 194.2, 2, U, 2.4),
-    op('x', 96, 207.5, 1.6, U, 2.4),
-    op('z', 205, 93.5, 1.4, U, 2.2),
-    // upstairs windows: over the court, and out to North Street and the sides
-    ...[179, 183, 189, 193].map((x) => uw('x', 100, x, 2)),
-    ...[163, 169, 177, 186, 195, 201].map((x) => uw('x', 84, x)),
-    ...[87, 92, 98].map((z) => uw('z', 160, z)),
-    uw('z', 212, 98),
+    ...UPSTAIRS.windows.map((w) => uw(w.axis, ...cw(w), w.w)),
   ];
   const walls = roomWalls({
     rooms: [...Object.values(R).map(g), ...Object.values(UP).map(u), { r: WEST, yb: F, yt: TOP }],
@@ -141,16 +117,40 @@ export function hotel(street) {
     inside: C.inside,
     outside: C.stone,
   }).map((n, k) => ({ id: id(`wall-${k + 1}`), ...n }));
-  // the luggage room, off the waiting hall
-  const luggage = roomWalls({
-    rooms: [{ r: [206.1, 100, 212, 107.5], yb: F, yt: CEIL }],
-    openings: [door('z', 206.1, 106)],
-    inside: C.inside,
-    outside: C.inside,
-  })
-    // two sides only: the hall's own walls are the other two
-    .filter((n) => Math.abs(n.pos[0] - 206.1) < 0.01 || Math.abs(n.pos[2] - 107.5) < 0.01)
-    .map((n, k) => ({ id: id(`luggage-${k + 1}`), ...n }));
+  // blind windows where a room behind has none (the closed-off kitchen end, the command room):
+  // dark panes with the real windows' sills and heads, so the corner keeps the front's rhythm
+  const blind = (k, axis, at, y, h, w = 1.8) => {
+    const face = (d0, d1) =>
+      axis === 'x' ? [at - w / 2 - d1 * 0, BAR[1] - 0.1 - d1, at + w / 2, BAR[1] - 0.1 - d0] : [BAR[0] - 0.1 - d1, at - w / 2, BAR[0] - 0.1 - d0, at + w / 2];
+    const bar = (d1) =>
+      axis === 'x' ? [at - w / 2 - 0.15, BAR[1] - 0.1 - d1, at + w / 2 + 0.15, BAR[1] - 0.1] : [BAR[0] - 0.1 - d1, at - w / 2 - 0.15, BAR[0] - 0.1, at + w / 2 + 0.15];
+    return [
+      drawn(...face(0, 0.03), y, y + h, C.window, { id: id(`blind-${k}`) }),
+      drawn(...bar(0.1), y - 0.14, y, C.granite, { id: id(`blind-${k}-sill`) }),
+      drawn(...bar(0.1), y + h, y + h + 0.14, C.granite, { id: id(`blind-${k}-head`) }),
+    ];
+  };
+  const blinds = [
+    ...blind('kitchen', 'x', 164, F + 1.2, 1.5),
+    ...[163, 169].flatMap((x) => blind(`command-n-${x}`, 'x', x, U + 0.9, 1.6)),
+    ...[87, 92].flatMap((z) => blind(`command-w-${z}`, 'z', z, U + 0.9, 1.6)),
+  ];
+
+  // what the plan closes off on the ground is solid, out to the building's face, with the
+  // walls' base course on its street faces
+  const sealed = GROUND.rooms
+    .filter((r) => r.kind === 'sealed' && r.name)
+    .flatMap((r, i) => {
+      const [x0, z0, x1, z1] = r.rect;
+      const [a, b] = [x0 === BAR[0] ? x0 - 0.1 : x0 + 0.1, z0 === BAR[1] ? z0 - 0.1 : z0 + 0.1];
+      const base = (k, rect) =>
+        drawn(...rect, F, F + 0.7, C.granite, { id: id(`sealed-${i + 1}-base-${k}`) });
+      return [
+        box(a, b, x1 - 0.1, z1 - 0.1, F, CEIL, C.stone, { id: id(`sealed-${i + 1}`) }),
+        x0 === BAR[0] && base('w', [a - 0.08, b - 0.08, a, z1 - 0.1]),
+        z0 === BAR[1] && base('n', [a, b - 0.08, x1 - 0.1, b]),
+      ].filter(Boolean);
+    });
 
   const floors = [
     ...union(
@@ -247,137 +247,34 @@ export function hotel(street) {
     );
 
   // ------------------------------------------------------------ furniture (no loot: CA-7)
+  // every piece is the plan's, named hotel-<room>-<prefab>-<n>
   const furniture = [];
-  let fn = 0;
-  const put = (name, x, z, yaw = 0, y = F) =>
-    furniture.push(prefab(name, x, z, { id: id(`f${++fn}-${name}`), ...(yaw ? { yaw } : {}) }, y));
-  /** A piece taken out: its number stays its own, so the loot pass's ids hold. */
-  const gone = (k = 1) => (fn += k);
-  // lobby: reception on the west wall, seating east, the bellhop's carts
-  put('reception-desk', 178.4, 92.6, 90);
-  put('luggage-cart', 182.2, 86, 20);
-  put('luggage-cart', 194.6, 95.2, 90);
-  put('couch', 195.3, 88, -90);
-  put('couch', 192, 85, 0);
-  put('lounge-table', 192.4, 88);
-  put('potted-plant', 195, 85);
-  put('potted-plant', 177.2, 85.2);
-  put('folding-table-set', 193, 90.6, 180);
-  put('velvet-rope', 180.2, 93.6, 90);
-  put('velvet-rope', 180.2, 91, 90);
-  // ballroom: the registration hall. Queue, desks, screens and shelves of files in two
-  // staggered rows, with the stage end kept for the aid pallets.
-  gone(2);
-  put('registration-screen', 172.2, 107.4, 0);
-  put('folding-table-set', 163, 108.4, 180);
-  put('folding-table-set', 171, 109.4, 180);
-  gone(2);
-  put('metal-shelving', 162.2, 113, 90);
-  put('metal-shelving', 162.2, 114.3, 90);
-  put('folding-table-set', 170.6, 115.2, 0);
-  put('crate-pallet', 163.4, 118.8, 8);
-  put('crate-pallet', 165.2, 119.2, -5);
-  put('wood-pallet-boxes', 171.8, 118.6, 4);
-  gone();
-  put('velvet-rope', 168, 105, 90);
-  put('grand-piano', 174.2, 120, 0);
-  for (const [x, z] of [
-    [168, 108],
-    [168, 116],
+  const count = new Map();
+  for (const [f, y] of [
+    [GROUND, F],
+    [UPSTAIRS, U],
   ])
-    put('chandelier', x, z, 0, TOP);
-  // kitchen: ranges along North Street, sinks, prep tables down the middle
-  put('kitchen-range', 166.6, 84.6);
-  put('kitchen-range', 169.2, 84.6);
-  put('steel-sink', 160.45, 90, 90);
-  put('prep-table', 165, 89.6);
-  put('prep-table', 170.5, 89.6);
-  put('prep-table', 165.5, 92.4);
-  put('metal-shelving', 171, 92.6);
-  put('metal-shelving', 172.2, 92.6);
-  put('metal-shelving', 175.5, 93.4, 90);
-  put('fridge-v2', 161, 85.2);
-  // dock
-  put('crate-pallet', 198, 90.2, 90);
-  put('crate-pallet', 198, 91.8, 90);
-  put('wood-pallet-boxes', 203.6, 91, 10);
-  put('metal-shelving', 196.5, 87, 90);
-  put('luggage-cart', 206.8, 88, 80);
-  put('crate-pallet', 206.6, 92.2, 0);
-  // waiting hall and the luggage room
-  put('notice-board', 204.2, 112.88, 180, F);
-  put('potted-plant', 197, 112.2);
-  put('couch', 211.4, 108.9, -90);
-  put('metal-shelving', 208, 100.6);
-  put('metal-shelving', 209.4, 100.6);
-  put('metal-shelving', 211.4, 103.4, 90);
-  put('luggage-cart', 208.6, 104.4, 60);
-  put('luggage-cart', 203.6, 103, 10);
-  put('velvet-rope', 203.4, 106.4, 90);
-  // bar
-  put('bar-counter', 209.6, 119.79, -90);
-  put('cafe-table', 200, 115.2);
-  put('cafe-table', 199.2, 120);
-  put('cafe-table', 203.6, 119.8, 90);
-  put('couch', 203, 114, 0);
-  put('potted-plant', 197, 121.2);
-  for (const z of [114.4, 116, 119.9, 121.2]) put('metal-shelving', 211.55, z, 90);
-  put('pool-table', 204, 117, 90);
-  // upstairs: the command room
-  put('ops-table', 167.5, 92.5, 90, U);
-  put('server-rack', 165, 84.6, 0, U);
-  put('server-rack', 167, 84.6, 0, U);
-  put('folding-table-set', 163, 93.6, 0, U);
-  gone();
-  put('metal-desk', 172, 86, -90, U);
-  put('notice-board', 172.88, 89, -90, U);
-  // stair hall: the hotel's bar upstairs (its furniture is at the end), turned army outpost
-  gone(6);
-  put('folding-table-set', 176.2, 91.4, 90, U);
-  gone(4);
-  put('folding-table-set', 190.4, 91.2, 90, U);
-  gone();
-  put('potted-plant', 191.2, 84.8, 0, U);
-  // signals suite: cots and radios
-  put('bunk-bed', 193.2, 86, 0, U);
-  put('bunk-bed', 198, 86, 0, U);
-  gone();
-  put('folding-table-set', 200.6, 91.2, 180, U);
-  put('server-rack', 192.28, 91, 90, U); // its back on the wall (the user's note)
-  put('registration-screen', 196.6, 91.6, 90, U);
-  // staff landing, and the gallery's own cover off its windows
-  put('metal-shelving', 205.6, 88, 90, U);
-  put('metal-shelving', 205.6, 89.4, 90, U);
-  put('couch', 186, 99.3, 180, U);
-  put('potted-plant', 181, 99.1, 0, U);
-  put('luggage-cart', 208, 99.2, 0, U);
-  put('wood-pallet-boxes', 162.2, 98.2, 0, U);
-  // the waiting hall's seats: where guests sat for the buses, in two rings
-  for (const z of [105, 109.8]) {
-    put('couch', 198, z, 90);
-    put('couch', 201.4, z, -90);
-    put('coffee-table', 199.7, z, 90);
-  }
-
-  // the upstairs bar: the counter and its bottles on the window wall, laid tables left where
-  // they were, then the army's post: sandbags over the stairhead, rounds, a map board
-  put('back-bar', 181, 84.45, 0, U);
-  put('bar-counter', 181, 86.9, 0, U);
-  for (const x of [179.6, 180.9, 182.3]) put('bar-stool', x, 88, 0, U);
-  put('fine-dining-table', 175.2, 86.2, 90, U);
-  put('fine-dining-table', 179.4, 91.2, 0, U);
-  put('sandbag-wall', 186, 86.4, 0, U);
-  put('sandbag-wall', 183.4, 92.4, 90, U);
-  put('ammo-can-stack', 189.2, 85, 0, U);
-  put('wood-pallet-boxes', 190.6, 87.6, 0, U);
-  put('notice-board', 191.88, 89.4, -90, U);
-  put('floor-lamp', 174, 84.8, 0, U);
-  // the balcony over the ballroom: laid for dinner
-  for (const x of [163.2, 168, 172.8]) put('fine-dining-table', x, 102.2, 0, U);
-  // the gallery's dead end: a sideboard dressed under its window
-  put('banquet-sideboard', 160.65, 98, 90);
-  // the command room's side table (its rare finds: calder-loot) and its screen
+    for (const r of f.rooms)
+      for (const t of r.things.filter((q) => q.prefab)) {
+        const k = `${r.key}-${t.prefab}`;
+        count.set(k, (count.get(k) ?? 0) + 1);
+        furniture.push(
+          prefab(
+            t.prefab,
+            t.at[0],
+            t.at[1],
+            { id: id(`${k}-${count.get(k)}`), ...(t.yaw ? { yaw: t.yaw } : {}) },
+            y,
+          ),
+        );
+      }
+  // what hangs: the ballroom's chandeliers and the notice boards on their walls; and the
+  // command room's side table and its screen, which the loot pass dresses (calder-loot)
   furniture.push(
+    ...[108, 116].map((z, k) => prefab('chandelier', 168, z, { id: id(`ballroom-chandelier-${k + 1}`) }, TOP)),
+    prefab('notice-board', 199.5, 112.88, { id: id('waiting-notice-board'), yaw: 180 }, F),
+    prefab('notice-board', 172.88, 89, { id: id('command-notice-board'), yaw: -90 }, U),
+    prefab('notice-board', 191.88, 89.4, { id: id('hall-notice-board'), yaw: -90 }, U),
     prefab('folding-table', 160.51, 89.68, { id: id('command-folding-table'), yaw: -90 }, U),
     prefab('office-screen', 164, 89, { id: id('command-screen'), yaw: -90 }, U),
   );
@@ -570,7 +467,8 @@ export function hotel(street) {
   return group('hotel', [
     group('hotel-structure', [
       ...walls,
-      ...luggage,
+      ...sealed,
+      ...blinds,
       ...floors,
       ...stairs,
       ...columns,

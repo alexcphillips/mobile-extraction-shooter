@@ -2088,7 +2088,7 @@
         {
           "type": "questMarker",
           "id": "calder-quest-registration",
-          "pos": [166.5, 0.15, 110.6]
+          "pos": [168, 0.15, 110.2]
         },
         {
           "type": "questMarker",
@@ -2121,7 +2121,7 @@
                 { "pos": [187, 0.15, 98], "wait": 4, "radius": 1.5 },
                 { "pos": [168, 0.15, 98], "wait": 4, "radius": 1.5 },
                 { "pos": [168, 0.15, 112], "wait": 4, "radius": 1.5 },
-                { "pos": [202, 0.15, 109], "wait": 4, "radius": 1.5 },
+                { "pos": [203.4, 0.15, 107], "wait": 4, "radius": 1.5 },
                 { "pos": [186, 3.75, 94.5], "wait": 4, "radius": 1.5 },
                 { "pos": [178, 3.75, 98], "wait": 4, "radius": 1.5 }
               ],
@@ -12888,35 +12888,18 @@
                 {
                   "id": "hotel-wall-1",
                   "type": "wall",
-                  "pos": [186, 0.15, 84],
-                  "size": [52.2, 3.3, 0.2],
+                  "pos": [189, 0.15, 84],
+                  "size": [46.2, 3.3, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": 15, "width": 4.2, "bottom": 0, "top": 3 },
-                    { "along": -22, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" },
-                    { "along": -14, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" },
-                    { "along": -5, "width": 2.4, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" },
-                    { "along": 5, "width": 2.4, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" }
+                    { "along": 12, "width": 4.2, "bottom": 0, "top": 3 },
+                    { "along": -17, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" },
+                    { "along": -8, "width": 2.4, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" },
+                    { "along": 2, "width": 2.4, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" }
                   ]
                 },
                 {
                   "id": "hotel-wall-2",
-                  "type": "wall",
-                  "pos": [168, 0.15, 96],
-                  "size": [15.8, 3.3, 0.2],
-                  "color": "#e0d8c8",
-                  "openings": [{ "along": -2, "width": 1.4, "bottom": 0, "top": 2.2 }]
-                },
-                {
-                  "id": "hotel-wall-3",
-                  "type": "wall",
-                  "pos": [204, 0.15, 96],
-                  "size": [15.8, 3.3, 0.2],
-                  "color": "#e0d8c8",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
-                },
-                {
-                  "id": "hotel-wall-4",
                   "type": "wall",
                   "pos": [194, 0.15, 100],
                   "size": [35.8, 3.3, 0.2],
@@ -12929,12 +12912,28 @@
                   ]
                 },
                 {
+                  "id": "hotel-wall-3",
+                  "type": "wall",
+                  "pos": [167.9, 0.15, 96],
+                  "size": [16, 3.3, 0.2],
+                  "color": "#ddd6c8",
+                  "openings": [{ "along": 2.1, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                },
+                {
+                  "id": "hotel-wall-4",
+                  "type": "wall",
+                  "pos": [204, 0.15, 96],
+                  "size": [15.8, 3.3, 0.2],
+                  "color": "#e0d8c8",
+                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                },
+                {
                   "id": "hotel-wall-5",
                   "type": "wall",
                   "pos": [204, 0.15, 113],
                   "size": [15.8, 3.3, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": 3.5, "width": 2.2, "bottom": 0, "top": 2.6 }]
+                  "openings": [{ "along": -1.4, "width": 2.2, "bottom": 0, "top": 2.6 }]
                 },
                 {
                   "id": "hotel-wall-6",
@@ -12954,8 +12953,6 @@
                   "size": [52.2, 3.4, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -23, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
-                    { "along": -17, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
                     { "along": -9, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
                     { "along": 0, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
                     { "along": 9, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
@@ -13014,17 +13011,6 @@
                 {
                   "id": "hotel-wall-12",
                   "type": "wall",
-                  "pos": [160, 0.15, 92.05],
-                  "yaw": 90,
-                  "size": [15.9, 3.3, 0.2],
-                  "color": "#ddd6c8",
-                  "openings": [
-                    { "along": -5.95, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" }
-                  ]
-                },
-                {
-                  "id": "hotel-wall-13",
-                  "type": "wall",
                   "pos": [176, 0.15, 92.05],
                   "yaw": 90,
                   "size": [15.9, 3.3, 0.2],
@@ -13035,7 +13021,7 @@
                   ]
                 },
                 {
-                  "id": "hotel-wall-14",
+                  "id": "hotel-wall-13",
                   "type": "wall",
                   "pos": [196, 0.15, 103],
                   "yaw": 90,
@@ -13045,6 +13031,15 @@
                     { "along": -15, "width": 2.2, "bottom": 0, "top": 2.6 },
                     { "along": 4.1, "width": 1.8, "bottom": 0, "top": 2.6 }
                   ]
+                },
+                {
+                  "id": "hotel-wall-14",
+                  "type": "wall",
+                  "pos": [166, 0.15, 90],
+                  "yaw": 90,
+                  "size": [11.8, 3.3, 0.2],
+                  "color": "#ddd6c8",
+                  "openings": []
                 },
                 {
                   "id": "hotel-wall-15",
@@ -13061,18 +13056,36 @@
                 {
                   "id": "hotel-wall-16",
                   "type": "wall",
+                  "pos": [160, 0.15, 98.05],
+                  "yaw": 90,
+                  "size": [3.9, 3.3, 0.2],
+                  "color": "#ddd6c8",
+                  "openings": [
+                    { "along": 0.05, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#c2cdc8" }
+                  ]
+                },
+                {
+                  "id": "hotel-wall-17",
+                  "type": "wall",
+                  "pos": [206, 0.15, 106.5],
+                  "yaw": 90,
+                  "size": [12.8, 3.3, 0.2],
+                  "color": "#e0d8c8",
+                  "openings": [{ "along": 0.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                },
+                {
+                  "id": "hotel-wall-18",
+                  "type": "wall",
                   "pos": [160, 3.75, 92.05],
                   "yaw": 90,
                   "size": [15.9, 3.4, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": 5.05, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
-                    { "along": 0.05, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
                     { "along": -5.95, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
                   ]
                 },
                 {
-                  "id": "hotel-wall-17",
+                  "id": "hotel-wall-19",
                   "type": "wall",
                   "pos": [173, 3.75, 90],
                   "yaw": 90,
@@ -13081,7 +13094,7 @@
                   "openings": [{ "along": -3.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
-                  "id": "hotel-wall-18",
+                  "id": "hotel-wall-20",
                   "type": "wall",
                   "pos": [192, 3.75, 90],
                   "yaw": 90,
@@ -13090,7 +13103,7 @@
                   "openings": []
                 },
                 {
-                  "id": "hotel-wall-19",
+                  "id": "hotel-wall-21",
                   "type": "wall",
                   "pos": [205, 3.75, 90],
                   "yaw": 90,
@@ -13099,7 +13112,7 @@
                   "openings": [{ "along": -3.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
-                  "id": "hotel-wall-20",
+                  "id": "hotel-wall-22",
                   "type": "wall",
                   "pos": [212, 3.75, 92],
                   "yaw": 90,
@@ -13110,7 +13123,7 @@
                   ]
                 },
                 {
-                  "id": "hotel-wall-21",
+                  "id": "hotel-wall-23",
                   "type": "wall",
                   "pos": [176, 3.75, 98.05],
                   "yaw": 90,
@@ -13119,7 +13132,7 @@
                   "openings": [{ "along": 0.05, "width": 1.8, "bottom": 0, "top": 2.4 }]
                 },
                 {
-                  "id": "hotel-wall-22",
+                  "id": "hotel-wall-24",
                   "type": "wall",
                   "pos": [196, 3.75, 98],
                   "yaw": 90,
@@ -13128,7 +13141,7 @@
                   "openings": [{ "along": 0, "width": 1.8, "bottom": 0, "top": 2.4 }]
                 },
                 {
-                  "id": "hotel-wall-23",
+                  "id": "hotel-wall-25",
                   "type": "wall",
                   "pos": [160, 0.15, 110.95],
                   "yaw": 90,
@@ -13141,7 +13154,7 @@
                   ]
                 },
                 {
-                  "id": "hotel-wall-24",
+                  "id": "hotel-wall-26",
                   "type": "wall",
                   "pos": [176, 0.15, 110.95],
                   "yaw": 90,
@@ -13154,14 +13167,14 @@
                   ]
                 },
                 {
-                  "id": "hotel-wall-25",
+                  "id": "hotel-wall-27",
                   "type": "door",
-                  "pos": [166, 0.15, 96],
+                  "pos": [170, 0.15, 96],
                   "size": [1.36, 2.18],
                   "color": "#5a4030"
                 },
                 {
-                  "id": "hotel-wall-26",
+                  "id": "hotel-wall-28",
                   "type": "door",
                   "pos": [176, 0.15, 88.5],
                   "yaw": 90,
@@ -13169,14 +13182,22 @@
                   "color": "#5a4030"
                 },
                 {
-                  "id": "hotel-wall-27",
+                  "id": "hotel-wall-29",
                   "type": "door",
                   "pos": [204, 0.15, 96],
                   "size": [1.36, 2.18],
                   "color": "#5a4030"
                 },
                 {
-                  "id": "hotel-wall-28",
+                  "id": "hotel-wall-30",
+                  "type": "door",
+                  "pos": [206, 0.15, 106],
+                  "yaw": 90,
+                  "size": [1.36, 2.18],
+                  "color": "#5a4030"
+                },
+                {
+                  "id": "hotel-wall-31",
                   "type": "door",
                   "pos": [173, 3.75, 93.5],
                   "yaw": 90,
@@ -13187,29 +13208,147 @@
                   "color": "#565f48"
                 },
                 {
-                  "id": "hotel-luggage-1",
-                  "type": "wall",
-                  "pos": [209.05, 0.15, 107.5],
-                  "size": [6.1, 3.3, 0.2],
-                  "color": "#e0d8c8",
-                  "openings": []
+                  "type": "box",
+                  "pos": [162.9, 0.15, 89.9],
+                  "size": [6, 3.3, 12],
+                  "color": "#ddd6c8",
+                  "id": "hotel-sealed-1"
                 },
                 {
-                  "id": "hotel-luggage-2",
-                  "type": "wall",
-                  "pos": [206.1, 0.15, 103.75],
-                  "yaw": 90,
-                  "size": [7.3, 3.3, 0.2],
-                  "color": "#e0d8c8",
-                  "openings": [{ "along": -2.25, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "type": "box",
+                  "pos": [159.86, 0.15, 89.86],
+                  "size": [0.08, 0.7, 12.08],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-sealed-1-base-w"
                 },
                 {
-                  "id": "hotel-luggage-3",
-                  "type": "door",
-                  "pos": [206.1, 0.15, 106],
-                  "yaw": 90,
-                  "size": [1.36, 2.18],
-                  "color": "#5a4030"
+                  "type": "box",
+                  "pos": [162.9, 0.15, 83.86],
+                  "size": [6, 0.7, 0.08],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-sealed-1-base-n"
+                },
+                {
+                  "type": "box",
+                  "pos": [164, 1.35, 83.885],
+                  "size": [1.8, 1.5, 0.03],
+                  "color": "#2c3a48",
+                  "collide": false,
+                  "id": "hotel-blind-kitchen"
+                },
+                {
+                  "type": "box",
+                  "pos": [164, 1.21, 83.85],
+                  "size": [2.1, 0.14, 0.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-kitchen-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [164, 2.85, 83.85],
+                  "size": [2.1, 0.14, 0.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-kitchen-head"
+                },
+                {
+                  "type": "box",
+                  "pos": [163, 4.65, 83.885],
+                  "size": [1.8, 1.6, 0.03],
+                  "color": "#2c3a48",
+                  "collide": false,
+                  "id": "hotel-blind-command-n-163"
+                },
+                {
+                  "type": "box",
+                  "pos": [163, 4.51, 83.85],
+                  "size": [2.1, 0.14, 0.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-command-n-163-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [163, 6.25, 83.85],
+                  "size": [2.1, 0.14, 0.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-command-n-163-head"
+                },
+                {
+                  "type": "box",
+                  "pos": [169, 4.65, 83.885],
+                  "size": [1.8, 1.6, 0.03],
+                  "color": "#2c3a48",
+                  "collide": false,
+                  "id": "hotel-blind-command-n-169"
+                },
+                {
+                  "type": "box",
+                  "pos": [169, 4.51, 83.85],
+                  "size": [2.1, 0.14, 0.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-command-n-169-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [169, 6.25, 83.85],
+                  "size": [2.1, 0.14, 0.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-command-n-169-head"
+                },
+                {
+                  "type": "box",
+                  "pos": [159.885, 4.65, 87],
+                  "size": [0.03, 1.6, 1.8],
+                  "color": "#2c3a48",
+                  "collide": false,
+                  "id": "hotel-blind-command-w-87"
+                },
+                {
+                  "type": "box",
+                  "pos": [159.85, 4.51, 87],
+                  "size": [0.1, 0.14, 2.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-command-w-87-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [159.85, 6.25, 87],
+                  "size": [0.1, 0.14, 2.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-command-w-87-head"
+                },
+                {
+                  "type": "box",
+                  "pos": [159.885, 4.65, 92],
+                  "size": [0.03, 1.6, 1.8],
+                  "color": "#2c3a48",
+                  "collide": false,
+                  "id": "hotel-blind-command-w-92"
+                },
+                {
+                  "type": "box",
+                  "pos": [159.85, 4.51, 92],
+                  "size": [0.1, 0.14, 2.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-command-w-92-sill"
+                },
+                {
+                  "type": "box",
+                  "pos": [159.85, 6.25, 92],
+                  "size": [0.1, 0.14, 2.1],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-blind-command-w-92-head"
                 },
                 {
                   "id": "hotel-floor-1",
@@ -13621,8 +13760,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [166.5, 0.15, 83.86],
-                  "size": [13, 0.7, 0.08],
+                  "pos": [169.5, 0.15, 83.86],
+                  "size": [7, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
                   "id": "hotel-trim-1"
@@ -13669,27 +13808,19 @@
                 },
                 {
                   "type": "box",
-                  "pos": [208.5, 0.15, 83.86],
-                  "size": [7, 0.7, 0.08],
+                  "pos": [205.5, 0.15, 83.86],
+                  "size": [1, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
                   "id": "hotel-trim-7"
                 },
                 {
                   "type": "box",
-                  "pos": [164, 1.17, 83.85],
-                  "size": [2.2, 0.18, 0.1],
+                  "pos": [209, 0.15, 83.86],
+                  "size": [6, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
                   "id": "hotel-trim-8"
-                },
-                {
-                  "type": "box",
-                  "pos": [164, 2.85, 83.85],
-                  "size": [2.2, 0.22, 0.1],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-9"
                 },
                 {
                   "type": "box",
@@ -13697,7 +13828,7 @@
                   "size": [2.2, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-10"
+                  "id": "hotel-trim-9"
                 },
                 {
                   "type": "box",
@@ -13705,7 +13836,7 @@
                   "size": [2.2, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-11"
+                  "id": "hotel-trim-10"
                 },
                 {
                   "type": "box",
@@ -13713,7 +13844,7 @@
                   "size": [2.8, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-12"
+                  "id": "hotel-trim-11"
                 },
                 {
                   "type": "box",
@@ -13721,7 +13852,7 @@
                   "size": [2.8, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-13"
+                  "id": "hotel-trim-12"
                 },
                 {
                   "type": "box",
@@ -13729,7 +13860,7 @@
                   "size": [2.8, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-14"
+                  "id": "hotel-trim-13"
                 },
                 {
                   "type": "box",
@@ -13737,15 +13868,15 @@
                   "size": [2.8, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-15"
+                  "id": "hotel-trim-14"
                 },
                 {
                   "type": "box",
-                  "pos": [166.5, 0.18, 84.115],
-                  "size": [13, 0.82, 0.03],
+                  "pos": [169.5, 0.18, 84.115],
+                  "size": [7, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-16"
+                  "id": "hotel-trim-15"
                 },
                 {
                   "type": "box",
@@ -13753,7 +13884,7 @@
                   "size": [3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-17"
+                  "id": "hotel-trim-16"
                 },
                 {
                   "type": "box",
@@ -13761,7 +13892,7 @@
                   "size": [16, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-18"
+                  "id": "hotel-trim-17"
                 },
                 {
                   "type": "box",
@@ -13769,7 +13900,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-19"
+                  "id": "hotel-trim-18"
                 },
                 {
                   "type": "box",
@@ -13777,7 +13908,7 @@
                   "size": [2.9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-20"
+                  "id": "hotel-trim-19"
                 },
                 {
                   "type": "box",
@@ -13785,111 +13916,23 @@
                   "size": [1.9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
+                  "id": "hotel-trim-20"
+                },
+                {
+                  "type": "box",
+                  "pos": [205.5, 0.18, 84.115],
+                  "size": [1, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
                   "id": "hotel-trim-21"
                 },
                 {
                   "type": "box",
-                  "pos": [208.5, 0.18, 84.115],
-                  "size": [7, 0.82, 0.03],
+                  "pos": [209, 0.18, 84.115],
+                  "size": [6, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
                   "id": "hotel-trim-22"
-                },
-                {
-                  "type": "box",
-                  "pos": [162.7, 0.18, 95.885],
-                  "size": [5.2, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-23"
-                },
-                {
-                  "type": "box",
-                  "pos": [169.85, 0.18, 95.885],
-                  "size": [6.3, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-24"
-                },
-                {
-                  "type": "box",
-                  "pos": [174.45, 0.18, 95.885],
-                  "size": [2.9, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-25"
-                },
-                {
-                  "type": "box",
-                  "pos": [162.7, 0.18, 96.115],
-                  "size": [5.2, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-26"
-                },
-                {
-                  "type": "box",
-                  "pos": [169.85, 0.18, 96.115],
-                  "size": [6.3, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-27"
-                },
-                {
-                  "type": "box",
-                  "pos": [174.45, 0.18, 96.115],
-                  "size": [2.9, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-28"
-                },
-                {
-                  "type": "box",
-                  "pos": [199.7, 0.18, 95.885],
-                  "size": [7.2, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-29"
-                },
-                {
-                  "type": "box",
-                  "pos": [204.85, 0.18, 95.885],
-                  "size": [0.3, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-30"
-                },
-                {
-                  "type": "box",
-                  "pos": [208.45, 0.18, 95.885],
-                  "size": [6.9, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-31"
-                },
-                {
-                  "type": "box",
-                  "pos": [199.7, 0.18, 96.115],
-                  "size": [7.2, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-32"
-                },
-                {
-                  "type": "box",
-                  "pos": [204.85, 0.18, 96.115],
-                  "size": [0.3, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-33"
-                },
-                {
-                  "type": "box",
-                  "pos": [208.45, 0.18, 96.115],
-                  "size": [6.9, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-34"
                 },
                 {
                   "type": "box",
@@ -13897,7 +13940,7 @@
                   "size": [7.9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-35"
+                  "id": "hotel-trim-23"
                 },
                 {
                   "type": "box",
@@ -13905,7 +13948,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-36"
+                  "id": "hotel-trim-24"
                 },
                 {
                   "type": "box",
@@ -13913,7 +13956,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-37"
+                  "id": "hotel-trim-25"
                 },
                 {
                   "type": "box",
@@ -13921,7 +13964,7 @@
                   "size": [2.3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-38"
+                  "id": "hotel-trim-26"
                 },
                 {
                   "type": "box",
@@ -13929,15 +13972,23 @@
                   "size": [3.3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-39"
+                  "id": "hotel-trim-27"
                 },
                 {
                   "type": "box",
-                  "pos": [208.45, 0.18, 99.885],
-                  "size": [6.9, 0.82, 0.03],
+                  "pos": [205.5, 0.18, 99.885],
+                  "size": [1, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-40"
+                  "id": "hotel-trim-28"
+                },
+                {
+                  "type": "box",
+                  "pos": [208.95, 0.18, 99.885],
+                  "size": [5.9, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-29"
                 },
                 {
                   "type": "box",
@@ -13945,7 +13996,7 @@
                   "size": [7.898, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-41"
+                  "id": "hotel-trim-30"
                 },
                 {
                   "type": "box",
@@ -13953,7 +14004,7 @@
                   "size": [3.998, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-42"
+                  "id": "hotel-trim-31"
                 },
                 {
                   "type": "box",
@@ -13961,7 +14012,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-43"
+                  "id": "hotel-trim-32"
                 },
                 {
                   "type": "box",
@@ -13969,7 +14020,7 @@
                   "size": [2.3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-44"
+                  "id": "hotel-trim-33"
                 },
                 {
                   "type": "box",
@@ -13977,15 +14028,23 @@
                   "size": [3.3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-45"
+                  "id": "hotel-trim-34"
                 },
                 {
                   "type": "box",
-                  "pos": [208.45, 0.18, 100.115],
-                  "size": [6.9, 0.82, 0.03],
+                  "pos": [205.5, 0.18, 100.115],
+                  "size": [1, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-46"
+                  "id": "hotel-trim-35"
+                },
+                {
+                  "type": "box",
+                  "pos": [208.95, 0.18, 100.115],
+                  "size": [5.9, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-36"
                 },
                 {
                   "type": "box",
@@ -13993,7 +14052,7 @@
                   "size": [3.4, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-47"
+                  "id": "hotel-trim-37"
                 },
                 {
                   "type": "box",
@@ -14001,7 +14060,7 @@
                   "size": [3.4, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-48"
+                  "id": "hotel-trim-38"
                 },
                 {
                   "type": "box",
@@ -14009,7 +14068,7 @@
                   "size": [3.4, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-49"
+                  "id": "hotel-trim-39"
                 },
                 {
                   "type": "box",
@@ -14017,55 +14076,199 @@
                   "size": [3.4, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
+                  "id": "hotel-trim-40"
+                },
+                {
+                  "type": "box",
+                  "pos": [163, 0.15, 95.86],
+                  "size": [6, 0.7, 0.08],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-trim-41"
+                },
+                {
+                  "type": "box",
+                  "pos": [167.65, 0.18, 95.885],
+                  "size": [3.3, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-42"
+                },
+                {
+                  "type": "box",
+                  "pos": [171.85, 0.18, 95.885],
+                  "size": [2.3, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-43"
+                },
+                {
+                  "type": "box",
+                  "pos": [174.45, 0.18, 95.885],
+                  "size": [2.9, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-44"
+                },
+                {
+                  "type": "box",
+                  "pos": [163, 0.18, 96.115],
+                  "size": [6, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-45"
+                },
+                {
+                  "type": "box",
+                  "pos": [167.65, 0.18, 96.115],
+                  "size": [3.3, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-46"
+                },
+                {
+                  "type": "box",
+                  "pos": [171.85, 0.18, 96.115],
+                  "size": [2.3, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-47"
+                },
+                {
+                  "type": "box",
+                  "pos": [174.45, 0.18, 96.115],
+                  "size": [2.9, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-48"
+                },
+                {
+                  "type": "box",
+                  "pos": [199.7, 0.18, 95.885],
+                  "size": [7.2, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-49"
+                },
+                {
+                  "type": "box",
+                  "pos": [204.85, 0.18, 95.885],
+                  "size": [0.3, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
                   "id": "hotel-trim-50"
                 },
                 {
                   "type": "box",
-                  "pos": [200.55, 0.18, 112.885],
-                  "size": [8.9, 0.82, 0.03],
+                  "pos": [205.5, 0.18, 95.885],
+                  "size": [1, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
                   "id": "hotel-trim-51"
                 },
                 {
                   "type": "box",
-                  "pos": [205.7, 0.18, 112.885],
-                  "size": [1.4, 0.82, 0.03],
+                  "pos": [208.95, 0.18, 95.885],
+                  "size": [5.9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
                   "id": "hotel-trim-52"
                 },
                 {
                   "type": "box",
-                  "pos": [210.25, 0.18, 112.885],
-                  "size": [3.3, 0.82, 0.03],
+                  "pos": [199.7, 0.18, 96.115],
+                  "size": [7.2, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
                   "id": "hotel-trim-53"
                 },
                 {
                   "type": "box",
-                  "pos": [200.55, 0.18, 113.115],
-                  "size": [8.9, 0.82, 0.03],
+                  "pos": [204.85, 0.18, 96.115],
+                  "size": [0.3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
                   "id": "hotel-trim-54"
                 },
                 {
                   "type": "box",
-                  "pos": [205.7, 0.18, 113.115],
-                  "size": [1.4, 0.82, 0.03],
+                  "pos": [205.5, 0.18, 96.115],
+                  "size": [1, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
                   "id": "hotel-trim-55"
                 },
                 {
                   "type": "box",
-                  "pos": [210.25, 0.18, 113.115],
-                  "size": [3.3, 0.82, 0.03],
+                  "pos": [208.95, 0.18, 96.115],
+                  "size": [5.9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
                   "id": "hotel-trim-56"
+                },
+                {
+                  "type": "box",
+                  "pos": [198.8, 0.18, 112.885],
+                  "size": [5.4, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-57"
+                },
+                {
+                  "type": "box",
+                  "pos": [204.35, 0.18, 112.885],
+                  "size": [1.3, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-58"
+                },
+                {
+                  "type": "box",
+                  "pos": [205.5, 0.18, 112.885],
+                  "size": [1, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-59"
+                },
+                {
+                  "type": "box",
+                  "pos": [208.95, 0.18, 112.885],
+                  "size": [5.9, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-60"
+                },
+                {
+                  "type": "box",
+                  "pos": [198.8, 0.18, 113.115],
+                  "size": [5.4, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-61"
+                },
+                {
+                  "type": "box",
+                  "pos": [204.35, 0.18, 113.115],
+                  "size": [1.3, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-62"
+                },
+                {
+                  "type": "box",
+                  "pos": [205.5, 0.18, 113.115],
+                  "size": [1, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-63"
+                },
+                {
+                  "type": "box",
+                  "pos": [208.95, 0.18, 113.115],
+                  "size": [5.9, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-64"
                 },
                 {
                   "type": "box",
@@ -14073,15 +14276,23 @@
                   "size": [9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-57"
+                  "id": "hotel-trim-65"
                 },
                 {
                   "type": "box",
-                  "pos": [208.5, 0.18, 121.885],
-                  "size": [7, 0.82, 0.03],
+                  "pos": [205.5, 0.18, 121.885],
+                  "size": [1, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-58"
+                  "id": "hotel-trim-66"
+                },
+                {
+                  "type": "box",
+                  "pos": [209, 0.18, 121.885],
+                  "size": [6, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-67"
                 },
                 {
                   "type": "box",
@@ -14089,15 +14300,23 @@
                   "size": [9, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-59"
+                  "id": "hotel-trim-68"
                 },
                 {
                   "type": "box",
-                  "pos": [208.5, 0.15, 122.14],
-                  "size": [7, 0.7, 0.08],
+                  "pos": [205.5, 0.15, 122.14],
+                  "size": [1, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-60"
+                  "id": "hotel-trim-69"
+                },
+                {
+                  "type": "box",
+                  "pos": [209, 0.15, 122.14],
+                  "size": [6, 0.7, 0.08],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-trim-70"
                 },
                 {
                   "type": "box",
@@ -14105,7 +14324,7 @@
                   "size": [3, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-61"
+                  "id": "hotel-trim-71"
                 },
                 {
                   "type": "box",
@@ -14113,7 +14332,7 @@
                   "size": [3, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-62"
+                  "id": "hotel-trim-72"
                 },
                 {
                   "type": "box",
@@ -14121,7 +14340,7 @@
                   "size": [3, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-63"
+                  "id": "hotel-trim-73"
                 },
                 {
                   "type": "box",
@@ -14129,39 +14348,7 @@
                   "size": [3, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-64"
-                },
-                {
-                  "type": "box",
-                  "pos": [163, 4.47, 83.85],
-                  "size": [2.2, 0.18, 0.1],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-65"
-                },
-                {
-                  "type": "box",
-                  "pos": [163, 6.25, 83.85],
-                  "size": [2.2, 0.22, 0.1],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-66"
-                },
-                {
-                  "type": "box",
-                  "pos": [169, 4.47, 83.85],
-                  "size": [2.2, 0.18, 0.1],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-67"
-                },
-                {
-                  "type": "box",
-                  "pos": [169, 6.25, 83.85],
-                  "size": [2.2, 0.22, 0.1],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-68"
+                  "id": "hotel-trim-74"
                 },
                 {
                   "type": "box",
@@ -14169,7 +14356,7 @@
                   "size": [2.2, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-69"
+                  "id": "hotel-trim-75"
                 },
                 {
                   "type": "box",
@@ -14177,7 +14364,7 @@
                   "size": [2.2, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-70"
+                  "id": "hotel-trim-76"
                 },
                 {
                   "type": "box",
@@ -14185,7 +14372,7 @@
                   "size": [2.2, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-71"
+                  "id": "hotel-trim-77"
                 },
                 {
                   "type": "box",
@@ -14193,7 +14380,7 @@
                   "size": [2.2, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-72"
+                  "id": "hotel-trim-78"
                 },
                 {
                   "type": "box",
@@ -14201,7 +14388,7 @@
                   "size": [2.2, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-73"
+                  "id": "hotel-trim-79"
                 },
                 {
                   "type": "box",
@@ -14209,7 +14396,7 @@
                   "size": [2.2, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-74"
+                  "id": "hotel-trim-80"
                 },
                 {
                   "type": "box",
@@ -14217,7 +14404,7 @@
                   "size": [2.2, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-75"
+                  "id": "hotel-trim-81"
                 },
                 {
                   "type": "box",
@@ -14225,15 +14412,23 @@
                   "size": [2.2, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-76"
+                  "id": "hotel-trim-82"
                 },
                 {
                   "type": "box",
-                  "pos": [166.5, 3.78, 84.115],
-                  "size": [13, 0.82, 0.03],
+                  "pos": [163, 3.78, 84.115],
+                  "size": [6, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-77"
+                  "id": "hotel-trim-83"
+                },
+                {
+                  "type": "box",
+                  "pos": [169.5, 3.78, 84.115],
+                  "size": [7, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-84"
                 },
                 {
                   "type": "box",
@@ -14241,7 +14436,7 @@
                   "size": [3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-78"
+                  "id": "hotel-trim-85"
                 },
                 {
                   "type": "box",
@@ -14249,7 +14444,7 @@
                   "size": [16, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-79"
+                  "id": "hotel-trim-86"
                 },
                 {
                   "type": "box",
@@ -14257,7 +14452,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-80"
+                  "id": "hotel-trim-87"
                 },
                 {
                   "type": "box",
@@ -14265,23 +14460,39 @@
                   "size": [9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-81"
+                  "id": "hotel-trim-88"
                 },
                 {
                   "type": "box",
-                  "pos": [208.5, 3.78, 84.115],
+                  "pos": [205.5, 3.78, 84.115],
+                  "size": [1, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-89"
+                },
+                {
+                  "type": "box",
+                  "pos": [209, 3.78, 84.115],
+                  "size": [6, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-90"
+                },
+                {
+                  "type": "box",
+                  "pos": [163.05, 3.78, 95.885],
+                  "size": [5.9, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-91"
+                },
+                {
+                  "type": "box",
+                  "pos": [169.5, 3.78, 95.885],
                   "size": [7, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-82"
-                },
-                {
-                  "type": "box",
-                  "pos": [166.55, 3.78, 95.885],
-                  "size": [12.9, 0.82, 0.03],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-83"
+                  "id": "hotel-trim-92"
                 },
                 {
                   "type": "box",
@@ -14289,7 +14500,7 @@
                   "size": [3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-84"
+                  "id": "hotel-trim-93"
                 },
                 {
                   "type": "box",
@@ -14297,7 +14508,7 @@
                   "size": [1.5, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-85"
+                  "id": "hotel-trim-94"
                 },
                 {
                   "type": "box",
@@ -14305,7 +14516,7 @@
                   "size": [5.5, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-86"
+                  "id": "hotel-trim-95"
                 },
                 {
                   "type": "box",
@@ -14313,7 +14524,7 @@
                   "size": [1.2, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-87"
+                  "id": "hotel-trim-96"
                 },
                 {
                   "type": "box",
@@ -14321,7 +14532,7 @@
                   "size": [0.8, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-88"
+                  "id": "hotel-trim-97"
                 },
                 {
                   "type": "box",
@@ -14329,15 +14540,23 @@
                   "size": [9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-89"
+                  "id": "hotel-trim-98"
                 },
                 {
                   "type": "box",
-                  "pos": [205.85, 3.78, 95.885],
-                  "size": [1.7, 0.82, 0.03],
+                  "pos": [205.5, 3.78, 95.885],
+                  "size": [1, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-90"
+                  "id": "hotel-trim-99"
+                },
+                {
+                  "type": "box",
+                  "pos": [206.35, 3.78, 95.885],
+                  "size": [0.7, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-100"
                 },
                 {
                   "type": "box",
@@ -14345,15 +14564,23 @@
                   "size": [3.6, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-91"
+                  "id": "hotel-trim-101"
                 },
                 {
                   "type": "box",
-                  "pos": [166.55, 3.78, 96.115],
-                  "size": [12.9, 0.82, 0.03],
+                  "pos": [163.05, 3.78, 96.115],
+                  "size": [5.9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-92"
+                  "id": "hotel-trim-102"
+                },
+                {
+                  "type": "box",
+                  "pos": [169.5, 3.78, 96.115],
+                  "size": [7, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-103"
                 },
                 {
                   "type": "box",
@@ -14361,7 +14588,7 @@
                   "size": [3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-93"
+                  "id": "hotel-trim-104"
                 },
                 {
                   "type": "box",
@@ -14369,7 +14596,7 @@
                   "size": [1.5, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-94"
+                  "id": "hotel-trim-105"
                 },
                 {
                   "type": "box",
@@ -14377,7 +14604,7 @@
                   "size": [5.5, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-95"
+                  "id": "hotel-trim-106"
                 },
                 {
                   "type": "box",
@@ -14385,7 +14612,7 @@
                   "size": [1.2, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-96"
+                  "id": "hotel-trim-107"
                 },
                 {
                   "type": "box",
@@ -14393,7 +14620,7 @@
                   "size": [0.8, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-97"
+                  "id": "hotel-trim-108"
                 },
                 {
                   "type": "box",
@@ -14401,15 +14628,23 @@
                   "size": [9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-98"
+                  "id": "hotel-trim-109"
                 },
                 {
                   "type": "box",
-                  "pos": [205.85, 3.78, 96.115],
-                  "size": [1.7, 0.82, 0.03],
+                  "pos": [205.5, 3.78, 96.115],
+                  "size": [1, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-99"
+                  "id": "hotel-trim-110"
+                },
+                {
+                  "type": "box",
+                  "pos": [206.35, 3.78, 96.115],
+                  "size": [0.7, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-111"
                 },
                 {
                   "type": "box",
@@ -14417,7 +14652,7 @@
                   "size": [3.6, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-100"
+                  "id": "hotel-trim-112"
                 },
                 {
                   "type": "box",
@@ -14425,7 +14660,7 @@
                   "size": [15.9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-101"
+                  "id": "hotel-trim-113"
                 },
                 {
                   "type": "box",
@@ -14433,7 +14668,7 @@
                   "size": [4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-102"
+                  "id": "hotel-trim-114"
                 },
                 {
                   "type": "box",
@@ -14441,15 +14676,23 @@
                   "size": [9, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-103"
+                  "id": "hotel-trim-115"
                 },
                 {
                   "type": "box",
-                  "pos": [208.5, 3.78, 99.885],
-                  "size": [7, 0.82, 0.03],
+                  "pos": [205.5, 3.78, 99.885],
+                  "size": [1, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-104"
+                  "id": "hotel-trim-116"
+                },
+                {
+                  "type": "box",
+                  "pos": [209, 3.78, 99.885],
+                  "size": [6, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-117"
                 },
                 {
                   "type": "box",
@@ -14457,7 +14700,7 @@
                   "size": [2.4, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-105"
+                  "id": "hotel-trim-118"
                 },
                 {
                   "type": "box",
@@ -14465,7 +14708,7 @@
                   "size": [2.4, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-106"
+                  "id": "hotel-trim-119"
                 },
                 {
                   "type": "box",
@@ -14473,7 +14716,7 @@
                   "size": [2.4, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-107"
+                  "id": "hotel-trim-120"
                 },
                 {
                   "type": "box",
@@ -14481,7 +14724,7 @@
                   "size": [2.4, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-108"
+                  "id": "hotel-trim-121"
                 },
                 {
                   "type": "box",
@@ -14489,7 +14732,7 @@
                   "size": [2.4, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-109"
+                  "id": "hotel-trim-122"
                 },
                 {
                   "type": "box",
@@ -14497,7 +14740,7 @@
                   "size": [2.4, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-110"
+                  "id": "hotel-trim-123"
                 },
                 {
                   "type": "box",
@@ -14505,7 +14748,7 @@
                   "size": [2.4, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-111"
+                  "id": "hotel-trim-124"
                 },
                 {
                   "type": "box",
@@ -14513,7 +14756,7 @@
                   "size": [2.4, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-112"
+                  "id": "hotel-trim-125"
                 },
                 {
                   "type": "box",
@@ -14521,15 +14764,23 @@
                   "size": [2.4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-113"
+                  "id": "hotel-trim-126"
                 },
                 {
                   "type": "box",
-                  "pos": [168, 0.18, 99.885],
-                  "size": [7, 0.82, 0.03],
+                  "pos": [165.25, 0.18, 99.885],
+                  "size": [1.5, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-114"
+                  "id": "hotel-trim-127"
+                },
+                {
+                  "type": "box",
+                  "pos": [168.75, 0.18, 99.885],
+                  "size": [5.5, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-128"
                 },
                 {
                   "type": "box",
@@ -14537,7 +14788,7 @@
                   "size": [2.4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-115"
+                  "id": "hotel-trim-129"
                 },
                 {
                   "type": "box",
@@ -14545,15 +14796,23 @@
                   "size": [2.4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-116"
+                  "id": "hotel-trim-130"
                 },
                 {
                   "type": "box",
-                  "pos": [168, 0.18, 100.115],
-                  "size": [7, 0.82, 0.03],
+                  "pos": [165.25, 0.18, 100.115],
+                  "size": [1.5, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-117"
+                  "id": "hotel-trim-131"
+                },
+                {
+                  "type": "box",
+                  "pos": [168.75, 0.18, 100.115],
+                  "size": [5.5, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-132"
                 },
                 {
                   "type": "box",
@@ -14561,15 +14820,23 @@
                   "size": [2.4, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-118"
+                  "id": "hotel-trim-133"
                 },
                 {
                   "type": "box",
-                  "pos": [163.4, 0.18, 121.885],
-                  "size": [6.8, 0.82, 0.03],
+                  "pos": [163, 0.18, 121.885],
+                  "size": [6, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-119"
+                  "id": "hotel-trim-134"
+                },
+                {
+                  "type": "box",
+                  "pos": [166.4, 0.18, 121.885],
+                  "size": [0.8, 0.82, 0.03],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-135"
                 },
                 {
                   "type": "box",
@@ -14577,7 +14844,7 @@
                   "size": [3.8, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-120"
+                  "id": "hotel-trim-136"
                 },
                 {
                   "type": "box",
@@ -14585,15 +14852,23 @@
                   "size": [3, 0.82, 0.03],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-121"
+                  "id": "hotel-trim-137"
                 },
                 {
                   "type": "box",
-                  "pos": [163.399, 0.15, 122.14],
-                  "size": [6.798, 0.7, 0.08],
+                  "pos": [163, 0.15, 122.14],
+                  "size": [6, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-122"
+                  "id": "hotel-trim-138"
+                },
+                {
+                  "type": "box",
+                  "pos": [166.399, 0.15, 122.14],
+                  "size": [0.798, 0.7, 0.08],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-trim-139"
                 },
                 {
                   "type": "box",
@@ -14601,7 +14876,7 @@
                   "size": [3.798, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-123"
+                  "id": "hotel-trim-140"
                 },
                 {
                   "type": "box",
@@ -14609,7 +14884,7 @@
                   "size": [3, 0.7, 0.08],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-124"
+                  "id": "hotel-trim-141"
                 },
                 {
                   "type": "box",
@@ -14617,7 +14892,7 @@
                   "size": [2.4, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-125"
+                  "id": "hotel-trim-142"
                 },
                 {
                   "type": "box",
@@ -14625,7 +14900,7 @@
                   "size": [2.4, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-126"
+                  "id": "hotel-trim-143"
                 },
                 {
                   "type": "box",
@@ -14633,7 +14908,7 @@
                   "size": [2.4, 0.18, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-127"
+                  "id": "hotel-trim-144"
                 },
                 {
                   "type": "box",
@@ -14641,55 +14916,7 @@
                   "size": [2.4, 0.22, 0.1],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-128"
-                },
-                {
-                  "type": "box",
-                  "pos": [159.86, 0.15, 90.05],
-                  "size": [0.08, 0.7, 11.9],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-129"
-                },
-                {
-                  "type": "box",
-                  "pos": [159.86, 0.15, 98],
-                  "size": [0.08, 0.7, 4],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-130"
-                },
-                {
-                  "type": "box",
-                  "pos": [159.85, 1.17, 98],
-                  "size": [0.1, 0.18, 2.2],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-131"
-                },
-                {
-                  "type": "box",
-                  "pos": [159.85, 2.85, 98],
-                  "size": [0.1, 0.22, 2.2],
-                  "color": "#2b2d31",
-                  "collide": false,
-                  "id": "hotel-trim-132"
-                },
-                {
-                  "type": "box",
-                  "pos": [160.115, 0.18, 90.05],
-                  "size": [0.03, 0.82, 11.9],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-133"
-                },
-                {
-                  "type": "box",
-                  "pos": [160.115, 0.18, 98],
-                  "size": [0.03, 0.82, 4],
-                  "color": "#5a4030",
-                  "collide": false,
-                  "id": "hotel-trim-134"
+                  "id": "hotel-trim-145"
                 },
                 {
                   "type": "box",
@@ -14697,7 +14924,7 @@
                   "size": [0.03, 0.82, 3.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-135"
+                  "id": "hotel-trim-146"
                 },
                 {
                   "type": "box",
@@ -14705,7 +14932,7 @@
                   "size": [0.03, 0.82, 6.8],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-136"
+                  "id": "hotel-trim-147"
                 },
                 {
                   "type": "box",
@@ -14713,7 +14940,7 @@
                   "size": [0.03, 0.82, 2],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-137"
+                  "id": "hotel-trim-148"
                 },
                 {
                   "type": "box",
@@ -14721,7 +14948,7 @@
                   "size": [0.03, 0.82, 3.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-138"
+                  "id": "hotel-trim-149"
                 },
                 {
                   "type": "box",
@@ -14729,7 +14956,7 @@
                   "size": [0.03, 0.82, 6.8],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-139"
+                  "id": "hotel-trim-150"
                 },
                 {
                   "type": "box",
@@ -14737,7 +14964,7 @@
                   "size": [0.03, 0.82, 2],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-140"
+                  "id": "hotel-trim-151"
                 },
                 {
                   "type": "box",
@@ -14745,7 +14972,7 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-141"
+                  "id": "hotel-trim-152"
                 },
                 {
                   "type": "box",
@@ -14753,7 +14980,7 @@
                   "size": [0.03, 0.82, 2],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-142"
+                  "id": "hotel-trim-153"
                 },
                 {
                   "type": "box",
@@ -14761,7 +14988,7 @@
                   "size": [0.08, 0.7, 13],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-143"
+                  "id": "hotel-trim-154"
                 },
                 {
                   "type": "box",
@@ -14769,7 +14996,7 @@
                   "size": [0.08, 0.7, 3.9],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-144"
+                  "id": "hotel-trim-155"
                 },
                 {
                   "type": "box",
@@ -14777,7 +15004,7 @@
                   "size": [0.08, 0.7, 2.8],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-145"
+                  "id": "hotel-trim-156"
                 },
                 {
                   "type": "box",
@@ -14785,7 +15012,7 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-146"
+                  "id": "hotel-trim-157"
                 },
                 {
                   "type": "box",
@@ -14793,7 +15020,7 @@
                   "size": [0.03, 0.82, 2],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-147"
+                  "id": "hotel-trim-158"
                 },
                 {
                   "type": "box",
@@ -14801,7 +15028,7 @@
                   "size": [0.03, 0.82, 13],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-148"
+                  "id": "hotel-trim-159"
                 },
                 {
                   "type": "box",
@@ -14809,7 +15036,7 @@
                   "size": [0.03, 0.82, 3.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-149"
+                  "id": "hotel-trim-160"
                 },
                 {
                   "type": "box",
@@ -14817,7 +15044,23 @@
                   "size": [0.03, 0.82, 2.8],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-150"
+                  "id": "hotel-trim-161"
+                },
+                {
+                  "type": "box",
+                  "pos": [165.86, 0.15, 90],
+                  "size": [0.08, 0.7, 11.8],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-trim-162"
+                },
+                {
+                  "type": "box",
+                  "pos": [166.115, 0.18, 90],
+                  "size": [0.03, 0.82, 11.8],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-163"
                 },
                 {
                   "type": "box",
@@ -14825,7 +15068,7 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-151"
+                  "id": "hotel-trim-164"
                 },
                 {
                   "type": "box",
@@ -14833,7 +15076,7 @@
                   "size": [0.03, 0.82, 4],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-152"
+                  "id": "hotel-trim-165"
                 },
                 {
                   "type": "box",
@@ -14841,7 +15084,7 @@
                   "size": [0.03, 0.82, 9.5],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-153"
+                  "id": "hotel-trim-166"
                 },
                 {
                   "type": "box",
@@ -14849,7 +15092,7 @@
                   "size": [0.03, 0.82, 1.3],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-154"
+                  "id": "hotel-trim-167"
                 },
                 {
                   "type": "box",
@@ -14857,7 +15100,7 @@
                   "size": [0.03, 0.82, 8.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-155"
+                  "id": "hotel-trim-168"
                 },
                 {
                   "type": "box",
@@ -14865,7 +15108,7 @@
                   "size": [0.08, 0.7, 11.9],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-156"
+                  "id": "hotel-trim-169"
                 },
                 {
                   "type": "box",
@@ -14873,7 +15116,7 @@
                   "size": [0.08, 0.7, 4],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-157"
+                  "id": "hotel-trim-170"
                 },
                 {
                   "type": "box",
@@ -14881,7 +15124,7 @@
                   "size": [0.08, 0.7, 9.5],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-158"
+                  "id": "hotel-trim-171"
                 },
                 {
                   "type": "box",
@@ -14889,7 +15132,7 @@
                   "size": [0.08, 0.7, 1.3],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-159"
+                  "id": "hotel-trim-172"
                 },
                 {
                   "type": "box",
@@ -14897,7 +15140,7 @@
                   "size": [0.08, 0.7, 8.9],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-160"
+                  "id": "hotel-trim-173"
                 },
                 {
                   "type": "box",
@@ -14905,7 +15148,7 @@
                   "size": [0.1, 0.18, 2.2],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-161"
+                  "id": "hotel-trim-174"
                 },
                 {
                   "type": "box",
@@ -14913,39 +15156,71 @@
                   "size": [0.1, 0.22, 2.2],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-162"
+                  "id": "hotel-trim-175"
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 4.47, 87],
+                  "pos": [159.86, 0.15, 98.05],
+                  "size": [0.08, 0.7, 3.9],
+                  "color": "#2b2d31",
+                  "collide": false,
+                  "id": "hotel-trim-176"
+                },
+                {
+                  "type": "box",
+                  "pos": [159.85, 1.17, 98],
                   "size": [0.1, 0.18, 2.2],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-163"
+                  "id": "hotel-trim-177"
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 6.25, 87],
+                  "pos": [159.85, 2.85, 98],
                   "size": [0.1, 0.22, 2.2],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-164"
+                  "id": "hotel-trim-178"
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 4.47, 92],
-                  "size": [0.1, 0.18, 2.2],
-                  "color": "#2b2d31",
+                  "pos": [160.115, 0.18, 98.05],
+                  "size": [0.03, 0.82, 3.9],
+                  "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-165"
+                  "id": "hotel-trim-179"
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 6.25, 92],
-                  "size": [0.1, 0.22, 2.2],
-                  "color": "#2b2d31",
+                  "pos": [205.885, 0.18, 102.7],
+                  "size": [0.03, 0.82, 5.2],
+                  "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-166"
+                  "id": "hotel-trim-180"
+                },
+                {
+                  "type": "box",
+                  "pos": [205.885, 0.18, 109.8],
+                  "size": [0.03, 0.82, 6.2],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-181"
+                },
+                {
+                  "type": "box",
+                  "pos": [206.115, 0.18, 102.7],
+                  "size": [0.03, 0.82, 5.2],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-182"
+                },
+                {
+                  "type": "box",
+                  "pos": [206.115, 0.18, 109.8],
+                  "size": [0.03, 0.82, 6.2],
+                  "color": "#5a4030",
+                  "collide": false,
+                  "id": "hotel-trim-183"
                 },
                 {
                   "type": "box",
@@ -14953,7 +15228,7 @@
                   "size": [0.1, 0.18, 2.2],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-167"
+                  "id": "hotel-trim-184"
                 },
                 {
                   "type": "box",
@@ -14961,7 +15236,7 @@
                   "size": [0.1, 0.22, 2.2],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-168"
+                  "id": "hotel-trim-185"
                 },
                 {
                   "type": "box",
@@ -14969,7 +15244,7 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-169"
+                  "id": "hotel-trim-186"
                 },
                 {
                   "type": "box",
@@ -14977,7 +15252,7 @@
                   "size": [0.03, 0.82, 4],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-170"
+                  "id": "hotel-trim-187"
                 },
                 {
                   "type": "box",
@@ -14985,7 +15260,7 @@
                   "size": [0.03, 0.82, 8.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-171"
+                  "id": "hotel-trim-188"
                 },
                 {
                   "type": "box",
@@ -14993,7 +15268,7 @@
                   "size": [0.03, 0.82, 1.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-172"
+                  "id": "hotel-trim-189"
                 },
                 {
                   "type": "box",
@@ -15001,7 +15276,7 @@
                   "size": [0.03, 0.82, 8.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-173"
+                  "id": "hotel-trim-190"
                 },
                 {
                   "type": "box",
@@ -15009,7 +15284,7 @@
                   "size": [0.03, 0.82, 1.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-174"
+                  "id": "hotel-trim-191"
                 },
                 {
                   "type": "box",
@@ -15017,7 +15292,7 @@
                   "size": [0.03, 0.82, 11.8],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-175"
+                  "id": "hotel-trim-192"
                 },
                 {
                   "type": "box",
@@ -15025,7 +15300,7 @@
                   "size": [0.03, 0.82, 11.8],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-176"
+                  "id": "hotel-trim-193"
                 },
                 {
                   "type": "box",
@@ -15033,7 +15308,7 @@
                   "size": [0.03, 0.82, 8.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-177"
+                  "id": "hotel-trim-194"
                 },
                 {
                   "type": "box",
@@ -15041,7 +15316,7 @@
                   "size": [0.03, 0.82, 1.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-178"
+                  "id": "hotel-trim-195"
                 },
                 {
                   "type": "box",
@@ -15049,7 +15324,7 @@
                   "size": [0.03, 0.82, 8.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-179"
+                  "id": "hotel-trim-196"
                 },
                 {
                   "type": "box",
@@ -15057,7 +15332,7 @@
                   "size": [0.03, 0.82, 1.7],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-180"
+                  "id": "hotel-trim-197"
                 },
                 {
                   "type": "box",
@@ -15065,7 +15340,7 @@
                   "size": [0.03, 0.82, 11.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-181"
+                  "id": "hotel-trim-198"
                 },
                 {
                   "type": "box",
@@ -15073,7 +15348,7 @@
                   "size": [0.03, 0.82, 3.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-182"
+                  "id": "hotel-trim-199"
                 },
                 {
                   "type": "box",
@@ -15081,7 +15356,7 @@
                   "size": [0.1, 0.18, 2.2],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-183"
+                  "id": "hotel-trim-200"
                 },
                 {
                   "type": "box",
@@ -15089,7 +15364,7 @@
                   "size": [0.1, 0.22, 2.2],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-184"
+                  "id": "hotel-trim-201"
                 },
                 {
                   "type": "box",
@@ -15097,7 +15372,7 @@
                   "size": [0.03, 0.82, 1],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-185"
+                  "id": "hotel-trim-202"
                 },
                 {
                   "type": "box",
@@ -15105,7 +15380,7 @@
                   "size": [0.03, 0.82, 1.1],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-186"
+                  "id": "hotel-trim-203"
                 },
                 {
                   "type": "box",
@@ -15113,7 +15388,7 @@
                   "size": [0.03, 0.82, 1],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-187"
+                  "id": "hotel-trim-204"
                 },
                 {
                   "type": "box",
@@ -15121,7 +15396,7 @@
                   "size": [0.03, 0.82, 1.1],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-188"
+                  "id": "hotel-trim-205"
                 },
                 {
                   "type": "box",
@@ -15129,7 +15404,7 @@
                   "size": [0.03, 0.82, 1],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-189"
+                  "id": "hotel-trim-206"
                 },
                 {
                   "type": "box",
@@ -15137,7 +15412,7 @@
                   "size": [0.03, 0.82, 1],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-190"
+                  "id": "hotel-trim-207"
                 },
                 {
                   "type": "box",
@@ -15145,7 +15420,7 @@
                   "size": [0.03, 0.82, 1],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-191"
+                  "id": "hotel-trim-208"
                 },
                 {
                   "type": "box",
@@ -15153,7 +15428,7 @@
                   "size": [0.03, 0.82, 1],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-192"
+                  "id": "hotel-trim-209"
                 },
                 {
                   "type": "box",
@@ -15161,7 +15436,7 @@
                   "size": [0.08, 0.7, 13],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-193"
+                  "id": "hotel-trim-210"
                 },
                 {
                   "type": "box",
@@ -15169,7 +15444,7 @@
                   "size": [0.08, 0.7, 8.9],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-194"
+                  "id": "hotel-trim-211"
                 },
                 {
                   "type": "box",
@@ -15177,7 +15452,7 @@
                   "size": [0.1, 0.18, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-195"
+                  "id": "hotel-trim-212"
                 },
                 {
                   "type": "box",
@@ -15185,7 +15460,7 @@
                   "size": [0.1, 0.22, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-196"
+                  "id": "hotel-trim-213"
                 },
                 {
                   "type": "box",
@@ -15193,7 +15468,7 @@
                   "size": [0.1, 0.18, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-197"
+                  "id": "hotel-trim-214"
                 },
                 {
                   "type": "box",
@@ -15201,7 +15476,7 @@
                   "size": [0.1, 0.22, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-198"
+                  "id": "hotel-trim-215"
                 },
                 {
                   "type": "box",
@@ -15209,7 +15484,7 @@
                   "size": [0.1, 0.18, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-199"
+                  "id": "hotel-trim-216"
                 },
                 {
                   "type": "box",
@@ -15217,7 +15492,7 @@
                   "size": [0.1, 0.22, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-200"
+                  "id": "hotel-trim-217"
                 },
                 {
                   "type": "box",
@@ -15225,7 +15500,7 @@
                   "size": [0.03, 0.82, 13],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-201"
+                  "id": "hotel-trim-218"
                 },
                 {
                   "type": "box",
@@ -15233,7 +15508,7 @@
                   "size": [0.03, 0.82, 8.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-202"
+                  "id": "hotel-trim-219"
                 },
                 {
                   "type": "box",
@@ -15241,7 +15516,7 @@
                   "size": [0.03, 0.82, 10.9],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-203"
+                  "id": "hotel-trim-220"
                 },
                 {
                   "type": "box",
@@ -15249,7 +15524,7 @@
                   "size": [0.03, 0.82, 8.8],
                   "color": "#5a4030",
                   "collide": false,
-                  "id": "hotel-trim-204"
+                  "id": "hotel-trim-221"
                 },
                 {
                   "type": "box",
@@ -15257,7 +15532,7 @@
                   "size": [0.08, 0.7, 10.9],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-205"
+                  "id": "hotel-trim-222"
                 },
                 {
                   "type": "box",
@@ -15265,7 +15540,7 @@
                   "size": [0.08, 0.7, 8.8],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-206"
+                  "id": "hotel-trim-223"
                 },
                 {
                   "type": "box",
@@ -15273,7 +15548,7 @@
                   "size": [0.1, 0.18, 2.4],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-207"
+                  "id": "hotel-trim-224"
                 },
                 {
                   "type": "box",
@@ -15281,7 +15556,7 @@
                   "size": [0.1, 0.22, 2.4],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-208"
+                  "id": "hotel-trim-225"
                 },
                 {
                   "type": "box",
@@ -15289,7 +15564,7 @@
                   "size": [0.1, 0.18, 2.4],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-209"
+                  "id": "hotel-trim-226"
                 },
                 {
                   "type": "box",
@@ -15297,7 +15572,7 @@
                   "size": [0.1, 0.22, 2.4],
                   "color": "#2b2d31",
                   "collide": false,
-                  "id": "hotel-trim-210"
+                  "id": "hotel-trim-227"
                 },
                 {
                   "type": "box",
@@ -15767,89 +16042,72 @@
                   "type": "prefab",
                   "prefab": "reception-desk",
                   "pos": [178.4, 0.15, 92.6],
-                  "id": "hotel-f1-reception-desk",
+                  "id": "hotel-lobby-reception-desk-1",
                   "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "luggage-cart",
-                  "pos": [182.2, 0.15, 86],
-                  "id": "hotel-f2-luggage-cart",
-                  "yaw": 20
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "luggage-cart",
-                  "pos": [194.6, 0.15, 95.2],
-                  "id": "hotel-f3-luggage-cart",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [195.3, 0.15, 88],
-                  "id": "hotel-f4-couch",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [192, 0.15, 85],
-                  "id": "hotel-f5-couch"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "lounge-table",
-                  "pos": [192.4, 0.15, 88],
-                  "id": "hotel-f6-lounge-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "potted-plant",
-                  "pos": [195, 0.15, 85],
-                  "id": "hotel-f7-potted-plant"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "potted-plant",
-                  "pos": [177.2, 0.15, 85.2],
-                  "id": "hotel-f8-potted-plant"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "folding-table-set",
-                  "pos": [193, 0.15, 90.6],
-                  "id": "hotel-f9-folding-table-set",
-                  "yaw": 180,
-                  "spotLoot": {
-                    "blend": "camp-table"
-                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "velvet-rope",
                   "pos": [180.2, 0.15, 93.6],
-                  "id": "hotel-f10-velvet-rope",
+                  "id": "hotel-lobby-velvet-rope-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "velvet-rope",
                   "pos": [180.2, 0.15, 91],
-                  "id": "hotel-f11-velvet-rope",
+                  "id": "hotel-lobby-velvet-rope-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "registration-screen",
-                  "pos": [172.2, 0.15, 107.4],
-                  "id": "hotel-f14-registration-screen"
+                  "prefab": "luggage-cart",
+                  "pos": [182.2, 0.15, 86.2],
+                  "id": "hotel-lobby-luggage-cart-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "luggage-cart",
+                  "pos": [194.6, 0.15, 95.2],
+                  "id": "hotel-lobby-luggage-cart-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [195.3, 0.15, 88],
+                  "id": "hotel-lobby-couch-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [192, 0.15, 85],
+                  "id": "hotel-lobby-couch-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "lounge-table",
+                  "pos": [192.4, 0.15, 88],
+                  "id": "hotel-lobby-lounge-table-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "potted-plant",
+                  "pos": [195, 0.15, 85],
+                  "id": "hotel-lobby-potted-plant-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "potted-plant",
+                  "pos": [177.2, 0.15, 85.2],
+                  "id": "hotel-lobby-potted-plant-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table-set",
-                  "pos": [163, 0.15, 108.4],
-                  "id": "hotel-f15-folding-table-set",
+                  "pos": [193, 0.15, 91.4],
+                  "id": "hotel-lobby-folding-table-set-1",
                   "yaw": 180,
                   "spotLoot": {
                     "blend": "camp-table"
@@ -15857,144 +16115,28 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "folding-table-set",
-                  "pos": [171, 0.15, 109.4],
-                  "id": "hotel-f16-folding-table-set",
-                  "yaw": 180,
-                  "spotLoot": {
-                    "blend": "camp-table"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [162.2, 0.15, 113],
-                  "id": "hotel-f19-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [162.2, 0.15, 114.3],
-                  "id": "hotel-f20-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "folding-table-set",
-                  "pos": [170.6, 0.15, 115.2],
-                  "id": "hotel-f21-folding-table-set",
-                  "spotLoot": {
-                    "blend": "camp-table"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "crate-pallet",
-                  "pos": [163.4, 0.15, 118.8],
-                  "id": "hotel-f22-crate-pallet",
-                  "yaw": 8
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "crate-pallet",
-                  "pos": [165.2, 0.15, 119.2],
-                  "id": "hotel-f23-crate-pallet",
-                  "yaw": -5
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wood-pallet-boxes",
-                  "pos": [171.8, 0.15, 118.6],
-                  "id": "hotel-f24-wood-pallet-boxes",
-                  "yaw": 4
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "velvet-rope",
-                  "pos": [168, 0.15, 105],
-                  "id": "hotel-f26-velvet-rope",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "grand-piano",
-                  "pos": [174.2, 0.15, 120],
-                  "id": "hotel-f27-grand-piano"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "chandelier",
-                  "pos": [168, 7.15, 108],
-                  "id": "hotel-f28-chandelier"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "chandelier",
-                  "pos": [168, 7.15, 116],
-                  "id": "hotel-f29-chandelier"
+                  "prefab": "couch",
+                  "pos": [189, 0.15, 85],
+                  "id": "hotel-lobby-couch-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "kitchen-range",
-                  "pos": [166.6, 0.15, 84.6],
-                  "id": "hotel-f30-kitchen-range"
+                  "pos": [167.6, 0.15, 84.6],
+                  "id": "hotel-kitchen-kitchen-range-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "kitchen-range",
-                  "pos": [169.2, 0.15, 84.6],
-                  "id": "hotel-f31-kitchen-range"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "steel-sink",
-                  "pos": [160.45, 0.15, 90],
-                  "id": "hotel-f32-steel-sink",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "prep-table",
-                  "pos": [165, 0.15, 89.6],
-                  "id": "hotel-f33-prep-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "prep-table",
-                  "pos": [170.5, 0.15, 89.6],
-                  "id": "hotel-f34-prep-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "prep-table",
-                  "pos": [165.5, 0.15, 92.4],
-                  "id": "hotel-f35-prep-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [171, 0.15, 92.6],
-                  "id": "hotel-f36-metal-shelving"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [172.2, 0.15, 92.6],
-                  "id": "hotel-f37-metal-shelving"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [175.5, 0.15, 93.4],
-                  "id": "hotel-f38-metal-shelving",
-                  "yaw": 90
+                  "pos": [170.2, 0.15, 84.6],
+                  "id": "hotel-kitchen-kitchen-range-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "fridge-v2",
-                  "pos": [161, 0.15, 85.2],
-                  "id": "hotel-f39-fridge-v2",
+                  "pos": [175.255, 0.15, 85.6],
+                  "id": "hotel-kitchen-fridge-v2-1",
+                  "yaw": -90,
                   "loot": {
                     "container": "fridge",
                     "mix": {
@@ -16007,190 +16149,458 @@
                 },
                 {
                   "type": "prefab",
+                  "prefab": "steel-sink",
+                  "pos": [166.45, 0.15, 90],
+                  "id": "hotel-kitchen-steel-sink-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "prep-table",
+                  "pos": [169.6, 0.15, 88.4],
+                  "id": "hotel-kitchen-prep-table-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "prep-table",
+                  "pos": [172.6, 0.15, 88.4],
+                  "id": "hotel-kitchen-prep-table-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "prep-table",
+                  "pos": [169.6, 0.15, 91.2],
+                  "id": "hotel-kitchen-prep-table-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [172.4, 0.15, 91.4],
+                  "id": "hotel-kitchen-metal-shelving-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [173.6, 0.15, 91.4],
+                  "id": "hotel-kitchen-metal-shelving-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [175.55, 0.15, 93.4],
+                  "id": "hotel-kitchen-metal-shelving-3",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [166.45, 0.15, 94],
+                  "id": "hotel-kitchen-metal-shelving-4",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
                   "prefab": "crate-pallet",
                   "pos": [198, 0.15, 90.2],
-                  "id": "hotel-f40-crate-pallet",
+                  "id": "hotel-dock-crate-pallet-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "crate-pallet",
                   "pos": [198, 0.15, 91.8],
-                  "id": "hotel-f41-crate-pallet",
+                  "id": "hotel-dock-crate-pallet-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "wood-pallet-boxes",
                   "pos": [203.6, 0.15, 91],
-                  "id": "hotel-f42-wood-pallet-boxes",
-                  "yaw": 10
+                  "id": "hotel-dock-wood-pallet-boxes-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [196.5, 0.15, 87],
-                  "id": "hotel-f43-metal-shelving",
+                  "pos": [196.45, 0.15, 87],
+                  "id": "hotel-dock-metal-shelving-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "luggage-cart",
                   "pos": [206.8, 0.15, 88],
-                  "id": "hotel-f44-luggage-cart",
-                  "yaw": 80
+                  "id": "hotel-dock-luggage-cart-1",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "crate-pallet",
                   "pos": [206.6, 0.15, 92.2],
-                  "id": "hotel-f45-crate-pallet"
+                  "id": "hotel-dock-crate-pallet-3"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "notice-board",
-                  "pos": [204.2, 0.15, 112.88],
-                  "id": "hotel-f46-notice-board",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [200.2, 0.15, 94.6],
+                  "id": "hotel-dock-wood-pallet-boxes-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "banquet-sideboard",
+                  "pos": [160.65, 0.15, 98],
+                  "id": "hotel-gallery-w-banquet-sideboard-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "velvet-rope",
+                  "pos": [165.8, 0.15, 105.2],
+                  "id": "hotel-ballroom-velvet-rope-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "velvet-rope",
+                  "pos": [170.2, 0.15, 105.2],
+                  "id": "hotel-ballroom-velvet-rope-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "velvet-rope",
+                  "pos": [168, 0.15, 103],
+                  "id": "hotel-ballroom-velvet-rope-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "folding-table-set",
+                  "pos": [163.4, 0.15, 108.2],
+                  "id": "hotel-ballroom-folding-table-set-1",
+                  "yaw": 180,
+                  "spotLoot": {
+                    "blend": "camp-table"
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "folding-table-set",
+                  "pos": [167.6, 0.15, 108.2],
+                  "id": "hotel-ballroom-folding-table-set-2",
                   "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "folding-table-set",
+                  "pos": [171.6, 0.15, 108.2],
+                  "id": "hotel-ballroom-folding-table-set-3",
+                  "yaw": 180,
+                  "spotLoot": {
+                    "blend": "camp-table"
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "registration-screen",
+                  "pos": [165.6, 0.15, 110.6],
+                  "id": "hotel-ballroom-registration-screen-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "registration-screen",
+                  "pos": [170.4, 0.15, 110.6],
+                  "id": "hotel-ballroom-registration-screen-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [160.45, 0.15, 112.4],
+                  "id": "hotel-ballroom-metal-shelving-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [160.45, 0.15, 113.7],
+                  "id": "hotel-ballroom-metal-shelving-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [160.45, 0.15, 115],
+                  "id": "hotel-ballroom-metal-shelving-3",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [160.45, 0.15, 116.3],
+                  "id": "hotel-ballroom-metal-shelving-4",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [165.2, 0.15, 113.4],
+                  "id": "hotel-ballroom-metal-shelving-5"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [166.4, 0.15, 113.4],
+                  "id": "hotel-ballroom-metal-shelving-6"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "folding-table-set",
+                  "pos": [170.6, 0.15, 115.4],
+                  "id": "hotel-ballroom-folding-table-set-4",
+                  "spotLoot": {
+                    "blend": "camp-table"
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "crate-pallet",
+                  "pos": [162, 0.15, 119],
+                  "id": "hotel-ballroom-crate-pallet-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "crate-pallet",
+                  "pos": [163.4, 0.15, 119],
+                  "id": "hotel-ballroom-crate-pallet-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "crate-pallet",
+                  "pos": [162, 0.15, 120.6],
+                  "id": "hotel-ballroom-crate-pallet-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [165.2, 0.15, 120.4],
+                  "id": "hotel-ballroom-wood-pallet-boxes-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [171.6, 0.15, 119.4],
+                  "id": "hotel-ballroom-wood-pallet-boxes-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "grand-piano",
+                  "pos": [174.4, 0.15, 119.8],
+                  "id": "hotel-ballroom-grand-piano-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "mall-bench",
+                  "pos": [175.5, 0.15, 115],
+                  "id": "hotel-ballroom-mall-bench-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [198, 0.15, 105],
+                  "id": "hotel-waiting-couch-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [201.4, 0.15, 105],
+                  "id": "hotel-waiting-couch-2",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "coffee-table",
+                  "pos": [199.7, 0.15, 105],
+                  "id": "hotel-waiting-coffee-table-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [198, 0.15, 109.8],
+                  "id": "hotel-waiting-couch-3",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [201.4, 0.15, 109.8],
+                  "id": "hotel-waiting-couch-4",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "coffee-table",
+                  "pos": [199.7, 0.15, 109.8],
+                  "id": "hotel-waiting-coffee-table-2",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
                   "pos": [197, 0.15, 112.2],
-                  "id": "hotel-f47-potted-plant"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [211.4, 0.15, 108.9],
-                  "id": "hotel-f48-couch",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [208, 0.15, 100.6],
-                  "id": "hotel-f49-metal-shelving"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [209.4, 0.15, 100.6],
-                  "id": "hotel-f50-metal-shelving"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [211.4, 0.15, 103.4],
-                  "id": "hotel-f51-metal-shelving",
-                  "yaw": 90
+                  "id": "hotel-waiting-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "luggage-cart",
-                  "pos": [208.6, 0.15, 104.4],
-                  "id": "hotel-f52-luggage-cart",
-                  "yaw": 60
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "luggage-cart",
-                  "pos": [203.6, 0.15, 103],
-                  "id": "hotel-f53-luggage-cart",
-                  "yaw": 10
+                  "pos": [204.2, 0.15, 102.6],
+                  "id": "hotel-waiting-luggage-cart-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "velvet-rope",
-                  "pos": [203.4, 0.15, 106.4],
-                  "id": "hotel-f54-velvet-rope",
+                  "pos": [204.6, 0.15, 109.4],
+                  "id": "hotel-waiting-velvet-rope-1",
                   "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [208, 0.15, 100.55],
+                  "id": "hotel-bags-metal-shelving-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [209.4, 0.15, 100.55],
+                  "id": "hotel-bags-metal-shelving-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [211.45, 0.15, 103.4],
+                  "id": "hotel-bags-metal-shelving-3",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [211.45, 0.15, 104.7],
+                  "id": "hotel-bags-metal-shelving-4",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "luggage-cart",
+                  "pos": [208.4, 0.15, 104.4],
+                  "id": "hotel-bags-luggage-cart-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "luggage-cart",
+                  "pos": [207, 0.15, 109.6],
+                  "id": "hotel-bags-luggage-cart-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [208.6, 0.15, 112.45],
+                  "id": "hotel-bags-metal-shelving-5",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [209.8, 0.15, 112.45],
+                  "id": "hotel-bags-metal-shelving-6",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "bar-counter",
                   "pos": [209.6, 0.15, 119.79],
-                  "id": "hotel-f55-bar-counter",
+                  "id": "hotel-bar-bar-counter-1",
                   "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cafe-table",
-                  "pos": [200, 0.15, 115.2],
-                  "id": "hotel-f56-cafe-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cafe-table",
-                  "pos": [199.2, 0.15, 120],
-                  "id": "hotel-f57-cafe-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "cafe-table",
-                  "pos": [203.6, 0.15, 119.8],
-                  "id": "hotel-f58-cafe-table",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [203, 0.15, 114],
-                  "id": "hotel-f59-couch"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "potted-plant",
-                  "pos": [197, 0.15, 121.2],
-                  "id": "hotel-f60-potted-plant"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
                   "pos": [211.55, 0.15, 114.4],
-                  "id": "hotel-f61-metal-shelving",
+                  "id": "hotel-bar-metal-shelving-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
                   "pos": [211.55, 0.15, 116],
-                  "id": "hotel-f62-metal-shelving",
+                  "id": "hotel-bar-metal-shelving-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
                   "pos": [211.55, 0.15, 119.9],
-                  "id": "hotel-f63-metal-shelving",
+                  "id": "hotel-bar-metal-shelving-3",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
                   "pos": [211.55, 0.15, 121.2],
-                  "id": "hotel-f64-metal-shelving",
+                  "id": "hotel-bar-metal-shelving-4",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cafe-table",
+                  "pos": [200, 0.15, 115.4],
+                  "id": "hotel-bar-cafe-table-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cafe-table",
+                  "pos": [199.2, 0.15, 120],
+                  "id": "hotel-bar-cafe-table-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cafe-table",
+                  "pos": [203.6, 0.15, 120.4],
+                  "id": "hotel-bar-cafe-table-3",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "pool-table",
-                  "pos": [204, 0.15, 117],
-                  "id": "hotel-f65-pool-table",
+                  "pos": [205.4, 0.15, 116.6],
+                  "id": "hotel-bar-pool-table-1",
                   "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "couch",
+                  "pos": [207.6, 0.15, 113.9],
+                  "id": "hotel-bar-couch-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "potted-plant",
+                  "pos": [197, 0.15, 121.2],
+                  "id": "hotel-bar-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "ops-table",
                   "pos": [167.5, 3.75, 92.5],
-                  "id": "hotel-f66-ops-table",
+                  "id": "hotel-command-ops-table-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "loot-server",
                   "pos": [165, 3.75, 84.6],
-                  "id": "hotel-f67-server-rack",
+                  "id": "hotel-command-server-rack-1",
                   "loot": {
                     "container": "server",
                     "mix": {
@@ -16202,13 +16612,13 @@
                   "type": "prefab",
                   "prefab": "server-rack",
                   "pos": [167, 3.75, 84.6],
-                  "id": "hotel-f68-server-rack"
+                  "id": "hotel-command-server-rack-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table-set",
                   "pos": [163, 3.75, 93.6],
-                  "id": "hotel-f69-folding-table-set",
+                  "id": "hotel-command-folding-table-set-1",
                   "spotLoot": {
                     "blend": "office-intel"
                   }
@@ -16217,21 +16627,88 @@
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [172, 3.75, 86],
-                  "id": "hotel-f71-metal-desk",
+                  "id": "hotel-command-metal-desk-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "notice-board",
-                  "pos": [172.88, 3.75, 89],
-                  "id": "hotel-f72-notice-board",
-                  "yaw": -90
+                  "prefab": "back-bar",
+                  "pos": [181, 3.75, 84.45],
+                  "id": "hotel-hall-back-bar-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bar-counter",
+                  "pos": [181, 3.75, 86.9],
+                  "id": "hotel-hall-bar-counter-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bar-stool",
+                  "pos": [179.6, 3.75, 88],
+                  "id": "hotel-hall-bar-stool-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bar-stool",
+                  "pos": [180.9, 3.75, 88],
+                  "id": "hotel-hall-bar-stool-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bar-stool",
+                  "pos": [182.3, 3.75, 88],
+                  "id": "hotel-hall-bar-stool-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fine-dining-table",
+                  "pos": [175.2, 3.75, 86.2],
+                  "id": "hotel-hall-fine-dining-table-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fine-dining-table",
+                  "pos": [179.4, 3.75, 91.2],
+                  "id": "hotel-hall-fine-dining-table-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "sandbag-wall",
+                  "pos": [186, 3.75, 86.4],
+                  "id": "hotel-hall-sandbag-wall-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "sandbag-wall",
+                  "pos": [183.4, 3.75, 92.4],
+                  "id": "hotel-hall-sandbag-wall-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "ammo-can-stack",
+                  "pos": [189.2, 3.75, 85],
+                  "id": "hotel-hall-ammo-can-stack-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [190.6, 3.75, 87.6],
+                  "id": "hotel-hall-wood-pallet-boxes-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "floor-lamp",
+                  "pos": [174, 3.75, 84.8],
+                  "id": "hotel-hall-floor-lamp-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table-set",
                   "pos": [176.2, 3.75, 91.4],
-                  "id": "hotel-f79-folding-table-set",
+                  "id": "hotel-hall-folding-table-set-1",
                   "yaw": 90,
                   "spotLoot": {
                     "blend": "camp-table"
@@ -16241,7 +16718,7 @@
                   "type": "prefab",
                   "prefab": "folding-table-set",
                   "pos": [190.4, 3.75, 91.2],
-                  "id": "hotel-f84-folding-table-set",
+                  "id": "hotel-hall-folding-table-set-2",
                   "yaw": 90,
                   "spotLoot": {
                     "blend": "camp-table"
@@ -16251,25 +16728,46 @@
                   "type": "prefab",
                   "prefab": "potted-plant",
                   "pos": [191.2, 3.75, 84.8],
-                  "id": "hotel-f86-potted-plant"
+                  "id": "hotel-hall-potted-plant-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bunk-bed",
-                  "pos": [193.2, 3.75, 86],
-                  "id": "hotel-f87-bunk-bed"
+                  "prefab": "field-radio-desk",
+                  "pos": [194, 3.75, 84.7],
+                  "id": "hotel-signals-field-radio-desk-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bunk-bed",
-                  "pos": [198, 3.75, 86],
-                  "id": "hotel-f88-bunk-bed"
+                  "prefab": "field-radio-desk",
+                  "pos": [197.6, 3.75, 84.7],
+                  "id": "hotel-signals-field-radio-desk-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "radio-rack",
+                  "pos": [192.4, 3.75, 87.4],
+                  "id": "hotel-signals-radio-rack-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "radio-rack",
+                  "pos": [192.4, 3.75, 88.5],
+                  "id": "hotel-signals-radio-rack-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "registration-screen",
+                  "pos": [196.6, 3.75, 91.6],
+                  "id": "hotel-signals-registration-screen-1",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table-set",
-                  "pos": [200.6, 3.75, 91.2],
-                  "id": "hotel-f90-folding-table-set",
+                  "pos": [199.6, 3.75, 91],
+                  "id": "hotel-signals-folding-table-set-1",
                   "yaw": 180,
                   "spotLoot": {
                     "blend": "camp-table"
@@ -16277,210 +16775,111 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "loot-server",
-                  "pos": [192.28, 3.75, 91],
-                  "id": "hotel-f91-server-rack",
-                  "yaw": 90,
-                  "loot": {
-                    "container": "server",
-                    "mix": {
-                      "blend": "military-server"
-                    }
-                  }
+                  "prefab": "bunk-bed",
+                  "pos": [204.3, 3.75, 86.4],
+                  "id": "hotel-signals-bunk-bed-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "registration-screen",
-                  "pos": [196.6, 3.75, 91.6],
-                  "id": "hotel-f92-registration-screen",
+                  "prefab": "bunk-bed",
+                  "pos": [204.3, 3.75, 89],
+                  "id": "hotel-signals-bunk-bed-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bunk-bed",
+                  "pos": [204.3, 3.75, 91.6],
+                  "id": "hotel-signals-bunk-bed-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [205.55, 3.75, 88],
+                  "id": "hotel-landing-metal-shelving-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [205.6, 3.75, 88],
-                  "id": "hotel-f93-metal-shelving",
+                  "pos": [205.55, 3.75, 89.4],
+                  "id": "hotel-landing-metal-shelving-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [205.6, 3.75, 89.4],
-                  "id": "hotel-f94-metal-shelving",
-                  "yaw": 90
+                  "prefab": "wood-pallet-boxes",
+                  "pos": [162.2, 3.75, 98.2],
+                  "id": "hotel-up-gallery-w-wood-pallet-boxes-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fine-dining-table",
+                  "pos": [163.2, 3.75, 102.2],
+                  "id": "hotel-balcony-fine-dining-table-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fine-dining-table",
+                  "pos": [168, 3.75, 102.2],
+                  "id": "hotel-balcony-fine-dining-table-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fine-dining-table",
+                  "pos": [172.8, 3.75, 102.2],
+                  "id": "hotel-balcony-fine-dining-table-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "couch",
                   "pos": [186, 3.75, 99.3],
-                  "id": "hotel-f95-couch",
+                  "id": "hotel-up-gallery-m-couch-1",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
                   "pos": [181, 3.75, 99.1],
-                  "id": "hotel-f96-potted-plant"
+                  "id": "hotel-up-gallery-m-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "luggage-cart",
                   "pos": [208, 3.75, 99.2],
-                  "id": "hotel-f97-luggage-cart"
+                  "id": "hotel-up-gallery-e-luggage-cart-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "wood-pallet-boxes",
-                  "pos": [162.2, 3.75, 98.2],
-                  "id": "hotel-f98-wood-pallet-boxes"
+                  "prefab": "chandelier",
+                  "pos": [168, 7.15, 108],
+                  "id": "hotel-ballroom-chandelier-1"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [198, 0.15, 105],
-                  "id": "hotel-f99-couch",
-                  "yaw": 90
+                  "prefab": "chandelier",
+                  "pos": [168, 7.15, 116],
+                  "id": "hotel-ballroom-chandelier-2"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [201.4, 0.15, 105],
-                  "id": "hotel-f100-couch",
+                  "prefab": "notice-board",
+                  "pos": [199.5, 0.15, 112.88],
+                  "id": "hotel-waiting-notice-board",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "notice-board",
+                  "pos": [172.88, 3.75, 89],
+                  "id": "hotel-command-notice-board",
                   "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "coffee-table",
-                  "pos": [199.7, 0.15, 105],
-                  "id": "hotel-f101-coffee-table",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [198, 0.15, 109.8],
-                  "id": "hotel-f102-couch",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [201.4, 0.15, 109.8],
-                  "id": "hotel-f103-couch",
-                  "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "coffee-table",
-                  "pos": [199.7, 0.15, 109.8],
-                  "id": "hotel-f104-coffee-table",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "back-bar",
-                  "pos": [181, 3.75, 84.45],
-                  "id": "hotel-f105-back-bar"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bar-counter",
-                  "pos": [181, 3.75, 86.9],
-                  "id": "hotel-f106-bar-counter"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bar-stool",
-                  "pos": [179.6, 3.75, 88],
-                  "id": "hotel-f107-bar-stool"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bar-stool",
-                  "pos": [180.9, 3.75, 88],
-                  "id": "hotel-f108-bar-stool"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bar-stool",
-                  "pos": [182.3, 3.75, 88],
-                  "id": "hotel-f109-bar-stool"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fine-dining-table",
-                  "pos": [175.2, 3.75, 86.2],
-                  "id": "hotel-f110-fine-dining-table",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fine-dining-table",
-                  "pos": [179.4, 3.75, 91.2],
-                  "id": "hotel-f111-fine-dining-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "sandbag-wall",
-                  "pos": [186, 3.75, 86.4],
-                  "id": "hotel-f112-sandbag-wall"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "sandbag-wall",
-                  "pos": [183.4, 3.75, 92.4],
-                  "id": "hotel-f113-sandbag-wall",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "ammo-can-stack",
-                  "pos": [189.2, 3.75, 85],
-                  "id": "hotel-f114-ammo-can-stack"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wood-pallet-boxes",
-                  "pos": [190.6, 3.75, 87.6],
-                  "id": "hotel-f115-wood-pallet-boxes"
                 },
                 {
                   "type": "prefab",
                   "prefab": "notice-board",
                   "pos": [191.88, 3.75, 89.4],
-                  "id": "hotel-f116-notice-board",
+                  "id": "hotel-hall-notice-board",
                   "yaw": -90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "floor-lamp",
-                  "pos": [174, 3.75, 84.8],
-                  "id": "hotel-f117-floor-lamp"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fine-dining-table",
-                  "pos": [163.2, 3.75, 102.2],
-                  "id": "hotel-f118-fine-dining-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fine-dining-table",
-                  "pos": [168, 3.75, 102.2],
-                  "id": "hotel-f119-fine-dining-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fine-dining-table",
-                  "pos": [172.8, 3.75, 102.2],
-                  "id": "hotel-f120-fine-dining-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "banquet-sideboard",
-                  "pos": [160.65, 0.15, 98],
-                  "id": "hotel-f121-banquet-sideboard",
-                  "yaw": 90
                 },
                 {
                   "type": "prefab",
@@ -16498,8 +16897,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f2-luggage-cart-loot",
-                  "pos": [182.39, 1.02, 85.93],
+                  "id": "hotel-lobby-luggage-cart-1-loot",
+                  "pos": [182.4, 1.02, 86.2],
                   "mix": {
                     "blend": "personal-bag"
                   },
@@ -16507,8 +16906,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f44-luggage-cart-loot",
-                  "pos": [206.83, 1.02, 87.8],
+                  "id": "hotel-dock-luggage-cart-1-loot",
+                  "pos": [206.8, 1.02, 87.8],
                   "mix": {
                     "blend": "personal-bag"
                   },
@@ -16516,8 +16915,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f52-luggage-cart-loot",
-                  "pos": [208.7, 1.02, 104.23],
+                  "id": "hotel-bags-luggage-cart-1-loot",
+                  "pos": [208.6, 1.02, 104.4],
                   "mix": {
                     "blend": "personal-bag"
                   },
@@ -16525,8 +16924,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f49-metal-shelving-loot",
-                  "pos": [208, 1.12, 100.6],
+                  "id": "hotel-bags-metal-shelving-1-loot",
+                  "pos": [208, 1.12, 100.55],
                   "mix": {
                     "blend": "personal-bag"
                   },
@@ -16534,8 +16933,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f51-metal-shelving-loot",
-                  "pos": [211.4, 1.12, 103.4],
+                  "id": "hotel-bags-metal-shelving-3-loot",
+                  "pos": [211.45, 1.12, 103.4],
                   "mix": {
                     "blend": "personal-bag"
                   },
@@ -16543,27 +16942,45 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f55-bar-counter-loot",
+                  "id": "hotel-bar-bar-counter-1-loot",
                   "pos": [209.6, 1.27, 119.79],
                   "lootTable": "bar",
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f62-metal-shelving-loot",
+                  "id": "hotel-bar-metal-shelving-2-loot",
                   "pos": [211.55, 1.12, 116],
                   "lootTable": "bar",
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f70-loot",
+                  "id": "hotel-signals-field-radio-desk-1-loot",
+                  "pos": [193.7, 4.83, 84.6],
+                  "mix": {
+                    "blend": "signals-desk"
+                  },
+                  "chance": 0.85
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-signals-field-radio-desk-2-loot",
+                  "pos": [197.3, 4.83, 84.6],
+                  "mix": {
+                    "blend": "signals-desk"
+                  },
+                  "chance": 0.85
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-command-ops-loot",
                   "pos": [167.5, 4.72, 92.5],
                   "lootTable": "intel"
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f71-metal-desk-loot",
+                  "id": "hotel-command-metal-desk-1-loot",
                   "pos": [171.9, 4.53, 85.45],
                   "mix": {
                     "blend": "office-intel"
@@ -16589,8 +17006,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f93-metal-shelving-loot",
-                  "pos": [205.6, 4.72, 88],
+                  "id": "hotel-landing-metal-shelving-1-loot",
+                  "pos": [205.55, 4.72, 88],
                   "mix": {
                     "blend": "personal-bag"
                   },
@@ -16605,7 +17022,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f42-wood-pallet-boxes-loot",
+                  "id": "hotel-dock-wood-pallet-boxes-1-loot",
                   "pos": [203.6, 1.21, 91],
                   "mix": {
                     "blend": "freight-floor"
@@ -16614,7 +17031,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f45-crate-pallet-loot",
+                  "id": "hotel-dock-crate-pallet-3-loot",
                   "pos": [206.6, 2.02, 92.2],
                   "mix": {
                     "blend": "freight-floor"
@@ -102767,7 +103184,7 @@
         {
           "type": "prefab",
           "prefab": "footlocker",
-          "pos": [201, 3.75, 84.6],
+          "pos": [199.6, 3.75, 84.6],
           "id": "hotel-loot-bunk-locker-2",
           "loot": {
             "container": "footlocker",
@@ -103955,8 +104372,8 @@
     },
     "groups": {
       "spawns": "9c45b02ba3e7",
-      "quests": "bc15771b9400",
-      "ai/scavs-at-the-places": "dcbfa6935c3a",
+      "quests": "b13fe5dd9570",
+      "ai/scavs-at-the-places": "57865db5abd2",
       "ai/roaming-scavs": "88c9fd9c36cd",
       "ai/points-of-interest": "818d4c56ff5f",
       "ai": "b9ae3b4b3576",
@@ -103964,8 +104381,8 @@
       "plaza": "2ef2a5b3c5e7",
       "markings": "fae1e10004c6",
       "street-furniture": "e8b0951547e2",
-      "places/hotel/hotel-structure": "5f11809a9b20",
-      "places/hotel/hotel-furniture": "6ec25fe81f16",
+      "places/hotel/hotel-structure": "bd902c29b380",
+      "places/hotel/hotel-furniture": "caa6376a2a8e",
       "places/hotel/hotel-court": "611510fc0329",
       "places/hotel/hotel-outside": "b6a0d1a552f2",
       "places/hotel": "b1aff7e00db1",
@@ -104060,7 +104477,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "5955da056872"
+      "loot-furniture": "c1c0358d41bf"
     }
   }
 }
