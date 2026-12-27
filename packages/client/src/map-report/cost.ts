@@ -1,12 +1,14 @@
 // The map report's cost (MK-4, 2026-11-12; MT-11's measure): the map built as the game
-// builds it (buildMap), counted whole and as seen from standing spots. "In view" is the
-// camera's frustum out to the fog (no occlusion), the way three.js culls, so it's the
-// draw calls the phone actually issues for the map. The landmarks' silhouette past the fog
+// builds it (buildMap), counted whole and as seen from standing spots. "In view" is what the
+// raid draws from there: three.js's culling out to the fog (no occlusion), only the props in
+// view (PropCuller) and far chunks without their small detail (showDetail), so it's the draw
+// calls the phone actually issues for the map. The landmarks' silhouette past the fog
 // and characters aren't counted.
 import type { CompiledMap, NavGrid } from '@mes/shared';
 import * as THREE from 'three';
 import { FOV } from '../hud/optic';
-import { buildMap } from '../render/map';
+import { buildMap, showDetail } from '../render/map';
+import { PropCuller } from '../render/prop-cull';
 import { mainComponent } from './measure';
 
 export interface Cost {
@@ -30,23 +32,30 @@ export function measureCost(
   const view = buildMap(map);
   const root = view.root;
   root.updateMatrixWorld(true);
-  const meshes: { sphere: THREE.Sphere; tris: number }[] = [];
+  const props = new Set<THREE.Object3D>(view.instanced);
+  const meshes: { mesh: THREE.Mesh; sphere: THREE.Sphere | null; per: number }[] = [];
   let triangles = 0;
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh || !mesh.visible) return;
     const g = mesh.geometry;
-    const per = (g.index ? g.index.count : (g.attributes.position?.count ?? 0)) / 3;
+    const per = vertices(g) / 3;
     const inst = (o as THREE.InstancedMesh).isInstancedMesh ? (o as THREE.InstancedMesh) : null;
     const tris = per * (inst ? inst.count : 1);
     if (!tris) return;
     triangles += tris;
+    // The props are culled copy by copy below, not by the bounds of the whole map's.
+    if (props.has(o)) {
+      meshes.push({ mesh, sphere: null, per });
+      return;
+    }
     if (inst) inst.computeBoundingSphere();
     else g.computeBoundingSphere();
     const sphere = (inst ? inst.boundingSphere! : g.boundingSphere!).clone();
     sphere.applyMatrix4(mesh.matrixWorld);
-    meshes.push({ sphere, tris });
+    meshes.push({ mesh, sphere, per: per * (inst ? inst.count : 1) });
   });
+  const culler = new PropCuller(view.instanced, map.environment.fogFar);
 
   const camera = new THREE.PerspectiveCamera(FOV, aspect, 0.05, map.environment.fogFar);
   const frustum = new THREE.Frustum();
@@ -60,13 +69,20 @@ export function measureCost(
       camera.updateMatrixWorld(true);
       m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
       frustum.setFromProjectionMatrix(m);
+      culler.update(camera);
+      showDetail(view, camera.position);
       let n = 0;
       let t = 0;
-      for (const mesh of meshes)
-        if (frustum.intersectsSphere(mesh.sphere)) {
+      for (const { mesh, sphere, per } of meshes) {
+        if (!sphere) {
+          const { count } = mesh as THREE.InstancedMesh;
+          if (count) n++;
+          t += per * count;
+        } else if (frustum.intersectsSphere(sphere)) {
           n++;
-          t += mesh.tris;
+          t += Math.min(per, mesh.geometry.drawRange.count / 3);
         }
+      }
       draws.push(n);
       inView.push(t);
     }
@@ -79,6 +95,9 @@ export function measureCost(
     samples: draws.length,
   };
 }
+
+const vertices = (g: THREE.BufferGeometry): number =>
+  g.index ? g.index.count : (g.attributes.position?.count ?? 0);
 
 function percentiles(values: number[]): { p50: number; p95: number } {
   if (!values.length) return { p50: 0, p95: 0 };
