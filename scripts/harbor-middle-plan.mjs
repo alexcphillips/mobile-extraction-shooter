@@ -50,13 +50,13 @@ export const BUILDINGS = [
       room('Rope store', [321, 336.6, 330, 342], [T('rope pallets', 323.4, 340.9, 326.8, 341.9), T('rope pallets', 324, 336.8, 327.4, 337.8)]),
     ] },
   { id: 'transit-shed', name: 'Transit shed', h: 7, note: 'goods for the ship', doors: [
-    D(448, 314.8, 4.4, 'z', 'outside'), D(470, 325.2, 4.4, 'z', 'outside'), D(448, 341.6, 4.4, 'z', 'outside'), D(470, 348.2, 4.4, 'z', 'outside'), D(462, 332, 4, 'x', 'open'), D(454, 353, 1.4, 'z'), D(448, 354, 1.4, 'z', 'outside')],
+    D(452, 313.4, 4.4, 'z', 'outside'), D(470, 323.2, 4.4, 'z', 'outside'), D(448, 334.2, 4.4, 'z', 'outside'), D(468, 342.6, 4.4, 'z', 'outside'), D(464.4, 328, 4, 'x', 'open'), D(451.6, 348, 1.4, 'x'), D(448, 350.6, 1.4, 'z', 'outside')],
     rooms: [
-      room('Timber hall', [448, 308, 470, 332], [
-        ...[450, 455.4, 460.8].map((x) => T('timber', x, 308.4, x + 4.8, 310.8, true)), ...[450.2, 455.6, 463.6].map((x) => T('timber', x, 318.8, x + 4.8, 321.2, true)), ...[448.6, 454].map((x) => T('timber', x, 329.2, x + 4.8, 331.6, true))]),
-      { ...room('Paper hall', [448, 332, 470, 356], [
-        ...[[451, 336.6], [457, 336.6], [453.6, 345], [459.6, 345], [465.2, 336.6], [457.6, 352.8], [463.6, 352.8]].map(([x, z]) => T('paper reels', x, z, x + 3.9, z + 2.6, true))]), minus: [[448, 350, 454, 356]] },
-      room('Tally office', [448, 350, 454, 356], [T('desk', 450.4, 351.2, 452.6, 352.2), T('shelf', 450, 355.1, 452.6, 355.8, true)]),
+      room('Timber hall', [452, 308, 470, 328], [
+        ...[454.8, 459.7, 464.6].map((x) => T('timber', x, 308.3, x + 4.8, 310.7, true)), ...[[455.6, 314], [460.4, 314], [465.1, 314], [452.2, 319.8], [457.1, 319.8], [463.6, 319.8], [452.2, 325.4]].map(([x, z]) => T('timber', x, z, x + 4.7, z + 2.4, true))]),
+      room('Paper hall', [448, 328, 468, 348], [
+        ...[[451.8, 331.4], [455.8, 331.4], [448.2, 337.2], [454, 337.2], [458, 337.2], [462, 337.2], [451.6, 342.8], [455.6, 342.8], [461.2, 342.8]].map(([x, z]) => T('paper reels', x, z, x + 3.9, z + 2.6, true))]),
+      room('Tally office', [448, 348, 455, 353], [T('desk', 451.4, 350.4, 453.4, 351.2), T('shelf', 451, 352.2, 454, 352.8, true)]),
     ] },
   { id: 'mooring-store', name: 'Mooring gang\'s store', h: 3.6, note: 'work gear', doors: [D(456, 407, 1.4, 'z', 'outside'), D(470, 410.4, 1.6, 'z', 'outside'), D(462, 406.2, 1.4, 'z')],
     rooms: [
@@ -68,14 +68,16 @@ export const BUILDINGS = [
 /** Out of doors, each in its owner's yard, on one side of the lane and then the other so no line runs its length:
  * the canteen's delivery van, the pilots' cutter on her cradle, square across the lane's line so it goes round her bow, the divers' buoys stood close for paint, row and row about so nothing shows between them, with the
  * way to their door between, the chandler's crated stock behind and his anchors out front.
- * The timber ground: two rows of stacks, each with a way through, not opposite. */
+ * The timber ground: blocks of three stacks in courses, each course set off half a block from the last, so there is a
+ * way through everywhere and a view down nowhere. Two timber trailers wait on the verge by the berth's road. */
 export const PIECES = [
   T('van', 311.6, 280.8, 314.3, 288, true),
   T('cutter', 302.6, 296, 312.6, 299.4, true),
   ...[[309.4, 308.4], [311.6, 309.5], [321, 311.6], [323.2, 310.5], [325.4, 311.6]].flatMap(([z, x0]) => [x0, x0 + 2.2].map((x) => T('buoy', x, z, x + 2.1, z + 2.1, true))),
   T('crated stock', 316.4, 342.4, 319, 349.4, true),
   ...[332.2, 336].map((x) => T('anchor', x, 337, x + 3.5, 340.5)),
-  ...[[480, 4], [490, 9]].flatMap(([x, gap]) => Array.from({ length: 13 }, (_, i) => i).filter((i) => i !== gap).map((i) => T('timber', x, 312 + i * 5.4, x + 2.4, 312 + i * 5.4 + 4.8, true))),
+  ...[[313, 472.6], [323, 479.6], [333, 470.6], [343, 479.6], [353, 472.6], [363, 479.6], [373, 472.6]].flatMap(([z, x0]) => [x0, x0 + 12.6].flatMap((x) => [0, 1, 2].map((k) => T('timber', x + k * 2.5, z, x + k * 2.5 + 2.4, z + 4.8, true)))),
+  T('trailer', 514.4, 271.5, 517, 283.5, true), T('trailer', 509.4, 277, 512, 289, true),
 ];
 /** The back lane, for walking and for the cart: from the cross road to the west quay, round each yard. */
 export const LANE = PLAN.trails.find((t) => t.id === 'back-lane').pts;
@@ -134,7 +136,7 @@ function close(list, V, k, ox, oy) {
 /** Where a room's name goes when its middle is taken. */
 const LABEL = {
   'Dining room': [337.2, 284.4], Kitchen: [327.2, 282], 'Dry store': [327.4, 290.6], 'Duty room': [332, 299.8], 'Chart and radio room': [330.2, 305.1], Workshop: [331.6, 322], 'Chamber bay': [331.8, 327], 'Compressor room': [321, 317],
-  'Suit store': [321, 327.2], Shop: [325.6, 352.2], 'Rope store': [325.4, 339.2], 'Timber hall': [459, 314.6], 'Paper hall': [460, 342], 'Tally office': [451, 353.4], Mess: [457.6, 406.4], 'Gear store': [466, 406.6],
+  'Suit store': [321, 327.2], Shop: [325.6, 352.2], 'Rope store': [325.4, 339.2], 'Timber hall': [461, 312], 'Paper hall': [458, 335.2], 'Tally office': [451.6, 349.4], Mess: [457.6, 406.4], 'Gear store': [466, 406.6],
 };
 /** The whole map, with what is new in color. */
 function whole(ox, oy, k) {
@@ -169,8 +171,8 @@ if (import.meta.filename === process.argv[1]) {
   const M = 40, top = 130, k = 2.75, x2 = M + 600 * k + 36, y2 = top + 470 * k + 50;
   const by = (...ids) => BUILDINGS.filter((b) => ids.includes(b.id));
   const row = close(by('canteen', 'pilots', 'divers', 'chandler'), [300, 274, 350, 366], 16, x2, top);
-  const shed = close(by('transit-shed'), [440, 302, 500, 362], 13.4, M, y2), store = close(by('mooring-store'), [448, 398, 478, 424], 13.4, M + 60 * 13.4 + 36, y2);
-  const width = x2 + 50 * 16 + M, height = y2 + 60 * 13.4 + 40, nx = M + 60 * 13.4 + 36, ny = y2 + 26 * 13.4 + 50;
+  const shed = close(by('transit-shed'), [440, 302, 506, 382], 10.4, M, y2), store = close(by('mooring-store'), [448, 398, 478, 424], 13.4, M + 60 * 13.4 + 36, y2);
+  const width = x2 + 50 * 16 + M, height = y2 + 80 * 10.4 + 40, nx = M + 60 * 13.4 + 36, ny = y2 + 26 * 13.4 + 50;
   const notes = ['Squads and their two ways out (the farthest; one is always open):', ...SPAWNS.map((q, i) => `${i + 1}  ${q.id.replaceAll('-', ' ')}: ${q.out.map((o) => WAYS_OUT.find((w) => w[0] === o)[3].replace(/ \(.*/, '').toLowerCase()).join(', ')}`),
     '', 'The pilot boat lies at a pontoon under the quay wall, down a brow.', 'A roof over it hides whoever waits from the quay above.', '', 'Dark gray blocks a standing eye, light gray you see over.', 'Red is a way in, orange an inside door, white an open doorway, blue a window.'];
   const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="Helvetica" fill="#222">
