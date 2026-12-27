@@ -373,6 +373,11 @@ export interface RoadMiter {
   az: number;
   /** The half-width the seam is cut for (the wider road's): a narrower road flares to it. */
   w: number;
+  /**
+   * The higher of the two roads' lifts, if roadEnds was given them: both meet the seam at it.
+   * At their own lifts one stood a step over the other, a crack along the seam.
+   */
+  lift?: number;
 }
 /** How a road's strip ends: square (a number: how far it runs on), or cut along a seam. */
 export type RoadEnd = number | RoadMiter;
@@ -389,6 +394,7 @@ export type RoadEnd = number | RoadMiter;
 export function roadEnds(
   lines: readonly RoadLine[],
   widths: readonly number[],
+  lifts?: readonly number[],
 ): [RoadEnd, RoadEnd][] {
   const fs = forks(lines);
   /** Whether a point lies on road j's middle (inside its width, away from both its ends). */
@@ -472,6 +478,7 @@ export function roadEnds(
         const [tx, tz] = last ? [-e.dx, -e.dz] : [e.dx, e.dz];
         const flip = nx * -tz + nz * tx < 0 ? -1 : 1;
         best = { x: e.x, z: e.z, ax: nx * m * flip, az: nz * m * flip, w: m * cosHalf };
+        if (lifts) best.lift = Math.max(lifts[k]!, lifts[j]!);
         bestLen = m;
       }
       return best ?? 0;
@@ -511,7 +518,7 @@ export function roadStrip(
     for (const s of [-1, 1]) {
       const px = c.x + c.ax * s;
       const pz = c.z + c.az * s;
-      out.push(px, heightIn(t, heights, px, pz) + liftAt(px, pz), pz);
+      out.push(px, heightIn(t, heights, px, pz) + (c.lift ?? liftAt(px, pz)), pz);
     }
   };
   const [e0, e1] = ends;

@@ -15,7 +15,7 @@
 // harbor-customs-exterior.mjs, the yard harbor-customs-grounds.mjs. The loot: harbor-customs-loot.mjs.
 import { ANTIQUITIES_KEY, BRIDGE, FLOOR, FLOORS, HOUSE, SHED, SHED_UPPER, STRONGROOM_KEY } from './harbor-customs-plan.mjs';
 import { box, prefab, r2, r3 } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { planSegments, roomWalls, union } from './mapkit/rooms.mjs';
 
 export const CEIL = 3.95; // a storey's ceiling over its floor: the collapse kit's walls are this tall
@@ -201,10 +201,10 @@ function houseStairs() {
   const [, z0, x1, z1] = FLOORS[0].rooms[0].stair;
   const x0 = HOUSE[0] + T; // against the wall
   n.push({ type: 'stairs', id: 'customs-stair-west', color: LOOK.inside, pos: [r3((x0 + x1) / 2), 0, r3((z0 + z1) / 2)], size: [r3(x1 - x0), FLOOR, r3(z1 - z0)], thickness: 0.25 });
-  n.push(...railing('customs-stair-west-rail', [x1 - 0.06, z0 + 0.1], [x1 - 0.06, z1 - 0.1], 0.06, LOOK.steel, FLOOR - 0.06));
+  n.push(...railing('customs-stair-west-rail', [x1 - WELL_LIP, z0 + 0.1], [x1 - WELL_LIP, z1 - 0.1], 0.06, LOOK.steel, FLOOR - 0.06));
   // round the hole on the upper floor: along the gallery, and across the end over the stair's foot
-  n.push(...railing('customs-stair-west-guard', [x1 + 0.06, z1 - 0.06], [x1 + 0.06, z0 - 0.06], FLOOR, LOOK.steel));
-  n.push(...railing('customs-stair-west-end', [x1 - 0.1, z0 - 0.06], [x0 + 0.05, z0 - 0.06], FLOOR, LOOK.steel));
+  n.push(...railing('customs-stair-west-guard', [x1 + WELL_LIP, z1 - WELL_LIP], [x1 + WELL_LIP, z0 - WELL_LIP], FLOOR, LOOK.steel));
+  n.push(...railing('customs-stair-west-end', [x1 - 0.1, z0 - WELL_LIP], [x0 + WELL_LIP, z0 - WELL_LIP], FLOOR, LOOK.steel));
 
   // the U: up the east lane from the hall, a half landing at the north wall, back up the west lane
   const [a, b, c, d] = grow(FLOORS[0].rooms.find((r) => r.kind === 'stairwell' && r.rect[0] < HOUSE[2]).rect, -T);

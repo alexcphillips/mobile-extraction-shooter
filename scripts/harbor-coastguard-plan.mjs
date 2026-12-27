@@ -66,7 +66,7 @@ export const FLOORS = {
       D(142.5, 60, 1.4, 'x'), D(139, 51, 1.2, 'z'), D(136, 60, 1.2, 'x'), D(133, 57, 1.4, 'z', 'outside'), // bunks, washroom, sick bay and its own door
     ],
     rooms: [
-      { name: 'Mess', label: [135, 64.4], rect: [133, 63, 146, 76], kind: 'room', windows: [[133, 66, 133, 70.5]], things: [T('kitchen range', 137, 75.2, 144.6, 75.9), T('serving counter', 138, 72.3, 144, 72.9), ...[65.4, 68.6].flatMap((z) => row('table', 3, 136.2, z, 2.6, 1.6, 3.2)), T('vending', 133.1, 74.6, 135.6, 75.5, true)] },
+      { name: 'Mess', label: [135, 64.4], rect: [133, 63, 146, 76], kind: 'room', windows: [[133, 66, 133, 70.5]], things: [T('kitchen range', 137, 75.2, 144.6, 75.9), T('serving counter', 138, 72.3, 144, 72.9), ...[65.4, 68.6].flatMap((z) => row('table', 3, 136.2, z, 2.6, 1.6, 3.2)), T('vending', 134.6, 74.9, 136.8, 75.9, true)] },
       { name: 'Hall', label: [139.5, 61.8], rect: [133, 60, 146, 63], kind: 'hall', things: [] },
       { name: 'Bunk room', label: [142.5, 58.4], rect: [139, 48, 146, 60], kind: 'room', things: [...row('bunk', 4, 143.9, 48.3, 2, 1, 2.3, 'z', true), ...row('bunk', 2, 139.1, 52.9, 2, 1, 2.3, 'z', true), T('lockers', 140.4, 48.1, 143, 48.6, true)] },
       { name: 'Washroom', label: [136, 51.4], rect: [133, 48, 139, 54], kind: 'restroom', things: [...row('shower', 3, 133.1, 48.1, 1, 0.9, 1, 'x', true), ...row('stall', 3, 133.1, 52.4, 1, 1.5, 1, 'x', true), T('basins', 137, 53.4, 138.6, 53.9)] },
@@ -107,8 +107,7 @@ export const PLANT = [
   T('generator', 97, 93.7, 100.7, 95.4, true), T('stores container', 120, 92.7, 128, 95.7, true), T('rescue truck, leaving', 107, 88.4, 114.4, 90.8, true),
   // what breaks up the pad, all clear of its circle: blast walls before the vehicles and the crew block, the crash tender by the hangar's side
   T('blast wall', 101.5, 62.2, 112, 62.6, true), T('blast wall', 128.8, 64, 129.2, 75, true), T('fire tender', 96.6, 64.4, 99.1, 71.9, true),
-  T('gate wall', 137.2, 85.6, 137.6, 89.8, true), // what a truck weaves round, so the road doesn't see in
-  T('guard booth', 143.2, 83.4, 145.2, 85.8, true), T('sandbags', 67.6, 67.4, 68.4, 70.6), T('sandbags', 104.4, 93.2, 107.6, 94),
+  T('guard booth', 142.6, 83.6, 145, 85.6, true), T('sandbags', 67.6, 67.4, 68.4, 70.6), T('sandbags', 104.4, 93.2, 107.6, 94),
 ];
 /** Where the bluff road comes in, for its last points on the map's plan. */
 export const ROAD = [[172, 112], [158, 93], [146, 90], [138, 90]];

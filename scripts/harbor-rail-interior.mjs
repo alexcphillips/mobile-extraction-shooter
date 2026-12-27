@@ -71,7 +71,7 @@ export function signalInterior() {
       return [
         prefab(p.id, r2(p.x), r2(p.z), { id, yaw: p.yaw, switch: { name: 'Inland gate', useTime: 3, rows: [{ opens: GATE_ID, openNoise: 'gate-release', openFor: OPEN_FOR }] } }, y),
         { id: `${id}-board`, ...drawn(r2(p.x) - 1.75, front - 0.02, r2(p.x) + 1.75, front, y + 0.12, y + 0.42, '#d8d3c2') },
-        ...paint(`INLAND GATE OPENS ${OPEN_FOR} S`, { at: [r2(p.x), y + 0.18, front - 0.02], out: [0, -1], cell: 0.034, color: '#26282a', off: 0, depth: 0.008, fine: true }).map((n, i) => ({ id: `${id}-word-${i + 1}`, ...n })),
+        ...paint('WEST PORTAL GATE', { at: [r2(p.x), y + 0.18, front - 0.02], out: [0, -1], cell: 0.034, color: '#26282a', off: 0, depth: 0.008, fine: true }).map((n, i) => ({ id: `${id}-word-${i + 1}`, ...n })),
       ];
     });
   });

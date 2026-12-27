@@ -39,7 +39,7 @@ function outside(house) {
   const sign = (dir, c, text, z, y, cell) => D.sign(D.faces.filter((f) => f.alongZ && f.s === (dir === '+x' ? 1 : -1) && f.yt > LOW).find((f) => Math.abs(f.c - c) < 0.2 && f.a < z && f.b > z), text, z, FLOOR + y, cell, { board: C.white, color: C.word, p: 0.16 });
   sign('-x', PAPER[0], 'TRANSIT SHED', mid(PAPER)[1], 5, 0.27); sign('+x', PAPER[2], 'TRANSIT SHED', mid(PAPER)[1], 5, 0.27);
   sign('-x', TIMBER[0], 'TIMBER', mid(TIMBER)[1], 5, 0.27); sign('+x', TIMBER[2], 'TIMBER', mid(TIMBER)[1], 5, 0.27);
-  D.sign(D.face('-x', FLOOR + 1, OFFICE[0]), 'TALLY', mid(OFFICE)[1], FLOOR + 2.4, 0.1, { board: C.word, color: C.white, p: 0.08 });
+  D.sign(D.face('-x', FLOOR + 1, OFFICE[0]), 'TALLY', mid(OFFICE)[1], FLOOR + 2.46, 0.1, { board: C.word, color: C.white, p: 0.16 });
   return D.out;
 }
 
@@ -72,7 +72,7 @@ const overhead = () => ided('transit-over', [TIMBER, PAPER].flatMap(([a, b, c, d
   ...[1, 2, 3].map((k) => a + ((c - a) * k) / 4).flatMap((x) => [drawn(x - 0.1, b + T, x + 0.1, d - T, TOP - 0.4, TOP - 0.28, C.steel), drawn(x - 0.06, b + T, x + 0.06, d - T, TOP - 0.1, TOP, C.steel), ...[1, 2, 3, 4, 5].map((q) => b + ((d - b) * q) / 6).map((z) => drawn(x - 0.04, z - 0.04, x + 0.04, z + 0.04, TOP - 0.28, TOP - 0.1, C.steel))]),
 ]));
 
-const KIT = { timber: ['timber-package-stack', 1, 2], 'paper reels': ['paper-reel-pair', 3, 2], desk: 'metal-desk', shelf: ['metal-shelving', 2] };
+const KIT = { timber: ['timber-package-stack', 1, 2], 'paper reels': ['paper-reel-pair', 3, 2], desk: 'metal-desk', shelf: ['metal-shelving', 2], 'tally counter': 'tally-counter', pigeonholes: 'mail-pigeonholes', chair: 'office-chair', scale: 'platform-scale' };
 
 /** A third pack on every stack of two: three high can't be climbed, and two can, for a look over everything. */
 const third = (nodes) => nodes.flatMap((n) => (n.prefab === 'timber-package-stack' ? [n, prefab('timber-package', n.pos[0], n.pos[2], { id: `${n.id}-top`, ...(n.yaw && { yaw: n.yaw }) }, r2(n.pos[1] + 2.09))] : [n]));
@@ -92,6 +92,6 @@ function ground() {
 export const TRANSIT_RECTS = PLAN.rooms.map(({ rect: [a, b, c, d] }) => [a - T, b - T, c + T, d + T]);
 export function transitShed() {
   const house = planHouse({ plan: PLAN, id: 'transit', ground: GROUND, floor: FLOOR, colors: C, high: HIGH, heights: { 'Tally office': OFFICE_H }, cartH: 4.2 });
-  return [...house.nodes, ...third(planFurniture({ plan: PLAN, id: 'transit', floor: FLOOR, kit: KIT })), ...outside(house), ...roofs(), ...overhead()];
+  return [...house.nodes, ...third(planFurniture({ plan: PLAN, id: 'transit', floor: FLOOR, kit: KIT, walls: { notices: 'notice-board' } })), ...outside(house), ...roofs(), ...overhead()];
 }
 export const timberGround = () => third(ground());

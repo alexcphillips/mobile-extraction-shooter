@@ -15,18 +15,20 @@ const ONE = {
 /** Plan names that are a row of one prefab along the rectangle: [prefab, its length]. */
 const ROW = {
   racks: ['server-rack', 0.72], ups: ['ups-cabinet', 1.25], lockers: ['locker-bank', 1.85], 'flight suits': ['ppe-shelf', 1.45], ammo: ['ammo-crate', 1.05], 'radio racks': ['radio-rack', 1.1], cabinets: ['metal-cabinet', 1.4],
-  'serving counter': ['dorm-serving-counter', 2], vending: ['vending-machine', 1.1], 'medical shelf': ['metal-shelving', 1.2], 'parts racks': ['metal-shelving', 1.3], 'tool chests': ['tool-chest', 0.8],
+ 'medical shelf': ['metal-shelving', 1.2], 'parts racks': ['metal-shelving', 1.3], 'tool chests': ['tool-chest', 0.8],
 };
 const WALL = { 'map board': 'case-board', 'status board': 'crew-roster-board' };
 
 function lay({ name, rect }, r) {
   const [x0, z0, x1, z1] = rect, room = r.rect, mid = [(x0 + x1) / 2, (z0 + z1) / 2];
+  const share = (n, k) => (x1 - x0 > z1 - z0 ? [x0 + ((x1 - x0) * k) / n, z0, x0 + ((x1 - x0) * (k + 1)) / n, z1] : [x0, z0 + ((z1 - z0) * k) / n, x1, z0 + ((z1 - z0) * (k + 1)) / n]);
   if (r.name === 'Bunk room' && name === 'lockers') return row('dorm-locker', rect, room, 5);
+  if (name === 'serving counter') return [0, 1, 2].map((k) => piece('dorm-serving-counter', share(3, k), room, { yaw: 0 })); // its shelf to the tables
+  if (name === 'vending') return [0, 1].map((k) => piece('vending-machine', share(2, k), room, { yaw: 180 })); // side by side on the back wall
   if (r.name === 'Mess' && name === 'table') return [piece('dorm-mess-table', rect, room)];
   if (WALL[name]) return [{ ...onWall(WALL[name], rect, room), wall: true }];
   if (ONE[name]) return [piece(ONE[name], rect, room, name === 'front desk' ? { yaw: 90 } : {})];
   if (ROW[name]) return row(ROW[name][0], rect, room, Math.max(1, Math.floor(Math.max(x1 - x0, z1 - z0) / ROW[name][1] + 0.05)));
-  const share = (n, k) => [x0, z0 + ((z1 - z0) * k) / n, x1, z0 + ((z1 - z0) * (k + 1)) / n];
   switch (name) {
     case 'chairs': // to the board and the lectern
       return [0, 1, 2].map((k) => piece('folding-chair', share(3, k), room, { yaw: 270 }));

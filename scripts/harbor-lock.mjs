@@ -10,7 +10,7 @@ import { BANKS, FLOOR as PLAN_FLOOR, HOUSE, ISLAND, PIECES, WALKS } from './harb
 import { onWall, piece, settle } from './harbor-dorms-interior.mjs';
 import { cornersOf, dresser } from './mapkit/cladding.mjs';
 import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
 /** The paving's top round the dock, the house's floor over it, the walls' top, the sea bed. */
@@ -45,9 +45,9 @@ function walks() {
     n.push(...ided(`${id}-leaf`, [[g0, m - 0.04], [m + 0.04, g1]].map(([a, b]) => box(a, z - 0.6, b, z + 0.6, BED, QUAY - 0.1, C.gate))));
     const ribs = Math.round((g1 - g0) / 2.4);
     n.push(...ided(`${id}-rib`, Array.from({ length: ribs }, (_, i) => g0 + ((i + 0.5) * (g1 - g0)) / ribs).flatMap((x) => [[z - 0.8, z - 0.6], [z + 0.6, z + 0.8]].map(([a, b]) => box(x - 0.12, a, x + 0.12, b, BED, QUAY - 0.1, C.rib)))));
-    const line = (q, k) => railing(`${id}-rail-${k}`, [r0 + 0.05, q], [r1 - 0.05, q], QUAY, C.rail);
-    n.push(...line(z + w / 2 - 0.05, 's'));
-    if (!side) { n.push(...line(z - w / 2 + 0.05, 'n')); continue; }
+    const line = (q, k) => railing(`${id}-rail-${k}`, [r0 + WELL_LIP, q], [r1 - WELL_LIP, q], QUAY, C.rail);
+    n.push(...line(z + w / 2 - WELL_LIP, 's'));
+    if (!side) { n.push(...line(z - w / 2 + WELL_LIP, 'n')); continue; }
     // the outer gates stand taller on the dock's side: a wall to walk behind
     n.push({ id: `${id}-side`, ...box(r0, z - w / 2 - 0.2, r1, z - w / 2, QUAY - 0.1, QUAY + side, C.gate) }, { id: `${id}-side-cap`, ...box(r0, z - w / 2 - 0.26, r1, z - w / 2 + 0.06, QUAY + side, QUAY + side + 0.08, C.rib) });
     n.push(...ided(`${id}-side-rib`, Array.from({ length: ribs }, (_, i) => r0 + ((i + 0.5) * (r1 - r0)) / ribs).flatMap((x) => [drawn(x - 0.09, z - w / 2, x + 0.09, z - w / 2 + 0.06, QUAY + 0.02, QUAY + side, C.rib), drawn(x - 0.09, z - w / 2 - 0.26, x + 0.09, z - w / 2 - 0.2, QUAY - 0.1, QUAY + side, C.rib)])));

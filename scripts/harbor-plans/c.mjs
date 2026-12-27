@@ -99,7 +99,7 @@ export default terrainPlan({
   roads: [
     { id: 'harbor-road', w: 9, pts: [[306, 0], [310, 58], [332, 112], [340, 172], [344, 226], [352, 252], [370, 258]] },
     { id: 'shelf-road', w: 8, pts: [[310, 58], [262, 64], [222, 84], [212, 128], [222, 170], [204, 232], [186, 290], [192, 344], [172, 374], [154, 424]] },
-    { id: 'bluff-road', w: 7, pts: [[215, 185], [205.9, 169.5], [172, 112], [158, 93], [150, 90], [146.5, 90]] },
+    { id: 'bluff-road', w: 7, pts: [[215.8, 186.4], [205.9, 169.5], [172, 112], [158, 93], [150, 90], [146.5, 90]] },
     { id: 'dock-loop', w: 8, r: 6, pts: [[346, 430], [346, 258], [434, 258], [434, 430]] },
     { id: 'west-quay', w: 8, pts: [[182, 359], [200, 368], [346, 368]] },
     { id: 'north-east', w: 7, pts: [[332, 112], [380, 96], [440, 120], [500, 130]] },
@@ -109,7 +109,7 @@ export default terrainPlan({
     // the Dorms' drive, from the shelf road to their lot (scripts/harbor-dorms-grounds-plan.mjs)
     { id: 'dorms-drive', w: 6, pts: [[163.7, 397], [128, 397]] },
     // the rail end's lane, from the basin road to the trucks' yard (scripts/harbor-railend-plan.mjs)
-    { id: 'rail-end-lane', w: 7, pts: [[377.5, 258], [377.5, 236]] },
+    { id: 'rail-end-lane', w: 7, pts: [[377.5, 258], [377.5, 235.2]] },
     { id: 'cross-road', w: 7, pts: [[222, 170], [270, 200], [320, 232], [346, 270]] },
   ],
   bridges: [{ id: 'jammed-bridge', a: [346, 384], b: [434, 384], w: 12, jam: true }],
@@ -121,9 +121,9 @@ export default terrainPlan({
     { n: 'M2', name: 'Substation', kind: 'major', rect: [292, 28, 396, 92], level: 8, ground: 'Level shelf the harbor road crosses, the north woods behind', paved: false, landmark: { what: 'Pylon', x: 296, z: 46, h: 26, built: true } },
     { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', paved: false, landmark: { what: 'Coaling tower over the line', x: 500, z: 150, h: 22, built: true } },
     { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', paved: false, landmark: { what: 'Berth crane', x: 563, z: 344, h: 31, built: true } },
-    { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast' },
+    { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast', pads: [{ rect: [258, 373.2, 341, 440] }] },
     { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', paved: false, landmark: { what: 'Water tower', x: 132.5, z: 376.5, h: 22, built: true } },
-    { n: 'M7', name: 'Container depot', kind: 'major', rect: [132, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop' },
+    { n: 'M7', name: 'Container depot', kind: 'major', rect: [132, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop', pads: [{ rect: [132, 200, 213, 274], side: 'w' }, { rect: [192, 204.3, 254.75, 270.75], side: 'e' }] },
     { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay', paved: false },
     { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [20, 284, 53, 318], ground: 'On the bank over the gully\'s cove, where the sea cable comes ashore: a yard at the top, a terrace at the bottom', paved: false, landmark: { what: 'Cable beacon', x: 42.4, z: 318.4, h: 8, built: true } },
     { n: 'm3', name: 'Lock keeper', kind: 'minor', rect: [384, 414, 398, 444], ground: 'On an island pier in the dock\'s entrance, between its two pairs of gates', paved: false, landmark: { what: 'Accumulator tower', x: 391, z: 438, h: 18, built: true } },

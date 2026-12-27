@@ -61,7 +61,7 @@ export const FLOORS = [
     name: `Ground floor (the hall ${DOCK} m over the yard)`,
     doors: [
       D(150, 213.5, 1.2, 'z', 'outside'), // the staff door, up its steps, by the stair
-      D(152.5, 211, 4.4, 'x', 'open'), // the stairwell's foot
+      D(152.5, 211, 4.8, 'x', 'open'), // the stairwell's foot, wall to wall
       D(152.5, 216, 4, 'x', 'open'), // into the hall
       D(155, 213.5, 1.2, 'z'), // drivers' waiting, off the staff entrance
       D(158.7, 216, 1.2, 'x'), // and into the hall
@@ -120,7 +120,7 @@ export const FLOORS = [
   {
     name: `Upper floor (+${FLOOR} m over the hall)`,
     doors: [
-      D(152.5, 211, 4.4, 'x', 'open'), // the stairwell's head
+      D(152.5, 211, 4.8, 'x', 'open'), // the stairwell's head
       D(157.4, 213.5, 1.2, 'x'), D(173.4, 213.5, 1.2, 'x'), // both offices, off the gallery
       D(165.5, 209, 1.2, 'z'), // and through from one to the other
     ],

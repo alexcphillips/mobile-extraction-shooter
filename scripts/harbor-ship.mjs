@@ -12,7 +12,7 @@
 // harbor-berth.mjs; the outsides harbor-ship-exterior.mjs. Not yet: loot.
 import { AFT_LANDING, AFT_STAIR, BOW, COMPANION, FLOORS, GANGWAY, HOUSE, LEVELS, PATROL, RAMP, SHIP, WELL } from './harbor-ship-plan.mjs';
 import { along, box, drawn, r2, r3 } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
 export const PAVE = 0.12;
@@ -48,11 +48,11 @@ const hull = (y0, y1, color) => ({ type: 'hull', pos: [MID, y0, FORE], points: [
 function bow() {
   /** Half the bow's width at z, on deck. */
   const half = (z) => { for (let k = 1; k < 5; k++) { const [[x0, z0], [x1, z1]] = [CURVE[k - 1], CURVE[k]]; if (z <= z0 && z >= z1) return MID - (x0 + ((x1 - x0) * (z0 - z)) / (z0 - z1)); } return 0; };
-  const bands = [308.6, 309.2, 309.8, 310.5, 311.2, 312, 313, 314, 315, 316.4, FORE];
+  const bands = Array.from({ length: Math.ceil((FORE - 308.4) / 0.4) + 1 }, (_, k) => r3(Math.min(FORE, 308.4 + k * 0.4)));
   return [
     { id: 'ship-bow-red', ...hull(BED, WATER, LOOK.red) }, { id: 'ship-bow', ...hull(WATER, r2(TOP - 0.06), LOOK.hull) }, { id: 'ship-bow-deck', ...hull(r2(TOP - 0.06), TOP, LOOK.deck) },
-    // what stops you and a shot: bands under the drawn deck, each as wide as its wide end
-    ...ided('ship-bow-solid', bands.slice(1).map((z, k) => { const h = half(z); return box(MID - h, bands[k], MID + h, z, BED, r2(TOP - 0.005), LOOK.hull, { invisible: true, stopsShots: true }); })),
+    // what stops you and a shot: bands under the drawn deck, each as wide as its narrow end: wider, its corners were a ledge outside the bulwark
+    ...ided('ship-bow-solid', bands.slice(1).map((z, k) => { const h = Math.max(0.3, half(bands[k])); return box(MID - h, bands[k], MID + h, z, BED, r2(TOP - 0.005), LOOK.hull, { invisible: true, stopsShots: true }); })),
     ...ided('ship-bulwark', CURVE.slice(1).map((p, k) => { const q = CURVE[k], y = TOP + 1.1; return along([q[0], y - 0.55, q[1]], [p[0], y - 0.55, p[1]], 0.16, 1.1, LOOK.hull, { collide: true }); })),
   ];
 }
@@ -64,6 +64,8 @@ function flight(id, [x0, z0, x1, z1], y, rise, up, color, thickness) {
   return { type: 'stairs', id, color, pos: [r3((x0 + x1) / 2), y, r3((z0 + z1) / 2)], ...(UP[up] && { yaw: UP[up] }), size: ew ? [r3(z1 - z0), r2(rise), r3(x1 - x0)] : [r3(x1 - x0), r2(rise), r3(z1 - z0)], ...(thickness && { thickness }) };
 }
 
+/** Where the first bay's containers start behind the companion. */
+const LOCKER = [588];
 const PIT = [W + T, HN + T, WELL[2] - T, WELL[3]];
 /** The U stair, twice over: up its east lane to the north landing, back down its west lane to the hall. */
 function uStair() {
@@ -76,11 +78,11 @@ function uStair() {
     ];
   };
   return [
-    ...storey(1, V, TOP), ...storey(2, TOP, COMMAND), { id: 'ship-stair-under', ...box(a, land, mid - T, d, V, r2(V + (TOP - V) / 2), LOOK.inside) },
+    ...storey(1, V, TOP), ...storey(2, TOP, COMMAND), { id: 'ship-stair-under', ...box(a, land, mid - T, d, V, r2(V + (TOP - V) / 2), LOOK.hold) },
     { id: 'ship-stair-divider', ...box(mid - T, land, mid + T, d, V, COMMAND + 1.05, LOOK.inside) },
     // open to the lobby at the foot; at the head, the drop back down the up lane
-    ...railing('ship-stair-rail-up', [c + 0.05, d - 0.05], [c + 0.05, land + 0.05], V, LOOK.steel, r2(V + (TOP - V) / 2)), ...railing('ship-stair-rail-landing', [c + 0.05, land - 0.05], [c + 0.05, b + 0.05], r2(V + (TOP - V) / 2), LOOK.steel),
-    ...railing('ship-stair-rail-head', [mid + T + 0.05, d + 0.06], [c - 0.05, d + 0.06], COMMAND, LOOK.steel),
+    ...railing('ship-stair-rail-up', [c + WELL_LIP, d - WELL_LIP], [c + WELL_LIP, land + WELL_LIP], V, LOOK.steel, r2(V + (TOP - V) / 2)), ...railing('ship-stair-rail-landing', [c + WELL_LIP, land - WELL_LIP], [c + WELL_LIP, b + WELL_LIP], r2(V + (TOP - V) / 2), LOOK.steel),
+    ...railing('ship-stair-rail-head', [mid + T + WELL_LIP, d + WELL_LIP], [c - WELL_LIP, d + WELL_LIP], COMMAND, LOOK.steel),
   ];
 }
 
@@ -122,20 +124,24 @@ function companion() {
   const [x0, z0, x1, z1] = COMPANION, w = 0.12, high = TOP + 2.3, rise = TOP - V, stop = 0.68;
   return [
     flight('ship-companion', COMPANION, V, rise, 'e', LOOK.stair), { id: 'ship-companion-side', ...box(x0, FORE + 0.2, x1, z0, V, TOP - SLAB, LOOK.hold) },
-    ...railing('ship-companion-rail', [x0 + 0.1, z1 + 0.05], [x0 + (x1 - x0) * stop, z1 + 0.05], V, LOOK.steel, r2(V + rise * stop)),
+    ...railing('ship-companion-rail', [x0 + 0.1, z1 + WELL_LIP], [x0 + (x1 - x0) * stop, z1 + WELL_LIP], V, LOOK.steel, r2(V + rise * stop)),
+    // the slot between it and the containers behind, plated shut: a locker for the lashing gear
+    { id: 'ship-companion-locker', ...box(LOCKER[0], z1 + w, x1, 320.52, TOP, r2(TOP + 2.2), LOOK.house) },
     ...ided('ship-companion-house', [box(x0 - w, z0 - w, x1, z0, TOP, high, LOOK.house), box(x0 - w, z1, x1, z1 + w, TOP, high, LOOK.house), box(x0 - w, z0, x0, z1, TOP, high, LOOK.house), box(x0 - 0.3, z0 - 0.3, x1 + 0.35, z1 + 0.3, high, high + 0.1, LOOK.roof)]),
   ];
 }
 
 function outside() {
-  const rail = (id, a, b, y, y1) => railing(`ship-rail-${id}`, a, b, y, LOOK.white, y1), n = W, e = E;
+  const rail = (id, a, b, y, y1) => railing(`ship-rail-${id}`, a, b, y, LOOK.white, y1), n = r3(W - T + WELL_LIP), e = r3(E + T - WELL_LIP), st = r3(STERN + T - WELL_LIP);
   const [[gx0, gz0, gx1, gz1], [lx0, lz0, lx1, lz1]] = GANGWAY, [ax0, az0, ax1, az1] = AFT_STAIR, [bx0, , bx1, bz1] = AFT_LANDING, bz0 = HS + T;
   const [rx0, rz0, , rz1] = RAMP, lip = W - T;
   const post = (x, z, y0, y1) => box(x - 0.07, z - 0.07, x + 0.07, z + 0.07, y0, y1, LOOK.steel);
   return [
     // the deck's rails, open so nobody holds the quay from behind them
     ...rail('w-fore', [n, BOW + 0.1], [n, lz0], TOP), ...rail('w-aft', [n, lz1], [n, HN - 0.2], TOP), ...rail('e', [e, BOW + 0.1], [e, HN - 0.2], TOP),
-    ...rail('stern-w', [n, HS + 0.2], [n, STERN], TOP), ...rail('stern', [n + 0.1, STERN], [e - 0.1, STERN], TOP), ...rail('stern-e', [e, HS + 0.2], [e, STERN], TOP),
+    ...rail('stern-w', [n, HS + 0.2], [n, st], TOP), ...rail('stern', [n + 0.1, st], [e - 0.1, st], TOP), ...rail('stern-e', [e, HS + 0.2], [e, st], TOP),
+    // the house stands to the ship's side: nobody climbs out of its windows onto the plating's edge (a shot passes)
+    ...ided('ship-house-side', [[W - T - 0.04, W - T + 0.02], [E + T - 0.02, E + T + 0.04]].map(([a, b]) => box(a, HN - T, b, HS + T, TOP - 0.5, ROOF, LOOK.house, { invisible: true }))),
     // the ramp, down on the quay, its hinge and chains
     { id: 'ship-ramp', ...along([rx0, PAVE + 0.08, (rz0 + rz1) / 2], [lip, V - 0.06, (rz0 + rz1) / 2], r2(rz1 - rz0 - 0.1), 0.12, LOOK.steel, { collide: true }) },
     ...ided('ship-ramp-chain', [rz0 + 0.12, rz1 - 0.12].map((z) => along([rx0 + 1.4, PAVE + 0.1, z], [lip, 4.75, z], 0.07, 0.07, LOOK.white))),
@@ -144,13 +150,13 @@ function outside() {
     // the gangway: up along the ship, then across
     flight('ship-gangway', [gx0, gz0, gx1, gz1], PAVE, r2(TOP - PAVE), 'n', LOOK.steel, 0.25), { id: 'ship-gangway-landing', ...box(lx0, lz0, lip, lz1, TOP - 0.15, TOP, LOOK.steel) },
     ...ided('ship-gangway-post', [[lx0 + 0.1, lz0 + 0.1], [gx1 - 0.1, lz0 + 0.1], [lx0 + 0.1, lz1 - 0.1], [gx1 - 0.1, lz1 - 0.1]].map(([x, z]) => post(x, z, PAVE, TOP - 0.15))),
-    ...rail('gang-w', [gx0 + 0.05, gz1 - 0.1], [gx0 + 0.05, gz0 + 0.1], PAVE, TOP), ...rail('gang-e', [gx1 - 0.05, gz1 - 0.1], [gx1 - 0.05, gz0 + 0.1], PAVE, TOP),
-    ...rail('gang-top-n', [lx0 + 0.05, lz0 + 0.05], [lip - 0.05, lz0 + 0.05], TOP), ...rail('gang-top-w', [lx0 + 0.05, lz0 + 0.15], [lx0 + 0.05, lz1 - 0.05], TOP), ...rail('gang-top-s', [gx1 + 0.05, lz1 - 0.05], [lip - 0.05, lz1 - 0.05], TOP),
+    ...rail('gang-w', [gx0 + WELL_LIP, gz1 - 0.1], [gx0 + WELL_LIP, gz0 + 0.1], PAVE, TOP), ...rail('gang-e', [gx1 - WELL_LIP, gz1 - 0.1], [gx1 - WELL_LIP, gz0 + 0.1], PAVE, TOP),
+    ...rail('gang-top-n', [lx0 + WELL_LIP, lz0 + WELL_LIP], [lip - WELL_LIP, lz0 + WELL_LIP], TOP), ...rail('gang-top-w', [lx0 + WELL_LIP, lz0 + 0.15], [lx0 + WELL_LIP, lz1 - WELL_LIP], TOP), ...rail('gang-top-s', [gx1 + WELL_LIP, lz1 - WELL_LIP], [lip - WELL_LIP, lz1 - WELL_LIP], TOP),
     // the steel stair behind the house, to the command floor's back door
     flight('ship-aft-stair', [ax0, az0, ax1, az1], TOP, COMMAND - TOP, 'w', LOOK.steel, 0.25), { id: 'ship-aft-landing', ...box(bx0, bz0, bx1, bz1, COMMAND - 0.15, COMMAND, LOOK.steel) },
     ...ided('ship-aft-post', [[bx0 + 0.1, bz1 - 0.1], [bx1 - 0.1, bz1 - 0.1]].map(([x, z]) => post(x, z, TOP, COMMAND - 0.15))),
-    ...rail('aft-w', [bx0 + 0.05, bz0 + 0.05], [bx0 + 0.05, bz1 - 0.05], COMMAND), ...rail('aft-s', [bx0 + 0.15, bz1 - 0.05], [bx1, bz1 - 0.05], COMMAND), ...rail('aft-e', [bx1 - 0.05, bz0 + 0.05], [bx1 - 0.05, az0 - 0.05], COMMAND),
-    ...rail('aft-down-n', [ax1 - 0.1, az0 + 0.05], [ax0 + 0.1, az0 + 0.05], TOP, COMMAND), ...rail('aft-down-s', [ax1 - 0.1, az1 - 0.05], [ax0 + 0.1, az1 - 0.05], TOP, COMMAND),
+    ...rail('aft-w', [bx0 + WELL_LIP, bz0 + WELL_LIP], [bx0 + WELL_LIP, bz1 - WELL_LIP], COMMAND), ...rail('aft-s', [bx0 + 0.15, bz1 - WELL_LIP], [bx1, bz1 - WELL_LIP], COMMAND), ...rail('aft-e', [bx1 - WELL_LIP, bz0 + WELL_LIP], [bx1 - WELL_LIP, az0 - WELL_LIP], COMMAND),
+    ...rail('aft-down-n', [ax1 - 0.1, az0 + WELL_LIP], [ax0 + 0.1, az0 + WELL_LIP], TOP, COMMAND), ...rail('aft-down-s', [ax1 - 0.1, az1 - WELL_LIP], [ax0 + 0.1, az1 - WELL_LIP], TOP, COMMAND),
     { id: 'ship-boot-line', ...drawn(W - T - 0.02, FORE, W - T, STERN, WATER - 0.12, WATER + 0.02, LOOK.white) },
   ];
 }

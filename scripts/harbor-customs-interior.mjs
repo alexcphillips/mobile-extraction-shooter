@@ -61,6 +61,7 @@ function lay({ name, rect }, r) {
   const [x0, z0, x1, z1] = rect;
   const [cx, cz] = mid(rect);
   if (EMPTY(name, r) || ELSEWHERE.has(name)) return [];
+  if (name === 'filing' && r.name === 'Case officer') return [piece('filing-cabinet', rect, room, { yaw: 180 })];
   if (ONE[name]) return [piece(ONE[name], rect, room)];
   if (ROW[name]) return row(ROW[name][0], rect, room, Math.max(1, Math.floor(long(rect) / ROW[name][1] + 0.05)));
   if (WALL[name]) return [{ ...onWall(WALL[name], rect, room), wall: true }];

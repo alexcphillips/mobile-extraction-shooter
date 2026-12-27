@@ -36,6 +36,22 @@
       ]
     },
     {
+      "type": "box",
+      "pos": [0.177, -0.4, -1.275],
+      "size": [4.773, 1.8, 2.25],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0.177, -0.4, -1.125],
+      "size": [2.917, 1.8, 2.55],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
       "type": "hull",
       "pos": [0, 0, 0],
       "color": "stone",
@@ -59,6 +75,22 @@
         [-2.392, 2.981, -3.754],
         [2.392, 2.981, -3.754]
       ]
+    },
+    {
+      "type": "box",
+      "pos": [0.123, 1.381, -2.039],
+      "size": [5.24, 1.44, 2.25],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0.123, 1.381, -1.889],
+      "size": [3.202, 1.44, 2.55],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
     },
     {
       "type": "hull",
@@ -86,6 +118,22 @@
       ]
     },
     {
+      "type": "box",
+      "pos": [0.072, 2.757, -2.683],
+      "size": [4.601, 2.16, 2.25],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0.072, 2.757, -2.533],
+      "size": [2.812, 2.16, 2.55],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
       "type": "hull",
       "pos": [0, 0, 0],
       "color": "stone-light",
@@ -109,6 +157,22 @@
         [-2.236, 8.15, -6.088],
         [2.236, 8.15, -6.088]
       ]
+    },
+    {
+      "type": "box",
+      "pos": [-0.108, 4.955, -3.675],
+      "size": [4.497, 2.876, 2.25],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.108, 4.955, -3.525],
+      "size": [2.748, 2.876, 2.55],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
     }
   ]
 }

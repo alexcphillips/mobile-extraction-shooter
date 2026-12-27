@@ -58,7 +58,7 @@ export const STEPS = [21, 308, 23.4, 314];
 export const JETTY = [31, 318, 34, 336], GATE = 321, EXTRACT = [31, 328, 34, 336];
 /** The landing shelter over the way out: boarded to the west bank and the sea, and to the east behind the boat, open where
  * you come in and where the boat lies. Without it both banks see whoever waits here, start to finish. */
-export const SHELTER = { west: [31, 330, 31.12, 336], south: [31.12, 335.88, 34, 336], east: [33.88, 332.4, 34, 335.88] };
+export const SHELTER = { west: [30.96, 330, 31.12, 336.04], south: [31.12, 335.88, 34.04, 336.04], east: [33.88, 332.4, 34.04, 335.88] };
 /** The track from the shelf road, over the gully by a culvert: the west woods' one road. */
 export const TRACK = PLAN.trails.find((t) => t.id === 'cable-track').pts;
 export const PIECES = [

@@ -569,7 +569,7 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
   const widths = (map.roads ?? []).map((r) => r.width);
   const lifts = roadLifts(roadLines, widths);
   // Ends that meet another road's end are cut along their shared seam (roadEnds).
-  const ends = roadEnds(roadLines, widths);
+  const ends = roadEnds(roadLines, widths, lifts);
   const roads: CompiledRoad[] = (map.roads ?? []).map((r, k) => ({
     id: r.id,
     color: hex(r.color ?? ROAD.color),

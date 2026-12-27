@@ -11,17 +11,30 @@
     "stripe": "#26405f"
   },
   "nodes": [
-    { "type": "box", "pos": [0, 0, 0.3], "size": [0.6, 0.3, 1.4], "color": "block" },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.3],
+      "size": [0.6, 0.3, 1.4],
+      "color": "block"
+    },
     {
       "type": "prefab",
       "prefab": "yacht-hull",
       "pos": [0, 0.3, 0],
-      "colors": { "topsides": "topsides", "stripe": "stripe" }
+      "colors": {
+        "topsides": "topsides",
+        "stripe": "stripe"
+      }
     },
-    { "type": "box", "pos": [-1.1406, 0, -3.0], "size": [0.08, 1.75, 0.08], "color": "stand" },
     {
       "type": "box",
-      "pos": [-1.0806, 1.75, -3.0],
+      "pos": [-1.1406, 0, -3],
+      "size": [0.08, 1.75, 0.08],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [-1.0806, 1.75, -3],
       "size": [0.2, 0.04, 0.3],
       "color": "stand",
       "collide": false
@@ -42,15 +55,20 @@
     },
     {
       "type": "box",
-      "pos": [-1.4906, 0, -3.0],
+      "pos": [-1.4906, 0, -3],
       "size": [0.6, 0.04, 0.06],
       "color": "foot",
       "collide": false
     },
-    { "type": "box", "pos": [1.1406, 0, -3.0], "size": [0.08, 1.75, 0.08], "color": "stand" },
     {
       "type": "box",
-      "pos": [1.0806, 1.75, -3.0],
+      "pos": [1.1406, 0, -3],
+      "size": [0.08, 1.75, 0.08],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [1.0806, 1.75, -3],
       "size": [0.2, 0.04, 0.3],
       "color": "stand",
       "collide": false
@@ -71,15 +89,20 @@
     },
     {
       "type": "box",
-      "pos": [1.4906, 0, -3.0],
+      "pos": [1.4906, 0, -3],
       "size": [0.6, 0.04, 0.06],
       "color": "foot",
       "collide": false
     },
-    { "type": "box", "pos": [-1.1406, 0, 0.0], "size": [0.08, 1.75, 0.08], "color": "stand" },
     {
       "type": "box",
-      "pos": [-1.0806, 1.75, 0.0],
+      "pos": [-1.1406, 0, 0],
+      "size": [0.08, 1.75, 0.08],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [-1.0806, 1.75, 0],
       "size": [0.2, 0.04, 0.3],
       "color": "stand",
       "collide": false
@@ -100,15 +123,20 @@
     },
     {
       "type": "box",
-      "pos": [-1.4906, 0, 0.0],
+      "pos": [-1.4906, 0, 0],
       "size": [0.6, 0.04, 0.06],
       "color": "foot",
       "collide": false
     },
-    { "type": "box", "pos": [1.1406, 0, 0.0], "size": [0.08, 1.75, 0.08], "color": "stand" },
     {
       "type": "box",
-      "pos": [1.0806, 1.75, 0.0],
+      "pos": [1.1406, 0, 0],
+      "size": [0.08, 1.75, 0.08],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [1.0806, 1.75, 0],
       "size": [0.2, 0.04, 0.3],
       "color": "stand",
       "collide": false
@@ -129,12 +157,17 @@
     },
     {
       "type": "box",
-      "pos": [1.4906, 0, 0.0],
+      "pos": [1.4906, 0, 0],
       "size": [0.6, 0.04, 0.06],
       "color": "foot",
       "collide": false
     },
-    { "type": "box", "pos": [-1.1406, 0, 2.6], "size": [0.08, 1.75, 0.08], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [-1.1406, 0, 2.6],
+      "size": [0.08, 1.75, 0.08],
+      "color": "stand"
+    },
     {
       "type": "box",
       "pos": [-1.0806, 1.75, 2.6],
@@ -163,7 +196,12 @@
       "color": "foot",
       "collide": false
     },
-    { "type": "box", "pos": [1.1406, 0, 2.6], "size": [0.08, 1.75, 0.08], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [1.1406, 0, 2.6],
+      "size": [0.08, 1.75, 0.08],
+      "color": "stand"
+    },
     {
       "type": "box",
       "pos": [1.0806, 1.75, 2.6],
@@ -191,6 +229,30 @@
       "size": [0.6, 0.04, 0.06],
       "color": "foot",
       "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.3, -0.5],
+      "size": [1.6, 0.35, 7.8],
+      "color": "stand",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.65, -0.6],
+      "size": [3, 0.53, 8.6],
+      "color": "stand",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, 4.4],
+      "size": [1.6, 1.5, 1.4],
+      "color": "stand",
+      "invisible": true,
+      "stopsShots": true
     }
   ]
 }

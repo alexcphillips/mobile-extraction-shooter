@@ -130,7 +130,7 @@ function uStair() {
       // beside the foot, under the way out above: walled off, no dead corner
       { id: 'rail-stair-u-beside', ...box(a, d, mid + T, Z0 - T, 0, r2(FLOOR - SLAB), LOOK.inside) },
       // over the way up, at the upper floor's edge
-      ...railing('rail-stair-u-rail', [mid + T + 0.06, d + 0.05], [c - 0.04, d + 0.05], FLOOR, LOOK.steel),
+      ...railing('rail-stair-u-rail', [mid + T + WELL_LIP, d + WELL_LIP], [c - 0.04, d + WELL_LIP], FLOOR, LOOK.steel),
     ],
   };
 }
@@ -144,10 +144,10 @@ function gallery() {
   return [
     ...ided('rail-gallery', union([[M0, n, M1, g], [w0, g, w1, s], [w1, z, turn, s]], [], r2(FLOOR - SLAB), FLOOR, LOOK.deck)),
     { type: 'stairs', id: 'rail-stair-south', color: LOOK.deck, pos: [r3((turn + foot) / 2), 0, r3((z + s) / 2)], yaw: 270, size: [r3(s - z), FLOOR, foot - turn], thickness: 0.25 },
-    ...rail('west', [M0 + 0.05, n + 0.05], [M0 + 0.05, g - 0.05]), ...rail('south-w', [M0 + 0.15, g - 0.05], [w0 + 0.05, g - 0.05]),
-    ...rail('south-e', [w1 - 0.05, g - 0.05], [M1 - 0.05, g - 0.05]), ...rail('east', [M1 - 0.05, g - 0.15], [M1 - 0.05, n + 0.05]),
-    ...rail('bridge-w', [w0 + 0.05, g + 0.05], [w0 + 0.05, s - 0.05]), ...rail('bridge-e', [w1 - 0.05, g + 0.05], [w1 - 0.05, z - 0.02]),
-    ...rail('head', [w1 + 0.05, z + 0.05], [turn, z + 0.05]), ...rail('stair', [turn + 0.1, z + 0.05], [foot - 0.1, z + 0.05], FLOOR - 0.06, 0.06),
+    ...rail('west', [M0 + WELL_LIP, n + WELL_LIP], [M0 + WELL_LIP, g - WELL_LIP]), ...rail('south-w', [M0 + 0.15, g - WELL_LIP], [w0 + WELL_LIP, g - WELL_LIP]),
+    ...rail('south-e', [w1 - WELL_LIP, g - WELL_LIP], [M1 - WELL_LIP, g - WELL_LIP]), ...rail('east', [M1 - WELL_LIP, g - 0.15], [M1 - WELL_LIP, n + WELL_LIP]),
+    ...rail('bridge-w', [w0 + WELL_LIP, g + WELL_LIP], [w0 + WELL_LIP, s - WELL_LIP]), ...rail('bridge-e', [w1 - WELL_LIP, g + WELL_LIP], [w1 - WELL_LIP, z - 0.02]),
+    ...rail('head', [w1 + WELL_LIP, z + WELL_LIP], [turn, z + WELL_LIP]), ...rail('stair', [turn + 0.1, z + WELL_LIP], [foot - 0.1, z + WELL_LIP], FLOOR - 0.06, 0.06),
     // posts under it, clear of the ways and between the roads
     ...ided('rail-gallery-post', [[M0 + 0.1, g - 0.1], [541.6, g - 0.1], [547.4, g - 0.1], [M1 - 0.1, g - 0.1], [w0 + 0.1, 146.5], [w1 - 0.1, 146.5], [w0 + 0.1, 154.75]].map(([x, q]) => post(x, q))),
   ];

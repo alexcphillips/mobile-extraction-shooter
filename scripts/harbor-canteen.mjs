@@ -70,5 +70,5 @@ function yard() {
 export const CANTEEN_RECTS = PLAN.rooms.map(({ rect: [a, b, c, d] }) => [a - T, b - T, c + T, d + T]);
 export function dockersCanteen() {
   const house = planHouse({ plan: PLAN, id: 'canteen', ground: GROUND, floor: FLOOR, colors: C, high: HIGH, heights: { 'Dining room': TALL } });
-  return [...house.nodes, ...planFurniture({ plan: PLAN, id: 'canteen', floor: FLOOR, kit: KIT, walls: { menu: 'menu-board' } }), ...outside(house), ...roofs(), ...yard()];
+  return [...house.nodes, ...planFurniture({ plan: PLAN, id: 'canteen', floor: FLOOR, kit: KIT, walls: { menu: 'menu-board' }, ups: { menu: 1.35 } }), ...outside(house), ...roofs(), ...yard()];
 }

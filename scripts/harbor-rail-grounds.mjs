@@ -95,17 +95,22 @@ function bays([name, [x0, z0, x1, z1], count, open]) {
     const pts = [[a, b, 0], [c, b, 0], [a, d, 0], [c, d, 0], ...crest.map(([x, z], k) => [x, z, k === 2 ? 1.5 : 1.7])];
     return { type: 'hull', pos: [r3(cx), 0, r3(cz)], points: pts.map(([x, z, y]) => [r3(x - cx), y, r3(z - cz)]), color };
   };
+  // a heap is a hull, drawn only: solid from a third of the way up it, so nobody lies down inside (a shot stops in its thick)
+  const solid = (a, b, c, d) => (open === 'w' ? [[a + 0.8, b, c, d, 1.75, 0], [a + 1.3, b, c, d, 1.2, 1]] : [[a, b + 0.8, c, d, 1.75, 0], [a, b + 1.3, c, d, 1.2, 1]]).flatMap(([p, q, r, s, y, shots]) => (shots ? around(q, s) : [[q, s]]).map(([z0, z1]) => box(p, z0, r, z1, 0, y, color, { invisible: true, ...(shots && { stopsShots: true }) })));
+  // what stands in the coal: the conveyor's foot and its trestle
+  const around = (q, s) => (open === 'w' ? [[135.05, 135.85], [140.35, 140.65]] : []).reduce((left, [u, v]) => left.flatMap(([a, b]) => (v <= a || u >= b ? [[a, b]] : [[a, u], [v, b]].filter(([m, k]) => k - m > 0.05))), [[q, s]]);
   const n = [];
   if (open === 'w') {
     n.push(box(x1 - t, z0, x1, z1, 0, H, C.wall));
     const p = (z1 - z0 - t) / count;
     for (let i = 0; i <= count; i++) n.push(box(x0, z0 + i * p, x1 - t, z0 + i * p + t, 0, H, C.wall));
-    for (let i = 0; i < count; i++) n.push(heap(x0 + 0.9, z0 + i * p + t, x1 - t, z0 + (i + 1) * p));
+    for (let i = 0; i < count; i++) n.push(...[heap, solid].flatMap((f) => f(x0 + 0.9, z0 + i * p + t, x1 - t, z0 + (i + 1) * p)));
+    n.push(box(x0, z1, x0 + 0.8, z1 + 0.5, 0, H, C.wall)); // on to the tower's leg: no slit to watch the crossing through
   } else {
     n.push(box(x0, z1 - t, x1, z1, 0, H, C.wall));
     const p = (x1 - x0 - t) / count;
     for (let i = 0; i <= count; i++) n.push(box(x0 + i * p, i ? z0 : 159.3, x0 + i * p + t, z1 - t, 0, H, C.wall)); // the first runs on to the wagons
-    for (let i = 0; i < count; i++) n.push(heap(x0 + i * p + t, z0 + 0.9, x0 + (i + 1) * p, z1 - t));
+    for (let i = 0; i < count; i++) n.push(...[heap, solid].flatMap((f) => f(x0 + i * p + t, z0 + 0.9, x0 + (i + 1) * p, z1 - t)));
   }
   return ided(id, n);
 }

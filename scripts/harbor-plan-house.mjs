@@ -63,8 +63,10 @@ export function planHouse({ plan, id, ground, floor, colors: C, heights = {}, hi
 const lanes = ([a, b, c, d], m) => Array.from({ length: m }, (_, i) => (c - a >= d - b ? [a, b + ((d - b) * i) / m, c, b + ((d - b) * (i + 1)) / m] : [a + ((c - a) * i) / m, b, a + ((c - a) * (i + 1)) / m, d]));
 
 /** Its furniture as prefabs: `kit` names the prefab of each thing in the plan ([prefab, n] for n of them along it, [prefab, n, m] for m rows of n), `walls` those that hang on a wall. */
-export const planFurniture = ({ plan, id, floor, kit, walls = {}, yaws = {} }) => plan.rooms.flatMap((r, i) => {
-  const laid = r.things.flatMap((t) => (walls[t.name] ? { ...onWall(walls[t.name], t.rect, r.rect), wall: true } : Array.isArray(kit[t.name]) ? lanes(t.rect, kit[t.name][2] ?? 1).flatMap((q) => row(kit[t.name][0], q, r.rect, kit[t.name][1])) : piece(kit[t.name], t.rect, r.rect, yaws[t.name] == null ? {} : { yaw: yaws[t.name] })));
+export const planFurniture = ({ plan, id, floor, kit, walls = {}, yaws = {}, ups = {} }) => plan.rooms.flatMap((r, i) => {
+  // a chair faces the nearest desk or table: its back to the nearest wall sat it the wrong way round
+  const seat = (t) => { if (kit[t.name] !== 'office-chair') return null; const at = (q) => [(q.rect[0] + q.rect[2]) / 2, (q.rect[1] + q.rect[3]) / 2], [x, z] = at(t), far = (q) => Math.hypot(at(q)[0] - x, at(q)[1] - z); const near = r.things.filter((q) => /desk|table|counter/.test(q.name)).sort((p, q) => far(p) - far(q))[0]; return near && { face: at(near) }; };
+  const laid = r.things.flatMap((t) => (walls[t.name] ? { ...onWall(walls[t.name], t.rect, r.rect), wall: true, up: ups[t.name] ?? 0 } : Array.isArray(kit[t.name]) ? lanes(t.rect, kit[t.name][2] ?? 1).flatMap((q) => row(kit[t.name][0], q, r.rect, kit[t.name][1])) : piece(kit[t.name], t.rect, r.rect, seat(t) ?? (yaws[t.name] == null ? {} : { yaw: yaws[t.name] }))));
   settle(laid, r.rect);
-  return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `${id}-room-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, floor));
+  return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `${id}-room-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, r2(floor + (p.up ?? 0))));
 });

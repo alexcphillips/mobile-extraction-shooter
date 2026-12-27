@@ -9,8 +9,8 @@
 // The furniture is harbor-coastguard-interior.mjs; the wall, the court and what stands in it are
 // harbor-coastguard-grounds.mjs; the outsides harbor-coastguard-exterior.mjs. Not yet: loot.
 import { CREW, FLOOR, FLOORS, HANGAR, MOUTH, OPS } from './harbor-coastguard-plan.mjs';
-import { box, r2, r3 } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { box, drawn, r2, r3 } from './mapkit/nodes.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
 export const GROUND = 0.14; // the floor over the ground
@@ -61,10 +61,12 @@ function uStair() {
   return [
     flight('up', mid + T, c, 0, 180), flight('back', a, mid - T, half, 0),
     { id: 'cg-stair-landing', ...box(a, b, c, land, 0, half, LOOK.stair) }, { id: 'cg-stair-under', ...box(a, land, mid - T, d, 0, half, LOOK.inside) },
+    // one face from the floor up, in the walls' color: the flight's own end is the stair's
+    { id: 'cg-stair-end', ...drawn(a, d, mid - T, d + 0.03, 0, r2(FLOOR - SLAB), LOOK.inside) },
     { id: 'cg-stair-divider', ...box(mid - T, land, mid + T, d, 0, FLOOR + 1.05, LOOK.inside) },
     // its open side to the lobby, and the edges of the well upstairs
-    ...railing('cg-stair-rail-up', [edge, d - 0.05], [edge, land + 0.05], 0, LOOK.steel, half), ...railing('cg-stair-rail-landing', [edge, land - 0.02], [edge, b + 0.05], half, LOOK.steel),
-    ...railing('cg-well-rail-e', [c + 0.05, b + 0.05], [c + 0.05, d + 0.05], FLOOR, LOOK.steel), ...railing('cg-well-rail-s', [mid + T + 0.06, d + 0.05], [c - 0.04, d + 0.05], FLOOR, LOOK.steel),
+    ...railing('cg-stair-rail-up', [edge, d - WELL_LIP], [edge, land + WELL_LIP], 0, LOOK.steel, half), ...railing('cg-stair-rail-landing', [edge, land - 0.02], [edge, b + WELL_LIP], half, LOOK.steel),
+    ...railing('cg-well-rail-e', [c + WELL_LIP, b + WELL_LIP], [c + WELL_LIP, d + WELL_LIP], FLOOR, LOOK.steel), ...railing('cg-well-rail-s', [mid + T + WELL_LIP, d + WELL_LIP], [c - 0.04, d + WELL_LIP], FLOOR, LOOK.steel),
   ];
 }
 
@@ -76,8 +78,8 @@ function steelStair() {
     { type: 'stairs', id: 'cg-steel-stair', color: LOOK.steel, pos: [r3((a + c) / 2), COURT, r3((land + d) / 2)], yaw: 180, size: [r3(c - a), rise, r3(d - land)], thickness: 0.25 },
     { id: 'cg-steel-landing', ...box(a, b, c, land, FLOOR - SLAB, FLOOR, LOOK.steel) },
     ...ided('cg-steel-post', [[a + 0.08, b + 0.08], [c - 0.1, b + 0.08], [a + 0.08, land - 0.08]].map(([x, z]) => box(x - 0.07, z - 0.07, x + 0.07, z + 0.07, COURT, FLOOR - SLAB, LOOK.steel))),
-    ...railing('cg-steel-rail-n', [a + 0.12, b + 0.05], [c - 0.03, b + 0.05], FLOOR, LOOK.steel), ...railing('cg-steel-rail-w', [a + 0.05, b + 0.05], [a + 0.05, land], FLOOR, LOOK.steel),
-    ...railing('cg-steel-rail-down', [a + 0.05, land + 0.1], [a + 0.05, d - 0.1], FLOOR - 0.05, LOOK.steel, COURT + 0.05),
+    ...railing('cg-steel-rail-n', [a + 0.12, b + WELL_LIP], [c - 0.03, b + WELL_LIP], FLOOR, LOOK.steel), ...railing('cg-steel-rail-w', [a + WELL_LIP, b + WELL_LIP], [a + WELL_LIP, land], FLOOR, LOOK.steel),
+    ...railing('cg-steel-rail-down', [a + WELL_LIP, land + 0.1], [a + WELL_LIP, d - 0.1], FLOOR - 0.05, LOOK.steel, COURT + 0.05),
   ];
 }
 

@@ -93,7 +93,7 @@ function hangar(bones) {
   const [a, b, c, d] = HANGAR, m = (b + d) / 2, hall = [SHOPS, b, c, d];
   const D = dresser({ id: 'cg-hangar', nodes: bones, rooms: [{ r: [a, b, SHOPS, d], yb: 0, yt: LOW }, { r: hall, yb: 0, yt: HALL_TOP }], colors: [LOOK.outside] });
   const { put } = D;
-  for (const f of dress(D, HANGAR)) D.ribs(f, f.yb < 0.1 ? 0.6 : f.yb, f.yt, { step: 1.6, w: 0.08, p: 0.035, color: C.white, clear: 0.15 });
+  for (const f of dress(D, HANGAR)) D.ribs(f, f.yb < 0.1 ? 0.6 : f.yb, f.yt, { step: 1.6, w: 0.08, p: 0.035, color: C.white, clear: 0.15, grid: true });
   D.corners(cornersOf(HANGAR).filter(([x]) => x === c), 0.6, HALL_TOP, C.white);
   const front = D.face('+x', 6.5, c);
   D.sign(front, 'RESCUE', (MOUTH[0] + MOUTH[2]) / 2, 6.35, 0.22, { board: C.white, color: C.orange, p: 0.07, pad: 0.2 });

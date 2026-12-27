@@ -39,9 +39,17 @@ describe('shore', () => {
     const fall = shoreFall(o);
     expect(shoreHoles(fall)).toEqual([[1, 0], [1, 1]]);
     const faces = shoreFaces({ ...o, fall, color: () => '#888888' });
-    expect(faces).toHaveLength(1);
     expect(faces[0].pos[1]).toBe(-3);
     expect(faces[0].size[1]).toBe(5);
+    // once over, with no gap along the run
+    expect(faces.reduce((sum, f) => sum + f.size[2], 0)).toBeCloseTo(4);
+  });
+
+  it('climbs with sloping land in steps low enough to walk', () => {
+    const h = [[2, -3], [3, -3], [4, -3], [4, -3]], p = { ...o, heights: h };
+    const tops = shoreFaces({ ...p, fall: shoreFall(p), color: () => '#888888' }).map((f) => f.pos[1] + f.size[1]);
+    for (let k = 1; k < tops.length; k++) expect(Math.abs(tops[k] - tops[k - 1])).toBeLessThanOrEqual(0.4);
+    expect(Math.max(...tops)).toBe(4);
   });
 
   it("doesn't raise a low quay's face to the height of the land at its other end", () => {

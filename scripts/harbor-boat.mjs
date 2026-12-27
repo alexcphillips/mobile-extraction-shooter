@@ -5,7 +5,7 @@
 import { BOAT } from './harbor-middle-plan.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 
 const C = { deck: '#8b7657', plank: '#75624a', float: '#4b5257', pile: '#5d4d3a', board: '#80705a', steel: '#5a6166', roof: '#2f5d62', band: '#c96a2b', word: '#ecebe3' };
 const QUAY = 2, AFLOAT = 0.6, H = 2.35, T = 0.12;
@@ -21,7 +21,7 @@ function pontoon() {
     ...ided('boat-pile', [[x0 + 0.3, z1 + 0.2], [x1 + 0.22, z1 - 0.5]].map(([x, z]) => ({ type: 'cylinder', pos: [r2(x), -3, r2(z)], radius: 0.2, height: 6.2, color: C.pile, sides: 8 }))),
     // the brow, open underneath: steps drawn small, walked as a slope
     { type: 'stairs', id: 'boat-brow', color: C.steel, pos: [r3((a + c) / 2), AFLOAT, r3((b + d) / 2)], yaw: -90, size: [w, r2(QUAY - AFLOAT), r2(c - a)], steps: 10, thickness: 0.3 },
-    ...railing('boat-brow-rail', [a, d - 0.05], [c, d - 0.05], QUAY, C.steel, AFLOAT),
+    ...railing('boat-brow-rail', [a, d - WELL_LIP], [c, d - WELL_LIP], QUAY, C.steel, AFLOAT),
     ...[x0 + 1.4, x1 - 1].map((x, k) => prefab('quay-bollard', x, z1 - 0.45, { id: `boat-bollard-${k + 1}`, scale: 0.7 }, AFLOAT)),
   ];
 }
@@ -44,7 +44,17 @@ function board() {
     prefab('flood-light', ...BOAT.light, { id: 'boat-flood', yaw: 160 }, QUAY),
   ];
 }
-export const pilotBoat = () => [...pontoon(), ...shelter(), ...board(), prefab('pilot-launch', (BOAT.launch[0] + BOAT.launch[2]) / 2, (BOAT.launch[1] + BOAT.launch[3]) / 2, { id: 'boat-launch' }, -0.85)];
+/** Her side deck away from the pontoon, filled: fenders stowed at both ends of it, so nobody waits behind the wheelhouse. */
+function fenders() {
+  const x = (BOAT.launch[0] + BOAT.launch[2]) / 2, z = (BOAT.launch[1] + BOAT.launch[3]) / 2 + 1.05, y = 0.81;
+  return [
+    ...ided('boat-fender-rack', [-1.9, 1.3].map((a) => box(x + a, z, x + a + 0.6, z + 0.44, y, y + 0.95, C.steel))),
+    ...ided('boat-fender', [-1.75, -1.45, 1.45, 1.75].map((a) => ({ type: 'cylinder', pos: [r2(x + a), r2(y + 0.95), r2(z + 0.22)], radius: 0.13, height: 0.4, color: C.band, sides: 8 }))),
+    { id: 'boat-side-deck', ...box(x - 1.3, z, x + 1.3, z + 0.52, y, y + 2, C.steel, { invisible: true }) },
+    ...ided('boat-side-rail', [0.5, 0.95].map((h) => box(x - 1.3, z + 0.38, x + 1.3, z + 0.42, y + h - 0.04, y + h, C.steel))),
+  ];
+}
+export const pilotBoat = () => [...pontoon(), ...shelter(), ...board(), ...fenders(), prefab('pilot-launch', (BOAT.launch[0] + BOAT.launch[2]) / 2, (BOAT.launch[1] + BOAT.launch[3]) / 2, { id: 'boat-launch' }, -0.85)];
 /** The way out: the pontoon past the brow's foot. Always open. */
 export const boatZone = () => {
   const [a, b, c, d] = BOAT.zone;

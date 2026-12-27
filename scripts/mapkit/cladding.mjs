@@ -43,11 +43,16 @@ export function dresser({ id, nodes, rooms, colors }) {
         skin(f, a, b, cuts[i], cuts[i + 1], p, color, name);
     }
   };
-  /** Upright ribs or battens every `step` along a face, stopping at its openings. */
-  const ribs = (f, y0, y1, { step, w = 0.06, p = 0.04, color, clear = 0.1 }) => {
+  /**
+   * Upright ribs or battens every `step` along a face, stopping at its openings. With `grid`
+   * they stand at the map's own multiples of `step`, so faces over one another line up.
+   */
+  const ribs = (f, y0, y1, { step, w = 0.06, p = 0.04, color, clear = 0.1, grid = false }) => {
     const n = Math.max(1, Math.round((f.b - f.a) / step));
-    for (let i = 0; i < n; i++) {
-      const u = f.a + ((i + 0.5) * (f.b - f.a)) / n;
+    const spread = Array.from({ length: n }, (_, i) => f.a + ((i + 0.5) * (f.b - f.a)) / n);
+    const lined = [];
+    for (let k = Math.ceil((f.a + 0.25) / step); k * step <= f.b - 0.25; k++) lined.push(k * step);
+    for (const u of grid ? lined : spread) {
       const over = f.ops.filter((o) => u > o.a - clear - w / 2 && u < o.b + clear + w / 2);
       for (const [a, b] of less(
         [y0, y1],
@@ -64,13 +69,16 @@ export function dresser({ id, nodes, rooms, colors }) {
     }
   };
   /** Frames round a face's openings, and a sill under each window. */
+  // a hair into the opening: flush with its reveal, the trim's edge and the skin's under it tear
+  const LAP = 0.012;
   const trims = (f, { color, w = 0.1, p = 0.05, sill = color }) => {
     for (const o of f.ops) {
-      skin(f, o.a - w, o.a, o.bottom, o.top, p, color, 'trim');
-      skin(f, o.b, o.b + w, o.bottom, o.top, p, color, 'trim');
-      skin(f, o.a - w, o.b + w, o.top, o.top + w, p, color, 'trim');
+      const foot = o.bottom > f.yb + 0.3 ? o.bottom + LAP : o.bottom;
+      skin(f, o.a - w, o.a + LAP, foot, o.top - LAP, p, color, 'trim');
+      skin(f, o.b - LAP, o.b + w, foot, o.top - LAP, p, color, 'trim');
+      skin(f, o.a - w, o.b + w, o.top - LAP, o.top + w, p, color, 'trim');
       if (o.bottom > f.yb + 0.3)
-        skin(f, o.a - w, o.b + w, o.bottom - 0.1, o.bottom, p + 0.04, sill, 'sill');
+        skin(f, o.a - w, o.b + w, o.bottom - 0.1, o.bottom + LAP, p + 0.04, sill, 'sill');
     }
   };
   /** Glazing bars over a face's windows, a pane at most `pane` wide. */
@@ -85,12 +93,18 @@ export function dresser({ id, nodes, rooms, colors }) {
       if (cross) skin(f, o.a, o.b, y - w / 2, y + w / 2, 0.02, color, 'bar');
     }
   };
-  /** Corner boards at [x, z] corners: short of the walls' inside faces, or they show indoors. */
-  const corners = (list, y0, y1, color, name = 'corner') => {
+  /**
+   * Corner boards at [x, z] corners, out to `out` from the walls' middles: an L of two boards round
+   * the outside, over the ends of both faces' skins (which stop level with the walls' inside faces:
+   * a board short of that left a slit) and never through to the inside.
+   */
+  const corners = (list, y0, y1, color, name = 'corner', out = 0.13) => {
     for (const [x, z, sx, sz] of list) {
-      const [xa, xb] = [x - sx * 0.09, x + sx * 0.13].sort((a, b) => a - b);
-      const [za, zb] = [z - sz * 0.09, z + sz * 0.13].sort((a, b) => a - b);
+      const span = (c, s, a, b) => [c + s * a, c + s * b].sort((p, q) => p - q);
+      const [xa, xb] = span(x, sx, -0.12, out), [za, zb] = span(z, sz, 0.06, out);
       put(drawn(xa, za, xb, zb, y0, y1, color), name);
+      const [xc, xd] = span(x, sx, 0.06, out), [zc, zd] = span(z, sz, -0.12, 0.06);
+      put(drawn(xc, zc, xd, zd, y0, y1, color), name);
     }
   };
   /** A point on a face, standing off it. */

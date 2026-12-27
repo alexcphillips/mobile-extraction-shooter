@@ -116,7 +116,7 @@ export const FLOORS = [
       },
       {
         name: 'Stores', label: [556.2, 131.6], why: 'parts drawn over the counter', loot: '', rect: [553, 127, 566, 136], kind: 'room',
-        things: [T('counter', 554.6, 133.9, 557.7, 134.7), T('release', 557.78, 133.83, 558.02, 134.07), T('shelves', 556.2, 127.15, 559.95, 127.65, true), T('shelves', 559.6, 129.6, 564.6, 130.1, true), T('shelves', 559.6, 131.8, 564.6, 132.3, true), T('shelves', 559.6, 134, 564.6, 134.5, true)],
+        things: [T('counter', 553.9, 130.5, 554.7, 133.6), T('release', 554.18, 133.72, 554.42, 133.96), T('shelves', 556.2, 127.15, 559.95, 127.65, true), T('shelves', 559.6, 129.6, 564.6, 130.1, true), T('shelves', 559.6, 131.8, 564.6, 132.3, true), T('shelves', 559.6, 134, 564.6, 134.5, true)],
       },
       {
         name: 'Parts store', label: [562.6, 123.9], why: 'LOCKED: the works\' costly spares', loot: '', rect: WING, kind: 'room', hot: true,
@@ -142,7 +142,7 @@ export const FLOORS = [
       { name: '', why: '', loot: '', rect: [542, 127, 547, 136], kind: 'stairwell', things: [], stairs: [[542.2, 127.2, 546.8, 134.4, 'U north']] },
       {
         name: 'Drawing office', label: [550, 133.2], why: 'engine drawings; looks over the track yard', loot: '', rect: [547, 127, 553, 136], kind: 'room', windows: [[548, 127, 552, 127]],
-        things: [T('chart table', 549, 130.6, 551.4, 131.8), T('chart table', 549, 128.2, 551.4, 129.4), T('desk', 547.15, 130.6, 547.95, 132.1), ...[129.6, 131.1, 132.6].map((z) => T('plan chest', 552, z, 552.9, z + 1.3))],
+        things: [T('chart table', 548.8, 127.9, 551.2, 129.1), T('desk', 547.15, 130.6, 547.95, 132.1), ...[129.6, 131.1, 132.6].map((z) => T('plan chest', 552, z, 552.9, z + 1.3))],
       },
     ],
   },

@@ -301,6 +301,26 @@ describe('roadEnds', () => {
     expect(ends2[0]![0]).toBeCloseTo(96);
     expect(ends2[1]![0]).toBeCloseTo(104);
   });
+  it('meets the seam at one height from both roads, whatever their own lifts', () => {
+    const lines = [
+      line([
+        [20, 100],
+        [100, 100],
+      ]),
+      line([
+        [100, 100],
+        [100, 20],
+      ]),
+    ];
+    const lifts = [0.03, 0.05];
+    const ends = roadEnds(lines, [8, 8], lifts);
+    const t = grid(() => 0);
+    const [a, b] = lines.map((l, k) => roadStrip(t, t.heights, l, 8, lifts[k]!, ends[k]!));
+    expect(a!.at(-2)).toBeCloseTo(0.05);
+    expect(a!.at(-5)).toBeCloseTo(0.05);
+    expect(b![1]).toBeCloseTo(0.05);
+    expect(b![4]).toBeCloseTo(0.05);
+  });
   it('bends the straightest pair where three ends meet, whatever the order, over the third', () => {
     // the side road listed first; the through road in two halves after it
     const lines = [

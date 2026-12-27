@@ -28,6 +28,18 @@ const log = (id, extra = {}) => ({
 const ids = (scan) => scan.rows.map((r) => r.id).sort();
 
 describe('fake-cover scan', () => {
+  it('flags a heap someone could hide inside, unless a solid stands in it', () => {
+    const heap = (id, x, h = 1.6) => ({
+      type: 'hull',
+      id,
+      pos: [x, 0, 0],
+      points: [[-1.2, 0, -1], [1.2, 0, -1], [-1.2, 0, 1], [1.2, 0, 1], [0, h, 0]],
+      color: '#2b2b2c',
+    });
+    const inside = { type: 'box', pos: [8, 0, 0], size: [1.4, 1.2, 1.2], color: '#2b2b2c', invisible: true, stopsShots: true };
+    const scan = scanMap(raw([heap('coal', 0), heap('coal-solid', 8), inside, heap('spill', -8, 0.4)]), 'fake-test', {});
+    expect(scan.rows.map((r) => [r.kind, r.id])).toEqual([['heap', 'coal']]);
+  });
   it('flags drawn blocks, beams and logs a player would take for cover', () => {
     const scan = scanMap(
       raw([

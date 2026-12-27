@@ -9,9 +9,9 @@
 // - The gate office, one room at the shelf road, drawn with y 0 the ground.
 // The furniture is harbor-depot-interior.mjs. Not yet: the outsides, the container yard, loot.
 import { DOCK, DOCKS, FLOOR, FLOORS, GATE, GATE_WAYS, HALL, RELEASE } from './harbor-depot-plan.mjs';
-import { box, prefab, r2, r3 } from './mapkit/nodes.mjs';
+import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
 import { paint } from './mapkit/lettering.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { FLOOR_TOP, roomWalls, union } from './mapkit/rooms.mjs';
 
 const CEIL = 3.95; // the ground floor's ceiling under the offices
@@ -83,13 +83,28 @@ function ways() {
   return { openings, doors: ided('depot-door', doors) };
 }
 
+/** A dock's roller shutter, seen from both sides: slats, the rubber along its foot, the guides and the roll's housing. */
+function dockShutter(x, z, out, bare) {
+  const n = [], [slat, guide, housing, rubber, warn] = ['#747d81', '#5f676b', '#6d767a', '#2b2e30', '#c9a63f'];
+  for (const s of [-out, out]) {
+    const at = (a, b, z0, z1, y0, y1, color) => n.push(drawn(Math.min(x + s * a, x + s * b), z0, Math.max(x + s * a, x + s * b), z1, y0, y1, color));
+    for (let y = 0.34; y < 3.1; y += 0.24) at(0.05, 0.07, z - 1.4, z + 1.4, y, y + 0.05, slat);
+    at(0.05, 0.085, z - 1.4, z + 1.4, 0.01, 0.14, rubber); at(0.05, 0.08, z - 1.4, z + 1.4, 0.14, 0.24, warn);
+    for (const g of [-1.5, 1.4]) at(0.05, 0.095, z + g, z + g + 0.1, 0.01, 3.19, guide);
+    if (s === out && !bare) continue; // a trailer's rear is against it
+    at(T, T + 0.32, z - 1.65, z + 1.65, 3.12, 3.56, housing); at(T, T + 0.34, z - 1.72, z - 1.65, 3.08, 3.6, guide); at(T, T + 0.34, z + 1.65, z + 1.72, 3.08, 3.6, guide);
+    for (const g of [-1.62, 1.5]) at(T, T + 0.05, z + g, z + g + 0.12, 0.01, 3.12, warn);
+  }
+  return n;
+}
+
 /** What stands at each dock: a shut door, a trailer. */
 function docks() {
   return DOCKS.flatMap(([x, z, what], k) => {
     const out = x === X0 ? -1 : 1;
     const id = `depot-dock-${k + 1}`;
     const n = [];
-    if (what === 'trailer' || what === 'shut') n.push({ id: `${id}-door`, ...box(x - 0.05, z - 1.5, x + 0.05, z + 1.5, 0, 3.2, LOOK.shutter) });
+    if (what === 'trailer' || what === 'shut') n.push({ id: `${id}-door`, ...box(x - 0.05, z - 1.5, x + 0.05, z + 1.5, 0, 3.2, LOOK.shutter) }, ...ided(`${id}-shutter`, dockShutter(x, z, out, what === 'shut')));
     if (what !== 'open' && what !== 'shut') // its rear to the wall
       n.push(prefab(what === 'load' ? 'dock-trailer' : 'box-trailer', r2(x + out * (T + 6.95)), z, { id: `${id}-trailer`, yaw: out * 90 }, YARD));
     return n;
@@ -120,10 +135,10 @@ function catwalk() {
   return [
     ...ided('depot-catwalk', union([[x, 216 + T, e, s], [head, z, x, s]], [], FLOOR - 0.15, FLOOR, LOOK.deck)),
     { type: 'stairs', id: 'depot-stair-catwalk', color: LOOK.deck, pos: [r3((foot + head) / 2), 0, r3((z + s) / 2)], yaw: 90, size: [r3(s - z), FLOOR, head - foot], thickness: 0.25 },
-    ...rail('gallery', [X0 + T + 0.05, 216], [x, 216]),
-    ...rail('walk', [x + 0.05, 217], [x + 0.05, z - 0.1]),
-    ...rail('landing', [head + 0.1, z + 0.05], [x + 0.05, z + 0.05]),
-    ...rail('stair', [foot + 0.1, z + 0.05], [head - 0.1, z + 0.05], 0.06, FLOOR - 0.06),
+    ...rail('gallery', [X0 + T + WELL_LIP, 216 + T - WELL_LIP], [x, 216 + T - WELL_LIP]),
+    ...rail('walk', [x + WELL_LIP, 217], [x + WELL_LIP, z - 0.1]),
+    ...rail('landing', [head + 0.1, z + WELL_LIP], [x + WELL_LIP, z + WELL_LIP]),
+    ...rail('stair', [foot + 0.1, z + WELL_LIP], [head - 0.1, z + WELL_LIP], 0.06, FLOOR - 0.06),
     // posts under it, clear of the docks
     ...[[x + 0.1, 223.5], [x + 0.1, 229], [x + 0.1, z + 0.1], [head + 0.3, z + 0.1]].map(([a, c], k) => ({ id: `depot-catwalk-post-${k + 1}`, ...box(a - 0.09, c - 0.09, a + 0.09, c + 0.09, 0, FLOOR - 0.15, LOOK.steel) })),
   ];

@@ -793,36 +793,11 @@ function locker() {
     parts.push(box(sx * 0.03, 0.9, z + 0.015, 0.02, 0.12, 0.02, 'chrome', drawn)); // pull
   }
   return prefab('dorm-locker', 'Dorm locker', LOCKER_COLORS, [
-    { type: 'group', name: 'Locker', pos: [0, 0, 0], loot: { container: 'locker', searched: 'dorm-locker-open' }, nodes: parts },
+    { type: 'group', name: 'Locker', pos: [0, 0, 0], nodes: parts },
   ]);
 }
-/** The locker searched: its doors swung wide, a dark inside, a shelf, a coat on the hook. */
-function lockerOpen() {
-  const { W, D } = LK;
-  const z = D / 2;
-  const n = [
-    box(-(W / 2 - 0.01), 0.1, 0, 0.02, 1.7, D, 'steel', drawn),
-    box(W / 2 - 0.01, 0.1, 0, 0.02, 1.7, D, 'steel', drawn),
-    box(0, 0.1, -(z - 0.01), W - 0.04, 1.7, 0.02, 'inside', drawn), // back
-    box(0, 0.1, 0.01, W - 0.04, 0.02, D - 0.02, 'inside', drawn), // floor
-    box(0, 1.78, 0.01, W - 0.04, 0.02, D - 0.02, 'steel', drawn), // roof
-    box(0, 1.5, 0.01, W - 0.04, 0.02, D - 0.06, 'steel', drawn), // shelf
-    box(0, 0, 0, W - 0.04, 0.1, D - 0.04, 'dark', drawn),
-    box(0, 0.62, -0.16, 0.36, 0.86, 0.12, 'cloth', { ...drawn, bulge: [0.02, 0.02, 0, 0, 0.02, 0.03] }), // a coat on the hook
-    box(0, 1.46, -0.21, 0.04, 0.04, 0.06, 'chrome', drawn), // the hook
-  ];
-  for (const sx of [-1, 1]) {
-    const [hx, hz] = [sx * (W / 2), z];
-    const [dx, dz] = [sx * 0.906, 0.423]; // ajar, about 25°
-    const yaw = r3((Math.atan2(-dz, dx) * 180) / Math.PI);
-    const c = 0.1175 - 0.01;
-    n.push(box(hx + dx * c, 0.12, hz + dz * c, 0.235, 1.66, 0.012, 'door', { ...drawn, yaw }));
-  }
-  return prefab('dorm-locker-open', 'Dorm locker (searched)', LOCKER_COLORS, n);
-}
-
 const prefabs = [bedSingle(), bedSingle2(), bedDouble(), wardrobe(), wardrobeOpen(), bookcaseDusty(), bookcaseBare(), table(), chair(), desk(), nightstand(), counter(), counterSink(), frontDesk(),
   couch(), armchair(), coffeeTable(), tv(), messTable(), servingCounter(), stool(), bench(), poolTable(), range(), prepTable(), shelving(), floorMattress(),
-  toilet(), sink(), shower(), toiletStall(), sinkRun(), washer(), dryer(), boiler(), waterHeater(), pipesWall(), keyBoard(), pigeonholes(), noticeBoard(), locker(), lockerOpen()];
+  toilet(), sink(), shower(), toiletStall(), sinkRun(), washer(), dryer(), boiler(), waterHeater(), pipesWall(), keyBoard(), pigeonholes(), noticeBoard(), locker()];
 await writePrefabs(prefabs, { by: 'scripts/dorm-kit.mjs', dryRun: process.argv.includes('--dry') });
 console.log(`dorm-kit: ${prefabs.map((p) => p.id).join(', ')}`);

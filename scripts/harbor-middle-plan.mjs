@@ -41,7 +41,7 @@ export const BUILDINGS = [
         T('salvaged propeller', 330.6, 318.6, 333.2, 320, true), T('workbench', 327.4, 315.2, 330.6, 316.2), T('workbench', 331, 315.2, 334.2, 316.2), T('salvage racks', 335.2, 324, 338, 324.8, true)]),
       room('Chamber bay', [325.5, 325, 338.5, 331], [T('decompression chamber', 329, 328.6, 334.4, 330.7, true)]),
       room('Compressor room', [316.5, 315, 325.5, 323], [T('compressor', 319.6, 319.4, 321, 320.1), T('compressor', 321.6, 319.4, 323, 320.1), T('bottle racks', 318, 322.2, 320.6, 322.8), T('bottle racks', 320.8, 322.2, 323.4, 322.8)]),
-      room('Suit store', [316.5, 323, 325.5, 331], [T('suit rack', 318.6, 325.4, 320.9, 326, true), T('suit rack', 321.1, 325.4, 323.4, 326, true), T('suit rack', 318.6, 328.2, 320.9, 328.8, true), T('suit rack', 321.1, 328.2, 323.4, 328.8, true)]),
+      room('Suit store', [316.5, 323, 325.5, 331], [...[323.2, 325.6, 328].map((z) => T('suit rack', 316.65, z, 317.25, z + 2.3, true)), T('suit rack', 317.9, 330.25, 320.2, 330.85, true), T('changing bench', 319.4, 325.4, 322.2, 325.85), T('changing bench', 319.4, 327.8, 322.2, 328.25)]),
     ] },
   { id: 'chandler', name: 'Ship chandler', h: 4, note: 'rope, hardware', doors: [D(332, 350, 1.6, 'z', 'outside'), D(321, 339.4, 1.6, 'z', 'outside'), D(328.6, 342, 1.6, 'x')],
     rooms: [
@@ -56,7 +56,7 @@ export const BUILDINGS = [
         ...[454.8, 459.7, 464.6].map((x) => T('timber', x, 308.2, x + 4.8, 310.76, true)), ...[[455.1, 314], [460, 314], [464.9, 314], [452.2, 319.8], [457.1, 319.8], [463.6, 319.8], [452.2, 325.3]].map(([x, z]) => T('timber', x, z, x + 4.8, z + 2.56, true))]),
       room('Paper hall', [448, 328, 468, 348], [
         ...[[451.8, 331.4], [455.8, 331.4], [448.5, 337.2], [454, 337.2], [458, 337.2], [462, 337.2], [451.6, 342.8], [455.6, 342.8], [461.2, 342.8]].map(([x, z]) => T('paper reels', x, z, x + 3.9, z + 2.6, true))]),
-      room('Tally office', [448, 348, 455, 353], [T('desk', 451.4, 350.4, 453.4, 351.2), T('shelf', 451, 352.2, 454, 352.8, true)]),
+      room('Tally office', [448, 348, 455, 353], [T('tally counter', 452.5, 349.8, 453.3, 352.85), T('pigeonholes', 454.55, 350.6, 454.9, 352.3, true), T('chair', 453.5, 351, 454.1, 351.6), T('shelf', 448.3, 352.2, 451.3, 352.8, true), T('scale', 448.2, 348.2, 449.6, 349.5), T('notices', 453, 348.1, 454.5, 348.2)]),
     ] },
   { id: 'mooring-store', name: 'Mooring gang\'s store', h: 3.6, note: 'work gear', doors: [D(456, 407, 1.4, 'z', 'outside'), D(470, 410.4, 1.6, 'z', 'outside'), D(462, 406.2, 1.4, 'z')],
     rooms: [
@@ -111,7 +111,7 @@ export const SPAWNS = PLAN.spawns;
 export const WAYS_OUT = [['north-gate', 307, 8, 'North gate'], ['cable-jetty', 32.5, 332, 'Cable jetty (released)'], ['west-portal', 350, 150, 'West portal (lever, any squad)'], ['pilot-boat', 534, 441, 'Pilot boat (new, always open)']];
 /** The pilot boat: a pontoon under the quay wall, down a brow from where the wall steps back; a shelter with its
  * back to the quay hides whoever waits. `zone` is the way out, past the brow's foot; `board` its sign on the quay. */
-export const BOAT = { brow: [520, 438.3, 527, 440], pontoon: [527, 438.3, 541, 443.3], shelter: [531.5, 438.4, 540.6, 441.2], launch: [528.6, 443.6, 539.2, 446.8], zone: [530, 438.3, 541, 443.3], board: [516.5, 436.6], light: [522.5, 436.8] };
+export const BOAT = { brow: [520, 438, 527, 440], pontoon: [527, 438.3, 541, 443.3], shelter: [531.5, 438.26, 541.04, 441.2], launch: [528.6, 443.6, 539.2, 446.8], zone: [530, 438.3, 541, 443.3], board: [516.5, 436.6], light: [522.5, 436.8] };
 
 export function outline(b) {
   const r = b.rooms.map((q) => q.rect);

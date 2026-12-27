@@ -654,6 +654,10 @@ function rockFace(id, seed, height, beds, width = 2.5) {
     for (const [x, y, d] of [[-W, y0, off], [W, y0, off], [-W, y1, top], [W, y1, top]])
       pts.push([r3(x * (0.95 - k * 0.03)), r3(y), r3(-2.4 - d - k * 0.11)]);
     nodes.push(hull(pts, ['stone', 'stone-dark', 'stone-light'][(k + seed) % 3]));
+    // a hull is drawn only: these stop you and a shot, so nobody stands inside the rock
+    const [low, high] = [r3(y0), r3(y1 - (y1 - y0) * 0.1)];
+    for (const [half, front] of [[bedW * 0.9, -0.15], [bedW * 0.55, 0.15]])
+      nodes.push({ type: 'box', pos: [r3(shift), low, r3((front - 2.4) / 2 - off)], size: [r3(half * 2), r3(high - low), r3(front + 2.4)], color: 'stone', invisible: true, stopsShots: true });
     off = top + 0.12 + rnd() * 0.2;
     y0 = y1 - 0.12 - rnd() * 0.2;
   });

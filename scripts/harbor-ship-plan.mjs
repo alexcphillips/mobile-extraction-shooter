@@ -47,7 +47,7 @@ const CARS = [579.6, 582.2, 585.6, 588.2].flatMap((x, c) => [0, 1, 2, 3].filter(
 
 // ---- the top deck: bays of four slots, two pairs with a lane between; how high each stands ----
 const SLOTS = [581.5, 584.5, 589.5, 592.5], BAY = 8, PITCH = 11;
-export const STACKS = [[1, 2, 2, 1], [2, 0, 1, 2], [2, 1, 0, 2], [1, 2, 2, 1]];
+export const STACKS = [[1, 0, 2, 1], [2, 0, 1, 2], [2, 1, 0, 2], [1, 2, 2, 1]];
 const bayZ = (k) => 320.5 + k * PITCH;
 const BOXES = STACKS.flatMap((bay, k) => bay.flatMap((h, s) => (h ? [T(h > 1 ? '2 high' : 'container', SLOTS[s] - 1.5, bayZ(k), SLOTS[s] + 1.5, bayZ(k) + BAY, true)] : [])));
 /** The vehicle deck's ventilator houses, one row in each cross lane: on the center line and against one side in turn. */

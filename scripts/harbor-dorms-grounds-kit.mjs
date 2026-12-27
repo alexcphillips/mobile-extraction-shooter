@@ -10,7 +10,7 @@
 //   in over her side. Origin the ground under her keel, bow on +z; she wants bearers under her.
 // - garden-shed: walk-in, one doorway, a potting bench at the back.
 // - garden-bed-greens, garden-bed-beans: a raised bed, 4.8 m long along x, its frame solid.
-// - hedge-run: 2.3 m of clipped hedge along x, over eye height. Foliage only: it hides, it stops nothing.
+// - hedge-run: 2.3 m of clipped hedge along x, over eye height. Foliage: it hides and it stops you, but a shot passes.
 // - busbar-frame: an open switch frame, 2.4 m along x: bars, insulators and breakers, no doors.
 // - yard-transformer: an oil-filled transformer with its cooling fins and bushings.
 // Writes through mapkit/prefab-writer.mjs.
@@ -129,6 +129,8 @@ const hedge = make('hedge-run', 'Clipped hedge', ['nature'], { leaves: '#51663a'
   d(-1.16, 0.12, -0.38, 1.16, 1.5, 0.38, 'leaves-dark', { top: [2.32, 0.8] }),
   ...[[-1.17, -0.5, 0.5, 1.84, 0.02], [-0.56, 0.12, 0.38, 1.76, -0.03], [0.05, 0.66, 0.56, 1.88, 0.03], [0.6, 1.17, 0.44, 1.8, -0.01]].map(([x0, x1, y0, y1, z]) => d(x0, y0, z - 0.45, x1, y1, z + 0.45, 'leaves', { top: [r((x1 - x0) * 0.86), 0.72] })),
   ...[-0.8, 0, 0.8].map((x) => d(x - 0.04, 0, -0.04, x + 0.04, 0.14, 0.04, 'stem')),
+  // too thick to push through; a shot still passes
+  b(-1.17, 0, -0.4, 1.17, 1.8, 0.4, 'leaves', { invisible: true }),
 ]);
 
 const busbar = make('busbar-frame', 'Busbar and breaker frame', ['industrial'], { frame: '#565c5e', plinth: '#4a4b4d', bar: '#a06a42', insulator: '#8a4f3f', breaker: '#7d8588', dark: '#2f3335', handle: '#a8493c', plate: '#b9bcb6' }, [

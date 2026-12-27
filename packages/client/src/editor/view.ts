@@ -661,6 +661,7 @@ export class EditorView {
         ? roadEnds(
             lines,
             this.roads.map((r) => r.width),
+            lifts,
           )
         : [];
     this.roads.forEach((r, k) => {

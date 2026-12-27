@@ -80,7 +80,7 @@ function overhead() {
   ]);
 }
 
-const KIT = { 'salvaged propeller': 'ship-propeller', workbench: 'ship-workbench', 'salvage racks': 'ship-spares-rack', 'decompression chamber': 'dive-chamber', compressor: 'dive-compressor', 'bottle racks': 'dive-bottle-rack', 'suit rack': 'ship-suit-rack' };
+const KIT = { 'salvaged propeller': 'ship-propeller', workbench: 'ship-workbench', 'salvage racks': 'ship-spares-rack', 'decompression chamber': 'dive-chamber', compressor: 'dive-compressor', 'bottle racks': 'dive-bottle-rack', 'suit rack': 'ship-suit-rack', 'changing bench': 'ship-bench' };
 
 /** Behind: the compressors' intake and exhaust on the wall, which ends the line down its face, and the buoys. */
 function yard() {

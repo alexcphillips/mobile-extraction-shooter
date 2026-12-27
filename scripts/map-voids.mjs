@@ -34,6 +34,15 @@ const DEEP = 60;
 const EYE = 1.5;
 const FOOT = 0.1;
 
+/** The map without its rock faces: a rock's solid is laid into its bank with ground behind it, never a floor. */
+const standing = (map) => {
+  const keep = (nodes) =>
+    nodes
+      .filter((n) => !n.prefab?.startsWith('rock-face-'))
+      .map((n) => (n.nodes ? { ...n, nodes: keep(n.nodes) } : n));
+  return { ...map, nodes: keep(map.nodes) };
+};
+
 /** @returns {{ kind: string, pos: number[], text: string }[]} */
 export function findVoids(compiled) {
   const def = compiled.world;
@@ -203,7 +212,7 @@ export function checkVoids(id) {
   const file = lib
     .loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: readContent(`maps/${id}.json`) })
     .get(id);
-  return findVoids(lib.compileMap(file, loadPrefabs()));
+  return findVoids(lib.compileMap(standing(file), loadPrefabs()));
 }
 
 const KEEP_FILE = new URL('./mapkit/voids-keep.json', import.meta.url);
@@ -251,7 +260,7 @@ export function voidsGate(raw, id) {
   const map = lib
     .loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: structuredClone(raw) })
     .get(id);
-  return applyKeep(findVoids(lib.compileMap(map, loadPrefabs())), keepOf(id));
+  return applyKeep(findVoids(lib.compileMap(standing(map), loadPrefabs())), keepOf(id));
 }
 
 const line = (r) =>

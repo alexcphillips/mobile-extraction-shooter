@@ -98,7 +98,6 @@
   "dorm-front-desk": "scripts/dorm-kit.mjs",
   "dorm-key-board": "scripts/dorm-kit.mjs",
   "dorm-locker": "scripts/dorm-kit.mjs",
-  "dorm-locker-open": "scripts/dorm-kit.mjs",
   "dorm-mattress-floor": "scripts/dorm-kit.mjs",
   "dorm-mess-table": "scripts/dorm-kit.mjs",
   "dorm-nightstand": "scripts/dorm-kit.mjs",

@@ -156,17 +156,20 @@ export class TriangleBuilder {
           ),
         );
         // Corner index bits: x is 4, y is 2, z is 1.
+        // its faces turn away from its own middle: a thin one leaning further than it's thick has
+        // the box's origin outside it, and drew its sides inside out (the workboat's, 2026-12-27)
+        const middle = v(lx / 2, 0, lz / 2);
         BOX_FACES.forEach((f, k) => {
           const ring = f.map((i) => c[i]!);
           const out = s.bulge?.[k] ?? 0;
-          if (out <= 0) return this.poly(ring, origin, matrix, s.color);
+          if (out <= 0) return this.poly(ring, middle, matrix, s.color);
           // Bulged: four triangles up to the face's middle, pushed out along its normal.
           const [ax, sign] = BOX_FACE_NORMALS[k]!;
           const tip = v(0, 0, 0);
           for (const p of ring) tip.add(p);
           tip.multiplyScalar(1 / 4).setComponent(ax, tip.getComponent(ax) + sign * out);
           for (let i = 0; i < 4; i++)
-            this.poly([ring[i]!, ring[(i + 1) % 4]!, tip], origin, matrix, s.color);
+            this.poly([ring[i]!, ring[(i + 1) % 4]!, tip], middle, matrix, s.color);
         });
         return;
       }

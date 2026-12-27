@@ -175,7 +175,7 @@ export const FLOORS = [
       {
         name: 'Case officer', why: 'desk, the case files', loot: 'office-desk',
         rect: [322.4, 401.8, 327.7, 406.4], kind: 'room',
-        things: [T('desk', 323.2, 404.6, 324.8, 405.5), T('filing', 327.05, 405.6, 327.65, 406.1), T('filing', 326.4, 405.6, 327, 406.1)],
+        things: [T('desk', 323.2, 404.6, 324.8, 405.5), T('filing', 327.02, 405.6, 327.52, 406.2), T('filing', 326.5, 405.6, 327, 406.2)],
       },
       {
         name: 'Seizure clerk', why: 'desk, the seizure log', loot: 'records-cabinet',
@@ -209,7 +209,6 @@ export const FLOORS = [
       D(323.8, 399, 1, 'z'), D(319, 404, 1, 'x'), // the conference room, off the middle hallway and the cross hall
       D(314.4, 400.6, 4.4, 'z', 'open'), // its west wall, collapsed onto the hall where the bridge lands
       D(316, 397.2, 0.9, 'x'), // the file room, only through the conference room (unlocked)
-      D(326.2, 395.9, 1, 'z'), // scanner control, off the middle hallway
       D(331.1, 393.2, 7.4, 'x', 'open'), D(335.6, 395.7, 3.4, 'z', 'open'), // scanner control's collapsed north and east walls
       D(330.5, 404, 1, 'x'), // scan review, off the cross hall
       D(316, 406.4, 1, 'x'), // intelligence, off the cross hall
@@ -229,7 +228,7 @@ export const FLOORS = [
         rect: [292, 393, 298, 398.4], kind: 'room', label: [295.6, 394.6],
         windows: [[292, 395.6, 292, 398], [294.3, 398.4, 297.6, 398.4]], // two wide windows over a waist-high sill: onto the gallery, onto the bridge door
         things: [
-          T('security desk', 294.5, 396.6, 297, 397.5), T('monitor wall', 297.8, 394, 297.95, 396.4, true),
+          T('security desk', 294.5, 397.4, 297, 398.3), T('monitor wall', 297.8, 394, 297.95, 396.4, true),
           T('bench', 296, 393.1, 297.9, 393.6), T('filing', 297.35, 397.8, 297.95, 398.3),
         ],
       },
@@ -282,9 +281,9 @@ export const FLOORS = [
         ],
       },
       {
-        name: 'Radio room', why: 'the radio desk along the windows, the map table, equipment racks', loot: 'tech-desk',
+        name: 'Radio room', why: 'the radio desk along the windows, equipment racks', loot: 'tech-desk',
         rect: [267, 388, 278, 392], kind: 'room',
-        things: [T('map table', 269, 389.6, 271.4, 390.8), T('radio desk', 272.3, 388.3, 276.3, 389.1), T('equipment rack', 277.3, 388.4, 277.9, 389.4, true), T('equipment rack', 277.3, 389.5, 277.9, 390.5, true)],
+        things: [T('radio desk', 272.3, 388.3, 276.3, 389.1), T('equipment rack', 277.3, 388.4, 277.9, 389.4, true), T('equipment rack', 277.3, 389.5, 277.9, 390.5, true)],
       },
       {
         name: 'Case room', why: 'against the atrium\'s wall, the hall round it: a case board, a desk', loot: 'office-desk, office-intel',
@@ -361,7 +360,7 @@ export const FLOORS = [
         windows: [[315.2, 412.8, 317.2, 412.8], [320.8, 412.8, 322.8, 412.8]], // low sills: climbed through onto the roof (players only: the AI doesn't vault)
         things: [
           T('case board', 314.4, 407.8, 314.5, 410.8), T('ops table', 315.8, 409.2, 318.9, 410.4),
-          T('desk block', 320.2, 407.4, 323, 409), T('desk', 320.8, 409.8, 322.4, 410.7),
+          T('desk block', 320.2, 409.2, 323, 410.8),
         ],
       },
       {

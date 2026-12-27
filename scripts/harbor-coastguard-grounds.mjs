@@ -21,7 +21,7 @@ const [MAIN, SOUTH, WEST] = [gap('e'), gap('s'), gap('w')];
 
 function court() {
   const inner = [X0 + HALF, Z0 + HALF, X1 - HALF, Z1 - HALF];
-  const stand = [108.5, Z0 + HALF, 129, 60], lane = [[122.5, 87, X1 - HALF, 93], [122.5, 60, 128.5, 87], [X1 - HALF, MAIN[0], X1 + HALF, MAIN[1]]];
+  const stand = [108.5, Z0 + HALF, 129, 60], lane = [[122.5, 87, X1 - HALF, 93], [122.5, 60, 128.5, 87], [X1 - HALF, MAIN[0], X1 + 1.3, MAIN[1]]]; // out over the bluff road's end;
   const sills = [[SOUTH[0], Z1 - HALF, SOUTH[1], Z1 + HALF], [X0 - HALF, WEST[0], X0 + HALF, WEST[1]]];
   const slab = (rects, holes, color) => union(rects, holes, BOTTOM, COURT, color);
   const [px, pz, pr] = PAD, disc = (r, top, color, extra) => ({ type: 'cylinder', pos: [px, COURT, pz], radius: r, height: r2(top - COURT), color, sides: 32, collide: false, ...extra });
@@ -48,8 +48,16 @@ function wall() {
   ];
   const at = (axis, c, a, b, h, y0, y1, color, make = box) => (axis === 'x' ? make(a, c - h, b, c + h, y0, y1, color) : make(c - h, a, c + h, b, y0, y1, color));
   const pier = (z) => [box(X1 - 0.3, z, X1 + 0.3, z + P, BOTTOM, 3.1, C.wall), box(X1 - 0.38, z - 0.08, X1 + 0.38, z + P + 0.08, 3.1, 3.25, C.cap)];
-  /** A gate's leaf: a steel frame filled with bars, along z at x. */
-  const leaf = (axis, c, a, b, h) => [at(axis, c, a, b, 0.04, 0.05, h, C.steel), ...[0.5, h - 0.5].map((y) => at(axis, c, a, b, 0.07, y, y + 0.12, C.cap, drawn))];
+  /** A gate's leaf: a steel frame of upright bars you see the wall through, solid to walk into. */
+  const leaf = (axis, c, a, b, h) => {
+    const n = Math.max(2, Math.round((b - a) / 0.32)), w = 0.07;
+    return [
+      { ...at(axis, c, a, b, 0.03, 0.05, h, C.steel), invisible: true },
+      ...[[0.05, 0.17], [h - 0.1, h]].map(([y0, y1]) => at(axis, c, a, b, 0.05, y0, y1, C.steel, drawn)),
+      ...[a, b - w].map((u) => at(axis, c, u, u + w, 0.045, 0.17, h - 0.1, C.steel, drawn)),
+      ...Array.from({ length: n - 1 }, (_, k) => { const u = a + ((b - a) * (k + 1)) / n; return at(axis, c, u - 0.02, u + 0.02, 0.02, 0.17, h - 0.1, C.steel, drawn); }),
+    ];
+  };
   return [
     ...ided('cg-wall', runs.map(([axis, c, a, b]) => at(axis, c, a, b, HALF, BOTTOM, HIGH, C.wall))), ...ided('cg-coping', runs.map(([axis, c, a, b]) => at(axis, c, a, b, HALF + 0.06, HIGH, HIGH + 0.12, C.cap))),
     ...ided('cg-pier', [...pier(MAIN[0] - P), ...pier(MAIN[1])]),
@@ -65,7 +73,7 @@ const VAN = { paint: '#c4512f', stripe: '#dcdedb', box: '#dcdedb' };
 /** Plan names to prefabs: [id, yaw, extra]. */
 const PIECES = {
   helicopter: ['rescue-helicopter', 90], 'fuel tank': ['oil-tank-horizontal'], pump: ['pump-set', 180], 'fuel truck': ['fuel-truck', 0], 'rescue truck': ['box-van', 0, { colors: VAN }], pickup: ['car-pickup', 0], 'boat on its trailer': ['boat-on-trailer', 0],
-  'fire tender': ['fire-tender', 90], generator: ['bunker-generator', 180], 'stores container': ['shipping-container-sealed', 90], 'rescue truck, leaving': ['box-van', 90, { colors: VAN }], 'guard booth': ['guard-booth', 0], sandbags: ['sandbag-wall'],
+  'fire tender': ['fire-tender', 90], generator: ['bunker-generator', 180], 'stores container': ['shipping-container-sealed', 90], 'rescue truck, leaving': ['box-van', 90, { colors: VAN }], 'guard booth': ['guard-booth', 90], sandbags: ['sandbag-wall'],
 };
 /** A concrete wall standing on its own: coping, a buttress every few meters on both faces, the station's orange along its foot. */
 function freeWall([x0, z0, x1, z1], id) {

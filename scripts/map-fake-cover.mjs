@@ -13,6 +13,9 @@
 //          within 2.5 m of the ground
 //   log    a tilted cylinder of radius 0.2 m or more, 1.5 m or longer, lying within 1 m of
 //          the ground (or the water)
+//   heap   a faceted hull (always drawn only) at least 1.2 m across both ways and 0.9 m tall that
+//          starts within 0.6 m of the ground: a coal heap, a rock, a wreck's nose. Someone crouches
+//          inside it and sees out. Placed prefabs' hulls count too; foliage hides on purpose
 // A shape with a solid already through its middle (a hidden collider built for it, or the
 // thing it's drawn on) is skipped. Shapes kept drawn on purpose are listed, with the reason,
 // in scripts/mapkit/fake-cover-keep.json ({ map: { id: reason } }), and reported apart.
@@ -37,6 +40,10 @@ export const FAKE = {
   /** A log: radius, lying this close to the ground. */
   logRadius: 0.2,
   logLow: 1.0,
+  /** A heap: a hull big enough to hide inside, standing on the ground. */
+  heapWide: 1.2,
+  heapTall: 0.9,
+  heapLow: 0.6,
 };
 const DEG = Math.PI / 180;
 
@@ -84,6 +91,17 @@ export function scanMap(raw, id, keep = keptFor(id)) {
   const rows = [];
   const kept = [];
   let tiltedGroups = 0;
+  /** A hull someone could hide inside: its middle, a third of the way up, isn't solid. */
+  const heap = (n, x, y, z, yaw, k = 1) => {
+    const span = (i) => [Math.min(...n.points.map((q) => q[i])) * k, Math.max(...n.points.map((q) => q[i])) * k];
+    const [[x0, x1], [y0, y1], [z0, z1]] = [span(0), span(1), span(2)];
+    if (Math.min(x1 - x0, z1 - z0) < FAKE.heapWide || y1 - y0 < FAKE.heapTall) return null;
+    const [mx, mz] = [(x0 + x1) / 2, (z0 + z1) / 2];
+    const [c, s] = [Math.cos(yaw * DEG), Math.sin(yaw * DEG)];
+    const [wx, wz] = [x + mx * c + mz * s, z - mx * s + mz * c];
+    if (y + y0 - floorAt(wx, wz) > FAKE.heapLow || solidThrough(wx, wz, y + y0 + (y1 - y0) * 0.35)) return null;
+    return { kind: 'heap', x: wx, z: wz, y: y + y0, size: [x1 - x0, y1 - y0, z1 - z0].map((v) => v.toFixed(1)).join(' × ') };
+  };
   const walk = (nodes, f, path) => {
     for (const n of nodes) {
       const p = n.pos ?? [0, 0, 0];
@@ -99,6 +117,26 @@ export function scanMap(raw, id, keep = keptFor(id)) {
         }
         walk(n.nodes ?? [], { x, y, z, yaw: f.yaw + (n.yaw ?? 0) }, [...path, n.name ?? '']);
         continue;
+      }
+      const hulls =
+        n.type === 'hull'
+          ? [heap(n, x, y, z, f.yaw + (n.yaw ?? 0))]
+          : n.type === 'prefab'
+            ? (loadPrefabs().get(n.prefab)?.nodes ?? [])
+                .filter((q) => q.type === 'hull' && !q.foliage)
+                .map((q) => {
+                  const k = n.scale ?? 1;
+                  const yaw = f.yaw + (n.yaw ?? 0);
+                  const [cy, sy] = [Math.cos(yaw * DEG), Math.sin(yaw * DEG)];
+                  const [qx, qy, qz] = q.pos.map((v) => v * k);
+                  return heap(q, x + qx * cy + qz * sy, y + qy, z - qx * sy + qz * cy, yaw + (q.yaw ?? 0), k);
+                })
+            : [];
+      const found = hulls.find(Boolean);
+      if (found) {
+        const row = { ...found, id: n.id ?? '', path: path.filter(Boolean) };
+        if (n.id && keep[n.id] !== undefined) kept.push({ ...row, reason: keep[n.id] });
+        else rows.push(row);
       }
       if (n.collide !== false || n.invisible) continue;
       if (n.type !== 'box' && n.type !== 'cylinder') continue;

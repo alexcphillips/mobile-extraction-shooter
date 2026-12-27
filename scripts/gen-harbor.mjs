@@ -38,6 +38,7 @@ import { CG_RECTS, coastguardBones, GROUND as CG_GROUND } from './harbor-coastgu
 import { coastguardExterior } from './harbor-coastguard-exterior.mjs';
 import { coastguardGrounds } from './harbor-coastguard-grounds.mjs';
 import { coastguardInterior } from './harbor-coastguard-interior.mjs';
+import { TERRACE as CABLE_TERRACE } from './harbor-cable-plan.mjs';
 import { CABLE_RECTS, cableBones, cableCells } from './harbor-cable.mjs';
 import { cableExterior } from './harbor-cable-exterior.mjs';
 import { cableGrounds, jettyZone } from './harbor-cable-grounds.mjs';
@@ -219,8 +220,48 @@ const LEVEL_SHORE = 1.2;
  * otherwise the level quay cells inside the plan's paveArea.
  */
 function paving() {
-  if (P.sites.length) return P.sites.filter((s) => s.level != null && s.paved !== false).flatMap((s, k) => pave(s.level, (x, z) => P.siteAt(x, z) === s, `site-${k + 1}`));
+  if (P.sites.length) return P.sites.filter((s) => s.level != null && s.paved !== false).flatMap((s, k) => s.pads ? padPaving(s, `site-${k + 1}`) : pave(s.level, (x, z) => P.siteAt(x, z) === s, `site-${k + 1}`));
   return pave(P.levels.quay, P.paved, '');
+}
+/**
+ * A site's paving drawn as its plan says (`pads`: { rect, side }) instead of cell by cell: straight
+ * edges, cut round the buildings. A pad with a `side` ('w' or 'e' of the road it runs up to) is cut
+ * along that road in slices, their steps under a concrete edge beam laid along the road.
+ */
+const VERGE = 1, SLICE = 1.5, BEAM = 0.75;
+function padPaving(site, tag) {
+  roadLines ??= ROAD_LINES();
+  const y = site.level, out = [];
+  const cut = (r) => BUILT_RECTS.reduce((left, c) => left.flatMap((q) => less(q, c)), [r]);
+  for (const { rect: [x0, z0, x1, z1], side } of site.pads) {
+    for (let x = x0 + 0.5; x < x1; x += 2) for (let z = z0 + 0.5; z < z1; z += 2)
+      if (Math.abs(groundAt(x, z) - y) > 0.02 && !nearRoad(x, z, 0)) { console.warn(`${site.name}: the ground under its pad isn't level at ${x}, ${z}`); x = x1; break; }
+    if (!side) { out.push(...cut([x0, z0, x1, z1]).map((r) => box(...r, y, y + 0.12, C.concrete))); continue; }
+    const s = side === 'w' ? 1 : -1;
+    // the road's edge along the pad, plus its verge: x at any z
+    const road = ROADS.find((r) => r.id === 'shelf-road').points, half = 4 + VERGE;
+    const at = (z) => { for (let k = 1; k < road.length; k++) { const [[ax, az], [bx, bz]] = [road[k - 1], road[k]]; if (z <= bz || k === road.length - 1) { const t = (z - az) / (bz - az); return ax + (bx - ax) * t - (s * half * Math.hypot(bx - ax, bz - az)) / Math.abs(bz - az); } } };
+    const n = Math.round((z1 - z0) / SLICE), zs = Array.from({ length: n + 1 }, (_, k) => z0 + ((z1 - z0) * k) / n);
+    // the whole pad up to the road's nearest reach, then the slices out to the slant
+    const near = side === 'w' ? Math.min(at(z0), at(z1)) : Math.max(at(z0), at(z1));
+    out.push(...cut(side === 'w' ? [x0, z0, near, z1] : [near, z0, x1, z1]).map((r) => box(...r, y, y + 0.12, C.concrete)));
+    for (let k = 0; k < n; k++) {
+      const edge = side === 'w' ? Math.min(at(zs[k]), at(zs[k + 1])) : Math.max(at(zs[k]), at(zs[k + 1]));
+      if (Math.abs(edge - near) > 0.02) out.push(...cut(side === 'w' ? [near, zs[k], edge, zs[k + 1]] : [edge, zs[k], near, zs[k + 1]]).map((r) => box(...r, y, y + 0.12, C.concrete)));
+    }
+    // the beam, a hand higher than the slabs, bend by bend
+    const mid = (z) => at(z) - s * (BEAM / 2 - 0.1), within = (z, [a, b, c, d]) => z > b - 0.05 && z < d + 0.05 && mid(z) > a - BEAM / 2 && mid(z) < c + BEAM / 2;
+    const stops = BUILT_RECTS.filter((r) => within(r[1], r) || within(r[3], r) || within((r[1] + r[3]) / 2, r));
+    const bends = [...new Set([z0, ...road.map((p) => p[1]), ...stops.flatMap((r) => [r[1] - 0.05, r[3] + 0.05]), z1])].filter((z) => z >= z0 && z <= z1).sort((a, b) => a - b);
+    for (let k = 1; k < bends.length; k++) {
+      const [p, q] = [bends[k - 1], bends[k]];
+      if (stops.some((r) => within((p + q) / 2, r))) continue; // a building stands to the road's edge
+      // a cap over the slabs' stepped ends, and its outer face down to the ground past them
+      out.push(strip(null, [mid(p), p], [mid(q), q], BEAM, y + 0.12, y + 0.15, C.concreteDark ?? '#88857b'));
+      out.push(strip(null, [at(p) + s * 0.055, p], [at(q) + s * 0.055, q], 0.09, y - 0.1, y + 0.12, C.concreteDark ?? '#88857b'));
+    }
+  }
+  return out.map((n, k) => ({ ...n, id: `paving-${tag}-${k + 1}` }));
 }
 function pave(target, inside, tag) {
   // the ground as the game will have it, with the roads graded in (their shoulders lift it)
@@ -454,8 +495,8 @@ const onCrossing = (x, z) =>
  */
 /**
  * Rock faces (EN-5) along the terrain's own cliffs, to hide its 2 m steps: dressing placed by
- * rule, as the ground's paint is (docs/features/environment.md), never cover: drawn only, the
- * terrain behind each is what stops you. Every cell too steep to walk (not a shore's fall,
+ * rule, as the ground's paint is (docs/features/environment.md). Each is solid inside, so nobody
+ * stands hidden in the rock. Every cell too steep to walk (not a shore's fall,
  * which has its own walls) gets a face within FACE_GAP of it, turned downhill and sized to
  * the drop round it; a drop under FACE_MIN is left to the scree.
  */
@@ -474,6 +515,8 @@ function faceInWay(x, z) {
   if (P.rails.some((r) => nearLine(r.pts, x, z, 3))) return true;
   return nearRoad(x, z, 1) || onCrossing(x, z);
 }
+/** Half the solid width of each rock face, by its prefab. */
+const PREFABS_OF_ROCK = () => Object.fromEntries(['low', 'mid', 'tall'].flatMap((k) => [1, 2].map((v) => { const id = `rock-face-${k}-${v}`; return [id, Math.max(...JSON.parse(readFileSync(`content/prefabs/${id}.json`, 'utf8')).nodes.filter((n) => n.invisible).map((n) => n.size[0] / 2))]; })));
 function rockFaces() {
   const h = (i, j) => heights[Math.max(0, Math.min(rows, j))][Math.max(0, Math.min(cols, i))];
   const cornersOf = (i, j) => [h(i, j), h(i + 1, j), h(i, j + 1), h(i + 1, j + 1)];
@@ -516,6 +559,10 @@ function rockFaces() {
       if (faceInWay(fx, fz)) continue;
       const [size, kind] = FACES.find(([sz]) => drop < sz * 1.3) ?? FACES[FACES.length - 1];
       const scale = r2(Math.max(0.5, Math.min(2, drop / size)));
+      // nor into a building or its steps: the rock came through a stair's side
+      const [half, back] = [2.8 * scale, 2.8 * scale], [px, pz] = [-dz, dx];
+      const spots = [-1, -0.5, 0, 0.5, 1].flatMap((u) => [0.35, -0.3, -1].map((v) => [fx + px * u * half + dx * v * (v < 0 ? back : scale), fz + pz * u * half + dz * v * (v < 0 ? back : scale)]));
+      if (spots.some(([x, z]) => [...BUILT_RECTS, ...(P.cable ? [CABLE_TERRACE] : [])].some(([a, b, q, e]) => x > a - 0.15 && x < q + 0.15 && z > b - 0.15 && z < e + 0.15))) continue;
       placed.push([cx, cz]);
       // its foot a little past the foot cell's downhill edge, so it stands proud of the slope
       const [x, z] = [r2(cx + dx * cell * 0.7), r2(cz + dz * cell * 0.7)];
@@ -533,7 +580,10 @@ function rockFaces() {
  * undergrowth between them, and ground clutter across it and its clearings.
  */
 function woods() {
-  const trees = layTrees(P);
+  // none with its trunk inside a rock face, which is solid
+  const wide = PREFABS_OF_ROCK(), rocks = rockFaces().map((n) => ({ n, half: wide[n.prefab] * (n.scale ?? 1), back: 3.2 * (n.scale ?? 1) }));
+  const inRock = (x, z) => rocks.some(({ n, half, back }) => { const a = (n.yaw * Math.PI) / 180, [u, v] = [x - n.pos[0], z - n.pos[2]], [lx, lz] = [u * Math.cos(a) - v * Math.sin(a), u * Math.sin(a) + v * Math.cos(a)]; return Math.abs(lx) < half + 0.3 && lz < 0.5 && lz > -back - 0.3; });
+  const trees = layTrees(P).filter(({ x, z }) => !inRock(x, z));
   const sit = (kind, sink) => ({ prefab: name, x, z, yaw, scale }, k) =>
     prefab(name, x, z, { id: `${kind}-${k + 1}`, yaw, ...(scale !== 1 && { scale }) }, r2(groundAt(x, z) - sink));
   return [
@@ -723,8 +773,8 @@ function bridge(br) {
   const s1 = at(along(0)[1]);
   const nodes = [strip(`${id}-deck`, d0, d1, w, DECK_TOP - DECK, DECK_TOP, C.deck)];
   for (const side of [-1, 1]) {
-    const e0 = offset(d0, u, side * (w / 2 - 0.25));
-    const e1 = offset(d1, u, side * (w / 2 - 0.25));
+    const e0 = offset(d0, u, side * (w / 2 - 0.19));
+    const e1 = offset(d1, u, side * (w / 2 - 0.19));
     nodes.push(strip(`${id}-parapet-${side < 0 ? 'n' : 's'}`, e0, e1, 0.4, DECK_TOP, DECK_TOP + 1.05, C.parapet));
   }
   // girders under the deck over the water, each running only over open water (clear of the
@@ -741,6 +791,12 @@ function bridge(br) {
   for (const t of [1 / 3, 2 / 3]) {
     const c = [s0[0] + (s1[0] - s0[0]) * t, s0[1] + (s1[1] - s0[1]) * t];
     nodes.push(strip(`${id}-pier-${Math.round(t * 3)}`, offset(c, u, -w / 2 + 0.5), offset(c, u, w / 2 - 0.5), 2, P.levels.sea, GIRDER_BOTTOM, C.parapet));
+  }
+  // each end's abutments, over the bank the road's grading leaves beside the deck: too steep to climb,
+  // with deep water below, it held whoever stepped down onto it
+  for (const [k, [end, s]] of openRun(mid, u, 0).map((t, k) => [[mid[0] + u[0] * t, mid[1] + u[1] * t], k ? -1 : 1]).entries()) for (const side of [-1, 1]) {
+    const o = side * (w / 2 + 2.85), far = [end[0] + u[0] * s * 7, end[1] + u[1] * s * 7], line = [offset(end, u, o), offset(far, u, o)];
+    nodes.push(strip(`${id}-abutment-${k + 1}-${side < 0 ? 'n' : 's'}`, ...(s > 0 ? line : line.reverse()), 5.6, P.levels.sea, 2.04, C.quayWall));
   }
   if (!jam) return nodes;
   // the jam: cars staggered in both lanes, some slewed, gaps to squeeze through

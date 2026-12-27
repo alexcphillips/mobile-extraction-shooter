@@ -17,10 +17,6 @@
       "type": "group",
       "name": "Locker",
       "pos": [0, 0, 0],
-      "loot": {
-        "container": "locker",
-        "searched": "dorm-locker-open"
-      },
       "nodes": [
         {
           "type": "box",

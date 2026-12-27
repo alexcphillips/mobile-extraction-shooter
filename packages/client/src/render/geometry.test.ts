@@ -61,6 +61,26 @@ describe('slab parts (2026-11-02)', () => {
   });
 });
 
+describe('leaning boxes', () => {
+  it('faces every side outward, however far a thin one leans', () => {
+    const b = new TriangleBuilder(true);
+    const box = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, color: 0xffffff };
+    b.shape({ ...box, kind: 'box', hx: 0.05, hy: 0.4, hz: 2, lean: [0.3, 0] });
+    const pos = b.build().getAttribute('position');
+    const at = (i: number) => [pos.getX(i), pos.getY(i), pos.getZ(i)] as const;
+    expect(pos.count).toBe(36);
+    for (let i = 0; i < pos.count; i += 3) {
+      const [p, q, r] = [at(i), at(i + 1), at(i + 2)];
+      const e = q.map((v, k) => v - p[k]!);
+      const f = r.map((v, k) => v - p[k]!);
+      const normal = [0, 1, 2].map((k) => e[(k + 1) % 3]! * f[(k + 2) % 3]! - e[(k + 2) % 3]! * f[(k + 1) % 3]!);
+      // out from the box's own middle, half the lean over
+      const out = p.map((v, k) => v - [0.15, 0, 0][k]!);
+      expect(normal.reduce((sum, v, k) => sum + v * out[k]!, 0)).toBeGreaterThan(0);
+    }
+  });
+});
+
 describe('terrain cliffs (2026-11-14)', () => {
   it('colors triangles steeper than the walk limit with the cliff color', () => {
     // Two cells along x: a 0.5 m rise over 2 m (walkable), then 4 m over 2 m (a cliff).

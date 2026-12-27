@@ -36,6 +36,22 @@
       ]
     },
     {
+      "type": "box",
+      "pos": [0.18, -0.4, -1.275],
+      "size": [4.032, 1.287, 2.25],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0.18, -0.4, -1.125],
+      "size": [2.464, 1.287, 2.55],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
       "type": "hull",
       "pos": [0, 0, 0],
       "color": "stone-light",
@@ -59,6 +75,22 @@
         [-2.024, 2.75, -3.718],
         [2.024, 2.75, -3.718]
       ]
+    },
+    {
+      "type": "box",
+      "pos": [-0.163, 0.856, -1.915],
+      "size": [4.343, 1.705, 2.25],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.163, 0.856, -1.765],
+      "size": [2.654, 1.705, 2.55],
+      "color": "stone",
+      "invisible": true,
+      "stopsShots": true
     }
   ]
 }

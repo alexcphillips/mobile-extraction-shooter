@@ -197,7 +197,16 @@ export function checkMap(raw, id) {
     !lib.sameSlab(s, t) && !lib.sameRun(s, t) && lib.solidsOverlap(s, t, SINK, 0.45);
   for (const [a, b] of o.buildings)
     rows.push({ kind: 'building', a, b, at: where(a, b, () => true) });
-  for (const [a, b] of o.props) rows.push({ kind: 'overlap', a, b, at: where(a, b, overlap) });
+  // a rock face is laid into its bank, over the shore's own faces and the next rock along: its solid
+  // is there to keep people out of the rock, and what it's sunk in is rock too
+  const nodeOf = (path) => path.reduce((n, k) => (Array.isArray(n) ? n[k] : n.nodes[k]), raw.nodes);
+  const bank = (path) => {
+    const n = nodeOf(path);
+    return n?.prefab?.startsWith('rock-face-') ? 'rock' : /^shore-\d+$/.test(n?.id ?? '') ? 'shore' : null;
+  };
+  const laidIn = (a, b) => [bank(a), bank(b)].includes('rock') && bank(a) && bank(b);
+  for (const [a, b] of o.props)
+    if (!laidIn(a, b)) rows.push({ kind: 'overlap', a, b, at: where(a, b, overlap) });
   for (const p of o.buried) rows.push({ kind: 'buried', a: p, at: where(p, p, () => true) });
 
   // Sunk into a floor: pairs the editor didn't already flag.
@@ -427,7 +436,12 @@ function flicker(map, prefabs, ground) {
   for (let i = 0; i < roads.length; i++)
     for (let j = i + 1; j < roads.length; j++) {
       let hit = null;
-      for (const [x, , z] of mids[j]) {
+      // two ends cut to one seam meet level along it on purpose: they touch there, never overlap
+      const ends = (r) => [mids[r][0], mids[r].at(-1)];
+      const seam = ([x, , z]) => ends(i).some((e) => Math.hypot(e[0] - x, e[2] - z) < 0.05);
+      for (const m of mids[j]) {
+        const [x, , z] = m;
+        if (ends(j).includes(m) && seam(m)) continue;
         const a = surface(roads[i], x, z);
         if (a === null) continue;
         const b = surface(roads[j], x, z);

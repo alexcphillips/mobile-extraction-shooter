@@ -119,7 +119,7 @@ export function signalExterior(bones = signalBox()) {
     D.trims(f, { color: C.trim, w: 0.1, p: 0.08 });
     D.bars(f, { color: C.cream, pane: 0.9 });
   }
-  D.corners(cornersOf(r), 0, SIGNAL_FLOOR - 0.3, C.pier, 'pier');
+  D.corners(cornersOf(r), 0, SIGNAL_FLOOR - 0.3, C.pier, 'pier', 0.18); // out past the brick's own skin
   D.corners(cornersOf(r), SIGNAL_FLOOR, SIGNAL_TOP, C.trim);
   gable(D.put, [r[0] - 0.3, r[1] - 0.3, r[2] + 0.3, r[3] + 0.3], r2(SIGNAL_TOP + 0.25), 1.5, { gable: C.cream, roof: C.roof }, 0.35);
   for (const s of ['-x', '+x']) D.sign(D.face(s, 5), 'HARBOR YARD', (r[1] + r[3]) / 2, r2(SIGNAL_FLOOR - 0.95), 0.09, { board: C.board, color: C.letter, p: 0.12, pad: 0.14 });

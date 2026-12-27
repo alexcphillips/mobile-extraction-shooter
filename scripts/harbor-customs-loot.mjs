@@ -73,7 +73,7 @@ export function customsLoot(nodes, lib, prefabs) {
   spots(ids('2-drug-lab', 'metal-shelving', [0]), blend('lab-kit'), { ...SHELF, chance: 0.4 });
   spots(ids('2-cold-store', 'cold-shelf', [0, 1, 3]), blend('pharmacy'), { ...SHELF, chance: 0.5 });
   spots(ids('2-maintenance-store', 'metal-shelving'), blend('toolbox'), { ...SHELF, chance: 0.4 });
-  spots([...ids('2-radio-room', 'field-radio-desk', [1]), ...ids('2-radio-room', 'chart-table')], blend('tech-desk'), { chance: 0.5 });
+  spots(ids('2-radio-room', 'field-radio-desk', [1]), blend('tech-desk'), { chance: 0.5 });
   spots(ids('2-case-room', 'metal-desk'), blend('office-intel'), { chance: 0.6 });
   fill('customs-loot-director-laptop', blend('tech-desk'));
   spots(ids('2-director', 'bookcase-tall'), 'documents', { ...SHELF, chance: 0.4 });
@@ -106,7 +106,7 @@ export function customsLoot(nodes, lib, prefabs) {
   fill(ids('2-file-room', 'filing-cabinet'), blend('intel-files'));
   spots(ids('2-file-room', 'file-shelf', [1, 5]), blend('intel-files'), { ...SHELF, chance: 0.35 });
   spots(ids('2-scanner-control', 'scanner-console'), blend('tech-desk'), { chance: 0.5 });
-  spots([...ids('2-intelligence', 'ops-table'), ...ids('2-intelligence', 'metal-desk', [4])], blend('office-intel'), { chance: 0.5 });
+  spots([...ids('2-intelligence', 'ops-table'), ...ids('2-intelligence', 'metal-desk', [2])], blend('office-intel'), { chance: 0.5 });
   spots(ids('2-analysts', 'metal-desk', [4]), blend('office-desk'), { chance: 0.5 });
 
   L.done('customs');
