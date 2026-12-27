@@ -238630,6 +238630,2158 @@
     },
     {
       "type": "group",
+      "name": "Ship chandler",
+      "gen": "ship-chandler",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "id": "chandler-floor-1",
+          "type": "box",
+          "pos": [325.5, 2, 339.2],
+          "size": [9.2, 0.14, 5.4],
+          "color": "#7d6f5b"
+        },
+        {
+          "id": "chandler-floor-2",
+          "type": "box",
+          "pos": [326.5, 2, 348],
+          "size": [11.2, 0.14, 12.2],
+          "color": "#7d6f5b"
+        },
+        {
+          "type": "wall",
+          "pos": [326.6, 2.14, 342],
+          "size": [11, 4, 0.2],
+          "color": "#beb59d",
+          "openings": [{ "along": 2, "width": 1.6, "bottom": 0, "top": 2.2 }]
+        },
+        {
+          "type": "wall",
+          "pos": [326.5, 2.14, 354],
+          "size": [11.2, 4, 0.2],
+          "color": "#beb59d",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [325.5, 2.14, 336.6],
+          "size": [9.2, 4, 0.2],
+          "color": "#beb59d",
+          "openings": [{ "along": 0, "width": 2.4, "bottom": 2.5, "top": 3.3, "glass": "#c2d0cc" }]
+        },
+        {
+          "type": "wall",
+          "pos": [321, 2.14, 345.3],
+          "yaw": 90,
+          "size": [17.2, 4, 0.2],
+          "color": "#beb59d",
+          "openings": [{ "along": 5.9, "width": 1.6, "bottom": 0, "top": 2.2 }]
+        },
+        {
+          "type": "wall",
+          "pos": [332, 2.14, 348],
+          "yaw": 90,
+          "size": [11.8, 4, 0.2],
+          "color": "#beb59d",
+          "openings": [
+            { "along": -2, "width": 1.6, "bottom": 0, "top": 2.2 },
+            { "along": 1.8, "width": 3.6, "bottom": 1, "top": 2.1, "glass": "#c2d0cc" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [330, 2.14, 339.3],
+          "yaw": 90,
+          "size": [5.2, 4, 0.2],
+          "color": "#beb59d",
+          "openings": []
+        },
+        {
+          "id": "chandler-door-1",
+          "type": "door",
+          "pos": [332, 2.14, 350],
+          "yaw": 90,
+          "size": [1.56, 2.18],
+          "color": "#7a4632"
+        },
+        {
+          "id": "chandler-door-2",
+          "type": "door",
+          "pos": [321, 2.14, 339.4],
+          "yaw": 90,
+          "size": [1.56, 2.18],
+          "color": "#7a4632"
+        },
+        {
+          "id": "chandler-door-3",
+          "type": "door",
+          "pos": [328.6, 2.14, 342],
+          "size": [1.56, 2.18],
+          "color": "#7a4632"
+        },
+        {
+          "id": "chandler-step-1",
+          "type": "box",
+          "pos": [332.4, 2, 350],
+          "size": [0.6, 0.11, 2],
+          "color": "#a5a196"
+        },
+        {
+          "id": "chandler-step-2",
+          "type": "box",
+          "pos": [320.6, 2, 339.4],
+          "size": [0.6, 0.11, 2],
+          "color": "#a5a196"
+        },
+        {
+          "id": "chandler-ceiling-1",
+          "type": "box",
+          "pos": [325.5, 6.14, 339.2],
+          "size": [9.2, 0.12, 5.4],
+          "color": "#96907e"
+        },
+        {
+          "id": "chandler-ceiling-2",
+          "type": "box",
+          "pos": [326.5, 6.14, 348],
+          "size": [11.2, 0.12, 12.2],
+          "color": "#96907e"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hardware-shelf",
+          "pos": [323.8, 2.14, 345.5],
+          "id": "chandler-room-1-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "hardware-shelf",
+          "pos": [323.8, 2.14, 348.5],
+          "id": "chandler-room-1-in-2",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "hardware-shelf",
+          "pos": [327.2, 2.14, 346.1],
+          "id": "chandler-room-1-in-3",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "hardware-shelf",
+          "pos": [327.2, 2.14, 349.1],
+          "id": "chandler-room-1-in-4",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "tire-counter",
+          "pos": [329.53, 2.14, 347.5],
+          "id": "chandler-room-1-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "hardware-shelf",
+          "pos": [324.5, 2.14, 353.45],
+          "id": "chandler-room-1-in-6",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "hardware-shelf",
+          "pos": [327.5, 2.14, 353.45],
+          "id": "chandler-room-1-in-7",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "rope-coil-pallet",
+          "pos": [324.02, 2.14, 341.39],
+          "id": "chandler-room-2-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "rope-coil-pallet",
+          "pos": [325.15, 2.14, 341.39],
+          "id": "chandler-room-2-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "rope-coil-pallet",
+          "pos": [326.28, 2.14, 341.39],
+          "id": "chandler-room-2-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "rope-coil-pallet",
+          "pos": [324.52, 2.14, 337.3],
+          "id": "chandler-room-2-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "rope-coil-pallet",
+          "pos": [325.65, 2.14, 337.3],
+          "id": "chandler-room-2-in-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "rope-coil-pallet",
+          "pos": [326.78, 2.14, 337.3],
+          "id": "chandler-room-2-in-6"
+        },
+        {
+          "id": "chandler-ext-board-1",
+          "type": "box",
+          "pos": [331.1, 2.64, 341.89],
+          "size": [2, 3.498, 0.02],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-base-2",
+          "type": "box",
+          "pos": [331.1, 2.14, 341.865],
+          "size": [2, 0.5, 0.07],
+          "color": "#77736a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-3",
+          "type": "box",
+          "pos": [331.1, 2.93, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-4",
+          "type": "box",
+          "pos": [331.1, 3.25, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-5",
+          "type": "box",
+          "pos": [331.1, 3.57, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-6",
+          "type": "box",
+          "pos": [331.1, 3.89, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-7",
+          "type": "box",
+          "pos": [331.1, 4.21, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-8",
+          "type": "box",
+          "pos": [331.1, 4.53, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-9",
+          "type": "box",
+          "pos": [331.1, 4.85, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-10",
+          "type": "box",
+          "pos": [331.1, 5.17, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-11",
+          "type": "box",
+          "pos": [331.1, 5.49, 341.877],
+          "size": [2, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-cornice-12",
+          "type": "box",
+          "pos": [331.099, 5.94, 341.85],
+          "size": [1.998, 0.2, 0.1],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-13",
+          "type": "box",
+          "pos": [326.4, 2.64, 354.11],
+          "size": [11, 3.498, 0.02],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-base-14",
+          "type": "box",
+          "pos": [326.4, 2.14, 354.135],
+          "size": [11, 0.5, 0.07],
+          "color": "#77736a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-15",
+          "type": "box",
+          "pos": [326.4, 2.93, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-16",
+          "type": "box",
+          "pos": [326.4, 3.25, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-17",
+          "type": "box",
+          "pos": [326.4, 3.57, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-18",
+          "type": "box",
+          "pos": [326.4, 3.89, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-19",
+          "type": "box",
+          "pos": [326.4, 4.21, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-20",
+          "type": "box",
+          "pos": [326.4, 4.53, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-21",
+          "type": "box",
+          "pos": [326.4, 4.85, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-22",
+          "type": "box",
+          "pos": [326.4, 5.17, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-23",
+          "type": "box",
+          "pos": [326.4, 5.49, 354.123],
+          "size": [11, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-cornice-24",
+          "type": "box",
+          "pos": [326.4, 5.94, 354.15],
+          "size": [10.996, 0.2, 0.1],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-25",
+          "type": "box",
+          "pos": [325.4, 2.64, 336.49],
+          "size": [9, 1.998, 0.02],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-26",
+          "type": "box",
+          "pos": [322.599, 4.64, 336.49],
+          "size": [3.398, 0.8, 0.02],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-27",
+          "type": "box",
+          "pos": [328.3, 4.64, 336.49],
+          "size": [3.2, 0.8, 0.02],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-28",
+          "type": "box",
+          "pos": [325.4, 5.442, 336.49],
+          "size": [8.996, 0.696, 0.02],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-base-29",
+          "type": "box",
+          "pos": [325.4, 2.14, 336.465],
+          "size": [9, 0.5, 0.07],
+          "color": "#77736a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-30",
+          "type": "box",
+          "pos": [325.4, 2.93, 336.477],
+          "size": [9, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-31",
+          "type": "box",
+          "pos": [325.4, 3.25, 336.477],
+          "size": [9, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-32",
+          "type": "box",
+          "pos": [325.4, 3.57, 336.477],
+          "size": [9, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-33",
+          "type": "box",
+          "pos": [325.4, 3.89, 336.477],
+          "size": [9, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-34",
+          "type": "box",
+          "pos": [325.4, 4.21, 336.477],
+          "size": [9, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-35",
+          "type": "box",
+          "pos": [325.4, 4.53, 336.477],
+          "size": [9, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-36",
+          "type": "box",
+          "pos": [322.55, 4.85, 336.477],
+          "size": [3.3, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-37",
+          "type": "box",
+          "pos": [328.35, 4.85, 336.477],
+          "size": [3.1, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-38",
+          "type": "box",
+          "pos": [322.55, 5.17, 336.477],
+          "size": [3.3, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-39",
+          "type": "box",
+          "pos": [328.35, 5.17, 336.477],
+          "size": [3.1, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-40",
+          "type": "box",
+          "pos": [325.4, 5.49, 336.477],
+          "size": [9, 0.03, 0.045],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-cornice-41",
+          "type": "box",
+          "pos": [325.4, 5.94, 336.45],
+          "size": [9, 0.2, 0.1],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-42",
+          "type": "box",
+          "pos": [324.23, 4.64, 336.46],
+          "size": [0.14, 0.8, 0.08],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-43",
+          "type": "box",
+          "pos": [326.77, 4.64, 336.46],
+          "size": [0.14, 0.8, 0.08],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-44",
+          "type": "box",
+          "pos": [325.5, 5.44, 336.46],
+          "size": [2.68, 0.14, 0.08],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-sill-45",
+          "type": "box",
+          "pos": [325.5, 4.54, 336.44],
+          "size": [2.68, 0.1, 0.12],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-46",
+          "type": "box",
+          "pos": [320.89, 2.64, 337.649],
+          "size": [0.02, 1.7, 1.898],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-47",
+          "type": "box",
+          "pos": [320.89, 2.64, 346.951],
+          "size": [0.02, 1.7, 13.498],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-48",
+          "type": "box",
+          "pos": [320.89, 4.34, 345.2],
+          "size": [0.02, 1.798, 17],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-base-49",
+          "type": "box",
+          "pos": [320.865, 2.14, 337.649],
+          "size": [0.07, 0.5, 1.898],
+          "color": "#77736a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-base-50",
+          "type": "box",
+          "pos": [320.865, 2.14, 346.951],
+          "size": [0.07, 0.5, 13.498],
+          "color": "#77736a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-51",
+          "type": "box",
+          "pos": [320.877, 2.93, 337.6],
+          "size": [0.045, 0.03, 1.8],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-52",
+          "type": "box",
+          "pos": [320.877, 2.93, 347],
+          "size": [0.045, 0.03, 13.4],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-53",
+          "type": "box",
+          "pos": [320.877, 3.25, 337.6],
+          "size": [0.045, 0.03, 1.8],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-54",
+          "type": "box",
+          "pos": [320.877, 3.25, 347],
+          "size": [0.045, 0.03, 13.4],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-55",
+          "type": "box",
+          "pos": [320.877, 3.57, 337.6],
+          "size": [0.045, 0.03, 1.8],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-56",
+          "type": "box",
+          "pos": [320.877, 3.57, 347],
+          "size": [0.045, 0.03, 13.4],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-57",
+          "type": "box",
+          "pos": [320.877, 3.89, 337.6],
+          "size": [0.045, 0.03, 1.8],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-58",
+          "type": "box",
+          "pos": [320.877, 3.89, 347],
+          "size": [0.045, 0.03, 13.4],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-59",
+          "type": "box",
+          "pos": [320.877, 4.21, 337.6],
+          "size": [0.045, 0.03, 1.8],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-60",
+          "type": "box",
+          "pos": [320.877, 4.21, 347],
+          "size": [0.045, 0.03, 13.4],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-61",
+          "type": "box",
+          "pos": [320.877, 4.53, 345.2],
+          "size": [0.045, 0.03, 17],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-62",
+          "type": "box",
+          "pos": [320.877, 4.85, 345.2],
+          "size": [0.045, 0.03, 17],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-63",
+          "type": "box",
+          "pos": [320.877, 5.17, 345.2],
+          "size": [0.045, 0.03, 17],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-64",
+          "type": "box",
+          "pos": [320.877, 5.49, 345.2],
+          "size": [0.045, 0.03, 17],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-cornice-65",
+          "type": "box",
+          "pos": [320.85, 5.94, 345.2],
+          "size": [0.1, 0.2, 16.996],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-66",
+          "type": "box",
+          "pos": [320.86, 2.14, 338.53],
+          "size": [0.08, 2.2, 0.14],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-67",
+          "type": "box",
+          "pos": [320.86, 2.14, 340.27],
+          "size": [0.08, 2.2, 0.14],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-68",
+          "type": "box",
+          "pos": [320.86, 4.342, 339.4],
+          "size": [0.08, 0.138, 1.88],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-69",
+          "type": "box",
+          "pos": [332.11, 2.64, 345.649],
+          "size": [0.02, 0.498, 7.098],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-70",
+          "type": "box",
+          "pos": [332.11, 2.64, 352.45],
+          "size": [0.02, 0.5, 3.3],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-71",
+          "type": "box",
+          "pos": [332.11, 3.14, 343.249],
+          "size": [0.02, 1.1, 2.298],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-72",
+          "type": "box",
+          "pos": [332.11, 3.14, 348.599],
+          "size": [0.02, 1.1, 1.198],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-73",
+          "type": "box",
+          "pos": [332.11, 3.14, 352.45],
+          "size": [0.02, 1.1, 3.3],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-74",
+          "type": "box",
+          "pos": [332.11, 4.242, 345.65],
+          "size": [0.02, 0.098, 7.1],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-75",
+          "type": "box",
+          "pos": [332.11, 4.24, 352.45],
+          "size": [0.02, 0.1, 3.3],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-76",
+          "type": "box",
+          "pos": [332.11, 4.34, 348.1],
+          "size": [0.02, 1.798, 12],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-base-77",
+          "type": "box",
+          "pos": [332.135, 2.14, 345.649],
+          "size": [0.07, 0.5, 7.098],
+          "color": "#77736a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-base-78",
+          "type": "box",
+          "pos": [332.135, 2.14, 352.45],
+          "size": [0.07, 0.5, 3.3],
+          "color": "#77736a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-79",
+          "type": "box",
+          "pos": [332.123, 2.93, 345.6],
+          "size": [0.045, 0.03, 7],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-80",
+          "type": "box",
+          "pos": [332.123, 2.93, 352.5],
+          "size": [0.045, 0.03, 3.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-81",
+          "type": "box",
+          "pos": [332.123, 3.25, 343.2],
+          "size": [0.045, 0.03, 2.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-82",
+          "type": "box",
+          "pos": [332.123, 3.25, 348.6],
+          "size": [0.045, 0.03, 1],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-83",
+          "type": "box",
+          "pos": [332.123, 3.25, 352.5],
+          "size": [0.045, 0.03, 3.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-84",
+          "type": "box",
+          "pos": [332.123, 3.57, 343.2],
+          "size": [0.045, 0.03, 2.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-85",
+          "type": "box",
+          "pos": [332.123, 3.57, 348.6],
+          "size": [0.045, 0.03, 1],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-86",
+          "type": "box",
+          "pos": [332.123, 3.57, 352.5],
+          "size": [0.045, 0.03, 3.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-87",
+          "type": "box",
+          "pos": [332.123, 3.89, 343.2],
+          "size": [0.045, 0.03, 2.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-88",
+          "type": "box",
+          "pos": [332.123, 3.89, 348.6],
+          "size": [0.045, 0.03, 1],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-89",
+          "type": "box",
+          "pos": [332.123, 3.89, 352.5],
+          "size": [0.045, 0.03, 3.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-90",
+          "type": "box",
+          "pos": [332.123, 4.21, 343.2],
+          "size": [0.045, 0.03, 2.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-91",
+          "type": "box",
+          "pos": [332.123, 4.21, 348.6],
+          "size": [0.045, 0.03, 1],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-92",
+          "type": "box",
+          "pos": [332.123, 4.21, 352.5],
+          "size": [0.045, 0.03, 3.2],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-93",
+          "type": "box",
+          "pos": [332.123, 4.53, 348.1],
+          "size": [0.045, 0.03, 12],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-94",
+          "type": "box",
+          "pos": [332.123, 4.85, 348.1],
+          "size": [0.045, 0.03, 12],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-95",
+          "type": "box",
+          "pos": [332.123, 5.17, 348.1],
+          "size": [0.045, 0.03, 12],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-96",
+          "type": "box",
+          "pos": [332.123, 5.49, 348.1],
+          "size": [0.045, 0.03, 12],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-cornice-97",
+          "type": "box",
+          "pos": [332.15, 5.94, 348.099],
+          "size": [0.1, 0.2, 11.998],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-98",
+          "type": "box",
+          "pos": [332.14, 2.14, 349.13],
+          "size": [0.08, 2.2, 0.14],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-99",
+          "type": "box",
+          "pos": [332.14, 2.14, 350.87],
+          "size": [0.08, 2.2, 0.14],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-100",
+          "type": "box",
+          "pos": [332.14, 4.342, 350],
+          "size": [0.08, 0.138, 1.88],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-101",
+          "type": "box",
+          "pos": [332.14, 3.14, 344.33],
+          "size": [0.08, 1.1, 0.14],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-102",
+          "type": "box",
+          "pos": [332.14, 3.14, 348.07],
+          "size": [0.08, 1.1, 0.14],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-trim-103",
+          "type": "box",
+          "pos": [332.14, 4.24, 346.2],
+          "size": [0.08, 0.14, 3.88],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-sill-104",
+          "type": "box",
+          "pos": [332.16, 3.04, 346.2],
+          "size": [0.12, 0.1, 3.88],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-105",
+          "type": "box",
+          "pos": [330.11, 2.64, 339.2],
+          "size": [0.02, 3.498, 5],
+          "color": "#51706a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-base-106",
+          "type": "box",
+          "pos": [330.135, 2.14, 339.2],
+          "size": [0.07, 0.5, 5],
+          "color": "#77736a",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-107",
+          "type": "box",
+          "pos": [330.123, 2.93, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-108",
+          "type": "box",
+          "pos": [330.123, 3.25, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-109",
+          "type": "box",
+          "pos": [330.123, 3.57, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-110",
+          "type": "box",
+          "pos": [330.123, 3.89, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-111",
+          "type": "box",
+          "pos": [330.123, 4.21, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-112",
+          "type": "box",
+          "pos": [330.123, 4.53, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-113",
+          "type": "box",
+          "pos": [330.123, 4.85, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-114",
+          "type": "box",
+          "pos": [330.123, 5.17, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-lap-115",
+          "type": "box",
+          "pos": [330.123, 5.49, 339.2],
+          "size": [0.045, 0.03, 5],
+          "color": "#5a7a73",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-cornice-116",
+          "type": "box",
+          "pos": [330.15, 5.94, 339.199],
+          "size": [0.1, 0.2, 4.998],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-shop-corner-117",
+          "type": "box",
+          "pos": [332.02, 2.64, 341.98],
+          "size": [0.22, 3.3, 0.22],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-shop-corner-118",
+          "type": "box",
+          "pos": [332.02, 2.64, 354.02],
+          "size": [0.22, 3.3, 0.22],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-shop-corner-119",
+          "type": "box",
+          "pos": [320.98, 2.64, 354.02],
+          "size": [0.22, 3.3, 0.22],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-rope-corner-120",
+          "type": "box",
+          "pos": [320.98, 2.64, 336.58],
+          "size": [0.22, 3.3, 0.22],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-rope-corner-121",
+          "type": "box",
+          "pos": [330.02, 2.64, 336.58],
+          "size": [0.22, 3.3, 0.22],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-board-122",
+          "type": "box",
+          "pos": [320.85, 4.54, 351],
+          "size": [0.1, 1, 5.52],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-123",
+          "type": "box",
+          "pos": [320.79, 5.28, 348.76],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-124",
+          "type": "box",
+          "pos": [320.79, 4.8, 348.52],
+          "size": [0.02, 0.48, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-125",
+          "type": "box",
+          "pos": [320.79, 4.64, 348.76],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-126",
+          "type": "box",
+          "pos": [320.79, 5.12, 349.16],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-127",
+          "type": "box",
+          "pos": [320.79, 5.12, 349.48],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-128",
+          "type": "box",
+          "pos": [320.79, 4.96, 349.32],
+          "size": [0.02, 0.16, 0.48],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-129",
+          "type": "box",
+          "pos": [320.79, 4.64, 349.16],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-130",
+          "type": "box",
+          "pos": [320.79, 4.64, 349.48],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-131",
+          "type": "box",
+          "pos": [320.79, 5.28, 349.96],
+          "size": [0.02, 0.16, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-132",
+          "type": "box",
+          "pos": [320.79, 5.12, 349.8],
+          "size": [0.02, 0.16, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-133",
+          "type": "box",
+          "pos": [320.79, 5.12, 350.12],
+          "size": [0.02, 0.16, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-134",
+          "type": "box",
+          "pos": [320.79, 4.96, 349.96],
+          "size": [0.02, 0.16, 0.48],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-135",
+          "type": "box",
+          "pos": [320.79, 4.64, 349.8],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-136",
+          "type": "box",
+          "pos": [320.79, 4.64, 350.12],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-137",
+          "type": "box",
+          "pos": [320.79, 5.28, 350.44],
+          "size": [0.02, 0.16, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-138",
+          "type": "box",
+          "pos": [320.79, 5.12, 350.92],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-139",
+          "type": "box",
+          "pos": [320.79, 5.12, 350.52],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-140",
+          "type": "box",
+          "pos": [320.79, 4.64, 350.44],
+          "size": [0.02, 0.48, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-141",
+          "type": "box",
+          "pos": [320.79, 4.96, 350.84],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-142",
+          "type": "box",
+          "pos": [320.79, 4.64, 350.92],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-143",
+          "type": "box",
+          "pos": [320.79, 5.28, 351.32],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-144",
+          "type": "box",
+          "pos": [320.79, 4.8, 351.24],
+          "size": [0.02, 0.48, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-145",
+          "type": "box",
+          "pos": [320.79, 4.8, 351.56],
+          "size": [0.02, 0.48, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-146",
+          "type": "box",
+          "pos": [320.79, 4.64, 351.32],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-147",
+          "type": "box",
+          "pos": [320.79, 4.8, 351.88],
+          "size": [0.02, 0.64, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-148",
+          "type": "box",
+          "pos": [320.79, 4.64, 352.04],
+          "size": [0.02, 0.16, 0.48],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-149",
+          "type": "box",
+          "pos": [320.79, 5.28, 352.68],
+          "size": [0.02, 0.16, 0.48],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-150",
+          "type": "box",
+          "pos": [320.79, 5.12, 352.52],
+          "size": [0.02, 0.16, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-151",
+          "type": "box",
+          "pos": [320.79, 4.96, 352.6],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-152",
+          "type": "box",
+          "pos": [320.79, 4.8, 352.52],
+          "size": [0.02, 0.16, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-153",
+          "type": "box",
+          "pos": [320.79, 4.64, 352.68],
+          "size": [0.02, 0.16, 0.48],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-154",
+          "type": "box",
+          "pos": [320.79, 5.28, 353.24],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-155",
+          "type": "box",
+          "pos": [320.79, 5.12, 353.16],
+          "size": [0.02, 0.16, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-156",
+          "type": "box",
+          "pos": [320.79, 5.12, 353.48],
+          "size": [0.02, 0.16, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-157",
+          "type": "box",
+          "pos": [320.79, 4.96, 353.24],
+          "size": [0.02, 0.16, 0.32],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-158",
+          "type": "box",
+          "pos": [320.79, 4.64, 353.16],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-ext-letter-159",
+          "type": "box",
+          "pos": [320.79, 4.64, 353.48],
+          "size": [0.02, 0.32, 0.16],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-parapet-1",
+          "type": "box",
+          "pos": [325.5, 6.26, 336.625],
+          "size": [9.2, 0.58, 0.25],
+          "color": "#51706a"
+        },
+        {
+          "id": "chandler-parapet-2",
+          "type": "box",
+          "pos": [321.025, 6.26, 345.425],
+          "size": [0.25, 0.58, 17.35],
+          "color": "#51706a"
+        },
+        {
+          "id": "chandler-parapet-3",
+          "type": "box",
+          "pos": [329.975, 6.26, 339.45],
+          "size": [0.25, 0.58, 5.4],
+          "color": "#51706a"
+        },
+        {
+          "id": "chandler-parapet-4",
+          "type": "box",
+          "pos": [330.975, 6.26, 342.025],
+          "size": [1.75, 0.58, 0.25],
+          "color": "#51706a"
+        },
+        {
+          "id": "chandler-parapet-5",
+          "type": "box",
+          "pos": [326.5, 6.26, 353.975],
+          "size": [10.7, 0.58, 0.25],
+          "color": "#51706a"
+        },
+        {
+          "id": "chandler-front-1",
+          "type": "box",
+          "pos": [331.975, 6.26, 343.1],
+          "size": [0.25, 0.58, 2.4],
+          "color": "#51706a"
+        },
+        {
+          "id": "chandler-front-2",
+          "type": "box",
+          "pos": [331.975, 6.26, 348],
+          "size": [0.25, 1.63, 7.4],
+          "color": "#51706a"
+        },
+        {
+          "id": "chandler-front-3",
+          "type": "box",
+          "pos": [331.975, 6.26, 352.9],
+          "size": [0.25, 0.58, 2.4],
+          "color": "#51706a"
+        },
+        {
+          "id": "chandler-coping-1",
+          "type": "box",
+          "pos": [325.5, 6.84, 336.625],
+          "size": [9.28, 0.08, 0.33],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-coping-2",
+          "type": "box",
+          "pos": [321.025, 6.84, 345.425],
+          "size": [0.33, 0.08, 17.43],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-coping-3",
+          "type": "box",
+          "pos": [329.975, 6.84, 339.45],
+          "size": [0.33, 0.08, 5.48],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-coping-4",
+          "type": "box",
+          "pos": [330.975, 6.84, 342.025],
+          "size": [1.83, 0.08, 0.33],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-coping-5",
+          "type": "box",
+          "pos": [326.5, 6.84, 353.975],
+          "size": [10.78, 0.08, 0.33],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-coping-6",
+          "type": "box",
+          "pos": [331.98, 6.84, 343.1],
+          "size": [0.36, 0.09, 2.4],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-coping-7",
+          "type": "box",
+          "pos": [331.98, 7.89, 348],
+          "size": [0.36, 0.09, 7.5],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-coping-8",
+          "type": "box",
+          "pos": [331.98, 6.84, 352.9],
+          "size": [0.36, 0.09, 2.4],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-roof",
+          "type": "box",
+          "pos": [326.5, 6.26, 348],
+          "size": [10.7, 0.03, 11.7],
+          "color": "#5b5a55",
+          "collide": false
+        },
+        {
+          "id": "chandler-roof-rope",
+          "type": "box",
+          "pos": [325.5, 6.26, 339.45],
+          "size": [8.7, 0.03, 5.4],
+          "color": "#5b5a55",
+          "collide": false
+        },
+        {
+          "id": "chandler-skylight",
+          "type": "box",
+          "pos": [326.2, 6.26, 348],
+          "size": [4.4, 0.5, 2.8],
+          "color": "#d8d0b8"
+        },
+        {
+          "id": "chandler-skylight-glass",
+          "type": "box",
+          "pos": [326.2, 6.76, 348],
+          "size": [4.1, 0.04, 2.5],
+          "color": "#c2d0cc",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-board-1",
+          "type": "box",
+          "pos": [332.125, 6.38, 348],
+          "size": [0.05, 1.2, 6.8],
+          "color": "#d8d0b8",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-2",
+          "type": "box",
+          "pos": [332.16, 7.28, 350.8],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-3",
+          "type": "box",
+          "pos": [332.16, 6.68, 351.1],
+          "size": [0.02, 0.6, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-4",
+          "type": "box",
+          "pos": [332.16, 6.48, 350.8],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-5",
+          "type": "box",
+          "pos": [332.16, 7.08, 350.3],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-6",
+          "type": "box",
+          "pos": [332.16, 7.08, 349.9],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-7",
+          "type": "box",
+          "pos": [332.16, 6.88, 350.1],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-8",
+          "type": "box",
+          "pos": [332.16, 6.48, 350.3],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-9",
+          "type": "box",
+          "pos": [332.16, 6.48, 349.9],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-10",
+          "type": "box",
+          "pos": [332.16, 7.28, 349.3],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-11",
+          "type": "box",
+          "pos": [332.16, 7.08, 349.5],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-12",
+          "type": "box",
+          "pos": [332.16, 7.08, 349.1],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-13",
+          "type": "box",
+          "pos": [332.16, 6.88, 349.3],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-14",
+          "type": "box",
+          "pos": [332.16, 6.48, 349.5],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-15",
+          "type": "box",
+          "pos": [332.16, 6.48, 349.1],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-16",
+          "type": "box",
+          "pos": [332.16, 7.28, 348.7],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-17",
+          "type": "box",
+          "pos": [332.16, 7.08, 348.1],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-18",
+          "type": "box",
+          "pos": [332.16, 7.08, 348.6],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-19",
+          "type": "box",
+          "pos": [332.16, 6.48, 348.7],
+          "size": [0.02, 0.6, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-20",
+          "type": "box",
+          "pos": [332.16, 6.88, 348.2],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-21",
+          "type": "box",
+          "pos": [332.16, 6.48, 348.1],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-22",
+          "type": "box",
+          "pos": [332.16, 7.28, 347.6],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-23",
+          "type": "box",
+          "pos": [332.16, 6.68, 347.7],
+          "size": [0.02, 0.6, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-24",
+          "type": "box",
+          "pos": [332.16, 6.68, 347.3],
+          "size": [0.02, 0.6, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-25",
+          "type": "box",
+          "pos": [332.16, 6.48, 347.6],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-26",
+          "type": "box",
+          "pos": [332.16, 6.68, 346.9],
+          "size": [0.02, 0.8, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-27",
+          "type": "box",
+          "pos": [332.16, 6.48, 346.7],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-28",
+          "type": "box",
+          "pos": [332.16, 7.28, 345.9],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-29",
+          "type": "box",
+          "pos": [332.16, 7.08, 346.1],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-30",
+          "type": "box",
+          "pos": [332.16, 6.88, 346],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-31",
+          "type": "box",
+          "pos": [332.16, 6.68, 346.1],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-32",
+          "type": "box",
+          "pos": [332.16, 6.48, 345.9],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-33",
+          "type": "box",
+          "pos": [332.16, 7.28, 345.2],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-34",
+          "type": "box",
+          "pos": [332.16, 7.08, 345.3],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-35",
+          "type": "box",
+          "pos": [332.16, 7.08, 344.9],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-36",
+          "type": "box",
+          "pos": [332.16, 6.88, 345.2],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-37",
+          "type": "box",
+          "pos": [332.16, 6.48, 345.3],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-name-ext-letter-38",
+          "type": "box",
+          "pos": [332.16, 6.48, 344.9],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#7a4632",
+          "collide": false
+        },
+        {
+          "id": "chandler-awning-1",
+          "type": "box",
+          "pos": [332.82, 4.56, 344.45],
+          "size": [0.7, 0.05, 1.3],
+          "yaw": 90,
+          "pitch": 22.62,
+          "color": "#8a4438",
+          "collide": false
+        },
+        {
+          "id": "chandler-awning-2",
+          "type": "box",
+          "pos": [332.82, 4.56, 345.15],
+          "size": [0.7, 0.05, 1.3],
+          "yaw": 90,
+          "pitch": 22.62,
+          "color": "#cfc6ae",
+          "collide": false
+        },
+        {
+          "id": "chandler-awning-3",
+          "type": "box",
+          "pos": [332.82, 4.56, 345.85],
+          "size": [0.7, 0.05, 1.3],
+          "yaw": 90,
+          "pitch": 22.62,
+          "color": "#8a4438",
+          "collide": false
+        },
+        {
+          "id": "chandler-awning-4",
+          "type": "box",
+          "pos": [332.82, 4.56, 346.55],
+          "size": [0.7, 0.05, 1.3],
+          "yaw": 90,
+          "pitch": 22.62,
+          "color": "#cfc6ae",
+          "collide": false
+        },
+        {
+          "id": "chandler-awning-5",
+          "type": "box",
+          "pos": [332.82, 4.56, 347.25],
+          "size": [0.7, 0.05, 1.3],
+          "yaw": 90,
+          "pitch": 22.62,
+          "color": "#8a4438",
+          "collide": false
+        },
+        {
+          "id": "chandler-awning-6",
+          "type": "box",
+          "pos": [332.82, 4.56, 347.95],
+          "size": [0.7, 0.05, 1.3],
+          "yaw": 90,
+          "pitch": 22.62,
+          "color": "#cfc6ae",
+          "collide": false
+        },
+        {
+          "id": "chandler-stock-1",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 2, 342.98]
+        },
+        {
+          "id": "chandler-stock-2",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 3.2, 342.98]
+        },
+        {
+          "id": "chandler-stock-3",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 2, 342.98]
+        },
+        {
+          "id": "chandler-stock-4",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 3.2, 342.98]
+        },
+        {
+          "id": "chandler-stock-5",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 2, 344.15]
+        },
+        {
+          "id": "chandler-stock-6",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 3.2, 344.15]
+        },
+        {
+          "id": "chandler-stock-7",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 2, 344.15]
+        },
+        {
+          "id": "chandler-stock-8",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 3.2, 344.15]
+        },
+        {
+          "id": "chandler-stock-9",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 2, 345.32]
+        },
+        {
+          "id": "chandler-stock-10",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 3.2, 345.32]
+        },
+        {
+          "id": "chandler-stock-11",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 2, 345.32]
+        },
+        {
+          "id": "chandler-stock-12",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 3.2, 345.32]
+        },
+        {
+          "id": "chandler-stock-13",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 2, 346.48]
+        },
+        {
+          "id": "chandler-stock-14",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 3.2, 346.48]
+        },
+        {
+          "id": "chandler-stock-15",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 2, 346.48]
+        },
+        {
+          "id": "chandler-stock-16",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 3.2, 346.48]
+        },
+        {
+          "id": "chandler-stock-17",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 2, 347.65]
+        },
+        {
+          "id": "chandler-stock-18",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 3.2, 347.65]
+        },
+        {
+          "id": "chandler-stock-19",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 2, 347.65]
+        },
+        {
+          "id": "chandler-stock-20",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 3.2, 347.65]
+        },
+        {
+          "id": "chandler-stock-21",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 2, 348.82]
+        },
+        {
+          "id": "chandler-stock-22",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [317.05, 3.2, 348.82]
+        },
+        {
+          "id": "chandler-stock-23",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 2, 348.82]
+        },
+        {
+          "id": "chandler-stock-24",
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [318.35, 3.2, 348.82]
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-anchor",
+          "pos": [333.95, 2, 338.75],
+          "id": "chandler-anchor-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-anchor",
+          "pos": [337.75, 2, 338.75],
+          "id": "chandler-anchor-2"
+        }
+      ]
+    },
+    {
+      "type": "group",
       "name": "Map labels",
       "gen": "map-labels",
       "pos": [0, 0, 0],
@@ -238792,6 +240944,7 @@
       "lock": "57a0bf1105bf",
       "mooring-store": "90c655f7745e",
       "divers-workshop": "10d6baf7e80f",
+      "ship-chandler": "70a621d460ed",
       "map-labels": "232ab0924ef0"
     }
   }

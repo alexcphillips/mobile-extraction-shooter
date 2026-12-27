@@ -2,7 +2,7 @@
 // doors, steps, ceilings and furniture, for the builders that dress it (harbor-mooring.mjs,
 // harbor-divers.mjs). Map meters, heights too. Each room may have its own height: a wall between a
 // tall room and a low one shows outside above the low roof.
-import { onWall, piece, settle } from './harbor-dorms-interior.mjs';
+import { onWall, piece, row, settle } from './harbor-dorms-interior.mjs';
 import { box, prefab, r2, r3 } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
@@ -56,9 +56,9 @@ export function planHouse({ plan, id, ground, floor, colors: C, heights = {}, hi
   };
 }
 
-/** Its furniture as prefabs: `kit` names the prefab of each thing in the plan, `walls` those that hang on a wall. */
+/** Its furniture as prefabs: `kit` names the prefab of each thing in the plan ([prefab, n] for n of them along it), `walls` those that hang on a wall. */
 export const planFurniture = ({ plan, id, floor, kit, walls = {}, yaws = {} }) => plan.rooms.flatMap((r, i) => {
-  const laid = r.things.map((t) => (walls[t.name] ? { ...onWall(walls[t.name], t.rect, r.rect), wall: true } : piece(kit[t.name], t.rect, r.rect, yaws[t.name] == null ? {} : { yaw: yaws[t.name] })));
+  const laid = r.things.flatMap((t) => (walls[t.name] ? { ...onWall(walls[t.name], t.rect, r.rect), wall: true } : Array.isArray(kit[t.name]) ? row(kit[t.name][0], t.rect, r.rect, kit[t.name][1]) : piece(kit[t.name], t.rect, r.rect, yaws[t.name] == null ? {} : { yaw: yaws[t.name] })));
   settle(laid, r.rect);
   return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `${id}-room-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, floor));
 });
