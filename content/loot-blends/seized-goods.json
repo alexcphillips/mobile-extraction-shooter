@@ -6,10 +6,12 @@
   "mix": {
     "tables": {
       "contraband": 1,
-      "high-value": 0.6,
       "documents": 0.4,
       "craftwork-fine": 0.1,
-      "safekeeping": 0.08
+      "safekeeping": 0.08,
+      "legendary-electronics": 0.258,
+      "legendary-industrial": 0.162,
+      "classified-files": 0.18
     },
     "each": true
   }

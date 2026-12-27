@@ -21,36 +21,20 @@
       "weight": 1
     },
     {
+      "item": "sealed-government-decree",
+      "weight": 1
+    },
+    {
       "item": "nuclear-research-files",
       "weight": 0.5
     },
     {
       "item": "radar-system-designs",
-      "weight": 0.5
-    },
-    {
-      "item": "sealed-government-decree",
-      "weight": 1
+      "weight": 0.3
     },
     {
       "item": "weapons-development-files",
-      "weight": 0.5
-    },
-    {
-      "item": "executive-blackmail-file",
-      "weight": 0.5
-    },
-    {
-      "item": "experimental-drug-formula",
-      "weight": 0.5
-    },
-    {
-      "item": "nuclear-facility-schematics",
-      "weight": 0.5
-    },
-    {
-      "item": "strategic-defense-plans",
-      "weight": 0.5
+      "weight": 0.3
     }
   ]
 }

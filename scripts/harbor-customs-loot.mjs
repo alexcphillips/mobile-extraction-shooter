@@ -74,13 +74,13 @@ export function customsLoot(nodes, lib, prefabs) {
   spots(ids('2-cold-store', 'cold-shelf', [0, 1, 3]), blend('pharmacy'), { ...SHELF, chance: 0.5 });
   spots(ids('2-maintenance-store', 'metal-shelving'), blend('toolbox'), { ...SHELF, chance: 0.4 });
   spots(ids('2-radio-room', 'field-radio-desk', [1]), blend('tech-desk'), { chance: 0.5 });
-  spots(ids('2-case-room', 'metal-desk'), blend('office-intel'), { chance: 0.6 });
+  spots(ids('2-case-room', 'metal-desk'), blend('secrets-desk'), { chance: 0.6 });
   fill('customs-loot-director-laptop', blend('tech-desk'));
   spots(ids('2-director', 'bookcase-tall'), 'documents', { ...SHELF, chance: 0.4 });
 
   // the strongroom, locked: the safe, the jewelry case (its own roll), high-value goods on the shelves
   fill(ids('2-strongroom', 'office-safe'), blend('strongroom'));
-  spots(ids('2-strongroom', 'dorm-shelving'), 'high-value', { ...SHELF, chance: 0.4 });
+  spots(ids('2-strongroom', 'dorm-shelving'), blend('high-value-goods'), { ...SHELF, chance: 0.4 });
 
   // ---- the seizure building, ground floor
   spots(ids('1-lobby', 'museum-vitrine'), blend('smuggler-bag'), { under: 1, chance: 0.6 });
@@ -102,11 +102,11 @@ export function customsLoot(nodes, lib, prefabs) {
   for (const id of ids('1-antiquities', 'painting-rack')) L.lean(id, `${id}-painting`, 'all-paintings', { chance: 0.5, gap: 0.16 });
 
   // ---- the seizure building, upper floor
-  fill('customs-loot-conference-laptop', blend('office-intel'));
-  fill(ids('2-file-room', 'filing-cabinet'), blend('intel-files'));
-  spots(ids('2-file-room', 'file-shelf', [1, 5]), blend('intel-files'), { ...SHELF, chance: 0.35 });
+  fill('customs-loot-conference-laptop', blend('secrets-desk'));
+  fill(ids('2-file-room', 'filing-cabinet'), blend('secrets-cabinet'));
+  spots(ids('2-file-room', 'file-shelf', [1, 5]), blend('secrets-cabinet'), { ...SHELF, chance: 0.35 });
   spots(ids('2-scanner-control', 'scanner-console'), blend('tech-desk'), { chance: 0.5 });
-  spots([...ids('2-intelligence', 'ops-table'), ...ids('2-intelligence', 'metal-desk', [2])], blend('office-intel'), { chance: 0.5 });
+  spots([...ids('2-intelligence', 'ops-table'), ...ids('2-intelligence', 'metal-desk', [2])], blend('secrets-desk'), { chance: 0.5 });
   spots(ids('2-analysts', 'metal-desk', [4]), blend('office-desk'), { chance: 0.5 });
 
   L.done('customs');

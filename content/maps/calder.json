@@ -16672,7 +16672,7 @@
                   "pos": [163, 3.75, 93.6],
                   "id": "hotel-command-folding-table-set-1",
                   "spotLoot": {
-                    "blend": "office-intel"
+                    "blend": "secrets-desk"
                   }
                 },
                 {
@@ -17035,7 +17035,7 @@
                   "id": "hotel-command-metal-desk-1-loot",
                   "pos": [171.9, 4.53, 85.45],
                   "mix": {
-                    "blend": "office-intel"
+                    "blend": "secrets-desk"
                   },
                   "chance": 0.9
                 },
@@ -17044,7 +17044,7 @@
                   "id": "hotel-command-intel",
                   "pos": [160.51, 4.51, 90.18],
                   "mix": {
-                    "blend": "intel-files"
+                    "blend": "secrets-cabinet"
                   },
                   "chance": 0.5
                 },
@@ -27023,7 +27023,7 @@
                   "id": "office-board-loot",
                   "pos": [175.5, 8.14, 214],
                   "mix": {
-                    "blend": "office-intel"
+                    "blend": "secrets-desk"
                   },
                   "chance": 0.7
                 },
@@ -47351,7 +47351,9 @@
                   "type": "lootSpawn",
                   "id": "laundromat-quarantine-loot",
                   "pos": [147.62, 1.24, 45.33],
-                  "lootTable": "high-value",
+                  "mix": {
+                    "blend": "high-value-goods"
+                  },
                   "chance": 0.12
                 },
                 {
@@ -103266,7 +103268,7 @@
           "loot": {
             "container": "filing-drawer",
             "mix": {
-              "blend": "intel-files"
+              "blend": "secrets-cabinet"
             }
           }
         },

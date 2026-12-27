@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "high-value-goods",
+  "name": "High-value goods",
+  "about": "Goods worth locking up or flagging, of any kind: top hardware, a rare machine part, a file worth a safe.",
+  "mix": {
+    "tables": {
+      "legendary-electronics": 0.43,
+      "legendary-industrial": 0.27,
+      "classified-files": 0.3
+    },
+    "each": true
+  }
+}

@@ -5,12 +5,13 @@
   "about": "A warehouse's caged stock: electronics worth locking up.",
   "mix": {
     "tables": {
-      "high-value": 0.4,
       "mythic-electronics": 0.009,
       "gadgets": 0.6,
       "computer-parts": 0.5,
       "electrical": 0.2,
-      "legendary-electronics": 0.1
+      "legendary-electronics": 0.27,
+      "legendary-industrial": 0.11,
+      "classified-files": 0.12
     },
     "each": true
   }

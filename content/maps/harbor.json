@@ -33476,7 +33476,7 @@
           "loot": {
             "container": "filing-drawer",
             "mix": {
-              "blend": "intel-files"
+              "blend": "secrets-cabinet"
             }
           }
         },
@@ -33489,7 +33489,7 @@
           "loot": {
             "container": "filing-drawer",
             "mix": {
-              "blend": "intel-files"
+              "blend": "secrets-cabinet"
             }
           }
         },
@@ -40957,7 +40957,7 @@
           "loot": {
             "container": "laptop-bag",
             "mix": {
-              "blend": "office-intel"
+              "blend": "secrets-desk"
             }
           }
         },
@@ -41143,7 +41143,7 @@
           "id": "customs-2-case-room-18-in-2-loot",
           "pos": [285.7, 4.98, 393.75],
           "mix": {
-            "blend": "office-intel"
+            "blend": "secrets-desk"
           },
           "chance": 0.6
         },
@@ -41158,14 +41158,18 @@
           "type": "lootSpawn",
           "id": "customs-2-strongroom-20-in-4-loot",
           "pos": [297.64, 5.19, 406.08],
-          "lootTable": "high-value",
+          "mix": {
+            "blend": "high-value-goods"
+          },
           "chance": 0.4
         },
         {
           "type": "lootSpawn",
           "id": "customs-2-strongroom-20-in-5-loot",
           "pos": [297.64, 5.19, 407.63],
-          "lootTable": "high-value",
+          "mix": {
+            "blend": "high-value-goods"
+          },
           "chance": 0.4
         },
         {
@@ -41342,7 +41346,7 @@
           "id": "customs-2-file-room-29-in-2-loot",
           "pos": [317.73, 5.23, 393.54],
           "mix": {
-            "blend": "intel-files"
+            "blend": "secrets-cabinet"
           },
           "chance": 0.35
         },
@@ -41351,7 +41355,7 @@
           "id": "customs-2-file-room-29-in-6-loot",
           "pos": [319.8, 5.23, 395.35],
           "mix": {
-            "blend": "intel-files"
+            "blend": "secrets-cabinet"
           },
           "chance": 0.35
         },
@@ -41369,7 +41373,7 @@
           "id": "customs-2-intelligence-32-in-2-loot",
           "pos": [317.35, 5.17, 409.8],
           "mix": {
-            "blend": "office-intel"
+            "blend": "secrets-desk"
           },
           "chance": 0.5
         },
@@ -41378,7 +41382,7 @@
           "id": "customs-2-intelligence-32-in-7-loot",
           "pos": [322.36, 4.98, 409.62],
           "mix": {
-            "blend": "office-intel"
+            "blend": "secrets-desk"
           },
           "chance": 0.5
         },
@@ -266151,7 +266155,7 @@
       "dorms-block-1": "2a40d1fc097d",
       "dorms-halls-2": "72094d1a3078",
       "dorms-halls-1": "9ab628d0bd01",
-      "customs": "70ed9f56e60c",
+      "customs": "38cb8265deeb",
       "customs-grounds": "16148c340d00",
       "depot-warehouse": "bebbcffd7b69",
       "depot-gate": "090b6d943a9e",

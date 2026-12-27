@@ -8,7 +8,8 @@
       "household": 1,
       "documents": 0.5,
       "intel": 0.45,
-      "mythic-intel": 0.02,
+      "classified-files": 0.1,
+      "mythic-intel": 0.022,
       "gadgets": 0.5
     },
     "each": true

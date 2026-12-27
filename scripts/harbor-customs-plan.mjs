@@ -286,7 +286,7 @@ export const FLOORS = [
         things: [T('radio desk', 272.3, 388.3, 276.3, 389.1), T('equipment rack', 277.3, 388.4, 277.9, 389.4, true), T('equipment rack', 277.3, 389.5, 277.9, 390.5, true)],
       },
       {
-        name: 'Case room', why: 'against the atrium\'s wall, the hall round it: a case board, a desk', loot: 'office-desk, office-intel',
+        name: 'Case room', why: 'against the atrium\'s wall, the hall round it: a case board, a desk', loot: 'office-desk, secrets-desk',
         rect: [283, 390.4, 288, 394.4], kind: 'room', label: [285.5, 391.5],
         things: [T('case board', 283, 391.2, 283.1, 393.6), T('desk', 284.8, 393.3, 286.6, 394.2), T('filing', 287.35, 390.7, 287.95, 391.2), T('filing', 287.35, 391.3, 287.95, 391.8)],
       },
@@ -328,7 +328,7 @@ export const FLOORS = [
         ],
       },
       {
-        name: 'File room', why: 'the case files, shelved: unlocked, reached only through the conference room', loot: 'intel-files',
+        name: 'File room', why: 'the case files, shelved: unlocked, reached only through the conference room', loot: 'secrets-cabinet',
         rect: [314.4, 393.2, 323.8, 397.2], kind: 'room', label: [320, 394.5],
         things: [
           T('file shelves', 315.6, 393.25, 321, 393.75, true), T('file shelves', 318, 395.1, 321.8, 395.6, true),
@@ -355,7 +355,7 @@ export const FLOORS = [
         ],
       },
       {
-        name: 'Intelligence', why: 'the ops table, a case board, desks; two windows you climb out of onto the lobby roof', loot: 'office-intel',
+        name: 'Intelligence', why: 'the ops table, a case board, desks; two windows you climb out of onto the lobby roof', loot: 'secrets-desk',
         rect: [314.4, 406.4, 323.8, 412.8], kind: 'room', label: [317.6, 407.8],
         windows: [[315.2, 412.8, 317.2, 412.8], [320.8, 412.8, 322.8, 412.8]], // low sills: climbed through onto the roof (players only: the AI doesn't vault)
         things: [
@@ -364,7 +364,7 @@ export const FLOORS = [
         ],
       },
       {
-        name: 'Analysts', why: 'over the seizure room: desks, the seizure files; two windows you climb out of onto the lobby roof', loot: 'office-desk, intel-files',
+        name: 'Analysts', why: 'over the seizure room: desks, the seizure files; two windows you climb out of onto the lobby roof', loot: 'office-desk, secrets-cabinet',
         rect: [323.8, 406.4, 333, 412.8], kind: 'room',
         windows: [[324.6, 412.8, 326.6, 412.8], [329.6, 412.8, 331.6, 412.8]], // low sills onto the roof, like intelligence's
         things: [T('desk block', 325, 408.8, 328.2, 410.6), T('desk', 329.5, 409.3, 331.1, 410.2), T('filing', 332.35, 406.8, 332.95, 407.3), T('filing', 332.35, 407.4, 332.95, 407.9)],

@@ -270,7 +270,7 @@ export function calderLoot(nodes, lib, prefabs) {
   );
   L.fill('hotel-loot-command-safe', blend('command-safe'), SAFE);
   // the command post's files are the one cabinet of secrets on the map
-  L.fill('hotel-loot-command-files', blend('intel-files'));
+  L.fill('hotel-loot-command-files', blend('secrets-cabinet'));
   // plain record drawers: the law firm's, the shopkeeper's
   L.fill(
     [
@@ -293,13 +293,13 @@ export function calderLoot(nodes, lib, prefabs) {
     blend('bank-records'),
   );
   L.spot('hotel-command-ops-table-1', 'hotel-command-ops-loot', 'intel');
-  tables(['hotel-command-folding-table-set-1'], blend('office-intel'));
-  onDesk('hotel-command-metal-desk-1', blend('office-intel'), 0.9);
+  tables(['hotel-command-folding-table-set-1'], blend('secrets-desk'));
+  onDesk('hotel-command-metal-desk-1', blend('secrets-desk'), 0.9);
   L.fill('hotel-command-server-rack-1', blend('military-server'));
   L.fill('hotel-loot-command-arms', blend('armory', 0.05));
   L.fill('hotel-loot-post-arms', blend('armory', 0.05));
   // papers on the command room's side table, behind its key; the blend carries mythic intel
-  L.spot('hotel-command-folding-table', 'hotel-command-intel', blend('intel-files'), {
+  L.spot('hotel-command-folding-table', 'hotel-command-intel', blend('secrets-cabinet'), {
     at: [0.5, 0],
     chance: 0.5,
   });
@@ -356,7 +356,7 @@ export function calderLoot(nodes, lib, prefabs) {
     L.fill(f, mix({ groceries: 1 }, { empty: 0.4 }));
   L.spot('office-sales-ops-table-1', 'office-demo-loot', blend('tech-desk'), { chance: 0.7 });
   L.fill(['office-loot-voltex-laptop', 'office-loot-board-laptop'], blend('tech-desk', 0.1));
-  L.spot('office-board-conference-table-long-1', 'office-board-loot', blend('office-intel'), {
+  L.spot('office-board-conference-table-long-1', 'office-board-loot', blend('secrets-desk'), {
     chance: 0.7,
   });
   L.fill('office-loot-server-1', blend('server-highend'));
@@ -591,7 +591,7 @@ export function calderLoot(nodes, lib, prefabs) {
     );
   // quarantine (key): the flagged sacks' long shot, and its shelf of bags
   // (on the shelf's free middle deck: the cart's sacks are drawn, and nothing lies in them)
-  L.spot(lm('f36-belongings-shelf'), lm('quarantine-loot'), 'high-value', {
+  L.spot(lm('f36-belongings-shelf'), lm('quarantine-loot'), blend('high-value-goods'), {
     at: [0.33, 0],
     under: 1.3,
     chance: 0.12,

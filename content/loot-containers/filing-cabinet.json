@@ -5,8 +5,8 @@
   "grid": [4, 2],
   "loot": {
     "tables": {
-      "documents": 0.85,
-      "intel": 0.15
+      "documents": 1,
+      "gadgets": 0.25
     },
     "empty": 0.5,
     "each": true

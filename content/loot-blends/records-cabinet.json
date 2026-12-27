@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "records-cabinet",
   "name": "Records cabinet",
-  "about": "An ordinary records cabinet: files and ledgers, and what else an office keeps in a drawer: supplies, a drive, a working report. Secret files belong to intel-files, a place's own paperwork to its own blend.",
+  "about": "An ordinary records cabinet: files and ledgers, and what else an office keeps in a drawer: supplies, a drive, a working report. Secret files belong to secrets-cabinet, a place's own paperwork to its own blend.",
   "mix": {
     "tables": {
       "documents": 1,

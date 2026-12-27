@@ -305,7 +305,9 @@
     "tables": {
       "military-gear": 1,
       "meds": 1,
-      "high-value": 0.4,
+      "legendary-electronics": 0.17,
+      "legendary-industrial": 0.11,
+      "classified-files": 0.12,
       "gadgets": 0.5
     }
   }

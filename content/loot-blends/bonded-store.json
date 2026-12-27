@@ -7,8 +7,10 @@
     "tables": {
       "bar": 1,
       "contraband": 0.6,
-      "high-value": 0.15,
-      "top-shelf": 0.08
+      "top-shelf": 0.08,
+      "legendary-electronics": 0.065,
+      "legendary-industrial": 0.041,
+      "classified-files": 0.045
     },
     "each": true
   }

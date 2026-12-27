@@ -8,7 +8,8 @@ The two containers with the most rules: the safe, a locked room's reward, and th
 
 - **No more than 2 filing cabinets in one room** *(user's call)*, and one is usually enough, only in a room where records are kept (an office, a records room), not in every back room or flat. A drawer nearly always pays (containers.md → How full), so each cabinet added is more of the same papers. `scripts/mapkit/filing-cabinets.test.mjs` finds the rooms by the walls and doors between cabinets on the compiled map (maps don't record rooms).
 - **Records are in the filing cabinets, not on the desks** *(user's call)*: a desk or table spot rolls the place's loot (electronics, the trade's kit, the worker's things) with `documents` only now and then. That holds for the desk prefabs' own spots too. Drawer after drawer of documents makes searching dull and floods a map with one kind of loot.
-- **An ordinary records drawer holds no secrets and no valuables** *(user's call)*: `records-cabinet` rolls `documents` and a few desk `gadgets`, never `intel`, jewelry or household goods, so an everyday drawer can't turn up a top find. Secret files are the `intel-files` blend, for the one room on a map that would keep them.
+- **An ordinary records drawer holds no secrets and no valuables** *(user's call)*: `records-cabinet` rolls `documents` and a few desk `gadgets`, never `intel`, jewelry or household goods, so an everyday drawer can't turn up a top find. Secret files are the `secrets-cabinet` blend, for the one room on a map that would keep them.
+- **A filing cabinet placed without a blend is still an ordinary one**: the `filing-cabinet` and `filing-drawer` kinds' own mix is the plain records mix, with no `intel` in it, so secrets turn up only where a map names `secrets-cabinet`.
 - **A place with its own paperwork gets its own records table** (a bank's `bank-records`), not `documents` and `intel`: see map-loot.md → What goes wrong.
 
 ### Safes
