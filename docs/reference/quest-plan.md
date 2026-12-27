@@ -12,7 +12,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 
 ## What is wrong with the set in the game
 
-1. **Killing a real player doesn't count.** A quest for PMC kills counts only AI PMCs, and a player kill gives no XP. In a PvP game that makes the best fight in the raid worth nothing to a quest.
+1. **Killing a real player didn't count**, for quests or XP. Fixed: they count as PMCs.
 2. **Two quests wait on a key that almost never turns up.** The bank's and the server room's keys are each on the whole of Calder in about one raid in thirty, for all parties together. Both quests sit in the middle of a chain, so everything after them waits too.
 3. **The levels have a hole in them.** The quests open steadily up to level 6. The next needs level 11, but every quest before it only brings a player to level 7. At roughly 500 XP a raid (an estimate) that is about 55 raids with nothing new.
 4. **One chain a vendor means one hard quest stops that vendor.** And every quest is needed for the top level, so none can be skipped.

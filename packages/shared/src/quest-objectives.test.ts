@@ -10,6 +10,7 @@ import type { Gear } from './sim/gear';
 import { applyInventory } from './sim/looting';
 import { limitPouch, pouchAdd, pouchCount, pouchTake } from './sim/quest-pouch';
 import {
+  isTarget,
   acceptQuest,
   builtAsAsked,
   completeQuest,
@@ -27,7 +28,7 @@ import { addGround } from './sim/ground';
 import { HEAD } from './sim/health';
 import { recordQuests, zoneKey, type KillFact, type QuestRecord } from './sim/quest-record';
 import { gearItems, keptGear, startQuests, startRaid } from './sim/raid';
-import { createState, spawnCharacter, type PlayerInput } from './sim/state';
+import { createState, spawnCharacter, type Character, type PlayerInput } from './sim/state';
 import { step } from './sim/step';
 import { TEST_ITEMS as items } from './sim/test-items';
 import { createWeapon, createWeaponStats, weaponStats } from './sim/weapons';
@@ -541,6 +542,33 @@ describe('the quest record in the sim', () => {
     const k = state.raid!.records![c.id]!.kills[0]!;
     expect(k).toMatchObject({ enemy: 'scav-type', hit: 'head', zones: [key] });
     expect(k.distance).toBeCloseTo(10);
+  });
+});
+
+describe('real players killed', () => {
+  const mate = { enemy: undefined };
+  const stranger = { enemy: undefined, player: true as const };
+
+  it('count as PMCs and as anyone, never as another faction; party members as no one', () => {
+    expect(isTarget(kill(stranger), ['pmc'], enemies)).toBe(true);
+    expect(isTarget(kill(stranger), undefined, enemies)).toBe(true);
+    expect(isTarget(kill(stranger), ['scav', 'boss'], enemies)).toBe(false);
+    expect(isTarget(kill(mate), ['pmc'], enemies)).toBe(false);
+    expect(isTarget(kill(mate), undefined, enemies)).toBe(false);
+  });
+
+  it('are recorded as players unless they were in the party', () => {
+    const state = createState(1);
+    startRaid(state, map, 600);
+    const [me, friend, other, loner] = [0, 5, 10, 15].map((x) =>
+      spawnCharacter(state, world, x, 0),
+    ) as [Character, Character, Character, Character];
+    state.raid!.sides = { [me.id]: 'us', [friend.id]: 'us', [other.id]: 'them' };
+    state.events = [friend, other, loner].map((c) => ({ type: 'death', target: c.id, by: me.id }));
+    recordQuests(state);
+    const kills = state.raid!.records![me.id]!.kills;
+    expect(kills.map((k) => k.player)).toEqual([undefined, true, true]);
+    expect(kills.every((k) => k.enemy === undefined)).toBe(true);
   });
 });
 

@@ -70,8 +70,8 @@ function isSnapshot(v: unknown): boolean {
 }
 
 /**
- * A result's quest record (sim/quest-record.ts), checked for shape and size only: like
- * kills and markers, the phone's sim is trusted for what happened (PvE).
+ * A result's quest record (sim/quest-record.ts), checked for shape and size only: it comes
+ * from the raid server's own sim, never from a phone.
  */
 function parseRecord(raw: unknown): QuestRecord | string {
   const bad = 'record is malformed';
@@ -89,6 +89,7 @@ function parseRecord(raw: unknown): QuestRecord | string {
     if (typeof k.distance !== 'number' || !(k.distance >= 0)) return bad;
     for (const f of ['enemy', 'weapon', 'hit'] as const)
       if (k[f] !== undefined && typeof k[f] !== 'string') return bad;
+    if (k.player !== undefined && k.player !== true) return bad;
   }
   if (exit !== undefined && !(isSnapshot(exit) && typeof (exit as { at: unknown }).at === 'string'))
     return bad;
@@ -211,6 +212,14 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
       (players as number) > (kills as number))
   )
     return 'players must be a whole number up to the kills';
+  const { playerHeads } = raw;
+  if (
+    playerHeads !== undefined &&
+    (!Number.isInteger(playerHeads) ||
+      (playerHeads as number) < 0 ||
+      (playerHeads as number) > ((players as number | undefined) ?? 0))
+  )
+    return 'playerHeads must be a whole number up to the players';
   const killed = raw.killed === undefined ? undefined : parseKilled(raw.killed, kills as number);
   if (typeof killed === 'string') return killed;
   const record = raw.record === undefined ? undefined : parseRecord(raw.record);
@@ -242,6 +251,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(investigated !== undefined ? { investigated: investigated as string[] } : {}),
     ...(killed !== undefined ? { killed } : {}),
     ...(players !== undefined ? { players: players as number } : {}),
+    ...(playerHeads !== undefined ? { playerHeads: playerHeads as number } : {}),
     ...(record !== undefined ? { record } : {}),
     ...(searched !== undefined ? { searched: searched as number } : {}),
     ...(raw.keepGear === true ? { keepGear: true } : {}),
@@ -607,8 +617,6 @@ async function endRaid(
   if (duration !== undefined && end.seconds > duration + RAIDS.slackSeconds)
     return ['invalid', `${end.seconds} s is longer than the raid`];
   if (end.kills > RAIDS.maxKills) return ['invalid', `${end.kills} kills is too many`];
-  if ((end.playerHeads ?? 0) > (end.players ?? 0))
-    return ['invalid', 'more players killed to the head than killed'];
   if ((end.detail?.length ?? 0) > RAIDS.maxDetail) return ['invalid', 'detail is too long'];
 
   const current = await profileResponse(db, account);
@@ -685,13 +693,10 @@ async function endRaid(
   const foundOut = gearWorth(items, gear, true);
   depositInto(profile, items);
   // PMC XP (2026-11-11): from the kills and searches reported, by the shared rules.
-  profile.xp += raidXp(
-    end.how,
-    end.seconds,
-    end.killed ?? [],
-    end.searched ?? 0,
-    loadEnemies(),
-  ).total;
+  profile.xp += raidXp(end.how, end.seconds, end.killed ?? [], end.searched ?? 0, loadEnemies(), {
+    count: end.players ?? 0,
+    heads: end.playerHeads ?? 0,
+  }).total;
 
   const results = await db.batch([
     db

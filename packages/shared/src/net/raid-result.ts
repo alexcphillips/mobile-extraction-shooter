@@ -17,7 +17,7 @@ import { raidXp, type RaidKillXp } from '../xp';
 export interface Tally {
   kills: number;
   killed: RaidKillXp[];
-  /** Players killed outside their own party, for the rankings (features/leaderboards.md). */
+  /** Players killed outside their own party, for XP and the rankings (features/leaderboards.md). */
   players: number;
   /** Of those players, the ones killed with a shot to the head (features/profile-page.md). */
   playerHeads: number;
@@ -44,7 +44,10 @@ export function raidResult(
   spawn: string,
 ): EndRaidRequest {
   const seconds = state.tick / TICK_RATE;
-  const xp = raidXp(how, seconds, tally.killed, tally.searched, enemies);
+  const xp = raidXp(how, seconds, tally.killed, tally.searched, enemies, {
+    count: tally.players,
+    heads: tally.playerHeads,
+  });
   const gear = JSON.parse(JSON.stringify(c.gear)) as Gear;
   settleFound(gear, xp.runThrough, how === 'extracted');
   const record = state.raid?.records?.[c.id];

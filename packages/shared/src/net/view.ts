@@ -523,8 +523,10 @@ export function raidView(raid: RaidState | null, viewer: EntityId): RaidState | 
   if (!raid) return raid;
   const own = <T>(m: Record<string, T>): Record<string, T> =>
     String(viewer) in m ? { [viewer]: m[viewer]! } : {};
+  // Who is with whom stays on the raid server: a stranger's party would be theirs to read.
+  const { sides: _sides, ...rest } = raid;
   const out: RaidState = {
-    ...raid,
+    ...rest,
     investigate: raid.investigate.filter((s) => s.holder === viewer),
   };
   if (raid.searches) {

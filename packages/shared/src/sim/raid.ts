@@ -107,6 +107,11 @@ export interface RaidState {
    * here has nothing to pay with.
    */
   wallet?: Record<string, number>;
+  /**
+   * Each player's party, by player id: a kill inside it isn't a player kill for quests. A
+   * player not here has none. The raid server's alone (net/view.ts leaves it out).
+   */
+  sides?: Record<string, string>;
 }
 
 /** What a player's active quests want in a raid on a map (quests.ts raidObjectives). */

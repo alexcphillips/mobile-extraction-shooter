@@ -996,6 +996,7 @@ export {
   levelOf,
   levelProgress,
   raidXp,
+  type PlayerKills,
   underLevel,
   xpForLevel,
   type RaidKillXp,

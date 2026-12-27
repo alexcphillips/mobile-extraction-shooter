@@ -52,14 +52,15 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - So a new player's first spare magazines and sights wait on those two quests. That's accepted: the lock is short.
 
 **PMC level**
-- One XP total per account. Quests give the most XP; raids give some for kills and first searches, more for getting out, much less for a run-through.
+- One XP total per account. Quests give the most XP; raids give some for kills (a real player outside your party as an AI PMC) and first searches, more for getting out, much less for a run-through.
 - The PMC level only gates quests. Vendor levels go by reputation and spending alone.
 
 ## Objectives
 
 ### How a quest is judged
 - **The sim records facts, shared `quests.ts` judges them.** Each player's raid keeps a quest record in the raid state: kills with their details, zones entered, quest spots used, and the exit. The server, the results screen and the raid's Quests tab all use the same judge (`raidProgress`), and a co-op guest gets its record through the state sync. Kill credit goes to the killer only, as XP does *(user's call)*.
-- A raid result sends its record; the server checks only its shape and size, trusting the phone's sim as it does for kills. PvE only: see raids.md → Trusted from the phone.
+- **A real player counts as a PMC, for quests and XP** *(user's call)*: in a PvP game the best fight in the raid has to be worth something. One in the killer's own party counts for neither.
+- The raid server sends the record with the player's result, from its own sim, so the API checks only its shape and size. A phone never sends one (raids.md).
 - **Steps:** objectives carry a step (1 if left out). A step opens once every objective in the steps before it is done. Steps open **between raids only**: what a raid sets up is fixed when it starts.
 
 ### Kinds

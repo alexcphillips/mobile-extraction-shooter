@@ -34,6 +34,9 @@ export const XP = {
 /** A kill's XP by faction, for an enemy type that doesn't set its own. */
 export const FACTION_XP: Record<Faction, number> = { scav: 40, pmc: 100, boss: 400 };
 
+/** What killing a real player outside your party is worth: a PMC, as the AI ones are. */
+export const PLAYER_XP = FACTION_XP.pmc;
+
 /** What killing one of an enemy type is worth. */
 export function enemyXp(def: Pick<EnemyDef, 'faction' | 'xp'>): number {
   return def.xp ?? FACTION_XP[def.faction];
@@ -72,6 +75,12 @@ export interface RaidKillXp {
   head?: true;
 }
 
+/** The real players killed outside the killer's party, and how many of them to the head. */
+export interface PlayerKills {
+  count: number;
+  heads: number;
+}
+
 /** A raid's XP, line by line, as the results screen shows it. */
 export interface RaidXp {
   kills: number;
@@ -92,7 +101,7 @@ export function isRunThrough(how: RaidOutcome, seconds: number, base: number): b
 
 /**
  * Works out a raid's XP. `enemies` gives each kill's enemy type; a type it doesn't know
- * (removed since) is worth nothing.
+ * (removed since) is worth nothing. `players` are killed on top of those.
  */
 export function raidXp(
   how: RaidOutcome,
@@ -100,9 +109,10 @@ export function raidXp(
   killed: readonly RaidKillXp[],
   searched: number,
   enemies: ReadonlyMap<string, Pick<EnemyDef, 'faction' | 'xp'>>,
+  players: PlayerKills,
 ): RaidXp {
-  let kills = 0;
-  let headshots = 0;
+  let kills = players.count * PLAYER_XP;
+  let headshots = players.heads * Math.round(PLAYER_XP * XP.headshotBonus);
   for (const k of killed) {
     const def = enemies.get(k.enemy);
     if (!def) continue;

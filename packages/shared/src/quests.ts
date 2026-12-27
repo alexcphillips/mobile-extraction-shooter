@@ -1,4 +1,4 @@
-import type { EnemyDef } from './content/enemies';
+import type { EnemyDef, Faction } from './content/enemies';
 import { itemDef, type ItemDb } from './content/items';
 import {
   isRaidObjective,
@@ -435,14 +435,21 @@ export interface RaidProgress {
 
 type Factions = ReadonlyMap<string, Pick<EnemyDef, 'faction'>>;
 
-/** Whether a kill is of one of the targets (enemy type ids or factions); none is anyone. */
+/** The faction a real player counts as. */
+const PLAYER_FACTION: Faction = 'pmc';
+
+/**
+ * Whether a kill is of one of the targets (enemy type ids or factions); none is anyone. A
+ * real player is a PMC; one of the killer's own party is never a target.
+ */
 export function isTarget(
   kill: KillFact,
   targets: readonly string[] | undefined,
   enemies?: Factions,
 ): boolean {
-  if (!kill.enemy) return false;
+  if (!kill.enemy && !kill.player) return false;
   if (!targets?.length) return true;
+  if (!kill.enemy) return targets.includes(PLAYER_FACTION);
   const faction = enemies?.get(kill.enemy)?.faction;
   return targets.includes(kill.enemy) || (!!faction && targets.includes(faction));
 }

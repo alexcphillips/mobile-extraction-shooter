@@ -96,6 +96,7 @@ import {
   raidObjectives,
   raidProgress,
   raidXp,
+  type PlayerKills,
   type RaidKillXp,
   startQuests,
   type Profile,
@@ -1145,6 +1146,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const killList: RaidKill[] = [];
   /** Your kills' enemy types and headshots, for PMC XP (2026-11-11). */
   const xpKills: RaidKillXp[] = [];
+  /** Real players you killed outside your party, for PMC XP. */
+  const xpPlayers: PlayerKills = { count: 0, heads: 0 };
   /** Containers you searched first, for PMC XP. */
   let searched = 0;
   /** The enemy type that killed you, if one did. */
@@ -1223,7 +1226,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const investigated = investigatedBy(sim, player.id);
     const record = sim.raid?.records?.[player.id];
     // What the server will give, worked out the same way (xp.ts).
-    const xp = raidXp(how, seconds, xpKills, searched, types);
+    const xp = raidXp(how, seconds, xpKills, searched, types, xpPlayers);
     // What the server will count, worked out the same way on copies of what it's sent
     // (settled, so found-in-raid value counts): quest items it takes.
     const settled = keptGear(structuredClone(player.gear), keepAll);
@@ -1701,6 +1704,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         killList.push({ name: names.get(e.target) ?? 'Unknown', tick: sim.tick });
         const enemy = entityById(sim, e.target)?.look?.type;
         if (enemy) xpKills.push(e.head ? { enemy, head: true } : { enemy });
+        // The raid server names the dead only when they're a player (DeathEvent.name).
+        else if (e.name && !mates.has(e.target)) {
+          xpPlayers.count++;
+          if (e.head) xpPlayers.heads++;
+        }
       } else if (e.type === 'search' && e.by === player.id) {
         searched++;
       } else if (e.type === 'death' && e.target === player.id) {

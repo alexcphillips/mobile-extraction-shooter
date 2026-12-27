@@ -36,6 +36,8 @@ export interface Snapshot {
 export interface KillFact extends Snapshot {
   /** The enemy's type id; missing for a character without one (a player). */
   enemy?: string;
+  /** A real player outside the killer's party: counts as a PMC. Missing for one inside it. */
+  player?: true;
   /** The gun's item it was done with, or KNIFE_ID; missing for a grenade. */
   weapon?: string;
   /** Fitted to that gun. */
@@ -76,6 +78,12 @@ export interface UseSetup {
   count?: number;
   /** Seconds from the raid's start it's open for. */
   within?: number;
+}
+
+/** Whether two players are in one party. */
+function sameSide(raid: NonNullable<SimState['raid']>, a: EntityId, b: EntityId): boolean {
+  const side = raid.sides?.[a];
+  return side !== undefined && side === raid.sides?.[b];
 }
 
 /** A record for a player, made on first use. */
@@ -141,6 +149,7 @@ export function recordQuests(state: SimState): void {
       const watch = raid.watch?.[killer.id] ?? [];
       rec.kills.push({
         ...(dead.look ? { enemy: dead.look.type } : {}),
+        ...(!dead.ai && !dead.look && !sameSide(raid, killer.id, dead.id) ? { player: true } : {}),
         ...(weapon ? { weapon } : {}),
         attachments: gun
           ? Object.values(gun.attachments ?? {}).filter((a): a is string => !!a)

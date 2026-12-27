@@ -259,7 +259,7 @@ The user's brief: **a few dollars** for extra vault squares, an extra stash page
 ## Quests (planned 2026-11-13 with the user; re-planned 2026-12-09)
 The whole set is being redone: the plan is [reference/quest-plan.md](reference/quest-plan.md), its shape agreed with the user. Rules: features/vendors-and-quests.md (Quests, Quest chains, Objectives); its Quest chains part is rewritten with QR-3.
 
-- [ ] **QR-1. What the plan needs from the code.** A real player's death counts as a PMC kill for quests and gives XP, own party left out (`isTarget` in shared quests.ts, `count` in net/raid-loop.ts); a quest reward can be a key with fewer uses. The Objectives part of vendors-and-quests.md still says raid results are PvE only and trusted from the phone: check it against the raid server and correct it. Shared code: `deploy:all`. **Read:** reference/quest-plan.md.
+- [ ] **QR-1. What the plan still needs from the code.** A quest reward can be a key with fewer uses. Shared code: `deploy:all`. **Read:** reference/quest-plan.md.
 - [ ] **QR-2. Checks for the climb.** A script that works out each quest's raids and fails one outside its band, and the content test for strands, spare reputation and PMC levels in place of the one-chain test. Check the share of a map one player searches against real raids.
 - [ ] **QR-3. The quests that don't need Harbor**, with Calder's new spots (`scripts/calder-quests.mjs`) and the vendor levels' new reputation needs. A quest whose id goes leaves any vendor lock that names it.
 - **Harbor's quests** are HB-5's.

@@ -60,6 +60,11 @@ describe('raid checkpoints', () => {
     expect((JSON.parse(scenarioCheckpoint()) as { v: number }).v).toBe(CHECKPOINT_VERSION);
   });
 
+  it.each(versions)('knows the parties of a version %i checkpoint', (v) => {
+    const { sim, seats } = loadCheckpoint(JSON.parse(CHECKPOINT_FIXTURES[v]!));
+    expect(seats.map((s) => sim.raid!.sides![s.id!])).toEqual([...SCENARIO_PLAYERS]);
+  });
+
   it("refuses what isn't a checkpoint, one from newer code, and one with no version", () => {
     const good = JSON.parse(CHECKPOINT_FIXTURES[CHECKPOINT_VERSION]!) as Record<string, unknown>;
     expect(() => loadCheckpoint(null)).toThrow();

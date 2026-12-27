@@ -74,6 +74,7 @@ function setup() {
     ] as never,
     open: { [me.id]: ['a'], [hidden.id]: ['b'] },
     wallet: { [me.id]: 5, [hidden.id]: 99_999 },
+    sides: { [me.id]: 'mine', [hidden.id]: 'theirs' },
   } as never;
   const sync = new RaidSync(state, world, 150, items);
   let copy: unknown = JSON.parse(JSON.stringify(sync.join(state, me.id)));
@@ -108,7 +109,10 @@ describe("a player's view of the raid", () => {
     });
     // I hit the one in the open; so does the one behind the wall, whose hit I only watch.
     state.events.push(hit(me.id), hit(hidden.id));
-    const seen = sync.next(state).get(me.id)!.e.filter((e) => e.type === 'damage');
+    const seen = sync
+      .next(state)
+      .get(me.id)!
+      .e.filter((e) => e.type === 'damage');
     expect(seen).toEqual([hit(me.id), { ...hit(hidden.id), absorbed: 0, wear: 0 }]);
   });
 
@@ -181,6 +185,7 @@ describe("a player's view of the raid", () => {
     // My raid records only.
     expect(view.raid!.investigate.map((s) => s.marker)).toEqual(['mine']);
     expect(view.raid!.wallet).toEqual({ [me.id]: 5 });
+    expect(view.raid).not.toHaveProperty('sides');
     expect(JSON.stringify(view)).not.toContain('99999');
     expect(sync.missed).toEqual([]);
   });

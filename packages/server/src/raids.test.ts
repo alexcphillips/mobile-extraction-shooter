@@ -317,6 +317,22 @@ describe('raids', () => {
     expect(after.profile.xp).toBe(Math.round(220 * 1.3));
   });
 
+  it('gives a real player killed the XP of an AI PMC, and keeps the headshot', async () => {
+    const client = await signedIn();
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
+    const path = `/raids/${raid!.id}/end`;
+    expect(
+      (await client.fails('POST', path, { ...end(profile.gear), players: 1, playerHeads: 2 }))
+        .message,
+    ).toMatch(/playerHeads/);
+    const after = await client.ok('POST', path, {
+      ...end(profile.gear),
+      players: 1,
+      playerHeads: 1,
+    });
+    expect(after.profile.xp).toBe(Math.round(150 * 1.3));
+  });
+
   it('refuses XP reports past the limits', async () => {
     const client = await signedIn();
     const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });

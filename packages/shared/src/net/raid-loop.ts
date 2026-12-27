@@ -297,7 +297,7 @@ export interface RaidCheckpoint {
  * kept (checkpoint-fixtures.ts, written by scripts/checkpoint-fixture.mjs) and the test
  * resumes every one of them: a version without its fixture fails it.
  */
-export const CHECKPOINT_VERSION = 3;
+export const CHECKPOINT_VERSION = 4;
 
 /** Each version's step to the next, changing the checkpoint in place. */
 const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
@@ -305,6 +305,14 @@ const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
   1: (c) => void nameOwnRounds(c.sim),
   // Saved while the knife was an item in the gear: it's only a hand now (sim/knife.ts).
   2: (c) => void retireKnife(c),
+  // Saved before the sim knew the parties: without them a party kill would count for quests.
+  3: (c) => {
+    const { sim, seats } = c as unknown as RaidCheckpoint;
+    if (sim.raid)
+      sim.raid.sides = Object.fromEntries(
+        seats.flatMap((s) => (s.id === null ? [] : [[s.id, s.joiner.group]])),
+      );
+  },
 };
 
 /**
@@ -650,8 +658,10 @@ export class RaidLoop {
     );
     rollLootSpawns(sim, map, content.items, content.lootTables, content.lootBlends);
     startRaid(sim, map, this.seconds);
+    const sides: Record<string, string> = (sim.raid!.sides = {});
     for (const s of this.seats.values()) {
       const c = s.character!;
+      sides[c.id] = s.joiner.group;
       openExtractions(
         sim,
         c,
@@ -970,7 +980,7 @@ export class RaidLoop {
           killer.tally.kills++;
           const enemy = sim.entities.find((x) => x.id === e.target)?.look?.type;
           if (enemy) killer.tally.killed.push(e.head ? { enemy, head: true } : { enemy });
-          // A player killed, not one of the killer's own party: the rankings' player kills.
+          // A player killed, not one of the killer's own party: for XP and the rankings.
           if (victim && victim.joiner.group !== killer.joiner.group) {
             killer.tally.players++;
             if (e.head) killer.tally.playerHeads++;
