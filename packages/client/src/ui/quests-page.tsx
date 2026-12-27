@@ -86,8 +86,9 @@ function Rewards({ items, q }: { items: ItemDb; q: QuestDef }): ReactNode {
         <ItemTile
           key={i}
           items={items}
-          item={newStashItem(items, { item: r.item, count: r.count ?? 1 })}
+          item={newStashItem(items, { item: r.item, count: r.count ?? 1, left: r.left })}
           count={r.count ?? 1}
+          note={r.left !== undefined ? `${r.left} use${r.left === 1 ? '' : 's'}` : undefined}
         />
       ))}
     </div>

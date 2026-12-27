@@ -284,6 +284,14 @@ const stackOf = z.strictObject({
   count: z.int().min(1).optional(),
 });
 
+const rewardItemSchema = stackOf.extend({
+  /**
+   * For a key: the uses left on it, fewer than a new one's (the quest before a locked room
+   * gives its key with one). A new one's if left out; optional, so still format 1.
+   */
+  left: z.int().min(1).optional(),
+});
+
 export const questSchema = z.strictObject({
   formatVersion: z.literal(QUEST_FORMAT_VERSION),
   id: idSchema,
@@ -309,7 +317,7 @@ export const questSchema = z.strictObject({
     .strictObject({
       money: z.int().min(0).default(0),
       /** Into the stash, in this order. */
-      items: z.array(stackOf).default([]),
+      items: z.array(rewardItemSchema).default([]),
       /** Reputation with the vendor who gives it, toward its levels. */
       rep: z.number().min(0).default(0),
       /** PMC XP, the fastest way to level. */
@@ -473,6 +481,10 @@ export function checkQuests(
       if (!def) bad(`no reward item "${r.item}"`);
       if (def!.type === 'quest') bad(`rewards a quest item`);
       if ((r.count ?? 1) > stackSize(def!)) bad(`${r.count} "${r.item}" is more than a stack`);
+      if (r.left === undefined) continue;
+      if (def!.type !== 'key' || def!.uses === undefined)
+        bad(`"${r.item}" has no uses to have ${r.left} left of`);
+      else if (r.left > def!.uses) bad(`"${r.item}" has only ${def!.uses} uses, not ${r.left}`);
     }
     for (const l of q.rewards.repLoss ?? []) {
       if (!vendors.has(l.vendor)) bad(`takes rep from no vendor "${l.vendor}"`);

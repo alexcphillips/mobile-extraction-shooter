@@ -822,7 +822,12 @@ function QuestForm(props: { editor: QuestEditor; state: QuestEditorState; quest:
                 items={rewardable(items)}
                 value={r.item}
                 onPick={(id) =>
-                  setItems(rewards.items.map((x, j) => (j === i ? { ...x, item: id } : x)))
+                  setItems(
+                    // Uses left are the old key's own.
+                    rewards.items.map((x, j) =>
+                      j === i ? { ...x, item: id, left: undefined } : x,
+                    ),
+                  )
                 }
               />
               {max > 1 && (
@@ -836,6 +841,23 @@ function QuestForm(props: { editor: QuestEditor; state: QuestEditorState; quest:
                         if (j !== i) return x;
                         const count = Math.min(max, Math.max(1, Math.round(v ?? 1)));
                         return count === 1 ? { item: x.item } : { ...x, count };
+                      }),
+                    )
+                  }
+                />
+              )}
+              {def?.type === 'key' && def.uses !== undefined && (
+                <Num
+                  label="Uses"
+                  value={r.left ?? def.uses}
+                  min={1}
+                  onChange={(v) =>
+                    setItems(
+                      rewards.items.map((x, j) => {
+                        if (j !== i) return x;
+                        const { left: _left, ...rest } = x;
+                        const left = Math.min(def.uses!, Math.max(1, Math.round(v ?? def.uses!)));
+                        return left === def.uses ? rest : { ...rest, left };
                       }),
                     )
                   }

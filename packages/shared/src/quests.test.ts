@@ -256,6 +256,19 @@ describe('quests', () => {
     expect(p.quests.watches).toEqual({ status: 'done' });
   });
 
+  it('give a key with only the uses the quest says', () => {
+    const p = profile();
+    const key = (left?: number) => ({ item: 'worn-key', ...(left ? { left } : {}) });
+    const q = quest({ ...watches, id: 'keys', rewards: { items: [key(1), key()] } });
+    p.quests.radio = { status: 'done' };
+    p.quests.keys = { status: 'active', progress: { give: 3 } };
+    expect(completeQuest(p, items, q)).toBeNull();
+    const got = p.stash[0]!.items.map((g) => g.item).filter((i) => i.item === 'worn-key');
+    expect(got.map((i) => i.left)).toEqual([1, 2]);
+    // It's a profile that still loads.
+    expect(() => loadContent(PROFILE_FORMAT, JSON.parse(JSON.stringify(p)), 'p')).not.toThrow();
+  });
+
   it('give a gun empty', () => {
     const p = profile();
     const gun = quest({ ...watches, id: 'gun', rewards: { money: 0, items: [{ item: 'rifle' }] } });
@@ -343,5 +356,10 @@ describe('checkQuests', () => {
         rewards: { money: 0, items: [{ item: 'cash', count: 5000 }], rep: 0, xp: 0 },
       }),
     ).toThrow(/more than a stack/);
+    const gives = (item: string, left: number) =>
+      check(quest({ ...radio, rewards: { items: [{ item, left }] } }));
+    expect(gives('worn-key', 1)).not.toThrow();
+    expect(gives('worn-key', 3)).toThrow(/only 2 uses/);
+    expect(gives('medkit', 1)).toThrow(/no uses/);
   });
 });

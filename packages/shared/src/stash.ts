@@ -139,6 +139,8 @@ export interface NewStack {
   count?: number | undefined;
   /** For a gun: the attachments it comes fitted with. */
   attachments?: readonly string[] | undefined;
+  /** For a key: its uses left, if fewer than a new one's (a quest's reward). */
+  left?: number | undefined;
 }
 
 /**
@@ -148,7 +150,11 @@ export interface NewStack {
  * can't pay out for rounds it never cost.
  */
 export function newStashItem(items: ItemDb, s: NewStack): Item {
-  if (itemDef(items, s.item).type !== 'weapon') return createItem(items, s.item, s.count ?? 1);
+  if (itemDef(items, s.item).type !== 'weapon') {
+    const item = createItem(items, s.item, s.count ?? 1);
+    if (s.left !== undefined && item.left !== undefined) item.left = Math.min(item.left, s.left);
+    return item;
+  }
   return createWeapon(items, s.item, s.attachments);
 }
 
@@ -173,6 +179,7 @@ export function addToStash(
       item: s.item,
       count: Math.min(s.count ?? 1, stackSize(itemDef(items, s.item))),
       attachments: s.attachments,
+      left: s.left,
     });
     let left = item.count;
     for (let i = 0; i < n && left > 0; i++) left = addItem(items, pages[(page + i) % n]!, item);

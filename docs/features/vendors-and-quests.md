@@ -34,7 +34,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - Each quest is given by a vendor and lives on that vendor's page (a Quests tab beside the Shop). There's no separate quests page.
 - A quest opens once the quests it requires are done, which makes a chain per vendor. A quest can need a PMC level. Until both the level and the required quests are met, it shows locked and says what it's waiting for, so you can see what's coming, as with vendor offers.
 - What a quest asks is its objectives: see **Objectives** below.
-- Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room. A reward can also take reputation from other vendors.
+- Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room. A reward can also take reputation from other vendors. A key can be given with fewer uses than a new one: a quest into a locked room follows one that gives its key with a single use, so it never waits on finding one, and the key isn't a way in for good.
 - The server does all buying, selling, standing and quest progress; the client only shows it. A stash edit that changes standing is refused.
 
 **Quest chains** *(planned with the user)*
