@@ -22,6 +22,9 @@ const T = (name, x0, z0, x1, z1, tall = false, kind = '') => ({ name, rect: [x0,
 export const LINE = 150, RAIL = 3, BRANCH = 362, BUFFER = 234.6;
 /** The portal: its mouth (facing east), the gate, and how far the bore runs behind it; half its width inside. */
 export const PORTAL = { mouth: 356, gate: 353.6, back: 344, half: 4, lid: 8.1 };
+/** The gate's door, opened by the lever in the rail depot's signal box: for how long, seconds. A walk there
+ * takes most of it and a sprint about half, so a squad that stops to fight on the way has to run the rest. */
+export const GATE_ID = 'portal-gate', OPEN_FOR = 90;
 /** The room off the bore's north side, behind the gate, and the ground the way out covers. */
 export const ROOM = [346.5, 140.5, 352, 146], EXTRACT = [346.5, 140.5, 352, 153.5];
 /** The straight cut through the bank from the bend to the portal, at the rails' height. */

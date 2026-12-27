@@ -174,6 +174,8 @@ export function railBones() {
   ];
 }
 
+/** How far a stairwell's rail stands back from the hole: under the 0.03 its posts are half as wide as. */
+const LIP = 0.02;
 /** The signal box, y 0 its floor. */
 export function signalBox() {
   const [a, b, c, d] = BOX, F = SIGNAL_FLOOR, st = SIGNAL[0].stair, [dx0, , dx1] = SIGNAL[0].door;
@@ -192,8 +194,10 @@ export function signalBox() {
     { type: 'door', id: 'signal-door', pos: [(dx0 + dx1) / 2, 0, d], size: [r2(dx1 - dx0 - 0.04), 2.28], color: LOOK.door },
     ...ided('signal-upper', union([inner], [hole], r2(F - SLAB), F, LOOK.boards)),
     { type: 'stairs', id: 'signal-stair', color: LOOK.boards, pos: [r3((st[0] + st[2]) / 2), 0, r3((inner[1] + st[3]) / 2)], yaw: 90, size: [r3(st[3] - inner[1]), F, r3(st[2] - st[0])], thickness: 0.25 },
-    ...railing('signal-rail', [st[0] + 0.05, st[3] + 0.05], [st[2] - 0.05, st[3] + 0.05], F, LOOK.steel),
-    ...railing('signal-rail-w', [st[0] - 0.05, inner[1] + 0.05], [st[0] - 0.05, st[3] + 0.05], F, LOOK.steel),
+    // the rails' faces reach just over the hole: set back from it, they leave a lip of floor that carries
+    // whoever hugs the rail on the way down
+    ...railing('signal-rail', [st[0] + 0.05, st[3] + LIP], [st[2] - 0.05, st[3] + LIP], F, LOOK.steel),
+    ...railing('signal-rail-w', [st[0] - LIP, inner[1] + 0.05], [st[0] - LIP, st[3] + LIP], F, LOOK.steel),
     ...ided('signal-roof', union([grow(BOX, 0.5)], [], SIGNAL_TOP, r2(SIGNAL_TOP + 0.25), LOOK.roof)),
   ];
 }

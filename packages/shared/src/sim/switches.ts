@@ -1,4 +1,4 @@
-import { TICK_SECONDS } from '../tick';
+import { TICK_RATE, TICK_SECONDS } from '../tick';
 import type { CollisionWorld } from '../world/collision-world';
 import type { Character, EntityId, SimState } from './state';
 import { unset } from './unset';
@@ -7,7 +7,8 @@ import { touchDoor } from './touched';
 /*
  * Switches (design.md → Switches, 2026-11-05). A switch is anything solid tagged in the map.
  * Used once, each of its rows opens a door, at once or after a timer, and can play a noise
- * the whole map hears. A door a switch opens stays locked until then. Enemies never use a
+ * the whole map hears. A door a switch opens stays locked until then, and may shut and lock
+ * again after a while (a way out that's open for a short time only). Enemies never use a
  * switch and don't react to its noises: those are sounds, with no part in the AI's hearing.
  */
 
@@ -29,7 +30,7 @@ export interface SwitchEvent {
   index: number;
 }
 
-/** A switch's door has opened, its timer done. */
+/** A switch's door has opened, its timer done, or has shut again. */
 export interface DoorSwitchedEvent {
   type: 'doorSwitched';
   door: number;
@@ -53,6 +54,9 @@ export function tickSwitches(state: SimState, world: CollisionWorld): void {
   }
   for (let i = 0; i < state.doors.length; i++) {
     const d = state.doors[i]!;
+    // Even with someone in the doorway, or standing there would hold it open all raid: it
+    // pushes them aside as they next move, as a door opened into them does.
+    if (d.shutsAt !== undefined && state.tick >= d.shutsAt) shutDoor(state, world, i);
     if (d.opening === undefined) continue;
     d.opening -= TICK_SECONDS;
     touchDoor(state, i);
@@ -151,5 +155,20 @@ function openDoor(
   if (world.doors[i]!.vanishes) d.gone = true;
   world.setDoorOpen(i, true, !!d.flipped);
   if (d.gone) world.setDoorGone(i, true);
+  const { openFor } = world.doors[i]!;
+  if (openFor !== undefined) d.shutsAt = state.tick + Math.round(openFor * TICK_RATE);
   state.events.push({ type: 'doorSwitched', door: i, sound });
+}
+
+/** Back as the raid began: in its doorway, shut and locked. Its switch has been used. */
+function shutDoor(state: SimState, world: CollisionWorld, i: number): void {
+  const d = state.doors[i]!;
+  touchDoor(state, i);
+  delete d.shutsAt;
+  delete d.gone;
+  d.open = false;
+  d.locked = true;
+  world.setDoorGone(i, false);
+  world.setDoorOpen(i, false, !!d.flipped);
+  state.events.push({ type: 'doorSwitched', door: i, sound: world.doors[i]!.shutNoise });
 }

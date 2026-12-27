@@ -72,7 +72,15 @@ function compile(nodes: MapNode[]) {
   return compileMap(map, prefabs);
 }
 
-const lever = (rows: { opens: string; timer?: number; noise?: string; lasts?: number }[]) =>
+interface Row {
+  opens: string;
+  timer?: number;
+  noise?: string;
+  lasts?: number;
+  openNoise?: string;
+  openFor?: number;
+}
+const lever = (rows: Row[]) =>
   ({
     type: 'box',
     pos: [0, 0, 5],
@@ -223,6 +231,78 @@ describe('switches', () => {
     for (let i = 0; i < TICK_RATE * 2; i++) step(state, world, NO_ITEMS, {}, nav);
     expect(state.doors[0]!.locked).toBe(false);
     expect(locked[0]).toBe(0);
+  });
+});
+
+describe('a door that shuts again (HB-6)', () => {
+  const gate = (openFor?: number) =>
+    raid([
+      LIFT_AT,
+      lever([
+        { opens: 'lift-1/gate', openNoise: 'gate-release', ...(openFor !== undefined && { openFor }) },
+      ]),
+    ]);
+
+  it('stands open for its time, then shuts and locks for the raid', () => {
+    const { state, world, run } = gate(5);
+    const whole = world.isDoorGone(0);
+    run(4.9, true);
+    expect(state.doors[0]).toMatchObject({ open: true, gone: true, locked: false });
+    run(0.2);
+    expect(state.doors[0]).toMatchObject({ open: false, locked: true });
+    expect(state.doors[0]!.gone).toBeUndefined();
+    expect(state.doors[0]!.shutsAt).toBeUndefined();
+    expect(world.isDoorGone(0)).toBe(whole);
+    // The switch is spent: it can't be opened twice.
+    run(1, true);
+    expect(state.doors[0]!.open).toBe(false);
+  });
+
+  it('plays its noise as it opens and again as it shuts', () => {
+    const { state, world, player } = gate(1);
+    const heard: unknown[] = [];
+    for (let t = 0; t < TICK_RATE * 2; t++) {
+      step(state, world, NO_ITEMS, { [player.id]: { ...INPUT, ...(t === 0 && { switch: 0 }) } });
+      heard.push(...state.events.filter((e) => e.type === 'doorSwitched').map((e) => ({ ...e })));
+      state.events.length = 0;
+    }
+    expect(heard).toEqual([
+      { type: 'doorSwitched', door: 0, sound: 'gate-release' },
+      { type: 'doorSwitched', door: 0, sound: 'gate-release' },
+    ]);
+  });
+
+  it('shuts on someone in the doorway and puts them out of it', () => {
+    const { state, world, run, player } = gate(1);
+    run(0.5, true);
+    const stood = spawnCharacter(state, world, 0, 0.1);
+    for (let t = 0; t < TICK_RATE; t++)
+      step(state, world, NO_ITEMS, { [player.id]: INPUT, [stood.id]: INPUT });
+    expect(state.doors[0]!.open).toBe(false);
+    expect(Math.abs(stood.z)).toBeGreaterThan(0.3);
+    expect(stood.health.dead).toBe(false);
+  });
+
+  it('stays open with no time given', () => {
+    const { state, run } = gate();
+    run(60, true);
+    expect(state.doors[0]!.open).toBe(true);
+    expect(state.doors[0]!.shutsAt).toBeUndefined();
+  });
+
+  it('cuts the way for AI again once it shuts', () => {
+    const map = compile([LIFT_AT, lever([{ opens: 'lift-1/gate', openFor: 1 }])]);
+    const world = new CollisionWorld(map.world);
+    const nav = new NavGrid(world);
+    const state = createState(1);
+    const player = spawnCharacter(state, world, 0, 6);
+    const locked = (nav as unknown as { doorLocked: Uint8Array }).doorLocked;
+    step(state, world, NO_ITEMS, { [player.id]: INPUT }, nav);
+    step(state, world, NO_ITEMS, { [player.id]: { ...INPUT, switch: 0 } }, nav);
+    step(state, world, NO_ITEMS, {}, nav);
+    expect(locked[0]).toBe(0);
+    for (let i = 0; i < TICK_RATE * 2; i++) step(state, world, NO_ITEMS, {}, nav);
+    expect(locked[0]).toBe(1);
   });
 });
 

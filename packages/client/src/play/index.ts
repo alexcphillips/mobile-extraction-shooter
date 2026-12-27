@@ -2052,7 +2052,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     aiDebug?.update(enemyChars);
     tutorialCard?.update(camera, player, alive && !screenOpen && !ended);
     enemyBars?.update(camera, alive && !screenOpen && !ended);
-    updateDoors(mapView, sim.doors, dtMs / 1000);
+    updateDoors(mapView, sim.doors, dtMs / 1000, sim.tick);
     updateSearchedLooks(mapView, sim.loot);
     updateGlass(mapView, sim.glass);
     if (aimMarker) {

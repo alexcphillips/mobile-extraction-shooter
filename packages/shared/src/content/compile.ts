@@ -465,6 +465,7 @@ interface PendingSwitch extends Omit<SwitchDef, 'rows'> {
     noise?: string | undefined;
     lasts?: number | undefined;
     openNoise?: string | undefined;
+    openFor?: number | undefined;
   }[];
 }
 
@@ -617,7 +618,12 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
     ...s,
     rows: s.rows.map((r) => {
       const door = doorIndex(s.id, r.opens);
-      out.doors![door]!.switched = true;
+      const def = out.doors![door]!;
+      def.switched = true;
+      if (r.openFor !== undefined) {
+        def.openFor = r.openFor;
+        if (r.openNoise !== undefined) def.shutNoise = r.openNoise;
+      }
       const timer = r.timer ?? 0;
       return {
         door,

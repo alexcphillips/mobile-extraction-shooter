@@ -5276,6 +5276,20 @@
         "y": 0.6,
         "height": 2.4
       }
+    },
+    {
+      "id": "west-portal",
+      "name": "West portal",
+      "points": [
+        [346.5, 140.5],
+        [352, 140.5],
+        [352, 153.5],
+        [346.5, 153.5]
+      ],
+      "extraction": {
+        "y": 3,
+        "height": 3
+      }
     }
   ],
   "nodes": [
@@ -50938,49 +50952,49 @@
         {
           "id": "signal-rail-post-1",
           "type": "box",
-          "pos": [510.75, 3.6, 135.15],
+          "pos": [510.75, 3.6, 135.12],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-post-2",
           "type": "box",
-          "pos": [511.85, 3.6, 135.15],
+          "pos": [511.85, 3.6, 135.12],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-post-3",
           "type": "box",
-          "pos": [512.95, 3.6, 135.15],
+          "pos": [512.95, 3.6, 135.12],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-post-4",
           "type": "box",
-          "pos": [514.05, 3.6, 135.15],
+          "pos": [514.05, 3.6, 135.12],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-post-5",
           "type": "box",
-          "pos": [515.15, 3.6, 135.15],
+          "pos": [515.15, 3.6, 135.12],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-post-6",
           "type": "box",
-          "pos": [516.25, 3.6, 135.15],
+          "pos": [516.25, 3.6, 135.12],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-top",
           "type": "box",
-          "pos": [513.5, 4.6, 135.15],
+          "pos": [513.5, 4.6, 135.12],
           "size": [0.06, 0.05, 5.5],
           "yaw": 90,
           "pitch": 0,
@@ -50990,7 +51004,7 @@
         {
           "id": "signal-rail-mid",
           "type": "box",
-          "pos": [513.5, 4.08, 135.15],
+          "pos": [513.5, 4.08, 135.12],
           "size": [0.04, 0.04, 5.5],
           "yaw": 90,
           "pitch": 0,
@@ -51000,29 +51014,29 @@
         {
           "id": "signal-rail-w-post-1",
           "type": "box",
-          "pos": [510.65, 3.6, 133.75],
+          "pos": [510.68, 3.6, 133.75],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-w-post-2",
           "type": "box",
-          "pos": [510.65, 3.6, 134.45],
+          "pos": [510.68, 3.6, 134.435],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-w-post-3",
           "type": "box",
-          "pos": [510.65, 3.6, 135.15],
+          "pos": [510.68, 3.6, 135.12],
           "size": [0.06, 1, 0.06],
           "color": "#4f565b"
         },
         {
           "id": "signal-rail-w-top",
           "type": "box",
-          "pos": [510.65, 4.6, 134.45],
-          "size": [0.06, 0.05, 1.4],
+          "pos": [510.68, 4.6, 134.44],
+          "size": [0.06, 0.05, 1.37],
           "yaw": 0,
           "pitch": 0,
           "color": "#4f565b",
@@ -51031,8 +51045,8 @@
         {
           "id": "signal-rail-w-mid",
           "type": "box",
-          "pos": [510.65, 4.08, 134.45],
-          "size": [0.04, 0.04, 1.4],
+          "pos": [510.68, 4.08, 134.44],
+          "size": [0.04, 0.04, 1.37],
           "yaw": 0,
           "pitch": 0,
           "color": "#4f565b",
@@ -51085,7 +51099,692 @@
           "prefab": "signal-lever-frame",
           "pos": [513, 3.6, 137.54],
           "id": "signal-2-in-1",
-          "yaw": 180
+          "yaw": 180,
+          "switch": {
+            "name": "Inland gate",
+            "useTime": 3,
+            "rows": [{ "opens": "portal-gate", "openNoise": "gate-release", "openFor": 90 }]
+          }
+        },
+        {
+          "id": "signal-2-in-1-board",
+          "type": "box",
+          "pos": [513, 3.72, 137.23],
+          "size": [3.5, 0.3, 0.02],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-1",
+          "type": "box",
+          "pos": [514.343, 3.916, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-2",
+          "type": "box",
+          "pos": [514.343, 3.814, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-3",
+          "type": "box",
+          "pos": [514.343, 3.78, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-4",
+          "type": "box",
+          "pos": [514.241, 3.916, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-5",
+          "type": "box",
+          "pos": [514.139, 3.882, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-6",
+          "type": "box",
+          "pos": [514.224, 3.882, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-7",
+          "type": "box",
+          "pos": [514.241, 3.78, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-8",
+          "type": "box",
+          "pos": [514.156, 3.848, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-9",
+          "type": "box",
+          "pos": [514.139, 3.78, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-10",
+          "type": "box",
+          "pos": [514.071, 3.814, 137.216],
+          "size": [0.034, 0.136, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-11",
+          "type": "box",
+          "pos": [514.037, 3.78, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-12",
+          "type": "box",
+          "pos": [513.901, 3.916, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-13",
+          "type": "box",
+          "pos": [513.935, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-14",
+          "type": "box",
+          "pos": [513.867, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-15",
+          "type": "box",
+          "pos": [513.901, 3.848, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-16",
+          "type": "box",
+          "pos": [513.935, 3.78, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-17",
+          "type": "box",
+          "pos": [513.867, 3.78, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-18",
+          "type": "box",
+          "pos": [513.799, 3.916, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-19",
+          "type": "box",
+          "pos": [513.697, 3.882, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-20",
+          "type": "box",
+          "pos": [513.782, 3.882, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-21",
+          "type": "box",
+          "pos": [513.799, 3.78, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-22",
+          "type": "box",
+          "pos": [513.714, 3.848, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-23",
+          "type": "box",
+          "pos": [513.697, 3.78, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-24",
+          "type": "box",
+          "pos": [513.612, 3.916, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-25",
+          "type": "box",
+          "pos": [513.629, 3.814, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-26",
+          "type": "box",
+          "pos": [513.561, 3.814, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-27",
+          "type": "box",
+          "pos": [513.612, 3.78, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-28",
+          "type": "box",
+          "pos": [513.374, 3.916, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-29",
+          "type": "box",
+          "pos": [513.425, 3.814, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-30",
+          "type": "box",
+          "pos": [513.357, 3.814, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-31",
+          "type": "box",
+          "pos": [513.374, 3.78, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-32",
+          "type": "box",
+          "pos": [513.255, 3.916, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-33",
+          "type": "box",
+          "pos": [513.289, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-34",
+          "type": "box",
+          "pos": [513.221, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-35",
+          "type": "box",
+          "pos": [513.255, 3.848, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-36",
+          "type": "box",
+          "pos": [513.289, 3.78, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-37",
+          "type": "box",
+          "pos": [513.221, 3.78, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-38",
+          "type": "box",
+          "pos": [513.119, 3.916, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-39",
+          "type": "box",
+          "pos": [513.119, 3.78, 137.216],
+          "size": [0.034, 0.136, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-40",
+          "type": "box",
+          "pos": [512.983, 3.916, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-41",
+          "type": "box",
+          "pos": [513.017, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-42",
+          "type": "box",
+          "pos": [513, 3.848, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-43",
+          "type": "box",
+          "pos": [513.017, 3.814, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-44",
+          "type": "box",
+          "pos": [512.983, 3.78, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-45",
+          "type": "box",
+          "pos": [512.779, 3.916, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-46",
+          "type": "box",
+          "pos": [512.813, 3.814, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-47",
+          "type": "box",
+          "pos": [512.745, 3.814, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-48",
+          "type": "box",
+          "pos": [512.779, 3.78, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-49",
+          "type": "box",
+          "pos": [512.66, 3.916, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-50",
+          "type": "box",
+          "pos": [512.677, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-51",
+          "type": "box",
+          "pos": [512.609, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-52",
+          "type": "box",
+          "pos": [512.66, 3.848, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-53",
+          "type": "box",
+          "pos": [512.677, 3.78, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-54",
+          "type": "box",
+          "pos": [512.507, 3.916, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-55",
+          "type": "box",
+          "pos": [512.541, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-56",
+          "type": "box",
+          "pos": [512.524, 3.848, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-57",
+          "type": "box",
+          "pos": [512.541, 3.814, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-58",
+          "type": "box",
+          "pos": [512.507, 3.78, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-59",
+          "type": "box",
+          "pos": [512.405, 3.916, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-60",
+          "type": "box",
+          "pos": [512.303, 3.882, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-61",
+          "type": "box",
+          "pos": [512.388, 3.882, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-62",
+          "type": "box",
+          "pos": [512.405, 3.78, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-63",
+          "type": "box",
+          "pos": [512.32, 3.848, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-64",
+          "type": "box",
+          "pos": [512.303, 3.78, 137.216],
+          "size": [0.034, 0.068, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-65",
+          "type": "box",
+          "pos": [512.184, 3.916, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-66",
+          "type": "box",
+          "pos": [512.235, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-67",
+          "type": "box",
+          "pos": [512.201, 3.848, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-68",
+          "type": "box",
+          "pos": [512.167, 3.814, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-69",
+          "type": "box",
+          "pos": [512.218, 3.78, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-70",
+          "type": "box",
+          "pos": [511.997, 3.916, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-71",
+          "type": "box",
+          "pos": [512.031, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-72",
+          "type": "box",
+          "pos": [511.963, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-73",
+          "type": "box",
+          "pos": [511.997, 3.848, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-74",
+          "type": "box",
+          "pos": [511.963, 3.814, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-75",
+          "type": "box",
+          "pos": [511.997, 3.78, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-76",
+          "type": "box",
+          "pos": [511.861, 3.916, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-77",
+          "type": "box",
+          "pos": [511.895, 3.814, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-78",
+          "type": "box",
+          "pos": [511.827, 3.814, 137.216],
+          "size": [0.034, 0.102, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-79",
+          "type": "box",
+          "pos": [511.861, 3.78, 137.216],
+          "size": [0.102, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-80",
+          "type": "box",
+          "pos": [511.64, 3.916, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-81",
+          "type": "box",
+          "pos": [511.691, 3.882, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-82",
+          "type": "box",
+          "pos": [511.657, 3.848, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-83",
+          "type": "box",
+          "pos": [511.623, 3.814, 137.216],
+          "size": [0.034, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
+        },
+        {
+          "id": "signal-2-in-1-word-84",
+          "type": "box",
+          "pos": [511.674, 3.78, 137.216],
+          "size": [0.068, 0.034, 0.008],
+          "color": "#26282a",
+          "collide": false
         },
         {
           "type": "prefab",
@@ -86646,608 +87345,1303 @@
           "collide": false
         },
         {
-          "id": "portal-gate-n",
-          "type": "box",
-          "pos": [353.6, 0.43, 148],
-          "size": [0.12, 3.71, 3.96],
-          "color": "#4f5a60"
+          "type": "door",
+          "id": "portal-gate",
+          "name": "Inland gate",
+          "pos": [353.6, 0, 150],
+          "yaw": 90,
+          "size": [7.96, 4.14],
+          "thickness": 0.12,
+          "color": "#4f5a60",
+          "look": "inland-gate",
+          "rollUp": true,
+          "lamp": {
+            "pos": [-7, 4.1, 2.4599999999999773],
+            "size": [0.7, 0.2, 0.12]
+          }
         },
         {
-          "id": "portal-gate-n-skirt",
+          "id": "portal-gate-drum",
           "type": "box",
-          "pos": [353.6, 0.02, 147.2],
-          "size": [0.12, 0.41, 2.36],
-          "color": "#4f5a60"
+          "pos": [353.31, 4.14, 150],
+          "size": [0.42, 0.34, 8],
+          "color": "#3c4449"
         },
         {
-          "id": "portal-gate-n-frame-1",
+          "id": "portal-notice",
           "type": "box",
-          "pos": [353.68, 0.43, 146.09],
-          "size": [0.04, 3.71, 0.14],
+          "pos": [356.02, 3, 157],
+          "size": [0.04, 1, 4.2],
           "color": "#3c4449",
           "collide": false
         },
         {
-          "id": "portal-gate-n-frame-2",
+          "id": "portal-notice-1-1",
           "type": "box",
-          "pos": [353.68, 0.43, 149.91],
-          "size": [0.04, 3.71, 0.14],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-frame-3",
-          "type": "box",
-          "pos": [353.68, 0.43, 148],
-          "size": [0.04, 0.14, 3.68],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-frame-4",
-          "type": "box",
-          "pos": [353.68, 4, 148],
-          "size": [0.04, 0.14, 3.68],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-frame-5",
-          "type": "box",
-          "pos": [353.68, 2.02, 148],
-          "size": [0.04, 0.12, 3.68],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-rib-1",
-          "type": "box",
-          "pos": [353.673, 0.57, 146.896],
-          "size": [0.025, 1.45, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-rib-2",
-          "type": "box",
-          "pos": [353.673, 2.14, 146.896],
-          "size": [0.025, 1.86, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-rib-3",
-          "type": "box",
-          "pos": [353.673, 0.57, 147.632],
-          "size": [0.025, 1.45, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-rib-4",
-          "type": "box",
-          "pos": [353.673, 2.14, 147.632],
-          "size": [0.025, 1.86, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-rib-5",
-          "type": "box",
-          "pos": [353.673, 0.57, 148.368],
-          "size": [0.025, 1.45, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-rib-6",
-          "type": "box",
-          "pos": [353.673, 2.14, 148.368],
-          "size": [0.025, 1.86, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-rib-7",
-          "type": "box",
-          "pos": [353.673, 0.57, 149.104],
-          "size": [0.025, 1.45, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-n-rib-8",
-          "type": "box",
-          "pos": [353.673, 2.14, 149.104],
-          "size": [0.025, 1.86, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s",
-          "type": "box",
-          "pos": [353.6, 0.43, 152],
-          "size": [0.12, 3.71, 3.96],
-          "color": "#4f5a60"
-        },
-        {
-          "id": "portal-gate-s-skirt",
-          "type": "box",
-          "pos": [353.6, 0.02, 152.8],
-          "size": [0.12, 0.41, 2.36],
-          "color": "#4f5a60"
-        },
-        {
-          "id": "portal-gate-s-frame-1",
-          "type": "box",
-          "pos": [353.68, 0.43, 150.09],
-          "size": [0.04, 3.71, 0.14],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-frame-2",
-          "type": "box",
-          "pos": [353.68, 0.43, 153.91],
-          "size": [0.04, 3.71, 0.14],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-frame-3",
-          "type": "box",
-          "pos": [353.68, 0.43, 152],
-          "size": [0.04, 0.14, 3.68],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-frame-4",
-          "type": "box",
-          "pos": [353.68, 4, 152],
-          "size": [0.04, 0.14, 3.68],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-frame-5",
-          "type": "box",
-          "pos": [353.68, 2.02, 152],
-          "size": [0.04, 0.12, 3.68],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-rib-1",
-          "type": "box",
-          "pos": [353.673, 0.57, 150.896],
-          "size": [0.025, 1.45, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-rib-2",
-          "type": "box",
-          "pos": [353.673, 2.14, 150.896],
-          "size": [0.025, 1.86, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-rib-3",
-          "type": "box",
-          "pos": [353.673, 0.57, 151.632],
-          "size": [0.025, 1.45, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-rib-4",
-          "type": "box",
-          "pos": [353.673, 2.14, 151.632],
-          "size": [0.025, 1.86, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-rib-5",
-          "type": "box",
-          "pos": [353.673, 0.57, 152.368],
-          "size": [0.025, 1.45, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-rib-6",
-          "type": "box",
-          "pos": [353.673, 2.14, 152.368],
-          "size": [0.025, 1.86, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-rib-7",
-          "type": "box",
-          "pos": [353.673, 0.57, 153.104],
-          "size": [0.025, 1.45, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-s-rib-8",
-          "type": "box",
-          "pos": [353.673, 2.14, 153.104],
-          "size": [0.025, 1.86, 0.06],
-          "color": "#5e6a70",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-board",
-          "type": "box",
-          "pos": [353.715, 2.5, 150],
-          "size": [0.03, 0.8, 5.2],
-          "color": "#3c4449",
-          "collide": false
-        },
-        {
-          "id": "portal-gate-word-1",
-          "type": "box",
-          "pos": [353.735, 3, 151.435],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.79, 158.6225],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-2",
+          "id": "portal-notice-1-2",
           "type": "box",
-          "pos": [353.735, 2.79, 151.435],
-          "size": [0.01, 0.21, 0.07],
+          "pos": [356.045, 3.625, 158.705],
+          "size": [0.01, 0.165, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-3",
+          "id": "portal-notice-1-3",
           "type": "box",
-          "pos": [353.735, 2.72, 151.435],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.625, 158.595],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-4",
+          "id": "portal-notice-1-4",
           "type": "box",
-          "pos": [353.735, 3, 151.225],
-          "size": [0.01, 0.07, 0.07],
+          "pos": [356.045, 3.57, 158.6225],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-5",
+          "id": "portal-notice-1-5",
           "type": "box",
-          "pos": [353.735, 2.93, 151.015],
-          "size": [0.01, 0.14, 0.07],
+          "pos": [356.045, 3.79, 158.43],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-6",
+          "id": "portal-notice-1-6",
           "type": "box",
-          "pos": [353.735, 2.93, 151.19],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.735, 158.485],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-7",
+          "id": "portal-notice-1-7",
           "type": "box",
-          "pos": [353.735, 2.72, 151.225],
-          "size": [0.01, 0.21, 0.07],
+          "pos": [356.045, 3.735, 158.375],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-8",
+          "id": "portal-notice-1-8",
           "type": "box",
-          "pos": [353.735, 2.86, 151.05],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.68, 158.43],
+          "size": [0.01, 0.055, 0.165],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-9",
+          "id": "portal-notice-1-9",
           "type": "box",
-          "pos": [353.735, 2.72, 151.015],
-          "size": [0.01, 0.14, 0.07],
+          "pos": [356.045, 3.57, 158.485],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-10",
+          "id": "portal-notice-1-10",
           "type": "box",
-          "pos": [353.735, 2.79, 150.875],
-          "size": [0.01, 0.28, 0.07],
+          "pos": [356.045, 3.57, 158.375],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-11",
+          "id": "portal-notice-1-11",
           "type": "box",
-          "pos": [353.735, 2.72, 150.805],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.79, 158.21],
+          "size": [0.01, 0.055, 0.165],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-12",
+          "id": "portal-notice-1-12",
           "type": "box",
-          "pos": [353.735, 3, 150.525],
-          "size": [0.01, 0.07, 0.07],
+          "pos": [356.045, 3.57, 158.21],
+          "size": [0.01, 0.22, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-13",
+          "id": "portal-notice-1-13",
           "type": "box",
-          "pos": [353.735, 2.93, 150.595],
-          "size": [0.01, 0.07, 0.07],
+          "pos": [356.045, 3.79, 157.99],
+          "size": [0.01, 0.055, 0.165],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-14",
+          "id": "portal-notice-1-14",
           "type": "box",
-          "pos": [353.735, 2.93, 150.455],
-          "size": [0.01, 0.07, 0.07],
+          "pos": [356.045, 3.735, 158.045],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-15",
+          "id": "portal-notice-1-15",
           "type": "box",
-          "pos": [353.735, 2.86, 150.525],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.68, 158.0175],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-16",
+          "id": "portal-notice-1-16",
           "type": "box",
-          "pos": [353.735, 2.72, 150.595],
-          "size": [0.01, 0.14, 0.07],
+          "pos": [356.045, 3.625, 158.045],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-17",
+          "id": "portal-notice-1-17",
           "type": "box",
-          "pos": [353.735, 2.72, 150.455],
-          "size": [0.01, 0.14, 0.07],
+          "pos": [356.045, 3.57, 157.99],
+          "size": [0.01, 0.055, 0.165],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-18",
+          "id": "portal-notice-1-18",
           "type": "box",
-          "pos": [353.735, 3, 150.315],
-          "size": [0.01, 0.07, 0.07],
+          "pos": [356.045, 3.68, 157.715],
+          "size": [0.01, 0.165, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-19",
+          "id": "portal-notice-1-19",
           "type": "box",
-          "pos": [353.735, 2.93, 150.105],
-          "size": [0.01, 0.14, 0.07],
+          "pos": [356.045, 3.68, 157.495],
+          "size": [0.01, 0.165, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-20",
+          "id": "portal-notice-1-20",
           "type": "box",
-          "pos": [353.735, 2.93, 150.28],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.68, 157.605],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-21",
+          "id": "portal-notice-1-21",
           "type": "box",
-          "pos": [353.735, 2.72, 150.315],
-          "size": [0.01, 0.21, 0.07],
+          "pos": [356.045, 3.625, 157.6875],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-22",
+          "id": "portal-notice-1-22",
           "type": "box",
-          "pos": [353.735, 2.86, 150.14],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.625, 157.5225],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-23",
+          "id": "portal-notice-1-23",
           "type": "box",
-          "pos": [353.735, 2.72, 150.105],
-          "size": [0.01, 0.14, 0.07],
+          "pos": [356.045, 3.57, 157.715],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-24",
+          "id": "portal-notice-1-24",
           "type": "box",
-          "pos": [353.735, 3, 149.93],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.57, 157.495],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-25",
+          "id": "portal-notice-1-25",
           "type": "box",
-          "pos": [353.735, 2.79, 149.965],
-          "size": [0.01, 0.21, 0.07],
+          "pos": [356.045, 3.79, 157.33],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-26",
+          "id": "portal-notice-1-26",
           "type": "box",
-          "pos": [353.735, 2.79, 149.825],
-          "size": [0.01, 0.21, 0.07],
+          "pos": [356.045, 3.625, 157.385],
+          "size": [0.01, 0.165, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-27",
+          "id": "portal-notice-1-27",
           "type": "box",
-          "pos": [353.735, 2.72, 149.93],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.625, 157.275],
+          "size": [0.01, 0.165, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-28",
+          "id": "portal-notice-1-28",
           "type": "box",
-          "pos": [353.735, 2.79, 149.545],
-          "size": [0.01, 0.28, 0.07],
+          "pos": [356.045, 3.57, 157.33],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-29",
+          "id": "portal-notice-1-29",
           "type": "box",
-          "pos": [353.735, 2.72, 149.475],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.79, 157.1375],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-30",
+          "id": "portal-notice-1-30",
           "type": "box",
-          "pos": [353.735, 3, 149.195],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.735, 157.165],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-31",
+          "id": "portal-notice-1-31",
           "type": "box",
-          "pos": [353.735, 2.79, 149.195],
-          "size": [0.01, 0.21, 0.07],
+          "pos": [356.045, 3.735, 157.055],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-32",
+          "id": "portal-notice-1-32",
           "type": "box",
-          "pos": [353.735, 2.72, 149.195],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.68, 157.1375],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-33",
+          "id": "portal-notice-1-33",
           "type": "box",
-          "pos": [353.735, 3, 148.985],
-          "size": [0.01, 0.07, 0.07],
+          "pos": [356.045, 3.57, 157.165],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-34",
+          "id": "portal-notice-1-34",
           "type": "box",
-          "pos": [353.735, 2.93, 148.775],
-          "size": [0.01, 0.14, 0.07],
+          "pos": [356.045, 3.57, 157.055],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-35",
+          "id": "portal-notice-1-35",
           "type": "box",
-          "pos": [353.735, 2.93, 148.95],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.735, 156.945],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-36",
+          "id": "portal-notice-1-36",
           "type": "box",
-          "pos": [353.735, 2.72, 148.985],
-          "size": [0.01, 0.21, 0.07],
+          "pos": [356.045, 3.735, 156.835],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-37",
+          "id": "portal-notice-1-37",
           "type": "box",
-          "pos": [353.735, 2.86, 148.81],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.68, 156.9175],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-38",
+          "id": "portal-notice-1-38",
           "type": "box",
-          "pos": [353.735, 2.72, 148.775],
-          "size": [0.01, 0.14, 0.07],
+          "pos": [356.045, 3.57, 156.945],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-39",
+          "id": "portal-notice-1-39",
           "type": "box",
-          "pos": [353.735, 3, 148.565],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.57, 156.835],
+          "size": [0.01, 0.11, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-40",
+          "id": "portal-notice-1-40",
           "type": "box",
-          "pos": [353.735, 2.93, 148.635],
-          "size": [0.01, 0.07, 0.07],
+          "pos": [356.045, 3.79, 156.67],
+          "size": [0.01, 0.055, 0.165],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-41",
+          "id": "portal-notice-1-41",
           "type": "box",
-          "pos": [353.735, 2.86, 148.6],
-          "size": [0.01, 0.07, 0.14],
+          "pos": [356.045, 3.735, 156.725],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-42",
+          "id": "portal-notice-1-42",
           "type": "box",
-          "pos": [353.735, 2.79, 148.635],
-          "size": [0.01, 0.07, 0.07],
+          "pos": [356.045, 3.68, 156.6975],
+          "size": [0.01, 0.055, 0.11],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-word-43",
+          "id": "portal-notice-1-43",
           "type": "box",
-          "pos": [353.735, 2.72, 148.565],
-          "size": [0.01, 0.07, 0.21],
+          "pos": [356.045, 3.625, 156.725],
+          "size": [0.01, 0.055, 0.055],
           "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-band-1",
+          "id": "portal-notice-1-44",
           "type": "box",
-          "pos": [353.698, 0.72, 148],
-          "size": [0.025, 0.18, 3.68],
-          "color": "#c9a63f",
+          "pos": [356.045, 3.57, 156.67],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
           "collide": false
         },
         {
-          "id": "portal-gate-band-2",
+          "id": "portal-notice-1-45",
           "type": "box",
-          "pos": [353.698, 0.72, 152],
-          "size": [0.025, 0.18, 3.68],
-          "color": "#c9a63f",
+          "pos": [356.045, 3.79, 156.4775],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
           "collide": false
+        },
+        {
+          "id": "portal-notice-1-46",
+          "type": "box",
+          "pos": [356.045, 3.625, 156.505],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-47",
+          "type": "box",
+          "pos": [356.045, 3.625, 156.395],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-48",
+          "type": "box",
+          "pos": [356.045, 3.57, 156.4775],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-49",
+          "type": "box",
+          "pos": [356.045, 3.79, 156.12],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-50",
+          "type": "box",
+          "pos": [356.045, 3.735, 156.175],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-51",
+          "type": "box",
+          "pos": [356.045, 3.68, 156.1475],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-52",
+          "type": "box",
+          "pos": [356.045, 3.57, 156.175],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-53",
+          "type": "box",
+          "pos": [356.045, 3.79, 155.9275],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-54",
+          "type": "box",
+          "pos": [356.045, 3.735, 155.955],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-55",
+          "type": "box",
+          "pos": [356.045, 3.735, 155.845],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-56",
+          "type": "box",
+          "pos": [356.045, 3.68, 155.9275],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-57",
+          "type": "box",
+          "pos": [356.045, 3.57, 155.955],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-58",
+          "type": "box",
+          "pos": [356.045, 3.57, 155.845],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-59",
+          "type": "box",
+          "pos": [356.045, 3.79, 155.68],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-60",
+          "type": "box",
+          "pos": [356.045, 3.625, 155.735],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-61",
+          "type": "box",
+          "pos": [356.045, 3.625, 155.625],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-62",
+          "type": "box",
+          "pos": [356.045, 3.57, 155.68],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-63",
+          "type": "box",
+          "pos": [356.045, 3.79, 155.515],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-64",
+          "type": "box",
+          "pos": [356.045, 3.79, 155.295],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-65",
+          "type": "box",
+          "pos": [356.045, 3.735, 155.4875],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-66",
+          "type": "box",
+          "pos": [356.045, 3.735, 155.3225],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-67",
+          "type": "box",
+          "pos": [356.045, 3.57, 155.515],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-68",
+          "type": "box",
+          "pos": [356.045, 3.68, 155.405],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-1-69",
+          "type": "box",
+          "pos": [356.045, 3.57, 155.295],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-1",
+          "type": "box",
+          "pos": [356.045, 3.37, 158.595],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-2",
+          "type": "box",
+          "pos": [356.045, 3.205, 158.6225],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-3",
+          "type": "box",
+          "pos": [356.045, 3.205, 158.5125],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-4",
+          "type": "box",
+          "pos": [356.045, 3.15, 158.595],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-5",
+          "type": "box",
+          "pos": [356.045, 3.37, 158.3475],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-6",
+          "type": "box",
+          "pos": [356.045, 3.315, 158.4025],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-7",
+          "type": "box",
+          "pos": [356.045, 3.26, 158.375],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-8",
+          "type": "box",
+          "pos": [356.045, 3.205, 158.4025],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-9",
+          "type": "box",
+          "pos": [356.045, 3.15, 158.3475],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-10",
+          "type": "box",
+          "pos": [356.045, 3.37, 158.155],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-11",
+          "type": "box",
+          "pos": [356.045, 3.315, 158.1825],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-12",
+          "type": "box",
+          "pos": [356.045, 3.315, 158.0725],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-13",
+          "type": "box",
+          "pos": [356.045, 3.26, 158.155],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-14",
+          "type": "box",
+          "pos": [356.045, 3.15, 158.1825],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-15",
+          "type": "box",
+          "pos": [356.045, 3.37, 157.9075],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-16",
+          "type": "box",
+          "pos": [356.045, 3.205, 157.9625],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-17",
+          "type": "box",
+          "pos": [356.045, 3.205, 157.8525],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-18",
+          "type": "box",
+          "pos": [356.045, 3.15, 157.9075],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-19",
+          "type": "box",
+          "pos": [356.045, 3.37, 157.6875],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-20",
+          "type": "box",
+          "pos": [356.045, 3.15, 157.6875],
+          "size": [0.01, 0.22, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-21",
+          "type": "box",
+          "pos": [356.045, 3.37, 157.33],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-22",
+          "type": "box",
+          "pos": [356.045, 3.315, 157.4125],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-23",
+          "type": "box",
+          "pos": [356.045, 3.26, 157.3575],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-24",
+          "type": "box",
+          "pos": [356.045, 3.205, 157.3025],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-25",
+          "type": "box",
+          "pos": [356.045, 3.15, 157.385],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-26",
+          "type": "box",
+          "pos": [356.045, 3.37, 157.1375],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-27",
+          "type": "box",
+          "pos": [356.045, 3.205, 157.1375],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-28",
+          "type": "box",
+          "pos": [356.045, 3.15, 157.1375],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-29",
+          "type": "box",
+          "pos": [356.045, 3.37, 156.89],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-30",
+          "type": "box",
+          "pos": [356.045, 3.205, 156.9725],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-31",
+          "type": "box",
+          "pos": [356.045, 3.205, 156.8625],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-32",
+          "type": "box",
+          "pos": [356.045, 3.15, 156.89],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-33",
+          "type": "box",
+          "pos": [356.045, 3.37, 156.7525],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-34",
+          "type": "box",
+          "pos": [356.045, 3.315, 156.5875],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-35",
+          "type": "box",
+          "pos": [356.045, 3.315, 156.725],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-36",
+          "type": "box",
+          "pos": [356.045, 3.15, 156.7525],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-37",
+          "type": "box",
+          "pos": [356.045, 3.26, 156.615],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-38",
+          "type": "box",
+          "pos": [356.045, 3.15, 156.5875],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-39",
+          "type": "box",
+          "pos": [356.045, 3.37, 156.4225],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-40",
+          "type": "box",
+          "pos": [356.045, 3.315, 156.4775],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-41",
+          "type": "box",
+          "pos": [356.045, 3.315, 156.3675],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-42",
+          "type": "box",
+          "pos": [356.045, 3.26, 156.4225],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-43",
+          "type": "box",
+          "pos": [356.045, 3.15, 156.4775],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-44",
+          "type": "box",
+          "pos": [356.045, 3.15, 156.3675],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-45",
+          "type": "box",
+          "pos": [356.045, 3.205, 156.2575],
+          "size": [0.01, 0.22, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-46",
+          "type": "box",
+          "pos": [356.045, 3.15, 156.2025],
+          "size": [0.01, 0.055, 0.165],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-47",
+          "type": "box",
+          "pos": [356.045, 3.37, 155.9],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-48",
+          "type": "box",
+          "pos": [356.045, 3.315, 155.9275],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-49",
+          "type": "box",
+          "pos": [356.045, 3.315, 155.8175],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-50",
+          "type": "box",
+          "pos": [356.045, 3.26, 155.9],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-51",
+          "type": "box",
+          "pos": [356.045, 3.205, 155.9275],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-52",
+          "type": "box",
+          "pos": [356.045, 3.205, 155.8175],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-53",
+          "type": "box",
+          "pos": [356.045, 3.15, 155.9],
+          "size": [0.01, 0.055, 0.11],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-54",
+          "type": "box",
+          "pos": [356.045, 3.37, 155.6525],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-55",
+          "type": "box",
+          "pos": [356.045, 3.205, 155.7075],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-56",
+          "type": "box",
+          "pos": [356.045, 3.205, 155.5975],
+          "size": [0.01, 0.165, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-57",
+          "type": "box",
+          "pos": [356.045, 3.15, 155.6525],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-58",
+          "type": "box",
+          "pos": [356.045, 3.315, 155.4875],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-59",
+          "type": "box",
+          "pos": [356.045, 3.315, 155.3775],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-60",
+          "type": "box",
+          "pos": [356.045, 3.26, 155.4325],
+          "size": [0.01, 0.055, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-61",
+          "type": "box",
+          "pos": [356.045, 3.15, 155.4875],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-notice-2-62",
+          "type": "box",
+          "pos": [356.045, 3.15, 155.3775],
+          "size": [0.01, 0.11, 0.055],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out",
+          "type": "box",
+          "pos": [349.25, 2.1, 140.52],
+          "size": [2.5, 0.7, 0.04],
+          "color": "#2f6b4a",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-1",
+          "type": "box",
+          "pos": [348.34, 2.42, 140.545],
+          "size": [0.07, 0.21, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-2",
+          "type": "box",
+          "pos": [348.62, 2.42, 140.545],
+          "size": [0.07, 0.21, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-3",
+          "type": "box",
+          "pos": [348.48, 2.42, 140.545],
+          "size": [0.07, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-4",
+          "type": "box",
+          "pos": [348.375, 2.35, 140.545],
+          "size": [0.14, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-5",
+          "type": "box",
+          "pos": [348.585, 2.35, 140.545],
+          "size": [0.14, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-6",
+          "type": "box",
+          "pos": [348.34, 2.28, 140.545],
+          "size": [0.07, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-7",
+          "type": "box",
+          "pos": [348.62, 2.28, 140.545],
+          "size": [0.07, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-8",
+          "type": "box",
+          "pos": [348.83, 2.56, 140.545],
+          "size": [0.07, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-9",
+          "type": "box",
+          "pos": [348.76, 2.49, 140.545],
+          "size": [0.07, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-10",
+          "type": "box",
+          "pos": [348.9, 2.49, 140.545],
+          "size": [0.07, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-11",
+          "type": "box",
+          "pos": [348.83, 2.42, 140.545],
+          "size": [0.21, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-12",
+          "type": "box",
+          "pos": [348.76, 2.28, 140.545],
+          "size": [0.07, 0.14, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-13",
+          "type": "box",
+          "pos": [348.9, 2.28, 140.545],
+          "size": [0.07, 0.14, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-14",
+          "type": "box",
+          "pos": [349.04, 2.49, 140.545],
+          "size": [0.07, 0.14, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-15",
+          "type": "box",
+          "pos": [349.18, 2.49, 140.545],
+          "size": [0.07, 0.14, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-16",
+          "type": "box",
+          "pos": [349.11, 2.28, 140.545],
+          "size": [0.07, 0.21, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-17",
+          "type": "box",
+          "pos": [349.53, 2.56, 140.545],
+          "size": [0.07, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-18",
+          "type": "box",
+          "pos": [349.46, 2.35, 140.545],
+          "size": [0.07, 0.21, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-19",
+          "type": "box",
+          "pos": [349.6, 2.35, 140.545],
+          "size": [0.07, 0.21, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-20",
+          "type": "box",
+          "pos": [349.53, 2.28, 140.545],
+          "size": [0.07, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-21",
+          "type": "box",
+          "pos": [349.74, 2.35, 140.545],
+          "size": [0.07, 0.28, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-22",
+          "type": "box",
+          "pos": [349.88, 2.35, 140.545],
+          "size": [0.07, 0.28, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-23",
+          "type": "box",
+          "pos": [349.81, 2.28, 140.545],
+          "size": [0.21, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-24",
+          "type": "box",
+          "pos": [350.09, 2.56, 140.545],
+          "size": [0.21, 0.07, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "id": "portal-way-out-word-25",
+          "type": "box",
+          "pos": [350.09, 2.28, 140.545],
+          "size": [0.07, 0.28, 0.01],
+          "color": "#d8d3c2",
+          "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "wall-light",
+          "pos": [347.3, 2.2, 140.58],
+          "id": "portal-light-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "wall-light",
+          "pos": [351.2, 2.2, 140.58],
+          "id": "portal-light-2"
         },
         {
           "id": "portal-inner-n",
@@ -229827,36 +231221,36 @@
         {
           "id": "vent-rail-w-post-1",
           "type": "box",
-          "pos": [444.95, 8.14, 156.8],
+          "pos": [444.98, 8.14, 156.8],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-w-post-2",
           "type": "box",
-          "pos": [444.95, 8.14, 157.65],
+          "pos": [444.98, 8.14, 157.64],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-w-post-3",
           "type": "box",
-          "pos": [444.95, 8.14, 158.5],
+          "pos": [444.98, 8.14, 158.48],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-w-post-4",
           "type": "box",
-          "pos": [444.95, 8.14, 159.35],
+          "pos": [444.98, 8.14, 159.32],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-w-top",
           "type": "box",
-          "pos": [444.95, 9.14, 158.08],
-          "size": [0.06, 0.05, 2.55],
+          "pos": [444.98, 9.14, 158.06],
+          "size": [0.06, 0.05, 2.52],
           "yaw": 0,
           "pitch": 0,
           "color": "#4a5056",
@@ -229865,8 +231259,8 @@
         {
           "id": "vent-rail-w-mid",
           "type": "box",
-          "pos": [444.95, 8.62, 158.08],
-          "size": [0.04, 0.04, 2.55],
+          "pos": [444.98, 8.62, 158.06],
+          "size": [0.04, 0.04, 2.52],
           "yaw": 0,
           "pitch": 0,
           "color": "#4a5056",
@@ -229875,42 +231269,42 @@
         {
           "id": "vent-rail-s-post-1",
           "type": "box",
-          "pos": [445, 8.14, 159.35],
+          "pos": [445, 8.14, 159.32],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-s-post-2",
           "type": "box",
-          "pos": [446.1, 8.14, 159.35],
+          "pos": [446.1, 8.14, 159.32],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-s-post-3",
           "type": "box",
-          "pos": [447.2, 8.14, 159.35],
+          "pos": [447.2, 8.14, 159.32],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-s-post-4",
           "type": "box",
-          "pos": [448.3, 8.14, 159.35],
+          "pos": [448.3, 8.14, 159.32],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-s-post-5",
           "type": "box",
-          "pos": [449.4, 8.14, 159.35],
+          "pos": [449.4, 8.14, 159.32],
           "size": [0.06, 1, 0.06],
           "color": "#4a5056"
         },
         {
           "id": "vent-rail-s-top",
           "type": "box",
-          "pos": [447.2, 9.14, 159.35],
+          "pos": [447.2, 9.14, 159.32],
           "size": [0.06, 0.05, 4.4],
           "yaw": 90,
           "pitch": 0,
@@ -229920,12 +231314,19 @@
         {
           "id": "vent-rail-s-mid",
           "type": "box",
-          "pos": [447.2, 8.62, 159.35],
+          "pos": [447.2, 8.62, 159.32],
           "size": [0.04, 0.04, 4.4],
           "yaw": 90,
           "pitch": 0,
           "color": "#4a5056",
           "collide": false
+        },
+        {
+          "id": "vent-upstand",
+          "type": "box",
+          "pos": [447.2, 8.14, 156.805],
+          "size": [4.4, 1.1, 0.21],
+          "color": "#b3ab98"
         },
         {
           "id": "vent-step-1",
@@ -254338,7 +255739,7 @@
       "terrain": "44578886f0df",
       "water": "106625b924a1",
       "roads": "03bea208a66a",
-      "zones": "aec7f914e525"
+      "zones": "8941c45032c5"
     },
     "groups": {
       "spawns": "18c8dc01a45b",
@@ -254355,7 +255756,7 @@
       "depot-gate": "a732a627b0ff",
       "depot-grounds": "df945acbbab7",
       "rail-depot": "43f5aa6902be",
-      "rail-signal-box": "3e09f53d2512",
+      "rail-signal-box": "acdac3fe217c",
       "rail-yard": "2b2b8a1c6aab",
       "substation/control-house/house-shell": "0772fc32f1d8",
       "substation/control-house/house-walls": "79df2ecabbfd",
@@ -254410,7 +255811,7 @@
       "berth": "52a27e305cf3",
       "captain": "ecd15d759433",
       "dorms-grounds": "41694f76bcfb",
-      "west-portal": "c6385e8971c9",
+      "west-portal": "208454087bf8",
       "rail-end": "3192ee8530d2",
       "props": "a1b30788409a",
       "woods/trees": "dcc826a231ec",
@@ -254423,7 +255824,7 @@
       "landmarks": "9fb28cbcc779",
       "railways": "379302cf9826",
       "rail-tunnel": "5ef5b4553bb4",
-      "tunnel-ventilation-house": "3c63b7916099",
+      "tunnel-ventilation-house": "6b0be32a6dcc",
       "bridges": "f0c69fac1bb6",
       "pilot-boat": "8facffa2b699",
       "lock-keeper": "8cd20bce58ed",

@@ -4,7 +4,9 @@
 import { FLOOR, FLOORS, ROADS, SIGNAL, SIGNAL_FLOOR } from './harbor-rail-plan.mjs';
 import { desk } from './harbor-customs-interior.mjs';
 import { onWall, piece, row, settle } from './harbor-dorms-interior.mjs';
-import { prefab, r2 } from './mapkit/nodes.mjs';
+import { GATE_ID, OPEN_FOR } from './harbor-railend-plan.mjs';
+import { paint } from './mapkit/lettering.mjs';
+import { drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { GROUND, RAIL_TOP } from './harbor-rail.mjs';
 
 /** Plan names that are one prefab. */
@@ -60,6 +62,17 @@ export function signalInterior() {
   return SIGNAL.flatMap((f, k) => {
     const laid = f.things.flatMap((t) => (t.name === 'lever frame' ? [piece('signal-lever-frame', t.rect, f.rect)] : lay(t, f)));
     settle(laid, f.rect);
-    return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `signal-${k + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, k * SIGNAL_FLOOR));
+    return laid.flatMap((p, j) => {
+      const id = `signal-${k + 1}-in-${j + 1}`, y = k * SIGNAL_FLOOR;
+      if (p.id !== 'signal-lever-frame') return [prefab(p.id, r2(p.x), r2(p.z), { id, ...(p.yaw && { yaw: p.yaw }) }, y)];
+      // the lever that opens the west portal's gate for a short while: a noise at the gate, no alarm (the user's
+      // call), and what it does on the frame's front, where whoever works it stands
+      const front = r2(p.z) - 0.3;
+      return [
+        prefab(p.id, r2(p.x), r2(p.z), { id, yaw: p.yaw, switch: { name: 'Inland gate', useTime: 3, rows: [{ opens: GATE_ID, openNoise: 'gate-release', openFor: OPEN_FOR }] } }, y),
+        { id: `${id}-board`, ...drawn(r2(p.x) - 1.75, front - 0.02, r2(p.x) + 1.75, front, y + 0.12, y + 0.42, '#d8d3c2') },
+        ...paint(`INLAND GATE OPENS ${OPEN_FOR} S`, { at: [r2(p.x), y + 0.18, front - 0.02], out: [0, -1], cell: 0.034, color: '#26282a', off: 0, depth: 0.008, fine: true }).map((n, i) => ({ id: `${id}-word-${i + 1}`, ...n })),
+      ];
+    });
   });
 }

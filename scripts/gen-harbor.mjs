@@ -57,7 +57,7 @@ import { seaBlocks, stoneBays, trailerLanes } from './harbor-stone.mjs';
 import { MOORING_RECTS, mooringStore } from './harbor-mooring.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
 import { shipInterior } from './harbor-ship-interior.mjs';
-import { portalCells, railEnd, westPortal } from './harbor-railend.mjs';
+import { portalCells, portalZone, railEnd, westPortal } from './harbor-railend.mjs';
 import { LINE as RAIL_LINE, PORTAL } from './harbor-railend-plan.mjs';
 import { FRAME as SUB, SUB_RECT, substation, substationLine } from './harbor-substation.mjs';
 
@@ -835,6 +835,8 @@ const map = {
     ...(P.ship ? [shipZone()] : []),
     ...(P.cable ? [jettyZone()] : []),
     ...(P.pilotBoat ? [boatZone()] : []),
+    // open to every squad: it isn't among the ways a spawn is kept from
+    ...(P.railEnd ? [portalZone(r2(groundAt(...P.railEnd.at)))] : []),
   ],
   nodes: [
     group('Spawns', [

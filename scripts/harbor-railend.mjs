@@ -2,17 +2,21 @@
 // (harbor-railend-plan.mjs), used by gen-harbor.mjs. Map coordinates, y 0 the rails' bed (+3).
 //
 // - The west portal: a bore under the harbor road behind a steel gate, with the way out's room
-//   off its north side. The gate is shut for good until its lever is built (roadmap HB-6).
+//   off its north side. The gate is a door that the lever in the rail depot's signal box opens for a
+//   short while (harbor-rail-interior.mjs); a lamp over it says shut, open or about to shut.
 // - The junction where the branch leaves the main line: one bed, long ties, a track each.
 // - The loading platform with its canopy, the wagons, the goods, the truck and its yard.
 // - The rail stock beside the bend.
 // The containers go in with the map's loot pass (SEARCH on the plan).
-import { BAYS, LINE, PIECES, PLATFORM, PORTAL, RAMP, ROOF, ROOM, STEPS, TOP, TUNNEL, YARD } from './harbor-railend-plan.mjs';
+import { GATE } from './harbor-railend-kit.mjs';
+import { BAYS, EXTRACT, GATE_ID, LINE, PIECES, PLATFORM, PORTAL, RAMP, ROOF, ROOM, STEPS, TOP, TUNNEL, YARD } from './harbor-railend-plan.mjs';
 import { along, box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { railing } from './mapkit/railing.mjs';
 
-const C = { concrete: '#9a978d', slab: '#a8a397', edge: '#c9c3b0', ballast: '#6a6560', tie: '#4f4033', rail: '#5a5552', steel: '#4f5a60', frame: '#3c4449', plate: '#5e6a70', word: '#d8d3c2', stripe: '#c9a63f', roof: '#77706a', post: '#46525a', lot: '#4f5153', line: '#d8d7cd', rubber: '#26282a' };
+/** Half how deep a wall light is, off its wall. */
+const LIGHT = 0.08;
+const C = { go: '#2f6b4a', concrete: '#9a978d', slab: '#a8a397', edge: '#c9c3b0', ballast: '#6a6560', tie: '#4f4033', rail: '#5a5552', steel: '#4f5a60', frame: '#3c4449', plate: '#5e6a70', word: '#d8d3c2', stripe: '#c9a63f', roof: '#77706a', post: '#46525a', lot: '#4f5153', line: '#d8d7cd', rubber: '#26282a' };
 const ided = (id, nodes) => nodes.map((n, k) => ({ id: `${id}-${k + 1}`, ...n }));
 const mid = ([a, b, c, d]) => [r2((a + c) / 2), r2((b + d) / 2)];
 const named = (name) => PIECES.filter((t) => t.name === name).map((t) => t.rect);
@@ -40,24 +44,28 @@ function portal() {
   // the face: a lintel, and wings across the banks
   add('lintel', w, N, mouth, S, roof - 0.3, top + 0.2); add('wing-n', w, LINE - 14, mouth, N, -0.5, top + 0.2); add('wing-s', w, S, mouth, LINE + 11, -0.5, top + 0.2);
   n.push(...railing('portal-rail', [mouth - 0.12, LINE - 13.9], [mouth - 0.12, LINE + 10.9], top + 0.2, C.post));
-  n.push(...gateLeaves('portal-gate', gate, 1));
+  n.push({ type: 'door', id: GATE_ID, name: 'Inland gate', pos: [gate, 0, LINE], yaw: 90, size: [GATE.w, GATE.h], thickness: GATE.t, color: C.steel, look: 'inland-gate', rollUp: true, lamp: { pos: [-7, 4.1, mouth - gate + 0.06], size: [0.7, 0.2, 0.12] } });
+  // its lamp stands over the notice: over the mouth, the wagons hide it from the tunnel.
+  // The drum it rolls up on, and where it's worked from, on the wing beside the mouth
+  n.push({ id: 'portal-gate-drum', ...box(gate - 0.5, N, gate - 0.08, S, GATE.h, roof, C.frame) });
+  n.push({ id: 'portal-notice', ...drawn(mouth, LINE + 4.9, mouth + 0.04, LINE + 9.1, 3, 4, C.frame) });
+  n.push(...['GATE WORKED FROM', 'DEPOT SIGNAL BOX'].flatMap((t, k) => ided(`portal-notice-${k + 1}`, paint(t, { at: [mouth + 0.04, 3.57 - k * 0.42, LINE + 7], out: [1, 0], cell: 0.055, color: C.word, off: 0, depth: 0.01, fine: true }))));
+  // the way out's room: lit, and named on its back wall
+  n.push({ id: 'portal-way-out', ...drawn(ra + 1.5, rb, rc - 1.5, rb + 0.04, 2.1, 2.8, C.go) }, ...ided('portal-way-out-word', paint('WAY OUT', { at: [(ra + rc) / 2, 2.28, rb + 0.04], out: [0, 1], cell: 0.07, color: C.word, off: 0, depth: 0.01, fine: true })));
+  n.push(...[ra + 0.8, rc - 0.8].map((x, k) => prefab('wall-light', x, rb + LIGHT, { id: `portal-light-${k + 1}` }, 2.2)));
   // the far end: the line's inner gate, the same steel
-  n.push(...gateLeaves('portal-inner', back + 0.14, 1, false));
+  n.push(...gateLeaves('portal-inner', back + 0.14, 1));
   return n;
 }
 
 /** Two steel leaves shut across the bore at x, framed and ribbed, clear of the rails. */
-function gateLeaves(id, x, s, words = true) {
+function gateLeaves(id, x, s) {
   const n = [], [N, S] = [LINE - PORTAL.half, LINE + PORTAL.half], H = CLEAR - 0.34, x0 = x - 0.06, x1 = x + 0.06;
   for (const [k, a, b, bed] of [['n', N + 0.02, LINE - 0.02, [LINE - 1.62, LINE - 0.02]], ['s', LINE + 0.02, S - 0.02, [LINE + 0.02, LINE + 1.62]]]) {
     n.push({ id: `${id}-${k}`, ...box(x0, a, x1, b, 0.43, H, C.steel) }, { id: `${id}-${k}-skirt`, ...box(x0, k === 'n' ? a : bed[1], x1, k === 'n' ? bed[0] : b, 0.02, 0.43, C.steel) });
     const face = (z0, z1, y0, y1, c, d = 0.04) => drawn(...(s > 0 ? [x1, z0, x1 + d, z1] : [x0 - d, z0, x0, z1]), y0, y1, c);
     n.push(...ided(`${id}-${k}-frame`, [face(a, a + 0.14, 0.43, H, C.frame), face(b - 0.14, b, 0.43, H, C.frame), face(a + 0.14, b - 0.14, 0.43, 0.57, C.frame), face(a + 0.14, b - 0.14, H - 0.14, H, C.frame), face(a + 0.14, b - 0.14, 2.02, 2.14, C.frame)]));
     n.push(...ided(`${id}-${k}-rib`, [1, 2, 3, 4].flatMap((i) => { const z = r3(a + 0.14 + ((b - a - 0.28) * i) / 5); return [face(z - 0.03, z + 0.03, 0.57, 2.02, C.plate, 0.025), face(z - 0.03, z + 0.03, 2.14, H - 0.14, C.plate, 0.025)]; })));
-  }
-  if (words) {
-    n.push({ id: `${id}-board`, ...drawn(x1 + 0.04, LINE - 2.6, x1 + 0.07, LINE + 2.6, 2.5, 3.3, C.frame) }, ...ided(`${id}-word`, paint('INLAND LINE', { at: [x1 + 0.07, 2.72, LINE], out: [1, 0], cell: 0.07, color: C.word, off: 0, depth: 0.01, fine: true })));
-    n.push(...ided(`${id}-band`, [[N + 0.16, LINE - 0.16], [LINE + 0.16, S - 0.16]].map(([a, b]) => drawn(x1 + 0.025, a, x1 + 0.05, b, 0.72, 0.9, C.stripe))));
   }
   return n;
 }
@@ -127,5 +135,7 @@ const wagons = () => [['boxcar', 'standing wagon', 0], ['flatcar-logs', 'log wag
 const stock = () => [...named('sleepers').map((r, k) => prefab('sleeper-stack', ...mid(r), { id: `railend-sleepers-${k + 1}`, yaw: 90 })), prefab('track-panel-stack', ...mid(named('track panels')[0]), { id: 'railend-track-panels', yaw: 90 })];
 
 /** `y` 0 is the rails' bed. */
+/** The way out behind the gate: nothing opens it but the gate. `ground` is the rails' bed on the map. */
+export const portalZone = (ground) => ({ id: 'west-portal', name: 'West portal', points: [[EXTRACT[0], EXTRACT[1]], [EXTRACT[2], EXTRACT[1]], [EXTRACT[2], EXTRACT[3]], [EXTRACT[0], EXTRACT[3]]], extraction: { y: ground, height: 3 } });
 export const westPortal = () => [...portal(), ...junction()];
 export const railEnd = () => [...platform(), ...goods(), ...yard(), ...wagons(), ...stock()];

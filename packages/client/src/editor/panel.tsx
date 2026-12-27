@@ -2953,7 +2953,7 @@ function SwitchFields(props: {
                 unset="pick a door"
                 onChange={(v) => v && editor.linkSwitch(i, v)}
               />
-              <div className="ed-row" title="Seconds until it opens. Empty: at once">
+              <div className="ed-row" title="Seconds until it opens (empty: at once), how long its noise repeats, and how long until it shuts and locks again (empty: it stays open)">
                 <Num
                   label="timer (s)"
                   value={row.timer}
@@ -2965,6 +2965,12 @@ function SwitchFields(props: {
                   value={row.lasts}
                   min={0}
                   onChange={(v) => field(i, 'lasts', v)}
+                />
+                <Num
+                  label="stays open (s)"
+                  value={row.openFor}
+                  min={0}
+                  onChange={(v) => field(i, 'openFor', v || undefined)}
                 />
               </div>
               <Pick

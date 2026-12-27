@@ -41,10 +41,15 @@ export interface DoorState {
   /** The sound file to play as that timer ends. */
   openSound?: string | undefined;
   /**
-   * Taken out of its doorway for good (a door that vanishes, opened by its switch), leaving
-   * the opening. It's then open too. Missing (older saves) is false.
+   * Taken out of its doorway (a door that vanishes, opened by its switch), leaving the
+   * opening. It's then open too. Missing (older saves) is false.
    */
   gone?: boolean;
+  /**
+   * The tick it shuts and locks again at, once its switch has opened it for a while (HB-6).
+   * A tick rather than a countdown, so it's sent once. Missing: it doesn't.
+   */
+  shutsAt?: number;
 }
 
 /**

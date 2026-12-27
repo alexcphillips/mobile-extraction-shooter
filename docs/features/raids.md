@@ -7,6 +7,7 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 ### Extraction
 - **Extracts aren't marked in the world** (the raid HUD's rule, ui.md → Raid HUD): you find yours on the map tab and by the place itself.
 - You leave by standing in one of your extraction zones long enough. Stepping out starts it over; being shot doesn't. Which zones are yours depends on where you spawned, and rotating ones are open only in some raids.
+- **A way out can stand behind a gate a switch opens for a while** (a switch row's `openFor`). The gate shuts and locks again on time, the switch works once a raid, and a count that has started finishes behind the shut gate. Enemies never pull a switch, but a squad may leave through a gate a player opened.
 - **An extraction can have needs**, set per zone in the map editor:
   - **Pay to leave:** money from your balance, paid as you leave. Your balance is fixed for the raid (it can't change while the gear is in one), so the countdown doesn't start unless you can afford it.
   - **No backpack:** the countdown doesn't start while you wear one. Drop it to leave, and it stays in the raid.

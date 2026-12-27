@@ -103,7 +103,9 @@ function ventHouse() {
   const bones = [
     ...ided('vent-floor', union([grow(HOUSE, T)], [WELL], UNDER, F, C.floor)),
     ...roomWalls({ rooms: [{ r: HOUSE, yb: F, yt: TOP }], segs: [seg('x', b, a, c), seg('x', d, a, c), seg('z', a, b, d), seg('z', c, b, d)], openings, inside: C.inside, outside: C.brick }), ...ided('vent-door', doors),
-    ...railing('vent-rail-w', [WELL[0] - 0.05, WELL[1] - 0.1], [WELL[0] - 0.05, WELL[3] + 0.05], F, C.steel), ...railing('vent-rail-s', [WELL[0], WELL[3] + 0.05], [WELL[2], WELL[3] + 0.05], F, C.steel),
+    ...railing('vent-rail-w', [WELL[0] - 0.02, WELL[1] - 0.1], [WELL[0] - 0.02, WELL[3] + 0.02], F, C.steel), ...railing('vent-rail-s', [WELL[0], WELL[3] + 0.02], [WELL[2], WELL[3] + 0.02], F, C.steel),
+    // the wall thickened along the stair, or a lip of floor beside it carries whoever hugs the wall down
+    { id: 'vent-upstand', ...box(WELL[0], b + T, WELL[2], WELL[1] + 0.01, F, F + 1.1, C.stone) },
     ...ided('vent-step', [box(a - 0.8, 160.3, a - T, 162.1, SHELF - 0.2, SHELF + 0.07, C.stone), box(451.5, d + T, 453.3, d + 0.8, SHELF - 0.2, SHELF + 0.07, C.stone)]),
     ...ided('vent-roof', union([grow(HOUSE, 0.35)], [], TOP, TOP + 0.25, C.roof)),
   ];

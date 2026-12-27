@@ -130,6 +130,11 @@ const switchSchema = z
         lasts: nonNegativeNumber.optional(),
         /** A sound file's id, played at the door as it opens. */
         openNoise: idSchema.optional(),
+        /**
+         * Seconds it stays open before it shuts and locks again, for the rest of the raid,
+         * with openNoise once more. Left out, it stays open.
+         */
+        openFor: positive.optional(),
       }),
     ),
   })

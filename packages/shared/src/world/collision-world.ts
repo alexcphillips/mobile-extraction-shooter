@@ -92,6 +92,10 @@ export interface DoorDef {
   switched?: boolean;
   /** Has a look: it can't swing, so opened by a switch it's gone from its doorway. */
   vanishes?: boolean;
+  /** Seconds it stays open once its switch opens it, before it shuts and locks again. */
+  openFor?: number;
+  /** What plays at it as it shuts. */
+  shutNoise?: string;
 }
 
 /** One row of a switch: a door by its index, and what plays. */
@@ -443,8 +447,8 @@ export class CollisionWorld {
   }
 
   /**
-   * Takes a door out of its doorway for good (or puts it back, for a state loaded over this
-   * world), leaving the opening: its solid moves far away, like broken glass.
+   * Takes a door out of its doorway (or puts it back: it has shut again, or a state was
+   * loaded over this world), leaving the opening: its solid moves far away, like broken glass.
    */
   setDoorGone(door: number, gone: boolean): void {
     this.doorGone[door] = gone ? 1 : 0;

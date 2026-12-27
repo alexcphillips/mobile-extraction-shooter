@@ -150,6 +150,7 @@
   "hedge-run": "scripts/harbor-dorms-grounds-kit.mjs",
   "hostel-water-tower": "scripts/harbor-dorms-grounds-kit.mjs",
   "info-panel": "scripts/calder-south-props.mjs",
+  "inland-gate": "scripts/harbor-railend-kit.mjs",
   "inshore-boat": "scripts/harbor-dorms-grounds-kit.mjs",
   "intake-desk": "scripts/calder-decon-props.mjs",
   "jacket-rail": "scripts/calder-decon-props.mjs",

@@ -107,3 +107,43 @@ describe('doors at rest, merged (2026-11-07)', () => {
     expect(now).not.toEqual(all);
   });
 });
+
+describe('a gate that rolls up (HB-6)', () => {
+  it('goes up while its switch holds it open and is back where it was once it shuts', () => {
+    const view = buildMap(
+      compileMap(
+        loadContent(
+          MAP_FORMAT,
+          {
+            formatVersion: 4,
+            id: 'gate',
+            name: 'Gate',
+            environment: { sky: '#9fb3c8', fogNear: 40, fogFar: 120 },
+            terrain: {
+              origin: [-20, -20],
+              cellSize: 4,
+              heights: Array.from({ length: 11 }, () => row),
+              color: '#6b8f4e',
+            },
+            nodes: [
+              { type: 'door', id: 'g', pos: [0, 0, 0], size: [4, 3], color: '#4a3520', rollUp: true },
+            ],
+            zones: [],
+          } satisfies MapFile,
+          'gate.json',
+        ),
+        new Map(),
+      ),
+    );
+    const { mesh, pivot } = view.doors[0]!;
+    const shut = ownPoints(mesh);
+    const run = (gone: boolean): void => {
+      for (let i = 0; i < 400; i++) updateDoors(view, [{ open: false, gone }], 0.05);
+    };
+    run(true);
+    expect(pivot.visible).toBe(false);
+    run(false);
+    expect(pivot.visible).toBe(true);
+    ownPoints(mesh).forEach((v, i) => expect(v).toBeCloseTo(shut[i]!));
+  });
+});

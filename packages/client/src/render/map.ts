@@ -9,7 +9,7 @@ import type {
   Shape,
   TerrainPaint,
 } from '@mes/shared';
-import { openingProgress, shapeExtent } from '@mes/shared';
+import { openingProgress, shapeExtent, TICK_RATE } from '@mes/shared';
 import * as THREE from 'three';
 import { FaceCull } from './face-cull';
 import { TriangleBuilder } from './geometry';
@@ -36,6 +36,8 @@ const LAMP_DARK = 0x4a3c10;
 const LAMP_OPEN = 0x35e06a;
 /** Flashes per second. */
 const LAMP_RATE = 2;
+/** How many seconds before a door shuts again its lamp starts to flash. */
+const LAMP_WARNS = 15;
 
 /** A door's pivot at its hinge, and how far open it's drawn. */
 interface DoorView {
@@ -722,8 +724,10 @@ export function updateDoors(
     gone?: boolean;
     opening?: number;
     openingFor?: number;
+    shutsAt?: number;
   }[],
   dt: number,
+  tick = 0,
 ): void {
   view.clock += dt;
   for (const m of view.movers) {
@@ -737,11 +741,14 @@ export function updateDoors(
     const d = view.doors[i]!;
     const s = doors[i];
     moving[i] = false;
-    if (d.lamp) d.lamp.color.setHex(lampColor(s, view.clock));
+    if (d.lamp) d.lamp.color.setHex(lampColor(s, view.clock, tick));
     if (d.roll) {
       const r = d.roll;
-      moving[i] = !!s?.gone && r.shown < 1;
-      if (moving[i]) r.shown = Math.min(1, r.shown + dt / ROLL);
+      // Up as it opens, and down again if it shuts after a while.
+      const to = s?.gone ? 1 : 0;
+      moving[i] = r.shown !== to;
+      if (moving[i])
+        r.shown = to ? Math.min(1, r.shown + dt / ROLL) : Math.max(0, r.shown - dt / ROLL);
       const left = 1 - r.shown * (1 - ROLLED);
       d.pivot.scale.y = left;
       d.pivot.position.y = r.y + r.height * (1 - left);
@@ -772,9 +779,15 @@ export function updateDoors(
 /** Which doors updateDoors moved this frame, by door index. */
 const moving: boolean[] = [];
 
-function lampColor(s: { open: boolean; opening?: number } | undefined, clock: number): number {
-  if (s?.open) return LAMP_OPEN;
-  if (s?.opening === undefined) return LAMP_IDLE;
+function lampColor(
+  s: { open: boolean; opening?: number; shutsAt?: number } | undefined,
+  clock: number,
+  tick: number,
+): number {
+  // Flashing again for its last seconds, before it shuts.
+  const closing = s?.shutsAt !== undefined && s.shutsAt - tick < LAMP_WARNS * TICK_RATE;
+  if (s?.open && !closing) return LAMP_OPEN;
+  if (s?.opening === undefined && !closing) return LAMP_IDLE;
   return (clock * LAMP_RATE) % 1 < 0.5 ? LAMP_FLASH : LAMP_DARK;
 }
 
