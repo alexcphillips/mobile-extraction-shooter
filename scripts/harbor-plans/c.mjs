@@ -156,6 +156,8 @@ export default terrainPlan({
   pilotBoat: true,
   // the mooring gang's store on the south-east quay (scripts/harbor-mooring.mjs)
   mooringStore: true,
+  // the harbor row's divers' workshop (scripts/harbor-divers.mjs)
+  divers: true,
   // its two levels: the yard, and the terrace cut into the bank below, its west side the bank the steps climb
   pads: [
     { rect: [20, 284, 53, 308], level: 3.86 }, { rect: [48, 308, 53, 310], level: 3.86, bank: 0.5 }, { rect: [52, 282, 54, 310], level: 3.86, bank: 0.5 },
@@ -197,7 +199,8 @@ export default terrainPlan({
   // footpaths: worn earth, no road built. One from the shelf road through the clumps, over the
   // shelf's edge and down the hillside to the gully.
   // Three more on the bluff top, from the ramps' heads to the coast guard's foot gates and the crew's own door.
-  trails: [{ id: 'cable-track', w: 3.6, pts: [[187, 296], [166, 300], [150, 299], [128, 296], [104, 297], [84, 291], [70, 288], [58, 288.5], [53, 289.5], [47, 289.5]] }, { id: 'bluff-west-path', w: 1.8, pts: [[66, 112], [60, 102], [57, 88], [58, 74], [61, 69], [63.7, 69]] }, { id: 'bluff-south-path', w: 1.8, pts: [[124, 130], [118, 116], [108, 106], [106, 96.4]] }, { id: 'bluff-east-path', w: 1.8, pts: [[200, 72], [180, 68], [160, 62], [147.6, 61.5]] }, { id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
+  // back-lane: behind the harbor row, round each building's yard (scripts/harbor-middle-plan.mjs)
+  trails: [{ id: 'back-lane', w: 4, pts: [[318, 243], [312, 262], [308, 276], [308.6, 287], [316.6, 293], [316.6, 302], [304.6, 309], [304.6, 328], [308, 336], [312.6, 343], [312.6, 351], [318, 364]] }, { id: 'cable-track', w: 3.6, pts: [[187, 296], [166, 300], [150, 299], [128, 296], [104, 297], [84, 291], [70, 288], [58, 288.5], [53, 289.5], [47, 289.5]] }, { id: 'bluff-west-path', w: 1.8, pts: [[66, 112], [60, 102], [57, 88], [58, 74], [61, 69], [63.7, 69]] }, { id: 'bluff-south-path', w: 1.8, pts: [[124, 130], [118, 116], [108, 106], [106, 96.4]] }, { id: 'bluff-east-path', w: 1.8, pts: [[200, 72], [180, 68], [160, 62], [147.6, 61.5]] }, { id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
   // the rail yard's floor, bank to bank: gravel and cinders, no paving
   // and grass round the Dorms, the woods' floor east of the Dorms' lot and past the tower (WOODS and NORTH_WOODS on their grounds' plan)
   // and gravel along the branch, the platform and the cut to the west portal

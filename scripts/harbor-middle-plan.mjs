@@ -78,7 +78,7 @@ export const PIECES = [
   ...[[480, 4], [490, 9]].flatMap(([x, gap]) => Array.from({ length: 13 }, (_, i) => i).filter((i) => i !== gap).map((i) => T('timber', x, 312 + i * 5.4, x + 2.4, 312 + i * 5.4 + 4.8, true))),
 ];
 /** The back lane, for walking and for the cart: from the cross road to the west quay, round each yard. */
-export const LANE = [[318, 243], [312, 262], [308, 276], [308.6, 287], [316.6, 293], [316.6, 302], [304.6, 309], [304.6, 328], [308, 336], [312.6, 343], [312.6, 351], [318, 364]];
+export const LANE = PLAN.trails.find((t) => t.id === 'back-lane').pts;
 
 /** The woods this plan added, by their zone in the site plan's forest (scripts/harbor-plans/c.mjs). */
 export const NEW_WOODS = ['slope-pines', 'tunnel-birch', 'east-stand', 'quay-birch'];

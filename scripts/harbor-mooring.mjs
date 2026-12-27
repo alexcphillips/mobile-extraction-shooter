@@ -3,39 +3,17 @@
 // ties the ships up, on the quay between the lock and the berth. Tarred weatherboard on a stone
 // base, white trim and a rusty iron roof, unlike the lock's brick across the road. It hides the
 // spawn south of it from the north, so its south wall has no window. Not yet: loot.
-import { BUILDINGS } from './harbor-middle-plan.mjs';
-import { onWall, piece, settle } from './harbor-dorms-interior.mjs';
+import { BUILDINGS, outline } from './harbor-middle-plan.mjs';
+import { planFurniture, planHouse } from './harbor-plan-house.mjs';
 import { buildingKit } from './mapkit/building.mjs';
 import { cornersOf, dresser } from './mapkit/cladding.mjs';
-import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
-import { roomWalls, union } from './mapkit/rooms.mjs';
+import { drawn, prefab, r2 } from './mapkit/nodes.mjs';
 
 const PLAN = BUILDINGS.find((b) => b.id === 'mooring-store');
-/** The ground, the paving's top at the doors, the floor over it, the walls' top. */
+/** The ground, the floor over it, the walls' top. */
 const GROUND = 2, FLOOR = 2.16, TOP = r2(FLOOR + PLAN.h), T = 0.1, PITCH = 32;
 const C = { board: '#33373a', lap: '#3d4245', stone: '#8f8b7f', white: '#d3d0c4', roof: '#7a4a3a', ridge: '#643c30', door: '#a5803c', floor: '#7f7a6e', inside: '#a89f8a', lining: '#aba28d', ceiling: '#8d8570', glass: '#c2cdc8', step: '#a5a196' };
-const [X0, Z0, X1, Z1] = PLAN.rooms.reduce((a, { rect: r }) => [Math.min(a[0], r[0]), Math.min(a[1], r[1]), Math.max(a[2], r[2]), Math.max(a[3], r[3])], [Infinity, Infinity, -Infinity, -Infinity]);
-const RECT = [X0, Z0, X1, Z1], OUT = [X0 - T, Z0 - T, X1 + T, Z1 + T];
-const ided = (id, nodes) => nodes.map((n, k) => ({ id: `${id}-${k + 1}`, ...n }));
-
-function bones() {
-  const openings = [], doors = [], steps = [];
-  for (const d of PLAN.doors) {
-    openings.push({ axis: 'z', c: d.x, at: d.z, w: d.w, y: FLOOR, h: 2.2 });
-    doors.push({ type: 'door', pos: [d.x, FLOOR, d.z], yaw: 90, size: [r2(d.w - 0.04), 2.18], color: C.door });
-    if (d.style !== 'outside') continue;
-    const [a, b] = d.x === X0 ? [OUT[0] - 0.6, OUT[0]] : [OUT[2], OUT[2] + 0.6];
-    steps.push(box(a, d.z - d.w / 2 - 0.2, b, d.z + d.w / 2 + 0.2, GROUND, FLOOR - 0.03, C.step));
-  }
-  for (const r of PLAN.rooms) for (const [x, z0, , z1] of r.windows) openings.push({ axis: 'z', c: x, at: r3((z0 + z1) / 2), w: r2(z1 - z0), y: r2(FLOOR + 1), h: 1.1, glass: C.glass });
-  const seg = (axis, c, a, b) => ({ axis, c, a, b, yb: FLOOR, yt: TOP }), wall = PLAN.rooms[0].rect[2];
-  return [
-    ...ided('mooring-floor', union([OUT], [], GROUND, FLOOR, C.floor)),
-    ...roomWalls({ rooms: [{ r: RECT, yb: FLOOR, yt: TOP }], segs: [seg('x', Z0, X0, X1), seg('x', Z1, X0, X1), seg('z', X0, Z0, Z1), seg('z', X1, Z0, Z1), seg('z', wall, Z0, Z1)], openings, inside: C.inside, outside: C.lining }),
-    ...ided('mooring-door', doors), ...ided('mooring-step', steps),
-    { id: 'mooring-ceiling', ...box(...OUT, TOP, TOP + 0.12, C.ceiling) },
-  ];
-}
+const RECT = outline(PLAN), [X0, Z0, X1, Z1] = RECT, OUT = [X0 - T, Z0 - T, X1 + T, Z1 + T];
 
 function outside(nodes) {
   const D = dresser({ id: 'mooring', nodes, rooms: [{ r: RECT, yb: FLOOR, yt: TOP }], colors: [C.lining] });
@@ -56,11 +34,6 @@ function outside(nodes) {
 
 const KIT = { table: 'table-and-chairs', bench: 'ship-bench', 'hawser drum': 'cable-drum', 'lashing rack': 'lashing-rack', 'hoist rack': 'hoist-rack', 'splicing bench': 'ship-workbench', 'rope coils': 'rope-coil-pallet' };
 const ON_WALL = { oilskins: 'coat-rack', board: 'notice-board' };
-const inside = () => PLAN.rooms.flatMap((r, i) => {
-  const laid = r.things.map((t) => (ON_WALL[t.name] ? { ...onWall(ON_WALL[t.name], t.rect, r.rect), wall: true } : piece(KIT[t.name], t.rect, r.rect)));
-  settle(laid, r.rect);
-  return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `mooring-room-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, FLOOR));
-});
 
 /** The gang's winch and a spare hawser drum behind the store, one each side of the spawn there: the
  * store hides it from the north, these from along the quay, both low enough to fire over. */
@@ -70,4 +43,7 @@ const yard = () => [
 ];
 
 export const MOORING_RECTS = [OUT];
-export function mooringStore() { const n = bones(); return [...n, ...inside(), ...outside(n), ...yard()]; }
+export function mooringStore() {
+  const { nodes } = planHouse({ plan: PLAN, id: 'mooring', ground: GROUND, floor: FLOOR, colors: C });
+  return [...nodes, ...planFurniture({ plan: PLAN, id: 'mooring', floor: FLOOR, kit: KIT, walls: ON_WALL }), ...outside(nodes), ...yard()];
+}
