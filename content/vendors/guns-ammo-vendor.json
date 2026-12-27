@@ -217,7 +217,11 @@
       "level": 2,
       "barter": [
         {
-          "item": "hydraulic-press-head",
+          "item": "condenser-coil",
+          "count": 3
+        },
+        {
+          "item": "compressed-air-tank",
           "count": 2
         }
       ]
