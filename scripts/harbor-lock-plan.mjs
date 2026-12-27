@@ -35,8 +35,8 @@ export const FLOOR = {
 };
 export const PIECES = [
   // on the island, one on each walk's line: the inner gates' gear house, and the accumulator tower, the landmark
-  T('gear house', 389, 418.5, 393, 421.5, 2.3), T('accumulator tower', 389, 436, 393, 440, 14),
-  T('timber balks', 386.6, 414.6, 392.6, 416, 1.2),
+  T('gear house', 389, 418.5, 393, 421.5, 3), T('accumulator tower', 389, 436, 393, 440, 14),
+  T('low timber balks', 386.6, 414.6, 392.6, 416, 1.2),
   // on each bank, what belongs at a lock: the balks that dam it for repairs, a spare gate laid on trestles
   T('timber balks', 350.5, 426.4, 357, 428.8, 2), T('spare gate leaf', 423.4, 429, 431.4, 431.4, 1.9),
   // the gates' jacks at the head of each walk, beside it, never on it

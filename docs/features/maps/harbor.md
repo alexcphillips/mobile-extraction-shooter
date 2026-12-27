@@ -101,6 +101,11 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
   - **The portal and the tunnel's mouth face each other,** so something always stands on the line between them.
 - **Medical stays thin** on this map; Calder is where medical comes from.
 - **The military barrier wall doesn't suit this map** *(the user's call)*: it belongs on Calder or another close-quarters map, across a street in tight blocks.
+- **The lock is the crossing with a choice in it**: the dock's entrance, split by an island pier with the keeper's house on it, so the place is in the middle of the way over and not beside it. The plan is `scripts/harbor-lock-plan.mjs`.
+  - **Two walks, unlike each other**: the inner one is short and open to the bridge and both quays; the outer one is the longer way, behind the outer gates' solid side. The island is where you change between them.
+  - **Something stands on each walk's line on the island** (the gear house, the accumulator tower), so nobody shoots from bank to bank along a walk. Keep both lines blocked.
+  - **The keeper's house has no window toward the jammed bridge and no upper floor**, or it would hold down the bridge and both quays from one room. No way out of the map here: it would be sat on.
+  - **Its key board is the house's reason** *(for the loot pass)*: one of the likeliest places to find the map's keys, so the risky crossing pays off somewhere else.
 - **The cable landing station is the west's reason to go, its road and its way out** *(the user's call)*: a small place in the bank over the gully's cove, where the sea cable comes ashore. The rooms follow the cable: up from the cove into the vault, then the racks, the control room that watches them and the power room beside it.
   - **It has a level for each way in**: the front opens onto the yard, where the track comes in, and the vault below opens onto the cove, where the gully comes down. One stair joins them.
   - **The jetty's gate is let go from the control room**, with a short noise at the gate and no alarm. The way out is past the gate, so nobody can sit in it beforehand. The gate stays open once it's let go.

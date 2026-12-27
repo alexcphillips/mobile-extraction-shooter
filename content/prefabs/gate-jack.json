@@ -1,0 +1,95 @@
+{
+  "formatVersion": 3,
+  "id": "gate-jack",
+  "name": "Lock gate jack",
+  "tags": ["industrial", "machine", "port"],
+  "colors": {
+    "house": "#3f6f63",
+    "dark": "#2c4f46",
+    "steel": "#8a9094",
+    "base": "#96938a",
+    "warn": "#c9a63f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.2, 0.15, 1.6],
+      "color": "base"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.15, 0],
+      "size": [1.9, 0.9, 1.24],
+      "color": "house"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.05, 0],
+      "size": [1.5, 0.31, 0.9],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.4, -0.627],
+      "size": [0.4, 0.45, 0.015],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.4, 0.628],
+      "size": [0.4, 0.45, 0.015],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, -0.627],
+      "size": [0.4, 0.45, 0.015],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, 0.628],
+      "size": [0.4, 0.45, 0.015],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.4, -0.627],
+      "size": [0.4, 0.45, 0.015],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.4, 0.628],
+      "size": [0.4, 0.45, 0.015],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, 0.63],
+      "size": [1.9, 0.12, 0.02],
+      "color": "warn",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, -0.63],
+      "size": [1.9, 0.12, 0.02],
+      "color": "warn",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.025, 0.4, 0],
+      "size": [0.15, 0.32, 0.32],
+      "color": "steel"
+    }
+  ]
+}

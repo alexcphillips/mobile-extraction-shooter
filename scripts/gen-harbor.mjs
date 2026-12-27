@@ -44,6 +44,7 @@ import { cableGrounds, jettyZone } from './harbor-cable-grounds.mjs';
 import { cableInterior } from './harbor-cable-interior.mjs';
 import { berth } from './harbor-berth.mjs';
 import { berthExterior, shipExterior } from './harbor-ship-exterior.mjs';
+import { LOCK_RECTS, lockHouse, lockWorks } from './harbor-lock.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
 import { shipInterior } from './harbor-ship-interior.mjs';
 import { portalCells, railEnd, westPortal } from './harbor-railend.mjs';
@@ -272,7 +273,7 @@ const DORM_RECTS = (P.dorms ?? []).flatMap(({ block, at: [ax, az], yaw = 0 }) =>
   }),
 );
 /** Every finished building's outline: the paving stops at them. */
-const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : []), ...(P.substation ? [SUB_RECT] : []), ...(P.coastguard ? CG_RECTS : []), ...(P.cable ? CABLE_RECTS : [])];
+const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : []), ...(P.substation ? [SUB_RECT] : []), ...(P.coastguard ? CG_RECTS : []), ...(P.cable ? CABLE_RECTS : []), ...(P.lock ? LOCK_RECTS : [])];
 /** The terrain's cells opened for the engine shed's pits. */
 const PIT_CELLS = (P.railDepot ? RAIL_HOLES : []).flatMap(([x0, z0, x1, z1]) => {
   const cells = [];
@@ -855,7 +856,9 @@ const map = {
     group('Railways', RAILWAY),
     group('Tunnels', P.tunnels.flatMap(tunnel)),
     group('Bridges', P.bridges.flatMap(bridge)),
-    group('Lock gates', P.locks.flatMap(lockGate)),
+    ...(P.locks.some((l) => !l.built) ? [group('Lock gates', P.locks.filter((l) => !l.built).flatMap(lockGate))] : []),
+    // the lock on its island, in the map's own coordinates and heights
+    ...(P.lock ? [group('Lock keeper', lockHouse()), group('Lock', lockWorks())] : []),
     // the Dorms' grounds, in the map's own coordinates: y 0 is the ground the blocks stand on.
     // After every other group with cars in it, so mixCars turns none of theirs into another
     ...(P.dorms.length ? [group('Dorms grounds', dormsGrounds(P, (x, z) => groundAt(x, z) - groundAt(...P.dorms[0].at)), { pos: [0, r2(groundAt(...P.dorms[0].at)), 0] })] : []),

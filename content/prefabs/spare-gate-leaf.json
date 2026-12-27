@@ -1,0 +1,166 @@
+{
+  "formatVersion": 3,
+  "id": "spare-gate-leaf",
+  "name": "Spare lock gate",
+  "tags": ["industrial", "port"],
+  "colors": {
+    "plate": "#5b4f3d",
+    "rib": "#6e604b",
+    "iron": "#3f4346",
+    "bearer": "#54452f",
+    "rubber": "#26282a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-3, 0, 0],
+      "size": [0.4, 0.4, 2.3],
+      "color": "bearer"
+    },
+    {
+      "type": "box",
+      "pos": [-1, 0, 0],
+      "size": [0.4, 0.4, 2.3],
+      "color": "bearer"
+    },
+    {
+      "type": "box",
+      "pos": [1, 0, 0],
+      "size": [0.4, 0.4, 2.3],
+      "color": "bearer"
+    },
+    {
+      "type": "box",
+      "pos": [3, 0, 0],
+      "size": [0.4, 0.4, 2.3],
+      "color": "bearer"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, 0],
+      "size": [7.8, 1.1, 2.2],
+      "color": "plate"
+    },
+    {
+      "type": "box",
+      "pos": [-3.8, 1.5, 0],
+      "size": [0.2, 0.3, 2.2],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [-3.8, 0.4, -1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [-3.8, 0.4, 1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [-2.24, 1.5, 0],
+      "size": [0.2, 0.3, 2.2],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [-2.24, 0.4, -1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [-2.24, 0.4, 1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 1.5, 0],
+      "size": [0.2, 0.3, 2.2],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.4, -1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.4, 1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [0.88, 1.5, 0],
+      "size": [0.2, 0.3, 2.2],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [0.88, 0.4, -1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [0.88, 0.4, 1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [2.44, 1.5, 0],
+      "size": [0.2, 0.3, 2.2],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [2.44, 0.4, -1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [2.44, 0.4, 1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [3.8, 1.5, 0],
+      "size": [0.2, 0.3, 2.2],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [3.8, 0.4, -1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [3.8, 0.4, 1.15],
+      "size": [0.2, 1.4, 0.1],
+      "color": "rib"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 0],
+      "size": [7.4, 0.22, 0.24],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [3.94, 0.45, 0],
+      "size": [0.08, 1, 2],
+      "color": "rubber",
+      "collide": false
+    }
+  ]
+}

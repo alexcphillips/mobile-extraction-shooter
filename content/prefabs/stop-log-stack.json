@@ -1,0 +1,437 @@
+{
+  "formatVersion": 3,
+  "id": "stop-log-stack",
+  "name": "Lock balks, stacked",
+  "tags": ["industrial", "port"],
+  "colors": {
+    "log": "#7a6446",
+    "log-2": "#6b573c",
+    "end": "#9a835e",
+    "iron": "#4a4744",
+    "bearer": "#54452f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-2.304, 0, 0],
+      "size": [0.24, 0.18, 2.3],
+      "color": "bearer"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.24, 0.18, 2.3],
+      "color": "bearer"
+    },
+    {
+      "type": "box",
+      "pos": [2.304, 0, 0],
+      "size": [0.24, 0.18, 2.3],
+      "color": "bearer"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, -0.862],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log"
+    },
+    {
+      "type": "box",
+      "pos": [-3.105, 0.21, -0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.105, 0.21, -0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.09, 0.18, -0.287],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log-2"
+    },
+    {
+      "type": "box",
+      "pos": [-3.015, 0.21, -0.287],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.195, 0.21, -0.287],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.07, 0.18, 0.288],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log"
+    },
+    {
+      "type": "box",
+      "pos": [-3.175, 0.21, 0.288],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.035, 0.21, 0.288],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.18, 0.863],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log-2"
+    },
+    {
+      "type": "box",
+      "pos": [-3.055, 0.21, 0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.155, 0.21, 0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.64, -0.862],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log-2"
+    },
+    {
+      "type": "box",
+      "pos": [-3.055, 0.67, -0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.155, 0.67, -0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.64, -0.287],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log"
+    },
+    {
+      "type": "box",
+      "pos": [-3.105, 0.67, -0.287],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.105, 0.67, -0.287],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.09, 0.64, 0.288],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log-2"
+    },
+    {
+      "type": "box",
+      "pos": [-3.015, 0.67, 0.288],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.195, 0.67, 0.288],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.07, 0.64, 0.863],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log"
+    },
+    {
+      "type": "box",
+      "pos": [-3.175, 0.67, 0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.035, 0.67, 0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.07, 1.1, -0.862],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log"
+    },
+    {
+      "type": "box",
+      "pos": [-3.175, 1.13, -0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.035, 1.13, -0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 1.1, -0.287],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log-2"
+    },
+    {
+      "type": "box",
+      "pos": [-3.055, 1.13, -0.287],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.155, 1.13, -0.287],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.1, 0.288],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log"
+    },
+    {
+      "type": "box",
+      "pos": [-3.105, 1.13, 0.288],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.105, 1.13, 0.288],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.09, 1.1, 0.863],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log-2"
+    },
+    {
+      "type": "box",
+      "pos": [-3.015, 1.13, 0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.195, 1.13, 0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.09, 1.56, -0.862],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log-2"
+    },
+    {
+      "type": "box",
+      "pos": [-3.015, 1.59, -0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.195, 1.59, -0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.41, 2, -0.862],
+      "size": [0.1, 0.05, 0.375],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.59, 2, -0.862],
+      "size": [0.1, 0.05, 0.375],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.07, 1.56, -0.287],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log"
+    },
+    {
+      "type": "box",
+      "pos": [-3.175, 1.59, -0.287],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.035, 1.59, -0.287],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.57, 2, -0.287],
+      "size": [0.1, 0.05, 0.375],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.43, 2, -0.287],
+      "size": [0.1, 0.05, 0.375],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 1.56, 0.288],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log-2"
+    },
+    {
+      "type": "box",
+      "pos": [-3.055, 1.59, 0.288],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.155, 1.59, 0.288],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.45, 2, 0.288],
+      "size": [0.1, 0.05, 0.375],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.55, 2, 0.288],
+      "size": [0.1, 0.05, 0.375],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.56, 0.863],
+      "size": [6.2, 0.44, 0.545],
+      "color": "log"
+    },
+    {
+      "type": "box",
+      "pos": [-3.105, 1.59, 0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.105, 1.59, 0.862],
+      "size": [0.01, 0.38, 0.475],
+      "color": "end",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.5, 2, 0.862],
+      "size": [0.1, 0.05, 0.375],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.5, 2, 0.862],
+      "size": [0.1, 0.05, 0.375],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.6, 0.18, -1.145],
+      "size": [0.08, 1.82, 0.02],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.6, 0.18, 1.145],
+      "size": [0.08, 1.82, 0.02],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.18, -1.145],
+      "size": [0.08, 1.82, 0.02],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.18, 1.145],
+      "size": [0.08, 1.82, 0.02],
+      "color": "iron",
+      "collide": false
+    }
+  ]
+}
