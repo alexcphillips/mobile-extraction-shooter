@@ -7,9 +7,9 @@
     "tables": {
       "building-services": 1,
       "fabrication-stock": 0.3,
-      "electrical": 0.1,
       "hand-tools": 0.05,
-      "legendary-industrial": 0.08
+      "legendary-industrial": 0.08,
+      "electrical": 0.1
     },
     "each": true
   }

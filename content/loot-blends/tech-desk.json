@@ -5,11 +5,11 @@
   "about": "A workstation where someone built and fixed machines.",
   "mix": {
     "tables": {
-      "electronics": 1,
-      "computer-parts-basic": 0.25,
-      "computer-parts-highend": 0.25,
       "documents": 0.2,
-      "mythic-electronics": 0.009
+      "mythic-electronics": 0.009,
+      "gadgets": 0.7,
+      "computer-parts": 0.5,
+      "electrical": 0.2
     },
     "each": true
   }

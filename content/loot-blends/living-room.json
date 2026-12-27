@@ -6,9 +6,9 @@
   "mix": {
     "tables": {
       "household": 1,
-      "electronics": 0.5,
       "documents": 0.4,
-      "mythic-household": 0.003
+      "mythic-household": 0.003,
+      "gadgets": 0.5
     },
     "each": true
   }

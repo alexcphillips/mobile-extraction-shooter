@@ -639,8 +639,8 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('pawn-sales-wardrobe-1', blend('home', 0.17));
   L.fill('pawn-loot-tools', blend('tool-chest'));
 
-  L.spots(['phone-repair-shop-pawn-case-1'], 'electronics', { chance: 0.6, ...IN_CASE });
-  L.spots(['phone-repair-workshop-workbench-1', 'phone-repair-workshop-workbench-2'], 'electronics', {
+  L.spots(['phone-repair-shop-pawn-case-1'], 'gadgets', { chance: 0.6, ...IN_CASE });
+  L.spots(['phone-repair-workshop-workbench-1', 'phone-repair-workshop-workbench-2'], 'gadgets', {
     chance: 0.6,
     under: 1.3,
   });

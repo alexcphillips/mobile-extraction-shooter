@@ -5,8 +5,7 @@
   "about": "An office computer or a plain server.",
   "mix": {
     "tables": {
-      "electronics": 0.2,
-      "computer-parts-basic": 1
+      "computer-parts": 1
     },
     "each": true
   }

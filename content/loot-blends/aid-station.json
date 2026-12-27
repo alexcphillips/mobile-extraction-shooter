@@ -7,8 +7,8 @@
     "tables": {
       "meds": 1,
       "personal-kit": 0.5,
-      "electronics": 0.3,
-      "mythic-medical": 0.01
+      "mythic-medical": 0.01,
+      "gadgets": 0.3
     },
     "each": true
   }

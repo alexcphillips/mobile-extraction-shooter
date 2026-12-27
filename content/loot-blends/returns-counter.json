@@ -6,7 +6,7 @@
   "mix": {
     "tables": {
       "attachments": 1,
-      "electronics": 0.5
+      "gadgets": 0.5
     },
     "each": true
   }

@@ -50535,21 +50535,21 @@
                   "type": "lootSpawn",
                   "id": "phone-repair-shop-pawn-case-1-loot",
                   "pos": [287, 0.72, 178.6],
-                  "lootTable": "electronics",
+                  "lootTable": "gadgets",
                   "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
                   "id": "phone-repair-workshop-workbench-1-loot",
                   "pos": [296, 1.09, 182.55],
-                  "lootTable": "electronics",
+                  "lootTable": "gadgets",
                   "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
                   "id": "phone-repair-workshop-workbench-2-loot",
                   "pos": [301.45, 1.09, 186],
-                  "lootTable": "electronics",
+                  "lootTable": "gadgets",
                   "chance": 0.6
                 },
                 {
@@ -104532,7 +104532,7 @@
       "places/pawn/pawn-furniture": "a0dd76e65cc6",
       "places/pawn": "13b2c1224d35",
       "places/phone-repair/phone-repair-building": "1890287e50c7",
-      "places/phone-repair/phone-repair-furniture": "8f7a9ca83198",
+      "places/phone-repair/phone-repair-furniture": "30802dbf8cfe",
       "places/phone-repair": "81df8f185fae",
       "places/bus-lot": "1933880ecbf7",
       "places/grocery/grocery-building": "eb914179706f",

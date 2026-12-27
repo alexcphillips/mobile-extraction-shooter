@@ -6,10 +6,10 @@
   "mix": {
     "tables": {
       "military-tech": 1,
-      "computer-parts-highend": 0.3,
-      "legendary-electronics": 0.3,
       "mythic-electronics": 0.009,
-      "mythic-military": 0.02
+      "mythic-military": 0.02,
+      "computer-parts": 0.3,
+      "legendary-electronics": 0.5
     },
     "each": true
   }

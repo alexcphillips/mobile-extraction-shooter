@@ -6,14 +6,14 @@
   "mix": {
     "tables": {
       "household": 1,
-      "electronics": 0.5,
       "warehouse-robotics": 0.03,
       "mythic-industrial": 0.006,
       "mythic-household": 0.003,
       "building-services": 0.45,
       "hand-tools": 0.15,
-      "electrical": 0.05,
-      "building-materials": 0.3
+      "building-materials": 0.3,
+      "gadgets": 0.3,
+      "electrical": 0.25
     },
     "each": true
   }

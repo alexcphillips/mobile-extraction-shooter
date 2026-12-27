@@ -5,9 +5,10 @@
   "about": "A shop's electronics on show.",
   "mix": {
     "tables": {
-      "electronics": 1,
-      "computer-parts-basic": 0.5,
-      "household": 0.4
+      "household": 0.4,
+      "gadgets": 0.8,
+      "computer-parts": 0.45,
+      "electrical": 0.7
     },
     "each": true
   }

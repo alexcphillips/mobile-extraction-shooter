@@ -5,11 +5,26 @@
   "faction": "pmc",
   "xp": 100,
   "loadout": [
-    { "weight": 30, "loadout": "pmc-budget-kit" },
-    { "weight": 35, "loadout": "pmc-standard-kit" },
-    { "weight": 15, "loadout": "pmc-cqb-kit" },
-    { "weight": 12, "loadout": "pmc-quiet-kit" },
-    { "weight": 8, "loadout": "pmc-geared-kit" }
+    {
+      "weight": 30,
+      "loadout": "pmc-budget-kit"
+    },
+    {
+      "weight": 35,
+      "loadout": "pmc-standard-kit"
+    },
+    {
+      "weight": 15,
+      "loadout": "pmc-cqb-kit"
+    },
+    {
+      "weight": 12,
+      "loadout": "pmc-quiet-kit"
+    },
+    {
+      "weight": 8,
+      "loadout": "pmc-geared-kit"
+    }
   ],
   "skill": {
     "reaction": 0.45,
@@ -78,8 +93,8 @@
       "meds": 2,
       "ammo": 1.5,
       "military-gear": 1,
-      "electronics": 0.5,
-      "household": 0.5
+      "household": 0.5,
+      "gadgets": 0.5
     }
   }
 }

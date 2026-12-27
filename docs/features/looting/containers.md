@@ -24,6 +24,7 @@ What can be searched, how full it is and what each kind holds, so a player learn
 - **What a table holds has to make sense in that container** *(user's call)*: no office paperwork in a coat pocket, no hoist in a car trunk, no statue in a deposit box. An item that fits the grid can still be wrong for the place.
 - **Fridges hold food and drink, never valuables** *(user's call)*: a top food item (`a5-kuroge-prime-ribeye`) or coffee is a find for a high spot or a shop's stock, not an everyday kitchen.
 - **A bar rolls `bar`, not `top-shelf`** *(user's call)*: `top-shelf` is the top shelf, for a top spot only.
+- **Every computer rolls one table, `computer-parts`** *(user's call)*; a richer machine (a server) differs by its share of `legendary-electronics`, not by parts of its own.
 - **A computer is a better find than a bag** *(user's call)*: computer parts, hardly ever nothing, and no household odds and ends (cords, chargers).
 - **A car's trunk holds one thing at most** *(user's call)*: tools, a car's odds and ends, now and then a bag or rig; little cash and few rounds, and no kitchen things or workshop machinery.
 - **A lab coat holds its pockets' worth** *(user's call)*: small common lab things, a little cash, now and then a key.

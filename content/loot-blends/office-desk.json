@@ -5,9 +5,9 @@
   "about": "An office worker's desk or shelf.",
   "mix": {
     "tables": {
-      "electronics": 1,
       "household": 0.8,
-      "documents": 0.2
+      "documents": 0.2,
+      "gadgets": 1
     },
     "each": true
   }

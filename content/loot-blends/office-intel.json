@@ -5,10 +5,10 @@
   "about": "A desk where someone handled what they shouldn't share.",
   "mix": {
     "tables": {
-      "electronics": 1,
       "intel": 0.9,
       "documents": 0.4,
-      "mythic-intel": 0.02
+      "mythic-intel": 0.02,
+      "gadgets": 1
     },
     "each": true
   }

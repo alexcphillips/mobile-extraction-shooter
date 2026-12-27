@@ -5,10 +5,10 @@
   "about": "A repairer's bench: devices in pieces, parts and the tools to fix them.",
   "mix": {
     "tables": {
-      "electronics": 1,
       "hand-tools": 0.7,
-      "computer-parts-basic": 0.15,
-      "computer-parts-highend": 0.15
+      "gadgets": 0.6,
+      "electrical": 1,
+      "computer-parts": 0.3
     },
     "each": true
   }

@@ -7,9 +7,9 @@
     "tables": {
       "valuables": 1,
       "keepsakes": 1.2,
-      "electronics": 0.4,
       "household": 0.4,
-      "mythic-household": 0.003
+      "mythic-household": 0.003,
+      "gadgets": 0.4
     },
     "each": true
   }

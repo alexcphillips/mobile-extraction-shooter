@@ -4,21 +4,61 @@
   "name": "Electrical",
   "rolls": [1, 3],
   "items": [
-    { "item": "power-relay", "weight": 4 },
-    { "item": "electrical-tape", "weight": 3.7 },
-    { "item": "extension-cord", "weight": 3.4 },
-    { "item": "light-bulb", "weight": 1.6 },
-    { "item": "rechargeable-battery", "weight": 4 },
-    { "item": "high-amp-circuit-breaker", "weight": 1.8 },
-    { "item": "led-tube", "weight": 0.7 },
-    { "item": "power-supply-unit", "weight": 0.7 },
-    { "item": "high-voltage-inverter-board", "weight": 2 },
-    { "item": "avr-control-board", "weight": 1.8 },
-    { "item": "insulation-roll", "weight": 1.6 },
-    { "item": "digital-thermostat", "weight": 1.4 },
-    { "item": "refrigerator-control-board", "weight": 1.4 },
-    { "item": "military-circuit-board", "weight": 0.7 },
-    { "item": "ev-battery", "weight": 0.5 },
-    { "item": "security-keypad", "weight": 4 }
+    {
+      "item": "power-relay",
+      "weight": 6
+    },
+    {
+      "item": "security-keypad",
+      "weight": 4
+    },
+    {
+      "item": "electrical-tape",
+      "weight": 3.7
+    },
+    {
+      "item": "extension-cord",
+      "weight": 3.4
+    },
+    {
+      "item": "light-bulb",
+      "weight": 1.6
+    },
+    {
+      "item": "high-voltage-inverter-board",
+      "weight": 4
+    },
+    {
+      "item": "avr-control-board",
+      "weight": 3.8
+    },
+    {
+      "item": "high-amp-circuit-breaker",
+      "weight": 1.3
+    },
+    {
+      "item": "insulation-roll",
+      "weight": 1.2
+    },
+    {
+      "item": "refrigerator-control-board",
+      "weight": 1.8
+    },
+    {
+      "item": "digital-thermostat",
+      "weight": 1.8
+    },
+    {
+      "item": "military-circuit-board",
+      "weight": 1.8
+    },
+    {
+      "item": "led-tube",
+      "weight": 1.8
+    },
+    {
+      "item": "ev-battery",
+      "weight": 0.35
+    }
   ]
 }

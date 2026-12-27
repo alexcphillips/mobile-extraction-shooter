@@ -6,18 +6,19 @@
   "mix": {
     "tables": {
       "household": 0.7,
-      "electronics": 0.7,
       "warehouse-robotics": 0.015,
       "fuel-and-oil": 0.3,
       "mythic-industrial": 0.006,
       "hand-tools": 0.2,
       "building-materials": 0.45,
       "building-services": 0.12,
-      "electrical": 0.22,
       "machine-parts": 0.15,
       "power-tools": 0.05,
       "fabrication-stock": 0.09,
-      "legendary-industrial": 0.03
+      "legendary-industrial": 0.03,
+      "gadgets": 0.35,
+      "electrical": 0.52,
+      "computer-parts": 0.05
     },
     "each": true
   }

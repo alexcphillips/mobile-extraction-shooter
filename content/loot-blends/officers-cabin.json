@@ -7,9 +7,9 @@
     "tables": {
       "household": 1,
       "documents": 0.5,
-      "electronics": 0.5,
       "intel": 0.45,
-      "mythic-intel": 0.02
+      "mythic-intel": 0.02,
+      "gadgets": 0.5
     },
     "each": true
   }

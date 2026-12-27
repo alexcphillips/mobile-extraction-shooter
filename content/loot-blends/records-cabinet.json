@@ -6,7 +6,7 @@
   "mix": {
     "tables": {
       "documents": 1,
-      "office-supplies": 0.35
+      "gadgets": 0.25
     },
     "each": true
   }

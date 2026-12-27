@@ -6,8 +6,8 @@
   "mix": {
     "tables": {
       "documents": 1,
-      "electronics": 0.6,
-      "marine-kit": 0.5
+      "marine-kit": 0.5,
+      "gadgets": 0.6
     },
     "each": true
   }

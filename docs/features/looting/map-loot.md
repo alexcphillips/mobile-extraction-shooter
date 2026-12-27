@@ -8,7 +8,7 @@ How a map is given its loot and how the result is judged, so each place holds wh
 
 Loot goes on after the buildings stand, as a script of its own (a loot pass: `scripts/mapkit/loot-pass.mjs`, as `scripts/calder-loot.mjs`).
 
-1. **Give each main place its own loot before placing any.** Check its room program against the map's other places, then write the tables and blends that only it would hold (a bank's `bank-records`, `bank-cash` and `deposit-box`). Build them from items that exist; a new item is for a tier that's thin across the game, never for one place *(user's call)*.
+1. **Give each main place its own loot before placing any.** Check its room program against the map's other places, then write the blends that only it would hold, from the theme tables (looting.md → Tables and blends); a table of its own is only for items found nowhere else. Build them from items that exist; a new item is for a tier that's thin across the game, never for one place *(user's call)*.
 2. **Set the map's bands and targets** in `scripts/loot-check-keep.json`: each category's share of its loot (`category-bands`) and how many top finds a raid turns up (top-finds.md → Targets). They say what kind of map it is, so they come before the placing, not after.
 3. **Place by naming blends.** A container or spot says what it is and how full; the blend says what's in it (looting.md → Tables and blends).
 4. **Decide what each key room is worth against the map's other places**, then check that its value sits behind the lock (Keys and key rooms, below).

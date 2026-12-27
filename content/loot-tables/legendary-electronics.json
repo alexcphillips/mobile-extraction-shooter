@@ -5,8 +5,16 @@
   "rolls": [1, 1],
   "items": [
     {
+      "item": "voltex-vr-headset",
+      "weight": 1.6
+    },
+    {
       "item": "flight-data-recorder",
-      "weight": 0.99
+      "weight": 1.5
+    },
+    {
+      "item": "slr-camera",
+      "weight": 1.4
     },
     {
       "item": "military-binoculars",
@@ -19,14 +27,6 @@
     {
       "item": "satellite-crypto-terminal",
       "weight": 0.86
-    },
-    {
-      "item": "slr-camera",
-      "weight": 0.91
-    },
-    {
-      "item": "voltex-vr-headset",
-      "weight": 1
     },
     {
       "item": "cryptographic-processor",

@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "id": "computer-parts",
+  "name": "Computer parts",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "mouse",
+      "weight": 3.9
+    },
+    {
+      "item": "phase-change-thermal-paste",
+      "weight": 5.1
+    },
+    {
+      "item": "dvd-drive",
+      "weight": 2.3
+    },
+    {
+      "item": "ssd",
+      "weight": 1.2
+    },
+    {
+      "item": "cpu-fan",
+      "weight": 1.2
+    },
+    {
+      "item": "power-supply-unit",
+      "weight": 1.2
+    },
+    {
+      "item": "ram-stick",
+      "weight": 0.85
+    },
+    {
+      "item": "voltex-cpu",
+      "weight": 0.5
+    },
+    {
+      "item": "voltex-vr-controller",
+      "weight": 0.4
+    },
+    {
+      "item": "voltex-v450-motherboard",
+      "weight": 0.3
+    },
+    {
+      "item": "graphics-card",
+      "weight": 0.23
+    }
+  ]
+}

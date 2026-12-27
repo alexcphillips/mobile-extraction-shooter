@@ -96,7 +96,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 | Place | Leans toward |
 |---|---|
 | Hotel | evacuees' things (`personal-kit`, `household`), the bar's bottles; the command room `intel`, `military-tech` |
-| Offices | desk electronics; the parcels room; Voltex `computer-parts-highend` |
+| Offices | desk electronics; the parcels room; Voltex's servers (`computer-parts`, `legendary-electronics`) |
 | Bank | the bank's own things, never borrowed tables: `bank-records` in the drawers, `bank-cash` in the cash room and the vault, the deposit room `deposit-box` |
 | Supermarket | `groceries`, `household`; the aid depot `meds` |
 | Checkpoint | entry-level `weapons`, `ammo`, `rigs` |
@@ -109,7 +109,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 | Docks and stock rooms | freight where goods come in *(user's call)*: the supermarket's and hotel's loading docks (`freight-floor`), and the shops' stock rooms (`stock-room`), the map's warehouse robot and industrial mythics |
 | Service docks | what keeps the two big buildings running: the hotel's and the office tower's maintenance stores (`building-maintenance`), on their docks' pallets and shelving. The town's main source of the plant and sheet-stock Hangar inputs, so a dock is worth a trip of its own |
 | Pawn shop | `craftwork`, now and then jewelry or tools; the jewelry at the counter in line with the open front door, and a line of tall shelves between the barred windows and the cases, so nobody watches them from the sidewalk through the bars (check with `poi-review.mjs --zone` after moving a case or a shelf) |
-| Phone repair | `electronics`; a small trade, so a small shop: a quick stop with no draw of its own, the museum being the southeast's place |
+| Phone repair | `gadgets`; a small trade, so a small shop: a quick stop with no draw of its own, the museum being the southeast's place |
 | Hunting store | outdoor kit (`personal-kit`, `rigs`, camping food), `ammo` and a few scopes (`optics`) at the counter and in the gunsmith's cabinet upstairs, a gunsmith's bench. The army emptied its racks, but each can hold a gun it missed (`hunting-guns`: civilian guns, the cheap ones likeliest) *(user's call)*. Its scopes are the draw, but a few a raid and mostly unmagnified, never a bagful ([optics.md](../../optics.md) → Value and odds); as the southwest spawn's own place it holds about what the southeast's museum does *(user's calls)* |
 | City museum | paintings leaning on the title wall, the collection store's racks and the packing crates, the city's silver and coins in the cases (`museum-case`), `documents` with the charters and in the director's room; its worth spread over its floors, no one hot room *(user's call)*, and no safe |
 | Restaurant, grocery | the `diner` table (its own kitchen food, not the shops' `groceries`); food and the flat's things. The restaurant's doors on three sides make it a way through its block more than a place to search, so it has no draw; the kitchen's door is a door, not an open pass, which would give a line corner to corner |

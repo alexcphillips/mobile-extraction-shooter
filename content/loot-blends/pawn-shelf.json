@@ -6,9 +6,9 @@
   "mix": {
     "tables": {
       "craftwork": 1,
-      "electronics": 0.5,
       "power-tools": 0.3,
-      "till": 0.2
+      "till": 0.2,
+      "gadgets": 0.5
     },
     "each": true
   }

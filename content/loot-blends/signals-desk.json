@@ -5,9 +5,10 @@
   "about": "A radio operator's set in an army post: radios and electronics, military kit, a top piece now and then.",
   "mix": {
     "tables": {
-      "electronics": 1,
       "military-tech": 0.6,
-      "legendary-electronics": 0.5
+      "gadgets": 0.5,
+      "electrical": 0.4,
+      "legendary-electronics": 0.7
     },
     "each": true
   }

@@ -5,8 +5,7 @@
   "grid": [3, 2],
   "loot": {
     "tables": {
-      "computer-parts-basic": 1,
-      "computer-parts-highend": 0.05
+      "computer-parts": 1
     }
   },
   "maxEmpty": 0.1
