@@ -77,16 +77,13 @@ export const LANE = [[318, 243], [312, 262], [306.5, 284], [306.5, 336], [310, 3
 /** The woods this plan added, by their zone in the site plan's forest (scripts/harbor-plans/c.mjs). */
 export const NEW_WOODS = ['slope-pines', 'tunnel-birch', 'east-stand'];
 
-/** The pool: one squad to each point; `out` the two ways out its squad may use. */
-export const SPAWNS = [
-  { id: 'west-wood', x: 16, z: 170, out: ['boat', 'gate'] }, { id: 'field-walls', x: 108, z: 316, out: ['boat', 'gate'] },
-  { id: 'north-spruce', x: 240, z: 14, out: ['boat', 'jetty'] }, { id: 'north-east-wood', x: 520, z: 20, out: ['jetty', 'boat'] },
-  { id: 'east-shelf', x: 556, z: 216, out: ['jetty', 'gate'] }, { id: 'lock-quay', x: 452, z: 419, out: ['gate', 'jetty'] },
-];
+/** The pool of spawns, one squad to each (scripts/harbor-plans/c.mjs); `out` the ways out its squad may use besides the portal. */
+export const SPAWNS = PLAN.spawns;
 /** The ways out, for the sheet. The west portal needs its lever, so it is open to every squad. */
-export const WAYS_OUT = [['gate', 307, 8, 'North gate'], ['jetty', 32.5, 332, 'Cable jetty (released)'], ['portal', 350, 150, 'West portal (lever, any squad)'], ['boat', 533, 442, 'Pilot boat (new, always open)']];
-/** The pilot boat: a pontoon below the quay, down a brow along the wall; its roof hides whoever waits from the quay above. */
-export const BOAT = { brow: [512, 439.4, 524, 441.2], pontoon: [524, 439.4, 538, 444.4], launch: [525, 444.8, 537, 448.4], zone: [528, 439.4, 538, 444.4] };
+export const WAYS_OUT = [['north-gate', 307, 8, 'North gate'], ['cable-jetty', 32.5, 332, 'Cable jetty (released)'], ['west-portal', 350, 150, 'West portal (lever, any squad)'], ['pilot-boat', 534, 441, 'Pilot boat (new, always open)']];
+/** The pilot boat: a pontoon under the quay wall, down a brow from where the wall steps back; a shelter with its
+ * back to the quay hides whoever waits. `zone` is the way out, past the brow's foot; `board` its sign on the quay. */
+export const BOAT = { brow: [520, 438.3, 527, 440], pontoon: [527, 438.3, 541, 443.3], shelter: [531.5, 438.4, 540.6, 441.2], launch: [528.6, 443.6, 539.2, 446.8], zone: [530, 438.3, 541, 443.3], board: [516.5, 436.6], light: [522.5, 436.8] };
 
 export function outline(b) {
   const r = b.rooms.map((q) => q.rect);
@@ -155,7 +152,7 @@ function whole(ox, oy, k) {
   for (const b of BUILDINGS) for (const r of b.rooms) s += R(r.rect, 'fill="#d9622b" stroke="#7a2f0e"');
   s += R(BOAT.pontoon, 'fill="#2f8f5b"') + R(BOAT.launch, 'fill="#fff" stroke="#222"');
   SPAWNS.forEach((q, i) => { s += `<circle cx="${px(q.x)}" cy="${py(q.z)}" r="11" fill="#1f5fb2" stroke="#fff" stroke-width="2.5"/><text x="${px(q.x)}" y="${py(q.z) + 4.5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${i + 1}</text>`; });
-  for (const [id, x, z, n] of WAYS_OUT) s += R([x - 5, z - 4, x + 5, z + 4], 'fill="#2f8f5b" stroke="#fff" stroke-width="2"') + Tx(x + (id === 'jetty' ? 32 : id === 'gate' ? 0 : id === 'portal' ? -44 : -4), z + (id === 'gate' ? 14 : id === 'boat' ? 20 : id === 'portal' ? 0 : 14), n, 11, `fill="#1f6f3f" ${halo}`);
+  for (const [id, x, z, n] of WAYS_OUT) s += R([x - 5, z - 4, x + 5, z + 4], 'fill="#2f8f5b" stroke="#fff" stroke-width="2"') + Tx(x + (id === 'cable-jetty' ? 32 : id === 'north-gate' ? 0 : id === 'west-portal' ? -44 : -4), z + (id === 'north-gate' ? 14 : id === 'pilot-boat' ? 20 : id === 'west-portal' ? 0 : 14), n, 11, `fill="#1f6f3f" ${halo}`);
   for (const [x, z, t] of [[256, 330, 'slope pines'], [424, 194, 'tunnel birch'], [566, 242, 'east stand'], [289, 318, 'back lane'], [324, 274, 'harbor row'], [459, 303, 'transit shed'], [486, 392, 'timber ground'], [470, 400, 'mooring store'], [446, 222, 'rim kept bare']]) s += Tx(x, z, t, 12, `fill="#6b2a0c" ${halo}`);
   return s;
 }

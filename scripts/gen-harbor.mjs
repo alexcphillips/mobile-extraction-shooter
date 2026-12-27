@@ -3,7 +3,7 @@
 // and the basins, the quay walls, the paving (the quays', or each site's pad at its own level),
 // the roads, the rails' ballast, the bridges and lock gates, the rail tunnels (holes in the
 // terrain, portals, walls, a roof level with the ground over them, rails, a stalled wagon), a
-// tall marker for each site's landmark, one spawn and one way out. A dev raid each, tagged test and draft.
+// tall marker for each site's landmark, its spawns and ways out. A dev raid each, tagged test and draft.
 //
 //   node scripts/gen-harbor.mjs [c|a|valley] [--dry-run]   (default c)
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -44,6 +44,7 @@ import { cableGrounds, jettyZone } from './harbor-cable-grounds.mjs';
 import { cableInterior } from './harbor-cable-interior.mjs';
 import { berth } from './harbor-berth.mjs';
 import { berthExterior, shipExterior } from './harbor-ship-exterior.mjs';
+import { boatZone, pilotBoat } from './harbor-boat.mjs';
 import { railTunnel, tunnelStairCells, tunnelVent } from './harbor-tunnel.mjs';
 import { LOCK_RECTS, lockHouse, lockWorks } from './harbor-lock.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
@@ -413,6 +414,13 @@ function landmarks() {
 
 /** The roads' center lines as drawn (corners rounded), sampled about every meter. */
 const lib = await importTs([SHARED]);
+/** The plan's spawns: a pool, each looking toward the map's middle and kept to its own ways out (`out`), or the one. */
+function spawns() {
+  const at = ({ id, x, z }, yaw, noExtracts) => ({ type: 'playerSpawn', id, pos: [x, r2(groundAt(x, z)), z], yaw, noExtracts });
+  if (!P.spawns) return [at(P.spawn, P.spawn.yaw, [])];
+  const ways = [P.extract.id, ...(P.cable ? [jettyZone().id] : []), ...(P.pilotBoat ? [boatZone().id] : [])];
+  return P.spawns.map((s) => at(s, Math.round((Math.atan2(s.x - P.size.w / 2, s.z - P.size.d / 2) * 180) / Math.PI), ways.filter((w) => !s.out.includes(w))));
+}
 /** Every prefab, for the loot pass: it lays loose loot on the furniture's own surfaces. */
 const PREFABS = () => lib.loadById(lib.PREFAB_FORMAT, Object.fromEntries(readdirSync(resolve(ROOT, 'content/prefabs')).filter((f) => f.endsWith('.json')).map((f) => [`content/prefabs/${f}`, readContent(`prefabs/${f}`)])));
 const ROAD_LINES = () => ROADS.map((r) => {
@@ -818,10 +826,11 @@ const map = {
     },
     ...(P.ship ? [shipZone()] : []),
     ...(P.cable ? [jettyZone()] : []),
+    ...(P.pilotBoat ? [boatZone()] : []),
   ],
   nodes: [
     group('Spawns', [
-      { type: 'playerSpawn', id: P.spawn.id, pos: [P.spawn.x, r2(groundAt(P.spawn.x, P.spawn.z)), P.spawn.z], yaw: P.spawn.yaw, noExtracts: [] },
+...spawns(),
     ]),
     group('Shore', shore()),
     group('Paving', paving()),
@@ -865,6 +874,8 @@ const map = {
     ...(P.tunnels.some((t) => t.built) ? [group('Rail tunnel', railTunnel()), group('Tunnel ventilation house', tunnelVent())] : []),
     group('Bridges', P.bridges.flatMap(bridge)),
     ...(P.locks.some((l) => !l.built) ? [group('Lock gates', P.locks.filter((l) => !l.built).flatMap(lockGate))] : []),
+    // the pilot boat under the south quay, in the map's own coordinates and heights
+    ...(P.pilotBoat ? [group('Pilot boat', pilotBoat())] : []),
     // the lock on its island, in the map's own coordinates and heights
     ...(P.lock ? [group('Lock keeper', lockHouse()), group('Lock', lockWorks())] : []),
     // the Dorms' grounds, in the map's own coordinates: y 0 is the ground the blocks stand on.

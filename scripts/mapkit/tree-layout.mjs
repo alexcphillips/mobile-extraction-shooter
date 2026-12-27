@@ -73,6 +73,9 @@ function segDist(x, z, [ax, az], [bx, bz]) {
 const nearLine = (pts, x, z, d) => pts.some((p, k) => k > 0 && segDist(x, z, pts[k - 1], p) < d);
 const inRect = ([x0, z0, x1, z1], x, z, m) => x > x0 - m && x < x1 + m && z > z0 - m && z < z1 + m;
 
+/** A plan's spawns: a pool (`spawns`), or the one (`spawn`). */
+const spawnsOf = (P) => P.spawns ?? (P.spawn ? [P.spawn] : []);
+
 /**
  * Why a point can't hold a tree, or null if it can. Used by the layout and by the check that
  * hand-placed trees keep to the same rules. A site under the ground names what it keeps clear on
@@ -86,7 +89,7 @@ export function blocked(P, x, z) {
   for (const r of P.rails) if (nearLine(r.pts, x, z, CLEAR.rail)) return 'rail';
   for (const s of P.sites) if (s.treesClear ? s.treesClear.some((r) => inRect(r, x, z, 0)) : inRect(s.rect, x, z, CLEAR.site)) return 'place';
   for (const b of P.buildings ?? []) if (inRect(b.rect, x, z, CLEAR.building)) return 'building';
-  if (P.spawn && Math.hypot(x - P.spawn.x, z - P.spawn.z) < CLEAR.spawn) return 'spawn';
+  if (spawnsOf(P).some((s) => Math.hypot(x - s.x, z - s.z) < (s.clear ?? CLEAR.spawn))) return 'spawn';
   for (const c of P.clearings ?? []) if (inPoly(c.poly, x, z)) return 'clearing';
   // the landmarks placed by hand, and the walls the plan draws, stand in their own space
   for (const m of P.woodMarks ?? []) {
@@ -268,7 +271,7 @@ function tight(P, x, z) {
   if ((P.trails ?? []).some((t) => nearLine(t.pts, x, z, t.w / 2 + 0.5))) return true;
   if (P.rails.some((r) => nearLine(r.pts, x, z, 3))) return true;
   if (P.sites.some((st) => st.treesClear ? st.treesClear.some((r) => inRect(r, x, z, 0)) : inRect(st.rect, x, z, 2)) || (P.buildings ?? []).some((b) => inRect(b.rect, x, z, 2))) return true;
-  if (P.spawn && Math.hypot(x - P.spawn.x, z - P.spawn.z) < 8) return true;
+  if (spawnsOf(P).some((s) => Math.hypot(x - s.x, z - s.z) < Math.min(s.clear ?? 8, 8))) return true;
   if ((P.clearings ?? []).some((c) => inPoly(c.poly, x, z))) return true;
   return blocked(P, x, z) === 'landmark' || blocked(P, x, z) === 'steep';
 }

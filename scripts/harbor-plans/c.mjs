@@ -152,6 +152,8 @@ export default terrainPlan({
   railEnd: { at: [362, 200] },
   // The cable landing station (scripts/harbor-cable-plan.mjs), drawn in map coordinates, heights and all.
   cable: true,
+  // the way out in the south-east (scripts/harbor-boat.mjs)
+  pilotBoat: true,
   // its two levels: the yard, and the terrace cut into the bank below, its west side the bank the steps climb
   pads: [
     { rect: [20, 284, 53, 308], level: 3.86 }, { rect: [48, 308, 53, 310], level: 3.86, bank: 0.5 }, { rect: [52, 282, 54, 310], level: 3.86, bank: 0.5 },
@@ -258,7 +260,13 @@ export default terrainPlan({
     ] },
     { id: 'field-walls', name: 'Old field walls', line: [[64, 312], [100, 306], [138, 318]], line2: [[100, 306], [104, 352]], what: 'Dry stone walls from before the woods grew back: low lines of cover across the lower hillside, with gaps where they\'ve fallen' },
   ],
-  spawn: { id: 'shelf-west', x: 262, z: 322, yaw: 90 },
+  // the pool of spawns round the edge, one squad to each (scripts/harbor-middle-plan.mjs): each looks
+  // toward the map's middle; `out` its two farthest ways out, one of them always open; `clear` how far trees keep off
+  spawns: [
+    { id: 'west-wood', x: 16, z: 170, clear: 4, out: ['pilot-boat', 'north-gate'] }, { id: 'field-walls', x: 108, z: 316, clear: 4, out: ['pilot-boat', 'north-gate'] },
+    { id: 'north-spruce', x: 240, z: 14, clear: 4, out: ['pilot-boat', 'cable-jetty'] }, { id: 'north-east-wood', x: 520, z: 20, clear: 4, out: ['cable-jetty', 'pilot-boat'] },
+    { id: 'east-shelf', x: 556, z: 216, clear: 4, out: ['cable-jetty', 'north-gate'] }, { id: 'lock-quay', x: 452, z: 419, out: ['north-gate', 'cable-jetty'] },
+  ],
   extract: { id: 'north-gate', name: 'North gate', points: [[300, 2], [314, 2], [314, 14], [300, 14]] },
   labels: [],
   tags: [[60, 140, 'BLUFF +16'], [400, 60, 'SHELF +8'], [150, 160, 'SHELF +8'], [440, 360, 'QUAY +2'], [230, 365, 'QUAY +2'], [40, 330, 'HILLSIDE'], [470, 462, 'SEA'], [366, 320, 'BASIN']],

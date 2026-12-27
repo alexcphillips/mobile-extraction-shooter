@@ -173,6 +173,7 @@
   "painting-rack": "scripts/harbor-customs-kit.mjs",
   "pawn-gondola": "scripts/store-shelves.mjs",
   "pharmacy-gondola": "scripts/store-shelves.mjs",
+  "pilot-launch": "scripts/harbor-boat-kit.mjs",
   "plan-chest": "scripts/calder-south-props.mjs",
   "portrait-gilt": "scripts/calder-south-props.mjs",
   "postcard-spinner": "scripts/calder-south-props.mjs",
