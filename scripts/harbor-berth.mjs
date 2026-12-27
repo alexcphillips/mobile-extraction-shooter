@@ -59,14 +59,16 @@ function store() {
 }
 
 /** Plan names to prefabs: [id, yaw]. */
-const PIECES = { truck: ['container-truck', 90], trailer: ['freight-trailer', 90], 'truck, loading': ['container-truck', 0], 'truck, boarding': ['container-truck', 90], 'reach stacker': ['reach-stacker', 180] };
+const PIECES = { truck: ['container-truck', 90], trailer: ['freight-trailer', 90], 'truck, loading': ['container-truck', 0], 'truck, boarding': ['container-truck', 90], 'reach stacker': ['reach-stacker', 180], 'hatch covers': ['hatch-cover-stack', 0], 'water tank': ['tank-container', 0], 'box, going aboard': ['shipping-container-sealed', 0] };
 function plant() {
   let row = 0;
   return YARD.flatMap(({ name, rect }, k) => {
     if (name === 'crane leg' || name === 'lashing store') return [];
     // a row's color runs with its line, the pair of boxes back to back alike
     if (name === 'container') return containers(`berth-yard-${k + 1}`, rect, PAVE, 1, Math.floor(row++ / 4), true);
-    const [id, yaw] = PIECES[name], p = piece(id, rect, BERTH, { yaw });
+    const [id, yaw] = PIECES[name];
+    // a stack made of other prefabs has no footprint of its own to fit: its middle is its rect's
+    const p = name === 'hatch covers' ? { id, x: (rect[0] + rect[2]) / 2, z: (rect[1] + rect[3]) / 2 } : piece(id, rect, BERTH, { yaw });
     return [prefab(p.id, r2(p.x), r2(p.z), { id: `berth-yard-${k + 1}-${id}`, ...(p.yaw && { yaw: p.yaw }) }, PAVE)];
   });
 }

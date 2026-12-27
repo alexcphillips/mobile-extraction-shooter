@@ -7,6 +7,8 @@
 // - Everything stands where loading puts it (the user's rule: no random scatter): vehicles in lanes,
 //   containers in bays of four slots, the gaps being what the crane has already taken off.
 // - It goes in by depth: the ramp at the bow end, the house at the stern, the strongroom last.
+// - The side door is no short cut: the lobby's door to the engine room opens from the engine room
+//   only (RELEASE), so the strongroom is reached through the car deck and left the quick way.
 // - It's the Captain's ground: every floor of the house loops, so his crew can come round you while
 //   he holds a corner. The bridge looks forward and out to sea, never down on the quay.
 //
@@ -57,7 +59,7 @@ export const FLOORS = {
     doors: [
       D(W, 326, 8, 'z', 'open'), D(592.2, HALL_Z, 4, 'x', 'open'), D(582.9, HALL_Z, 1.4, 'x', 'open'), // the ramp; the bulkhead's vehicle door, its door for people
       D(584, 370, 1.6, 'x'), D(593, 370, 1.6, 'x'), D(W, 383, 1.6, 'z', 'outside'), // into the crew's lobby and the engine room; the side door to the quay
-      D(585, 382, 1.6, 'z'), D(587.4, 387.5, 1.4, 'x'), D(594.2, 387.5, 1.4, 'x'), D(585, 392.5, 1.2, 'z', 'locked'),
+      D(585, 382, 1.6, 'z', 'release'), D(587.4, 387.5, 1.4, 'x'), D(594.2, 387.5, 1.4, 'x'), D(585, 392.5, 1.2, 'z', 'locked'),
     ],
     rooms: [
       { name: 'Truck deck', label: [583.4, 328.4], rect: [W, BOW, E, HALL_Z], kind: 'room', stairs: [COMPANION], things: [
@@ -66,7 +68,7 @@ export const FLOORS = {
       ] },
       { name: 'Car deck', label: [591.4, 367.6], rect: [W, HALL_Z, E, 370], kind: 'room', things: [...CARS, truck('van', VAN, 3, 355.5)] },
       { name: 'Crew lobby', label: [581.4, 381.2], rect: [W, 370, 585, 387.5], kind: 'room', minus: [WELL], stairs: [WELL], things: [T('immersion suits', 579.6, 386.8, 584, 387.4, true), T('bench', 580.4, 385.1, 583.2, 385.6)] },
-      { name: 'Engine room', label: [588, 371.9], rect: [585, 370, E, 387.5], kind: 'room', things: [T('main engine', 588.6, 374, 591.8, 383, true), M('generator', 594.7, 375.6, 1.7, 3.7, true), M('generator', 594.7, 380.8, 1.7, 3.7, true), T('workbench', 585.1, 376, 585.9, 379.2)] },
+      { name: 'Engine room', label: [588, 371.9], rect: [585, 370, E, 387.5], kind: 'room', things: [T('main engine', 588.6, 374, 591.8, 383, true), M('generator', 594.7, 375.6, 1.7, 3.7, true), M('generator', 594.7, 380.8, 1.7, 3.7, true), T('workbench', 585.1, 376, 585.9, 379.2), T('release', 588.3, 382.08, 588.54, 382.32)] },
       { name: 'Control room', label: [590.6, 392.4], rect: [585, 387.5, E, STERN], kind: 'room', windows: [[588.6, 387.5, 592.8, 387.5]], things: [T('control desk', 588.4, 389, 593, 390), T('switchboards', 587, 395.2, 594, 395.9, true), T('spares', 595.3, 388.6, 595.9, 393.4, true)] },
       { name: 'Strongroom', label: [581.4, 394.7], rect: [W, 387.5, 585, STERN], kind: 'room', key: true, things: [T('safe', 578.1, 391.2, 579.1, 392.4, true), T('bonded shelves', 579.4, 387.6, 583.6, 388.3, true), T('bonded shelves', 579.4, 395.2, 583.6, 395.9, true), T('table', 581, 391, 582.8, 392.2)] },
     ],
@@ -119,6 +121,10 @@ export const YARD = [
   ...WAITING, ...ROWS,
   ...[[555, 338], [570, 338], [555, 349], [570, 349]].map(([x, z]) => T('crane leg', x, z, x + 1, z + 1, true)), T('truck, loading', 561.5, 337.8, 564.5, 350.1, true),
   T('reach stacker', 546.4, 359, 549.8, 366.4, true), T('lashing store', 557.5, 386, 569, 392, true), T('truck, boarding', 550.5, 324.5, 562.8, 327.5, true),
+  // what breaks up the quay's edge where people board, clear of the crane's rails and her lines: two boxes
+  // just landed and her hatch covers under the crane's track, a tank and a box waiting to go aboard
+  T('container', 557.5, 353.5, 565.5, 356.5, true), T('container', 557.5, 356.5, 565.5, 359.5, true), T('hatch covers', 557.6, 366, 568.2, 369.9, true),
+  T('water tank', 571.3, 339, 574.2, 345.1, true), T('box, going aboard', 571.3, 354.4, 574.3, 362.4, true),
 ];
 export const OFFICE_PLAN = {
   name: 'Berth office, one floor',
@@ -130,13 +136,13 @@ export const OFFICE_PLAN = {
 };
 /** The Captain's round, level by level. */
 export const PATROL = {
-  vehicle: [[581, 380.5], [586.6, 382], [587.2, 385.5], [593.6, 385.6], [593, 371.8], [591.6, 366], [591.4, 347]],
+  vehicle: [[581, 380.5], [584, 368.2], [593, 368.2], [593.6, 385.6], [587.2, 385.5], [593, 371.8], [591.4, 347]],
   top: [[580.6, 380], [584.3, 380], [587, 379.4], [591.3, 379.8], [592.5, 368], [584.3, 367.4], [584.3, 389]],
   command: [[580.6, 380.4], [584.3, 381], [584.3, 378], [593, 377.6], [593, 381.8], [591.6, 383], [591.6, 387.6], [584.3, 387.6]],
 };
 
 // ---- the sheet ----
-const DOOR = { door: '#e8842c', open: '#f4f2ec', outside: '#c0392b', locked: '#7a2e2e' };
+const DOOR = { door: '#e8842c', open: '#f4f2ec', outside: '#c0392b', locked: '#7a2e2e', release: '#2f8f5b' };
 const hullPath = ({ px, py }, inset = 0) => { const [a, b, c, d] = SHIP, m = (a + c) / 2; return `M${px(a + inset)} ${py(d - inset)}L${px(a + inset)} ${py(BOW)}Q${px(a + 1)} ${py(b + 3)} ${px(m)} ${py(b + inset)}Q${px(c - 1)} ${py(b + 3)} ${px(c - inset)} ${py(BOW)}L${px(c - inset)} ${py(d - inset)}Z`; };
 function panel(key, floor, box, ox, oy, k, { deck = [], back = '', route } = {}) {
   const V = [box[0] - 1, box[1] - 1, box[2] + 1, box[3] + 1], P = pen(V, k, ox, oy), { px, py, R, Tx, L } = P;
@@ -233,7 +239,7 @@ if (import.meta.filename === process.argv[1]) {
   const sy = y0 + (V[3] - V[1]) * KS + 40;
   const width = c4 + (V[2] - V[0]) * KS + M0, height = Math.max(sy + 20 * 9.2, y0 + 90 * K) + 30;
   const legend = `<text x="${M0}" y="34" font-size="20" font-weight="700">Harbor ship and berth, plan for review. North up, true to scale.</text>
-<text x="${M0}" y="57" font-size="13" fill="#444">Dark gray blocks a standing eye (darkest: containers two high), light gray you see over. Red way in from outside, orange inside door, dark red locked door, blue window, white wide opening. Purple dashes: the Captain's round.</text>
+<text x="${M0}" y="57" font-size="13" fill="#444">Dark gray blocks a standing eye (darkest: containers two high), light gray you see over. Red way in from outside, orange inside door, dark red locked door, green opened from inside, blue window, white wide opening. Purple dashes: the Captain's round.</text>
 <text x="${M0}" y="76" font-size="13" fill="#444">Red numbers break the room rule (${RULE.narrowest} m, ${RULE.area} m², ${RULE.walkable}% walkable). No loot shown: that's set for the whole map at the end. Sightlines on the plan. ${lines.join('. ')}.</text>`;
   const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="Helvetica" fill="#222"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6fb2"/></marker><clipPath id="site"><rect x="${c4}" y="${y0}" width="${(V[2] - V[0]) * KS}" height="${(V[3] - V[1]) * KS}"/></clipPath></defs><rect width="100%" height="100%" fill="#fff"/>${legend}${p.map((q) => q.svg).join('')}<text x="${c4}" y="${y0 - 6}" font-size="16" font-weight="700">The berth: ship ${E - W} × ${STERN - SHIP[1]} m on the east quay</text><g clip-path="url(#site)">${site(V, KS, c4, y0)}</g>${side(c4, sy, 9.2)}</svg>`;
   const { chromium } = await import('playwright');

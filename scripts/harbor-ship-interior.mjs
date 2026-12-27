@@ -27,6 +27,8 @@ function lay({ name, rect }, r, k) {
   switch (name) {
     case 'car': // noses to the ramp, two bodies in turn
       return [{ ...piece(k % 3 === 1 ? 'export-suv' : 'export-city-van', rect, room, { yaw: 180 }), colors: { paint: PAINTS[k % PAINTS.length] } }];
+    case 'release': // a short clack at the door, never an alarm (the user's call)
+      return [{ id: 'door-release-post', x: (x0 + x1) / 2, z: (z0 + z1) / 2, yaw: 270, wall: true, switch: { name: 'Engine room door', useTime: 2, rows: [{ opens: 'ship-engine-door', openNoise: 'gate-release' }] } }];
     case 'safe':
       return [];
     case 'notice board':
@@ -45,7 +47,7 @@ function lay({ name, rect }, r, k) {
       throw new Error(`harbor-ship-interior: no piece for plan item "${name}" at ${rect}`);
   }
 }
-const nodeOf = (p, id, y) => prefab(p.id, r2(p.x), r2(p.z), { id, ...(p.yaw && { yaw: p.yaw }), ...(p.colors && { colors: p.colors }) }, y);
+const nodeOf = (p, id, y) => prefab(p.id, r2(p.x), r2(p.z), { id, ...(p.yaw && { yaw: p.yaw }), ...(p.colors && { colors: p.colors }), ...(p.switch && { switch: p.switch }) }, y);
 const furnish = (key, floor, y) => floor.rooms.flatMap((r) => {
   const laid = r.things.flatMap((t, k) => lay(t, r, k));
   settle(laid, r.rect);

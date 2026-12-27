@@ -25,6 +25,8 @@ export const ided = (id, nodes) => nodes.map((n, k) => ({ id: `${id}-${k + 1}`, 
 const seg = (axis, c, a, b, yb, yt) => ({ axis, c, a, b, yb, yt });
 const outline = ([a, b, c, d], yb, yt) => [seg('x', b, a, c, yb, yt), seg('x', d, a, c, yb, yt), seg('z', a, b, d, yb, yt), seg('z', c, b, d, yb, yt)];
 
+/** The lobby's door to the engine room, opened from the engine room's side only (harbor-ship-interior.mjs: release). */
+export const ENGINE_DOOR = 'ship-engine-door';
 /** A plan floor's doors, openings and windows; `high` is how high an open way is. */
 export function ways(id, floor, y, high = () => 2.4) {
   const openings = [], doors = [];
@@ -33,7 +35,7 @@ export function ways(id, floor, y, high = () => 2.4) {
     if (d.style === 'open') { openings.push({ ...o, h: high(d) }); continue; }
     const steel = d.style !== 'door', h = steel ? 2.3 : 2.1;
     openings.push({ ...o, h });
-    doors.push({ type: 'door', pos: d.axis === 'x' ? [at, y, c] : [c, y, at], ...(d.axis === 'z' && { yaw: 90 }), size: [r2(d.w - 0.04), r2(h - 0.02)], ...(d.style === 'locked' && { name: 'Strongroom', thickness: 0.12 }), color: steel ? LOOK.steel : LOOK.door });
+    doors.push({ type: 'door', pos: d.axis === 'x' ? [at, y, c] : [c, y, at], ...(d.axis === 'z' && { yaw: 90 }), size: [r2(d.w - 0.04), r2(h - 0.02)], ...(d.style === 'locked' && { name: 'Strongroom', thickness: 0.12 }), ...(d.style === 'release' && { id: ENGINE_DOOR, name: 'Engine room', lamp: { pos: [0, 2.42, 0], size: [0.3, 0.12, 0.34] } }), color: steel ? LOOK.steel : LOOK.door });
   }
   for (const r of floor.rooms) for (const [x0, z0, x1, z1] of r.windows ?? []) openings.push({ ...(z0 === z1 ? { axis: 'x', c: z0, at: (x0 + x1) / 2, w: r2(x1 - x0) } : { axis: 'z', c: x0, at: (z0 + z1) / 2, w: r2(z1 - z0) }), y: r2(y + (r.name === 'Bridge' ? 1 : 0.9)), h: 1.4, glass: LOOK.glass });
   return { openings, doors: ided(`${id}-door`, doors) };
@@ -162,7 +164,7 @@ export function captain(ground) {
   const at = (key, k, wait) => { const [x, z] = PATROL[key][k], pos = [x, r2(ground + y[key]), z]; return wait ? { pos, wait, radius: 1 } : pos; };
   const start = at('command', 1);
   return [
-    { type: 'patrol', id: 'cm-hb-captain', points: [at('command', 6, 4), at('command', 3, 4), at('command', 1), at('top', 0), at('top', 3, 4), at('top', 6, 3), at('vehicle', 0), at('vehicle', 2, 4), at('vehicle', 3), at('vehicle', 5), at('vehicle', 6, 4)] },
+    { type: 'patrol', id: 'cm-hb-captain', points: [at('command', 6, 4), at('command', 3, 4), at('command', 1), at('top', 0), at('top', 3, 4), at('top', 6, 3), at('vehicle', 0), at('vehicle', 1), at('vehicle', 2), at('vehicle', 3), at('vehicle', 4, 4), at('vehicle', 5), at('vehicle', 6, 4)] },
     { type: 'enemySpawn', id: 'cm-hb-boss-captain', pos: start, yaw: 0, enemy: 'captain', patrol: 'cm-hb-captain', ground: SHIP_GROUND },
   ];
 }

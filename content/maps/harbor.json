@@ -68924,7 +68924,7 @@
           "yaw": 90,
           "size": [17.4, 4.6, 0.2],
           "color": "#a3aaa6",
-          "openings": [{ "along": -3.2, "width": 1.6, "bottom": 0, "top": 2.1 }]
+          "openings": [{ "along": -3.2, "width": 1.6, "bottom": 0, "top": 2.3 }]
         },
         {
           "id": "ship-wall-1-10",
@@ -69209,12 +69209,17 @@
           "color": "#59626a"
         },
         {
-          "id": "ship-1-door-4",
+          "id": "ship-engine-door",
           "type": "door",
           "pos": [585, 0.5, 382],
           "yaw": 90,
-          "size": [1.56, 2.08],
-          "color": "#5f7a70"
+          "size": [1.56, 2.28],
+          "name": "Engine room",
+          "lamp": {
+            "pos": [0, 2.42, 0],
+            "size": [0.3, 0.12, 0.34]
+          },
+          "color": "#59626a"
         },
         {
           "id": "ship-1-door-5",
@@ -71465,6 +71470,18 @@
           "pos": [585.58, 0.5, 377.6],
           "id": "ship-vehicle-engine-room-in-4",
           "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "door-release-post",
+          "pos": [588.42, 0.5, 382.2],
+          "id": "ship-vehicle-engine-room-in-5",
+          "yaw": 270,
+          "switch": {
+            "name": "Engine room door",
+            "useTime": 2,
+            "rows": [{ "opens": "ship-engine-door", "openNoise": "gate-release" }]
+          }
         },
         {
           "type": "prefab",
@@ -76170,6 +76187,46 @@
         },
         {
           "type": "prefab",
+          "prefab": "shipping-container-sealed",
+          "pos": [561.5, 0.12, 355],
+          "id": "berth-yard-32",
+          "yaw": 90,
+          "colors": {
+            "shipping-container-red-dark": "#6d7276",
+            "shipping-container-red-shade": "#54595c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "shipping-container-sealed",
+          "pos": [561.5, 0.12, 358],
+          "id": "berth-yard-33",
+          "yaw": 90,
+          "colors": {
+            "shipping-container-red-dark": "#6d7276",
+            "shipping-container-red-shade": "#54595c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "hatch-cover-stack",
+          "pos": [562.9, 0.12, 367.95],
+          "id": "berth-yard-34-hatch-cover-stack"
+        },
+        {
+          "type": "prefab",
+          "prefab": "tank-container",
+          "pos": [572.75, 0.12, 342.05],
+          "id": "berth-yard-35-tank-container"
+        },
+        {
+          "type": "prefab",
+          "prefab": "shipping-container-sealed",
+          "pos": [572.8, 0.12, 358.4],
+          "id": "berth-yard-36-shipping-container-sealed"
+        },
+        {
+          "type": "prefab",
           "prefab": "berth-crane",
           "pos": [563, 0.12, 344],
           "id": "berth-crane"
@@ -77698,9 +77755,11 @@
             { "pos": [591.3, 7.3, 379.8], "wait": 4, "radius": 1 },
             { "pos": [584.3, 7.3, 389], "wait": 3, "radius": 1 },
             [581, 2.5, 380.5],
-            { "pos": [587.2, 2.5, 385.5], "wait": 4, "radius": 1 },
+            [584, 2.5, 368.2],
+            [593, 2.5, 368.2],
             [593.6, 2.5, 385.6],
-            [591.6, 2.5, 366],
+            { "pos": [587.2, 2.5, 385.5], "wait": 4, "radius": 1 },
+            [593, 2.5, 371.8],
             { "pos": [591.4, 2.5, 347], "wait": 4, "radius": 1 }
           ]
         },
@@ -186205,9 +186264,9 @@
       "substation-line": "8110548ffa34",
       "coast-guard-station": "a7829929acb0",
       "coast-guard-grounds": "8f2f063a017a",
-      "ship": "18ed42befbf1",
-      "berth": "a838c66a26d6",
-      "captain": "4e1cfad11d73",
+      "ship": "c99ff2731677",
+      "berth": "52a27e305cf3",
+      "captain": "ecd15d759433",
       "dorms-grounds": "c3776e266152",
       "west-portal": "c6385e8971c9",
       "rail-end": "3192ee8530d2",
