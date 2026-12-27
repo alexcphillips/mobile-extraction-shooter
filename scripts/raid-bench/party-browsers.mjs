@@ -12,7 +12,7 @@ import { chromium } from 'playwright';
 const { values: o } = parseArgs({
   options: {
     base: { type: 'string', default: 'http://localhost:5190' },
-    raid: { type: 'string', default: 'port' },
+    raid: { type: 'string', default: 'calder' },
     secs: { type: 'string', default: '20' },
     out: { type: 'string', default: '.' },
     live: { type: 'boolean', default: false },

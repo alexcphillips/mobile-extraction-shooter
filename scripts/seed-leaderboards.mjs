@@ -76,7 +76,7 @@ function seedSql(now) {
       const how = extracted ? 'extracted' : 'killed';
       const result = JSON.stringify({ how, kills: players + killed.length, players, killed });
       out.push(
-        `INSERT INTO raids (id, account_id, raid, started_at) SELECT ${q(id)}, id, 'port', ${at - 1_200_000} FROM accounts WHERE ${account}`,
+        `INSERT INTO raids (id, account_id, raid, started_at) SELECT ${q(id)}, id, 'calder', ${at - 1_200_000} FROM accounts WHERE ${account}`,
         `UPDATE raids SET ended_at = ${at}, outcome = ${q(how)}, result = ${q(result)} WHERE id = ${q(id)}`,
       );
     }

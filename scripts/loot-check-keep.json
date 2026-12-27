@@ -20,8 +20,20 @@
       "storage-shuttle-robot": [0.03, 0.08]
     }
   },
-  "unrolled-table": {},
-  "never-rolled": {},
+  "unrolled-table": {
+    "contraband": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
+    "lab-tech": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
+    "luxuries": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
+    "marine-kit": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
+    "rail-cargo": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
+    "seized-valuables": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
+    "ships-provisions": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in."
+  },
+  "never-rolled": {
+    "bilge-pump": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
+    "flare-pack": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
+    "mooring-line": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in."
+  },
   "no-table": {},
   "few-items": {
     "till": "A till holds cash, on purpose.",

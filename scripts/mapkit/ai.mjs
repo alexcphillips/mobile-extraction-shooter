@@ -1,6 +1,6 @@
 // A map's AI, as nodes: scav sectors at its places with the patrols through them, points of
 // interest for the PMCs' routes, and roamers between places. Port's and Calder's
-// (scripts/port-ai.mjs, scripts/calder-ai.mjs) are written with it.
+// (scripts/calder-ai.mjs) are written with it.
 //
 // A sector: { id, area, chance, spawns: [[x, y, z], …], stops: [[x, y, z], …] }. Its spawns
 // share `oneOf`, so they're one wave slot; under a chance of 1 it's in only some raids.

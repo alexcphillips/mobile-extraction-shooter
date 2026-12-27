@@ -86,7 +86,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - Code: `packages/shared/src/nav/regions.ts` (the graph and its route), `packages/shared/src/nav/path.ts` (`findPath`, the corridor search and smoothing), `packages/shared/src/nav/nav-grid.ts` (builds it, forwards door locks).
 - Tests: `packages/shared/src/nav/regions.test.ts`.
 - Tools: `packages/client/src/raid-runner.measure.test.ts`, off by default (`RAID_RUN=1`): a peaceful bot loots its way round a map while the raid plays out headless, and it reports how busy that felt (first contact, contact episodes, the longest stretch without one, gunfire heard now and with the distant report, fights between AI and how long they last), patrol stops off the nav grid, and the sim's step time. `VS_AI=0` runs the old aim between AI for a before and after. Use it before and after changing a map's enemies.
-- Tools: `packages/client/src/path-bench.test.ts`, off by default. With `PATH_BENCH=1` it times random searches on Port and runs headless peaceful raids there (search cost, ticks, fights, deaths, distance walked). `PATH_BENCH=off` runs the old search for a before and after on the same code.
+- Tools: `packages/client/src/path-bench.test.ts`, off by default. With `PATH_BENCH=1` it times random searches on Calder and runs headless peaceful raids there (search cost, ticks, fights, deaths, distance walked). `PATH_BENCH=off` runs the old search for a before and after on the same code.
 
 ## Open questions
 

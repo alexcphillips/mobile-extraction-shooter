@@ -42,7 +42,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ◐ [character-body](features/character-body.md): our body, skeleton, clips and gun actions (started: gun actions)
 - ◐ [movement-and-controls](features/movement-and-controls.md): movement, stamina, touch/keyboard/pad input (started: the body's room by walls)
 - ◐ [ai](features/ai.md): enemy types, squads, tactics, bosses, hearing (started: long-range pathfinding and the nav bake so far)
-  - ☑ [bosses/captain](features/bosses/captain.md): Port's boss, his crew, ambushes and pushing
+  - ☑ [bosses/captain](features/bosses/captain.md): the ship's boss, his crew, ambushes and pushing
 - ☐ **inventory-and-gear**: grids, worn gear and rigs, weight, packing
   - ◐ [item-details](features/item-details.md): the item panel, its Sell, Source and Usage, and pooled market buying (started: the shell and material items; the work is roadmap ID-)
     - ◐ [item-details/usage-and-source](features/item-details/usage-and-source.md): the Usage and Source attached panels
@@ -80,10 +80,9 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☐ **content-pipeline**: formats, schemas, compile, bundling
 - ◐ [environment](features/environment.md): woods, ground and rocks between places, authored with care (planned)
 - ☐ **maps/<map>**: one per playable map, covering its layout intent and areas
-  - ◐ [maps/port](features/maps/port.md): the six-party harbor map, built from the user's reference image (frozen)
   - ☑ [maps/port-lessons](features/maps/port-lessons.md): what Port taught, good and bad, as rules for the maps after it
   - ◐ [maps/harbor](features/maps/harbor.md): the next port map, a dock basin with a few places each worth the trip (draft)
-  - ◐ [maps/calder](features/maps/calder.md): the five-party city map beside Port, an abandoned evacuation point in a business district (planned, not built)
+  - ◐ [maps/calder](features/maps/calder.md): the five-party city map, an abandoned evacuation point in a business district (planned, not built)
 
 ## Other docs (older format, to be trimmed)
 
@@ -108,5 +107,7 @@ The old docs (the design and tech folders, roadmap-done, the two indexes and the
 git grep -n -i "<topic>" docs-archive -- docs
 git show docs-archive:docs/design/combat.md | grep -n -i -A3 "<topic>"
 ```
+
+The deleted map Port, its scripts and its doc are kept the same way under the tag `port-archive`.
 
 A roadmap **Read:** line that names an old doc (`design/…`, `tech/…`) means that file in the archive, until the feature doc exists.

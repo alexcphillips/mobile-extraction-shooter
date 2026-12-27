@@ -76,12 +76,9 @@ if (bad.length || (baseAt >= 0 && !args[baseAt + 1]) || (named && !named.length)
 
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' });
 const lines = (s) => s.split('\n').filter(Boolean);
-/** Maps frozen until they're retired: no edits, so no map gates (Port: docs/features/maps/port.md). */
-const FROZEN = new Set(['port']);
 const MAPS = readdirSync(resolve(ROOT, 'content/maps'))
   .filter((f) => f.endsWith('.json'))
-  .map((f) => f.slice(0, -5))
-  .filter((m) => !FROZEN.has(m));
+  .map((f) => f.slice(0, -5));
 const PACKAGES = readdirSync(resolve(ROOT, 'packages')).filter((p) =>
   existsSync(resolve(ROOT, 'packages', p, 'tsconfig.json')),
 );
@@ -194,7 +191,7 @@ if (all) {
     let m;
     if ((m = f.match(/^content\/maps\/([^/]+)\.json$/))) {
       // a deleted map has nothing left to check (its gates would fail loading it)
-      if (!FROZEN.has(m[1]) && exists(f)) maps.add(m[1]);
+      if (exists(f)) maps.add(m[1]);
     }
     else if ((m = f.match(/^content\/prefabs\/([^/]+)\.json$/)) && exists(f)) prefabs.add(m[1]);
     if (OVERLAP_CHECK.includes(f)) MAPS.forEach((x) => maps.add(x));

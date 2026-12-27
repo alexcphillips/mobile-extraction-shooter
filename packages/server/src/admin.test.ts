@@ -50,7 +50,7 @@ describe('admin', () => {
 
   it('keeps maps still being built closed without ADMIN (T3)', async () => {
     const env = testEnv();
-    const port = raidDefs().find((r) => r.id === 'port')!;
+    const port = raidDefs().find((r) => r.id === 'calder')!;
     const building = { ...port, id: 'building', dev: true as const };
     expect(await closedRaids(env, [port, building])).toEqual(['building']);
     expect(await closedRaids({ ...env, ADMIN: '1' }, [port, building])).toEqual([]);
@@ -123,7 +123,7 @@ describe('admin', () => {
     ).toBe('not-found');
     const many = { version: v, item: 'm9a3', count: MAX_GIVE_STACKS + 1 };
     expect((await client.fails('POST', '/admin/give', many)).error).toBe('invalid');
-    await client.ok('POST', '/raids', { raid: 'port' });
+    await client.ok('POST', '/raids', { raid: 'calder' });
     const inRaid = {
       version: (await client.ok('GET', '/profile')).version,
       item: 'bandage',

@@ -89,9 +89,12 @@ const DAY = 86_400_000;
 /** Noon UTC of a time's day: the day alone, the same date in nearly every time zone. */
 export const dayOf = (ms: number): number => Math.floor(ms / DAY) * DAY + DAY / 2;
 
+/** The names of raids whose maps are gone, for the records played on them. */
+const RETIRED_RAIDS: Record<string, string> = { port: 'Port Sterling' };
+
 const toRaid = (r: Row, dayOnly: boolean): RecordRaid => ({
   id: r.id,
-  map: raidDef(r.raid)?.name ?? r.raid,
+  map: raidDef(r.raid)?.name ?? RETIRED_RAIDS[r.raid] ?? r.raid,
   endedAt: dayOnly ? dayOf(r.ended_at) : r.ended_at,
   outcome: r.outcome,
   ...(r.detail ? { detail: r.detail } : {}),

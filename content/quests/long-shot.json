@@ -3,7 +3,7 @@
   "id": "long-shot",
   "name": "Long shot",
   "vendor": "guns-ammo-vendor",
-  "requires": ["lights-out"],
+  "requires": ["hold-the-line"],
   "minLevel": 11,
   "description": "Anyone can spray a room. Take a bolt gun, find your range, and drop three of the other crews from far enough out that they never knew where it came from.",
   "objectives": [

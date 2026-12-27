@@ -11,7 +11,7 @@
 import { Session } from 'node:inspector/promises';
 import { inputsAt, loadRaid } from './common.mjs';
 
-const [map = 'port', players = '2', secs = '60', at = '0'] = process.argv.slice(2);
+const [map = 'calder', players = '2', secs = '60', at = '0'] = process.argv.slice(2);
 const { lib, r } = await loadRaid(map, Number(players));
 const TICKS = Math.round(Number(secs) * 30);
 const from = Number(at);

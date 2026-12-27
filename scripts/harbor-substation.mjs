@@ -1,5 +1,5 @@
 // Harbor's substation (HB-2, M2), used by gen-harbor.mjs: the user's Port build
-// (port-substation.json) stood where the approved plan (harbor-substation-plan.mjs) puts it. The
+// (harbor-substation-build.json) stood where the approved plan (harbor-substation-plan.mjs) puts it. The
 // control house comes whole, inside and out; the compound's pieces come from the build too, each
 // moved from its place there to its place on the plan. What's new is what the trim needs: the wall
 // and fence runs on their panels' 3 m, the ground, the pylon and its wires.
@@ -13,7 +13,7 @@ import { BUNDS, HUB_GAP, PLANT, PLATFORM, PYLON } from './harbor-substation-plan
 import { PYLON_TIPS } from './harbor-substation-kit.mjs';
 import { along, box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { lib, loadPrefabs } from './mapkit/sim.mjs';
-import { withHouseOutside } from './port-substation-exterior.mjs';
+import { withHouseOutside } from './harbor-substation-exterior.mjs';
 
 /** The build's frame on the map: x is FRAME.x less its x, z is FRAME.z less its z. */
 export const FRAME = { x: 345, z: 58, yaw: 180 };
@@ -21,7 +21,7 @@ const PREFABS = loadPrefabs();
 const GROUND = 0.05;
 const C = { asphalt: '#4a4b4d', concrete: '#8c877c', post: '#9d998f', wall: '#b3ada2', cap: '#9a958b', steel: '#6a6e72', wire: '#2f3336' };
 
-const doc = JSON.parse(readFileSync(new URL('./port-substation.json', import.meta.url)));
+const doc = JSON.parse(readFileSync(new URL('./harbor-substation-build.json', import.meta.url)));
 /** A piece as Harbor takes it: no loot, key or switch on it, no quest markers. */
 function bare(n) {
   if (n.type === 'questMarker' || n.type === 'lootSpawn' || n.prefab === 'elevator-power-switch') return [];
@@ -52,7 +52,7 @@ function house() {
   const over = (n) => n.type === 'box' && n.pos[2] === 7.6 && n.pos[0] < -24;
   const layers = shell.nodes.filter(over).map((n) => ({ ...n, pos: [-23.5, n.pos[1], 7.6], size: [1.2, n.size[1], 1.2] }));
   const rail = (n) => n.type === 'box' && n.size[1] === 1.1 && n.pos[2] === 6.88;
-  if (layers.length !== 2 || shell.nodes.filter(rail).length !== 1) throw new Error('harbor-substation: the trapdoor in port-substation.json has changed');
+  if (layers.length !== 2 || shell.nodes.filter(rail).length !== 1) throw new Error('harbor-substation: the trapdoor in harbor-substation-build.json has changed');
   shell.nodes = [...shell.nodes.filter((n) => !rail(n)), ...layers];
   // two of its pieces a few centimeters into another: a coat over the lockers, a plant in the wall
   const nudge = (g, name, from, to) => { const n = h.nodes.find((q) => q.name === g).nodes.find((q) => q.prefab === name && Math.abs(q.pos[0] - from[0]) < 0.02 && Math.abs(q.pos[2] - from[1]) < 0.02); if (!n) throw new Error(`harbor-substation: no ${name} there now`); n.pos = [to[0], n.pos[1], to[1]]; };

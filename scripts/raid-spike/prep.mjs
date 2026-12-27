@@ -9,7 +9,7 @@ import { importTs, SHARED } from '../mapkit/import-ts.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const OUT = resolve(import.meta.dirname, 'public');
-const mapId = process.argv[2] ?? 'port';
+const mapId = process.argv[2] ?? 'calder';
 mkdirSync(OUT, { recursive: true });
 
 const readDir = (dir) => {

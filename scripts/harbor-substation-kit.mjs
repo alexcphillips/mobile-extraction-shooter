@@ -1,5 +1,5 @@
 // Harbor substation's own piece (HB-2), used by harbor-substation.mjs: what the user's build
-// (port-substation.json) has no prefab for. No loot in it.
+// (harbor-substation-build.json) has no prefab for. No loot in it.
 //
 //   node scripts/harbor-substation-kit.mjs [--dry]
 //

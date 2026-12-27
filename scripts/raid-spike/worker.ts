@@ -55,7 +55,7 @@ export class RaidRoom extends DurableObject<Env> {
     const url = new URL(req.url);
     const p = Number(url.searchParams.get('p') ?? 0);
     const secs = Number(url.searchParams.get('secs') ?? 60);
-    const map = url.searchParams.get('map') ?? 'port';
+    const map = url.searchParams.get('map') ?? 'calder';
     const every = Number(url.searchParams.get('every') ?? 0);
     if (every && !this.loading) { MODE.shared = true; MODE.every = every; }
     if (url.searchParams.get('idle') && !this.loading) this.idle = true;

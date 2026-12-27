@@ -1,5 +1,5 @@
 // Two scripted players for the spike: node drive.mjs <wss base> <room> <secs> [map]
-const [base, room, secs = '60', map = 'port', every = '0'] = process.argv.slice(2);
+const [base, room, secs = '60', map = 'calder', every = '0'] = process.argv.slice(2);
 const t0 = Date.now();
 const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}s]`, ...a);
 const rtts = [];

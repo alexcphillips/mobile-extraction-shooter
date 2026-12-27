@@ -117,10 +117,10 @@ describe('friends', () => {
       raid: null,
     });
     // The raid is open but bob is still in the queue: no room yet.
-    await bob!.ok('POST', '/raids', { raid: 'port' });
+    await bob!.ok('POST', '/raids', { raid: 'calder' });
     expect((await friendsOf(ana!)).friends[0]).toMatchObject({
       activity: 'raid',
-      raid: { raid: 'port', started: false },
+      raid: { raid: 'calder', started: false },
     });
     expect((await bob!.fails('POST', '/presence', { device: 'fridge' })).error).toBe('bad-request');
   });
@@ -128,8 +128,8 @@ describe('friends', () => {
   it("keeps a friend in a raid for the raid's own length, as the admin board does", async () => {
     const [ana, bob] = await players('ana', 'bob');
     await befriend(ana!, bob!, 'bob');
-    await bob!.ok('POST', '/raids', { raid: 'port' });
-    const length = raidDef('port')!.duration * 1000;
+    await bob!.ok('POST', '/raids', { raid: 'calder' });
+    const length = raidDef('calder')!.duration * 1000;
     const startedAgo = (ms: number) =>
       bob!.env.DB.prepare('UPDATE raids SET started_at = ?')
         .bind(Date.now() - ms)
@@ -155,7 +155,7 @@ describe('friends', () => {
     expect(seen).toMatchObject({ friendCount: 2, friendsOnline: 0, friendRequests: 1 });
     await json(bob!, 'POST', '/presence', { device: 'phone' });
     // In a raid counts as online too; dee, only asking, isn't counted.
-    await cas!.ok('POST', '/raids', { raid: 'port' });
+    await cas!.ok('POST', '/raids', { raid: 'calder' });
     await json(dee!, 'POST', '/presence', { device: 'pc' });
     seen = await json<PartyResponse>(ana!, 'POST', '/presence', { device: 'pc' });
     expect(seen).toMatchObject({ friendCount: 2, friendsOnline: 2, friendRequests: 1 });
@@ -285,10 +285,10 @@ describe('the party', () => {
     const bobId = joined.members[1]!.id;
     const ready = await json<PartyResponse>(bob!, 'POST', '/party/ready', { ready: true });
     expect(ready.party!.members[1]!.ready).toBe(true);
-    expect((await bob!.fails('POST', '/party/raid', { raid: 'port' })).error).toBe('invalid');
+    expect((await bob!.fails('POST', '/party/raid', { raid: 'calder' })).error).toBe('invalid');
     expect((await ana!.fails('POST', '/party/raid', { raid: 'nope' })).error).toBe('not-found');
-    const picked = await json<PartyResponse>(ana!, 'POST', '/party/raid', { raid: 'port' });
-    expect(picked.party!.raid).toBe('port');
+    const picked = await json<PartyResponse>(ana!, 'POST', '/party/raid', { raid: 'calder' });
+    expect(picked.party!.raid).toBe('calder');
     expect(picked.party!.members[1]!.ready).toBe(false);
     expect((await bob!.fails('POST', '/party/kick', { account: bobId })).error).toBe('invalid');
     const kicked = await json<PartyResponse>(ana!, 'POST', '/party/kick', { account: bobId });
@@ -308,7 +308,7 @@ describe('the party', () => {
     await db.prepare('UPDATE accounts SET seen_at = ?').bind(old).run();
     // Cat is in a raid that started 10 minutes ago.
     await db
-      .prepare("INSERT INTO raids (id, account_id, raid, started_at) VALUES ('r1', ?, 'port', ?)")
+      .prepare("INSERT INTO raids (id, account_id, raid, started_at) VALUES ('r1', ?, 'calder', ?)")
       .bind(catId, Date.now() - 10 * 60_000)
       .run();
     // Ana comes back hours later: she drops out first, then Bob is dropped from the old party.
@@ -339,12 +339,12 @@ describe('starting a party raid', () => {
     await json(bob!, 'POST', '/party/join', { code });
     await json(ana!, 'POST', '/presence', { device: 'phone' });
     await json(bob!, 'POST', '/presence', { device: 'pc' });
-    await json(ana!, 'POST', '/party/raid', { raid: 'port' });
+    await json(ana!, 'POST', '/party/raid', { raid: 'calder' });
     expect((await ana!.fails('POST', '/party/start')).message).toMatch(/waiting for bob/);
     await json(bob!, 'POST', '/party/ready', { ready: true });
     expect((await bob!.fails('POST', '/party/start')).message).toMatch(/leader/);
     const started = (await json<PartyResponse>(ana!, 'POST', '/party/start')).party!;
-    expect(started.start).toMatchObject({ raid: 'port' });
+    expect(started.start).toMatchObject({ raid: 'calder' });
     expect(started.members.every((m) => !m.ready)).toBe(true);
     expect((await partyOf(bob!)).party!.start!.session).toBe(started.start!.session);
     await ana!.env.DB.prepare('UPDATE parties SET started_at = 1').run();
@@ -357,10 +357,10 @@ describe('starting a party raid', () => {
     await json(bob!, 'POST', '/party/join', { code });
     await json(ana!, 'POST', '/presence', { device: 'pc' });
     await json(bob!, 'POST', '/presence', { device: 'pc' });
-    await json(ana!, 'POST', '/party/raid', { raid: 'port' });
+    await json(ana!, 'POST', '/party/raid', { raid: 'calder' });
     // Bob is still in a raid (pressed ready on another device first, say).
     await json(bob!, 'POST', '/party/ready', { ready: true });
-    await bob!.ok('POST', '/raids', { raid: 'port' });
+    await bob!.ok('POST', '/raids', { raid: 'calder' });
     expect((await ana!.fails('POST', '/party/start')).message).toMatch(/bob is still in a raid/);
     // Nor can anyone mark themselves ready from inside one.
     expect((await bob!.fails('POST', '/party/ready', { ready: true })).message).toMatch(

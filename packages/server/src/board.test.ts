@@ -56,8 +56,8 @@ describe('the admin board', () => {
     [row] = await get<PlayerRow[]>('/players');
     expect(row).toMatchObject({ doing: 'menu', device: 'pc' });
     expect(Date.now() - row!.lastActive!).toBeLessThan(5000);
-    const started = await ana.ok('POST', '/raids', { raid: 'port' });
-    expect((await player()).row).toMatchObject({ doing: 'raid', raid: { raid: 'port' } });
+    const started = await ana.ok('POST', '/raids', { raid: 'calder' });
+    expect((await player()).row).toMatchObject({ doing: 'raid', raid: { raid: 'calder' } });
     await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
       how: 'killed',
       gear: started.profile.gear,
@@ -78,7 +78,7 @@ describe('the admin board', () => {
     const bot = new TestClient(env);
     await bot.register('bot1');
     await env.DB.prepare("UPDATE accounts SET tester = 1 WHERE username = 'bot1'").run();
-    const started = await bot.ok('POST', '/raids', { raid: 'port' });
+    const started = await bot.ok('POST', '/raids', { raid: 'calder' });
     await bot.ok('POST', `/raids/${started.raid!.id}/end`, {
       how: 'killed',
       gear: started.profile.gear,
@@ -130,7 +130,7 @@ describe('the admin board', () => {
   it("leaves gear and spent money alone in a raid, and won't spoil its result", async () => {
     const { ana, edit, player, post } = await setUp();
     const given = await edit({ type: 'money', add: 100 });
-    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    const started = await ana.ok('POST', '/raids', { raid: 'calder' });
     const gear = started.profile.gear;
     const slot = GEAR_SLOTS.find((s) => gear[s])!;
     const take: Edit = { type: 'take', at: { in: slot, path: [] }, item: gear[slot]!.item };
@@ -145,7 +145,7 @@ describe('the admin board', () => {
       kills: 0,
     });
     expect(after.profile.money).toBe(started.profile.money + 7);
-    await ana.ok('POST', '/raids', { raid: 'port' });
+    await ana.ok('POST', '/raids', { raid: 'calder' });
     expect((await edit({ type: 'closeRaid' })).ok).toBe(true);
     expect((await player()).row.raid).toBeNull();
   });
@@ -178,13 +178,13 @@ describe('the admin board', () => {
   it('closes and opens maps for everyone', async () => {
     const { ana, get, post } = await setUp('live');
     const maps = (await get<Maps>('/maps')).maps;
-    expect(maps.find((m) => m.id === 'port')).toMatchObject({ open: true, switched: false });
-    expect((await post('/maps/port', { open: false })).ok).toBe(true);
-    expect((await ana.fails('POST', '/raids', { raid: 'port' })).error).toBe('raid-closed');
+    expect(maps.find((m) => m.id === 'calder')).toMatchObject({ open: true, switched: false });
+    expect((await post('/maps/calder', { open: false })).ok).toBe(true);
+    expect((await ana.fails('POST', '/raids', { raid: 'calder' })).error).toBe('raid-closed');
     const menu = await ana.request('POST', '/presence', { device: 'pc' });
-    expect((await menu.json<{ closedRaids: string[] }>()).closedRaids).toContain('port');
-    expect((await post('/maps/port', { open: true })).ok).toBe(true);
-    await ana.ok('POST', '/raids', { raid: 'port' });
+    expect((await menu.json<{ closedRaids: string[] }>()).closedRaids).toContain('calder');
+    expect((await post('/maps/calder', { open: true })).ok).toBe(true);
+    await ana.ok('POST', '/raids', { raid: 'calder' });
     expect((await post('/maps/tutorial', { open: false })).ok).toBe(false);
   });
 

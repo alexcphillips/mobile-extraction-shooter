@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 const dir = import.meta.dirname;
-const map = process.argv[2] ?? 'port';
+const map = process.argv[2] ?? 'calder';
 const secs = Number(process.argv[3] ?? 180);
 const res = await build({ entryPoints: [`${dir}/raid.ts`], bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent', nodePaths: [new URL('../../node_modules', import.meta.url).pathname] });
 (await import('node:fs')).writeFileSync(`${dir}/.raid.bundle.mjs`, res.outputFiles[0].text);

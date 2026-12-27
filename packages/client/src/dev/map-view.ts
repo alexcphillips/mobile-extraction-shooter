@@ -35,7 +35,7 @@ declare global {
 
 export async function startMapView(canvas: HTMLCanvasElement): Promise<void> {
   const q = new URLSearchParams(location.search);
-  const map = loadMap(q.get('map') ?? 'port');
+  const map = loadMap(q.get('map') ?? 'calder');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(1);
   const { sky, fogNear, fogFar } = map.environment;

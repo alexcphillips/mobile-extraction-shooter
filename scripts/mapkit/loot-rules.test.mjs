@@ -141,7 +141,7 @@ describe('loot rules', () => {
       }
       Object.values(n).forEach((v) => typeof v === 'object' && walk(v, map));
     };
-    for (const m of json('maps')) if (m.id !== 'port') walk(m, m.id);
+    for (const m of json('maps')) walk(m, m.id);
     for (const p of json('prefabs')) walk(p, `prefab ${p.id}`);
     expect(bad).toEqual([]);
   });

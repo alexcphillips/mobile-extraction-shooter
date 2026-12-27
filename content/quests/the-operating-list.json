@@ -3,7 +3,7 @@
   "id": "the-operating-list",
   "name": "The operating list",
   "vendor": "medic",
-  "requires": ["next-run"],
+  "requires": ["the-register"],
   "minLevel": 15,
   "description": "I have a list of people who need surgery and nothing to do it with. Real kits, found out there: what the traders sell is fake or picked over.",
   "objectives": [

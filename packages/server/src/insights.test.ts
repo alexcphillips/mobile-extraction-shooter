@@ -45,7 +45,7 @@ describe('what the board records', () => {
 
   it('notes the days played and how a raid ran', async () => {
     const { env, ana, get } = await setUp();
-    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    const started = await ana.ok('POST', '/raids', { raid: 'calder' });
     await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
       how: 'extracted',
       gear: started.profile.gear,
@@ -64,7 +64,7 @@ describe('what the board records', () => {
     expect(e.funnel.slice(0, 3).map((f) => f.players)).toEqual([1, 1, 1]);
     expect(e.perf.maps).toEqual([
       {
-        key: 'port',
+        key: 'calder',
         device: 'phone',
         raids: 1,
         fps: 58.4,
@@ -82,7 +82,7 @@ describe('what the board records', () => {
 
   it('keeps a raid’s NetMarks that are well-formed, for raid-lag.mjs', async () => {
     const { env, ana } = await setUp();
-    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    const started = await ana.ok('POST', '/raids', { raid: 'calder' });
     await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
       how: 'killed',
       gear: started.profile.gear,
@@ -112,7 +112,7 @@ describe('what the board records', () => {
 
   it('drops a raid’s perf that is out of bounds, and keeps the raid', async () => {
     const { ana, get } = await setUp();
-    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    const started = await ana.ok('POST', '/raids', { raid: 'calder' });
     await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
       how: 'killed',
       gear: started.profile.gear,
@@ -154,7 +154,7 @@ describe('the Content and Economy pages', () => {
     await ana.editProfile((p) => (p.xp = 20_000));
     const me = await ana.ok('GET', '/profile');
     await ana.ok('POST', '/quests/field-dressing/accept', { version: me.version });
-    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    const started = await ana.ok('POST', '/raids', { raid: 'calder' });
     await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
       how: 'killed',
       gear: started.profile.gear,
@@ -166,7 +166,7 @@ describe('the Content and Economy pages', () => {
     expect(s.players).toBe(1);
     expect(s.quests.find((q) => q.id === 'field-dressing')).toMatchObject({ active: 1 });
     expect(s.maps).toEqual([
-      expect.objectContaining({ raid: 'port', raids: 1, killed: 1, kills: 2, seconds: 120 }),
+      expect.objectContaining({ raid: 'calder', raids: 1, killed: 1, kills: 2, seconds: 120 }),
     ]);
     expect(s.maps[0]!.deaths).toEqual([{ detail: 'scav', n: 1 }]);
     const grid = s.hangar.find((h) => h.module === 'power-grid')!;
@@ -185,7 +185,7 @@ describe('the Content and Economy pages', () => {
 
   it('puts raids on their map, with their spawn and what they were worth', async () => {
     const { env, ana, get } = await setUp();
-    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    const started = await ana.ok('POST', '/raids', { raid: 'calder' });
     await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
       how: 'killed',
       gear: started.profile.gear,
@@ -205,7 +205,7 @@ describe('the Content and Economy pages', () => {
     expect(row!.worth_out).toBeLessThan(row!.worth_in);
     expect(row!.found_out).toBe(0);
     const m = (await get<ContentStats>('/content-stats')).maps[0]!;
-    expect(m.map).toBe('port');
+    expect(m.map).toBe('calder');
     expect(m.points).toEqual([{ x: 12.3, y: 1, z: -56.8, outcome: 'killed', seconds: 40 }]);
     expect(m.spawns).toEqual([{ spawn: 'north-gate', raids: 1, early: 1 }]);
     expect(m.value).toMatchObject({ raids: 1, extracted: null });
@@ -215,7 +215,7 @@ describe('the Content and Economy pages', () => {
   it('keeps a death’s killing blow that is well-formed, and shows where it came from', async () => {
     const { env, ana, get } = await setUp();
     const end = async (death: unknown) => {
-      const started = await ana.ok('POST', '/raids', { raid: 'port' });
+      const started = await ana.ok('POST', '/raids', { raid: 'calder' });
       await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
         how: 'killed',
         gear: started.profile.gear,

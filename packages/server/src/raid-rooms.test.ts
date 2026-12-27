@@ -75,13 +75,13 @@ describe('the raid queue', () => {
     const client = new TestClient(testEnv(undefined, queues.ns));
     await client.register();
     expect((await socket(client, 'raid-queue')).status).toBe(422);
-    const { raid } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid } = await client.ok('POST', '/raids', { raid: 'calder' });
     expect((await socket(client, 'raid-queue', 'forged')).status).toBe(200);
     const [q] = queues.queued;
-    expect(q!.queue).toBe('any:port');
+    expect(q!.queue).toBe('any:calder');
     expect(q!.headers).toMatchObject({ group: `solo:${raid!.id}`, size: '1' });
     expect(q!.headers.account).toBe(await onlyAccount(client));
-    expect(JSON.parse(q!.headers.setup!)).toMatchObject({ raid: 'port', map: 'port', spawns: 8 });
+    expect(JSON.parse(q!.headers.setup!)).toMatchObject({ raid: 'calder', map: 'calder', spawns: 5 });
     expect((await client.request('GET', '/raid-queue')).status).toBe(400);
   });
 
@@ -95,17 +95,17 @@ describe('the raid queue', () => {
     await bob.request('POST', '/party/join', { code });
     await ana.request('POST', '/presence', { device: 'pc' });
     await bob.request('POST', '/presence', { device: 'pc' });
-    await ana.request('POST', '/party/raid', { raid: 'port' });
+    await ana.request('POST', '/party/raid', { raid: 'calder' });
     await bob.request('POST', '/party/ready', { ready: true });
     const started = await (await ana.request('POST', '/party/start')).json<PartyResponse>();
     for (const c of [ana, bob]) {
-      await c.ok('POST', '/raids', { raid: 'port' });
+      await c.ok('POST', '/raids', { raid: 'calder' });
       await socket(c, 'raid-queue');
     }
     const group = `party:${started.party!.start!.session}`;
     expect(queues.queued.map((q) => [q.queue, q.headers.group, q.headers.size])).toEqual([
-      ['any:port', group, '2'],
-      ['any:port', group, '2'],
+      ['any:calder', group, '2'],
+      ['any:calder', group, '2'],
     ]);
   });
 
@@ -119,11 +119,11 @@ describe('the raid queue', () => {
     await bob.request('POST', '/party/join', { code });
     await ana.request('POST', '/presence', { device: 'pc' });
     await bob.request('POST', '/presence', { device: 'pc' });
-    await ana.request('POST', '/party/raid', { raid: 'port' });
+    await ana.request('POST', '/party/raid', { raid: 'calder' });
     await bob.request('POST', '/party/ready', { ready: true });
     await ana.request('POST', '/party/start');
     for (const c of [ana, bob]) {
-      await c.ok('POST', '/raids', { raid: 'port' });
+      await c.ok('POST', '/raids', { raid: 'calder' });
       await socket(c, 'raid-queue');
     }
     // Ana dies at once, and queues the same map again inside the start's window.
@@ -138,7 +138,7 @@ describe('the raid queue', () => {
     expect(after.party!.start).toBeNull();
     const still = await (await bob.request('GET', '/party')).json<PartyResponse>();
     expect(still.party!.start).not.toBeNull();
-    const { raid } = await ana.ok('POST', '/raids', { raid: 'port' });
+    const { raid } = await ana.ok('POST', '/raids', { raid: 'calder' });
     await socket(ana, 'raid-queue');
     expect(queues.queued.at(-1)!.headers).toMatchObject({ group: `solo:${raid!.id}`, size: '1' });
   });
@@ -147,7 +147,7 @@ describe('the raid queue', () => {
     const client = new TestClient(testEnv(fakeRaids(new Set()).ns));
     await client.register();
     const before = await client.ok('GET', '/profile');
-    const { raid } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid } = await client.ok('POST', '/raids', { raid: 'calder' });
     const after = await client.ok('POST', `/raids/${raid!.id}/cancel`);
     expect(after.raid).toBeNull();
     expect(after.profile.gear).toEqual(before.profile.gear);
@@ -162,7 +162,7 @@ describe('raid rooms', () => {
     const client = new TestClient(testEnv(raids.ns));
     await client.register();
     expect((await socket(client, 'raid-room/match:x')).status).toBe(422);
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     // Not matched to it; not a matched room at all.
     expect((await socket(client, 'raid-room/match:x')).status).toBe(404);
     expect((await socket(client, `raid-room/solo:${raid!.id}`)).status).toBe(404);
@@ -171,7 +171,7 @@ describe('raid rooms', () => {
     expect(res.status).toBe(200);
     const [a] = raids.admitted;
     expect(a!.room).toBe('match:x');
-    expect(a!.raid).toBe('port');
+    expect(a!.raid).toBe('calder');
     expect(a!.joiner.gear).toEqual(profile.gear);
     expect(a!.joiner.objectives?.balance).toBe(profile.money);
     expect(raids.forwarded[0]!.account).toBe(a!.joiner.account);
@@ -189,7 +189,7 @@ describe('raid rooms', () => {
       const raids = fakeRaids(matched);
       const client = new TestClient({ ...testEnv(raids.ns), ...(admin ? { ADMIN: '1' } : {}) });
       await client.register();
-      await client.ok('POST', '/raids', { raid: 'port' });
+      await client.ok('POST', '/raids', { raid: 'calder' });
       matched.add(await onlyAccount(client));
       // A client can't set the header itself; one that names no build is sent on as none.
       const headers = { Upgrade: 'websocket', cookie: client.cookie, 'X-Mes-Build': 'forged' };
@@ -206,7 +206,7 @@ describe('raid rooms', () => {
     const raids = fakeRaids(matched);
     const client = new TestClient(testEnv(raids.ns));
     await client.register();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     const account = await onlyAccount(client);
     matched.add(account);
     await socket(client, 'raid-room/match:x');
@@ -263,7 +263,7 @@ describe('watching a raid (Phase 7)', () => {
     await bob.ok('POST', `/friends/requests/${incoming[0]!.id}/accept`);
     // Friends, but bob is on the menu; then in the queue, with no room yet.
     expect((await socket(ana, path)).status).toBe(422);
-    await bob.ok('POST', '/raids', { raid: 'port' });
+    await bob.ok('POST', '/raids', { raid: 'calder' });
     expect((await socket(ana, path)).status).toBe(422);
     await socket(bob, 'raid-room/match:x');
     expect((await ana.request('GET', `/${path}`)).status).toBe(400);
@@ -285,7 +285,7 @@ describe('watching a raid (Phase 7)', () => {
 
   it('forwards one who was let into a room back to it to watch their own party, and no one else', async () => {
     const { raids, ana, bob, bobId } = await two();
-    await bob.ok('POST', '/raids', { raid: 'port' });
+    await bob.ok('POST', '/raids', { raid: 'calder' });
     await socket(bob, 'raid-room/match:x');
     expect((await socket(ana, 'raid-room/match:x/watch')).status).toBe(404);
     expect((await socket(bob, 'raid-room/match:y/watch')).status).toBe(404);

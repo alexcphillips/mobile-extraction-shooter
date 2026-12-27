@@ -7,7 +7,7 @@ const lib = await importTs([SHARED, 'packages/client/src/render/map.ts', 'packag
 const files = {};
 for (const f of readdirSync(resolve(ROOT, 'content/prefabs'))) if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
 const prefabs = lib.loadById(lib.PREFAB_FORMAT, files);
-for (const id of ['port', 'calder']) {
+for (const id of ['calder']) {
   const map = lib.compileMap(lib.loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: readContent(`maps/${id}.json`) }).get(id), prefabs);
   const apartIds = new Set(); // merged shapes approx = all map.shapes
   const T = map.terrain ?? map.world?.terrain;
@@ -21,7 +21,7 @@ for (const id of ['port', 'calder']) {
     return { s, n, size: 2 * Math.max(...e) };
   });
   const all = rows.reduce((a, r) => a + r.n, 0);
-  const at = id === 'port' ? [181.8, 1.6, 261.8] : null;
+  const at = null;
   console.log(`${id}: ${map.shapes.length} shapes, ${Math.round(all / 1000)}k shape triangles`);
   for (const D of [0.3, 0.5, 0.8, 1.2]) {
     const small = rows.filter((r) => r.size < D);

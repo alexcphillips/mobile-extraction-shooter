@@ -1,5 +1,5 @@
 // Loot passes: giving a map's built furniture its loot, by node id. Port's and Calder's
-// (scripts/port-loot.mjs, scripts/calder-loot.mjs) are written with it.
+// (scripts/calder-loot.mjs) are written with it.
 //   - fill: gives a placed container (a prefab holding one container, or a node that is one)
 //     the place's mix instead of its kind's default, or makes a prop one (`kind`);
 //   - swap: puts another prefab in a placed one's stead, the searchable look of a plain one (a

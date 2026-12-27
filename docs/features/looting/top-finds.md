@@ -16,7 +16,7 @@ Where mythics, paintings and the few items the Hangar leans on may turn up, so a
 - **A mythic's rarity is its table's weight in those blends**, set against the map's target, not a spot's `chance`.
 - **A mythic table is marked `looseOnly`**, so a container rolling the same blend leaves it out and one blend still serves cabinets and loose spots alike.
 - **An item's category follows what it is**: `microreactor` is military kit, not industrial *(user's call)*. The mythic bottle (`estate-reserve-cabernet`) is household, in `mythic-household`, not `fine-wine` *(user's call)*.
-- `loot-rules.test.mjs` holds these on every map but Port, which is frozen with spots that roll mythics alone.
+- `loot-rules.test.mjs` holds these on every map.
 
 ### Loose only
 

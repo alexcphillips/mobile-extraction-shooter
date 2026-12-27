@@ -29,8 +29,8 @@ function end(gear: Gear, how: EndRaidRequest['how'] = 'extracted'): EndRaidReque
 describe('raids', () => {
   it('opens a raid and locks the profile until it ends', async () => {
     const client = await signedIn();
-    const started = await client.ok('POST', '/raids', { raid: 'port' });
-    expect(started.raid?.raid).toBe('port');
+    const started = await client.ok('POST', '/raids', { raid: 'calder' });
+    expect(started.raid?.raid).toBe('calder');
     expect(started.version).toBe(2);
     const put = await client.fails('PUT', '/profile', {
       version: started.version,
@@ -41,7 +41,7 @@ describe('raids', () => {
 
   it('keeps everything after extracting', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     const after = await client.ok('POST', `/raids/${raid!.id}/end`, end(looted(profile.gear)));
     expect(after.raid).toBeNull();
     expect(after.profile.gear.primary1?.item).toBe(profile.gear.primary1!.item); // the kit's gun, kept
@@ -54,7 +54,7 @@ describe('raids', () => {
   it('keeps only the vault after dying or going missing', async () => {
     for (const how of ['killed', 'mia'] as const) {
       const client = await signedIn();
-      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
       const after = await client.ok(
         'POST',
         `/raids/${raid!.id}/end`,
@@ -70,7 +70,7 @@ describe('raids', () => {
 
   it('keeps the vault when an item in the gear has a field of the sim’s left on it', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     const gear = looted(profile.gear);
     // An enemy's gun taken mid-reload, and a spare visor fitted to a helmet in the raid.
     Object.assign(gear.primary1!, { reloadLoose: true });
@@ -85,7 +85,7 @@ describe('raids', () => {
   it('brings nothing new out found in raid after a death, the vault included', async () => {
     for (const how of ['extracted', 'killed', 'mia'] as const) {
       const client = await signedIn();
-      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
       const gear = looted(profile.gear);
       // A phone that marks the vaulted watch found anyway.
       for (const g of gear.vault!.items) if (g.item.item === 'gold-watch') g.item.found = true;
@@ -98,7 +98,7 @@ describe('raids', () => {
   it('keeps everything after a death with the keep-gear cheat, on the dev server only', async () => {
     for (const admin of [true, false]) {
       const client = await signedIn(admin);
-      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
       const after = await client.ok('POST', `/raids/${raid!.id}/end`, {
         ...end(looted(profile.gear), 'killed'),
         keepGear: true,
@@ -110,7 +110,7 @@ describe('raids', () => {
   it('gives the gear back as it went in after a raid server fault, and nothing the raid gave', async () => {
     const client = await signedIn();
     const before = await client.ok('GET', '/profile');
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     // Whatever gear the result holds is never read: here, loot and nothing else.
     const stripped = { ...looted(profile.gear), primary1: null };
     const result = { ...end(stripped, 'fault'), kills: 0, detail: 'Raid server fault' };
@@ -133,7 +133,7 @@ describe('raids', () => {
   it('settles a result it finds wrong as our fault, and keeps it for the board', async () => {
     const client = await signedIn();
     const before = await client.ok('GET', '/profile');
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     const account = (await client.env.DB.prepare('SELECT id FROM accounts').first<{
       id: string;
     }>())!.id;
@@ -163,7 +163,7 @@ describe('raids', () => {
 
   it("settles a result that isn't one at all the same way", async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     const account = (await client.env.DB.prepare('SELECT id FROM accounts').first<{
       id: string;
     }>())!.id;
@@ -175,7 +175,7 @@ describe('raids', () => {
 
   it('takes the same result twice, but not a different one', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     const result = end(looted(profile.gear));
     const first = await client.ok('POST', `/raids/${raid!.id}/end`, result);
     const again = await client.ok('POST', `/raids/${raid!.id}/end`, result);
@@ -189,8 +189,8 @@ describe('raids', () => {
 
   it('counts a raid that never reported as missing when the next one starts', async () => {
     const client = await signedIn();
-    const first = await client.ok('POST', '/raids', { raid: 'port' });
-    const second = await client.ok('POST', '/raids', { raid: 'port' });
+    const first = await client.ok('POST', '/raids', { raid: 'calder' });
+    const second = await client.ok('POST', '/raids', { raid: 'calder' });
     expect(second.raid?.id).not.toBe(first.raid?.id);
     expect(second.profile.gear.primary1).toBeNull();
     // The first raid's result turning up late (say, from another phone) is refused.
@@ -204,7 +204,7 @@ describe('raids', () => {
 
   it('counts a raid that never reported as missing when asked, unlocking the profile', async () => {
     const client = await signedIn();
-    const { raid } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid } = await client.ok('POST', '/raids', { raid: 'calder' });
     const after = await client.ok('POST', `/raids/${raid!.id}/abandon`);
     expect(after.raid).toBeNull();
     expect(after.profile.gear.primary1).toBeNull();
@@ -221,7 +221,7 @@ describe('raids', () => {
     async function inRoom(ago = 0) {
       const client = await signedIn();
       const before = await client.ok('GET', '/profile');
-      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
       await client.env.DB.prepare(
         'UPDATE raids SET on_server = 1, room = ?, started_at = started_at - ? WHERE id = ?',
       )
@@ -252,7 +252,7 @@ describe('raids', () => {
 
     it("isn't ended by starting another raid", async () => {
       const { client, raid } = await inRoom();
-      expect((await client.fails('POST', '/raids', { raid: 'port' })).error).toBe('in-raid');
+      expect((await client.fails('POST', '/raids', { raid: 'calder' })).error).toBe('in-raid');
       expect((await client.ok('GET', '/profile')).raid?.id).toBe(raid.id);
     });
 
@@ -263,7 +263,7 @@ describe('raids', () => {
         const after =
           by === 'abandon'
             ? await client.ok('POST', `/raids/${raid.id}/abandon`)
-            : await client.ok('POST', '/raids', { raid: 'port' });
+            : await client.ok('POST', '/raids', { raid: 'calder' });
         expect(after.profile.gear).toEqual(profile.gear);
         expect(after.profile.xp).toBe(before.profile.xp);
         expect(after.raid?.id ?? null).toBe(by === 'abandon' ? null : after.raid!.id);
@@ -278,7 +278,7 @@ describe('raids', () => {
 
   it('applies sanity limits to results', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     const path = `/raids/${raid!.id}/end`;
 
     const forged = looted(profile.gear);
@@ -306,7 +306,7 @@ describe('raids', () => {
 
   it('gives PMC XP for the kills and searches reported (2026-11-11)', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     expect(profile.xp).toBe(0);
     const after = await client.ok('POST', `/raids/${raid!.id}/end`, {
       ...end(profile.gear),
@@ -319,7 +319,7 @@ describe('raids', () => {
 
   it('refuses XP reports past the limits', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     const path = `/raids/${raid!.id}/end`;
     const three = [{ enemy: 'scav' }, { enemy: 'scav' }, { enemy: 'scav' }];
     expect(
@@ -342,7 +342,7 @@ describe('raids', () => {
   it("refuses unknown raids, and a result for someone else's", async () => {
     const client = await signedIn();
     expect((await client.fails('POST', '/raids', { raid: 'moon' })).error).toBe('invalid');
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
     // A result for someone else's raid: the raid server names the account, never the phone.
     expect((await endFromServer(client.env, 'someone', raid!.id, end(profile.gear)))?.[0]).toBe(
       'not-found',

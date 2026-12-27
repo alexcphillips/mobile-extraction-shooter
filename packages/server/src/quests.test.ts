@@ -79,7 +79,7 @@ describe('quests', () => {
         })
       ).message,
     ).toMatch(/no such/);
-    await client.ok('POST', '/raids', { raid: 'port' });
+    await client.ok('POST', '/raids', { raid: 'calder' });
     const inRaid = { version: (await client.ok('GET', '/profile')).version };
     expect((await client.fails('POST', '/quests/test-radio/accept', inRaid)).error).toBe('in-raid');
   });
@@ -99,7 +99,7 @@ describe('quests', () => {
     ).toBe('invalid');
     // A stash edit that leaves quests alone still saves.
     await client.ok('PUT', '/profile', { version: me.version, profile: me.profile });
-    const raid = await client.ok('POST', '/raids', { raid: 'port' });
+    const raid = await client.ok('POST', '/raids', { raid: 'calder' });
     me = await client.ok('POST', `/raids/${raid.raid!.id}/end`, {
       how: 'killed',
       gear: raid.profile.gear,
@@ -115,7 +115,7 @@ describe('quests', () => {
       p.quests['test-radio'] = { status: 'active', progress: {} };
       p.quests['test-notes'] = { status: 'active', progress: {} };
     });
-    let raid = await client.ok('POST', '/raids', { raid: 'port' });
+    let raid = await client.ok('POST', '/raids', { raid: 'calder' });
     // Died with the notes in the quest pouch: the radio counts, the notes are lost.
     let gear = structuredClone(raid.profile.gear);
     gear.quest = [{ item: 'test-notes-item', count: 1 }];
@@ -133,7 +133,7 @@ describe('quests', () => {
     expect(me.profile.quests['test-notes']).toEqual({ status: 'active', progress: {} });
     expect(me.profile.gear.quest).toBeUndefined();
     // A quest item in a grid (the vault, say) is refused: they live in the pouch.
-    raid = await client.ok('POST', '/raids', { raid: 'port' });
+    raid = await client.ok('POST', '/raids', { raid: 'calder' });
     gear = structuredClone(raid.profile.gear);
     gear.vault!.items.length = 0;
     addItem(items, gear.vault!, createItem(items, 'test-notes-item'));
@@ -163,7 +163,7 @@ describe('quests', () => {
 
   it('refuse malformed investigated lists', async () => {
     const client = await signedIn();
-    const raid = await client.ok('POST', '/raids', { raid: 'port' });
+    const raid = await client.ok('POST', '/raids', { raid: 'calder' });
     const end = { how: 'extracted', gear: raid.profile.gear, seconds: 60, kills: 0 };
     for (const investigated of ['test-radio', [1], Array(51).fill('x')]) {
       const res = await client.fails('POST', `/raids/${raid.raid!.id}/end`, {

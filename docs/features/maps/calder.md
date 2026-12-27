@@ -12,7 +12,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 
 ### Size and parties
 
-- **About half Port's play area, five parties** *(user's call)*. Check with `node scripts/map-report.mjs calder --compare port` once blocked out.
+- **About half Port's play area, five parties** *(user's call)*.
 - **PvP-first** (CLAUDE.md): fair spawns, no unanswerable perch, every place reachable by two or three routes, extracts spread across the map. AI reach still matters for PvE.
 
 ### Streets
@@ -149,7 +149,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 
 ## Where it lives
 
-- Content: `content/maps/calder.json` and its raid `content/raids/calder.json` (listed before Port).
+- Content: `content/maps/calder.json` and its raid `content/raids/calder.json`.
 - Plan: `scripts/calder-plan.mjs` holds the layout as data (streets, blocks, places and their ways in, gates, extracts, line breakers); `scripts/calder-plan-sheet.mjs` draws it for review. The generator builds from the same module, so a change to the plan is made there first.
 - Hotel: `scripts/calder-hotel.mjs` (its own module, called by the generator): its stairs, court and tower; its rooms, ways through, windows and pieces are its plan's, `scripts/calder-hotel-plan.mjs` (change the plan, not the builder).
 - Offices and garage: `scripts/calder-office.mjs` and `scripts/calder-garage.mjs` (the bridge is the garage's; both read its `DECK` and `BRIDGE`).

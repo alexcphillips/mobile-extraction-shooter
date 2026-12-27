@@ -60,7 +60,7 @@ async function raids(env: Env, account: string, played: Played[], at: number) {
       players: o.players ?? 0,
     });
     await env.DB.prepare('INSERT INTO raids (id, account_id, raid, started_at) VALUES (?, ?, ?, ?)')
-      .bind(id, account, 'port', at - 600_000)
+      .bind(id, account, 'calder', at - 600_000)
       .run();
     await env.DB.prepare('UPDATE raids SET ended_at = ?, outcome = ?, result = ? WHERE id = ?')
       .bind(at, o.how, result, id)
@@ -276,7 +276,7 @@ describe('leaderboards', () => {
     const env = testEnv();
     const p = await players(env, 'ana');
     const c = p.get('ana')!.client;
-    const { raid, profile } = await c.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await c.ok('POST', '/raids', { raid: 'calder' });
     const end: EndRaidRequest = {
       how: 'extracted',
       gear: profile.gear,
@@ -315,7 +315,7 @@ describe('leaderboards', () => {
   it('refuses players killed beyond the kills', async () => {
     const env = testEnv();
     const c = (await players(env, 'ana')).get('ana')!.client;
-    const { raid, profile } = await c.ok('POST', '/raids', { raid: 'port' });
+    const { raid, profile } = await c.ok('POST', '/raids', { raid: 'calder' });
     const end = { how: 'extracted', gear: profile.gear, seconds: 300, kills: 1, players: 2 };
     expect((await c.fails('POST', `/raids/${raid!.id}/end`, end)).error).toBe('bad-request');
   });

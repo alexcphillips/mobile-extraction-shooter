@@ -30,7 +30,7 @@ export function previewVictory(container: HTMLElement): void {
       seconds: 1234,
       kills: killList.length,
       killList: killList.reverse(),
-      map: loadRaid('port').name,
+      map: loadRaid('calder').name,
       place: 'North gate',
       kept,
       lost: [],
@@ -109,11 +109,11 @@ export function previewDefeat(container: HTMLElement): void {
         { name: 'Scav', tick: t(420) },
         { name: 'Scav', tick: t(188) },
       ],
-      map: loadRaid('port').name,
+      map: loadRaid('calder').name,
       kept: [found('gold-watch'), found('cash', 12000)],
       // Everything the new player's kit carries in, which a death leaves behind.
       lost: gearItems(profile.gear),
-      quests: [{ quest: 'Street sweep', text: 'Kill 3 Scavs on Port Sterling' }],
+      quests: [{ quest: 'Street sweep', text: 'Kill 3 Scavs on Calder' }],
       combat,
       keptAll: false,
       xp: {

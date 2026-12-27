@@ -2,7 +2,7 @@
 // (x east, z south, north up on the sheet), drawn as a sheet for the user's review before anything is
 // built. Rooms are held to the room rule as Customs' are (harbor-customs-plan.mjs); the sightlines in
 // the house and the compound are measured here.
-// - Both are the user's own build (port-substation.json), turned half round so the main gate meets the
+// - Both are the user's own build (harbor-substation-build.json), turned half round so the main gate meets the
 //   road already there and the transformers lie on the pylon's side. The house is read from that file
 //   and only placed: change its walls, stair and furniture there or in the editor, never here.
 // - Left out (the user's call): the switch room's trapdoor, with its ladder and rail, so its floor is
@@ -26,7 +26,7 @@ const T = (name, x0, z0, x1, z1, tall = false) => ({ name, rect: [x0, z0, x1, z1
 export const PLACE = { x: 345, z: 47, yaw: 180 };
 const at = (x, z) => [PLACE.x - x, PLACE.z - z];
 const rect = (x0, z0, x1, z1) => [...at(x1, z1), ...at(x0, z0)];
-const BUILD = JSON.parse(readFileSync(new URL('./port-substation.json', import.meta.url)));
+const BUILD = JSON.parse(readFileSync(new URL('./harbor-substation-build.json', import.meta.url)));
 const part = (name) => (BUILD.nodes ?? BUILD).find((n) => n.name === name);
 const nodes = part('control house').nodes.flatMap((g) => g.nodes);
 

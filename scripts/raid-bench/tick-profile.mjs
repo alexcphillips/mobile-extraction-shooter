@@ -9,7 +9,7 @@
 import { Session } from 'node:inspector/promises';
 import { inputsAt, loadRaid } from './common.mjs';
 
-const [map = 'port', players = '10', at = '0', count = '3'] = process.argv.slice(2);
+const [map = 'calder', players = '10', at = '0', count = '3'] = process.argv.slice(2);
 const { lib, r } = await loadRaid(map, Number(players));
 const from = Number(at);
 const cost = { step: 0, diff: 0, send: 0, bytes: 0 };

@@ -99,7 +99,7 @@ describe('mail', () => {
     const changed = { ...me.profile, mail: [] };
     const put = await client.fails('PUT', '/profile', { version: me.version, profile: changed });
     expect(put.error).toBe('invalid');
-    await client.ok('POST', '/raids', { raid: 'port' });
+    await client.ok('POST', '/raids', { raid: 'calder' });
     const now = await client.ok('GET', '/profile');
     const inRaid = await client.fails('POST', '/mail/take', { version: now.version, id });
     expect(inRaid.error).toBe('in-raid');

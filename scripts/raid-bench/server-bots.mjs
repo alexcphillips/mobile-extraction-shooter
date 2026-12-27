@@ -28,7 +28,7 @@ const { values: o } = parseArgs({
     base: { type: 'string', default: 'http://127.0.0.1:8797' },
     players: { type: 'string', default: '2' },
     secs: { type: 'string', default: '60' },
-    raid: { type: 'string', default: 'port' },
+    raid: { type: 'string', default: 'calder' },
     drop: { type: 'string' },
     away: { type: 'string', default: '5' },
     'give-up': { type: 'string' },

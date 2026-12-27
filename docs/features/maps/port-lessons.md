@@ -63,6 +63,6 @@ What Port taught, good and bad, as rules for every map after it, the next port m
 
 ## Where it lives
 
-- Notes: the user's notes on Port, by place and room, are in `content/notes/port.json`.
-- Docs: [harbor.md](harbor.md) (the next port map: its shape and places), [port.md](port.md) (Port's own rules, frozen with the map), [level-design.md](../../level-design.md), [exteriors.md](../../exteriors.md).
+- Port is deleted. The map, its scripts, its own doc and the user's notes on it by place and room are in git's history (`git show port-archive:content/notes/port.json`).
+- Docs: [harbor.md](harbor.md) (the next port map: its shape and places), [level-design.md](../../level-design.md), [exteriors.md](../../exteriors.md).
 

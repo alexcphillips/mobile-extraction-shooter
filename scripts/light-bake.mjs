@@ -11,7 +11,7 @@
 //   node scripts/light-bake.mjs [<map>…] [--force] [--workers <n>]
 //
 // --force bakes every chunk afresh. No maps: every map in content/maps but those in SKIPPED
-// (Port, closed, and Harbor, still being built; name one to bake it). --workers splits a
+// (Harbor, still being built; name it to bake it). --workers splits a
 // map's chunks over n threads (default 3: each compiles the map, so memory grows with n).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -22,10 +22,10 @@ import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 /**
- * Maps baked only when named (the user's calls, 2026-12-23): Port is closed until its next map
- * ships; Harbor waits until the rest of its buildings stand.
+ * Maps baked only when named (the user's call, 2026-12-23): Harbor waits until the rest of its
+ * buildings stand.
  */
-const SKIPPED = new Set(['port', 'harbor']);
+const SKIPPED = new Set(['harbor']);
 const OUT = resolve(ROOT, 'packages/client/public/light');
 // Each chunk's last bake by its own key, so an edit rebakes only the chunks near it.
 const CACHE = resolve(ROOT, 'node_modules/.cache/light-bake');

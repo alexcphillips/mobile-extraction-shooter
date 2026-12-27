@@ -222,7 +222,7 @@ describe('the Hangar', () => {
     });
     expect(put.message).toMatch(/Hangar/);
     await client.ok('POST', `/hangar/${POWER_GRID}/upgrade`, { version: me.version });
-    await client.ok('POST', '/raids', { raid: 'port' });
+    await client.ok('POST', '/raids', { raid: 'calder' });
     me = await client.ok('GET', '/profile');
     const inRaid = await client.fails('POST', `/hangar/${POWER_GRID}/upgrade`, {
       version: me.version,

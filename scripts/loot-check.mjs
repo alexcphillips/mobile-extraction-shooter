@@ -43,10 +43,9 @@ const LIMITS = {
   kindShare: 0.4,
   kindMin: 1,
 };
-// Port is frozen until it is retired: it still counts for what can roll (it is playable),
-// but its shares, medians and targets are not judged.
 const LIVE = ['calder'];
-const PRESENCE_ONLY = ['port', 'tutorial'];
+// Counts for what can roll, but its shares, medians and targets are not judged.
+const PRESENCE_ONLY = ['tutorial'];
 
 const args = process.argv.slice(2);
 const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);

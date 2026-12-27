@@ -62,7 +62,7 @@ async function raid(env: Env, account: string, o: Played, at: number) {
   await env.DB.prepare(
     'INSERT INTO raids (id, account_id, raid, started_at, worth_in) VALUES (?, ?, ?, ?, ?)',
   )
-    .bind(id, account, 'port', at, o.value?.[0] ?? null)
+    .bind(id, account, 'calder', at, o.value?.[0] ?? null)
     .run();
   await env.DB.prepare(
     'UPDATE raids SET ended_at = ?, outcome = ?, result = ?, worth_out = ?, gained = ? WHERE id = ?',
@@ -146,7 +146,7 @@ describe('the profile record', () => {
     const first = await json<RecordRaidsResponse>(ana.client, '/record/raids');
     expect(first.raids).toHaveLength(RECORD_PAGE);
     expect(first.raids[0]).toMatchObject({
-      map: 'Port Sterling',
+      map: 'Calder',
       outcome: 'extracted',
       detail: 'Pier',
       pmcKills: 2,
@@ -158,13 +158,18 @@ describe('the profile record', () => {
     );
     expect(second.raids.map((r) => r.found)).toEqual([1, 0]);
     expect(second.next).toBeUndefined();
+
+    // a raid on a map since deleted keeps its name
+    await env.DB.prepare("UPDATE raids SET raid = 'port' WHERE account_id = ?").bind(ana.id).run();
+    const old = await json<RecordRaidsResponse>(ana.client, '/record/raids');
+    expect(old.raids[0]!.map).toBe('Port Sterling');
   });
 
   it('records what a raid ended by the server brought out new, not what went in found', async () => {
     const env = testEnv();
     const ana = await player(env, 'ana');
     const items = loadItems();
-    const started = await ana.client.ok('POST', '/raids', { raid: 'port' });
+    const started = await ana.client.ok('POST', '/raids', { raid: 'calder' });
     const gear = structuredClone(started.profile.gear);
     const med = { ...createItem(items, 'bandage'), found: true as const };
     expect(addItem(items, gear.vault!, med)).toBe(0);

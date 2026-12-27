@@ -1,5 +1,5 @@
-// The Substation control house's outside (docs/exteriors.md), used by gen-port.mjs. The house
-// is the user's build (scripts/port-substation.json → "control house"); this only dresses it,
+// The Substation control house's outside (docs/exteriors.md), used by harbor-substation.mjs. The house
+// is the user's build (scripts/harbor-substation-build.json → "control house"); this only dresses it,
 // in the house's own frame, from its walls, so moving a wall or an opening there moves its
 // dressing on the next run. The user's own pieces on its outside (lights, louvres, the sign by
 // the breach, AC units, downpipes) stay in that file.
@@ -21,7 +21,41 @@
 import { buildingKit } from './mapkit/building.mjs';
 import { paint, textLength } from './mapkit/lettering.mjs';
 import { along, drawn, prefab, r2 } from './mapkit/nodes.mjs';
-import { outerWalls } from './port-works-exterior.mjs';
+
+/** The walls in `color` (a building's outside), as lines with their openings in that line. */
+function outerWalls(nodes, color) {
+  const out = [];
+  for (const w of nodes) {
+    if (w.type !== 'wall' || w.color !== color) continue;
+    const alongZ = w.yaw === 90;
+    const [px, yb, pz] = w.pos;
+    const [len, h, t] = w.size;
+    const mid = alongZ ? pz : px;
+    out.push({
+      alongZ,
+      c: alongZ ? px : pz,
+      a: mid - len / 2,
+      b: mid + len / 2,
+      yb,
+      yt: yb + h,
+      t,
+      // openings as spans along the line (z for a yaw-90 wall: along is measured on −z)
+      ops: (w.openings ?? []).map((o) => {
+        const at = alongZ ? mid - o.along : mid + o.along;
+        return {
+          a: at - o.width / 2,
+          b: at + o.width / 2,
+          bottom: yb + o.bottom,
+          top: yb + o.top,
+          glass: !!o.glass,
+          at,
+          w: o.width,
+        };
+      }),
+    });
+  }
+  return out;
+}
 
 export const HOUSE_LOOK = {
   wall: '#bdb6a8', // the house's outside color in the user's build: how its outer walls are found
