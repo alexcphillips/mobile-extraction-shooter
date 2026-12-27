@@ -75,7 +75,8 @@ const inRect = ([x0, z0, x1, z1], x, z, m) => x > x0 - m && x < x1 + m && z > z0
 
 /**
  * Why a point can't hold a tree, or null if it can. Used by the layout and by the check that
- * hand-placed trees keep to the same rules.
+ * hand-placed trees keep to the same rules. A site under the ground names what it keeps clear on
+ * top (`treesClear`, rects, their margins included) in place of its whole rect.
  */
 export function blocked(P, x, z) {
   if (!P.inLand(x, z) || P.isWater(x, z)) return 'water';
@@ -83,7 +84,7 @@ export function blocked(P, x, z) {
   for (const r of P.ramps) if (nearLine([r.a, r.b], x, z, r.w / 2 + CLEAR.ramp)) return 'ramp';
   for (const t of P.trails ?? []) if (nearLine(t.pts, x, z, t.w / 2 + CLEAR.trail)) return 'trail';
   for (const r of P.rails) if (nearLine(r.pts, x, z, CLEAR.rail)) return 'rail';
-  for (const s of P.sites) if (inRect(s.rect, x, z, CLEAR.site)) return 'place';
+  for (const s of P.sites) if (s.treesClear ? s.treesClear.some((r) => inRect(r, x, z, 0)) : inRect(s.rect, x, z, CLEAR.site)) return 'place';
   for (const b of P.buildings ?? []) if (inRect(b.rect, x, z, CLEAR.building)) return 'building';
   if (P.spawn && Math.hypot(x - P.spawn.x, z - P.spawn.z) < CLEAR.spawn) return 'spawn';
   for (const c of P.clearings ?? []) if (inPoly(c.poly, x, z)) return 'clearing';
@@ -266,7 +267,7 @@ function tight(P, x, z) {
   if (P.ramps.some((r) => nearLine([r.a, r.b], x, z, r.w / 2 + 1))) return true;
   if ((P.trails ?? []).some((t) => nearLine(t.pts, x, z, t.w / 2 + 0.5))) return true;
   if (P.rails.some((r) => nearLine(r.pts, x, z, 3))) return true;
-  if (P.sites.some((st) => inRect(st.rect, x, z, 2)) || (P.buildings ?? []).some((b) => inRect(b.rect, x, z, 2))) return true;
+  if (P.sites.some((st) => st.treesClear ? st.treesClear.some((r) => inRect(r, x, z, 0)) : inRect(st.rect, x, z, 2)) || (P.buildings ?? []).some((b) => inRect(b.rect, x, z, 2))) return true;
   if (P.spawn && Math.hypot(x - P.spawn.x, z - P.spawn.z) < 8) return true;
   if ((P.clearings ?? []).some((c) => inPoly(c.poly, x, z))) return true;
   return blocked(P, x, z) === 'landmark' || blocked(P, x, z) === 'steep';

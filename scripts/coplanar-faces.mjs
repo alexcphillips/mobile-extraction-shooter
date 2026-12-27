@@ -489,7 +489,7 @@ const mm2 = (a) => `${(a * 1e6).toFixed(1)} mm²`.padStart(10);
 
 // ---- shared by the map, prefab and generator fixes ----
 /** Each node's shapes, compiled one node at a time, with its owner label and node. */
-function collect(nodes, colors) {
+function collect(nodes, colors, skip = () => false) {
   const shapes = [],
     owners = [],
     nodesOf = [];
@@ -498,6 +498,7 @@ function collect(nodes, colors) {
       const name = n.name ?? n.id ?? n.prefab ?? n.type;
       const here = label ? `${label} › ${name}` : name;
       if (n.type === 'group') return walk(n.nodes, [...chain, n], here);
+      if (skip(n)) return;
       // the chain of groups down to this node alone, compiled as the editor does
       let tree = [n];
       for (let i = chain.length - 1; i >= 0; i--) tree = [{ ...chain[i], nodes: tree }];
@@ -577,16 +578,16 @@ function pulled(n, keys, pull) {
   };
 }
 /** A map's coplanar pairs, node by node; pairs inside one placed prefab are split off. */
-function mapFaces(map) {
+function mapFaces(map, skip) {
   const compiled = lib.compileMap(map, prefabs);
   const terrain = new lib.HeightGrid(compiled.world.terrain);
   const ground = (x, z) => (terrain.holeAt(x, z) ? -Infinity : terrain.heightAt(x, z));
-  const { shapes, owners, nodesOf } = collect(map.nodes, map.colors ?? {});
+  const { shapes, owners, nodesOf } = collect(map.nodes, map.colors ?? {}, skip);
   const faces = worldFaces(shapes, (k) => owners[k], ground, LOW);
   return { shapes, owners, nodesOf, faces };
 }
-function mapPairs(map) {
-  const { shapes, nodesOf, faces } = mapFaces(map);
+function mapPairs(map, skip) {
+  const { shapes, nodesOf, faces } = mapFaces(map, skip);
   const all = findPairs(faces, 0.0005, small ? 0.0004 : 0.005, coverer(shapes));
   const inPrefab = new Map();
   const pairs = all.filter((q) => {
@@ -658,13 +659,18 @@ export function prefabPairs(data) {
 }
 const MAP_PULL = 0.002;
 /**
+ * A wood's plants, laid by rule at any turn: no part of theirs can be pulled back, and thousands
+ * of them ran a generator out of memory. The command line still checks them.
+ */
+const isPlant = (n) => n.type === 'prefab' && /^(tree|clutter|fern|bush|shrub)-/.test(n.prefab);
+/**
  * For map generators (mapkit/generated.mjs): pulls the coplanar faces of a freshly built map
  * back 2 mm, in place, a few passes over. Returns what's left.
  */
 export function fixMapFaces(map, passes = 5) {
   let fixed = 0;
   for (let i = 0; i < passes; i++) {
-    const { pairs, nodesOf, faces } = mapPairs(map);
+    const { pairs, nodesOf, faces } = mapPairs(map, isPlant);
     const e = pickEdits(pairs, nodesOf);
     if (!e.edits.size) break;
     runOn(e.edits, faces, nodesOf);
@@ -676,7 +682,7 @@ export function fixMapFaces(map, passes = 5) {
     }
     fixed += e.edits.size;
   }
-  return { fixed, left: mapPairs(map).pairs.length };
+  return { fixed, left: mapPairs(map, isPlant).pairs.length };
 }
 
 const isMain = import.meta.url === pathToFileURL(process.argv[1] ?? '').href;

@@ -127,7 +127,8 @@ export default terrainPlan({
     { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay', paved: false },
     { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [20, 284, 53, 318], ground: 'On the bank over the gully\'s cove, where the sea cable comes ashore: a yard at the top, a terrace at the bottom', paved: false, landmark: { what: 'Cable beacon', x: 42.4, z: 318.4, h: 8, built: true } },
     { n: 'm3', name: 'Lock keeper', kind: 'minor', rect: [384, 414, 398, 444], ground: 'On an island pier in the dock\'s entrance, between its two pairs of gates', paved: false, landmark: { what: 'Accumulator tower', x: 391, z: 438, h: 18, built: true } },
-    { n: 'm5', name: 'Rail tunnel', kind: 'minor', rect: [392, 136, 456, 164], ground: 'Under the shelf: the covered way between the rail depot and the dock, with a stair up to the shelf in its middle' },
+    { n: 'm5', name: 'Rail tunnel', kind: 'minor', rect: [392, 136, 456, 164], treesClear: [[386, 140.5, 462, 159.5], [386, 134, 397, 166], [451, 134, 462, 166], [428, 159, 446, 163.5], [441, 154, 457, 166], [338, 132, 360, 162]], // its deck and mouths, the ventilation house, the west portal
+      ground: 'Under the shelf: the covered way between the rail depot and the dock, with a stair up to the shelf in its middle' },
   ],
   // placeholder blocks for the places' buildings, rough sizes (a story about 3.5 m): ids
   // become placeholder-<id> in the map, named so a later pass finds and replaces each one;
@@ -207,12 +208,19 @@ export default terrainPlan({
     // the test area (EN-6): only its trees are built until the forest's cost is measured
     density: 'medium',
     mix: 'mixed',
+    // the slope over the harbor row, the shelf over the tunnel and the east shelf came in with the
+    // middle's plan (scripts/harbor-middle-plan.mjs); the neck to the east shelf runs through the
+    // rail depot, which keeps it clear
     poly: [
-      [0, 0], [536, 0], [536, 92], [480, 106], [420, 102], [384, 92], [350, 104], [328, 150],
-      [302, 180], [252, 192], [238, 206], [262, 250], [260, 292], [234, 306], [200, 312],
+      [0, 0], [536, 0], [536, 92], [540, 92], [540, 174], [570, 174], [572, 204], [568, 234], [552, 240], [536, 234], [536, 94], [488, 104],
+      [490, 196], [468, 206], [420, 202], [398, 176], [374, 158], [350, 140], [350, 104], [328, 150],
+      [332, 178], [334, 222], [312, 246], [303, 270], [300, 300], [300, 340], [290, 356], [206, 358], [182, 344],
       [176, 330], [156, 352], [112, 366], [60, 368], [0, 366],
     ],
     zones: [
+      { id: 'slope-pines', density: 'medium', mix: 'pine', job: 'Pines down the slope to the quay: the careful way between the depot, Customs and the rail end', poly: [[252, 192], [302, 180], [332, 176], [336, 224], [303, 270], [300, 340], [290, 358], [200, 360], [176, 330], [200, 312], [262, 292], [262, 250], [238, 206]] },
+      { id: 'tunnel-birch', density: 'medium', mix: 'birch', job: 'Birch grown back over the tunnel: cover from the Substation to the ventilation house. None on the rim over the basin, or it would be a perch over all of it', poly: [[384, 92], [420, 102], [480, 106], [490, 102], [492, 198], [468, 208], [418, 204], [396, 176], [348, 142], [348, 104]] },
+      { id: 'east-stand', density: 'medium', mix: 'pine', job: 'Pines on the east shelf, between the rail depot and the berth: cover for a spawn there', poly: [[534, 170], [574, 170], [574, 242], [534, 242]] },
       { id: 'hillside-edge', density: 'sparse', mix: 'mixed', job: 'The forest thinning out down the lower hillside toward the coast and the Dorms', poly: [[0, 300], [70, 290], [160, 300], [176, 330], [156, 352], [112, 366], [0, 366]] },
       { id: 'bluff-top', density: 'sparse', mix: 'pine', job: 'Wind-bent pines on the bluff: the cliff top is not a bare sniper\'s table', poly: [[18, 52], [70, 24], [150, 14], [200, 30], [212, 70], [192, 108], [150, 134], [100, 140], [60, 122], [30, 92]] },
       { id: 'dark-spruce', density: 'dense', mix: 'spruce', job: 'The dark wood along the north edge: short sight lines, quiet; hides the way from the bluff to the Substation', poly: [[150, 0], [300, 0], [298, 34], [262, 54], [222, 50], [204, 22]] },

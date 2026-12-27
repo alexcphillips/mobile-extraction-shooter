@@ -223,11 +223,16 @@ function pave(target, inside, tag) {
     const row = [];
     for (let i = 0; i < cols; i++) {
       const [x, z] = [(i + 0.5) * cell, (j + 0.5) * cell];
+      // the cheap tests first: the roads' lines are sampled every meter
+      if (!inside(x, z) || P.isWater(x, z)) {
+        row.push(false);
+        continue;
+      }
       const hs = [g(i, j), g(i + 1, j), g(i, j + 1), g(i + 1, j + 1)];
       const level = hs.every((h) => Math.abs(h - target) < 0.02);
       const clear =
-        !FALL[j][i] && !nearRoad(x, z, P.paveGap ?? 8) && !inBuilding(x, z) && !onCrossing(x, z) && !nearTrack(x, z, 3.2);
-      row.push(level && clear && inside(x, z) && !P.isWater(x, z));
+        level && !FALL[j][i] && !nearRoad(x, z, P.paveGap ?? 8) && !inBuilding(x, z) && !onCrossing(x, z) && !nearTrack(x, z, 3.2);
+      row.push(clear);
     }
     paved.push(row);
   }

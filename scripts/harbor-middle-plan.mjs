@@ -74,18 +74,8 @@ export const PIECES = [
 /** The back lane, for walking and for the cart: from the cross road to the west quay. */
 export const LANE = [[318, 243], [312, 262], [306.5, 284], [306.5, 336], [310, 352], [318, 364]];
 
-/** The forest's outline with the slope and the shelf over the tunnel taken in, and their zones. */
-const F = PLAN.forest;
-export const FOREST_POLY = [
-  [0, 0], [536, 0], [536, 92], [488, 104], [488, 196], [468, 206], [420, 202], [398, 176], [374, 158], [350, 140], [350, 104], [328, 150],
-  [332, 178], [334, 222], [312, 246], [303, 270], [300, 300], [300, 340], [290, 356], [206, 358], [182, 344], [176, 330], [156, 352], [112, 366], [60, 368], [0, 366],
-];
-export const ZONES = [
-  { id: 'slope-pines', density: 'medium', mix: 'pine', job: 'Pines down the slope to the harbor row: the careful way between the depot, Customs and the rail end', poly: [[252, 192], [302, 180], [332, 178], [336, 224], [303, 270], [300, 340], [290, 358], [200, 360], [176, 330], [200, 312], [262, 292], [262, 250], [238, 206]] },
-  { id: 'tunnel-birch', density: 'medium', mix: 'birch', job: 'Birch grown back over the tunnel: cover from the Substation to the ventilation house, none on the rim', poly: [[384, 92], [420, 102], [480, 106], [490, 104], [490, 198], [468, 208], [418, 204], [396, 176], [348, 142], [348, 104]] },
-];
-/** A stand by itself on the east shelf, round the east spawn. */
-export const EAST_STAND = { id: 'east-stand', density: 'medium', mix: 'pine', poly: [[536, 176], [568, 176], [568, 232], [536, 236]] };
+/** The woods this plan added, by their zone in the site plan's forest (scripts/harbor-plans/c.mjs). */
+export const NEW_WOODS = ['slope-pines', 'tunnel-birch', 'east-stand'];
 
 /** The pool: one squad to each point; `out` the two ways out its squad may use. */
 export const SPAWNS = [
@@ -98,18 +88,6 @@ export const WAYS_OUT = [['gate', 307, 8, 'North gate'], ['jetty', 32.5, 332, 'C
 /** The pilot boat: a pontoon below the quay, down a brow along the wall; its roof hides whoever waits from the quay above. */
 export const BOAT = { brow: [512, 439.4, 524, 441.2], pontoon: [524, 439.4, 538, 444.4], launch: [525, 444.8, 537, 448.4], zone: [528, 439.4, 538, 444.4] };
 
-/** The plan's woods laid by the forest's own rule. The tunnel lies under the shelf, so only its house and mouths keep trees off. */
-export function trees() {
-  const P = {
-    ...PLAN, spawn: null,
-    sites: PLAN.sites.filter((s) => s.n !== 'm5'),
-    buildings: [...PLAN.buildings, ...BUILDINGS.map((b) => ({ rect: outline(b) })), { rect: [444, 156, 454, 163] }, { rect: [386, 142, 394, 158] }, { rect: [454, 142, 462, 158] }],
-    woodMarks: [...PLAN.woodMarks, ...SPAWNS.map((s) => ({ x: s.x, z: s.z, clear: 4 }))],
-    trails: [...PLAN.trails, { w: 3, pts: LANE }],
-    forest: { ...F, poly: FOREST_POLY, zones: [...ZONES, ...F.zones] },
-  };
-  return [...layTrees(P), ...layTrees({ ...P, forest: { seed: F.seed + 9, ...EAST_STAND, zones: [] } })];
-}
 export function outline(b) {
   const r = b.rooms.map((q) => q.rect);
   return [Math.min(...r.map((q) => q[0])), Math.min(...r.map((q) => q[1])), Math.max(...r.map((q) => q[2])), Math.max(...r.map((q) => q[3]))];
@@ -166,8 +144,10 @@ function whole(ox, oy, k) {
   }
   for (const r of PLAN.roads) s += poly(p, r.pts, `stroke="#9a9a96" stroke-width="${r.w * k}" fill="none" stroke-linejoin="round"`);
   for (const r of PLAN.rails) s += poly(p, r.pts, 'stroke="#444" stroke-width="2.5" stroke-dasharray="3 2" fill="none"');
-  const zone = [...ZONES, EAST_STAND];
-  for (const t of trees()) s += `<circle cx="${px(t.x)}" cy="${py(t.z)}" r="${zone.some((q) => q.id === t.zone) || t.zone === 'forest' && t.x > 530 && t.z > 170 ? 3 : 2}" fill="${zone.some((q) => q.id === t.zone) || (t.zone === 'forest' && t.x > 530 && t.z > 170) ? '#1f7a3a' : '#9db08c'}"/>`;
+  for (const t of layTrees(PLAN)) {
+    const isNew = NEW_WOODS.includes(t.zone);
+    s += `<circle cx="${px(t.x)}" cy="${py(t.z)}" r="${isNew ? 3 : 2}" fill="${isNew ? '#1f7a3a' : '#9db08c'}"/>`;
+  }
   for (const q of PLAN.sites) if (q.n !== 'm5') s += R(q.rect, 'fill="#e9e2cf" fill-opacity="0.9" stroke="#777"') + Tx((q.rect[0] + q.rect[2]) / 2, (q.rect[1] + q.rect[3]) / 2, q.name, 11, 'font-weight="700"');
   s += R([392, 146, 456, 154], 'fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="5 4"') + Tx(424, 152, 'tunnel below', 9);
   s += poly(p, LANE, 'stroke="#b07a1e" stroke-width="4" stroke-dasharray="7 4" fill="none"');
