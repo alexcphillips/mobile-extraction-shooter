@@ -32,8 +32,8 @@ export const BUILDINGS = [
     ] },
   { id: 'pilots', name: 'Pilots\' office', h: 3.4, note: 'radios, charts', doors: [D(334.5, 299.6, 1.4, 'z', 'outside'), D(326, 305.4, 1.4, 'z', 'outside'), D(332.4, 304, 1.4, 'x', 'open')],
     rooms: [
-      room('Duty room', [326, 298, 334.5, 304], [T('duty desk', 329, 299.6, 330, 302.4), T('settle', 326.6, 303.2, 329.6, 303.8), T('tide board', 326.2, 299.4, 326.5, 302.4, true)], [[334.5, 301.2, 334.5, 303.2]]),
-      room('Chart and radio room', [326, 304, 334.5, 310], [T('chart table', 329.2, 306, 331.6, 307.2), T('radio desk', 328, 309, 331.6, 309.8), T('plan chest', 333.1, 306.6, 334.4, 308)]),
+      room('Duty room', [326, 298, 334.5, 304], [T('duty desk', 329, 299.6, 330, 302.4), T('chair', 328.1, 300.7, 328.7, 301.3), T('settle', 326.6, 303.2, 329.6, 303.8), T('tide board', 326.2, 299.4, 326.5, 302.4, true)], [[334.5, 301.2, 334.5, 303.2]]),
+      room('Chart and radio room', [326, 304, 334.5, 310], [T('chart table', 329.2, 306, 331.6, 307.2), T('radio desk', 328, 309, 331.6, 309.8), T('chair', 329.5, 308.1, 330.1, 308.7), T('plan chest', 333.1, 306.6, 334.4, 308)]),
     ] },
   { id: 'divers', name: 'Divers\' workshop', h: 6, note: 'tools, salvage', doors: [D(338.5, 319, 4, 'z', 'outside'), D(336.8, 331, 1.6, 'x', 'outside'), D(316.5, 317.6, 1.4, 'z', 'outside'), D(325.5, 321.4, 1.6, 'z'), D(325.5, 328, 2, 'z', 'open'), D(331.6, 325, 5, 'x', 'open')],
     rooms: [
@@ -66,13 +66,13 @@ export const BUILDINGS = [
     ] },
 ];
 /** Out of doors, each in its owner's yard, on one side of the lane and then the other so no line runs its length:
- * the canteen's delivery van, the pilots' cutter on her cradle, square across the lane's line so it goes round her bow, the divers' buoys stood close for paint with the
+ * the canteen's delivery van, the pilots' cutter on her cradle, square across the lane's line so it goes round her bow, the divers' buoys stood close for paint, row and row about so nothing shows between them, with the
  * way to their door between, the chandler's crated stock behind and his anchors out front.
  * The timber ground: two rows of stacks, each with a way through, not opposite. */
 export const PIECES = [
   T('van', 312, 281.4, 314.2, 287.6, true),
   T('cutter', 302.6, 296, 312.6, 299.4, true),
-  ...[[309.4, 308.4], [311.6, 308.4], [321, 311.6], [323.2, 311.6], [325.4, 311.6]].flatMap(([z, x0]) => [x0, x0 + 2.2].map((x) => T('buoy', x, z, x + 2.1, z + 2.1, true))),
+  ...[[309.4, 308.4], [311.6, 309.5], [321, 311.6], [323.2, 310.5], [325.4, 311.6]].flatMap(([z, x0]) => [x0, x0 + 2.2].map((x) => T('buoy', x, z, x + 2.1, z + 2.1, true))),
   T('crated stock', 316.4, 342.4, 319, 349.4, true),
   ...[332.2, 336].map((x) => T('anchor', x, 337, x + 3.5, 340.5)),
   ...[[480, 4], [490, 9]].flatMap(([x, gap]) => Array.from({ length: 13 }, (_, i) => i).filter((i) => i !== gap).map((i) => T('timber', x, 312 + i * 5.4, x + 2.4, 312 + i * 5.4 + 4.8, true))),

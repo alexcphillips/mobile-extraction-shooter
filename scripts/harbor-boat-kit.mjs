@@ -6,6 +6,8 @@
 // - pilot-launch: 10.6 m along x, bow to +x, 3.2 m across: a dark hull with a pale rub rail, a white
 //   wheelhouse with raked windows, PILOT on both its sides, a radar mast. Origin its keel, 0.85 m under
 //   the water it floats in.
+// - launch-cradle: what the launch stands on ashore (scripts/harbor-pilots.mjs): keel blocks down her
+//   length, bearers across, shores up each side. She stands CRADLE_H up on it, on the same origin.
 import { paint } from './mapkit/lettering.mjs';
 import { writePrefabs } from './mapkit/prefab-writer.mjs';
 
@@ -46,4 +48,18 @@ const launch = {
     cy(-1.2, ROOF, 0, 0.06, 1.7, 'steel'), d(-1.65, ROOF + 0.75, -0.55, -1.0, ROOF + 0.87, 0.55, 'white'), cy(-1.2, ROOF + 1.35, 0, 0.11, 0.16, 'red'), cy(-1.2, ROOF + 1.6, 0, 0.11, 0.16, 'white'), cy(-1.75, ROOF, 0.7, 0.018, 2, 'dark', { sides: 6 }),
   ],
 };
-if (import.meta.filename === process.argv[1]) await writePrefabs([launch], { by: 'scripts/harbor-boat-kit.mjs', replace: process.argv.includes('--replace'), dryRun: process.argv.includes('--dry') });
+/** How high the cradle holds her keel, m. */
+export const CRADLE_H = 0.5;
+const cradle = {
+  formatVersion: 3, id: 'launch-cradle', name: 'Launch cradle', tags: ['industrial'],
+  colors: { timber: '#7b6a50', beam: '#65563f', pad: '#4a4238', steel: '#5b6166' },
+  nodes: [
+    // the keel blocks close the view under her
+    ...[-4.4, -2.9, -1.4, 0.1, 1.6, 3.1].map((x) => b(x, 0, -0.3, x + 1.3, CRADLE_H - 0.01, 0.3, 'timber')),
+    ...[-3.05, -0.05, 2.95].map((x) => b(x, 0, -1.72, x + 0.14, 0.24, 1.72, 'beam')),
+    // shores: a post to her side with a pad, and a brace back to the bearer
+    ...both((s) => [-2.98, 0.02].flatMap((x) => { const z = (a, c) => [Math.min(s * a, s * c), Math.max(s * a, s * c)], [p, q] = z(1.56, 1.72), [u, v] = z(1.5, 1.56); return [b(x - 0.08, 0.24, p, x + 0.08, 1.75, q, 'timber'), d(x - 0.16, 1.5, u, x + 0.16, 1.75, v, 'pad')]; })),
+    ...both((s) => [[-2.98, 1.64], [0.02, 1.64]].map(([x, z]) => d(x + 0.08, 0.9, s * z - 0.04, x + 0.9, 0.98, s * z + 0.04, 'steel'))),
+  ],
+};
+if (import.meta.filename === process.argv[1]) await writePrefabs([launch, cradle], { by: 'scripts/harbor-boat-kit.mjs', replace: process.argv.includes('--replace'), dryRun: process.argv.includes('--dry') });

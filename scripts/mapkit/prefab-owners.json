@@ -156,6 +156,7 @@
   "jacket-rail-army": "scripts/calder-decon-props.mjs",
   "kayak-rack": "scripts/calder-south-props.mjs",
   "lashing-rack": "scripts/harbor-ship-kit.mjs",
+  "launch-cradle": "scripts/harbor-boat-kit.mjs",
   "light-table": "scripts/harbor-customs-kit.mjs",
   "lock-desk": "scripts/harbor-lock-kit.mjs",
   "lock-key-board": "scripts/harbor-lock-kit.mjs",

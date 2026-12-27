@@ -238581,13 +238581,13 @@
         {
           "type": "prefab",
           "prefab": "mooring-buoy",
-          "pos": [309.45, 2, 312.65],
+          "pos": [310.55, 2, 312.65],
           "id": "divers-buoy-3"
         },
         {
           "type": "prefab",
           "prefab": "mooring-buoy",
-          "pos": [311.65, 2, 312.65],
+          "pos": [312.75, 2, 312.65],
           "id": "divers-buoy-4"
         },
         {
@@ -238605,13 +238605,13 @@
         {
           "type": "prefab",
           "prefab": "mooring-buoy",
-          "pos": [312.65, 2, 324.25],
+          "pos": [311.55, 2, 324.25],
           "id": "divers-buoy-7"
         },
         {
           "type": "prefab",
           "prefab": "mooring-buoy",
-          "pos": [314.85, 2, 324.25],
+          "pos": [313.75, 2, 324.25],
           "id": "divers-buoy-8"
         },
         {
@@ -240782,6 +240782,1459 @@
     },
     {
       "type": "group",
+      "name": "Pilots office",
+      "gen": "pilots-office",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "id": "pilots-floor-1",
+          "type": "box",
+          "pos": [330.25, 2, 304],
+          "size": [8.7, 0.14, 12.2],
+          "color": "#7a6d5a"
+        },
+        {
+          "type": "wall",
+          "pos": [330.25, 2.14, 298],
+          "size": [8.7, 3.4, 0.2],
+          "color": "#b9b7a9",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [330.25, 2.14, 304],
+          "size": [8.3, 3.4, 0.2],
+          "color": "#b7b5a6",
+          "openings": [{ "along": 2.15, "width": 1.4, "bottom": 0, "top": 2.4 }]
+        },
+        {
+          "type": "wall",
+          "pos": [330.25, 2.14, 310],
+          "size": [8.7, 3.4, 0.2],
+          "color": "#b9b7a9",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [326, 2.14, 304],
+          "yaw": 90,
+          "size": [11.8, 3.4, 0.2],
+          "color": "#b9b7a9",
+          "openings": [{ "along": -1.4, "width": 1.4, "bottom": 0, "top": 2.2 }]
+        },
+        {
+          "type": "wall",
+          "pos": [334.5, 2.14, 304],
+          "yaw": 90,
+          "size": [11.8, 3.4, 0.2],
+          "color": "#b9b7a9",
+          "openings": [
+            { "along": 4.4, "width": 1.4, "bottom": 0, "top": 2.2 },
+            { "along": 1.8, "width": 2, "bottom": 1, "top": 2.1, "glass": "#c2d0d4" },
+            { "along": -3.4, "width": 2.4, "bottom": 2.4, "top": 3, "glass": "#c2d0d4" }
+          ]
+        },
+        {
+          "id": "pilots-door-1",
+          "type": "door",
+          "pos": [334.5, 2.14, 299.6],
+          "yaw": 90,
+          "size": [1.36, 2.18],
+          "color": "#9a4a34"
+        },
+        {
+          "id": "pilots-door-2",
+          "type": "door",
+          "pos": [326, 2.14, 305.4],
+          "yaw": 90,
+          "size": [1.36, 2.18],
+          "color": "#9a4a34"
+        },
+        {
+          "id": "pilots-step-1",
+          "type": "box",
+          "pos": [334.9, 2, 299.6],
+          "size": [0.6, 0.11, 1.8],
+          "color": "#a5a196"
+        },
+        {
+          "id": "pilots-step-2",
+          "type": "box",
+          "pos": [325.6, 2, 305.4],
+          "size": [0.6, 0.11, 1.8],
+          "color": "#a5a196"
+        },
+        {
+          "id": "pilots-ceiling-1",
+          "type": "box",
+          "pos": [330.25, 5.54, 304],
+          "size": [8.7, 0.12, 12.2],
+          "color": "#97968a"
+        },
+        {
+          "type": "prefab",
+          "prefab": "lock-desk",
+          "pos": [329.5, 2.14, 301],
+          "id": "pilots-room-1-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [328.39, 2.14, 301],
+          "id": "pilots-room-1-in-2",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-bench",
+          "pos": [328.1, 2.14, 303.5],
+          "id": "pilots-room-1-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "notice-board",
+          "pos": [326.12, 2.14, 300.9],
+          "id": "pilots-room-1-in-4",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "chart-table",
+          "pos": [330.4, 2.14, 306.6],
+          "id": "pilots-room-2-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-radio-desk",
+          "pos": [329.8, 2.14, 309.4],
+          "id": "pilots-room-2-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [329.8, 2.14, 308.41],
+          "id": "pilots-room-2-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "plan-chest",
+          "pos": [333.92, 2.14, 307.3],
+          "id": "pilots-room-2-in-4",
+          "yaw": 270
+        },
+        {
+          "id": "pilots-ext-board-1",
+          "type": "box",
+          "pos": [330.15, 2.54, 297.89],
+          "size": [8.5, 2.998, 0.02],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-base-2",
+          "type": "box",
+          "pos": [330.15, 2.14, 297.865],
+          "size": [8.5, 0.4, 0.07],
+          "color": "#6e6c66",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-3",
+          "type": "box",
+          "pos": [330.15, 2.77, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-4",
+          "type": "box",
+          "pos": [330.15, 3.03, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-5",
+          "type": "box",
+          "pos": [330.15, 3.29, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-6",
+          "type": "box",
+          "pos": [330.15, 3.55, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-7",
+          "type": "box",
+          "pos": [330.15, 3.81, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-8",
+          "type": "box",
+          "pos": [330.15, 4.07, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-9",
+          "type": "box",
+          "pos": [330.15, 4.33, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-10",
+          "type": "box",
+          "pos": [330.15, 4.59, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-11",
+          "type": "box",
+          "pos": [330.15, 4.85, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-12",
+          "type": "box",
+          "pos": [330.15, 5.11, 297.877],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-frieze-13",
+          "type": "box",
+          "pos": [330.15, 5.36, 297.86],
+          "size": [8.5, 0.18, 0.08],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-14",
+          "type": "box",
+          "pos": [330.15, 2.54, 310.11],
+          "size": [8.5, 2.998, 0.02],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-base-15",
+          "type": "box",
+          "pos": [330.15, 2.14, 310.135],
+          "size": [8.5, 0.4, 0.07],
+          "color": "#6e6c66",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-16",
+          "type": "box",
+          "pos": [330.15, 2.77, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-17",
+          "type": "box",
+          "pos": [330.15, 3.03, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-18",
+          "type": "box",
+          "pos": [330.15, 3.29, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-19",
+          "type": "box",
+          "pos": [330.15, 3.55, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-20",
+          "type": "box",
+          "pos": [330.15, 3.81, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-21",
+          "type": "box",
+          "pos": [330.15, 4.07, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-22",
+          "type": "box",
+          "pos": [330.15, 4.33, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-23",
+          "type": "box",
+          "pos": [330.15, 4.59, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-24",
+          "type": "box",
+          "pos": [330.15, 4.85, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-25",
+          "type": "box",
+          "pos": [330.15, 5.11, 310.123],
+          "size": [8.5, 0.03, 0.045],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-frieze-26",
+          "type": "box",
+          "pos": [330.15, 5.36, 310.14],
+          "size": [8.5, 0.18, 0.08],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-27",
+          "type": "box",
+          "pos": [325.89, 2.54, 301.398],
+          "size": [0.02, 1.8, 6.596],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-28",
+          "type": "box",
+          "pos": [325.89, 2.54, 308.101],
+          "size": [0.02, 1.8, 3.998],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-29",
+          "type": "box",
+          "pos": [325.89, 4.34, 304.1],
+          "size": [0.02, 1.198, 12],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-base-30",
+          "type": "box",
+          "pos": [325.865, 2.14, 301.399],
+          "size": [0.07, 0.4, 6.598],
+          "color": "#6e6c66",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-base-31",
+          "type": "box",
+          "pos": [325.865, 2.14, 308.101],
+          "size": [0.07, 0.4, 3.998],
+          "color": "#6e6c66",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-32",
+          "type": "box",
+          "pos": [325.877, 2.77, 301.35],
+          "size": [0.045, 0.03, 6.5],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-33",
+          "type": "box",
+          "pos": [325.877, 2.77, 308.15],
+          "size": [0.045, 0.03, 3.9],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-34",
+          "type": "box",
+          "pos": [325.877, 3.03, 301.35],
+          "size": [0.045, 0.03, 6.5],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-35",
+          "type": "box",
+          "pos": [325.877, 3.03, 308.15],
+          "size": [0.045, 0.03, 3.9],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-36",
+          "type": "box",
+          "pos": [325.877, 3.29, 301.35],
+          "size": [0.045, 0.03, 6.5],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-37",
+          "type": "box",
+          "pos": [325.877, 3.29, 308.15],
+          "size": [0.045, 0.03, 3.9],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-38",
+          "type": "box",
+          "pos": [325.877, 3.55, 301.35],
+          "size": [0.045, 0.03, 6.5],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-39",
+          "type": "box",
+          "pos": [325.877, 3.55, 308.15],
+          "size": [0.045, 0.03, 3.9],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-40",
+          "type": "box",
+          "pos": [325.877, 3.81, 301.35],
+          "size": [0.045, 0.03, 6.5],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-41",
+          "type": "box",
+          "pos": [325.877, 3.81, 308.15],
+          "size": [0.045, 0.03, 3.9],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-42",
+          "type": "box",
+          "pos": [325.877, 4.07, 301.35],
+          "size": [0.045, 0.03, 6.5],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-43",
+          "type": "box",
+          "pos": [325.877, 4.07, 308.15],
+          "size": [0.045, 0.03, 3.9],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-44",
+          "type": "box",
+          "pos": [325.877, 4.33, 301.35],
+          "size": [0.045, 0.03, 6.5],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-45",
+          "type": "box",
+          "pos": [325.877, 4.33, 308.15],
+          "size": [0.045, 0.03, 3.9],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-46",
+          "type": "box",
+          "pos": [325.877, 4.59, 304.1],
+          "size": [0.045, 0.03, 12],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-47",
+          "type": "box",
+          "pos": [325.877, 4.85, 304.1],
+          "size": [0.045, 0.03, 12],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-48",
+          "type": "box",
+          "pos": [325.877, 5.11, 304.1],
+          "size": [0.045, 0.03, 12],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-frieze-49",
+          "type": "box",
+          "pos": [325.86, 5.36, 304.1],
+          "size": [0.08, 0.18, 12],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-50",
+          "type": "box",
+          "pos": [325.866, 2.14, 304.635],
+          "size": [0.068, 2.2, 0.13],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-51",
+          "type": "box",
+          "pos": [325.866, 2.14, 306.165],
+          "size": [0.068, 2.2, 0.13],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-52",
+          "type": "box",
+          "pos": [325.865, 4.342, 305.4],
+          "size": [0.07, 0.128, 1.66],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-53",
+          "type": "box",
+          "pos": [334.61, 2.54, 298.499],
+          "size": [0.02, 0.6, 0.798],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-54",
+          "type": "box",
+          "pos": [334.61, 2.54, 305.2],
+          "size": [0.02, 0.598, 9.8],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-55",
+          "type": "box",
+          "pos": [334.61, 3.14, 298.499],
+          "size": [0.02, 1.1, 0.798],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-56",
+          "type": "box",
+          "pos": [334.61, 3.14, 300.749],
+          "size": [0.02, 1.1, 0.898],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-57",
+          "type": "box",
+          "pos": [334.61, 3.14, 306.65],
+          "size": [0.02, 1.1, 6.9],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-58",
+          "type": "box",
+          "pos": [334.61, 4.24, 298.5],
+          "size": [0.02, 0.1, 0.8],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-59",
+          "type": "box",
+          "pos": [334.61, 4.24, 305.2],
+          "size": [0.02, 0.1, 9.8],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-60",
+          "type": "box",
+          "pos": [334.61, 4.34, 304.1],
+          "size": [0.02, 0.198, 12],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-61",
+          "type": "box",
+          "pos": [334.61, 4.54, 302.149],
+          "size": [0.02, 0.6, 8.098],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-62",
+          "type": "box",
+          "pos": [334.61, 4.54, 309.35],
+          "size": [0.02, 0.6, 1.5],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-63",
+          "type": "box",
+          "pos": [334.61, 5.14, 304.1],
+          "size": [0.02, 0.398, 12],
+          "color": "#7f929b",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-base-64",
+          "type": "box",
+          "pos": [334.635, 2.14, 298.499],
+          "size": [0.07, 0.4, 0.798],
+          "color": "#6e6c66",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-base-65",
+          "type": "box",
+          "pos": [334.635, 2.14, 305.2],
+          "size": [0.07, 0.4, 9.8],
+          "color": "#6e6c66",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-66",
+          "type": "box",
+          "pos": [334.623, 2.77, 298.45],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-67",
+          "type": "box",
+          "pos": [334.623, 2.77, 305.25],
+          "size": [0.045, 0.03, 9.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-68",
+          "type": "box",
+          "pos": [334.623, 3.03, 298.45],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-69",
+          "type": "box",
+          "pos": [334.623, 3.03, 305.25],
+          "size": [0.045, 0.03, 9.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-70",
+          "type": "box",
+          "pos": [334.623, 3.29, 298.45],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-71",
+          "type": "box",
+          "pos": [334.623, 3.29, 300.75],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-72",
+          "type": "box",
+          "pos": [334.623, 3.29, 306.7],
+          "size": [0.045, 0.03, 6.8],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-73",
+          "type": "box",
+          "pos": [334.623, 3.55, 298.45],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-74",
+          "type": "box",
+          "pos": [334.623, 3.55, 300.75],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-75",
+          "type": "box",
+          "pos": [334.623, 3.55, 306.7],
+          "size": [0.045, 0.03, 6.8],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-76",
+          "type": "box",
+          "pos": [334.623, 3.81, 298.45],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-77",
+          "type": "box",
+          "pos": [334.623, 3.81, 300.75],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-78",
+          "type": "box",
+          "pos": [334.623, 3.81, 306.7],
+          "size": [0.045, 0.03, 6.8],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-79",
+          "type": "box",
+          "pos": [334.623, 4.07, 298.45],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-80",
+          "type": "box",
+          "pos": [334.623, 4.07, 300.75],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-81",
+          "type": "box",
+          "pos": [334.623, 4.07, 306.7],
+          "size": [0.045, 0.03, 6.8],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-82",
+          "type": "box",
+          "pos": [334.623, 4.33, 298.45],
+          "size": [0.045, 0.03, 0.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-83",
+          "type": "box",
+          "pos": [334.623, 4.33, 305.25],
+          "size": [0.045, 0.03, 9.7],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-84",
+          "type": "box",
+          "pos": [334.623, 4.59, 302.1],
+          "size": [0.045, 0.03, 8],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-85",
+          "type": "box",
+          "pos": [334.623, 4.59, 309.4],
+          "size": [0.045, 0.03, 1.4],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-86",
+          "type": "box",
+          "pos": [334.623, 4.85, 302.1],
+          "size": [0.045, 0.03, 8],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-87",
+          "type": "box",
+          "pos": [334.623, 4.85, 309.4],
+          "size": [0.045, 0.03, 1.4],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-88",
+          "type": "box",
+          "pos": [334.623, 5.11, 302.1],
+          "size": [0.045, 0.03, 8],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-lap-89",
+          "type": "box",
+          "pos": [334.623, 5.11, 309.4],
+          "size": [0.045, 0.03, 1.4],
+          "color": "#889ba4",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-frieze-90",
+          "type": "box",
+          "pos": [334.639, 5.36, 304.1],
+          "size": [0.078, 0.18, 12],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-91",
+          "type": "box",
+          "pos": [334.634, 2.14, 298.835],
+          "size": [0.068, 2.2, 0.13],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-92",
+          "type": "box",
+          "pos": [334.634, 2.14, 300.365],
+          "size": [0.068, 2.2, 0.13],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-93",
+          "type": "box",
+          "pos": [334.635, 4.342, 299.6],
+          "size": [0.07, 0.128, 1.66],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-94",
+          "type": "box",
+          "pos": [334.635, 3.14, 301.135],
+          "size": [0.07, 1.1, 0.13],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-95",
+          "type": "box",
+          "pos": [334.635, 3.14, 303.265],
+          "size": [0.07, 1.1, 0.13],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-96",
+          "type": "box",
+          "pos": [334.635, 4.242, 302.2],
+          "size": [0.07, 0.128, 2.26],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-sill-97",
+          "type": "box",
+          "pos": [334.655, 3.04, 302.2],
+          "size": [0.11, 0.1, 2.26],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-98",
+          "type": "box",
+          "pos": [334.635, 4.54, 306.135],
+          "size": [0.07, 0.6, 0.13],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-99",
+          "type": "box",
+          "pos": [334.635, 4.54, 308.665],
+          "size": [0.07, 0.6, 0.13],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-trim-100",
+          "type": "box",
+          "pos": [334.635, 5.142, 307.4],
+          "size": [0.07, 0.128, 2.66],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-sill-101",
+          "type": "box",
+          "pos": [334.655, 4.44, 307.4],
+          "size": [0.11, 0.1, 2.66],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-bar-102",
+          "type": "box",
+          "pos": [334.61, 3.67, 302.2],
+          "size": [0.02, 0.05, 2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-bar-103",
+          "type": "box",
+          "pos": [334.61, 4.81, 307.4],
+          "size": [0.02, 0.05, 2.4],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-corner-104",
+          "type": "box",
+          "pos": [325.98, 2.54, 297.98],
+          "size": [0.22, 2.82, 0.22],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-corner-105",
+          "type": "box",
+          "pos": [334.52, 2.54, 297.98],
+          "size": [0.22, 2.82, 0.22],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-corner-106",
+          "type": "box",
+          "pos": [325.98, 2.54, 310.02],
+          "size": [0.22, 2.82, 0.22],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-corner-107",
+          "type": "box",
+          "pos": [334.52, 2.54, 310.02],
+          "size": [0.22, 2.82, 0.22],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-108",
+          "type": "box",
+          "pos": [334.64, 4.49, 303.9],
+          "size": [0.08, 0.95, 3.85],
+          "color": "#26394a",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-109",
+          "type": "box",
+          "pos": [334.69, 5.19, 305.475],
+          "size": [0.02, 0.15, 0.3],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-110",
+          "type": "box",
+          "pos": [334.69, 5.04, 305.55],
+          "size": [0.02, 0.15, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-111",
+          "type": "box",
+          "pos": [334.69, 5.04, 305.25],
+          "size": [0.02, 0.15, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-112",
+          "type": "box",
+          "pos": [334.69, 4.89, 305.475],
+          "size": [0.02, 0.15, 0.3],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-113",
+          "type": "box",
+          "pos": [334.69, 4.59, 305.55],
+          "size": [0.02, 0.3, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-114",
+          "type": "box",
+          "pos": [334.69, 5.19, 304.8],
+          "size": [0.02, 0.15, 0.45],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-115",
+          "type": "box",
+          "pos": [334.69, 4.74, 304.8],
+          "size": [0.02, 0.45, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-116",
+          "type": "box",
+          "pos": [334.69, 4.59, 304.8],
+          "size": [0.02, 0.15, 0.45],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-117",
+          "type": "box",
+          "pos": [334.69, 4.74, 304.35],
+          "size": [0.02, 0.6, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-118",
+          "type": "box",
+          "pos": [334.69, 4.59, 304.2],
+          "size": [0.02, 0.15, 0.45],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-119",
+          "type": "box",
+          "pos": [334.69, 5.19, 303.6],
+          "size": [0.02, 0.15, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-120",
+          "type": "box",
+          "pos": [334.69, 4.74, 303.75],
+          "size": [0.02, 0.45, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-121",
+          "type": "box",
+          "pos": [334.69, 4.74, 303.45],
+          "size": [0.02, 0.45, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-122",
+          "type": "box",
+          "pos": [334.69, 4.59, 303.6],
+          "size": [0.02, 0.15, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-123",
+          "type": "box",
+          "pos": [334.69, 5.19, 303],
+          "size": [0.02, 0.15, 0.45],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-124",
+          "type": "box",
+          "pos": [334.69, 4.59, 303],
+          "size": [0.02, 0.6, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-125",
+          "type": "box",
+          "pos": [334.69, 5.19, 302.325],
+          "size": [0.02, 0.15, 0.3],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-126",
+          "type": "box",
+          "pos": [334.69, 5.04, 302.55],
+          "size": [0.02, 0.15, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-127",
+          "type": "box",
+          "pos": [334.69, 4.89, 302.4],
+          "size": [0.02, 0.15, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-128",
+          "type": "box",
+          "pos": [334.69, 4.74, 302.25],
+          "size": [0.02, 0.15, 0.15],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-129",
+          "type": "box",
+          "pos": [334.69, 4.59, 302.475],
+          "size": [0.02, 0.15, 0.3],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-board-130",
+          "type": "box",
+          "pos": [325.86, 3.84, 302.199],
+          "size": [0.08, 1.2, 4.998],
+          "color": "#26394a",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-131",
+          "type": "box",
+          "pos": [325.81, 4.74, 300.1],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-132",
+          "type": "box",
+          "pos": [325.81, 4.54, 300],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-133",
+          "type": "box",
+          "pos": [325.81, 4.54, 300.4],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-134",
+          "type": "box",
+          "pos": [325.81, 4.34, 300.1],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-135",
+          "type": "box",
+          "pos": [325.81, 3.94, 300],
+          "size": [0.02, 0.4, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-136",
+          "type": "box",
+          "pos": [325.81, 4.74, 301],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-137",
+          "type": "box",
+          "pos": [325.81, 4.14, 301],
+          "size": [0.02, 0.6, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-138",
+          "type": "box",
+          "pos": [325.81, 3.94, 301],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-139",
+          "type": "box",
+          "pos": [325.81, 4.14, 301.6],
+          "size": [0.02, 0.8, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-140",
+          "type": "box",
+          "pos": [325.81, 3.94, 301.8],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-141",
+          "type": "box",
+          "pos": [325.81, 4.74, 302.6],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-142",
+          "type": "box",
+          "pos": [325.81, 4.14, 302.4],
+          "size": [0.02, 0.6, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-143",
+          "type": "box",
+          "pos": [325.81, 4.14, 302.8],
+          "size": [0.02, 0.6, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-144",
+          "type": "box",
+          "pos": [325.81, 3.94, 302.6],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-145",
+          "type": "box",
+          "pos": [325.81, 4.74, 303.4],
+          "size": [0.02, 0.2, 0.6],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-146",
+          "type": "box",
+          "pos": [325.81, 3.94, 303.4],
+          "size": [0.02, 0.8, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-147",
+          "type": "box",
+          "pos": [325.81, 4.74, 304.3],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-148",
+          "type": "box",
+          "pos": [325.81, 4.54, 304],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-149",
+          "type": "box",
+          "pos": [325.81, 4.34, 304.2],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-150",
+          "type": "box",
+          "pos": [325.81, 4.14, 304.4],
+          "size": [0.02, 0.2, 0.2],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-ext-letter-151",
+          "type": "box",
+          "pos": [325.81, 3.94, 304.1],
+          "size": [0.02, 0.2, 0.4],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-roof-eave",
+          "type": "box",
+          "pos": [330.25, 5.66, 304],
+          "size": [9.3, 0.16, 12.8],
+          "color": "#484e53"
+        },
+        {
+          "id": "pilots-roof-hip",
+          "type": "hull",
+          "pos": [330.25, 5.82, 304],
+          "color": "#484e53",
+          "points": [
+            [-4.59, 0, -6.34],
+            [4.59, 0, -6.34],
+            [4.59, 0, 6.34],
+            [-4.59, 0, 6.34],
+            [0, 1.9, -1.75],
+            [0, 1.9, 1.75]
+          ]
+        },
+        {
+          "id": "pilots-mast",
+          "type": "box",
+          "pos": [330.25, 7.62, 304],
+          "size": [0.14, 5.4, 0.14],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-yard",
+          "type": "box",
+          "pos": [330.25, 11.02, 304],
+          "size": [0.08, 0.08, 3.4],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-lamp-1",
+          "type": "box",
+          "pos": [330.435, 12.52, 304],
+          "size": [0.23, 0.22, 0.24],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-lamp-2",
+          "type": "box",
+          "pos": [330.435, 12.17, 304],
+          "size": [0.23, 0.22, 0.24],
+          "color": "#a83c32",
+          "collide": false
+        },
+        {
+          "id": "pilots-flag-1",
+          "type": "box",
+          "pos": [330.25, 10.17, 303.15],
+          "size": [0.04, 0.75, 0.5],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-flag-2",
+          "type": "box",
+          "pos": [330.25, 10.17, 302.65],
+          "size": [0.04, 0.75, 0.5],
+          "color": "#a83c32",
+          "collide": false
+        },
+        {
+          "id": "pilots-flag-3",
+          "type": "box",
+          "pos": [330.25, 10.17, 305.35],
+          "size": [0.04, 0.75, 0.5],
+          "color": "#dcd9cc",
+          "collide": false
+        },
+        {
+          "id": "pilots-flag-4",
+          "type": "box",
+          "pos": [330.25, 10.17, 304.85],
+          "size": [0.04, 0.75, 0.5],
+          "color": "#a83c32",
+          "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "launch-cradle",
+          "pos": [307.6, 2, 297.7],
+          "id": "pilots-cradle"
+        },
+        {
+          "type": "prefab",
+          "prefab": "pilot-launch",
+          "pos": [307.6, 2.5, 297.7],
+          "id": "pilots-launch"
+        }
+      ]
+    },
+    {
+      "type": "group",
       "name": "Map labels",
       "gen": "map-labels",
       "pos": [0, 0, 0],
@@ -240943,8 +242396,9 @@
       "lock-keeper": "8cd20bce58ed",
       "lock": "57a0bf1105bf",
       "mooring-store": "90c655f7745e",
-      "divers-workshop": "10d6baf7e80f",
+      "divers-workshop": "51d7c222eca7",
       "ship-chandler": "70a621d460ed",
+      "pilots-office": "b60d1e35cd9b",
       "map-labels": "232ab0924ef0"
     }
   }

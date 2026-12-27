@@ -56,10 +56,10 @@ function walks() {
 }
 
 /** A hipped roof over a rectangle: a slab at y, slopes up to a ridge (a point on a square). */
-function hip(id, r, y, rise) {
+export function hip(id, r, y, rise, color = C.slate) {
   const [a, b, c, d] = grow(r, 0.4), [x, z] = mid(r), W = (c - a) / 2, D = (d - b) / 2, k = Math.max(0, D - W), j = Math.max(0, W - D);
   const top = [[-j, -k], [j, -k], [j, k], [-j, k]].filter(([p, q], i, l) => l.findIndex(([u, v]) => u === p && v === q) === i);
-  return [{ id: `${id}-eave`, ...box(a, b, c, d, y, y + 0.16, C.slate) }, { id: `${id}-hip`, type: 'hull', pos: [r3(x), r3(y + 0.16), r3(z)], color: C.slate, points: [...[[-W, -D], [W, -D], [W, D], [-W, D]].map(([p, q]) => [r3(p + Math.sign(p) * -0.06), 0, r3(q + Math.sign(q) * -0.06)]), ...top.map(([p, q]) => [r3(p), rise, r3(q)])] }];
+  return [{ id: `${id}-eave`, ...box(a, b, c, d, y, y + 0.16, color) }, { id: `${id}-hip`, type: 'hull', pos: [r3(x), r3(y + 0.16), r3(z)], color: color, points: [...[[-W, -D], [W, -D], [W, D], [-W, D]].map(([p, q]) => [r3(p + Math.sign(p) * -0.06), 0, r3(q + Math.sign(q) * -0.06)]), ...top.map(([p, q]) => [r3(p), rise, r3(q)])] }];
 }
 
 function houseBones() {
