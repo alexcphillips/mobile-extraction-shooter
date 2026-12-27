@@ -7,6 +7,7 @@ import {
   itemSchema,
   placeParts,
   weaponDef,
+  whyNoFit,
   type AttachmentDef,
   type ItemDb,
   type ItemDef,
@@ -68,6 +69,21 @@ describe('stock kits', () => {
     // Swapping the kit for a plain stock frees it.
     attach(gun, items, 'plain-stock');
     expect(fitsOn(items, gun, fore, 'foregrip')).toBe(true);
+  });
+
+  it('says why a part will not go on a gun', () => {
+    const bare = createWeapon(items, 'gripped', []);
+    expect(whyNoFit(items, bare, fore)).toBeNull();
+    // No slot of its kind on the gun.
+    const carbine = createWeapon(items, 'carbine', []);
+    const name = weaponDef(items, 'carbine').name;
+    expect(whyNoFit(items, carbine, fore)).toBe(`The ${name} has no foregrip slot`);
+    // The slot is there, but the part isn't made for the gun.
+    const other = { ...fore, weapons: ['carbine'] } as AttachmentDef;
+    expect(whyNoFit(items, bare, other)).toMatch(/^This doesn't fit the /);
+    // A fitted stock kit holds the foregrip slot.
+    const kitted = createWeapon(items, 'gripped', ['kit']);
+    expect(whyNoFit(items, kitted, fore)).toBe('The kit has its own foregrip: take it off first');
   });
 
   it("won't go on over a foregrip by itself", () => {

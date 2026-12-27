@@ -624,6 +624,7 @@ export {
   fits,
   fitsIn,
   fitsOn,
+  whyNoFit,
   blockedBy,
   isStockKit,
   slotsTakenBy,

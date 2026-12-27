@@ -1958,6 +1958,30 @@ export function fitsOn(
   );
 }
 
+/**
+ * Why a part can't go on a gun, in words for the player, or null if it can (attachments.md
+ * → Fitting by dragging): the gun has no slot of its kind, the part isn't made for the gun,
+ * or a fitted stock kit holds the slot.
+ */
+export function whyNoFit(
+  items: ItemDb,
+  gun: { item: string; attachments?: Partial<Record<AttachmentSlot, string | null>> | undefined },
+  attachment: AttachmentDef,
+): string | null {
+  const weapon = weaponDef(items, gun.item);
+  const slots = slotsOfKind(attachment.slot).filter((s) => weapon.slots?.includes(s));
+  if (!slots.length) {
+    const kind = attachment.slot.replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`);
+    return `The ${weapon.name} has no ${kind} slot`;
+  }
+  if (!slots.some((s) => fitsIn(items, weapon, attachment, s)))
+    return `This doesn't fit the ${weapon.name}`;
+  const free = slots.find((s) => !blockedBy(items, gun, s));
+  if (free) return null;
+  const by = attachmentDef(items, blockedBy(items, gun, slots[0]!)!);
+  return `The ${by.name} has its own ${attachment.slot}: take it off first`;
+}
+
 /** Whether an attachment's lists take in a gun: by id, platform or class, or it has no lists. */
 export function listsGun(weapon: WeaponDef, attachment: AttachmentDef): boolean {
   const { weapons, platforms, classes } = attachment;

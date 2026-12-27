@@ -18,6 +18,7 @@ A gun part's panel in the shared item panel ([item-details.md](../item-details.m
 ### Fitting by dragging
 - While a part is dragged, every gun in view that would take it (it fits, and that slot is free) is lit green over the whole gun and its background, before the finger reaches one. A magazine slot holding the gun's own magazine counts as free.
 - Double-tapping a part moves it as any other item; it never fits it to a gun.
+- A part let go on a gun that can't take it says why on the gun's tile (`whyNoFit`): the gun has no slot of that kind, the part isn't made for that gun, or a fitted stock kit holds the slot. A gun without a slot is otherwise silent, and the player can't tell a missing slot from a bug.
 
 ## Decisions
 - **Start from the gun** *(user's call)*: what fits is found on the gun's attachment tiles, so this panel only summarizes.

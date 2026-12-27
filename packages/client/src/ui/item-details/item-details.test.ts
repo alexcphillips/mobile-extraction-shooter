@@ -1,4 +1,4 @@
-import { createItem, type AttachmentDef } from '@mes/shared';
+import { createItem, whyNoFit, type AttachmentDef } from '@mes/shared';
 import { describe, expect, it } from 'vitest';
 import { loadItems, loadQuests } from '../../content';
 import { buttonShows, gridButtons } from './buttons';
@@ -128,6 +128,13 @@ describe('attachment panel (ID-11)', () => {
     for (const d of items.values())
       if (d.type === 'attachment')
         expect((fitsText(items, d).match(/,/g) ?? []).length, d.id).toBeLessThanOrEqual(3);
+  });
+
+  it('says a gun without an optic slot has none, and never lists it under Fits', () => {
+    const holo = part('holographic-sight');
+    expect(whyNoFit(items, { item: 'uzi' }, holo)).toBe('The Uzi has no optic slot');
+    expect(whyNoFit(items, { item: 'uzi-pro' }, holo)).toBeNull();
+    expect(fitsText(items, holo)).toMatch(/^Any gun with an optic slot/);
   });
 
   it('lists good changes first, each with 1 to 5 bars', () => {

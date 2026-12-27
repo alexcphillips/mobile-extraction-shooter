@@ -94,8 +94,11 @@ export interface DragHost {
   /** Whether the item may drop on a zone there (x, y: the top-left cell for a grid). */
   canDrop: (src: DragSource, zone: DropZone, x: number, y: number, rotated: boolean) => boolean;
   drop: (src: DragSource, to: Target | PartSlot | Into | RepairOn | LoadOn | MountOn) => void;
-  /** Let go over a zone that won't take it: to say why, if there's a reason worth it. */
-  refused?: (src: DragSource, zone: DropZone) => void;
+  /**
+   * Let go over a zone that won't take it: to say why, if there's a reason worth it. `gun`
+   * is the gun's tile it was let go on, if any.
+   */
+  refused?: (src: DragSource, zone: DropZone, gun?: HTMLElement) => void;
   tap: (src: DragSource) => void;
   /** Clicked with the quick drop key held: straight to the ground. */
   quickDrop: (src: DragSource) => void;
@@ -183,7 +186,15 @@ export class DragController {
   private ghost: HTMLElement | null = null;
   /** The empty slots marked as fitting the dragged item. */
   private readonly fits: HTMLElement[] = [];
-  private hover: { zone: DropZone; el: HTMLElement; x: number; y: number; ok: boolean } | null =
+  private hover: {
+    zone: DropZone;
+    el: HTMLElement;
+    x: number;
+    y: number;
+    ok: boolean;
+    /** The gun's tile under the finger, whether or not the gun takes the item. */
+    gun?: HTMLElement | undefined;
+  } | null =
     null;
   private readonly highlight = document.createElement('div');
   /** The area the drag was last over that scrolls, and the frame that scrolls it. */
@@ -310,7 +321,7 @@ export class DragController {
                       : { gun: z.gun, slot: z.slot },
       );
     } else if (hover) {
-      this.host.refused?.(src, hover.zone);
+      this.host.refused?.(src, hover.zone, hover.gun);
     }
   };
 
@@ -439,7 +450,7 @@ export class DragController {
       y = ly + ay!;
     }
     const ok = this.host.canDrop(src, zone, x, y, this.rotated);
-    this.hover = { zone, el, x, y, ok };
+    this.hover = { zone, el, x, y, ok, gun: gunEl && gunEl !== src.el ? gunEl : undefined };
     if (zone.kind === 'grid') {
       const [w, h] = this.size();
       const hl = this.highlight;

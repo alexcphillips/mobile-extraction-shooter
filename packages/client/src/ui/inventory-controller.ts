@@ -48,6 +48,7 @@ import {
   MED_VAULT_GRID,
   type Target,
   fitsOn,
+  whyNoFit,
   slotFor,
   slotsOfKind,
 } from '@mes/shared';
@@ -950,8 +951,22 @@ export class InventoryController implements DragHost {
     );
   }
 
-  /** Body armor over an armored rig, or the other way: says why on the tile (2026-11-11). */
-  refused(src: DragSource, zone: DropZone): void {
+  /**
+   * Says why on the tile: a part let go on a gun that can't take it (no such slot, not made
+   * for it), or body armor over an armored rig and the like (2026-11-11).
+   */
+  refused(src: DragSource, zone: DropZone, gunEl?: HTMLElement): void {
+    if (gunEl) {
+      const gun = this.find(JSON.parse(gunEl.dataset.gun!) as ItemRef);
+      const part = isPart(src.ref)
+        ? itemDef(this.ctx.items, src.ref.part)
+        : this.find(src.ref)?.def;
+      if (gun?.def.type === 'weapon' && part?.type === 'attachment') {
+        const why = whyNoFit(this.ctx.items, gun.item, part);
+        if (why) flashHint(gunEl, why);
+        return;
+      }
+    }
     if (zone.kind !== 'slot' || isPart(src.ref)) return;
     const found = this.find(src.ref);
     const ch = ownerCharacter(this.ctx.sim, this.ctx.player, zone.owner, this.sight);
