@@ -164,6 +164,8 @@ export default terrainPlan({
   canteen: true,
   // its concrete along the fronts (scripts/harbor-row-grounds.mjs); its yards' gravel is in groundPatches
   rowGrounds: true,
+  // the transit shed and its timber ground, east of the basin (scripts/harbor-transit.mjs)
+  transitShed: true,
   // its two levels: the yard, and the terrace cut into the bank below, its west side the bank the steps climb
   pads: [
     { rect: [20, 284, 53, 308], level: 3.86 }, { rect: [48, 308, 53, 310], level: 3.86, bank: 0.5 }, { rect: [52, 282, 54, 310], level: 3.86, bank: 0.5 },
@@ -211,6 +213,8 @@ export default terrainPlan({
   // and grass round the Dorms, the woods' floor east of the Dorms' lot and past the tower (WOODS and NORTH_WOODS on their grounds' plan)
   // and gravel along the branch, the platform and the cut to the west portal
   groundPatches: [
+    // the timber ground, and the shed's apron on the basin side
+    { kind: 'gravel', pts: [[470, 308], [504, 308], [504, 382], [468, 382], [468, 354], [470, 350]] }, { kind: 'gravel', pts: [[442, 308], [452, 308], [452, 328], [448, 328], [448, 354], [442, 354]] },
     // the harbor row's yards behind: the canteen's deliveries, the launch, the pilots' door, the buoys, the crates
     { kind: 'gravel', pts: [[310, 280], [324, 280], [324, 292], [310, 292]] }, { kind: 'gravel', pts: [[302, 294], [316, 294], [316, 302], [302, 302]] }, { kind: 'gravel', pts: [[318, 302], [326, 302], [326, 308], [318, 308]] }, { kind: 'gravel', pts: [[306, 308], [318, 308], [318, 330], [306, 330]] }, { kind: 'gravel', pts: [[314, 336], [322, 336], [322, 352], [314, 352]] },
     { kind: 'gravel', pts: [[347, 411], [360, 411], [360, 446], [347, 446]] }, { kind: 'gravel', pts: [[420, 411], [433, 411], [433, 446], [420, 446]] }, { kind: 'gravel', pts: [[20, 284], [53, 284], [53, 309], [20, 309]] }, { kind: 'gravel', pts: [[25, 310], [44, 310], [44, 319], [22, 319], [22, 314]] }, { kind: 'gravel', pts: [[356, 145], [392, 145], [392, 155], [376, 158], [370, 168], [372, 192], [386, 203], [386, 238], [356, 240], [356, 178], [364, 158], [356, 155]] }, { kind: 'litter', pts: [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]] }, { kind: 'litter', pts: [[104.5, 368], [127, 366.5], [127, 384], [121, 387.5], [106, 387.5], [104.5, 383]] }, { kind: 'grass', pts: [[62, 370], [150, 370], [150, 436], [62, 436]] }, { kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],

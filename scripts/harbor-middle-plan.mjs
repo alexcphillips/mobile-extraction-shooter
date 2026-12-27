@@ -53,9 +53,9 @@ export const BUILDINGS = [
     D(452, 313.4, 4.4, 'z', 'outside'), D(470, 323.2, 4.4, 'z', 'outside'), D(448, 334.2, 4.4, 'z', 'outside'), D(468, 342.6, 4.4, 'z', 'outside'), D(464.4, 328, 4, 'x', 'open'), D(451.6, 348, 1.4, 'x'), D(448, 350.6, 1.4, 'z', 'outside')],
     rooms: [
       room('Timber hall', [452, 308, 470, 328], [
-        ...[454.8, 459.7, 464.6].map((x) => T('timber', x, 308.3, x + 4.8, 310.7, true)), ...[[455.6, 314], [460.4, 314], [465.1, 314], [452.2, 319.8], [457.1, 319.8], [463.6, 319.8], [452.2, 325.4]].map(([x, z]) => T('timber', x, z, x + 4.7, z + 2.4, true))]),
+        ...[454.8, 459.7, 464.6].map((x) => T('timber', x, 308.2, x + 4.8, 310.76, true)), ...[[455.1, 314], [460, 314], [464.9, 314], [452.2, 319.8], [457.1, 319.8], [463.6, 319.8], [452.2, 325.3]].map(([x, z]) => T('timber', x, z, x + 4.8, z + 2.56, true))]),
       room('Paper hall', [448, 328, 468, 348], [
-        ...[[451.8, 331.4], [455.8, 331.4], [448.2, 337.2], [454, 337.2], [458, 337.2], [462, 337.2], [451.6, 342.8], [455.6, 342.8], [461.2, 342.8]].map(([x, z]) => T('paper reels', x, z, x + 3.9, z + 2.6, true))]),
+        ...[[451.8, 331.4], [455.8, 331.4], [448.5, 337.2], [454, 337.2], [458, 337.2], [462, 337.2], [451.6, 342.8], [455.6, 342.8], [461.2, 342.8]].map(([x, z]) => T('paper reels', x, z, x + 3.9, z + 2.6, true))]),
       room('Tally office', [448, 348, 455, 353], [T('desk', 451.4, 350.4, 453.4, 351.2), T('shelf', 451, 352.2, 454, 352.8, true)]),
     ] },
   { id: 'mooring-store', name: 'Mooring gang\'s store', h: 3.6, note: 'work gear', doors: [D(456, 407, 1.4, 'z', 'outside'), D(470, 410.4, 1.6, 'z', 'outside'), D(462, 406.2, 1.4, 'z')],
@@ -69,15 +69,15 @@ export const BUILDINGS = [
  * the canteen's delivery van, the pilots' cutter on her cradle, square across the lane's line so it goes round her bow, the divers' buoys stood close for paint, row and row about so nothing shows between them, with the
  * way to their door between, the chandler's crated stock behind and his anchors out front.
  * The timber ground: blocks of three stacks in courses, each course set off half a block from the last, so there is a
- * way through everywhere and a view down nowhere. Two timber trailers wait on the verge by the berth's road. */
+ * way through everywhere and a view down nowhere (no two courses' packs line up, or a slit shows between them). Two timber trailers wait on the verge by the berth's road. */
 export const PIECES = [
   T('van', 311.6, 280.8, 314.3, 288, true),
   T('cutter', 302.6, 296, 312.6, 299.4, true),
   ...[[309.4, 308.4], [311.6, 309.5], [321, 311.6], [323.2, 310.5], [325.4, 311.6]].flatMap(([z, x0]) => [x0, x0 + 2.2].map((x) => T('buoy', x, z, x + 2.1, z + 2.1, true))),
   T('crated stock', 316.4, 342.4, 319, 349.4, true),
   ...[332.2, 336].map((x) => T('anchor', x, 337, x + 3.5, 340.5)),
-  ...[[313, 472.6], [323, 479.6], [333, 470.6], [343, 479.6], [353, 472.6], [363, 479.6], [373, 472.6]].flatMap(([z, x0]) => [x0, x0 + 12.6].flatMap((x) => [0, 1, 2].map((k) => T('timber', x + k * 2.5, z, x + k * 2.5 + 2.4, z + 4.8, true)))),
-  T('trailer', 514.4, 271.5, 517, 283.5, true), T('trailer', 509.4, 277, 512, 289, true),
+  ...[[313, 472.6], [323, 479.6], [333, 470.3], [343, 480.2], [353, 472.1], [363, 479], [373, 473.2]].flatMap(([z, x0]) => [x0, x0 + 12.6].flatMap((x) => [0, 1, 2].map((k) => T('timber', x + k * 2.5, z, x + k * 2.5 + 2.4, z + 4.8, true)))),
+  T('trailer', 514.2, 271.8, 517.1, 284.9, true), T('trailer', 509.2, 276.8, 512.1, 289.9, true),
 ];
 /** The back lane, for walking and for the cart: from the cross road to the west quay, round each yard. */
 export const LANE = PLAN.trails.find((t) => t.id === 'back-lane').pts;

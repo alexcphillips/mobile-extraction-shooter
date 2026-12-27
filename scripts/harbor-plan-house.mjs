@@ -22,14 +22,15 @@ const ided = (id, nodes) => nodes.map((n, k) => ({ id: `${id}-${k + 1}`, ...n })
  * @param {Record<string, number>} [o.heights] a room's own wall height by its name, else the plan's
  * @param {any[]} [o.high] openings the plan doesn't draw, over head height: { axis, c, at, w, y, h } with y over the floor
  * @param {number} [o.cart] a door this wide or wider is a cart door: open, for a shutter
+ * @param {number} [o.cartH] how high a cart door is
  */
-export function planHouse({ plan, id, ground, floor, colors: C, heights = {}, high = [], cart = 3 }) {
+export function planHouse({ plan, id, ground, floor, colors: C, heights = {}, high = [], cart = 3, cartH = 3.4 }) {
   const topOf = (r) => r2(floor + (heights[r.name] ?? plan.h));
   const rooms = plan.rooms.map((r) => ({ r: r.rect, yb: floor, yt: topOf(r) }));
   const openings = [], doors = [], steps = [];
   for (const d of plan.doors) {
     const x = d.axis === 'x', line = x ? d.z : d.x, at = x ? d.x : d.z, wide = d.w >= cart;
-    openings.push({ axis: d.axis, c: line, at, w: d.w, y: floor, h: wide ? 3.4 : d.style === 'open' ? 2.4 : 2.2 });
+    openings.push({ axis: d.axis, c: line, at, w: d.w, y: floor, h: wide ? cartH : d.style === 'open' ? 2.4 : 2.2 });
     if (d.style !== 'open' && !wide) doors.push({ type: 'door', pos: [d.x, floor, d.z], ...(!x && { yaw: 90 }), size: [r2(d.w - 0.04), 2.18], color: C.door });
     if (d.style !== 'outside') continue;
     // a step on whichever side has no room
@@ -58,9 +59,12 @@ export function planHouse({ plan, id, ground, floor, colors: C, heights = {}, hi
   };
 }
 
-/** Its furniture as prefabs: `kit` names the prefab of each thing in the plan ([prefab, n] for n of them along it), `walls` those that hang on a wall. */
+/** A rect split into `m` lanes along its long side. */
+const lanes = ([a, b, c, d], m) => Array.from({ length: m }, (_, i) => (c - a >= d - b ? [a, b + ((d - b) * i) / m, c, b + ((d - b) * (i + 1)) / m] : [a + ((c - a) * i) / m, b, a + ((c - a) * (i + 1)) / m, d]));
+
+/** Its furniture as prefabs: `kit` names the prefab of each thing in the plan ([prefab, n] for n of them along it, [prefab, n, m] for m rows of n), `walls` those that hang on a wall. */
 export const planFurniture = ({ plan, id, floor, kit, walls = {}, yaws = {} }) => plan.rooms.flatMap((r, i) => {
-  const laid = r.things.flatMap((t) => (walls[t.name] ? { ...onWall(walls[t.name], t.rect, r.rect), wall: true } : Array.isArray(kit[t.name]) ? row(kit[t.name][0], t.rect, r.rect, kit[t.name][1]) : piece(kit[t.name], t.rect, r.rect, yaws[t.name] == null ? {} : { yaw: yaws[t.name] })));
+  const laid = r.things.flatMap((t) => (walls[t.name] ? { ...onWall(walls[t.name], t.rect, r.rect), wall: true } : Array.isArray(kit[t.name]) ? lanes(t.rect, kit[t.name][2] ?? 1).flatMap((q) => row(kit[t.name][0], q, r.rect, kit[t.name][1])) : piece(kit[t.name], t.rect, r.rect, yaws[t.name] == null ? {} : { yaw: yaws[t.name] })));
   settle(laid, r.rect);
   return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `${id}-room-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, floor));
 });

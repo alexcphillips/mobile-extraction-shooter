@@ -49,6 +49,13 @@ function whole(id) {
     }
   };
   walk(p.nodes);
+  // made only of other prefabs (a stack of packs): their outlines, where they stand in it
+  if (!Number.isFinite(b[0]))
+    for (const n of p.nodes.filter((q) => q.prefab)) {
+      const [x0, z0, x1, z1] = whole(n.prefab), [x, , z] = n.pos ?? [0, 0, 0];
+      const side = Math.abs((((n.yaw ?? 0) % 180) + 180) % 180 - 90) < 45;
+      grow(...(side ? [x + z0, z - x1, x + z1, z - x0] : [x + x0, z + z0, x + x1, z + z1]));
+    }
   FOOT.set(id, b);
   return b;
 }
