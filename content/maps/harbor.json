@@ -242235,6 +242235,1712 @@
     },
     {
       "type": "group",
+      "name": "Dockers canteen",
+      "gen": "dockers-canteen",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "id": "canteen-floor-1",
+          "type": "box",
+          "pos": [332, 2, 284.75],
+          "size": [18.2, 0.118, 9.7],
+          "color": "#8b8376"
+        },
+        {
+          "id": "canteen-floor-2",
+          "type": "box",
+          "pos": [327.25, 2, 291.1],
+          "size": [8.7, 0.118, 3],
+          "color": "#8b8376"
+        },
+        {
+          "type": "wall",
+          "pos": [336.25, 2.12, 280],
+          "size": [9.7, 4.6, 0.2],
+          "color": "#c2bda8",
+          "openings": [
+            { "along": -1.85, "width": 1.8, "bottom": 2.7, "top": 3.9, "glass": "#c4d1cc" },
+            { "along": 1.95, "width": 1.8, "bottom": 2.7, "top": 3.9, "glass": "#c4d1cc" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [336.35, 2.12, 289.5],
+          "size": [9.5, 4.6, 0.2],
+          "color": "#c2bda8",
+          "openings": [
+            { "along": -1.95, "width": 1.8, "bottom": 2.7, "top": 3.9, "glass": "#c4d1cc" },
+            { "along": 1.85, "width": 1.8, "bottom": 2.7, "top": 3.9, "glass": "#c4d1cc" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [327.25, 2.12, 280],
+          "size": [8.7, 3.6, 0.2],
+          "color": "#c2bda8",
+          "openings": [
+            { "along": 0.05, "width": 2.4, "bottom": 2.45, "top": 3.15, "glass": "#c4d1cc" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [327.25, 2.12, 286.6],
+          "size": [8.3, 3.6, 0.2],
+          "color": "#c0bba6",
+          "openings": [{ "along": 2.15, "width": 1.4, "bottom": 0, "top": 2.2 }]
+        },
+        {
+          "type": "wall",
+          "pos": [327.25, 2.12, 292.5],
+          "size": [8.7, 3.6, 0.2],
+          "color": "#c2bda8",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [331.5, 2.12, 284.8],
+          "yaw": 90,
+          "size": [9.4, 4.6, 0.2],
+          "color": "#c0bba6",
+          "openings": [{ "along": 0.4, "width": 1.6, "bottom": 0, "top": 2.4 }]
+        },
+        {
+          "type": "wall",
+          "pos": [341, 2.12, 284.75],
+          "yaw": 90,
+          "size": [9.3, 4.6, 0.2],
+          "color": "#c2bda8",
+          "openings": [
+            { "along": -2.85, "width": 1.6, "bottom": 0, "top": 2.2 },
+            { "along": 1.35, "width": 4, "bottom": 1, "top": 2.1, "glass": "#c4d1cc" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [323, 2.12, 286.25],
+          "yaw": 90,
+          "size": [12.3, 3.6, 0.2],
+          "color": "#c2bda8",
+          "openings": [{ "along": -3.35, "width": 1.4, "bottom": 0, "top": 2.2 }]
+        },
+        {
+          "type": "wall",
+          "pos": [331.5, 2.12, 290.95],
+          "yaw": 90,
+          "size": [2.9, 3.6, 0.2],
+          "color": "#c2bda8",
+          "openings": []
+        },
+        {
+          "id": "canteen-door-1",
+          "type": "door",
+          "pos": [341, 2.12, 287.6],
+          "yaw": 90,
+          "size": [1.56, 2.18],
+          "color": "#3f5b4c"
+        },
+        {
+          "id": "canteen-door-2",
+          "type": "door",
+          "pos": [323, 2.12, 289.6],
+          "yaw": 90,
+          "size": [1.36, 2.18],
+          "color": "#3f5b4c"
+        },
+        {
+          "id": "canteen-door-3",
+          "type": "door",
+          "pos": [329.4, 2.12, 286.6],
+          "size": [1.36, 2.18],
+          "color": "#3f5b4c"
+        },
+        {
+          "id": "canteen-step-1",
+          "type": "box",
+          "pos": [341.4, 2, 287.6],
+          "size": [0.6, 0.09, 2],
+          "color": "#a5a196"
+        },
+        {
+          "id": "canteen-step-2",
+          "type": "box",
+          "pos": [322.6, 2, 289.6],
+          "size": [0.6, 0.09, 1.8],
+          "color": "#a5a196"
+        },
+        {
+          "id": "canteen-ceiling-1",
+          "type": "box",
+          "pos": [336.25, 6.72, 284.75],
+          "size": [9.7, 0.12, 9.7],
+          "color": "#9b9684"
+        },
+        {
+          "id": "canteen-ceiling-2",
+          "type": "box",
+          "pos": [327.15, 5.72, 284.75],
+          "size": [8.5, 0.12, 9.7],
+          "color": "#9b9684"
+        },
+        {
+          "id": "canteen-ceiling-3",
+          "type": "box",
+          "pos": [327.25, 5.72, 291.1],
+          "size": [8.7, 0.12, 3],
+          "color": "#9b9684"
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-serving-counter",
+          "pos": [333.66, 2.12, 281.23],
+          "id": "canteen-room-1-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-serving-counter",
+          "pos": [333.66, 2.12, 283.3],
+          "id": "canteen-room-1-in-2",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-serving-counter",
+          "pos": [333.66, 2.12, 285.37],
+          "id": "canteen-room-1-in-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "menu-board",
+          "pos": [331.61, 2.12, 281.75],
+          "id": "canteen-room-1-in-4",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-mess-table",
+          "pos": [336.3, 2.12, 282.3],
+          "id": "canteen-room-1-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-mess-table",
+          "pos": [339.2, 2.12, 282.3],
+          "id": "canteen-room-1-in-6",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-mess-table",
+          "pos": [336.3, 2.12, 286.5],
+          "id": "canteen-room-1-in-7",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-galley-range",
+          "pos": [326.15, 2.12, 280.59],
+          "id": "canteen-room-2-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "ship-galley-range",
+          "pos": [328.45, 2.12, 280.59],
+          "id": "canteen-room-2-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-prep-table",
+          "pos": [327.3, 2.12, 283.4],
+          "id": "canteen-room-2-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "steel-sink",
+          "pos": [323.45, 2.12, 283.4],
+          "id": "canteen-room-2-in-4",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-shelving-loaded",
+          "pos": [326.22, 2.12, 292.08],
+          "id": "canteen-room-3-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-shelving-loaded",
+          "pos": [328.25, 2.12, 292.08],
+          "id": "canteen-room-3-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-shelving-loaded",
+          "pos": [330.28, 2.12, 292.08],
+          "id": "canteen-room-3-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-shelving-loaded",
+          "pos": [326.65, 2.12, 289.12],
+          "id": "canteen-room-3-in-4"
+        },
+        {
+          "id": "canteen-ext-render-1",
+          "type": "box",
+          "pos": [336.15, 2.9, 279.89],
+          "size": [9.5, 1.918, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-2",
+          "type": "box",
+          "pos": [332.449, 4.82, 279.89],
+          "size": [2.098, 1.2, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-3",
+          "type": "box",
+          "pos": [336.299, 4.82, 279.89],
+          "size": [1.998, 1.2, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-4",
+          "type": "box",
+          "pos": [340, 4.82, 279.89],
+          "size": [1.8, 1.2, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-5",
+          "type": "box",
+          "pos": [336.15, 6.02, 279.89],
+          "size": [9.496, 0.698, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-6",
+          "type": "box",
+          "pos": [336.15, 2.12, 279.875],
+          "size": [9.5, 0.78, 0.05],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-band-7",
+          "type": "box",
+          "pos": [336.15, 6.5, 279.86],
+          "size": [9.5, 0.22, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-8",
+          "type": "box",
+          "pos": [333.44, 4.82, 279.86],
+          "size": [0.12, 1.2, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-9",
+          "type": "box",
+          "pos": [335.36, 4.82, 279.86],
+          "size": [0.12, 1.2, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-10",
+          "type": "box",
+          "pos": [334.4, 6.022, 279.86],
+          "size": [2.04, 0.118, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-sill-11",
+          "type": "box",
+          "pos": [334.4, 4.72, 279.84],
+          "size": [2.04, 0.1, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-12",
+          "type": "box",
+          "pos": [337.24, 4.82, 279.86],
+          "size": [0.12, 1.2, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-13",
+          "type": "box",
+          "pos": [339.16, 4.82, 279.86],
+          "size": [0.12, 1.2, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-14",
+          "type": "box",
+          "pos": [338.2, 6.022, 279.86],
+          "size": [2.04, 0.118, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-sill-15",
+          "type": "box",
+          "pos": [338.2, 4.72, 279.84],
+          "size": [2.04, 0.1, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-bar-16",
+          "type": "box",
+          "pos": [334.4, 5.4, 279.89],
+          "size": [1.8, 0.05, 0.02],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-bar-17",
+          "type": "box",
+          "pos": [338.2, 5.4, 279.89],
+          "size": [1.8, 0.05, 0.02],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-18",
+          "type": "box",
+          "pos": [336.35, 2.9, 289.61],
+          "size": [9.5, 1.918, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-19",
+          "type": "box",
+          "pos": [332.549, 4.82, 289.61],
+          "size": [1.898, 1.2, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-20",
+          "type": "box",
+          "pos": [336.299, 4.82, 289.61],
+          "size": [1.998, 1.2, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-21",
+          "type": "box",
+          "pos": [340.1, 4.82, 289.61],
+          "size": [2, 1.2, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-22",
+          "type": "box",
+          "pos": [336.35, 6.02, 289.61],
+          "size": [9.496, 0.698, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-23",
+          "type": "box",
+          "pos": [336.35, 2.12, 289.625],
+          "size": [9.5, 0.78, 0.05],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-band-24",
+          "type": "box",
+          "pos": [336.35, 6.5, 289.64],
+          "size": [9.5, 0.22, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-25",
+          "type": "box",
+          "pos": [333.44, 4.82, 289.64],
+          "size": [0.12, 1.2, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-26",
+          "type": "box",
+          "pos": [335.36, 4.82, 289.64],
+          "size": [0.12, 1.2, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-27",
+          "type": "box",
+          "pos": [334.4, 6.022, 289.64],
+          "size": [2.04, 0.118, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-sill-28",
+          "type": "box",
+          "pos": [334.4, 4.72, 289.66],
+          "size": [2.04, 0.1, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-29",
+          "type": "box",
+          "pos": [337.24, 4.82, 289.64],
+          "size": [0.12, 1.2, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-30",
+          "type": "box",
+          "pos": [339.16, 4.82, 289.64],
+          "size": [0.12, 1.2, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-31",
+          "type": "box",
+          "pos": [338.2, 6.022, 289.64],
+          "size": [2.04, 0.118, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-sill-32",
+          "type": "box",
+          "pos": [338.2, 4.72, 289.66],
+          "size": [2.04, 0.1, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-bar-33",
+          "type": "box",
+          "pos": [334.4, 5.4, 289.61],
+          "size": [1.8, 0.05, 0.02],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-bar-34",
+          "type": "box",
+          "pos": [338.2, 5.4, 289.61],
+          "size": [1.8, 0.05, 0.02],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-35",
+          "type": "box",
+          "pos": [327.15, 2.9, 279.89],
+          "size": [8.5, 1.668, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-36",
+          "type": "box",
+          "pos": [324.499, 4.57, 279.89],
+          "size": [3.198, 0.7, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-37",
+          "type": "box",
+          "pos": [329.95, 4.57, 279.89],
+          "size": [2.9, 0.7, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-38",
+          "type": "box",
+          "pos": [327.151, 5.272, 279.89],
+          "size": [8.498, 0.446, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-39",
+          "type": "box",
+          "pos": [327.15, 2.12, 279.875],
+          "size": [8.5, 0.78, 0.05],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-band-40",
+          "type": "box",
+          "pos": [327.15, 5.5, 279.86],
+          "size": [8.5, 0.22, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-41",
+          "type": "box",
+          "pos": [326.04, 4.57, 279.86],
+          "size": [0.12, 0.7, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-42",
+          "type": "box",
+          "pos": [328.56, 4.57, 279.86],
+          "size": [0.12, 0.7, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-43",
+          "type": "box",
+          "pos": [327.3, 5.27, 279.86],
+          "size": [2.64, 0.12, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-sill-44",
+          "type": "box",
+          "pos": [327.3, 4.47, 279.84],
+          "size": [2.64, 0.1, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-bar-45",
+          "type": "box",
+          "pos": [327.3, 4.89, 279.89],
+          "size": [2.4, 0.05, 0.02],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-46",
+          "type": "box",
+          "pos": [327.15, 2.9, 292.61],
+          "size": [8.5, 2.818, 0.02],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-47",
+          "type": "box",
+          "pos": [327.15, 2.12, 292.625],
+          "size": [8.5, 0.78, 0.05],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-band-48",
+          "type": "box",
+          "pos": [327.15, 5.5, 292.64],
+          "size": [8.496, 0.22, 0.08],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-49",
+          "type": "box",
+          "pos": [341.11, 2.9, 283.449],
+          "size": [0.02, 0.218, 6.698],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-50",
+          "type": "box",
+          "pos": [341.11, 2.9, 289],
+          "size": [0.02, 0.22, 1.2],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-51",
+          "type": "box",
+          "pos": [341.11, 3.12, 280.749],
+          "size": [0.02, 1.1, 1.298],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-52",
+          "type": "box",
+          "pos": [341.11, 3.12, 286.099],
+          "size": [0.02, 1.1, 1.398],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-53",
+          "type": "box",
+          "pos": [341.11, 3.12, 289],
+          "size": [0.02, 1.1, 1.2],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-54",
+          "type": "box",
+          "pos": [341.11, 4.222, 283.45],
+          "size": [0.02, 0.098, 6.7],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-55",
+          "type": "box",
+          "pos": [341.11, 4.22, 289],
+          "size": [0.02, 0.1, 1.2],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-56",
+          "type": "box",
+          "pos": [341.11, 4.32, 284.85],
+          "size": [0.02, 2.398, 9.5],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-57",
+          "type": "box",
+          "pos": [341.125, 2.12, 283.449],
+          "size": [0.05, 0.78, 6.698],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-58",
+          "type": "box",
+          "pos": [341.125, 2.12, 289],
+          "size": [0.05, 0.78, 1.2],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-band-59",
+          "type": "box",
+          "pos": [341.14, 6.5, 284.849],
+          "size": [0.08, 0.22, 9.498],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-60",
+          "type": "box",
+          "pos": [341.14, 2.12, 286.74],
+          "size": [0.08, 2.2, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-61",
+          "type": "box",
+          "pos": [341.14, 2.12, 288.46],
+          "size": [0.08, 2.2, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-62",
+          "type": "box",
+          "pos": [341.14, 4.322, 287.6],
+          "size": [0.08, 0.118, 1.84],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-63",
+          "type": "box",
+          "pos": [341.14, 3.12, 281.34],
+          "size": [0.08, 1.1, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-64",
+          "type": "box",
+          "pos": [341.14, 3.12, 285.46],
+          "size": [0.08, 1.1, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-65",
+          "type": "box",
+          "pos": [341.14, 4.22, 283.4],
+          "size": [0.08, 0.12, 4.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-sill-66",
+          "type": "box",
+          "pos": [341.16, 3.02, 283.4],
+          "size": [0.12, 0.1, 4.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-bar-67",
+          "type": "box",
+          "pos": [341.11, 3.65, 283.4],
+          "size": [0.02, 0.05, 4],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-68",
+          "type": "box",
+          "pos": [322.89, 2.9, 284.499],
+          "size": [0.02, 1.42, 8.798],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-69",
+          "type": "box",
+          "pos": [322.89, 2.9, 291.451],
+          "size": [0.02, 1.42, 2.298],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-70",
+          "type": "box",
+          "pos": [322.89, 4.32, 286.35],
+          "size": [0.02, 1.398, 12.5],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-71",
+          "type": "box",
+          "pos": [322.875, 2.12, 284.499],
+          "size": [0.05, 0.78, 8.798],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-72",
+          "type": "box",
+          "pos": [322.875, 2.12, 291.451],
+          "size": [0.05, 0.78, 2.298],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-band-73",
+          "type": "box",
+          "pos": [322.86, 5.5, 286.35],
+          "size": [0.08, 0.22, 12.496],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-74",
+          "type": "box",
+          "pos": [322.86, 2.12, 288.84],
+          "size": [0.08, 2.2, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-75",
+          "type": "box",
+          "pos": [322.86, 2.12, 290.36],
+          "size": [0.08, 2.2, 0.12],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-trim-76",
+          "type": "box",
+          "pos": [322.86, 4.322, 289.6],
+          "size": [0.08, 0.118, 1.64],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-render-77",
+          "type": "box",
+          "pos": [331.61, 2.9, 291],
+          "size": [0.02, 2.818, 3],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-tile-78",
+          "type": "box",
+          "pos": [331.625, 2.12, 291],
+          "size": [0.05, 0.78, 3],
+          "color": "#54393a",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-band-79",
+          "type": "box",
+          "pos": [331.64, 5.5, 290.999],
+          "size": [0.08, 0.22, 2.998],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-hall-corner-80",
+          "type": "box",
+          "pos": [341.02, 2.9, 279.98],
+          "size": [0.22, 3.6, 0.22],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-hall-corner-81",
+          "type": "box",
+          "pos": [341.02, 2.9, 289.52],
+          "size": [0.22, 3.6, 0.22],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-wing-corner-82",
+          "type": "box",
+          "pos": [322.98, 2.9, 279.98],
+          "size": [0.22, 2.6, 0.22],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-wing-corner-83",
+          "type": "box",
+          "pos": [322.98, 2.9, 292.52],
+          "size": [0.22, 2.6, 0.22],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-board-84",
+          "type": "box",
+          "pos": [341.15, 4.87, 284.75],
+          "size": [0.1, 1.4, 7.36],
+          "color": "#3f5b4c",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-85",
+          "type": "box",
+          "pos": [341.21, 5.93, 287.75],
+          "size": [0.02, 0.24, 0.48],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-86",
+          "type": "box",
+          "pos": [341.21, 5.21, 288.11],
+          "size": [0.02, 0.72, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-87",
+          "type": "box",
+          "pos": [341.21, 4.97, 287.75],
+          "size": [0.02, 0.24, 0.48],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-88",
+          "type": "box",
+          "pos": [341.21, 5.93, 286.91],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-89",
+          "type": "box",
+          "pos": [341.21, 5.69, 287.15],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-90",
+          "type": "box",
+          "pos": [341.21, 5.69, 286.67],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-91",
+          "type": "box",
+          "pos": [341.21, 5.45, 286.91],
+          "size": [0.02, 0.24, 0.72],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-92",
+          "type": "box",
+          "pos": [341.21, 4.97, 287.15],
+          "size": [0.02, 0.48, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-93",
+          "type": "box",
+          "pos": [341.21, 4.97, 286.67],
+          "size": [0.02, 0.48, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-94",
+          "type": "box",
+          "pos": [341.21, 5.93, 286.19],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-95",
+          "type": "box",
+          "pos": [341.21, 5.69, 285.47],
+          "size": [0.02, 0.48, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-96",
+          "type": "box",
+          "pos": [341.21, 5.69, 286.07],
+          "size": [0.02, 0.24, 0.48],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-97",
+          "type": "box",
+          "pos": [341.21, 4.97, 286.19],
+          "size": [0.02, 0.72, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-98",
+          "type": "box",
+          "pos": [341.21, 5.45, 285.59],
+          "size": [0.02, 0.24, 0.48],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-99",
+          "type": "box",
+          "pos": [341.21, 4.97, 285.47],
+          "size": [0.02, 0.48, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-100",
+          "type": "box",
+          "pos": [341.21, 5.93, 284.75],
+          "size": [0.02, 0.24, 0.72],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-101",
+          "type": "box",
+          "pos": [341.21, 4.97, 284.75],
+          "size": [0.02, 0.96, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-102",
+          "type": "box",
+          "pos": [341.21, 5.93, 283.79],
+          "size": [0.02, 0.24, 0.72],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-103",
+          "type": "box",
+          "pos": [341.21, 5.69, 284.03],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-104",
+          "type": "box",
+          "pos": [341.21, 5.45, 283.91],
+          "size": [0.02, 0.24, 0.48],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-105",
+          "type": "box",
+          "pos": [341.21, 5.21, 284.03],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-106",
+          "type": "box",
+          "pos": [341.21, 4.97, 283.79],
+          "size": [0.02, 0.24, 0.72],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-107",
+          "type": "box",
+          "pos": [341.21, 5.93, 282.83],
+          "size": [0.02, 0.24, 0.72],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-108",
+          "type": "box",
+          "pos": [341.21, 5.69, 283.07],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-109",
+          "type": "box",
+          "pos": [341.21, 5.45, 282.95],
+          "size": [0.02, 0.24, 0.48],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-110",
+          "type": "box",
+          "pos": [341.21, 5.21, 283.07],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-111",
+          "type": "box",
+          "pos": [341.21, 4.97, 282.83],
+          "size": [0.02, 0.24, 0.72],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-112",
+          "type": "box",
+          "pos": [341.21, 5.93, 282.11],
+          "size": [0.02, 0.24, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-113",
+          "type": "box",
+          "pos": [341.21, 5.69, 281.39],
+          "size": [0.02, 0.48, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-114",
+          "type": "box",
+          "pos": [341.21, 5.69, 281.99],
+          "size": [0.02, 0.24, 0.48],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-115",
+          "type": "box",
+          "pos": [341.21, 4.97, 282.11],
+          "size": [0.02, 0.72, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-116",
+          "type": "box",
+          "pos": [341.21, 5.45, 281.51],
+          "size": [0.02, 0.24, 0.48],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-117",
+          "type": "box",
+          "pos": [341.21, 4.97, 281.39],
+          "size": [0.02, 0.48, 0.24],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-board-118",
+          "type": "box",
+          "pos": [322.85, 4.12, 285.4],
+          "size": [0.1, 1.1, 5.62],
+          "color": "#3f5b4c",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-119",
+          "type": "box",
+          "pos": [322.79, 4.94, 283.15],
+          "size": [0.02, 0.18, 0.36],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-120",
+          "type": "box",
+          "pos": [322.79, 4.4, 282.88],
+          "size": [0.02, 0.54, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-121",
+          "type": "box",
+          "pos": [322.79, 4.22, 283.15],
+          "size": [0.02, 0.18, 0.36],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-122",
+          "type": "box",
+          "pos": [322.79, 4.94, 283.78],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-123",
+          "type": "box",
+          "pos": [322.79, 4.76, 283.6],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-124",
+          "type": "box",
+          "pos": [322.79, 4.76, 283.96],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-125",
+          "type": "box",
+          "pos": [322.79, 4.58, 283.78],
+          "size": [0.02, 0.18, 0.54],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-126",
+          "type": "box",
+          "pos": [322.79, 4.22, 283.6],
+          "size": [0.02, 0.36, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-127",
+          "type": "box",
+          "pos": [322.79, 4.22, 283.96],
+          "size": [0.02, 0.36, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-128",
+          "type": "box",
+          "pos": [322.79, 4.94, 284.32],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-129",
+          "type": "box",
+          "pos": [322.79, 4.76, 284.86],
+          "size": [0.02, 0.36, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-130",
+          "type": "box",
+          "pos": [322.79, 4.76, 284.41],
+          "size": [0.02, 0.18, 0.36],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-131",
+          "type": "box",
+          "pos": [322.79, 4.22, 284.32],
+          "size": [0.02, 0.54, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-132",
+          "type": "box",
+          "pos": [322.79, 4.58, 284.77],
+          "size": [0.02, 0.18, 0.36],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-133",
+          "type": "box",
+          "pos": [322.79, 4.22, 284.86],
+          "size": [0.02, 0.36, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-134",
+          "type": "box",
+          "pos": [322.79, 4.94, 285.4],
+          "size": [0.02, 0.18, 0.54],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-135",
+          "type": "box",
+          "pos": [322.79, 4.22, 285.4],
+          "size": [0.02, 0.72, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-136",
+          "type": "box",
+          "pos": [322.79, 4.94, 286.12],
+          "size": [0.02, 0.18, 0.54],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-137",
+          "type": "box",
+          "pos": [322.79, 4.76, 285.94],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-138",
+          "type": "box",
+          "pos": [322.79, 4.58, 286.03],
+          "size": [0.02, 0.18, 0.36],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-139",
+          "type": "box",
+          "pos": [322.79, 4.4, 285.94],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-140",
+          "type": "box",
+          "pos": [322.79, 4.22, 286.12],
+          "size": [0.02, 0.18, 0.54],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-141",
+          "type": "box",
+          "pos": [322.79, 4.94, 286.84],
+          "size": [0.02, 0.18, 0.54],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-142",
+          "type": "box",
+          "pos": [322.79, 4.76, 286.66],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-143",
+          "type": "box",
+          "pos": [322.79, 4.58, 286.75],
+          "size": [0.02, 0.18, 0.36],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-144",
+          "type": "box",
+          "pos": [322.79, 4.4, 286.66],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-145",
+          "type": "box",
+          "pos": [322.79, 4.22, 286.84],
+          "size": [0.02, 0.18, 0.54],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-146",
+          "type": "box",
+          "pos": [322.79, 4.94, 287.38],
+          "size": [0.02, 0.18, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-147",
+          "type": "box",
+          "pos": [322.79, 4.76, 287.92],
+          "size": [0.02, 0.36, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-148",
+          "type": "box",
+          "pos": [322.79, 4.76, 287.47],
+          "size": [0.02, 0.18, 0.36],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-149",
+          "type": "box",
+          "pos": [322.79, 4.22, 287.38],
+          "size": [0.02, 0.54, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-150",
+          "type": "box",
+          "pos": [322.79, 4.58, 287.83],
+          "size": [0.02, 0.18, 0.36],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-ext-letter-151",
+          "type": "box",
+          "pos": [322.79, 4.22, 287.92],
+          "size": [0.02, 0.36, 0.18],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-roof-eave",
+          "type": "box",
+          "pos": [336.25, 6.84, 284.75],
+          "size": [10.3, 0.16, 10.3],
+          "color": "#66564d"
+        },
+        {
+          "id": "canteen-roof-hip",
+          "type": "hull",
+          "pos": [336.25, 7, 284.75],
+          "color": "#66564d",
+          "points": [
+            [-5.09, 0, -5.09],
+            [5.09, 0, -5.09],
+            [5.09, 0, 5.09],
+            [-5.09, 0, 5.09],
+            [0, 2.3, 0]
+          ]
+        },
+        {
+          "id": "canteen-vent",
+          "type": "box",
+          "pos": [336.25, 8.85, 284.75],
+          "size": [1.2, 1.15, 1.2],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-cap",
+          "type": "box",
+          "pos": [336.25, 10, 284.75],
+          "size": [1.6, 0.12, 1.6],
+          "color": "#66564d",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-1",
+          "type": "box",
+          "pos": [336.25, 9.35, 284.135],
+          "size": [1, 0.1, 0.03],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-2",
+          "type": "box",
+          "pos": [336.25, 9.35, 285.365],
+          "size": [1, 0.1, 0.03],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-3",
+          "type": "box",
+          "pos": [335.635, 9.35, 284.75],
+          "size": [0.03, 0.1, 1],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-4",
+          "type": "box",
+          "pos": [336.865, 9.35, 284.75],
+          "size": [0.03, 0.1, 1],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-5",
+          "type": "box",
+          "pos": [336.25, 9.55, 284.135],
+          "size": [1, 0.1, 0.03],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-6",
+          "type": "box",
+          "pos": [336.25, 9.55, 285.365],
+          "size": [1, 0.1, 0.03],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-7",
+          "type": "box",
+          "pos": [335.635, 9.55, 284.75],
+          "size": [0.03, 0.1, 1],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-8",
+          "type": "box",
+          "pos": [336.865, 9.55, 284.75],
+          "size": [0.03, 0.1, 1],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-9",
+          "type": "box",
+          "pos": [336.25, 9.75, 284.135],
+          "size": [1, 0.1, 0.03],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-10",
+          "type": "box",
+          "pos": [336.25, 9.75, 285.365],
+          "size": [1, 0.1, 0.03],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-11",
+          "type": "box",
+          "pos": [335.635, 9.75, 284.75],
+          "size": [0.03, 0.1, 1],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-vent-slat-12",
+          "type": "box",
+          "pos": [336.865, 9.75, 284.75],
+          "size": [0.03, 0.1, 1],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "id": "canteen-back",
+          "type": "box",
+          "pos": [331.37, 5.84, 284.75],
+          "size": [0.06, 0.66, 9.7],
+          "color": "#b39786",
+          "collide": false
+        },
+        {
+          "id": "canteen-back-band",
+          "type": "box",
+          "pos": [331.35, 6.5, 284.75],
+          "size": [0.1, 0.22, 9.7],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-parapet-1",
+          "type": "box",
+          "pos": [327.15, 5.84, 280.01],
+          "size": [8.5, 0.38, 0.22],
+          "color": "#b39786"
+        },
+        {
+          "id": "canteen-parapet-2",
+          "type": "box",
+          "pos": [323.01, 5.84, 286.36],
+          "size": [0.22, 0.38, 12.48],
+          "color": "#b39786"
+        },
+        {
+          "id": "canteen-parapet-3",
+          "type": "box",
+          "pos": [327.36, 5.84, 292.49],
+          "size": [8.48, 0.38, 0.22],
+          "color": "#b39786"
+        },
+        {
+          "id": "canteen-parapet-4",
+          "type": "box",
+          "pos": [331.49, 5.84, 290.99],
+          "size": [0.22, 0.38, 2.78],
+          "color": "#b39786"
+        },
+        {
+          "id": "canteen-coping-1",
+          "type": "box",
+          "pos": [327.07, 6.22, 280.01],
+          "size": [8.42, 0.08, 0.3],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-coping-2",
+          "type": "box",
+          "pos": [323.01, 6.22, 286.36],
+          "size": [0.3, 0.08, 12.56],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-coping-3",
+          "type": "box",
+          "pos": [327.36, 6.22, 292.49],
+          "size": [8.56, 0.08, 0.3],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-coping-4",
+          "type": "box",
+          "pos": [331.49, 6.22, 290.99],
+          "size": [0.3, 0.08, 2.86],
+          "color": "#d9d1bb",
+          "collide": false
+        },
+        {
+          "id": "canteen-fan",
+          "type": "box",
+          "pos": [327.2, 5.84, 281.8],
+          "size": [1.6, 0.9, 1.2],
+          "color": "#7d8488"
+        },
+        {
+          "id": "canteen-flue",
+          "type": "box",
+          "pos": [327.2, 6.74, 281.8],
+          "size": [0.4, 2.7, 0.4],
+          "color": "#7d8488",
+          "collide": false
+        },
+        {
+          "id": "canteen-flue-cap",
+          "type": "box",
+          "pos": [327.2, 9.44, 281.8],
+          "size": [0.6, 0.12, 0.6],
+          "color": "#2f3335",
+          "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van-orchard",
+          "pos": [312.95, 2, 284.2],
+          "id": "canteen-van",
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "type": "group",
       "name": "Map labels",
       "gen": "map-labels",
       "pos": [0, 0, 0],
@@ -242399,6 +244105,7 @@
       "divers-workshop": "51d7c222eca7",
       "ship-chandler": "70a621d460ed",
       "pilots-office": "b60d1e35cd9b",
+      "dockers-canteen": "4df675a4469c",
       "map-labels": "232ab0924ef0"
     }
   }

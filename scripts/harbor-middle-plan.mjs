@@ -26,9 +26,9 @@ export const BUILDINGS = [
   { id: 'canteen', name: 'Dockers\' canteen', h: 3.6, note: 'food', doors: [D(341, 287.6, 1.6, 'z', 'outside'), D(323, 289.6, 1.4, 'z', 'outside'), D(331.5, 284.4, 1.6, 'z', 'open'), D(329.4, 286.6, 1.4, 'x')],
     rooms: [
       room('Dining room', [331.5, 280, 341, 289.5], [
-        T('serving counter', 333.4, 280.8, 334.3, 286.6), ...[[335.6, 281], [338.4, 281], [335.6, 284], [335.6, 287.2]].map(([x, z]) => T('table', x, z, x + 1.8, z + 1.4))], [[341, 281.4, 341, 285.4]]),
-      room('Kitchen', [323, 280, 331.5, 286.6], [T('ranges', 325, 280.2, 330, 281.1), T('prep table', 326, 283.2, 328.6, 284.2)]),
-      room('Dry store', [323, 286.6, 331.5, 292.5], [T('shelves', 325, 291.6, 330.6, 292.4, true), T('shelves', 325.4, 288.6, 328, 289.4, true)]),
+        T('serving counter', 333.3, 280.2, 334.2, 286.4), T('menu', 331.6, 280.6, 331.7, 282.9), ...[[335.5, 281], [338.4, 281], [335.5, 285.2]].map(([x, z]) => T('table', x, z, x + 1.6, z + 2.6))], [[341, 281.4, 341, 285.4]]),
+      room('Kitchen', [323, 280, 331.5, 286.6], [T('ranges', 325, 280.2, 329.6, 281), T('prep table', 326.4, 283, 328.2, 283.8), T('sink', 323.1, 282.4, 323.8, 284.4)]),
+      room('Dry store', [323, 286.6, 331.5, 292.5], [T('shelves', 325.2, 291.8, 331.3, 292.4, true), T('store shelf', 325.6, 288.8, 327.7, 289.4, true)]),
     ] },
   { id: 'pilots', name: 'Pilots\' office', h: 3.4, note: 'radios, charts', doors: [D(334.5, 299.6, 1.4, 'z', 'outside'), D(326, 305.4, 1.4, 'z', 'outside'), D(332.4, 304, 1.4, 'x', 'open')],
     rooms: [
@@ -70,7 +70,7 @@ export const BUILDINGS = [
  * way to their door between, the chandler's crated stock behind and his anchors out front.
  * The timber ground: two rows of stacks, each with a way through, not opposite. */
 export const PIECES = [
-  T('van', 312, 281.4, 314.2, 287.6, true),
+  T('van', 311.6, 280.8, 314.3, 288, true),
   T('cutter', 302.6, 296, 312.6, 299.4, true),
   ...[[309.4, 308.4], [311.6, 309.5], [321, 311.6], [323.2, 310.5], [325.4, 311.6]].flatMap(([z, x0]) => [x0, x0 + 2.2].map((x) => T('buoy', x, z, x + 2.1, z + 2.1, true))),
   T('crated stock', 316.4, 342.4, 319, 349.4, true),
@@ -133,7 +133,7 @@ function close(list, V, k, ox, oy) {
 }
 /** Where a room's name goes when its middle is taken. */
 const LABEL = {
-  'Dining room': [338.2, 287.8], Kitchen: [327.2, 282.2], 'Dry store': [327.4, 290.6], 'Duty room': [332, 299.8], 'Chart and radio room': [330.2, 305.1], Workshop: [331.6, 322], 'Chamber bay': [331.8, 327], 'Compressor room': [321, 317],
+  'Dining room': [337.2, 284.4], Kitchen: [327.2, 282], 'Dry store': [327.4, 290.6], 'Duty room': [332, 299.8], 'Chart and radio room': [330.2, 305.1], Workshop: [331.6, 322], 'Chamber bay': [331.8, 327], 'Compressor room': [321, 317],
   'Suit store': [321, 327.2], Shop: [325.6, 352.2], 'Rope store': [325.4, 339.2], 'Timber hall': [459, 314.6], 'Paper hall': [460, 342], 'Tally office': [451, 353.4], Mess: [457.6, 406.4], 'Gear store': [466, 406.6],
 };
 /** The whole map, with what is new in color. */

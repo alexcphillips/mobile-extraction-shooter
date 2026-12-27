@@ -47,6 +47,7 @@ import { berthExterior, shipExterior } from './harbor-ship-exterior.mjs';
 import { boatZone, pilotBoat } from './harbor-boat.mjs';
 import { railTunnel, tunnelStairCells, tunnelVent } from './harbor-tunnel.mjs';
 import { LOCK_RECTS, lockHouse, lockWorks } from './harbor-lock.mjs';
+import { CANTEEN_RECTS, dockersCanteen } from './harbor-canteen.mjs';
 import { CHANDLER_RECTS, shipChandler } from './harbor-chandler.mjs';
 import { DIVERS_RECTS, diversWorkshop } from './harbor-divers.mjs';
 import { PILOTS_RECTS, pilotsOffice } from './harbor-pilots.mjs';
@@ -284,7 +285,7 @@ const DORM_RECTS = (P.dorms ?? []).flatMap(({ block, at: [ax, az], yaw = 0 }) =>
   }),
 );
 /** Every finished building's outline: the paving stops at them. */
-const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : []), ...(P.substation ? [SUB_RECT] : []), ...(P.coastguard ? CG_RECTS : []), ...(P.cable ? CABLE_RECTS : []), ...(P.lock ? LOCK_RECTS : []), ...(P.mooringStore ? MOORING_RECTS : []), ...(P.divers ? DIVERS_RECTS : []), ...(P.chandler ? CHANDLER_RECTS : []), ...(P.pilots ? PILOTS_RECTS : [])];
+const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : []), ...(P.substation ? [SUB_RECT] : []), ...(P.coastguard ? CG_RECTS : []), ...(P.cable ? CABLE_RECTS : []), ...(P.lock ? LOCK_RECTS : []), ...(P.mooringStore ? MOORING_RECTS : []), ...(P.divers ? DIVERS_RECTS : []), ...(P.chandler ? CHANDLER_RECTS : []), ...(P.pilots ? PILOTS_RECTS : []), ...(P.canteen ? CANTEEN_RECTS : [])];
 /** The terrain's cells opened for the engine shed's pits. */
 const PIT_CELLS = (P.railDepot ? RAIL_HOLES : []).flatMap(([x0, z0, x1, z1]) => {
   const cells = [];
@@ -886,6 +887,7 @@ const map = {
     ...(P.divers ? [group('Divers workshop', diversWorkshop())] : []),
     ...(P.chandler ? [group('Ship chandler', shipChandler())] : []),
     ...(P.pilots ? [group('Pilots office', pilotsOffice())] : []),
+    ...(P.canteen ? [group('Dockers canteen', dockersCanteen())] : []),
     // the Dorms' grounds, in the map's own coordinates: y 0 is the ground the blocks stand on.
     // After every other group with cars in it, so mixCars turns none of theirs into another
     ...(P.dorms.length ? [group('Dorms grounds', dormsGrounds(P, (x, z) => groundAt(x, z) - groundAt(...P.dorms[0].at)), { pos: [0, r2(groundAt(...P.dorms[0].at)), 0] })] : []),

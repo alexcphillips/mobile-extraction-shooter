@@ -157,10 +157,11 @@ export default terrainPlan({
   // the mooring gang's store on the south-east quay (scripts/harbor-mooring.mjs)
   mooringStore: true,
   // the harbor row: the divers' workshop (scripts/harbor-divers.mjs), the ship chandler (scripts/harbor-chandler.mjs),
-  // the pilots' office (scripts/harbor-pilots.mjs)
+  // the pilots' office (scripts/harbor-pilots.mjs), the dockers' canteen (scripts/harbor-canteen.mjs)
   divers: true,
   chandler: true,
   pilots: true,
+  canteen: true,
   // its two levels: the yard, and the terrace cut into the bank below, its west side the bank the steps climb
   pads: [
     { rect: [20, 284, 53, 308], level: 3.86 }, { rect: [48, 308, 53, 310], level: 3.86, bank: 0.5 }, { rect: [52, 282, 54, 310], level: 3.86, bank: 0.5 },
