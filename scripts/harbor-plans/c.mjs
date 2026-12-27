@@ -166,6 +166,8 @@ export default terrainPlan({
   rowGrounds: true,
   // the transit shed and its timber ground, east of the basin (scripts/harbor-transit.mjs)
   transitShed: true,
+  // the stone bays at the basin's head, the breakwater's blocks and the waiting trailers (scripts/harbor-stone.mjs)
+  stoneWharf: true,
   // its two levels: the yard, and the terrace cut into the bank below, its west side the bank the steps climb
   pads: [
     { rect: [20, 284, 53, 308], level: 3.86 }, { rect: [48, 308, 53, 310], level: 3.86, bank: 0.5 }, { rect: [52, 282, 54, 310], level: 3.86, bank: 0.5 },
@@ -213,6 +215,8 @@ export default terrainPlan({
   // and grass round the Dorms, the woods' floor east of the Dorms' lot and past the tower (WOODS and NORTH_WOODS on their grounds' plan)
   // and gravel along the branch, the platform and the cut to the west portal
   groundPatches: [
+    // the stone wharf's yard, the crane's strip along the basin, the block yard on the south-east quay, the trailers' stand
+    { kind: 'gravel', pts: [[439, 268], [476, 262], [488, 256], [502, 256], [502, 269], [488, 282], [439, 284]] }, { kind: 'gravel', pts: [[420, 270], [430, 270], [430, 374], [420, 374]] }, { kind: 'gravel', pts: [[439, 356], [468, 356], [468, 374], [439, 374]] }, { kind: 'gravel', pts: [[420, 392], [504, 386], [506, 405], [552, 405], [552, 428], [512, 435], [420, 436]] }, { kind: 'gravel', pts: [[528, 252], [570, 252], [570, 289], [528, 289]] },
     // the timber ground, and the shed's apron on the basin side
     { kind: 'gravel', pts: [[470, 308], [504, 308], [504, 382], [468, 382], [468, 354], [470, 350]] }, { kind: 'gravel', pts: [[442, 308], [452, 308], [452, 328], [448, 328], [448, 354], [442, 354]] },
     // the harbor row's yards behind: the canteen's deliveries, the launch, the pilots' door, the buoys, the crates

@@ -53,6 +53,7 @@ import { DIVERS_RECTS, diversWorkshop } from './harbor-divers.mjs';
 import { PILOTS_RECTS, pilotsOffice } from './harbor-pilots.mjs';
 import { rowGrounds } from './harbor-row-grounds.mjs';
 import { TRANSIT_RECTS, timberGround, transitShed } from './harbor-transit.mjs';
+import { seaBlocks, stoneBays, trailerLanes } from './harbor-stone.mjs';
 import { MOORING_RECTS, mooringStore } from './harbor-mooring.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
 import { shipInterior } from './harbor-ship-interior.mjs';
@@ -892,6 +893,7 @@ const map = {
     ...(P.canteen ? [group('Dockers canteen', dockersCanteen())] : []),
     ...(P.rowGrounds ? [group('Harbor row grounds', rowGrounds())] : []),
     ...(P.transitShed ? [group('Transit shed', transitShed()), group('Timber ground', timberGround())] : []),
+    ...(P.stoneWharf ? [group('Stone bays', stoneBays()), group('Breakwater blocks', seaBlocks()), group('Waiting trailers', trailerLanes())] : []),
     // the Dorms' grounds, in the map's own coordinates: y 0 is the ground the blocks stand on.
     // After every other group with cars in it, so mixCars turns none of theirs into another
     ...(P.dorms.length ? [group('Dorms grounds', dormsGrounds(P, (x, z) => groundAt(x, z) - groundAt(...P.dorms[0].at)), { pos: [0, r2(groundAt(...P.dorms[0].at)), 0] })] : []),

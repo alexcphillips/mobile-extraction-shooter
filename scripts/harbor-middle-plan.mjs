@@ -65,6 +65,24 @@ export const BUILDINGS = [
         T('splicing bench', 464, 411.9, 467.2, 412.9), T('rope coils', 467.7, 411.8, 468.8, 412.8)]),
     ] },
 ];
+const r1 = (v) => Math.round(v * 10) / 10;
+/** The stone wharf at the basin's head: walled bays, each open on one side and turned from the last, so there is a way
+ * between any two and a pocket to stop in at each mouth. `open` is the mouth's side. */
+export const STONE_BAYS = [
+  { rect: [441.6, 270.4, 451.2, 279.2], open: 's' }, { rect: [453.6, 271.2, 463.2, 280], open: 'n' }, { rect: [465.6, 268.8, 475.2, 277.6], open: 's' },
+  { rect: [477.6, 264, 487.2, 272.8], open: 'n' }, { rect: [490.4, 257.6, 499.2, 267.2], open: 'w' },
+];
+/** The breakwater's blocks, [z, x, how many]: pairs along the basin's quay for the crane, then courses over the
+ * south-east quay, each set off half a stack from the last. The quay's edge past them stays open: it is the quick way, and bare. */
+const SEA_BLOCKS = [
+  [263.8, 385, 2], [264.6, 402, 2], [277, 422.4, 2], [291, 423.6, 2], [305, 422.4, 2], [340, 423.6, 2], [356, 422.4, 2],
+  [361, 442, 3], [366.4, 455, 3], [397, 441, 3], [404, 423.6, 2], [424, 440, 3], [431, 452, 3],
+  [389.5, 476, 3], [389.5, 490.5, 3], [398.5, 483.2, 3], [398.5, 497.7, 3], [407.5, 476, 3], [407.5, 490.5, 3], [407.5, 505, 3],
+  [416.5, 483.2, 3], [416.5, 497.7, 3], [416.5, 526.7, 3], [425.5, 476, 3], [425.5, 490.5, 3], [407.5, 541.2, 3], [423.5, 541.2, 2],
+];
+/** Lanes where trailers wait for the ship, two ranks deep, every other place taken: [lane, rank, prefab]. */
+export const TRAILER_LANES = { x0: 529.5, pitch: 5.5, count: 7, z0: 254, z1: 287, ranks: [254.8, 272.4] };
+const WAITING = [[1, 0, 'box-trailer'], [3, 0, 'coil-trailer'], [5, 0, 'box-trailer'], [7, 0, 'box-trailer'], [2, 1, 'box-trailer'], [4, 1, 'box-trailer'], [6, 1, 'plate-trailer']];
 /** Out of doors, each in its owner's yard, on one side of the lane and then the other so no line runs its length:
  * the canteen's delivery van, the pilots' cutter on her cradle, square across the lane's line so it goes round her bow, the divers' buoys stood close for paint, row and row about so nothing shows between them, with the
  * way to their door between, the chandler's crated stock behind and his anchors out front.
@@ -78,6 +96,8 @@ export const PIECES = [
   ...[332.2, 336].map((x) => T('anchor', x, 337, x + 3.5, 340.5)),
   ...[[313, 472.6], [323, 479.6], [333, 470.3], [343, 480.2], [353, 472.1], [363, 479], [373, 473.2]].flatMap(([z, x0]) => [x0, x0 + 12.6].flatMap((x) => [0, 1, 2].map((k) => T('timber', x + k * 2.5, z, x + k * 2.5 + 2.4, z + 4.8, true)))),
   T('trailer', 514.2, 271.8, 517.1, 284.9, true), T('trailer', 509.2, 276.8, 512.1, 289.9, true),
+  ...SEA_BLOCKS.flatMap(([z, x, n]) => Array.from({ length: n }, (_, k) => T('sea block', r1(x + k * 2.9), z, r1(x + k * 2.9 + 2.5), z + 2.5, true))),
+  ...WAITING.map(([lane, rank, trailer]) => { const x = TRAILER_LANES.x0 + (lane - 0.5) * TRAILER_LANES.pitch, z = TRAILER_LANES.ranks[rank]; return { ...T(trailer.replace('-', ' '), x - 1.45, z, x + 1.45, z + 13.7, true), trailer }; }),
 ];
 /** The back lane, for walking and for the cart: from the cross road to the west quay, round each yard. */
 export const LANE = PLAN.trails.find((t) => t.id === 'back-lane').pts;
@@ -156,12 +176,12 @@ function whole(ox, oy, k) {
   for (const q of PLAN.sites) if (q.n !== 'm5') s += R(q.rect, 'fill="#e9e2cf" fill-opacity="0.9" stroke="#777"') + Tx((q.rect[0] + q.rect[2]) / 2, (q.rect[1] + q.rect[3]) / 2, q.name, 11, 'font-weight="700"');
   s += R([392, 146, 456, 154], 'fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="5 4"') + Tx(424, 152, 'tunnel below', 9);
   s += poly(p, LANE, 'stroke="#b07a1e" stroke-width="4" stroke-dasharray="7 4" fill="none"');
-  for (const t of PIECES) s += R(t.rect, 'fill="#8b6b3d"');
+  for (const t of [...PIECES, ...STONE_BAYS]) s += R(t.rect, 'fill="#8b6b3d"');
   for (const b of BUILDINGS) for (const r of b.rooms) s += R(r.rect, 'fill="#d9622b" stroke="#7a2f0e"');
   s += R(BOAT.pontoon, 'fill="#2f8f5b"') + R(BOAT.launch, 'fill="#fff" stroke="#222"');
   SPAWNS.forEach((q, i) => { s += `<circle cx="${px(q.x)}" cy="${py(q.z)}" r="11" fill="#1f5fb2" stroke="#fff" stroke-width="2.5"/><text x="${px(q.x)}" y="${py(q.z) + 4.5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${i + 1}</text>`; });
   for (const [id, x, z, n] of WAYS_OUT) s += R([x - 5, z - 4, x + 5, z + 4], 'fill="#2f8f5b" stroke="#fff" stroke-width="2"') + Tx(x + (id === 'cable-jetty' ? 32 : id === 'north-gate' ? 0 : id === 'west-portal' ? -44 : -4), z + (id === 'north-gate' ? 14 : id === 'pilot-boat' ? 20 : id === 'west-portal' ? 0 : 14), n, 11, `fill="#1f6f3f" ${halo}`);
-  for (const [x, z, t] of [[256, 330, 'slope pines'], [424, 194, 'tunnel birch'], [566, 242, 'east stand'], [289, 318, 'back lane'], [324, 274, 'harbor row'], [459, 303, 'transit shed'], [486, 392, 'timber ground'], [470, 400, 'mooring store'], [446, 222, 'rim kept bare']]) s += Tx(x, z, t, 12, `fill="#6b2a0c" ${halo}`);
+  for (const [x, z, t] of [[256, 330, 'slope pines'], [424, 194, 'tunnel birch'], [566, 242, 'east stand'], [289, 318, 'back lane'], [324, 274, 'harbor row'], [459, 303, 'transit shed'], [486, 392, 'timber ground'], [462, 400, 'mooring store'], [470, 262, 'stone bays'], [500, 434, 'sea blocks'], [548, 251, 'waiting trailers'], [446, 222, 'rim kept bare']]) s += Tx(x, z, t, 12, `fill="#6b2a0c" ${halo}`);
   return s;
 }
 
@@ -196,7 +216,7 @@ ${notes.map((t, i) => `<text x="${nx}" y="${ny + i * 24}" font-size="15" ${i ? '
     check(r.name, r.things);
     for (const t of r.things) if (t.rect[0] < r.rect[0] || t.rect[1] < r.rect[1] || t.rect[2] > r.rect[2] || t.rect[3] > r.rect[3]) console.log(`outside its room: ${t.name} in ${r.name}`);
   }
-  check('outdoors', [...PIECES, ...BUILDINGS.map((b) => T(b.name, ...outline(b))), ...PLAN.sites.map((q) => T(q.name, ...q.rect))]);
+  check('outdoors', [...PIECES, ...STONE_BAYS.map((b) => T('stone bay', ...b.rect)), ...BUILDINGS.map((b) => T(b.name, ...outline(b))), ...PLAN.sites.map((q) => T(q.name, ...q.rect))]);
   const breaks = [row, shed, store].flatMap((q) => q.breaks);
   console.log(breaks.length ? `rule breaks (${RULE.narrowest} m, ${RULE.area} m2, ${RULE.walkable}% free):\n  ${breaks.join('\n  ')}` : 'no rule breaks');
 }
