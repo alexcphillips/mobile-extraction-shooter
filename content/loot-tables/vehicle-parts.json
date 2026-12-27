@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "vehicle-parts",
+  "name": "Vehicle parts",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "ev-battery",
+      "weight": 1
+    }
+  ]
+}

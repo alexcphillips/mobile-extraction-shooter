@@ -5,7 +5,8 @@
   "about": "A garage or depot office: spares on the desk, job sheets.",
   "mix": {
     "tables": {
-      "mechanic-parts": 1,
+      "hand-tools": 0.6,
+      "machine-parts": 0.4,
       "documents": 0.35
     },
     "each": true

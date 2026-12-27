@@ -6,9 +6,9 @@
   "mix": {
     "tables": {
       "mythic-industrial": 0.006,
-      "machine-parts": 1,
-      "mechanic-parts": 0.2,
-      "hand-tools": 0.15,
+      "machine-parts": 1.1,
+      "hand-tools": 0.25,
+      "power-tools": 0.1,
       "fabrication-stock": 0.08,
       "legendary-industrial": 0.025
     },

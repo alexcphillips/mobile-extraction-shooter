@@ -45,20 +45,12 @@
       "weight": 1.8
     },
     {
-      "item": "digital-thermostat",
-      "weight": 1.8
-    },
-    {
       "item": "military-circuit-board",
       "weight": 1.8
     },
     {
       "item": "led-tube",
       "weight": 1.8
-    },
-    {
-      "item": "ev-battery",
-      "weight": 0.35
     }
   ]
 }

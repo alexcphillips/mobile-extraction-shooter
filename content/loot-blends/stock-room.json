@@ -10,8 +10,8 @@
       "mythic-industrial": 0.006,
       "mythic-household": 0.003,
       "building-services": 0.45,
-      "hand-tools": 0.15,
-      "building-materials": 0.3,
+      "hand-tools": 0.2,
+      "building-materials": 0.2,
       "gadgets": 0.3,
       "electrical": 0.25
     },

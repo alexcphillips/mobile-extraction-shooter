@@ -8,8 +8,8 @@
       "hand-tools": 0.8,
       "power-tools": 0.2,
       "electrical": 0.15,
-      "machine-parts": 0.2,
-      "building-materials": 0.22,
+      "machine-parts": 0.25,
+      "building-materials": 0.1,
       "fabrication-stock": 0.18,
       "legendary-industrial": 0.03
     },

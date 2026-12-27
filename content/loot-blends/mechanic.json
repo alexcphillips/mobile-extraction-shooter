@@ -5,9 +5,12 @@
   "about": "A garage's or depot's tools and spares.",
   "mix": {
     "tables": {
-      "mechanic-parts": 1,
-      "hand-tools": 0.6,
-      "power-tools": 0.3
+      "hand-tools": 1,
+      "power-tools": 0.45,
+      "machine-parts": 0.45,
+      "building-services": 0.15,
+      "electrical": 0.15,
+      "vehicle-parts": 0.1
     },
     "each": true
   }

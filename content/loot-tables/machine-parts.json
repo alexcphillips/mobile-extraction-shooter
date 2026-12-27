@@ -9,28 +9,24 @@
       "weight": 3.5
     },
     {
-      "item": "steel-latch-set",
-      "weight": 3.5
-    },
-    {
-      "item": "box-of-screws",
-      "weight": 3
-    },
-    {
       "item": "valve-handwheel",
       "weight": 2
-    },
-    {
-      "item": "pressure-gauge",
-      "weight": 1
     },
     {
       "item": "solenoid-valve",
       "weight": 2
     },
     {
+      "item": "pressure-gauge",
+      "weight": 1.4
+    },
+    {
+      "item": "titanium-turbine-blade",
+      "weight": 0.7
+    },
+    {
       "item": "compressed-air-tank",
-      "weight": 0.5
+      "weight": 0.7
     },
     {
       "item": "waterjet-cutting-head",
@@ -39,18 +35,6 @@
     {
       "item": "hydraulic-press-head",
       "weight": 0.8
-    },
-    {
-      "item": "titanium-turbine-blade",
-      "weight": 0.5
-    },
-    {
-      "item": "plasma-cutter",
-      "weight": 0.04
-    },
-    {
-      "item": "high-amp-circuit-breaker",
-      "weight": 1
     }
   ]
 }

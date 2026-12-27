@@ -50,6 +50,8 @@ export async function loadLoot() {
  * byPlace's containers / spots are counted by the chance each is there (a `oneOf` car's copies
  * add up to one car), byPlace's empty by the containers there that open empty.
  * markersOf: item -> how many containers and spots can roll it.
+ * bySource: what a place rolls (`blend x`, a `kind x` with a mix of its own, a `table x` named
+ * alone, a written-out `mix a+b`) -> { tables, rolls }: the tables it draws on and its picks.
  */
 export function mapLoot(ctx, map) {
   const { lib, items, tables, kinds, blends, picks } = ctx;
@@ -59,6 +61,17 @@ export function mapLoot(ctx, map) {
   const byPlace = new Map();
   const byKind = new Map();
   const byMarker = [];
+  const bySource = new Map();
+  /** The blend, kind, lone table or written-out mix a container or spot rolls from. */
+  const sourceOf = (m, kind) => {
+    const ref = m.mix ?? (m.lootTable === undefined ? kinds.get(kind)?.loot : undefined);
+    if (m.lootTable !== undefined && !m.mix) return `table ${m.lootTable}`;
+    if (!ref) return undefined;
+    if ('blend' in ref) return `blend ${ref.blend}`;
+    const ids = Object.keys(ref.tables);
+    if (!m.mix) return `kind ${kind}`;
+    return ids.length === 1 ? `table ${ids[0]}` : `mix ${ids.sort().join('+')}`;
+  };
   /** item -> how many containers and spots can roll it */
   const markersOf = new Map();
   let containers = 0;
@@ -89,8 +102,14 @@ export function mapLoot(ctx, map) {
     // [id, place, items, legendary+mythic, value, chance it's there, chance it opens empty]
     const M = [m.id, place, 0, 0, 0, present, empty];
     const seen = new Set();
+    const source = sourceOf(m, m.container);
+    if (source && !bySource.has(source)) bySource.set(source, { tables: new Set(), rolls: 0 });
     for (const [t, r] of rolls) {
       add(byTable, t, where, r);
+      if (source && r > 0) {
+        bySource.get(source).tables.add(t);
+        bySource.get(source).rolls += r;
+      }
       for (const [item, p, count] of picks.get(t)) {
         const i = items.get(item);
         if (r > 0 && p > 0 && !seen.has(item)) {
@@ -109,14 +128,15 @@ export function mapLoot(ctx, map) {
     P.value += M[4];
     byMarker.push(M);
   }
-  return { containers, spots, byItem, byTable, byPlace, byKind, byMarker, markersOf };
+  return { containers, spots, byItem, byTable, byPlace, byKind, byMarker, markersOf, bySource };
 }
 
 /**
  * The bodies a raid on this map can hold and what their loot rolls, roughly: every scav
  * slot (a `oneOf` sector or a lone spawn) filled up to its cap (`scavPerSlot`) with its
  * group, the PMCs' average count, and each other spawn's enemy with its guards.
- * Returns { enemies: Map(enemy -> bodies per raid), byTable: Map(table -> rolls per raid) }.
+ * Returns { enemies: Map(enemy -> bodies per raid), byTable: Map(table -> rolls per raid),
+ * bySource: Map(`body <enemy>` -> { tables, rolls }), as mapLoot's }.
  */
 export function bodyLoot(ctx, map) {
   const { enemies: defs, lib } = ctx;
@@ -139,12 +159,20 @@ export function bodyLoot(ctx, map) {
   for (const size of slots.values()) put('scav', size * perSlot);
   if (map.pmcs) put('pmc', mean(map.pmcs.count));
   const byTable = new Map();
+  const bySource = new Map();
   for (const [e, n] of out) {
     const loot = defs.get(e)?.loot;
     if (!loot) continue;
     const sum = Object.values(loot.tables).reduce((s, w) => s + w, 0);
+    const S = { tables: new Set(), rolls: 0 };
+    bySource.set(`body ${e}`, S);
     for (const [t, w] of Object.entries(loot.tables))
-      if (w > 0) byTable.set(t, (byTable.get(t) ?? 0) + (n * mean(loot.rolls) * w) / sum);
+      if (w > 0) {
+        const r = (n * mean(loot.rolls) * w) / sum;
+        byTable.set(t, (byTable.get(t) ?? 0) + r);
+        S.tables.add(t);
+        S.rolls += r;
+      }
   }
-  return { enemies: out, byTable };
+  return { enemies: out, byTable, bySource };
 }

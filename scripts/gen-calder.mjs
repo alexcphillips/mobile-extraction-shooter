@@ -618,6 +618,46 @@ mixCars(map.nodes);
   walk(map.nodes);
 }
 
+// Which vans stand open (the user's call): a van is closed unless it's named here, so an open
+// one is a find worth crossing a street for and never a row of them. One at a place that has
+// a van (its dock, bay or court), with the place's others shut, and one on a street halfway
+// between two places, none near a spawn. The bank's bay van holds the bay's toolbox.
+{
+  const OPEN_VANS = new Set([
+    // at places
+    'hotel-court-32-armored-van',
+    'bank-bay-armored-van-1',
+    'market-f50-box-van',
+    'gas-lot-box-van-1',
+    'alley-8-box-van',
+    'plaza-armored-van-1',
+    'court-van',
+    'checkpoint-31-box-van',
+    'motorpool-3-armored-van',
+    'garage-v14-box-van',
+    // between places
+    'street-queue-west-ave-134', // pharmacy and bank
+    'street-parked-north-st-155', // laundromat and hotel
+    'street-parked-north-st-217', // liquor store and market
+    'street-queue-east-ave-209', // phone repair and museum
+    'street-parked-delmar-st-196', // office and restaurant
+    'street-parked-ashby-st-67', // pawn shop and bank
+    'street-parked-haldane-st-307', // by the phone repair: the southeast spawn's side of town
+  ]);
+  const found = new Set();
+  const walk = (list) => {
+    for (const n of list) {
+      if (n.nodes) walk(n.nodes);
+      if (!/^(box-van(-[a-z-]+)?|armored-van)$/.test(n.prefab ?? '') || n.prefab.endsWith('-closed'))
+        continue;
+      if (OPEN_VANS.has(n.id)) found.add(n.id);
+      else n.prefab += '-closed';
+    }
+  };
+  walk(map.nodes);
+  for (const id of OPEN_VANS) if (!found.has(id)) throw new Error(`open van "${id}" isn't on the map`);
+}
+
 // The loot pass last, over everything built (scripts/calder-loot.mjs).
 {
   const files = {};

@@ -2,13 +2,12 @@
   "formatVersion": 1,
   "id": "evacuee-bag",
   "name": "Evacuee's bag",
-  "about": "What someone packed to leave the city with: clothes and papers, and a keepsake or two. Never fine jewelry: that stays in locked places.",
+  "about": "What someone packed to leave the city with: clothes, everyday things and papers. No keepsakes or jewelry: craftwork is antique and rare, and stays in the places that keep it.",
   "mix": {
     "tables": {
       "personal-kit": 1,
       "household": 0.5,
-      "documents": 0.25,
-      "craftwork": 0.45
+      "documents": 0.25
     },
     "each": true
   }

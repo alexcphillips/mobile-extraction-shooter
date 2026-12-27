@@ -2,10 +2,7 @@
   "formatVersion": 1,
   "id": "power-tools",
   "name": "Power tools",
-  "rolls": [
-    1,
-    1
-  ],
+  "rolls": [1, 1],
   "items": [
     {
       "item": "angle-grinder",
@@ -18,22 +15,6 @@
     {
       "item": "circular-saw",
       "weight": 1.6
-    },
-    {
-      "item": "bolt-cutters",
-      "weight": 2.3
-    },
-    {
-      "item": "extension-cord",
-      "weight": 2.7
-    },
-    {
-      "item": "plasma-cutter",
-      "weight": 0.11
-    },
-    {
-      "item": "compressed-air-tank",
-      "weight": 0.8
     },
     {
       "item": "heavy-duty-chain-hoist",

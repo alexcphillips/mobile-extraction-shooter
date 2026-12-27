@@ -28,7 +28,7 @@ Where mythics, paintings and the few items the Hangar leans on may turn up, so a
 ### Fine jewelry
 
 - **Fine jewelry and fine craftwork are a locked or top spot's find, never everyday loot** *(user's call)*: `craftwork-fine` is named only by safes, deposit boxes, a jeweler's or pawnbroker's case, a museum's cases and crates, a boss's desk and the bags locked away at a decon point. A bag, a pocket, a home or a body never rolls it: found all over a map it stops feeling scarce and reads as free money.
-- **A bag carries keepsakes** (`craftwork`): what anyone might own, with nothing above rare in it.
+- **Craftwork is antique and rare, never what a bag carries** *(user's call)*: `craftwork` holds nothing above rare, and rolls from the places that keep such things (deposit boxes, a museum, a pawn shop, a home), not from an evacuee's or a traveler's bag.
 - **Legendary files live in `classified-files` alone** *(user's call on tiers)*: `intel` holds working secrets up to epic, so a table rolled across a map can't turn up a top file. The blends for secret places (`secrets-cabinet`, `secrets-desk`, the safes) name `classified-files` at a small share.
 - **A spot for goods of any kind worth locking up rolls the `high-value-goods` blend**, a mix of the tier tables (`legendary-electronics`, `legendary-industrial`, `classified-files`), never a table that gathers top finds across categories.
 - **Secret files worth a safe are `classified-files`**, the richer tier of `intel`, and papers and cash someone locked away are `safekeeping`, the richer tier of `documents`: safes and locked rooms name them, an everyday drawer never does.

@@ -107,7 +107,7 @@ const PIECES = [
   ['pawn', 'toolbox', 'toolbox', 'pawn-sales-pawn-case-1', 42, 199, 160],
   // Phone repair's back room
   ['phone-repair', 'toolbox-1', 'toolbox', 'phone-repair-shop-pawn-case-1', 300.6, 184.2, 0],
-  ['phone-repair', 'toolbox-2', 'toolbox', 'phone-repair-shop-pawn-case-1', 295.6, 193.4, 180],
+  ['phone-repair', 'tool-chest', 'tool-chest', 'phone-repair-shop-pawn-case-1', 295.6, 193.4, 180],
   // The motor pool: the crews' kit
   ['motorpool', 'tent-kit', 'medical-crate', 'motorpool-15-army-tent', 201.4, 209.4, 0],
   ['motorpool', 'locker', 'footlocker', 'motorpool-15-army-tent', 203.6, 209, 0],
@@ -511,7 +511,8 @@ export function calderLoot(nodes, lib, prefabs) {
     under: 1.3,
   });
   L.fill('gas-loot-tool-chest', blend('fuel-store', 0.06));
-  L.fill('gas-loot-toolbox', blend('mechanic', 0.12));
+  // a toolbox holds hand tools whatever the shop: the bay's parts are in its chest and on its bench
+  L.fill('gas-loot-toolbox', blend('toolbox', 0.12));
 
   L.spot('restaurant-dining-bar-counter-1', 'restaurant-counter-loot', blend('diner'), {
     chance: 0.6,
@@ -649,10 +650,9 @@ export function calderLoot(nodes, lib, prefabs) {
     under: 1.3,
   });
   L.fill('phone-repair-workshop-office-computer-1', pc);
-  L.fill(
-    ['phone-repair-loot-toolbox-1', 'phone-repair-loot-toolbox-2'],
-    blend('repair-bench', 0.11),
-  );
+  L.fill('phone-repair-loot-toolbox-1', blend('repair-bench', 0.11));
+  // the workshop's chest: the better tools, as the pawn shop's
+  L.fill('phone-repair-loot-tool-chest', blend('tool-chest'));
 
   L.spotLoot('grocery-living-kitchen-run-1', blend('kitchen'));
   L.spotLoot('grocery-sales-till-counter-1', blend('shop-counter'));
@@ -684,7 +684,8 @@ export function calderLoot(nodes, lib, prefabs) {
   // ---- The motor pool: the crews' kit, what the trucks run on.
   L.fill('motorpool-loot-tent-kit', each({ meds: 1 }, 0.2));
   L.fill('motorpool-loot-locker', blend('soldier-kit', 0.09));
-  L.fill(['motorpool-loot-tool-chest', 'motorpool-loot-toolbox'], blend('mechanic', 0.09));
+  L.fill('motorpool-loot-tool-chest', blend('mechanic', 0.09));
+  L.fill('motorpool-loot-toolbox', blend('toolbox', 0.09));
   L.spots(['motorpool-9-crate-pallet', 'motorpool-11-crate-pallet'], blend('army-stores'), {
     chance: 0.6,
   });
@@ -940,6 +941,22 @@ export function calderLoot(nodes, lib, prefabs) {
     ['hotel-dock-metal-shelving-1', 'office-dock-metal-shelving-1'],
     blend('building-maintenance'),
     { chance: 0.7, under: 1.3 },
+  );
+
+  // Work sites (the user's call): a job's materials stand where the work was, on the pallets
+  // by the alley's scaffolds and in the delivery yards, never in a hand toolbox. With the stock rooms
+  // and docks, these are the town's building materials.
+  L.spots(
+    [
+      'alley-13-crate-pallet',
+      'alley-14-crate-pallet',
+      'alley-15-crate-pallet',
+      'alley-25-crate-pallet',
+      'gap-pharmacy-yard-3',
+      'gap-garage-lane-2',
+    ],
+    blend('building-site'),
+    { chance: 0.6 },
   );
 
   L.done('calder');

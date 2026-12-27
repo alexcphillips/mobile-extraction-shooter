@@ -1,8 +1,8 @@
 {
-  "_about": "Intent for scripts/loot-check.mjs that the numbers can't know. Every entry is a reason. Keys are the check's codes: no-table, never-rolled, unrolled-table and few-items take an item or table id; median a map, then an item (a reason excuses the item on that map only); pricier-likelier a table, then an item; kind-share a container kind, then an item; overflow a map, then a container kind (its rolls may come to more than its grid holds, on purpose); one-spot an item; barter-too-rare the item sold, then the input; off-map a map, then an item that map must never roll; category-bands a map, then each loot category's share of that map's loot as [low, high].",
+  "_about": "Intent for scripts/loot-check.mjs that the numbers can't know. Every entry is a reason. Keys are the check's codes: no-table, never-rolled and unrolled-table take an item or table id; few-items what a place rolls, as the check names it (`blend x`, `kind x`, `body x`, `table x`); median a map, then an item (a reason excuses the item on that map only); pricier-likelier a table, then an item; kind-share a container kind, then an item; overflow a map, then a container kind (its rolls may come to more than its grid holds, on purpose); one-spot an item; barter-too-rare the item sold, then the input; off-map a map, then an item that map must never roll; category-bands a map, then each loot category's share of that map's loot as [low, high].",
   "category-bands": {
     "calder": {
-      "reason": "Calder is a town, not an industrial site: household is the clear bulk; medical items are scarce. Craftwork runs a little higher than Port for its size because evacuees carried their keepsakes and the pawn shop sells them. Military is only the mythic military finds: a trace.",
+      "reason": "Calder is a town, not an industrial site: household is the clear bulk; medical items are scarce. Craftwork is antique and rare: it comes from the bank, the museum, the pawn shop and homes, never an evacuee's bag. Military is only the mythic military finds: a trace.",
       "Household": [0.35, 0.55],
       "Industrial": [0.08, 0.25],
       "Electronics": [0.1, 0.25],
@@ -25,7 +25,6 @@
     "lab-tech": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
     "luxuries": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
     "marine-kit": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
-    "rail-cargo": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
     "ships-provisions": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in."
   },
   "never-rolled": {
@@ -34,12 +33,7 @@
     "mooring-line": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in."
   },
   "no-table": {},
-  "few-items": {
-    "till": "A till holds cash, on purpose.",
-    "bank-cash": "A bank's cash room and vault hold cash, on purpose: the amount varies, not the item.",
-    "fridge-parts": "What a fridge is made of: a short list by nature, and only a third of a fridge's picks.",
-    "legendary-electronics": "Holds every legendary electronic there is; it grows when one is made."
-  },
+  "few-items": {},
   "pricier-likelier": {},
   "median": {
     "calder": {

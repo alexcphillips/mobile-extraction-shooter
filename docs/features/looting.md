@@ -34,8 +34,8 @@ This doc holds how loot is rolled and checked. Each other topic has one home, an
 
 ### The loot check
 
-- **The loot check holds the shape of the loot** (`node scripts/loot-check.mjs`): every item can drop on a map that's judged, every table is rolled, a table met in most raids has enough items to vary, weights follow value, and what a container rolls fits its grid. Errors exit non-zero; warnings are weighed.
-- **Intent the numbers can't know is written down with its reason**, never left as a standing error or warning: `scripts/loot-check-keep.json` holds each category's share of a map's loot, an item kept off a map or to one spot, a small table on purpose. Its `_about` says how each list is keyed.
+- **The loot check holds the shape of the loot** (`node scripts/loot-check.mjs`): every item can drop on a map that's judged, every table is rolled, a place met in most raids draws on enough items to vary (counted across the tables its blend names, never one table alone, since a theme table may be short) *(user's call)*, weights follow value, and what a container rolls fits its grid. Errors exit non-zero; warnings are weighed.
+- **Intent the numbers can't know is written down with its reason**, never left as a standing error or warning: `scripts/loot-check-keep.json` holds each category's share of a map's loot, an item kept off a map or to one spot, a place that holds few things on purpose. Its `_about` says how each list is keyed.
 - How a map's spread is judged is in map-loot.md → Judged map by map.
 
 ## Decisions

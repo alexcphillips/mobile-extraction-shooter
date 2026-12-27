@@ -7,8 +7,8 @@
     "tables": {
       "household": 0.3,
       "documents": 0.2,
-      "hand-tools": 0.1,
-      "building-materials": 0.15,
+      "hand-tools": 0.15,
+      "building-materials": 0.08,
       "building-services": 0.1,
       "electrical": 0.1,
       "machine-parts": 0.05,

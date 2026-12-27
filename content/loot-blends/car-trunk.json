@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "car-trunk",
+  "name": "Car trunk",
+  "about": "What rides in a car's trunk: one thing at most. A driver's own things or a few hand tools, now and then a rig. No power tools, parts or materials: those are a workshop's.",
+  "mix": {
+    "tables": {
+      "personal-kit": 1,
+      "hand-tools": 1,
+      "rigs": 0.12
+    },
+    "each": true,
+    "rolls": [1, 1]
+  }
+}

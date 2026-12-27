@@ -5,15 +5,16 @@
   "about": "A ship's hold: building materials, tools and plant in freight, a top piece rarely.",
   "mix": {
     "tables": {
-      "rail-cargo": 0.6,
       "mythic-industrial": 0.006,
       "building-materials": 0.65,
       "hand-tools": 0.2,
-      "building-services": 0.1,
-      "machine-parts": 0.15,
+      "building-services": 0.17,
+      "machine-parts": 0.18,
       "electrical": 0.1,
-      "fabrication-stock": 0.09,
-      "legendary-industrial": 0.085
+      "fabrication-stock": 0.15,
+      "legendary-industrial": 0.09,
+      "household": 0.12,
+      "power-tools": 0.05
     },
     "each": true
   }

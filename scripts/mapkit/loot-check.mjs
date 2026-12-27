@@ -9,6 +9,9 @@
  * @property {Map<string, number>} itemRolls   item -> items picked per raid
  * @property {Map<string, number>} [foundRolls]  the same without bodies: what searching finds
  * @property {Map<string, number>} tableRolls  table -> rolls per raid
+ * @property {{ id: string, tables: string[], rolls: number }[]} [sources]  what each kind of
+ *   place rolls: a blend, a container kind's own mix, a body or a table named alone, with the
+ *   tables it draws on and its picks per raid
  * @property {Map<string, Map<string, number>>} kindItems  container kind -> item -> picked
  * @property {Map<string, number>} itemMarkers  item -> containers and spots that can roll it
  * @property {Set<string>} bodyItems  items the map's bodies can carry as loot
@@ -18,8 +21,9 @@
  *   tables instead of naming a blend
  *
  * @typedef {object} Limits
- * @property {number} oftenRolls   a table rolled this often a raid on one map ...
- * @property {number} fewItems     ... needs at least this many items
+ * @property {number} oftenRolls   a source (a blend, a kind, a body, a lone table) rolled this
+ *   often a raid on one map ...
+ * @property {number} fewItems     ... needs at least this many items across its tables
  * @property {number} medianHigh   warn when an item rolls this many times the median of its
  *   rarity and category on one map
  * @property {number} medianLow    or this share of it
@@ -74,19 +78,23 @@ export function checkLoot(world, keep, limits) {
     if (!maps.some((m) => (m.tableRolls.get(t) ?? 0) > 0) && !reasonOf(keep, 'unrolled-table', t))
       err('unrolled-table', `${t}: nothing on a live map rolls it`);
 
-  // A table rolled often with too few items: the same few things in every search.
-  for (const [id, t] of tables) {
-    if (t.items.length >= limits.fewItems || reasonOf(keep, 'few-items', id)) continue;
-    const top = maps.reduce(
-      (a, m) => ((m.tableRolls.get(id) ?? 0) > a[1] ? [m.id, m.tableRolls.get(id)] : a),
-      ['', 0],
-    );
-    if (top[1] >= limits.oftenRolls)
+  // A place rolled often that can hold too few things: the same few in every search. Judged
+  // on what the place draws from (its blend's tables together), never one table alone: a
+  // table is one kind of thing and may be short (the user's call).
+  const flagged = new Set();
+  for (const m of maps)
+    for (const s of m.sources ?? []) {
+      if (s.rolls < limits.oftenRolls || flagged.has(s.id) || reasonOf(keep, 'few-items', s.id))
+        continue;
+      const held = new Set();
+      for (const t of s.tables) for (const e of tables.get(t)?.items ?? []) held.add(e.item);
+      if (held.size >= limits.fewItems) continue;
+      flagged.add(s.id);
       err(
         'few-items',
-        `${id}: ${t.items.length} items, rolled ${r2(top[1])} times a raid on ${top[0]}`,
+        `${s.id}: ${held.size} items across ${s.tables.join(', ')}, rolled ${r2(s.rolls)} times a raid on ${m.id}`,
       );
-  }
+    }
 
   // Within one rarity in a table, a pricier item weighted above a cheaper one (gear aside).
   for (const [id, t] of tables) {

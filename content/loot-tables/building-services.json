@@ -5,10 +5,6 @@
   "rolls": [1, 1],
   "items": [
     {
-      "item": "security-keypad",
-      "weight": 4
-    },
-    {
       "item": "refrigerant-canister",
       "weight": 4
     },
@@ -17,12 +13,8 @@
       "weight": 2.5
     },
     {
-      "item": "corrugated-tubing",
-      "weight": 2
-    },
-    {
       "item": "digital-thermostat",
-      "weight": 2
+      "weight": 2.2
     },
     {
       "item": "pool-pump-impeller-assembly",

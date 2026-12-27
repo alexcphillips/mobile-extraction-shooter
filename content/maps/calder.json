@@ -38710,7 +38710,7 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "box-van-orchard",
+                  "prefab": "box-van-orchard-closed",
                   "pos": [112, 0.15, 223],
                   "id": "garage-v13-box-van",
                   "yaw": 4
@@ -38731,7 +38731,7 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "armored-van",
+                  "prefab": "armored-van-closed",
                   "pos": [110, 0.15, 251.6],
                   "id": "garage-v16-armored-van",
                   "yaw": 84
@@ -38838,7 +38838,7 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "box-van",
+                  "prefab": "box-van-closed",
                   "pos": [111.6, 3.75, 236.6],
                   "id": "garage-v27-box-van",
                   "yaw": -6
@@ -38852,7 +38852,7 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "box-van-swift",
+                  "prefab": "box-van-swift-closed",
                   "pos": [124.4, 3.75, 247.4],
                   "id": "garage-v29-box-van",
                   "yaw": 88
@@ -93360,6 +93360,42 @@
           "pos": [215.45, 2.02, 184.4],
           "lootTable": "hand-tools",
           "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "alley-13-crate-pallet-loot",
+          "pos": [224.6, 2.02, 124.6],
+          "mix": {
+            "blend": "building-site"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "alley-14-crate-pallet-loot",
+          "pos": [224.5, 2.02, 163.4],
+          "mix": {
+            "blend": "building-site"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "alley-15-crate-pallet-loot",
+          "pos": [215.45, 2.02, 140.4],
+          "mix": {
+            "blend": "building-site"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "alley-25-crate-pallet-loot",
+          "pos": [225, 2.02, 173.6],
+          "mix": {
+            "blend": "building-site"
+          },
+          "chance": 0.6
         }
       ]
     },
@@ -95619,7 +95655,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [251.6, 0.15, 247.4],
           "id": "yard-10-box-van",
           "yaw": 84
@@ -95656,7 +95692,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [60, 0.15, 52],
           "id": "yard-15-box-van",
           "yaw": 80
@@ -95982,7 +96018,7 @@
       "nodes": [
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [32, 0, 7.3],
           "id": "street-queue-band-n-32",
           "yaw": 91
@@ -96019,7 +96055,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [79, 0, 7.9],
           "id": "street-queue-band-n-79",
           "yaw": 88
@@ -96066,7 +96102,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [242, 0, 7.3],
           "id": "street-queue-band-n-242",
           "yaw": 87
@@ -96083,7 +96119,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [285, 0, 7.9],
           "id": "street-queue-band-n-285",
           "yaw": 88
@@ -96120,7 +96156,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [333, 0, 7.6],
           "id": "street-queue-band-n-333",
           "yaw": 91
@@ -96281,14 +96317,14 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [329.35, 0, 17.9],
           "id": "street-parked-band-n-329",
           "yaw": -90
         },
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [104, 0, 332.1],
           "id": "street-queue-band-s-104",
           "yaw": -92
@@ -96305,7 +96341,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [148, 0, 332.4],
           "id": "street-queue-band-s-148",
           "yaw": -89
@@ -96322,7 +96358,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [196, 0, 332.7],
           "id": "street-queue-band-s-196",
           "yaw": -89
@@ -96339,7 +96375,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [233, 0, 325.3],
           "id": "street-queue-band-s-233",
           "yaw": 87
@@ -96376,7 +96412,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [324, 0, 325.6],
           "id": "street-queue-band-s-324",
           "yaw": 91
@@ -96480,7 +96516,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [252.15, 0, 322.1],
           "id": "street-parked-band-s-252",
           "yaw": 90
@@ -96537,7 +96573,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [14.1, 0, 95],
           "id": "street-queue-band-w-95",
           "yaw": 178
@@ -96564,7 +96600,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [14.7, 0, 187],
           "id": "street-queue-band-w-187",
           "yaw": 181
@@ -96591,7 +96627,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [7.3, 0, 224],
           "id": "street-queue-band-w-224",
           "yaw": -3
@@ -96608,7 +96644,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [7.9, 0, 267],
           "id": "street-queue-band-w-267",
           "yaw": -2
@@ -96679,7 +96715,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [17.9, 0, 111.95],
           "id": "street-parked-band-w-112",
           "yaw": 180
@@ -96743,7 +96779,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [17.9, 0, 231.15],
           "id": "street-parked-band-w-231",
           "yaw": 180
@@ -96770,7 +96806,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [17.9, 0, 287.35],
           "id": "street-parked-band-w-287",
           "yaw": 180
@@ -96807,14 +96843,14 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [345.9, 0, 50],
           "id": "street-queue-band-e-50",
           "yaw": -2
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [352.4, 0, 128],
           "id": "street-queue-band-e-128",
           "yaw": 181
@@ -96911,14 +96947,14 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [345.6, 0, 304],
           "id": "street-queue-band-e-304",
           "yaw": 1
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [342.1, 0, 40.25],
           "id": "street-parked-band-e-40",
           "yaw": 0
@@ -97092,14 +97128,14 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [86.9, 0, 56],
           "id": "street-queue-west-ave-56",
           "yaw": -2
         },
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [93.1, 0, 90],
           "id": "street-queue-west-ave-90",
           "yaw": 178
@@ -97143,7 +97179,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [93.7, 0, 182],
           "id": "street-queue-west-ave-182",
           "yaw": 181
@@ -97170,7 +97206,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [83.1, 0, 29.65],
           "id": "street-parked-west-ave-30",
           "yaw": 0
@@ -97264,7 +97300,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [96.9, 0, 143.55],
           "id": "street-parked-west-ave-144",
           "yaw": 180
@@ -97291,7 +97327,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [96.9, 0, 183.75],
           "id": "street-parked-west-ave-184",
           "yaw": 180
@@ -97348,7 +97384,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [83.1, 0, 286.65],
           "id": "street-parked-west-ave-287",
           "yaw": 0
@@ -97415,7 +97451,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [273.7, 0, 172],
           "id": "street-queue-east-ave-172",
           "yaw": 181
@@ -97459,7 +97495,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [266.9, 0, 252],
           "id": "street-queue-east-ave-252",
           "yaw": -2
@@ -97476,7 +97512,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [266.6, 0, 300],
           "id": "street-queue-east-ave-300",
           "yaw": 1
@@ -97607,7 +97643,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [276.9, 0, 167.65],
           "id": "street-parked-east-ave-168",
           "yaw": 180
@@ -97768,7 +97804,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [35.15, 0, 71.1],
           "id": "street-parked-north-st-35",
           "yaw": 90
@@ -97835,7 +97871,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [114.35, 0, 78.9],
           "id": "street-parked-north-st-114",
           "yaw": -90
@@ -98134,7 +98170,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [132.95, 0, 270.9],
           "id": "street-parked-delmar-st-133",
           "yaw": -90
@@ -98269,7 +98305,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [309.65, 0, 270.9],
           "id": "street-parked-delmar-st-310",
           "yaw": -90
@@ -98549,7 +98585,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [188.4, 0.16, 225.5],
           "id": "motorpool-7-box-van",
           "yaw": 88,
@@ -98561,7 +98597,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [210.4, 0.16, 228],
           "id": "motorpool-8-box-van",
           "yaw": 2,
@@ -98682,7 +98718,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [44, 0.15, 89.5],
           "id": "gap-pharmacy-yard-1",
           "yaw": 86
@@ -98763,7 +98799,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [221.6, 0, 219],
           "id": "gap-alley-lane-2",
           "yaw": 3
@@ -98837,7 +98873,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [176, 0.16, 313.6],
           "id": "gap-bus-queue-9",
           "yaw": 88
@@ -98857,7 +98893,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [224, 0.16, 311],
           "id": "gap-bus-queue-12",
           "yaw": 92
@@ -98911,7 +98947,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-hale-bros",
+          "prefab": "box-van-hale-bros-closed",
           "pos": [328, 0.15, 181],
           "id": "gap-east-lot-5",
           "yaw": -86
@@ -98968,6 +99004,24 @@
           "pos": [93.6, 0, 256.6],
           "id": "gap-ramp-4",
           "yaw": -8
+        },
+        {
+          "type": "lootSpawn",
+          "id": "gap-pharmacy-yard-3-loot",
+          "pos": [56, 2.02, 92.5],
+          "mix": {
+            "blend": "building-site"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "gap-garage-lane-2-loot",
+          "pos": [147, 2.02, 246],
+          "mix": {
+            "blend": "building-site"
+          },
+          "chance": 0.6
         }
       ]
     },
@@ -102694,7 +102748,7 @@
       "nodes": [
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [50, 0, 166.15],
           "id": "breaker-1",
           "yaw": -4
@@ -102743,28 +102797,28 @@
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [140, 0, 75.2],
           "id": "breaker-8",
           "yaw": 0
         },
         {
           "type": "prefab",
-          "prefab": "box-van-swift",
+          "prefab": "box-van-swift-closed",
           "pos": [246, 0, 74.15],
           "id": "breaker-9",
           "yaw": 4
         },
         {
           "type": "prefab",
-          "prefab": "armored-van",
+          "prefab": "armored-van-closed",
           "pos": [150, 0, 267.2],
           "id": "breaker-10",
           "yaw": -4
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [236, 0, 266.15],
           "id": "breaker-11",
           "yaw": 0
@@ -103934,7 +103988,7 @@
           "loot": {
             "container": "toolbox",
             "mix": {
-              "blend": "mechanic",
+              "blend": "toolbox",
               "empty": 0.12
             }
           }
@@ -103995,15 +104049,14 @@
         },
         {
           "type": "prefab",
-          "prefab": "toolbox",
+          "prefab": "tool-chest",
           "pos": [295.6, 0.15, 193.4],
-          "id": "phone-repair-loot-toolbox-2",
+          "id": "phone-repair-loot-tool-chest",
           "yaw": 180,
           "loot": {
-            "container": "toolbox",
+            "container": "tool-cabinet",
             "mix": {
-              "blend": "repair-bench",
-              "empty": 0.11
+              "blend": "tool-chest"
             }
           }
         },
@@ -104066,7 +104119,7 @@
           "loot": {
             "container": "toolbox",
             "mix": {
-              "blend": "mechanic",
+              "blend": "toolbox",
               "empty": 0.09
             }
           }
@@ -104478,7 +104531,7 @@
       "hearingScale": "fbccebab4a05",
       "scavStartShare": "7177575ab526",
       "scavPerSlot": "77de68daecd8",
-      "pmcs": "c0de4c21eed7",
+      "pmcs": "c8f6fe8ef9a8",
       "zones": "085d8c4732a9"
     },
     "groups": {
@@ -104493,20 +104546,20 @@
       "markings": "fae1e10004c6",
       "street-furniture": "e8b0951547e2",
       "places/hotel/hotel-structure": "bd902c29b380",
-      "places/hotel/hotel-furniture": "1296f97d2b95",
+      "places/hotel/hotel-furniture": "c169e28b2591",
       "places/hotel/hotel-court": "611510fc0329",
       "places/hotel/hotel-outside": "b6a0d1a552f2",
       "places/hotel": "b1aff7e00db1",
       "places/office/office-structure": "cde1f789c410",
-      "places/office/office-furniture": "85fb9762fc3d",
+      "places/office/office-furniture": "7fac07e1e6fb",
       "places/office/office-outside": "e2659ffec3b2",
       "places/office": "ecef38c9229b",
       "places/bank/bank-ground": "fc1e36361f34",
       "places/bank/bank-vault": "7561b159df11",
       "places/bank/bank-outside": "a3b2c7713f09",
       "places/bank": "efb0ead9b093",
-      "places/supermarket/market-structure": "aacb9e719127",
-      "places/supermarket/market-furniture": "fb788956a0b3",
+      "places/supermarket/market-structure": "ffae3cc325e3",
+      "places/supermarket/market-furniture": "c11db333c60e",
       "places/supermarket/market-outside": "83bfd8548fa1",
       "places/supermarket": "029d46bd2e2a",
       "places/garage/garage-structure": "baaf2825aeaf",
@@ -104526,8 +104579,8 @@
       "places/restaurant/restaurant-building": "992e179d122c",
       "places/restaurant/restaurant-furniture": "dca444d13da2",
       "places/restaurant": "adb18ea79bc6",
-      "places/laundromat/laundromat-inside": "9723dd33c13e",
-      "places/laundromat/laundromat-furniture": "62a42474da10",
+      "places/laundromat/laundromat-inside": "46fe24670802",
+      "places/laundromat/laundromat-furniture": "c0e69c3f8645",
       "places/laundromat/laundromat-outside": "1699c55d3a4f",
       "places/laundromat": "d455ddbdd394",
       "places/pawn/pawn-building": "6535329a2aca",
@@ -104572,23 +104625,23 @@
       "places/ce-c": "8f7c9d3ffc2e",
       "places/nw-b": "9bbdb7508b62",
       "places": "32e8f408786c",
-      "service-alley": "0064b9f2dfbf",
+      "service-alley": "e83c7bbb953f",
       "scaffolding": "ffa4674aa2c4",
       "plaza-cover": "f56c16a71264",
       "pocket-square": "f9a276fffe0d",
       "yards": "55be717fa508",
       "ball-court": "8c0e66b9e9e0",
       "street-traffic": "486a0bf4706a",
-      "motor-pool": "c1f0462a6acf",
-      "street-gaps": "e02fba07e7e8",
+      "motor-pool": "7de11f41d8d9",
+      "street-gaps": "cbd2dd436747",
       "checkpoint": "39face0cfbed",
       "cordon": "29c9971f2296",
       "spawn-cover": "66257c63d916",
-      "line-breakers": "96927f51a52e",
+      "line-breakers": "2ab4b935f0f3",
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "e496871285c2"
+      "loot-furniture": "671f9920949e"
     }
   }
 }

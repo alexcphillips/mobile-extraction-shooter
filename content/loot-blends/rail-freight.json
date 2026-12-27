@@ -5,15 +5,17 @@
   "about": "A freight car's or rail shed's load, loose. Loose spots only: it holds the shuttle robot.",
   "mix": {
     "tables": {
-      "rail-cargo": 1,
+      "building-materials": 0.5,
+      "fabrication-stock": 0.145,
+      "building-services": 0.2,
+      "household": 0.2,
+      "machine-parts": 0.12,
+      "documents": 0.04,
       "warehouse-robotics": 0.015,
       "fuel-and-oil": 0.25,
       "mythic-industrial": 0.006,
       "hand-tools": 0.1,
-      "machine-parts": 0.08,
-      "building-services": 0.08,
-      "fabrication-stock": 0.045,
-      "legendary-industrial": 0.036
+      "legendary-industrial": 0.046
     },
     "each": true
   }

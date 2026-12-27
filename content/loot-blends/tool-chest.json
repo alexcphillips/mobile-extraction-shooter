@@ -6,7 +6,7 @@
   "mix": {
     "tables": {
       "power-tools": 1,
-      "machine-parts": 0.8,
+      "machine-parts": 1,
       "hand-tools": 0.3
     },
     "each": true

@@ -22,7 +22,8 @@
 // live map can't roll (and no vendor sells). --errors hides warnings.
 //
 // Limits:
-//   OFTEN_ROLLS 3 and FEW_ITEMS 8: three rolls a raid is a table a player meets most raids.
+//   OFTEN_ROLLS 3 and FEW_ITEMS 8: three picks a raid is a place a player meets most raids;
+//     its items are counted across the tables its blend draws on, never one table alone.
 //   MEDIAN_HIGH 2.5, MEDIAN_LOW 0.25: rolls per raid against the median of the map's items
 //     of the same rarity and category. MEDIAN_GROUP 6: only among that many items or more.
 //   OVERFLOW_SHARE 0.01: a container kind and mix that loses an item to a full grid in one
@@ -47,7 +48,7 @@ const LIMITS = {
   kindMin: 1,
   barterFound: { 2: 0.25, 3: 0.1 },
 };
-const LIVE = ['calder'];
+const LIVE = ['calder', 'harbor'];
 // Counts for what can roll, but its shares, medians and targets are not judged.
 const PRESENCE_ONLY = ['tutorial'];
 
@@ -126,8 +127,14 @@ for (const id of [...LIVE, ...PRESENCE_ONLY]) {
         Object.keys(m.mix.tables).length > 1,
     )
     .map((m) => m.id);
+  const sources = [...L.bySource, ...B.bySource].map(([s, v]) => ({
+    id: s,
+    tables: [...v.tables],
+    rolls: v.rolls,
+  }));
   maps.push({
     id,
+    sources,
     overflows: overflows(map),
     volume: LIVE.includes(id),
     ownMixes,

@@ -7,8 +7,8 @@
   "color": "#6f8fb3",
   "levels": [
     { "rep": 0.2, "spent": 50000 },
-    { "rep": 0.4, "spent": 250000 },
-    { "rep": 0.6, "spent": 750000 }
+    { "rep": 0.5, "spent": 250000 },
+    { "rep": 0.8, "spent": 750000 }
   ],
   "requires": ["street-sweep", "contractors"],
   "sells": [
@@ -79,7 +79,7 @@
       "item": "mag-545x39-95",
       "level": 2,
       "barter": [
-        { "item": "compressed-air-tank", "count": 1 },
+        { "item": "fire-extinguisher", "count": 1 },
         { "item": "steel-angle-bar", "count": 1 }
       ]
     },

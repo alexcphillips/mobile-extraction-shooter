@@ -188,11 +188,11 @@
       "oneOf": {
         "prefabs": {
           "duffle-bag": 2,
-          "toolbox": 2,
+          "toolbox": 1,
           "ems-bag": 0.7,
           "footlocker": 1
         },
-        "empty": 5.7
+        "empty": 6.7
       }
     }
   ]

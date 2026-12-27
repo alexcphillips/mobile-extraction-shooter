@@ -114,14 +114,27 @@ describe('loot-check', () => {
     expect(codes(checkLoot(w, {}, LIMITS)).sort()).toEqual(['never-rolled', 'unrolled-table']);
   });
 
-  it('errs on a table rolled often with too few items', () => {
+  it('errs on a place rolled often that draws on too few items', () => {
     const w = world();
-    w.tables.set('fridge', { id: 'fridge', items: ids(3).map((item) => ({ item, weight: 1 })) });
-    w.maps[0].tableRolls.set('fridge', 3);
+    const short = (id, from) =>
+      w.tables.set(id, { id, items: ids(4).map((_, k) => ({ item: `i${from + k}`, weight: 1 })) });
+    short('fridge', 0);
+    short('pantry', 4);
+    w.maps[0].tableRolls.set('fridge', 3).set('pantry', 3);
+    w.maps[0].sources = [{ id: 'kind fridge', tables: ['fridge'], rolls: 3 }];
     expect(codes(checkLoot(w, {}, LIMITS))).toEqual(['few-items']);
+    expect(
+      codes(checkLoot(w, { 'few-items': { 'kind fridge': 'short by nature' } }, LIMITS)),
+    ).toEqual([]);
     // rolled less often, it's fine
-    w.maps[0].tableRolls.set('fridge', 2.9);
+    w.maps[0].sources = [{ id: 'kind fridge', tables: ['fridge'], rolls: 2.9 }];
     expect(codes(checkLoot(w, {}, LIMITS))).toEqual([]);
+    // two short tables in one blend hold eight between them: the blend is judged, not the table
+    w.maps[0].sources = [{ id: 'blend kitchen', tables: ['fridge', 'pantry'], rolls: 9 }];
+    expect(codes(checkLoot(w, {}, LIMITS))).toEqual([]);
+    // the same item in both tables counts once
+    short('pantry', 2);
+    expect(codes(checkLoot(w, {}, LIMITS))).toEqual(['few-items']);
   });
 
   it('errs on a pricier item weighted above a cheaper one of its rarity', () => {
