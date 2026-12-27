@@ -63,9 +63,7 @@ const PIECES = [
   ['office', 'board-laptop', 'laptop-bag', 'office-board-conference-table-long-1', 177.6, 219.3, 180],
   // the law firm's files: two drawers in the records room, two on the associates' floor
   ['office', 'archive-files', 'filing-cabinet', 'office-records-plan-chest-1', 144.6, 216.77, -90],
-  ['office', 'archive-files-2', 'filing-cabinet', 'office-records-plan-chest-1', 144.6, 217.47, -90],
   ['office', 'associates-files', 'filing-cabinet', 'office-associates-desk-1', 140.52, 196.54, 90],
-  ['office', 'associates-files-2', 'filing-cabinet', 'office-associates-desk-1', 140.52, 197.24, 90],
   // Bank
   // the bank's safe, in the locked deposit room (the user's call)
   ['bank', 'manager-safe', 'office-safe', 'bank-deposit-deposit-boxes-1', 119.4, 161.5, 180],
@@ -75,10 +73,9 @@ const PIECES = [
   ['bank', 'vault-bag', 'duffle-bag', 'bank-deposit-deposit-boxes-1', 122.4, 153.6, 60],
   ['bank', 'manager-desk', 'executive-desk', 'bank-manager-metal-shelving-1', 116, 171.6, 180],
   ['bank', 'manager-files', 'filing-cabinet', 'bank-manager-metal-shelving-1', 113.6, 173.5, 180],
-  // the accounts office's ledgers, the loans office's files
+  // the accounts office's ledgers. One cabinet where a room has files (the user's call):
+  // a pair side by side is two searches for the same papers.
   ['bank', 'accounts-files-1', 'filing-cabinet', 'bank-accounts-metal-shelving-1', 108.6, 142.35, 0],
-  ['bank', 'accounts-files-2', 'filing-cabinet', 'bank-accounts-metal-shelving-1', 109.15, 142.35, 0],
-  ['bank', 'loans-files', 'filing-cabinet', 'bank-manager-metal-shelving-1', 113.0, 173.5, 180],
   // Laundromat, the decon point: the crew's footlockers by their cots
   ['laundromat', 'crew-locker-1', 'footlocker', 'laundromat-f14-army-cot', 147.35, 55.9, 0],
   ['laundromat', 'crew-locker-2', 'footlocker', 'laundromat-f14-army-cot', 144.1, 55.9, 0],
@@ -275,9 +272,7 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill(
     [
       'office-loot-archive-files',
-      'office-loot-archive-files-2',
       'office-loot-associates-files',
-      'office-loot-associates-files-2',
       'grocery-loot-office-files',
     ],
     blend('records-cabinet'),
@@ -287,8 +282,6 @@ export function calderLoot(nodes, lib, prefabs) {
     [
       'bank-loot-manager-files',
       'bank-loot-accounts-files-1',
-      'bank-loot-accounts-files-2',
-      'bank-loot-loans-files',
     ],
     blend('bank-records'),
   );
