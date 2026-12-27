@@ -2,14 +2,18 @@
   "formatVersion": 1,
   "id": "ship-cargo",
   "name": "Ship's cargo",
-  "about": "A ship's hold: industrial cargo, freight, a top piece rarely.",
+  "about": "A ship's hold: building materials, tools and plant in freight, a top piece rarely.",
   "mix": {
     "tables": {
-      "industrial": 1,
       "rail-cargo": 0.6,
-      "legendary-industrial": 0.06,
-      "building-materials": 0.3,
-      "mythic-industrial": 0.006
+      "mythic-industrial": 0.006,
+      "building-materials": 0.65,
+      "hand-tools": 0.2,
+      "building-services": 0.1,
+      "machine-parts": 0.15,
+      "electrical": 0.1,
+      "fabrication-stock": 0.09,
+      "legendary-industrial": 0.085
     },
     "each": true
   }

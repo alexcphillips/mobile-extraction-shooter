@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "fabrication-stock",
+  "name": "Fabrication stock",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "wood-board",
+      "weight": 1
+    },
+    {
+      "item": "fiberglass-roll",
+      "weight": 1.5
+    },
+    {
+      "item": "steel-angle-bar",
+      "weight": 1
+    },
+    {
+      "item": "titanium-turbine-blade",
+      "weight": 1.2
+    },
+    {
+      "item": "steel-framing",
+      "weight": 1.1
+    },
+    {
+      "item": "ballistic-glass-panel",
+      "weight": 1
+    },
+    {
+      "item": "kevlar-composite-sheet",
+      "weight": 0.5
+    },
+    {
+      "item": "carbon-fiber-laminate",
+      "weight": 0.48
+    }
+  ]
+}

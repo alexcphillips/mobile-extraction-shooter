@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "building-maintenance",
+  "name": "Building maintenance",
+  "about": "A big building's maintenance stores at its service dock: spares for its cooling, pumps and fans, sheet and bar stock, a few electrical parts and tools.",
+  "mix": {
+    "tables": {
+      "building-services": 1,
+      "fabrication-stock": 0.3,
+      "electrical": 0.1,
+      "hand-tools": 0.05,
+      "legendary-industrial": 0.08
+    },
+    "each": true
+  }
+}

@@ -5,11 +5,17 @@
   "about": "A warehouse's stock in transit.",
   "mix": {
     "tables": {
-      "industrial": 1,
       "household": 0.7,
       "electronics": 0.7,
-      "building-materials": 0.3,
-      "mythic-industrial": 0.006
+      "mythic-industrial": 0.006,
+      "hand-tools": 0.2,
+      "building-materials": 0.65,
+      "building-services": 0.12,
+      "electrical": 0.2,
+      "machine-parts": 0.15,
+      "power-tools": 0.05,
+      "fabrication-stock": 0.08,
+      "legendary-industrial": 0.03
     },
     "each": true
   }

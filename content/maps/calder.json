@@ -17089,6 +17089,33 @@
                     "blend": "freight-floor"
                   },
                   "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-dock-crate-pallet-1-loot",
+                  "pos": [198, 2.02, 90.2],
+                  "mix": {
+                    "blend": "building-maintenance"
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-dock-crate-pallet-2-loot",
+                  "pos": [198, 2.02, 91.8],
+                  "mix": {
+                    "blend": "building-maintenance"
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-dock-metal-shelving-1-loot",
+                  "pos": [196.45, 1.12, 87],
+                  "mix": {
+                    "blend": "building-maintenance"
+                  },
+                  "chance": 0.7
                 }
               ]
             },
@@ -26997,6 +27024,33 @@
                   "pos": [175.5, 8.14, 214],
                   "mix": {
                     "blend": "office-intel"
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "office-dock-crate-pallet-1-loot",
+                  "pos": [148.1, 2.02, 222.8],
+                  "mix": {
+                    "blend": "building-maintenance"
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "office-dock-crate-pallet-2-loot",
+                  "pos": [149.6, 2.02, 222.8],
+                  "mix": {
+                    "blend": "building-maintenance"
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "office-dock-metal-shelving-1-loot",
+                  "pos": [149.9, 1.12, 227.55],
+                  "mix": {
+                    "blend": "building-maintenance"
                   },
                   "chance": 0.7
                 }
@@ -104437,12 +104491,12 @@
       "markings": "fae1e10004c6",
       "street-furniture": "e8b0951547e2",
       "places/hotel/hotel-structure": "bd902c29b380",
-      "places/hotel/hotel-furniture": "caa6376a2a8e",
+      "places/hotel/hotel-furniture": "1296f97d2b95",
       "places/hotel/hotel-court": "611510fc0329",
       "places/hotel/hotel-outside": "b6a0d1a552f2",
       "places/hotel": "b1aff7e00db1",
       "places/office/office-structure": "cde1f789c410",
-      "places/office/office-furniture": "b064875e6872",
+      "places/office/office-furniture": "85fb9762fc3d",
       "places/office/office-outside": "e2659ffec3b2",
       "places/office": "ecef38c9229b",
       "places/bank/bank-ground": "1f1946d347c6",

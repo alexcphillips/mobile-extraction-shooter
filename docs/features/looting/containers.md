@@ -29,6 +29,7 @@ What can be searched, how full it is and what each kind holds, so a player learn
 - **A lab coat holds its pockets' worth** *(user's call)*: small common lab things, a little cash, now and then a key.
 - **Handgun rounds are personal things** *(user's call)*: they roll from `personal-kit` (bags, glove boxes, bedsides), not from `household`.
 - **The `toolbox` holds hand tools and the consumables used on a job; the tool chest (`tool-cabinet`) holds power tools and machine parts**, the better find.
+- **A scav's body holds pocket-size tools** *(user's call)*: of the workshop tables it rolls `hand-tools` only, never appliances, sheet stock or machine parts.
 - **Fuel lies loose around industrial places** *(user's call)*: `fuel-and-oil` rolls from fuel stores and from the loose-only industrial blends (`freight-floor`, `rail-freight`), never a car trunk or a toolbox, and isn't a common find.
 - **Weapon crates go only in key high-risk places** *(user's call)*: places that are contested or held by the AI, never on a spawn's doorstep. Ammo crates can be spread more widely, at places where someone would keep rounds (a hunter's cabin, a scav post, a sniper's perch).
 

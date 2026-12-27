@@ -89468,7 +89468,7 @@
               "type": "lootSpawn",
               "id": "welding-shelf-loot",
               "pos": [-2, 0.97, -5.1],
-              "lootTable": "industrial",
+              "lootTable": "hand-tools",
               "chance": 0.6
             }
           ]
@@ -101687,7 +101687,7 @@
                     "container": "metal-cabinet",
                     "mix": {
                       "tables": {
-                        "industrial": 0.5
+                        "hand-tools": 0.5
                       },
                       "empty": 0.8
                     }
@@ -141894,7 +141894,7 @@
           "type": "lootSpawn",
           "id": "plot-lockup-shelf-loot",
           "pos": [-3.6, 0.97, -1],
-          "lootTable": "industrial",
+          "lootTable": "hand-tools",
           "chance": 0.6
         }
       ]

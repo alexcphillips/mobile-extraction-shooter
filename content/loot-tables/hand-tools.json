@@ -49,7 +49,7 @@
     },
     {
       "item": "bolt-cutters",
-      "weight": 0.7
+      "weight": 0.5
     },
     {
       "item": "caulk-tube",
@@ -69,7 +69,7 @@
     },
     {
       "item": "hydraulic-fluid",
-      "weight": 0.6
+      "weight": 0.5
     }
   ]
 }

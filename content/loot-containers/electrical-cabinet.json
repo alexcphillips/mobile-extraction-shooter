@@ -5,8 +5,8 @@
   "grid": [3, 4],
   "loot": {
     "tables": {
-      "electrical": 0.8,
-      "industrial": 0.2
+      "electrical": 0.9,
+      "hand-tools": 0.1
     },
     "empty": 0.15
   },

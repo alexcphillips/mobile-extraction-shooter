@@ -5,12 +5,19 @@
   "about": "Goods loose on a warehouse or cargo floor (a pallet, a belt, a crate's top), now and then a shuttle robot. Loose spots only: the robot never goes in a container.",
   "mix": {
     "tables": {
-      "industrial": 1,
       "household": 0.7,
       "electronics": 0.7,
       "warehouse-robotics": 0.015,
       "fuel-and-oil": 0.3,
-      "mythic-industrial": 0.006
+      "mythic-industrial": 0.006,
+      "hand-tools": 0.2,
+      "building-materials": 0.45,
+      "building-services": 0.12,
+      "electrical": 0.22,
+      "machine-parts": 0.15,
+      "power-tools": 0.05,
+      "fabrication-stock": 0.09,
+      "legendary-industrial": 0.03
     },
     "each": true
   }

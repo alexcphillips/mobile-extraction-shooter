@@ -6,8 +6,7 @@
   "mix": {
     "tables": {
       "personal-kit": 1,
-      "hand-tools": 0.6,
-      "industrial": 0.3
+      "hand-tools": 0.9
     },
     "each": true
   }

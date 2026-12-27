@@ -6,11 +6,14 @@
   "mix": {
     "tables": {
       "rail-cargo": 1,
-      "industrial": 0.3,
       "warehouse-robotics": 0.015,
-      "legendary-industrial": 0.03,
       "fuel-and-oil": 0.25,
-      "mythic-industrial": 0.006
+      "mythic-industrial": 0.006,
+      "hand-tools": 0.1,
+      "machine-parts": 0.08,
+      "building-services": 0.08,
+      "fabrication-stock": 0.045,
+      "legendary-industrial": 0.036
     },
     "each": true
   }

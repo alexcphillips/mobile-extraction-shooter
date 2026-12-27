@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "id": "building-services",
+  "name": "Building services",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "security-keypad",
+      "weight": 4
+    },
+    {
+      "item": "refrigerant-canister",
+      "weight": 4
+    },
+    {
+      "item": "dehumidifier",
+      "weight": 2.5
+    },
+    {
+      "item": "corrugated-tubing",
+      "weight": 2
+    },
+    {
+      "item": "digital-thermostat",
+      "weight": 2
+    },
+    {
+      "item": "pool-pump-impeller-assembly",
+      "weight": 2
+    },
+    {
+      "item": "fire-extinguisher",
+      "weight": 2
+    },
+    {
+      "item": "condenser-coil",
+      "weight": 2
+    },
+    {
+      "item": "industrial-air-duct-fan",
+      "weight": 2
+    },
+    {
+      "item": "portable-ac",
+      "weight": 2
+    }
+  ]
+}

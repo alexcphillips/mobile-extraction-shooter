@@ -5,9 +5,15 @@
   "grid": [3, 5],
   "loot": {
     "tables": {
-      "industrial": 0.5,
       "household": 0.3,
-      "documents": 0.2
+      "documents": 0.2,
+      "hand-tools": 0.1,
+      "building-materials": 0.15,
+      "building-services": 0.1,
+      "electrical": 0.1,
+      "machine-parts": 0.05,
+      "fabrication-stock": 0.08,
+      "legendary-industrial": 0.01
     },
     "empty": 0.15
   },

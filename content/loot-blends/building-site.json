@@ -5,9 +5,10 @@
   "about": "A building site's stock and tools.",
   "mix": {
     "tables": {
-      "building-materials": 1,
-      "industrial": 0.6,
-      "power-tools": 0.4
+      "power-tools": 0.4,
+      "building-materials": 1.3,
+      "hand-tools": 0.25,
+      "building-services": 0.1
     },
     "each": true
   }

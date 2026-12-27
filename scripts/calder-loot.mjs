@@ -923,5 +923,24 @@ export function calderLoot(nodes, lib, prefabs) {
     { chance: 0.5 },
   );
 
+  // What keeps the two big buildings running, at their service docks: the hotel's and the
+  // office tower's maintenance stores (cooling, pumps and fans, sheet and bar stock). The
+  // town's only places for those Hangar inputs, so they're worth the trip to a dock.
+  L.spots(
+    [
+      'hotel-dock-crate-pallet-1',
+      'hotel-dock-crate-pallet-2',
+      'office-dock-crate-pallet-1',
+      'office-dock-crate-pallet-2',
+    ],
+    blend('building-maintenance'),
+    { chance: 0.7 },
+  );
+  L.spots(
+    ['hotel-dock-metal-shelving-1', 'office-dock-metal-shelving-1'],
+    blend('building-maintenance'),
+    { chance: 0.7, under: 1.3 },
+  );
+
   L.done('calder');
 }
