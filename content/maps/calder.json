@@ -49275,8 +49275,8 @@
                 {
                   "id": "phone-repair-wall-1",
                   "type": "wall",
-                  "pos": [292, 0.15, 174],
-                  "size": [20.2, 3.8, 0.2],
+                  "pos": [287, 0.15, 178],
+                  "size": [10.2, 3.8, 0.2],
                   "color": "#55665a",
                   "openings": []
                 },
@@ -49294,78 +49294,70 @@
                 {
                   "id": "phone-repair-wall-3",
                   "type": "wall",
-                  "pos": [297, 0.15, 184],
-                  "size": [9.8, 3.8, 0.2],
-                  "color": "#d3d8d4",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "pos": [297.1, 0.15, 182],
+                  "size": [10, 3.8, 0.2],
+                  "color": "#55665a",
+                  "openings": []
                 },
                 {
                   "id": "phone-repair-wall-4",
                   "type": "wall",
-                  "pos": [282, 0.15, 184],
+                  "pos": [282, 0.15, 186],
                   "yaw": 90,
-                  "size": [19.8, 3.8, 0.2],
+                  "size": [15.8, 3.8, 0.2],
                   "color": "#55665a",
                   "openings": [
-                    { "along": 2, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 6.6, "width": 3.6, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" },
-                    { "along": -4, "width": 4.4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
+                    { "along": 4, "width": 2, "bottom": 0, "top": 2.4 },
+                    { "along": -2, "width": 4.4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
                   ]
                 },
                 {
                   "id": "phone-repair-wall-5",
                   "type": "wall",
-                  "pos": [292, 0.15, 184],
+                  "pos": [292, 0.15, 186],
                   "yaw": 90,
-                  "size": [19.8, 3.8, 0.2],
+                  "size": [15.8, 3.8, 0.2],
                   "color": "#55665a",
                   "openings": [
-                    { "along": 6, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -6, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    { "along": 1.4, "width": 1.6, "bottom": 0, "top": 2.4 },
+                    { "along": -5, "width": 1.4, "bottom": 0, "top": 2.2 }
                   ]
                 },
                 {
                   "id": "phone-repair-wall-6",
                   "type": "wall",
-                  "pos": [302, 0.15, 184],
+                  "pos": [302, 0.15, 188],
                   "yaw": 90,
-                  "size": [19.8, 3.8, 0.2],
+                  "size": [11.8, 3.8, 0.2],
                   "color": "#55665a",
                   "openings": []
                 },
                 {
                   "id": "phone-repair-wall-7",
                   "type": "door",
-                  "pos": [292, 0.15, 190],
+                  "pos": [292, 0.15, 191],
                   "yaw": 90,
-                  "size": [1.36, 2.18],
-                  "color": "#33403a"
-                },
-                {
-                  "id": "phone-repair-wall-8",
-                  "type": "door",
-                  "pos": [297, 0.15, 184],
                   "size": [1.36, 2.18],
                   "color": "#33403a"
                 },
                 {
                   "id": "phone-repair-sealed-1",
                   "type": "box",
-                  "pos": [295, 0.15, 169.9],
-                  "size": [26.2, 3.8, 8],
+                  "pos": [295, 0.15, 171.9],
+                  "size": [26.2, 3.8, 12],
                   "color": "#55665a"
                 },
                 {
                   "id": "phone-repair-sealed-2",
                   "type": "box",
-                  "pos": [305.1, 0.15, 184],
-                  "size": [6, 3.8, 20.2],
+                  "pos": [305.1, 0.15, 186],
+                  "size": [6, 3.8, 16.2],
                   "color": "#55665a"
                 },
                 {
                   "type": "box",
-                  "pos": [292.001, 0.15, 184],
-                  "size": [20.198, 0.04, 20.2],
+                  "pos": [292.001, 0.15, 186],
+                  "size": [20.198, 0.04, 16.2],
                   "color": "#8f9690",
                   "collide": false,
                   "id": "phone-repair-floor"
@@ -49379,8 +49371,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [292, 3.91, 184],
-                  "size": [19.8, 0.04, 19.8],
+                  "pos": [292, 3.91, 186],
+                  "size": [19.8, 0.04, 15.8],
                   "color": "#d5d2c8",
                   "collide": false,
                   "id": "phone-repair-ceiling"
@@ -49391,7 +49383,7 @@
                   "size": [10, 0.7, 0.08],
                   "color": "#33403a",
                   "collide": false,
-                  "id": "phone-repair-trim-3"
+                  "id": "phone-repair-trim-2"
                 },
                 {
                   "type": "box",
@@ -49399,7 +49391,7 @@
                   "size": [4.2, 0.7, 0.08],
                   "color": "#33403a",
                   "collide": false,
-                  "id": "phone-repair-trim-4"
+                  "id": "phone-repair-trim-3"
                 },
                 {
                   "type": "box",
@@ -49407,7 +49399,7 @@
                   "size": [4.2, 0.7, 0.08],
                   "color": "#33403a",
                   "collide": false,
-                  "id": "phone-repair-trim-5"
+                  "id": "phone-repair-trim-4"
                 },
                 {
                   "type": "box",
@@ -49415,7 +49407,7 @@
                   "size": [4.4, 0.18, 0.1],
                   "color": "#33403a",
                   "collide": false,
-                  "id": "phone-repair-trim-6"
+                  "id": "phone-repair-trim-5"
                 },
                 {
                   "type": "box",
@@ -49423,47 +49415,23 @@
                   "size": [4.4, 0.22, 0.1],
                   "color": "#33403a",
                   "collide": false,
-                  "id": "phone-repair-trim-7"
+                  "id": "phone-repair-trim-6"
                 },
                 {
                   "type": "box",
-                  "pos": [281.86, 0.15, 177.55],
-                  "size": [0.08, 0.7, 6.9],
+                  "pos": [281.86, 0.15, 179.55],
+                  "size": [0.08, 0.7, 2.9],
                   "color": "#33403a",
                   "collide": false,
                   "id": "phone-repair-trim-8"
                 },
                 {
                   "type": "box",
-                  "pos": [281.86, 0.15, 183.5],
-                  "size": [0.08, 0.7, 1],
+                  "pos": [281.86, 0.15, 188.45],
+                  "size": [0.08, 0.7, 10.9],
                   "color": "#33403a",
                   "collide": false,
                   "id": "phone-repair-trim-9"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.86, 0.15, 188.95],
-                  "size": [0.08, 0.7, 9.9],
-                  "color": "#33403a",
-                  "collide": false,
-                  "id": "phone-repair-trim-10"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 1.02, 177.4],
-                  "size": [0.1, 0.18, 4],
-                  "color": "#33403a",
-                  "collide": false,
-                  "id": "phone-repair-trim-11"
-                },
-                {
-                  "type": "box",
-                  "pos": [281.85, 2.9, 177.4],
-                  "size": [0.1, 0.22, 4],
-                  "color": "#33403a",
-                  "collide": false,
-                  "id": "phone-repair-trim-12"
                 },
                 {
                   "type": "box",
@@ -49471,7 +49439,7 @@
                   "size": [0.1, 0.18, 4.8],
                   "color": "#33403a",
                   "collide": false,
-                  "id": "phone-repair-trim-13"
+                  "id": "phone-repair-trim-10"
                 },
                 {
                   "type": "box",
@@ -49479,7 +49447,7 @@
                   "size": [0.1, 0.22, 4.8],
                   "color": "#33403a",
                   "collide": false,
-                  "id": "phone-repair-trim-14"
+                  "id": "phone-repair-trim-11"
                 },
                 {
                   "type": "box",
@@ -49967,155 +49935,158 @@
               "nodes": [
                 {
                   "type": "prefab",
-                  "prefab": "pawn-case",
-                  "pos": [286.4, 0.15, 178.6],
-                  "id": "phone-repair-f1-pawn-case",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "hardware-shelf",
-                  "pos": [286.2, 0.15, 184.8],
-                  "id": "phone-repair-f2-hardware-shelf",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "tech-display-table",
-                  "pos": [287, 0.15, 189.6],
-                  "id": "phone-repair-f3-tech-display-table",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "retail-wall-shelf",
-                  "pos": [286, 0.15, 174.4],
-                  "id": "phone-repair-f4-retail-wall-shelf"
-                },
-                {
-                  "type": "prefab",
                   "prefab": "till-counter",
-                  "pos": [290.2, 0.15, 181.2],
-                  "id": "phone-repair-f5-till-counter",
+                  "pos": [290.3, 0.15, 184.6],
+                  "id": "phone-repair-shop-till-counter-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
+                  "prefab": "pawn-case",
+                  "pos": [287, 0.15, 178.45],
+                  "id": "phone-repair-shop-pawn-case-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "retail-wall-shelf",
+                  "pos": [290.3, 0.15, 178.35],
+                  "id": "phone-repair-shop-retail-wall-shelf-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "hardware-shelf",
+                  "pos": [286.4, 0.15, 187],
+                  "id": "phone-repair-shop-hardware-shelf-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bin-shelving",
+                  "pos": [291.6, 0.15, 187.9],
+                  "id": "phone-repair-shop-bin-shelving-1",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "tech-display-table",
+                  "pos": [285.6, 0.15, 191.6],
+                  "id": "phone-repair-shop-tech-display-table-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "repair-bench",
+                  "pos": [290.4, 0.15, 193.5],
+                  "id": "phone-repair-shop-repair-bench-1",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "waiting-seats",
+                  "pos": [282.65, 0.15, 184.5],
+                  "id": "phone-repair-shop-waiting-seats-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [283, 0.15, 193],
-                  "id": "phone-repair-f6-potted-plant"
+                  "pos": [283, 0.15, 179.2],
+                  "id": "phone-repair-shop-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "workbench",
-                  "pos": [297, 0.15, 174.7],
-                  "id": "phone-repair-f7-workbench"
+                  "pos": [296, 0.15, 182.55],
+                  "id": "phone-repair-workshop-workbench-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "workbench",
-                  "pos": [301.3, 0.15, 179],
-                  "id": "phone-repair-f8-workbench",
+                  "pos": [301.45, 0.15, 186],
+                  "id": "phone-repair-workshop-workbench-2",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
-                  "pos": [295.4, 0.15, 180.4],
-                  "id": "phone-repair-f9-metal-desk"
+                  "pos": [299.6, 0.15, 182.5],
+                  "id": "phone-repair-workshop-metal-desk-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-chair",
-                  "pos": [295.4, 0.15, 181.4],
-                  "id": "phone-repair-f10-office-chair",
-                  "yaw": 180
+                  "pos": [299.6, 0.15, 183.4],
+                  "id": "phone-repair-workshop-office-chair-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [293, 0.15, 183.5],
-                  "id": "phone-repair-f11-metal-shelving",
-                  "yaw": 180
+                  "pos": [296, 0.15, 188],
+                  "id": "phone-repair-workshop-metal-shelving-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [301.5, 0.15, 187],
-                  "id": "phone-repair-f12-metal-shelving",
+                  "pos": [297.2, 0.15, 188],
+                  "id": "phone-repair-workshop-metal-shelving-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [298.4, 0.15, 188],
+                  "id": "phone-repair-workshop-metal-shelving-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [301.65, 0.15, 189],
+                  "id": "phone-repair-workshop-metal-shelving-4",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [301.5, 0.15, 188.3],
-                  "id": "phone-repair-f13-metal-shelving",
+                  "pos": [301.65, 0.15, 190.2],
+                  "id": "phone-repair-workshop-metal-shelving-5",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [297.4, 0.15, 188.4],
-                  "id": "phone-repair-f14-metal-shelving"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [298.6, 0.15, 188.4],
-                  "id": "phone-repair-f15-metal-shelving"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [293.2, 0.15, 193],
-                  "id": "phone-repair-f16-stock-cartons"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [293, 0.15, 186.4],
-                  "id": "phone-repair-f17-stock-cartons",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "hardware-shelf",
-                  "pos": [288.8, 0.15, 185.6],
-                  "id": "phone-repair-f18-hardware-shelf",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "repair-bench",
-                  "pos": [289.6, 0.15, 174.55],
-                  "id": "phone-repair-f19-repair-bench"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "bin-shelving",
-                  "pos": [291.58, 0.15, 184.2],
-                  "id": "phone-repair-f20-bin-shelving",
+                  "pos": [292.35, 0.15, 187.2],
+                  "id": "phone-repair-workshop-metal-shelving-6",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "bin-shelving",
-                  "pos": [291.58, 0.15, 187.08],
-                  "id": "phone-repair-f21-bin-shelving",
+                  "prefab": "metal-shelving",
+                  "pos": [292.35, 0.15, 188.4],
+                  "id": "phone-repair-workshop-metal-shelving-7",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
                   "prefab": "stock-cartons",
-                  "pos": [301.2, 0.15, 191.8],
-                  "id": "phone-repair-f22-stock-cartons",
+                  "pos": [293, 0.15, 193.2],
+                  "id": "phone-repair-workshop-stock-cartons-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-cartons",
+                  "pos": [294.3, 0.15, 193.2],
+                  "id": "phone-repair-workshop-stock-cartons-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-cartons",
+                  "pos": [301.2, 0.15, 192.6],
+                  "id": "phone-repair-workshop-stock-cartons-3",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-computer",
-                  "pos": [295.3, 0.91, 180.4],
-                  "id": "phone-repair-f23-office-computer",
+                  "pos": [299.5, 0.91, 182.5],
+                  "id": "phone-repair-workshop-office-computer-1",
                   "loot": {
                     "container": "office-computer",
                     "mix": {
@@ -50126,29 +50097,29 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "phone-repair-f1-pawn-case-loot",
-                  "pos": [286.55, 0.72, 178.6],
+                  "id": "phone-repair-shop-pawn-case-1-loot",
+                  "pos": [287, 0.72, 178.6],
                   "lootTable": "electronics",
                   "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "phone-repair-f7-workbench-loot",
-                  "pos": [297, 1.09, 174.7],
+                  "id": "phone-repair-workshop-workbench-1-loot",
+                  "pos": [296, 1.09, 182.55],
                   "lootTable": "electronics",
                   "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "phone-repair-f8-workbench-loot",
-                  "pos": [301.3, 1.09, 179],
+                  "id": "phone-repair-workshop-workbench-2-loot",
+                  "pos": [301.45, 1.09, 186],
                   "lootTable": "electronics",
                   "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "phone-repair-f14-loot",
-                  "pos": [301.5, 1.12, 188.3],
+                  "id": "phone-repair-spares-loot",
+                  "pos": [297.2, 1.12, 188],
                   "mix": {
                     "blend": "repair-bench"
                   },
@@ -50156,8 +50127,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "phone-repair-f22-stock-cartons-loot",
-                  "pos": [301.2, 1.51, 191.8],
+                  "id": "phone-repair-workshop-stock-cartons-3-loot",
+                  "pos": [301.2, 1.51, 192.6],
                   "mix": {
                     "blend": "stock-room"
                   },
@@ -103571,7 +103542,7 @@
         {
           "type": "prefab",
           "prefab": "toolbox",
-          "pos": [299.9, 0.15, 188.5],
+          "pos": [300.6, 0.15, 184.2],
           "id": "phone-repair-loot-toolbox-1",
           "loot": {
             "container": "toolbox",
@@ -103584,7 +103555,7 @@
         {
           "type": "prefab",
           "prefab": "toolbox",
-          "pos": [295.2, 0.15, 193.4],
+          "pos": [295.6, 0.15, 193.4],
           "id": "phone-repair-loot-toolbox-2",
           "yaw": 180,
           "loot": {
@@ -104121,8 +104092,8 @@
       "places/pawn/pawn-building": "88189a34fb0a",
       "places/pawn/pawn-furniture": "a0dd76e65cc6",
       "places/pawn": "13b2c1224d35",
-      "places/phone-repair/phone-repair-building": "a17048aaa798",
-      "places/phone-repair/phone-repair-furniture": "27722ae91552",
+      "places/phone-repair/phone-repair-building": "a82a27ce95c5",
+      "places/phone-repair/phone-repair-furniture": "8f7a9ca83198",
       "places/phone-repair": "81df8f185fae",
       "places/bus-lot": "1933880ecbf7",
       "places/grocery/grocery-building": "1b1131fbe3de",
@@ -104176,7 +104147,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "fe47ff755b3d"
+      "loot-furniture": "11c7a7f88358"
     }
   }
 }

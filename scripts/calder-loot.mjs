@@ -106,8 +106,8 @@ const PIECES = [
   ['pawn', 'cabinet', 'metal-cabinet', 'pawn-sales-pawn-case-1', 36.45, 185, 90],
   ['pawn', 'toolbox', 'toolbox', 'pawn-sales-pawn-case-1', 42, 199, 160],
   // Phone repair's back room
-  ['phone-repair', 'toolbox-1', 'toolbox', 'phone-repair-f1-pawn-case', 299.9, 188.5, 0],
-  ['phone-repair', 'toolbox-2', 'toolbox', 'phone-repair-f1-pawn-case', 295.2, 193.4, 180],
+  ['phone-repair', 'toolbox-1', 'toolbox', 'phone-repair-shop-pawn-case-1', 300.6, 184.2, 0],
+  ['phone-repair', 'toolbox-2', 'toolbox', 'phone-repair-shop-pawn-case-1', 295.6, 193.4, 180],
   // The motor pool: the crews' kit
   ['motorpool', 'tent-kit', 'medical-crate', 'motorpool-15-army-tent', 201.4, 209.4, 0],
   ['motorpool', 'locker', 'footlocker', 'motorpool-15-army-tent', 203.6, 209, 0],
@@ -634,16 +634,16 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('pawn-sales-wardrobe-1', blend('home', 0.17));
   L.fill('pawn-loot-tools', blend('tool-chest'));
 
-  L.spots(['phone-repair-f1-pawn-case'], 'electronics', { chance: 0.6, ...IN_CASE });
-  L.spots(['phone-repair-f7-workbench', 'phone-repair-f8-workbench'], 'electronics', {
+  L.spots(['phone-repair-shop-pawn-case-1'], 'electronics', { chance: 0.6, ...IN_CASE });
+  L.spots(['phone-repair-workshop-workbench-1', 'phone-repair-workshop-workbench-2'], 'electronics', {
     chance: 0.6,
     under: 1.3,
   });
-  L.spot('phone-repair-f13-metal-shelving', 'phone-repair-f14-loot', blend('repair-bench'), {
+  L.spot('phone-repair-workshop-metal-shelving-2', 'phone-repair-spares-loot', blend('repair-bench'), {
     chance: 0.5,
     under: 1.3,
   });
-  L.fill('phone-repair-f23-office-computer', pc);
+  L.fill('phone-repair-workshop-office-computer-1', pc);
   L.fill(
     ['phone-repair-loot-toolbox-1', 'phone-repair-loot-toolbox-2'],
     blend('repair-bench', 0.11),
@@ -914,7 +914,7 @@ export function calderLoot(nodes, lib, prefabs) {
       'pharmacy-receiving-crate-pallet-1',
       'liquor-stock-crate-pallet-1',
       'grocery-sales-crate-pallet-1',
-      'phone-repair-f22-stock-cartons',
+      'phone-repair-workshop-stock-cartons-3',
       'hunting-f31-stock-crate',
     ],
     blend('stock-room'),

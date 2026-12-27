@@ -22,6 +22,7 @@ const T = placer({
   'tv-unit': [1.9, 0.47], couch: [1.5, 0.81], 'coffee-table': [1.1, 0.59], 'table-and-chairs': [1.4, 1.85], 'bookcase-tall': [3.08, 0.46, true], desk: [1.6, 0.75], 'coat-rack': [1.46, 0.52, true],
   'pharmacy-gondola': [3, 0.79, true], 'retail-gondola': [3, 0.91], 'retail-wall-shelf': [3, 0.5, true], 'exam-bed': [0.8, 1.9], 'frosted-screen': [2.4, 0.3, true], 'steel-sink': [1.9, 0.62], 'waiting-seats': [2.7, 1.06],
   'pawn-case': [2.44, 0.64], 'pawn-gondola': [3, 0.71, true], 'round-rack': [1.25, 1.26, true], 'evidence-shelf': [1.2, 0.5, true], workbench: [2.44, 0.87], crate: [0.85, 0.85],
+  'hardware-shelf': [2.44, 0.8, true], 'tech-display-table': [2.8, 1.1], 'repair-bench': [2.3, 0.8], 'bin-shelving': [2.86, 0.58, true],
   'floor-lamp': [0.48, 0.48], 'potted-plant': [0.95, 0.97], 'mirror-stand': [0.76, 0.34, true], armchair: [0.86, 0.76],
 });
 
@@ -336,6 +337,59 @@ export const SHOPS = {
       }),
       space('Closed off', 'sealed', [44, 176, 56, 180], { label: [50, 178] }),
       space('Closed off', 'sealed', [44, 196, 56, 200], { label: [50, 198] }),
+    ],
+  },
+  // The phone repair shop: a small trade in the west end of its block, so a small shop: the
+  // front room and the workshop behind it, the rest of the old floor closed off.
+  'phone-repair': {
+    name: 'Phone repair',
+    foot: [282, 174, 302, 194],
+    was: 400,
+    doors: [
+      D(282, 182, 2, 'z', 'outside'), // the front
+      D(297, 194, 1.6, 'x', 'outside'), // the workshop's back door
+      D(292, 184.6, 1.6, 'z', 'open'), // the staff's way behind the counter
+      D(292, 191, 1.4, 'z'), // shop to the workshop
+    ],
+    windows: [W(282, 188, 4.4, 'z'), W(287, 194, 4, 'x')],
+    rooms: [
+      space('Shop', 'room', [282, 178, 292, 194], {
+        key: 'shop',
+        why: 'the counter across from the door with the way to the benches behind it; phones under glass, parts on the wall, a table of display sets',
+        loot: 'phones in the case; the display table',
+        label: [286.4, 181.6],
+        things: [
+          T('till-counter', 290.3, 184.6, -90, 'counter'),
+          T('pawn-case', 287, 178.45, 0, 'phones'),
+          T('retail-wall-shelf', 290.3, 178.35, 0, 'parts'),
+          T('hardware-shelf', 286.4, 187, 90, 'shelf'),
+          T('bin-shelving', 291.6, 187.9, -90, 'bins'),
+          T('tech-display-table', 285.6, 191.6, 0, 'display'),
+          T('repair-bench', 290.4, 193.5, 180, 'bench'),
+          T('waiting-seats', 282.65, 184.5, 90, 'seats'),
+          T('potted-plant', 283, 179.2),
+        ],
+      }),
+      space('Workshop', 'room', [292, 182, 302, 194], {
+        key: 'workshop',
+        why: 'two benches of open sets, the desk with the job sheets, spares on shelving, cartons by the back door',
+        loot: 'the draw: the benches, toolboxes, computer',
+        hot: true,
+        label: [297, 191],
+        things: [
+          T('workbench', 296, 182.55, 0, 'bench'),
+          T('workbench', 301.45, 186, -90, 'bench'),
+          T('metal-desk', 299.6, 182.5, 0, 'desk'),
+          T('office-chair', 299.6, 183.4),
+          ...row(3, 1.2, (o) => T('metal-shelving', 296 + o, 188)),
+          ...row(2, 1.2, (o) => T('metal-shelving', 301.65, 189 + o, 90)),
+          ...row(2, 1.2, (o) => T('metal-shelving', 292.35, 187.2 + o, -90)),
+          ...row(2, 1.3, (o) => T('stock-cartons', 293 + o, 193.2)),
+          T('stock-cartons', 301.2, 192.6, 90),
+        ],
+      }),
+      space('Closed off', 'sealed', [282, 174, 292, 178], { label: [287, 176] }),
+      space('Closed off', 'sealed', [292, 174, 302, 182], { label: [297, 178] }),
     ],
   },
 };
