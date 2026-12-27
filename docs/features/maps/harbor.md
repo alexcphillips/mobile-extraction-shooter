@@ -101,6 +101,9 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
   - **The portal and the tunnel's mouth face each other,** so something always stands on the line between them.
 - **Medical stays thin** on this map; Calder is where medical comes from.
 - **The military barrier wall doesn't suit this map** *(the user's call)*: it belongs on Calder or another close-quarters map, across a street in tight blocks.
+- **The rail tunnel is a route, not a prize**: the covered way between the rail depot and the dock, and the run from the signal box's lever to the portal. The plan is `scripts/harbor-tunnel-plan.mjs`. Its loot stays modest; the rail depot beside it has the pull.
+  - **It has a third way in, halfway**: a stair from the pump room up to a ventilation house on the shelf, so nobody inside is held between the two mouths alone. The house has no windows, or it would hold the shelf.
+  - **Each half weaves**: a stack against either wall and a trolley on the rails between them, with refuges in the walls. The wagon stays in the middle. Neither mouth may see down its whole half or out of the other end.
 - **The lock is the crossing with a choice in it**: the dock's entrance, split by an island pier with the keeper's house on it, so the place is in the middle of the way over and not beside it. The plan is `scripts/harbor-lock-plan.mjs`.
   - **Two walks, unlike each other**: the inner one is short and open to the bridge and both quays; the outer one is the longer way, behind the outer gates' solid side. The island is where you change between them.
   - **Something stands on each walk's line on the island** (the gear house, the accumulator tower), so nobody shoots from bank to bank along a walk. Keep both lines blocked.

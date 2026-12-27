@@ -1,0 +1,148 @@
+{
+  "formatVersion": 3,
+  "id": "tunnel-fan",
+  "name": "Tunnel fan",
+  "tags": ["industrial", "machine"],
+  "colors": {
+    "house": "#7f8a86",
+    "dark": "#2b2f31",
+    "blade": "#59646a",
+    "ring": "#5f6a67",
+    "base": "#96938a",
+    "duct": "#959e9b",
+    "warn": "#c9a63f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3.6, 0.16, 1.1],
+      "color": "base"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0.04],
+      "size": [3.5, 2.04, 0.92],
+      "color": "house"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.82, 1.15, -0.45],
+      "radius": 0.74,
+      "height": 0.06,
+      "color": "ring",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.82, 1.165, -0.475],
+      "radius": 0.64,
+      "height": 0.03,
+      "color": "dark",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0.62, -0.5],
+      "size": [0.17, 1.12, 0.02],
+      "color": "blade",
+      "collide": false,
+      "roll": 20
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0.62, -0.503],
+      "size": [0.17, 1.12, 0.02],
+      "color": "blade",
+      "collide": false,
+      "roll": 110
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.82, 1.16, -0.52],
+      "radius": 0.13,
+      "height": 0.04,
+      "color": "ring",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.82, 1.15, -0.45],
+      "radius": 0.74,
+      "height": 0.06,
+      "color": "ring",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.82, 1.165, -0.475],
+      "radius": 0.64,
+      "height": 0.03,
+      "color": "dark",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0.62, -0.5],
+      "size": [0.17, 1.12, 0.02],
+      "color": "blade",
+      "collide": false,
+      "roll": 20
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0.62, -0.503],
+      "size": [0.17, 1.12, 0.02],
+      "color": "blade",
+      "collide": false,
+      "roll": 110
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.82, 1.16, -0.52],
+      "radius": 0.13,
+      "height": 0.04,
+      "color": "ring",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, -0.427],
+      "size": [3.5, 0.1, 0.015],
+      "color": "warn",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.2, 0.06],
+      "size": [2.2, 0.7, 0.72],
+      "color": "duct"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.4, 0.06],
+      "size": [2.24, 0.05, 0.76],
+      "color": "ring",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.65, 0.06],
+      "size": [2.24, 0.05, 0.76],
+      "color": "ring",
+      "collide": false
+    }
+  ]
+}

@@ -44,6 +44,7 @@ import { cableGrounds, jettyZone } from './harbor-cable-grounds.mjs';
 import { cableInterior } from './harbor-cable-interior.mjs';
 import { berth } from './harbor-berth.mjs';
 import { berthExterior, shipExterior } from './harbor-ship-exterior.mjs';
+import { railTunnel, tunnelStairCells, tunnelVent } from './harbor-tunnel.mjs';
 import { LOCK_RECTS, lockHouse, lockWorks } from './harbor-lock.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
 import { shipInterior } from './harbor-ship-interior.mjs';
@@ -792,7 +793,7 @@ const map = {
     origin: [0, 0],
     cellSize: cell,
     heights,
-    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells), ...(P.railEnd ? portalCells(cell) : []), ...PIT_CELLS, ...(P.cable ? cableCells(cell) : [])].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
+    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells), ...(P.railEnd ? portalCells(cell) : []), ...PIT_CELLS, ...(P.tunnels.some((t) => t.built) ? tunnelStairCells(cell) : []), ...(P.cable ? cableCells(cell) : [])].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
     color: C.grass,
     cliffColor: C.cliff,
     ground: groundPaint(),
@@ -854,7 +855,9 @@ const map = {
     group('Rock faces', rockFaces()),
     group('Landmarks', landmarks()),
     group('Railways', RAILWAY),
-    group('Tunnels', P.tunnels.flatMap(tunnel)),
+    ...(P.tunnels.some((t) => !t.built) ? [group('Tunnels', P.tunnels.filter((t) => !t.built).flatMap(tunnel))] : []),
+    // the rail tunnel and the ventilation house over its stair, in the map's own coordinates and heights
+    ...(P.tunnels.some((t) => t.built) ? [group('Rail tunnel', railTunnel()), group('Tunnel ventilation house', tunnelVent())] : []),
     group('Bridges', P.bridges.flatMap(bridge)),
     ...(P.locks.some((l) => !l.built) ? [group('Lock gates', P.locks.filter((l) => !l.built).flatMap(lockGate))] : []),
     // the lock on its island, in the map's own coordinates and heights

@@ -81,14 +81,14 @@ export default terrainPlan({
     { id: 'railway-inland', pts: [[392, 150], [344, 150]] },
   ],
   // the rail tunnel under the shelf, between the two cuttings: a stalled freight wagon in its
-  // dark middle and a service room off its north wall (the loot hook: the wagon's cargo and
-  // the room, reached only through the tunnel)
+  // dark middle, and a pump room off its south wall with a stair up to the shelf
+  // (scripts/harbor-tunnel.mjs, from harbor-tunnel-plan.mjs)
   // the railway: from a buffer stop in the dock head yard north, round the bend (six 15-degree
   // track-curve pieces), east through the tunnel and into the sunk yard, to the switches (scripts/harbor-rail-grounds.mjs)
   tracks: [{ id: 'railway', at: [362, 234], heading: -90, y: 3, run: [['s', 9], ['c', 6], ['s', 15]], buffers: 'start', skip: [14, 15] },
     // the main line in from the west portal; the two meet at the junction (scripts/harbor-railend.mjs), which lays the pieces skipped above
     { id: 'inland', at: [344, 150], heading: 0, y: 3, run: [['s', 5]] }],
-  tunnels: [{ id: 'rail-tunnel', x0: 392, x1: 456, z: 150, floor: 3, track: true, room: { x0: 432, x1: 440, depth: 6 }, wagon: { prefab: 'boxcar-ajar', x: 424 } }],
+  tunnels: [{ id: 'rail-tunnel', built: true, x0: 392, x1: 456, z: 150, floor: 3, track: true, room: { x0: 432, x1: 440, depth: 6 }, wagon: { prefab: 'boxcar-ajar', x: 424 } }],
   ramps: [
     { id: 'bluff-road', a: [172, 112], b: [205.9, 169.5], w: 8 },
     { id: 'bluff-path', a: [66, 112], b: [74, 170], w: 4 },
@@ -127,7 +127,7 @@ export default terrainPlan({
     { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay', paved: false },
     { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [20, 284, 53, 318], ground: 'On the bank over the gully\'s cove, where the sea cable comes ashore: a yard at the top, a terrace at the bottom', paved: false, landmark: { what: 'Cable beacon', x: 42.4, z: 318.4, h: 8, built: true } },
     { n: 'm3', name: 'Lock keeper', kind: 'minor', rect: [384, 414, 398, 444], ground: 'On an island pier in the dock\'s entrance, between its two pairs of gates', paved: false, landmark: { what: 'Accumulator tower', x: 391, z: 438, h: 18, built: true } },
-    { n: 'm5', name: 'Rail tunnel', kind: 'minor', rect: [392, 136, 456, 164], ground: 'Under the shelf: a stalled freight wagon and a service room off the tunnel, in the dark; reached only along the rail' },
+    { n: 'm5', name: 'Rail tunnel', kind: 'minor', rect: [392, 136, 456, 164], ground: 'Under the shelf: the covered way between the rail depot and the dock, with a stair up to the shelf in its middle' },
   ],
   // placeholder blocks for the places' buildings, rough sizes (a story about 3.5 m): ids
   // become placeholder-<id> in the map, named so a later pass finds and replaces each one;
@@ -183,6 +183,7 @@ export default terrainPlan({
     { id: 'dorm-1', built: true, n: 'M6', rect: [71.5, 379, 100.5, 391] },
     // the cable station is built (scripts/harbor-cable.mjs, from its plan)
     { id: 'cable-station', built: true, n: 'm2', rect: [26, 298, 46, 310] },
+    { id: 'tunnel-vent', built: true, n: 'm5', rect: [444.3, 156.5, 453.7, 162.9] },
     { id: 'lock-keeper', built: true, n: 'm3', rect: [387, 423.5, 395, 433.5] },
     // the depot's warehouse and gate office are built (scripts/harbor-depot.mjs); so is its yard (harbor-depot-grounds.mjs)
     { id: 'depot-warehouse', built: true, n: 'M7', rect: [150, 206, 176, 266] },

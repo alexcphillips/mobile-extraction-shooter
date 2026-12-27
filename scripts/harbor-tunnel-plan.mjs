@@ -23,19 +23,19 @@ export const BORE = [392, 146, 456, 154], WALL = 1.2, LOW = 3, SHELF = 8;
 export const ROOM = [432, 155.2, 440, 160], WAY_IN = [432.8, 435.8];
 export const STAIR = { rect: [441.2, 156.9, 449.4, 159.3], foot: LOW, head: SHELF };
 /** The ventilation house over the stair's head, and the well in its floor. */
-export const HOUSE = [444.4, 156.6, 454, 162.8], WELL = [445, 156.9, 449.4, 159.3];
+export const HOUSE = [444.4, 156.6, 453.6, 162.8], WELL = [445, 156.9, 449.4, 159.3];
 /** Recesses in the bore's walls to step into: [side, middle]. */
 export const REFUGE = { w: 1.8, deep: 0.8, at: [['n', 396], ['s', 405], ['n', 411.5], ['s', 418], ['n', 429], ['n', 444.4], ['s', 445]] };
 export const PIECES = [
   T('wagon, as now', 417, 148.3, 431, 151.7, 3.9),
-  T('sleepers', 398.4, 146.1, 402.8, 148.7, 2.05), T('loaded trolley', 404.6, 148.8, 407.6, 151.2, 1.9), T('sleepers', 409.4, 151.3, 413.8, 153.9, 2.05),
-  T('sleepers', 436.6, 146.1, 441, 148.7, 2.05), T('loaded trolley', 442.8, 148.8, 445.8, 151.2, 1.9), T('sleepers', 447.6, 151.3, 452, 153.9, 2.05),
+  T('crossing timbers', 398.4, 146.15, 402.8, 148.2, 2.05), T('loaded trolley', 404.6, 148.8, 407.6, 151.2, 1.9), T('crossing timbers', 409.4, 151.8, 413.8, 153.85, 2.05),
+  T('crossing timbers', 436.6, 146.15, 441, 148.2, 2.05), T('loaded trolley', 442.8, 148.8, 445.8, 151.2, 1.9), T('crossing timbers', 447.6, 151.8, 452, 153.85, 2.05),
 ];
 export const FLOORS = {
   low: { name: 'Pump and relay room, level with the tunnel', doors: [D((WAY_IN[0] + WAY_IN[1]) / 2, ROOM[1], WAY_IN[1] - WAY_IN[0], 'x', 'open'), D(ROOM[2], 158.1, 2.4, 'z', 'open')], rooms: [
-    { name: 'Pump and relay room', label: [435.4, 157.5], rect: ROOM, kind: 'room', things: [T('relay racks', 436.6, 155.4, 439.6, 156.1, 2), T('pump', 432.4, 158.9, 434.8, 159.8, 1.9), T('telephone desk', 436, 159.1, 437.8, 159.8)] }] },
+    { name: 'Pump and relay room', label: [435.4, 157.5], rect: ROOM, kind: 'room', things: [T('relay racks', 436.6, 155.4, 439.6, 156.1, 2), T('pump', 432.4, 158.9, 434.8, 159.8, 1.9), T('desk', 436, 159, 437.9, 159.9)] }] },
   up: { name: `Ventilation house, ${SHELF - LOW} m up on the shelf`, doors: [D(HOUSE[0], 161.2, 1.4, 'z', 'outside'), D(452.4, HOUSE[3], 1.4, 'x', 'outside')], rooms: [
-    { name: 'Fan room', label: [451.7, 160.6], rect: HOUSE, kind: 'room', stair: WELL, things: [T('fan', 446.8, 161.5, 450.4, 162.6, 2.2)] }] },
+    { name: 'Fan room', label: [451.6, 160.6], rect: HOUSE, kind: 'room', stair: WELL, things: [T('fan', 446.8, 161.5, 450.4, 162.6, 2.2)] }] },
 };
 
 const halo = 'font-weight="700" stroke="#fff" stroke-width="2.5" paint-order="stroke"', DOOR = { open: '#f4f2ec', outside: '#c0392b' };
