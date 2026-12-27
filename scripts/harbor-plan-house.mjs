@@ -6,6 +6,8 @@ import { onWall, piece, row, settle } from './harbor-dorms-interior.mjs';
 import { box, prefab, r2, r3 } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
+/** The top of the concrete along the harbor row's fronts (harbor-row-grounds.mjs), under every house's step. */
+export const ROW_PAVING = 2.06;
 const T = 0.1;
 const ided = (id, nodes) => nodes.map((n, k) => ({ id: `${id}-${k + 1}`, ...n }));
 

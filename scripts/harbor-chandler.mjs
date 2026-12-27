@@ -4,7 +4,7 @@
 // window under an awning, its name over it. Its yard is the back lane's southern bend: crated stock
 // two high along the back wall, and the anchors for sale in the bay out front. Not yet: loot.
 import { BUILDINGS, PIECES, outline } from './harbor-middle-plan.mjs';
-import { planFurniture, planHouse } from './harbor-plan-house.mjs';
+import { ROW_PAVING, planFurniture, planHouse } from './harbor-plan-house.mjs';
 import { dresser } from './mapkit/cladding.mjs';
 import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 
@@ -65,7 +65,7 @@ const KIT = { shelves: ['hardware-shelf', 2], counter: 'tire-counter', 'rope pal
 function yard() {
   const of = (name) => PIECES.filter((t) => t.name === name), [[x0, z0, x1, z1]] = of('crated stock').map((t) => t.rect), rows = 6, step = (z1 - z0) / rows;
   const stock = Array.from({ length: rows }, (_, i) => z0 + (i + 0.5) * step).flatMap((z) => [x0 + 0.65, x1 - 0.65].flatMap((x) => [0, 1].map((k) => prefab('stock-crate', r2(x), r2(z), {}, r2(GROUND + k * 1.2)))));
-  return [...ided('chandler-stock', stock.map(({ id, ...n }) => n)), ...of('anchor').map(({ rect: [a, b, c, d] }, k) => prefab('ship-anchor', r2((a + c) / 2), r2((b + d) / 2), { id: `chandler-anchor-${k + 1}` }, GROUND))];
+  return [...ided('chandler-stock', stock.map(({ id, ...n }) => n)), ...of('anchor').map(({ rect: [a, b, c, d] }, k) => prefab('ship-anchor', r2((a + c) / 2), r2((b + d) / 2), { id: `chandler-anchor-${k + 1}` }, ROW_PAVING))];
 }
 
 export const CHANDLER_RECTS = PLAN.rooms.map(({ rect: [a, b, c, d] }) => [a - T, b - T, c + T, d + T]);
