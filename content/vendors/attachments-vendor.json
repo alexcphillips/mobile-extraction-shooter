@@ -156,7 +156,7 @@
     {
       "item": "full-bore-choke",
       "level": 2,
-      "barter": [{ "item": "titanium-turbine-blade", "count": 1 }]
+      "barter": [{ "item": "corrugated-tubing", "count": 2 }]
     },
     { "item": "heavy-duty-brake", "level": 2 },
     {
@@ -457,7 +457,7 @@
     {
       "item": "skeleton-precision-stock",
       "level": 2,
-      "barter": [{ "item": "titanium-turbine-blade", "count": 1 }]
+      "barter": [{ "item": "steel-framing", "count": 1 }]
     },
     { "item": "rapid-response-stock", "level": 2 },
     {

@@ -353,12 +353,12 @@
       "level": 3,
       "barter": [
         {
-          "item": "kevlar-composite-sheet",
-          "count": 1
+          "item": "steel-framing",
+          "count": 2
         },
         {
           "item": "steel-angle-bar",
-          "count": 1
+          "count": 2
         }
       ]
     },

@@ -167,7 +167,7 @@ let rules = false;
 /** Loot content or its scripts changed: loot-check's errors fail the run (its warnings don't). */
 let loot = false;
 const LOOT =
-  /^content\/(items|loot-tables|loot-blends|loot-containers|maps|prefabs|enemies)\/|^scripts\/(loot-check|.*-loot\.mjs$|mapkit\/loot-)/;
+  /^content\/(items|loot-tables|loot-blends|loot-containers|maps|prefabs|enemies|vendors)\/|^scripts\/(loot-check|.*-loot\.mjs$|mapkit\/loot-)/;
 
 const OVERLAP_CHECK = [
   'scripts/map-overlaps.mjs',

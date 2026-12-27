@@ -189,11 +189,11 @@
       "level": 2,
       "barter": [
         {
-          "item": "ev-battery",
+          "item": "voltex-v450-motherboard",
           "count": 1
         },
         {
-          "item": "ram-stick",
+          "item": "voltex-cpu",
           "count": 1
         }
       ]
@@ -231,12 +231,12 @@
       "level": 2,
       "barter": [
         {
-          "item": "waterjet-cutting-head",
-          "count": 1
+          "item": "marine-compass",
+          "count": 2
         },
         {
           "item": "smartphone",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -260,12 +260,12 @@
       "level": 2,
       "barter": [
         {
-          "item": "carbon-fiber-laminate",
+          "item": "encrypted-router",
           "count": 2
         },
         {
           "item": "digital-thermostat",
-          "count": 3
+          "count": 2
         }
       ]
     },
@@ -380,7 +380,11 @@
       "level": 3,
       "barter": [
         {
-          "item": "heavy-duty-chain-hoist",
+          "item": "flight-data-recorder",
+          "count": 1
+        },
+        {
+          "item": "military-circuit-board",
           "count": 2
         }
       ]

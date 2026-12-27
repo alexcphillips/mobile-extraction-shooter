@@ -182,20 +182,13 @@ describe('content', () => {
       for (const o of v.sells) expect(buyPrice(items, o)).toBeGreaterThan(0);
   });
 
-  it('barters (BT-1): basic gear is for cash, and what a barter takes is easy enough to find', () => {
+  it('barters (BT-1): basic gear is for cash, and a barter is a fair trade', () => {
     /** The least share of a barter's value one kind of item may be (no filler). */
     const FILLER = 0.15;
     /** What a barter's items may be worth, as shares of the item's price. */
     const BARTER_VALUE = [0.6, 1.05] as const;
     const items = loadItems();
-    // hangar.md → Where required items come from: in 3+ loot tables, or sold for cash.
-    const tables = new Map<string, number>();
-    for (const t of loadLootTables().values())
-      for (const id of new Set(t.items.map((e) => e.item)))
-        tables.set(id, (tables.get(id) ?? 0) + 1);
-    const forCash = new Set<string>();
-    for (const v of loadVendors().values())
-      for (const o of v.sells) if (!o.barter) forCash.add(o.item);
+    // How easy the inputs are to find is loot-check's (barter-too-rare): it needs the maps.
     let barters = 0;
     for (const v of loadVendors().values())
       for (const o of v.sells) {
@@ -209,7 +202,6 @@ describe('content', () => {
         const total = (o.barter ?? []).reduce((n, b) => n + worth(b), 0);
         for (const b of o.barter ?? []) {
           const where = `${v.id}: ${o.item} takes ${b.item}`;
-          expect((tables.get(b.item) ?? 0) >= 3 || forCash.has(b.item), where).toBe(true);
           expect(worth(b) / total, `${where}: filler`).toBeGreaterThanOrEqual(FILLER);
         }
         // Worth about what it costs: between BARTER_VALUE's bounds of the price, so a repricing

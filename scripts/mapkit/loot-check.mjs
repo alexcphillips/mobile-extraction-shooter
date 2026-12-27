@@ -7,6 +7,7 @@
  * @property {string} id
  * @property {boolean} volume  whether its shares count (the tutorial's don't)
  * @property {Map<string, number>} itemRolls   item -> items picked per raid
+ * @property {Map<string, number>} [foundRolls]  the same without bodies: what searching finds
  * @property {Map<string, number>} tableRolls  table -> rolls per raid
  * @property {Map<string, Map<string, number>>} kindItems  container kind -> item -> picked
  * @property {Map<string, number>} itemMarkers  item -> containers and spots that can roll it
@@ -26,6 +27,8 @@
  * @property {number} overflowShare  warn when a container loses an item to a full grid this often
  * @property {number} kindShare    warn when one item is this share of a container kind's picks
  * @property {number} kindMin      only for kinds picking at least this many items a raid
+ * @property {Record<number, number>} [barterFound]  vendor level -> how many a raid of each
+ *   barter input the best live map must hold; a level left out only needs it to turn up
  */
 
 /** Each rule's own keep list, by the error or warning's code. */
@@ -36,9 +39,10 @@ const reasonOf = (keep, code, ...path) => {
 };
 
 /**
- * @param {{ items: Map<string, any>, tables: Map<string, any>, maps: MapLoot[], kinds?: Map<string, any>, hangar?: any[], sold?: Map<string, string> }} world
+ * @param {{ items: Map<string, any>, tables: Map<string, any>, maps: MapLoot[], kinds?: Map<string, any>, hangar?: any[], sold?: Map<string, string>, vendors?: any[] }} world
  *   kinds: container kind -> its content (loot-containers), for the grid each must fit in;
- *   hangar: the Hangar modules (content/hangar); sold: item -> the vendor that sells it
+ *   hangar: the Hangar modules (content/hangar); sold: item -> the vendor that sells it;
+ *   vendors: the vendors (content/vendors), for what their barters take
  * @param {Record<string, any>} keep  loot-check-keep.json
  * @param {Limits} limits
  * @returns {{ errors: {code: string, msg: string}[], warnings: {code: string, msg: string}[] }}
@@ -270,6 +274,26 @@ export function checkLoot(world, keep, limits) {
               warn('hangar-off-map', `${item}: ${where} needs it, but ${m} can't roll it`);
       }
     });
+
+  // A barter input too rare for its vendor level (the user's call): what counts is how many
+  // a raid a player can find by searching the best live map for it, not how many tables hold
+  // it. Bodies don't count. One a vendor sells for cash can always be bought.
+  const forCash = new Set(
+    (world.vendors ?? []).flatMap((v) => v.sells.filter((o) => !o.barter).map((o) => o.item)),
+  );
+  for (const v of world.vendors ?? [])
+    for (const o of v.sells)
+      for (const { item } of o.barter ?? []) {
+        if (forCash.has(item) || reasonOf(keep, 'barter-too-rare', o.item, item)) continue;
+        const level = o.level ?? 1;
+        const found = Math.max(0, ...live.map((m) => m.foundRolls?.get(item) ?? 0));
+        const least = limits.barterFound?.[level] ?? 0;
+        if (found <= 0 || found < least)
+          err(
+            'barter-too-rare',
+            `${v.id} level ${level}: ${o.item} takes ${item}, found ${found.toFixed(3)} a raid at best (${least ? `needs ${least}` : 'must turn up'})`,
+          );
+      }
 
   return { errors, warnings };
 }

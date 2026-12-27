@@ -12,7 +12,8 @@
 // within one rarity in a table, a pricier item weighted above a cheaper one; an item kept
 // off a map that the map rolls; a container or spot that writes out a mix of several tables
 // instead of naming a blend from content/loot-blends (LB-4); a Hangar cost item no live map
-// rolls and no vendor sells.
+// rolls and no vendor sells; a barter input found less often a raid than its vendor level
+// asks (BARTER_FOUND), unless a vendor sells it for cash.
 // Warnings: a container whose rolls can come to more than its grid holds, so the game drops
 // what doesn't fit; on one map, an item rolled MEDIAN_HIGH times the median of its rarity and
 // category or more, or MEDIAN_LOW of it or less; one item at least KIND_SHARE of what a container kind
@@ -27,6 +28,8 @@
 //   OVERFLOW_SHARE 0.01: a container kind and mix that loses an item to a full grid in one
 //     opening in a hundred or more (rolled OVERFLOW_ROLLS times with the game's own code).
 //   KIND_SHARE 0.4, KIND_MIN 1: an item in two of five picks reads as "this box is X".
+//   BARTER_FOUND level II 0.25, level III 0.1, level IV any: found a raid in containers and
+//     loose on the live map that holds most of it, bodies left out (the user's call).
 // The tutorial counts for "can it roll" only; its loot isn't in the shares.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -42,6 +45,7 @@ const LIMITS = {
   overflowShare: 0.01,
   kindShare: 0.4,
   kindMin: 1,
+  barterFound: { 2: 0.25, 3: 0.1 },
 };
 const LIVE = ['calder'];
 // Counts for what can roll, but its shares, medians and targets are not judged.
@@ -102,6 +106,7 @@ for (const id of [...LIVE, ...PRESENCE_ONLY]) {
   const L = mapLoot(ctx, map);
   const B = bodyLoot(ctx, map);
   const itemRolls = new Map([...L.byItem].map(([i, v]) => [i, v.cont + v.loose]));
+  const foundRolls = new Map(itemRolls); // before the bodies are added
   const tableRolls = new Map([...L.byTable].map(([t, v]) => [t, v.cont + v.loose]));
   const bodyItems = new Set();
   for (const [t, r] of B.byTable) {
@@ -127,6 +132,7 @@ for (const id of [...LIVE, ...PRESENCE_ONLY]) {
     volume: LIVE.includes(id),
     ownMixes,
     itemRolls,
+    foundRolls,
     tableRolls,
     kindItems: L.byKind,
     itemMarkers: L.markersOf,
@@ -134,6 +140,7 @@ for (const id of [...LIVE, ...PRESENCE_ONLY]) {
   });
 }
 
+const vendors = contentDir('vendors');
 const { errors, warnings } = checkLoot(
   {
     items: ctx.items,
@@ -141,7 +148,8 @@ const { errors, warnings } = checkLoot(
     maps,
     kinds: ctx.kinds,
     hangar: contentDir('hangar'),
-    sold: new Map(contentDir('vendors').flatMap((v) => (v.sells ?? []).map((s) => [s.item, v.id]))),
+    sold: new Map(vendors.flatMap((v) => (v.sells ?? []).map((s) => [s.item, v.id]))),
+    vendors,
   },
   keep,
   LIMITS,

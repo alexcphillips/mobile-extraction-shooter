@@ -12,6 +12,7 @@ const LIMITS = {
   overflowShare: 0.01,
   kindShare: 0.4,
   kindMin: 1,
+  barterFound: { 2: 0.25, 3: 0.1 },
 };
 const loot = (id, rarity, value, category = 'Household') => ({
   id,
@@ -177,6 +178,34 @@ describe('loot-check', () => {
     for (const id of ids(3, 'f')) (w.maps[1].itemRolls.delete(id), w.maps[0].itemRolls.delete(id));
     w.maps[1].itemRolls.set('f3', 1);
     expect(checkLoot(w, {}, LIMITS).warnings.filter((x) => x.code === 'median')).toEqual([]);
+  });
+
+  it('errs on a barter input found too rarely for its vendor level, unless it is sold for cash', () => {
+    const w = world();
+    w.maps[0].foundRolls = new Map([
+      ['i0', 0.2],
+      ['i1', 0.05],
+    ]);
+    // the best live map counts, the tutorial doesn't, and nor do bodies (itemRolls is 1)
+    w.maps.push({ ...w.maps[0], id: 'n', foundRolls: new Map([['i2', 0.3]]) });
+    w.maps.push({ ...w.maps[0], id: 'tut', volume: false, foundRolls: new Map([['i3', 9]]) });
+    const offer = (level, item) => ({ item: `gun-${level}-${item}`, level, barter: [{ item }] });
+    w.vendors = [
+      {
+        id: 'v',
+        sells: [
+          ...['i0', 'i1', 'i2', 'i3', 'i4'].flatMap((i) => [2, 3, 4].map((l) => offer(l, i))),
+          { item: 'i4' },
+        ],
+      },
+    ];
+    const got = (keep) =>
+      checkLoot(w, keep, LIMITS)
+        .errors.filter((e) => e.code === 'barter-too-rare')
+        .map((e) => e.msg.match(/gun-\S+/)[0]);
+    const bad = ['gun-2-i0', 'gun-2-i1', 'gun-3-i1', 'gun-2-i3', 'gun-3-i3', 'gun-4-i3'];
+    expect(got({})).toEqual(bad);
+    expect(got({ 'barter-too-rare': { 'gun-2-i0': { i0: 'on purpose' } } })).toEqual(bad.slice(1));
   });
 
   it('warns on a container that loses items to a full grid, on a judged map only', () => {
