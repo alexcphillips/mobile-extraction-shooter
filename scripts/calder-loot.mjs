@@ -100,8 +100,8 @@ const PIECES = [
   // Liquor store, gas station, pawn shop
   ['liquor', 'stock', 'freight-crate', 'liquor-stock-metal-desk-1', 223.8, 58.4, 0],
   ['liquor', 'bag', 'duffle-bag', 'liquor-stock-metal-desk-1', 222.4, 63.8, 30],
-  ['gas', 'tool-chest', 'tool-chest', 'gas-f15-workbench', 322.4, 65.5, 180],
-  ['gas', 'toolbox', 'toolbox', 'gas-f15-workbench', 316.4, 51.2, 0],
+  ['gas', 'tool-chest', 'tool-chest', 'gas-bay-workbench-1', 322.4, 65.5, 180],
+  ['gas', 'toolbox', 'toolbox', 'gas-bay-workbench-1', 316.4, 51.2, 0],
   ['pawn', 'tools', 'tool-chest', 'pawn-sales-pawn-case-1', 36.5, 191, 90],
   ['pawn', 'cabinet', 'metal-cabinet', 'pawn-sales-pawn-case-1', 36.45, 185, 90],
   ['pawn', 'toolbox', 'toolbox', 'pawn-sales-pawn-case-1', 42, 199, 160],
@@ -499,9 +499,9 @@ export function calderLoot(nodes, lib, prefabs) {
   onDesk('liquor-stock-metal-desk-1', blend('bar-back'));
   L.fill('liquor-stock-office-computer-1', pc);
 
-  L.spotLoot('gas-f5-till-counter', blend('shop-counter'));
-  L.fill('gas-f6-fridge-v2', mix({ groceries: 1 }, { empty: 0.35 }));
-  L.spots(['gas-f15-workbench', 'gas-f16-metal-shelving'], blend('fuel-store'), {
+  L.spotLoot('gas-store-till-counter-1', blend('shop-counter'));
+  L.fill('gas-store-fridge-v2-1', mix({ groceries: 1 }, { empty: 0.35 }));
+  L.spots(['gas-bay-workbench-1', 'gas-bay-metal-shelving-1'], blend('fuel-store'), {
     chance: 0.7,
     under: 1.3,
   });
@@ -668,7 +668,7 @@ export function calderLoot(nodes, lib, prefabs) {
   L.swap(
     [
       ...GARAGE_TRUNKS.map((n) => `garage-v${n}-car`),
-      ...['gas-car-1', 'yard-5-car', 'yard-18-car'],
+      ...['gas-lot-car-1', 'yard-5-car', 'yard-18-car'],
     ],
     'car-trunk-open',
   );

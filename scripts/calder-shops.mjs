@@ -61,46 +61,8 @@ const SHOPS = {
       floor: '#b9b8b0',
       sign: '#2f6a4a',
     },
-    rooms: [
-      [300, 50, 315, 66],
-      [315, 50, 326, 66],
-    ],
-    open: [
-      ['x', 50, 307, 2.4, 'way'],
-      ['z', 300, 56, 1.6, 'way'],
-      ['x', 50, 320.5, 4.2, 'roller'],
-      ['z', 326, 61, 1.6, 'way'],
-      ['z', 315, 61, 1.8, 'way'],
-      ['x', 50, 303, 3, 'win'],
-      ['x', 50, 311.4, 3.6, 'win'],
-    ],
+    plan: 'gas',
     sign: ['FUEL', 'n', 308, 0.26],
-    furn: [
-      ['supermarket-shelf', 304.6, 54.6, 90],
-      ['retail-gondola', 308, 56.4, 90],
-      [],
-      ['supermarket-shelf', 307.4, 61.2],
-      ['till-counter', 313.2, 53.4, -90],
-      ['fridge-v2', 302, 65.2, 180],
-      ['fridge-v2', 303, 65.2, 180],
-      ['fridge-v2', 304, 65.2, 180],
-      ['chest-freezer', 309, 65.4, 180],
-      ['vending-machine', 301, 60, 90],
-      ['water-cooler', 314.6, 58.6],
-      ['car', 320.4, 57.6, 0],
-      ['tire-stack', 325, 64.8],
-      ['tire-stack', 324.1, 64.9],
-      ['workbench', 320, 65.3, 180],
-      ['metal-shelving', 315.6, 53.6, 90],
-      ['tire-stack', 325.3, 52],
-      // the repair bay: an engine on its stand, tires along the wall, drums of oil
-      ['engine-stand', 324.6, 56.4, -90],
-      ['tire-display-rack', 325.6, 54.2, -90],
-      ['steel-barrel', 325.4, 57.8],
-      ['steel-barrel', 324.7, 58.1],
-      // a pickup left on the forecourt
-      ['car-pickup', 332.6, 35.8, 82],
-    ],
   },
   restaurant: {
     look: {
@@ -196,9 +158,19 @@ function fromPlan(s) {
       ...more,
     ],
   });
+  // the lot's pieces, named <shop>-lot-<prefab>-<n>; the canopy builds its own pumps and price sign
+  const lot = (plan.grounds ?? [])
+    .filter((t) => t.prefab && !/^(fuel-pump|price-pylon)$/.test(t.prefab))
+    .map((t) => {
+      const k = `lot-${t.prefab}`;
+      count.set(k, (count.get(k) ?? 0) + 1);
+      return [t.prefab, t.at[0], t.at[1], t.yaw, 0, `${k}-${count.get(k)}`];
+    });
   return {
     ...s,
     ...floor(ground, s.more),
+    lot,
+    shutter: plan.shutter,
     ...(upper
       ? {
           flat: {
@@ -333,6 +305,7 @@ export function shop(p, street) {
       );
     });
   put(s.furn, F, 'f');
+  put(s.lot ?? [], F, 'lot');
 
   if (s.flat) {
     const { x0, x1, foot, top: head } = s.flat.stair;
@@ -422,14 +395,20 @@ export function shop(p, street) {
     const [a, from, to] = s.awning;
     band(a, from, to, 0.12, 1.5, F + 2.82, F + 2.9, look.sign, 'awning', true);
   }
-  if (p.canopy) nodes.push(...canopy(p, F, id));
+  if (s.shutter) {
+    // a roller door that is down: its curtain and housing on the solid wall
+    const [at, , w] = s.shutter;
+    band('n', at - w / 2, at + w / 2, 0, 0.05, F, F + 3.2, '#8d9296', 'shutter');
+    band('n', at - w / 2 - 0.15, at + w / 2 + 0.15, 0, 0.3, F + 3.2, F + 3.55, look.trim, 'shutter-box', true);
+  }
+  if (p.canopy) nodes.push(...canopy(p, F, id, !!s.plan));
   else nodes.push(...(tower(p, top + ROOF) ?? []));
 
   return group(p.id, [group(`${p.id}-building`, nodes), group(`${p.id}-furniture`, furniture)]);
 }
 
 /** The gas station's canopy: posts, a trimmed roof, pumps on two islands, the price sign. */
-function canopy(p, F, id) {
+function canopy(p, F, id, planned) {
   const [x0, z0, x1, z1] = p.canopy;
   const nodes = [];
   for (const [x, z] of [
@@ -468,7 +447,8 @@ function canopy(p, F, id) {
         ),
       );
   }
-  // cars left at the pumps
+  // cars left at the pumps (a planned lot places its own)
+  if (planned) return nodes;
   nodes.push(
     prefab('car', x0 + 13, (z0 + z1) / 2 - 2, { id: id('car-1'), yaw: 6 }, F),
     prefab('box-van', x1 - 13.4, (z0 + z1) / 2 + 1.4, { id: id('car-2'), yaw: 176 }, F),

@@ -70,6 +70,9 @@ export default terrainPlan({
     { id: 'rail-bed-east', pts: [[456, 150, 3], [542, 150, 3]], w: 8, mode: 'both', bank: 0.5, square: true },
     // a stream gully down the hillside, from under the bluff to a cove on the west coast
     { id: 'gully', pts: [[104, 168, 8.5], [92, 196, 7], [96, 226, 5.5], [76, 258, 4], [70, 290, 2.5], [46, 318, 1], [20, 344, -2]], w: 8, mode: 'cut', bank: 0.18 },
+    // the track's bank over it, on a culvert, and the channel dredged off the cable station's jetty (scripts/harbor-cable-plan.mjs)
+    { id: 'track-culvert', pts: [[84, 291, 4], [70, 288, 3.6], [58, 288.5, 3.6]], w: 5, mode: 'fill', bank: 0.5 },
+    { id: 'cable-channel', pts: [[33, 334, -1.9], [30, 348, -2]], w: 15, mode: 'cut', bank: 0.8 },
     // the sunk yard's road out to the east quay, cut through the shelf's edge
     { id: 'yard-cut', pts: [[525, 150, 3], [530, 200, 2.5], [520, 245, 2]], w: 12, mode: 'cut', bank: 0.5 },
   ],
@@ -120,7 +123,7 @@ export default terrainPlan({
     { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', paved: false, landmark: { what: 'Water tower', x: 132.5, z: 376.5, h: 22, built: true } },
     { n: 'M7', name: 'Container depot', kind: 'major', rect: [132, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop' },
     { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay', paved: false },
-    { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [34, 292, 50, 306], ground: 'On the hillside above the gully\'s cove, where the sea cable comes ashore' },
+    { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [20, 284, 53, 318], ground: 'On the bank over the gully\'s cove, where the sea cable comes ashore: a yard at the top, a terrace at the bottom', paved: false, landmark: { what: 'Cable beacon', x: 42.4, z: 318.4, h: 8, built: true } },
     { n: 'm3', name: 'Lock keeper', kind: 'minor', rect: [438, 414, 458, 434], level: 2, ground: 'At the lock gate' },
     { n: 'm5', name: 'Rail tunnel', kind: 'minor', rect: [392, 136, 456, 164], ground: 'Under the shelf: a stalled freight wagon and a service room off the tunnel, in the dark; reached only along the rail' },
   ],
@@ -144,6 +147,14 @@ export default terrainPlan({
   ship: { at: [540, 340] },
   // The rail end and the west portal (scripts/harbor-railend-plan.mjs), the same way.
   railEnd: { at: [362, 200] },
+  // The cable landing station (scripts/harbor-cable-plan.mjs), drawn in map coordinates, heights and all.
+  cable: true,
+  // its two levels: the yard, and the terrace cut into the bank below, its west side the bank the steps climb
+  pads: [
+    { rect: [20, 284, 53, 308], level: 3.86 }, { rect: [48, 308, 53, 310], level: 3.86, bank: 0.5 }, { rect: [52, 282, 54, 310], level: 3.86, bank: 0.5 },
+    { rect: [26, 310, 44, 318], level: 0.86, bank: 1.5 },
+    { rect: [20, 314, 26, 318], level: 0.86, bank: 0.5 },
+  ],
   props: [],
   buildings: [
     // the coast guard station is built (scripts/harbor-coastguard.mjs, from its plan)
@@ -168,7 +179,8 @@ export default terrainPlan({
     { id: 'dorm-2-west', built: true, n: 'M6', rect: [71.9, 416.1, 97.5, 428.5] },
     { id: 'dorm-2-south', built: true, n: 'M6', rect: [71.9, 407.3, 84.3, 416.1] },
     { id: 'dorm-1', built: true, n: 'M6', rect: [71.5, 379, 100.5, 391] },
-    { id: 'cable-station', tag: 'Cable station 12x10', n: 'm2', kind: 'small', rect: [36, 294, 48, 304], h: 4, name: 'Cable landing station: 12x10 (server racks)' },
+    // the cable station is built (scripts/harbor-cable.mjs, from its plan)
+    { id: 'cable-station', built: true, n: 'm2', rect: [26, 298, 46, 310] },
     { id: 'lock-keeper', tag: 'Lock keeper 8x6', n: 'm3', kind: 'small', rect: [442, 416, 450, 422], h: 4, name: 'Lock keeper hut: 8x6' },
     // the depot's warehouse and gate office are built (scripts/harbor-depot.mjs); so is its yard (harbor-depot-grounds.mjs)
     { id: 'depot-warehouse', built: true, n: 'M7', rect: [150, 206, 176, 266] },
@@ -177,11 +189,11 @@ export default terrainPlan({
   // footpaths: worn earth, no road built. One from the shelf road through the clumps, over the
   // shelf's edge and down the hillside to the gully.
   // Three more on the bluff top, from the ramps' heads to the coast guard's foot gates and the crew's own door.
-  trails: [{ id: 'bluff-west-path', w: 1.8, pts: [[66, 112], [60, 102], [57, 88], [58, 74], [61, 69], [63.7, 69]] }, { id: 'bluff-south-path', w: 1.8, pts: [[124, 130], [118, 116], [108, 106], [106, 96.4]] }, { id: 'bluff-east-path', w: 1.8, pts: [[200, 72], [180, 68], [160, 62], [147.6, 61.5]] }, { id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
+  trails: [{ id: 'cable-track', w: 3.6, pts: [[187, 296], [166, 300], [150, 299], [128, 296], [104, 297], [84, 291], [70, 288], [58, 288.5], [53, 289.5], [47, 289.5]] }, { id: 'bluff-west-path', w: 1.8, pts: [[66, 112], [60, 102], [57, 88], [58, 74], [61, 69], [63.7, 69]] }, { id: 'bluff-south-path', w: 1.8, pts: [[124, 130], [118, 116], [108, 106], [106, 96.4]] }, { id: 'bluff-east-path', w: 1.8, pts: [[200, 72], [180, 68], [160, 62], [147.6, 61.5]] }, { id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
   // the rail yard's floor, bank to bank: gravel and cinders, no paving
   // and grass round the Dorms, the woods' floor east of the Dorms' lot and past the tower (WOODS and NORTH_WOODS on their grounds' plan)
   // and gravel along the branch, the platform and the cut to the west portal
-  groundPatches: [{ kind: 'gravel', pts: [[356, 145], [392, 145], [392, 155], [376, 158], [370, 168], [372, 192], [386, 203], [386, 238], [356, 240], [356, 178], [364, 158], [356, 155]] }, { kind: 'litter', pts: [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]] }, { kind: 'litter', pts: [[104.5, 368], [127, 366.5], [127, 384], [121, 387.5], [106, 387.5], [104.5, 383]] }, { kind: 'grass', pts: [[62, 370], [150, 370], [150, 436], [62, 436]] }, { kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
+  groundPatches: [{ kind: 'gravel', pts: [[20, 284], [53, 284], [53, 309], [20, 309]] }, { kind: 'gravel', pts: [[25, 310], [44, 310], [44, 319], [22, 319], [22, 314]] }, { kind: 'gravel', pts: [[356, 145], [392, 145], [392, 155], [376, 158], [370, 168], [372, 192], [386, 203], [386, 238], [356, 240], [356, 178], [364, 158], [356, 155]] }, { kind: 'litter', pts: [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]] }, { kind: 'litter', pts: [[104.5, 368], [127, 366.5], [127, 384], [121, 387.5], [106, 387.5], [104.5, 383]] }, { kind: 'grass', pts: [[62, 370], [150, 370], [150, 436], [62, 436]] }, { kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
   // the woods (EN-6): one forest across the north and the west, its trees laid by a fixed rule
   // (scripts/mapkit/tree-layout.mjs) inside the outline and the zones drawn here; roads, ramps,
   // trails, rails, places, the spawn and cliffs are cleared by rule, and the clearings below by

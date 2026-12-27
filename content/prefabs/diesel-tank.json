@@ -1,0 +1,76 @@
+{
+  "formatVersion": 3,
+  "id": "diesel-tank",
+  "name": "Diesel tank",
+  "tags": ["industrial"],
+  "colors": {
+    "shell": "#8f979b",
+    "band": "#59646a",
+    "saddle": "#96938a",
+    "pipe": "#3b3f42",
+    "word": "#c07a2c"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, -0.1, 0],
+      "radius": 0.72,
+      "height": 2.6,
+      "color": "shell",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.85],
+      "size": [1.2, 0.72, 0.28],
+      "color": "saddle"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.15, -0.85],
+      "radius": 0.745,
+      "height": 0.1,
+      "color": "band",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.85],
+      "size": [1.2, 0.72, 0.28],
+      "color": "saddle"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.15, 0.85],
+      "radius": 0.745,
+      "height": 0.1,
+      "color": "band",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.88, 0],
+      "size": [0.32, 0.17, 0.32],
+      "color": "band"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 1.36],
+      "size": [0.08, 0.95, 0.08],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 1.475],
+      "size": [0.08, 0.08, 0.15],
+      "color": "pipe",
+      "collide": false
+    }
+  ]
+}

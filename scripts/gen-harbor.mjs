@@ -38,6 +38,10 @@ import { CG_RECTS, coastguardBones, GROUND as CG_GROUND } from './harbor-coastgu
 import { coastguardExterior } from './harbor-coastguard-exterior.mjs';
 import { coastguardGrounds } from './harbor-coastguard-grounds.mjs';
 import { coastguardInterior } from './harbor-coastguard-interior.mjs';
+import { CABLE_RECTS, cableBones, cableCells } from './harbor-cable.mjs';
+import { cableExterior } from './harbor-cable-exterior.mjs';
+import { cableGrounds, jettyZone } from './harbor-cable-grounds.mjs';
+import { cableInterior } from './harbor-cable-interior.mjs';
 import { berth } from './harbor-berth.mjs';
 import { berthExterior, shipExterior } from './harbor-ship-exterior.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
@@ -268,7 +272,7 @@ const DORM_RECTS = (P.dorms ?? []).flatMap(({ block, at: [ax, az], yaw = 0 }) =>
   }),
 );
 /** Every finished building's outline: the paving stops at them. */
-const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : []), ...(P.substation ? [SUB_RECT] : []), ...(P.coastguard ? CG_RECTS : [])];
+const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : []), ...(P.substation ? [SUB_RECT] : []), ...(P.coastguard ? CG_RECTS : []), ...(P.cable ? CABLE_RECTS : [])];
 /** The terrain's cells opened for the engine shed's pits. */
 const PIT_CELLS = (P.railDepot ? RAIL_HOLES : []).flatMap(([x0, z0, x1, z1]) => {
   const cells = [];
@@ -787,7 +791,7 @@ const map = {
     origin: [0, 0],
     cellSize: cell,
     heights,
-    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells), ...(P.railEnd ? portalCells(cell) : []), ...PIT_CELLS].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
+    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells), ...(P.railEnd ? portalCells(cell) : []), ...PIT_CELLS, ...(P.cable ? cableCells(cell) : [])].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
     color: C.grass,
     cliffColor: C.cliff,
     ground: groundPaint(),
@@ -806,6 +810,7 @@ const map = {
       },
     },
     ...(P.ship ? [shipZone()] : []),
+    ...(P.cable ? [jettyZone()] : []),
   ],
   nodes: [
     group('Spawns', [
@@ -833,6 +838,8 @@ const map = {
     ...(P.substation ? [group('Substation', substation(), { pos: [SUB.x, r2(groundAt(...P.substation.at)), SUB.z], yaw: SUB.yaw }), group('Substation line', substationLine(), { pos: [0, r2(groundAt(...P.substation.at)), 0] })] : []),
     // the coast guard station, in the map's own coordinates: y 0 is its buildings' floor
     ...(P.coastguard ? [group('Coast guard station', [...coastguardBones(), ...coastguardInterior(), ...coastguardExterior()], { pos: [0, r2(groundAt(...P.coastguard.at) + CG_GROUND), 0] }), group('Coast guard grounds', coastguardGrounds(), { pos: [0, r2(groundAt(...P.coastguard.at) + CG_GROUND), 0] })] : []),
+    // the cable landing station, in the map's own coordinates and heights
+    ...(P.cable ? [group('Cable station', [...cableBones(), ...cableInterior(), ...cableExterior()]), group('Cable station grounds', cableGrounds())] : []),
     // the ship and her berth, in the map's own coordinates: y 0 is the quay's ground
     ...(P.ship ? [group('Ship', [...shipBones(), ...shipInterior(), ...shipExterior()], { pos: [0, r2(groundAt(...P.ship.at)), 0] }), group('Berth', [...berth(), ...berthExterior()], { pos: [0, r2(groundAt(...P.ship.at)), 0] }), group('Captain', captain(r2(groundAt(...P.ship.at))))] : []),
     // prefabs the plan places by hand, each standing on the ground where it is

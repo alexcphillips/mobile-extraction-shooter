@@ -27,6 +27,8 @@
 //   it, its edges blending into the ground round it at about 1 in 4. See siteSpacing() and
 //   siteFit(): a pad sits on the ground that's there; `earthworks` names a deliberate cut or
 //   fill (a yard sunk into a shelf) and why.
+// - pads: [{ rect, level, bank }]: level ground that isn't a place of its own (a terrace below a
+//   building), laid after the sites, its edges falling to the ground round it at `bank` (default 0.25).
 // - rolls: [{ x, z, r, h }]: gentle rises (h > 0) and dips (h < 0) added to whatever ground is
 //   there, so a plateau's top isn't a table; a site's pad still flattens its own rect.
 // - spacing: { major, minor }: the site rules siteSpacing() checks (default 120 and 40).
@@ -98,6 +100,7 @@ export function terrainPlan(spec) {
   const grades = spec.grades ?? [];
   const sites = spec.sites ?? [];
   const rolls = spec.rolls ?? [];
+  const pads = spec.pads ?? [];
   const seaEdges = spec.sea.map(([a, b]) => land.slice(a, b + 1));
   // the woods edge: every outline segment not facing the sea
   const woodsEdges = [];
@@ -189,11 +192,11 @@ export function terrainPlan(spec) {
       if (d > half + side) continue;
       h += (hr - h) * (d <= half ? 1 : 1 - (d - half) / side);
     }
-    for (const s of bare ? [] : sites) {
+    for (const s of bare ? [] : [...sites, ...pads]) {
       if (s.level == null) continue;
       const [x0, z0, x1, z1] = s.rect;
       const d = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1));
-      const side = Math.min(30, Math.max(2, Math.abs(s.level - h) * 4));
+      const side = Math.min(30, Math.max(2, Math.abs(s.level - h) / (s.bank ?? 0.25)));
       if (d > side) continue;
       h += (s.level - h) * (d === 0 ? 1 : 1 - d / side);
     }

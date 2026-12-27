@@ -41,7 +41,8 @@ describe('shop plans', () => {
   });
 
   const calder = [...loadMaps()].find(([id]) => id === 'calder')?.[1];
-  for (const [id, shop] of Object.entries(SHOPS))
+  // a draft is a sheet still with the user: the map isn't built from it yet
+  for (const [id, shop] of Object.entries(SHOPS).filter(([, q]) => !q.draft))
     it(`Calder's ${id}: what its plan closes off is solid`, async () => {
       const lib = await loadLib();
       const prefabs = await loadPrefabs();

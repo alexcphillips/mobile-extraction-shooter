@@ -1,0 +1,99 @@
+{
+  "formatVersion": 3,
+  "id": "cable-coil",
+  "name": "Sea cable, coiled",
+  "tags": ["industrial"],
+  "colors": {
+    "cable": "#2b2d2f",
+    "cable-2": "#404346",
+    "middle": "#77736a",
+    "strap": "#b9b39c"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.88,
+      "height": 0.12,
+      "color": "cable",
+      "sides": 16
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.12, 0],
+      "radius": 0.9,
+      "height": 0.12,
+      "color": "cable-2",
+      "sides": 16
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.24, 0],
+      "radius": 0.87,
+      "height": 0.12,
+      "color": "cable",
+      "sides": 16
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.36, 0],
+      "radius": 0.89,
+      "height": 0.12,
+      "color": "cable-2",
+      "sides": 16
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.48, 0],
+      "radius": 0.86,
+      "height": 0.12,
+      "color": "cable",
+      "sides": 16
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.6, 0],
+      "radius": 0.84,
+      "height": 0.12,
+      "color": "cable-2",
+      "sides": 16
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.72, 0],
+      "radius": 0.42,
+      "height": 0.015,
+      "color": "middle",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.66, 0.725, 0],
+      "size": [0.52, 0.02, 0.1],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.66, 0.725, 0],
+      "size": [0.52, 0.02, 0.1],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.725, 0.66],
+      "size": [0.1, 0.02, 0.52],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.725, -0.66],
+      "size": [0.1, 0.02, 0.52],
+      "color": "strap",
+      "collide": false
+    }
+  ]
+}

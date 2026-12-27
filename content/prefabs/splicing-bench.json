@@ -1,0 +1,132 @@
+{
+  "formatVersion": 3,
+  "id": "splicing-bench",
+  "name": "Cable splicing bench",
+  "tags": ["industrial", "furniture"],
+  "colors": {
+    "steel": "#59646a",
+    "top": "#8b7657",
+    "cable": "#26282a",
+    "clamp": "#3f7f86",
+    "joint": "#a8752f",
+    "back": "#8c8f86"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.84, 0],
+      "size": [0.84, 0.08, 4],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0, -1.85],
+      "size": [0.08, 0.84, 0.08],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0, -1.85],
+      "size": [0.08, 0.84, 0.08],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0, -0.62],
+      "size": [0.08, 0.84, 0.08],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0, -0.62],
+      "size": [0.08, 0.84, 0.08],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0, 0.62],
+      "size": [0.08, 0.84, 0.08],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0, 0.62],
+      "size": [0.08, 0.84, 0.08],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0, 1.85],
+      "size": [0.08, 0.84, 0.08],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0, 1.85],
+      "size": [0.08, 0.84, 0.08],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [0.72, 0.05, 3.6],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0.92, 0],
+      "size": [0.04, 0.48, 4],
+      "color": "back"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.04, 0.055],
+      "size": [0.12, 0.12, 4.01],
+      "color": "cable",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, 2.12],
+      "size": [0.12, 1.14, 0.12],
+      "color": "cable",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -1.5],
+      "size": [0.32, 0.3, 0.18],
+      "color": "clamp"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -0.7],
+      "size": [0.32, 0.3, 0.18],
+      "color": "clamp"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 0.7],
+      "size": [0.32, 0.3, 0.18],
+      "color": "clamp"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 1.5],
+      "size": [0.32, 0.3, 0.18],
+      "color": "clamp"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.98, 0],
+      "size": [0.22, 0.24, 0.84],
+      "color": "joint"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 0],
+      "size": [0.4, 0.06, 0.6],
+      "color": "steel"
+    }
+  ]
+}

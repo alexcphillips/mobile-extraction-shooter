@@ -1,0 +1,81 @@
+{
+  "formatVersion": 3,
+  "id": "beach-chamber",
+  "name": "Beach manhole",
+  "tags": ["industrial"],
+  "colors": {
+    "wall": "#96938a",
+    "lid": "#5e6a70",
+    "rib": "#4c565b",
+    "word": "#c9a63f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.6, 0.42, 1.8],
+      "color": "wall"
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.42, 0],
+      "size": [1.12, 0.05, 1.48],
+      "color": "lid"
+    },
+    {
+      "type": "box",
+      "pos": [-0.97, 0.47, 0],
+      "size": [0.06, 0.02, 1.28],
+      "color": "rib",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.47, 0],
+      "size": [0.06, 0.02, 1.28],
+      "color": "rib",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.27, 0.47, 0],
+      "size": [0.06, 0.02, 1.28],
+      "color": "rib",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.42, 0],
+      "size": [1.12, 0.05, 1.48],
+      "color": "lid"
+    },
+    {
+      "type": "box",
+      "pos": [0.27, 0.47, 0],
+      "size": [0.06, 0.02, 1.28],
+      "color": "rib",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.47, 0],
+      "size": [0.06, 0.02, 1.28],
+      "color": "rib",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.97, 0.47, 0],
+      "size": [0.06, 0.02, 1.28],
+      "color": "rib",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0.908],
+      "size": [2.6, 0.12, 0.015],
+      "color": "word",
+      "collide": false
+    }
+  ]
+}

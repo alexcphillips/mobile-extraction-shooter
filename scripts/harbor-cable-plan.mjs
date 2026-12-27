@@ -33,16 +33,16 @@ export const FLOORS = {
     ],
     rooms: [
       { name: 'Transmission room', label: [31, 309.2], rect: [26, 298, 36, 310], kind: 'room', things: [
-        T('racks', 28, 299.6, 28.9, 303.2, true), T('racks', 28, 305.6, 28.9, 308.4, true), T('racks', 30.6, 299.6, 31.5, 300.8, true), T('racks', 30.6, 302.4, 31.5, 308.4, true), T('racks', 33.2, 299.6, 34.1, 304.8, true), T('racks', 33.2, 306.4, 34.1, 308.4, true)] },
+        T('racks', 28, 299.6, 28.9, 303.2, true), T('racks', 28, 305.6, 28.9, 308.4, true), T('racks', 30.6, 299.6, 31.5, 301, true), T('racks', 30.6, 302.4, 31.5, 308.4, true), T('racks', 33.2, 299.6, 34.1, 304.8, true), T('racks', 33.2, 306.3, 34.1, 308.4, true)] },
       { name: 'Control room', label: [41.4, 302.4], rect: [36, 298, 46, 304], kind: 'room', windows: [[36, 298.8, 36, 301.4], [37.4, 298, 40.6, 298]], things: [
-        T('console', 37.4, 298.9, 38.3, 301.3), T('chair', 38.6, 299.8, 39.1, 300.3), T('gate release', 39.4, 298.1, 40.2, 298.5), T('status board', 45.6, 299.6, 45.9, 302.8, true), T('desk', 43.6, 301, 44.4, 302.8)] },
+        T('console', 37.4, 298.9, 38.3, 301.3), T('chair', 38.6, 299.8, 39.1, 300.3), T('gate release', 38, 301.5, 38.3, 301.8), T('status board', 45.6, 299.6, 45.9, 302.8, true), T('desk', 43.6, 300.9, 44.5, 302.8)] },
       { name: 'Power room', label: [42.2, 305.2], rect: [38.4, 304, 46, 310], kind: 'room', things: [
-        T('batteries', 39.4, 308.9, 43.4, 309.8, true), T('batteries', 39.4, 306.4, 43.4, 307.3, true), T('switchgear', 44.2, 304.1, 45.8, 304.9, true)] },
+        T('batteries', 39.4, 308.9, 43.4, 309.8, true), T('batteries', 39.4, 306.4, 43.4, 307.3, true), T('switchgear', 43.3, 304.1, 45.8, 305, true)] },
     ],
   },
   lower: {
     name: `Cable vault, ${TOP - LOW} m below, level with the cove`,
-    doors: [D(30, 310, 3, 'x', 'outside'), D(36, 308.7, 2, 'z', 'open')],
+    doors: [D(30, 310, 3, 'x', 'outside'), D(36, 308.9, 1.8, 'z', 'open')],
     rooms: [
       { name: 'Cable vault', label: [34.3, 305.2], rect: VAULT, kind: 'room', things: [
         T('cable frame', 28.4, 299.4, 29.2, 306.4, true), T('cable frame', 31.8, 300.8, 32.6, 307.8, true), T('splicing bench', 34.9, 299.4, 35.8, 303.4), T('cable coil', 26.3, 307.2, 28.1, 309)] },
@@ -51,29 +51,32 @@ export const FLOORS = {
 };
 
 /** The fenced yard on the hill, the ways through its fence [side, middle, width, what]; the terrace below, open to the gully. */
-export const YARD = [20, 284, 52, 310], TERRACE = [22, 310, 44, 318];
-export const GAPS = [['e', 290.5, 6, 'gate, the track'], ['n', 27, 3, 'fence down, the meadow'], ['w', 306, 3, 'steps to the cove']];
-export const STEPS = [21, 307.5, 23.4, 314];
+export const YARD = [20, 284, 53, 310], TERRACE = [22, 310, 44, 318];
+export const GAPS = [['e', 289.5, 5, 'gate, the track'], ['n', 27.5, 3, 'fence down, the meadow'], ['w', 307.5, 5, 'steps to the cove']];
+export const STEPS = [21, 308, 23.4, 314];
 /** The jetty: its gate at the root, meshed down both sides so nobody climbs round it, the way out on its deck. */
 export const JETTY = [31, 318, 34, 336], GATE = 321, EXTRACT = [31, 328, 34, 336];
+/** The landing shelter over the way out: boarded to the west bank and the sea, and to the east behind the boat, open where
+ * you come in and where the boat lies. Without it both banks see whoever waits here, start to finish. */
+export const SHELTER = { west: [31, 330, 31.12, 336], south: [31.12, 335.88, 34, 336], east: [33.88, 332.4, 34, 335.88] };
 /** The track from the shelf road, over the gully by a culvert: the west woods' one road. */
-export const TRACK = [[187, 296], [166, 300], [150, 299], [128, 296], [104, 297], [84, 291], [70, 288], [58, 288.5], [46, 290.5], [34, 290.5]];
+export const TRACK = PLAN.trails.find((t) => t.id === 'cable-track').pts;
 export const PIECES = [
   // the yard: the engineers' van and a cable trailer on the hard standing, plant by the power room's wall
-  T('van', 36.4, 293.4, 41.8, 295.6, true), T('cable drum trailer', 27, 289.4, 32, 291.8, true),
-  T('generator', 47.4, 299.4, 49.4, 303.4, true), T('fuel tank', 47.4, 304, 49.4, 306, true),
+  T('van', 34.2, 293, 40.8, 295.6, true), T('cable drum trailer', 27, 289.4, 32, 291.8, true),
+  T('generator', 47.4, 299.4, 49.4, 303.4, true), T('fuel tank', 47.4, 304.2, 49.4, 307, true),
   // the terrace: spare cable on its drums in one row along the cove side, the chamber the cable comes up through
-  ...[23.6, 26.4, 36.4, 39.2].map((x) => T('cable drum', x, 315, x + 2.2, 316.4, true)), T('beach chamber', 29.2, 312.6, 31.8, 314.4),
+  ...[25, 27.6, 36.4, 39.2].map((x) => T('cable drum', x, 315, x + 2.2, 316.4, true)), T('beach chamber', 29.2, 312.6, 31.8, 314.4),
   // the winch that hauls the cable in, across half the jetty: it hides whoever waits past it from the terrace; the workboat alongside
   T('cable winch', 31.2, 325.2, 33, 327.2, true),
-  T('workboat', 34.6, 328.6, 37.2, 335.4, true),
+  T('workboat', 34.7, 328.4, 37.1, 335.7, true),
 ];
 /** The landmark: the board that tells ships not to anchor over the cable. */
 export const BEACON = [42.4, 318.4];
-/** What a watcher would look for, for the sightlines: places to stand and what they see. */
-const FENCE = (() => {
+/** The fence's runs, [x0, z0, x1, z1], each a whole number of 3 m panels. West of the steps the bank is open. */
+export const FENCE = (() => {
   const [x0, z0, x1, z1] = YARD, at = Object.fromEntries(GAPS.map(([s, m, w]) => [s, [m - w / 2, m + w / 2]]));
-  return [[x0, z0, at.n[0], z0], [at.n[1], z0, x1, z0], [x1, z0, x1, at.e[0]], [x1, at.e[1], x1, z1], [x1, z1, HOUSE[2], z1], [x0, z0, x0, at.w[0]], [x0, at.w[1], x0, z1], [x0, z1, HOUSE[0] - 2.6, z1]];
+  return [[x0, z0, at.n[0], z0], [at.n[1], z0, x1, z0], [x1, z0, x1, at.e[0]], [x1, at.e[1], x1, z1], [x1, z1, HOUSE[2] + 1, z1], [x0, z0, x0, at.w[0]]];
 })();
 
 const DOOR = { door: '#e8842c', open: '#f4f2ec', outside: '#c0392b' };
@@ -115,6 +118,7 @@ function site(ox, oy, V, k) {
   let s = ground(p, V, 1) + line(p, TRACK, 4 * k, '#b9a77f') + R([24, 286, 50, 297.6], 'fill="#b5b1a4"') + R(TERRACE, 'fill="#b5b1a4"');
   for (const f of FENCE) s += L(...f, 'stroke="#55524c" stroke-width="3" stroke-dasharray="7 3"');
   s += R(STEPS, 'fill="#fff" stroke="#3572b0" stroke-width="1.5"') + R(JETTY, 'fill="#a08a66" stroke="#2b2d31"') + R(EXTRACT, 'fill="#3f9d5a" fill-opacity="0.35" stroke="#2f7f48" stroke-width="2" stroke-dasharray="6 4"') + L(JETTY[0] - 0.4, GATE, JETTY[2] + 0.4, GATE, 'stroke="#2f8f5b" stroke-width="7"');
+  for (const q of Object.values(SHELTER)) s += R(q, 'fill="#5d4d3a" stroke="#2b2d31"');
   s += L(30.5, 314.4, 30.5, 326, 'stroke="#2b2d31" stroke-width="3" stroke-dasharray="2 3"');
   s += R(HOUSE, 'fill="#c9d0d2" stroke="#2b2d31" stroke-width="3"') + Tx(36, 303.4, 'Cable landing station', 13, 'font-weight="700"') + Tx(36, 305.2, 'one floor at the front, the vault below it', 9.5);
   for (const f of Object.values(FLOORS)) for (const d of f.doors) if (d.style === 'outside') s += R(d.axis === 'x' ? [d.x - d.w / 2, d.z - 0.35, d.x + d.w / 2, d.z + 0.35] : [d.x - 0.35, d.z - d.w / 2, d.x + 0.35, d.z + d.w / 2], 'fill="#c0392b"');
@@ -143,11 +147,11 @@ function section(ox, oy, k) {
   const X = (z) => ox + (z - 282) * k, Y = (y) => oy + (9 - y) * k;
   const B = (z0, y0, z1, y1, a) => `<rect x="${X(z0)}" y="${Y(y1)}" width="${(z1 - z0) * k}" height="${(y1 - y0) * k}" ${a}/>`, W = (z, y, t, a = '') => `<text x="${X(z)}" y="${Y(y)}" font-size="10.5" text-anchor="middle" ${a}>${t}</text>`;
   const g = Array.from({ length: 59 }, (_, i) => { const z = 282 + i; return [z, z > 286 && z < 310 ? TOP : z >= 310 && z < 318 ? LOW : PLAN.heightAt(31, z)]; });
-  const old = Array.from({ length: 59 }, (_, i) => [282 + i, PLAN.heightAt(31, 282 + i)]);
+  const old = Array.from({ length: 59 }, (_, i) => [282 + i, PLAN.natural(31, 282 + i)]);
   let s = `<text x="${ox}" y="${oy - 8}" font-size="17" font-weight="700">Cut through the hill, north to south</text>` + B(318, -2.2, 340, 0, 'fill="#7ea3b8"');
   s += `<path d="M${X(282)} ${Y(-2.2)}${g.map(([z, y]) => `L${X(z)} ${Y(y)}`).join('')}L${X(340)} ${Y(-2.2)}Z" fill="#b8a98c"/>` + B(298, LOW, 310, TOP - 0.2, 'fill="#f4ecd6" stroke="#2b2d31" stroke-width="3"') + B(298, TOP, 310, TOP + 3.2, 'fill="#f4ecd6" stroke="#2b2d31" stroke-width="3"') + B(297.6, TOP + 3.2, 310.4, TOP + 3.6, 'fill="#6b675f"');
   s += `<path d="M${old.map(([z, y]) => `${X(z)} ${Y(y)}`).join('L')}" fill="none" stroke="#5a4a30" stroke-width="1.5" stroke-dasharray="5 4"/>` + B(318, 0.8, 336, 1, 'fill="#a08a66"') + B(320.9, 1, 321.1, 3.2, 'fill="#2f8f5b"');
-  return s + W(304, 5.4, 'transmission room') + W(304, 2.2, 'cable vault') + W(291, 4.4, 'yard') + W(314, 1.4, 'terrace') + W(329, 1.5, 'jetty') + W(289, 2.2, 'dashed: the hill now', 'fill="#5a4a30"');
+  return s + W(304, 5.4, 'transmission room') + W(304, 2.2, 'cable vault') + W(291, 4.4, 'yard') + W(314, 1.4, 'terrace') + W(329, 1.5, 'jetty') + W(289, 2.2, 'dashed: the hill before', 'fill="#5a4a30"');
 }
 
 if (import.meta.filename === process.argv[1]) {

@@ -101,6 +101,12 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
   - **The portal and the tunnel's mouth face each other,** so something always stands on the line between them.
 - **Medical stays thin** on this map; Calder is where medical comes from.
 - **The military barrier wall doesn't suit this map** *(the user's call)*: it belongs on Calder or another close-quarters map, across a street in tight blocks.
+- **The cable landing station is the west's reason to go, its road and its way out** *(the user's call)*: a small place in the bank over the gully's cove, where the sea cable comes ashore. The rooms follow the cable: up from the cove into the vault, then the racks, the control room that watches them and the power room beside it.
+  - **It has a level for each way in**: the front opens onto the yard, where the track comes in, and the vault below opens onto the cove, where the gully comes down. One stair joins them.
+  - **The jetty's gate is let go from the control room**, with a short noise at the gate and no alarm. The way out is past the gate, so nobody can sit in it beforehand. The gate stays open once it's let go.
+  - **Nobody gets round the gate**: mesh runs down both sides of the deck to the dredged channel, too deep to wade. Move the mesh or the channel and try the climb again.
+  - **The landing shelter hides whoever waits from much of both banks**: the cove is open ground, and without its boards the jetty is watched from start to finish. Arriving and leaving stay in view.
+  - **The track runs from the shelf road past the split rock and over the gully on a culvert.** It's worn earth, not paved: a line to follow through the woods, kept as natural ground.
 
 ## Where it lives
 
@@ -111,5 +117,4 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
 ## Open questions
 
 - **A railway across the west woods is tabled** *(the user's call)*: from the west portal through the pines, past the container depot, over the gully and off the west edge, as a line to follow through the woods. If it comes back, lay the bare track first and walk it: the risks are a long open strip to shoot down and everyone keeping to it.
-- **The west woods have no road and no way out of the map.** Both still need an answer without that railway.
 - **Where the woods go and what their landmarks are**, settled with the user in EN-6. A starting proposal: a birch grove in a hollow of the west hillside, a dark spruce wood along the north edge, a burned stand on the shelf, a split rock at the shelf's rim, a fallen tree across the gully, old field walls through the trees, a lone dead pine on the bluff's edge. Stands also screen the shelf-west spawn from the container depot and break the view from the bluff ramps.

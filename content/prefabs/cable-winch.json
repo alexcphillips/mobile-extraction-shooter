@@ -1,0 +1,148 @@
+{
+  "formatVersion": 3,
+  "id": "cable-winch",
+  "name": "Cable winch",
+  "tags": ["industrial", "machine"],
+  "colors": {
+    "frame": "#c07a2c",
+    "dark": "#3b3f42",
+    "drum": "#59646a",
+    "cable": "#26282a",
+    "cable-2": "#3a3d3f",
+    "house": "#8f979b"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.8, 0, 0],
+      "size": [0.16, 0.16, 1.96],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0, 0],
+      "size": [0.16, 0.16, 1.96],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.91],
+      "size": [1.44, 0.12, 0.14],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.91],
+      "size": [1.44, 0.12, 0.14],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.16, 0.125],
+      "size": [0.12, 1.19, 0.85],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0.16, 0.125],
+      "size": [0.12, 1.19, 0.85],
+      "color": "frame"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.68, 0.82, 0.12],
+      "radius": 0.66,
+      "height": 0.08,
+      "color": "drum",
+      "sides": 12,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.68, 0.82, 0.12],
+      "radius": 0.66,
+      "height": 0.08,
+      "color": "drum",
+      "sides": 12,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.23, 0.12],
+      "radius": 0.5,
+      "height": 1.26,
+      "color": "cable",
+      "sides": 12,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.795, 0.12],
+      "radius": 0.52,
+      "height": 0.13,
+      "color": "cable-2",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.15, 0.795, 0.12],
+      "radius": 0.52,
+      "height": 0.13,
+      "color": "cable-2",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.15, 0.795, 0.12],
+      "radius": 0.52,
+      "height": 0.13,
+      "color": "cable-2",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 0.795, 0.12],
+      "radius": 0.52,
+      "height": 0.13,
+      "color": "cable-2",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, -0.63],
+      "size": [1.4, 1.04, 0.42],
+      "color": "house"
+    },
+    {
+      "type": "box",
+      "pos": [-0.225, 0.45, -0.85],
+      "size": [0.65, 0.55, 0.02],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.42, 1.2, -0.64],
+      "size": [0.12, 0.4, 0.12],
+      "color": "dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.42, 0.8],
+      "radius": 0.09,
+      "height": 1.44,
+      "color": "drum",
+      "sides": 12,
+      "roll": 90,
+      "collide": false
+    }
+  ]
+}

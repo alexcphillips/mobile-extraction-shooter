@@ -1,0 +1,134 @@
+{
+  "formatVersion": 3,
+  "id": "cable-route-board",
+  "name": "Cable route board",
+  "tags": ["electrical", "wall"],
+  "colors": {
+    "frame": "#3f484c",
+    "sea": "#2f5360",
+    "land": "#a59b7c",
+    "line": "#e3dcc6",
+    "good": "#5fa06b",
+    "fault": "#c2482f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.025],
+      "size": [3.2, 1.5, 0.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.96, 0.055],
+      "size": [3.08, 1.38, 0.01],
+      "color": "sea",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.37, 0.96, 0.064],
+      "size": [0.34, 1.38, 0.008],
+      "color": "land",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.11, 1.5, 0.064],
+      "size": [0.18, 0.84, 0.008],
+      "color": "land",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.33, 0.96, 0.064],
+      "size": [0.42, 0.94, 0.008],
+      "color": "land",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.42, 1.9, 0.064],
+      "size": [0.24, 0.44, 0.008],
+      "color": "land",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.91, 1.605, 0.071],
+      "size": [0.41, 0.03, 0.006],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 1.345, 0.072],
+      "size": [0.03, 0.29, 0.008],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.41, 1.345, 0.071],
+      "size": [0.65, 0.03, 0.006],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 1.345, 0.072],
+      "size": [0.03, 0.45, 0.008],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 1.765, 0.071],
+      "size": [0.75, 0.03, 0.006],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 1.465, 0.072],
+      "size": [0.03, 0.33, 0.008],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.91, 1.465, 0.071],
+      "size": [0.61, 0.03, 0.006],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 1.325, 0.083],
+      "size": [0.07, 0.07, 0.013],
+      "color": "good",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 1.745, 0.083],
+      "size": [0.07, 0.07, 0.013],
+      "color": "good",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.92, 1.445, 0.083],
+      "size": [0.07, 0.07, 0.013],
+      "color": "good",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 1.455, 0.083],
+      "size": [0.07, 0.07, 0.013],
+      "color": "fault",
+      "collide": false
+    }
+  ]
+}

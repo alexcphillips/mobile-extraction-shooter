@@ -24,6 +24,8 @@ const T = placer({
   'pawn-case': [2.44, 0.64], 'pawn-gondola': [3, 0.71, true], 'round-rack': [1.25, 1.26, true], 'evidence-shelf': [1.2, 0.5, true], workbench: [2.44, 0.87], crate: [0.85, 0.85],
   'hardware-shelf': [2.44, 0.8, true], 'tech-display-table': [2.8, 1.1], 'repair-bench': [2.3, 0.8], 'bin-shelving': [2.86, 0.58, true],
   'booth-seat': [1.62, 2.19], 'diner-table': [1.13, 2.1], 'kitchen-range': [2.5, 0.87, true], 'prep-table': [2.2, 0.8], 'frozen-pallet': [1.2, 1, true],
+  'vending-machine': [1, 0.8, true], 'water-cooler': [0.42, 0.41], 'car-lift': [3.6, 4.2, true], 'engine-stand': [1.09, 0.85], 'tire-display-rack': [2.4, 0.64, true], 'tire-stack': [0.67, 0.63], 'steel-barrel': [0.59, 0.59], 'lube-tank-bank': [2.7, 0.94, true],
+  'fuel-truck': [7.48, 2.36, true], 'hedge-run': [2.34, 0.96, true], 'concrete-panel-fence': [3.05, 0.3, true], car: [1.96, 4.3], 'car-wagon': [1.96, 4.3], 'car-pickup': [1.96, 4.3], 'car-on-stands': [1.75, 4.1], 'van-stripped': [1.98, 5.5, true], 'box-van': [2.14, 7.14, true], dumpster: [2.1, 1.52, true], 'ice-machine': [1.33, 1.03, true], 'fuel-pump': [1.13, 0.6, true], 'price-pylon': [2.2, 0.34, true],
   'floor-lamp': [0.48, 0.48], 'potted-plant': [0.95, 0.97], 'mirror-stand': [0.76, 0.34, true], armchair: [0.86, 0.76],
 });
 
@@ -457,6 +459,102 @@ export const SHOPS = {
       space('', 'sealed', [243, 278, 246, 292], {}),
     ],
   },
+  // The gas station, one of the map's four extracts: the shop and its repair bay, and the lot
+  // they stand on (`lot`, the whole north-east block), with the canopy and the extract zone
+  // beside it. `grounds` is every piece on the lot, each with what a player gets from it:
+  // the zone can be held behind the fuel truck, the hedges and the yard's wall keep the two
+  // band streets, the shop's windows and the bay's doors from watching it, and three ways
+  // lead to it (under the canopy, the north drive, the lane from the east drive).
+  gas: {
+    name: 'Gas station',
+    foot: [300, 50, 326, 66],
+    was: 416,
+    scale: 15,
+    shutter: [320.5, 50, 4.2], // the roller door, down: drawn on the bay's north wall
+    lot: [278, 19, 341, 70],
+    canopy: [290, 24, 326, 44],
+    extract: [326, 24, 337, 44],
+    doors: [
+      D(307, 50, 2.4, 'x', 'outside'), // the store's front, facing the pumps
+      D(300, 56, 1.6, 'z', 'outside'), // the store's side door
+      // (the bay's roller door is down: open, it looked from inside the bay over most of the extract)
+      D(326, 61, 1.6, 'z', 'outside'), // the bay's door to the yard
+      D(315, 58, 1.6, 'z', 'open'), // store to the bay
+    ],
+    // one window, with a shelf behind it: the second looked from behind glass at the extract
+    windows: [W(303, 50, 3, 'x')],
+    rooms: [
+      space('Store', 'room', [300, 50, 315, 62], {
+        key: 'store',
+        why: 'the till by the front door, shelves across both doors\' views, coolers along the back wall',
+        loot: 'food and drink; the till',
+        label: [307.5, 58.6],
+        things: [
+          T('till-counter', 313.2, 53.4, -90, 'till'),
+          T('supermarket-shelf', 303.5, 53, 90, 'shelf'),
+          T('supermarket-shelf', 307, 55.5, 0, 'shelf'),
+          T('supermarket-shelf', 307, 58.6, 0, 'shelf'),
+          T('retail-gondola', 311, 57.4, 90),
+          ...row(3, 1, (o) => T('fridge-v2', 302 + o, 61.2, 180)),
+          T('chest-freezer', 308, 61.4, 180),
+          T('vending-machine', 300.6, 60, 90),
+          T('water-cooler', 314.5, 61.4),
+        ],
+      }),
+      space('Repair bay', 'room', [315, 50, 326, 66], {
+        key: 'bay',
+        why: 'a lift behind the shut roller door, the bench and the oil along the walls, tires and an engine out on its stand',
+        loot: 'the draw: fuel and parts on the bench and shelving, the tool chest',
+        hot: true,
+        label: [320.5, 61.6],
+        things: [
+          T('car-lift', 320.5, 55.4, 0, 'lift'),
+          T('workbench', 319.4, 65.45, 180, 'bench'),
+          T('metal-shelving', 315.45, 53.6, 90),
+          T('lube-tank-bank', 315.57, 62.6, 90, 'oil'),
+          T('engine-stand', 324.6, 53.2, -90),
+          T('tire-display-rack', 325.58, 56.6, -90, 'tires'),
+          T('tire-stack', 325.3, 51),
+          T('tire-stack', 325.3, 64.9),
+          T('tire-stack', 324.5, 65.1),
+          T('steel-barrel', 316.6, 65.3),
+          T('steel-barrel', 317.3, 65.4),
+        ],
+      }),
+      space('Closed off', 'sealed', [300, 62, 315, 66], { label: [307.5, 64.2] }),
+    ],
+    grounds: [
+      // under the canopy: the pumps on their islands, and what was filling up
+      ...[300, 316].flatMap((x) => [31, 37].map((z) => T('fuel-pump', x, z, 90))),
+      T('car', 303, 32, 0, 'car'),
+      T('box-van', 324.3, 31.6, 0, 'van'),
+      T('price-pylon', 288, 42, 90),
+      // the extract: the tanker across its south-west corner is its cover from the shop's doors,
+      // the van at the canopy's end from the pumps; the pickup inside it
+      T('fuel-truck', 330.5, 43, 0, 'tanker'),
+      T('car-pickup', 332.6, 35.8, 90, 'pickup'),
+      // the lot's boundary fence round the zone's corner, where the two streets would watch it
+      // (a hedge is concealment only: shots and the measured lines pass through); the gap is the
+      // zone's way in from the avenue
+      ...row(5, 3.05, (o) => T('concrete-panel-fence', 325.9 + o, 20.6, 0)),
+      ...row(3, 3.05, (o) => T('concrete-panel-fence', 339.6, 24.1 + o, 90)),
+      ...row(4, 3.05, (o) => T('concrete-panel-fence', 339.6, 36.3 + o, 90)),
+      // a hedge on the west edge: concealment for the walk in past the store
+      ...row(9, 2.34, (o) => T('hedge-run', 279.6, 47.6 + o, 90)),
+      // the repair yard behind its wall: what was waiting for the bay
+      ...row(4, 3.05, (o) => T('concrete-panel-fence', 328.6 + o, 48.2, 0)),
+      T('car-on-stands', 330, 53.4, 0, 'on stands'),
+      T('van-stripped', 334.6, 55.6, 0, 'stripped'),
+      T('dumpster', 327.9, 64.4, 90),
+      T('tire-stack', 331.8, 50),
+      T('tire-stack', 332.5, 50.1),
+      T('tire-stack', 337.4, 64.6),
+      // the store's side: two cars at the wall, the ice
+      T('car', 296.8, 53.6, 0, 'car'),
+      T('car-wagon', 296.8, 59.6, 0, 'car'),
+      T('ice-machine', 299.3, 52, -90),
+    ],
+  },
 };
 
 const FILL = { room: '#e3d6b4', hall: '#f4f2ec', sealed: '#8d939a', hot: '#eec9a0' };
@@ -469,16 +567,28 @@ if (import.meta.filename === process.argv[1]) {
   mkdirSync(dirname(out), { recursive: true });
   const { foot } = shop;
   const floors = shop.floors ?? [shop];
-  const M = 50, K = 30, head = floors.length > 1 ? 130 : 100, V = [foot[0] - 2, foot[1] - 2, foot[2] + 2, foot[3] + 2];
+  const view = shop.lot ?? foot;
+  const M = 50, K = shop.scale ?? 30, head = floors.length > 1 ? 130 : 100, V = [view[0] - 2, view[1] - 2, view[2] + 2, view[3] + 2];
   const gap = (V[2] - V[0]) * K + 40;
   const area = Math.round(floors.flatMap((f) => f.rooms).filter((r) => r.kind !== 'sealed').reduce((n, { rect: [a, c, d, e] }) => n + (d - a) * (e - c), 0));
-  const sights = floors.map((f) => sight(foot, [...walls(f, foot), ...f.rooms.filter((r) => r.kind === 'sealed').map((r) => r.rect), ...f.rooms.flatMap((r) => r.things.filter((t) => t.tall).map((t) => t.rect))]));
+  const ground = (shop.grounds ?? []).filter((t) => t.tall).map((t) => t.rect);
+  const sights = floors.map((f) => sight(view, [...ground, ...walls(f, foot), ...f.rooms.filter((r) => r.kind === 'sealed').map((r) => r.rect), ...f.rooms.flatMap((r) => r.things.filter((t) => t.tall).map((t) => t.rect))]));
   const lines = sights.reduce((a, b) => (b.long[0] > a.long[0] ? b : a));
   let s = '';
   floors.forEach((shopFloor, fi) => {
     const { px, py, R, Tx } = pen(V, K, M + fi * gap, head);
     const list = rooms(shopFloor);
     if (floors.length > 1) s += `<text x="${M + fi * gap}" y="${head - 12}" font-size="17" font-weight="700">${shopFloor.name}</text>`;
+    if (shop.lot) {
+      s += R(shop.lot, 'fill="#ecebe6" stroke="#999" stroke-width="1"');
+      s += R(shop.extract, 'fill="#cfe9d2" stroke="#3a8f4c" stroke-width="2"') + Tx((shop.extract[0] + shop.extract[2]) / 2, shop.extract[1] + 1.6, 'Extract', 13, 'font-weight="700" fill="#2c6e3a"');
+      s += R(shop.canopy, 'fill="none" stroke="#2f6a4a" stroke-width="2" stroke-dasharray="6 4"') + Tx((shop.canopy[0] + shop.canopy[2]) / 2, shop.canopy[1] + 1.6, 'Canopy', 13, 'font-weight="700" fill="#2f6a4a"');
+      for (const t of shop.grounds) {
+        s += R(t.rect, `fill="${t.prefab === 'hedge-run' ? '#5f8a55' : t.tall ? '#7f858c' : '#c3c8cd'}" stroke="#555" stroke-width="1"`);
+        const [a, c, d, e] = t.rect;
+        if (t.name) s += Tx((a + d) / 2, c - 0.5, t.name, 9, 'fill="#222"');
+      }
+    }
     for (const r of list) s += R(r.rect, `fill="${r.hot ? FILL.hot : (FILL[r.kind] ?? FILL.hall)}"`);
     for (const r of list) for (const t of r.things) s += R(t.rect, `fill="${t.tall ? '#7f858c' : '#c3c8cd'}" stroke="#555" stroke-width="1"`);
     for (const r of walls(shopFloor, foot)) s += R(r, 'fill="#2b2d31"');

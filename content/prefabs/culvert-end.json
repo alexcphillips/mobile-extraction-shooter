@@ -1,0 +1,46 @@
+{
+  "formatVersion": 3,
+  "id": "culvert-end",
+  "name": "Culvert mouth",
+  "tags": ["industrial"],
+  "colors": {
+    "wall": "#96938a",
+    "cap": "#a8a397",
+    "rim": "#7d7a72",
+    "dark": "#1c1e1f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.175],
+      "size": [3.4, 1.15, 0.35],
+      "color": "wall"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.15, -0.175],
+      "size": [3.56, 0.12, 0.49],
+      "color": "cap"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.41000000000000003, 0.02],
+      "radius": 0.56,
+      "height": 0.08,
+      "color": "rim",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.4, 0.02],
+      "radius": 0.45,
+      "height": 0.1,
+      "color": "dark",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    }
+  ]
+}
