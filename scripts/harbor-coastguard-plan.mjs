@@ -37,7 +37,7 @@ export const FLOORS = {
   ops: {
     name: 'Operations, ground floor',
     doors: [
-      D(86.4, 62, 2, 'x', 'outside'), D(86.4, 48, 1.4, 'x', 'outside'), // the front doors; out the back
+      D(86.4, 62, 2, 'x', 'outside'), // the front doors. None through the outer wall: the armory is reached from inside the compound only
       D(80, 58.5, 1.4, 'z'), D(88, 58.5, 1.4, 'z'), D(74, 55, 1.4, 'x'), D(68, 51.5, 1.2, 'z', 'outside'), // briefing, ready room, plant, its own way out
       D(98, 58.5, 1.6, 'z', 'outside'), D(94.4, 55, 1.2, 'x', 'locked'), // the ready room's way to the pad; the armory
     ],
@@ -105,6 +105,9 @@ export const PLANT = [
   // the vehicle line under the north wall: one bay every 4.5 m, noses to the pad
   ...[[111, 'rescue truck', 7.4], [115.5, 'pickup', 4.2], [120, 'rescue truck', 7.4], [124.5, 'boat on its trailer', 8]].map(([x, name, long]) => T(name, x, 49.4, x + 2.4, 49.4 + long, true)),
   T('generator', 97, 93.7, 100.7, 95.4, true), T('stores container', 120, 92.7, 128, 95.7, true), T('rescue truck, leaving', 107, 88.4, 114.4, 90.8, true),
+  // what breaks up the pad, all clear of its circle: blast walls before the vehicles and the crew block, the crash tender by the hangar's side
+  T('blast wall', 101.5, 62.2, 112, 62.6, true), T('blast wall', 128.8, 64, 129.2, 75, true), T('fire tender', 96.6, 64.4, 99.1, 71.9, true),
+  T('gate wall', 137.2, 85.6, 137.6, 89.8, true), // what a truck weaves round, so the road doesn't see in
   T('guard booth', 143.2, 83.4, 145.2, 85.8, true), T('sandbags', 67.6, 67.4, 68.4, 70.6), T('sandbags', 104.4, 93.2, 107.6, 94),
 ];
 /** Where the bluff road comes in, for its last points on the map's plan. */

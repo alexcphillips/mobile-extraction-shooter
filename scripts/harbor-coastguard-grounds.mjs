@@ -32,8 +32,8 @@ function court() {
     ...ided('cg-pad-h', [mark(px - 2.6, pz - 3, px - 1.8, pz + 3), mark(px + 1.8, pz - 3, px + 2.6, pz + 3), mark(px - 1.8, pz - 0.4, px + 1.8, pz + 0.4)]),
     // the bays' lines
     ...ided('cg-bay', [109.9, 114.45, 118.95, 123.45, 127.95].map((x) => drawn(x - 0.06, 49, x + 0.06, 57.6, COURT, COURT + 0.02, C.white))),
-    // a step outside each door that opens over the bluff
-    ...ided('cg-step', [box(85.4, OPS[1] - 1.3, 87.4, OPS[1] - 0.1, BOTTOM, COURT, C.court), box(CREW[2] + 0.1, 60.4, CREW[2] + 1.4, 62.6, BOTTOM, COURT, C.court)]),
+    // a step outside the crew block's door over the bluff
+    ...ided('cg-step', [box(CREW[2] + 0.1, 60.4, CREW[2] + 1.4, 62.6, BOTTOM, COURT, C.court)]),
   ];
 }
 
@@ -65,11 +65,22 @@ const VAN = { paint: '#c4512f', stripe: '#dcdedb', box: '#dcdedb' };
 /** Plan names to prefabs: [id, yaw, extra]. */
 const PIECES = {
   helicopter: ['rescue-helicopter', 90], 'fuel tank': ['oil-tank-horizontal'], pump: ['pump-set', 180], 'fuel truck': ['fuel-truck', 0], 'rescue truck': ['box-van', 0, { colors: VAN }], pickup: ['car-pickup', 0], 'boat on its trailer': ['boat-on-trailer', 0],
-  generator: ['bunker-generator', 180], 'stores container': ['shipping-container-sealed', 90], 'rescue truck, leaving': ['box-van', 90, { colors: VAN }], 'guard booth': ['guard-booth', 0], sandbags: ['sandbag-wall'],
+  'fire tender': ['fire-tender', 90], generator: ['bunker-generator', 180], 'stores container': ['shipping-container-sealed', 90], 'rescue truck, leaving': ['box-van', 90, { colors: VAN }], 'guard booth': ['guard-booth', 0], sandbags: ['sandbag-wall'],
 };
+/** A concrete wall standing on its own: coping, a buttress every few meters on both faces, the station's orange along its foot. */
+function freeWall([x0, z0, x1, z1], id) {
+  const long = x1 - x0 > z1 - z0, [a, b] = long ? [x0, x1] : [z0, z1], n = Math.max(1, Math.round((b - a) / 3.6)), w = 0.35;
+  const at = (p, q, out, y0, y1, color, make = box) => (long ? make(p, z0 - out, q, z1 + out, y0, y1, color) : make(x0 - out, p, x1 + out, q, y0, y1, color));
+  return [
+    { id, ...at(a, b, 0, BOTTOM, HIGH, C.wall) }, { id: `${id}-cap`, ...at(a, b, 0.06, HIGH, HIGH + 0.12, C.cap) },
+    ...ided(`${id}-buttress`, Array.from({ length: n + 1 }, (_, i) => { const u = a + ((b - a - w) * i) / n; return at(r2(u), r2(u + w), 0.2, BOTTOM, 1.5, C.cap); })),
+    { id: `${id}-band`, ...at(a, b, 0.02, 1.7, 1.95, LIVERY.orange, drawn) },
+  ];
+}
 function plant() {
   return PLANT.flatMap(({ name, rect }, k) => {
     if (name === 'firewall') return [...ided('cg-fuel-name', paint('JET FUEL', { at: [rect[2], 1.3, 67.6], out: [1, 0], cell: 0.13, color: LIVERY.orange, off: 0 })), { id: 'cg-firewall', ...box(rect[0], OPS[3] + 0.1, rect[2], rect[3], COURT, HIGH, C.wall) }];
+    if (/ wall$/.test(name)) return freeWall(rect, `cg-${name.replace(' ', '-')}-${k + 1}`);
     const [id, yaw, extra] = PIECES[name], p = piece(id, rect, YARD, yaw == null ? {} : { yaw });
     return [prefab(p.id, p.x, p.z, { id: `cg-yard-${k + 1}-${id}`, ...(p.yaw && { yaw: p.yaw }), ...extra }, id === 'rescue-helicopter' ? 0.01 : COURT)];
   });

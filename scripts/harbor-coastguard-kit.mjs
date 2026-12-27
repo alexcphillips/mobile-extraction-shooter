@@ -7,6 +7,7 @@
 //   along x, nose to +x, its cabin shut; the stripped one is in for repair, its rotor blades off and
 //   its engine cover open. Origin the ground under its cabin.
 // - fuel-truck: a jet fuel bowser, 7.4 m along x, cab at +x.
+// - fire-tender: the pad's crash tender, 7.4 m along x, cab at +x, a foam gun on its roof.
 // - radar-mast: the landmark, a lattice tower 24 m tall with a radar dish turning-head and a railed
 //   deck on top. Its legs stop you; the bracing is drawn. No ladder: nobody goes up.
 // - maintenance-stand: a wheeled work platform with steps, 3.4 m along x.
@@ -110,4 +111,18 @@ const litters = {
     box(-0.26, -0.9, 0.26, 0.9, 0.72, 0.77, 'pad'), ...[-0.5, 0.1, 0.6].map((z) => drawn(-0.26, z - 0.03, 0.26, z + 0.03, 0.77, 0.785, 'frame')),
   ],
 };
-await writePrefabs([litters, helicopter(false), helicopter(true), fuelTruck(), radarMast(), stand, blades], { by: 'scripts/harbor-coastguard-kit.mjs', dryRun: process.argv.includes('--dry') });
+const fireTender = {
+  formatVersion: 3, id: 'fire-tender', name: 'Fire tender', tags: ['vehicle', 'military'],
+  colors: { body: '#a8382c', band: '#dcdedb', dark: '#33373a', glass: '#2f3f48', tire: '#27292b', metal: '#8b9195', shutter: '#b4b8b8', lamp: '#3c6fa0' },
+  nodes: [
+    box(-3.7, -0.95, 3.6, 0.95, 0.5, 0.85, 'dark'), box(1.7, -1.2, 3.7, 1.2, 0.85, 2.6, 'body'), box(-3.7, -1.2, 1.5, 1.2, 0.85, 2.75, 'body'), box(1.5, -1.05, 1.7, 1.05, 0.85, 2.4, 'dark'),
+    // the cab's glass and bumper, its blue lamps
+    drawn(3.7, -1.05, 3.73, 1.05, 1.65, 2.4, 'glass'), box(3.7, -1.15, 3.86, 1.15, 0.5, 0.82, 'metal'), drawn(2.4, -0.9, 2.7, 0.9, 2.6, 2.74, 'lamp'),
+    // each side: the door's glass, the band, the pump and hose bays behind their shutters
+    ...[-1, 1].flatMap((s) => { const at = (a, b, y0, y1, p, c) => drawn(a, s < 0 ? -1.2 - p : 1.2, b, s < 0 ? -1.2 : 1.2 + p, y0, y1, c); return [at(2.2, 3.4, 1.65, 2.35, 0.03, 'glass'), at(1.7, 3.7, 1.1, 1.35, 0.02, 'band'), at(-3.7, 1.5, 0.95, 1.15, 0.02, 'band'), ...[-3.5, -1.85, -0.2].map((x) => at(x, x + 1.5, 1.3, 2.45, 0.03, 'shutter'))]; }),
+    // on the roof: the foam gun on its turret, and a ladder
+    cyl(0.7, 2.75, 0, 0.32, 0.2, 'dark'), box(0.45, -0.1, 1.75, 0.1, 2.95, 3.13, 'metal'), ...[-0.95, -0.55].map((z) => drawn(-3.5, z - 0.04, -0.2, z + 0.04, 2.75, 2.87, 'metal')), ...[-3.2, -2.4, -1.6, -0.8].map((x) => drawn(x, -0.91, x + 0.06, -0.59, 2.77, 2.83, 'metal')),
+    ...[-2.4, 2.65].flatMap((x) => [-1, 1].map((s) => wheel(x, s * 1.02, 0.52, 0.34))),
+  ],
+};
+await writePrefabs([fireTender, litters, helicopter(false), helicopter(true), fuelTruck(), radarMast(), stand, blades], { by: 'scripts/harbor-coastguard-kit.mjs', dryRun: process.argv.includes('--dry') });

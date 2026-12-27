@@ -117,6 +117,7 @@
   "fern-clump-1": "scripts/env-kit.mjs",
   "field-radio-desk": "scripts/calder-decon-props.mjs",
   "file-shelf": "scripts/harbor-customs-kit.mjs",
+  "fire-tender": "scripts/harbor-coastguard-kit.mjs",
   "fishing-rod-rack": "scripts/calder-south-props.mjs",
   "founders-statue": "scripts/calder-south-props.mjs",
   "freight-trailer": "scripts/harbor-ship-kit.mjs",

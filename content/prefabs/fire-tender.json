@@ -1,0 +1,238 @@
+{
+  "formatVersion": 3,
+  "id": "fire-tender",
+  "name": "Fire tender",
+  "tags": ["vehicle", "military"],
+  "colors": {
+    "body": "#a8382c",
+    "band": "#dcdedb",
+    "dark": "#33373a",
+    "glass": "#2f3f48",
+    "tire": "#27292b",
+    "metal": "#8b9195",
+    "shutter": "#b4b8b8",
+    "lamp": "#3c6fa0"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.05, 0.5, 0],
+      "size": [7.3, 0.35, 1.9],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [2.7, 0.85, 0],
+      "size": [2, 1.75, 2.4],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0.85, 0],
+      "size": [5.2, 1.9, 2.4],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.85, 0],
+      "size": [0.2, 1.55, 2.1],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [3.715, 1.65, 0],
+      "size": [0.03, 0.75, 2.1],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.78, 0.5, 0],
+      "size": [0.16, 0.32, 2.3],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [2.55, 2.6, 0],
+      "size": [0.3, 0.14, 1.8],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.8, 1.65, -1.215],
+      "size": [1.2, 0.7, 0.03],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.7, 1.1, -1.21],
+      "size": [2, 0.25, 0.02],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0.95, -1.21],
+      "size": [5.2, 0.2, 0.02],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.75, 1.3, -1.215],
+      "size": [1.5, 1.15, 0.03],
+      "color": "shutter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 1.3, -1.215],
+      "size": [1.5, 1.15, 0.03],
+      "color": "shutter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 1.3, -1.215],
+      "size": [1.5, 1.15, 0.03],
+      "color": "shutter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.8, 1.65, 1.215],
+      "size": [1.2, 0.7, 0.03],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.7, 1.1, 1.21],
+      "size": [2, 0.25, 0.02],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0.95, 1.21],
+      "size": [5.2, 0.2, 0.02],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.75, 1.3, 1.215],
+      "size": [1.5, 1.15, 0.03],
+      "color": "shutter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 1.3, 1.215],
+      "size": [1.5, 1.15, 0.03],
+      "color": "shutter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 1.3, 1.215],
+      "size": [1.5, 1.15, 0.03],
+      "color": "shutter",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 2.75, 0],
+      "radius": 0.32,
+      "height": 0.2,
+      "color": "dark",
+      "sides": 12
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 2.95, 0],
+      "size": [1.3, 0.18, 0.2],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [-1.85, 2.75, -0.95],
+      "size": [3.3, 0.12, 0.08],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.85, 2.75, -0.55],
+      "size": [3.3, 0.12, 0.08],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.17, 2.77, -0.75],
+      "size": [0.06, 0.06, 0.32],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.37, 2.77, -0.75],
+      "size": [0.06, 0.06, 0.32],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.57, 2.77, -0.75],
+      "size": [0.06, 0.06, 0.32],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.77, 2.77, -0.75],
+      "size": [0.06, 0.06, 0.32],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.4, 0.35, -1.02],
+      "radius": 0.52,
+      "height": 0.34,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.4, 0.35, 1.02],
+      "radius": 0.52,
+      "height": 0.34,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.65, 0.35, -1.02],
+      "radius": 0.52,
+      "height": 0.34,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.65, 0.35, 1.02],
+      "radius": 0.52,
+      "height": 0.34,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    }
+  ]
+}
