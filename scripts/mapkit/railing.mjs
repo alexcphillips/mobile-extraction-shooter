@@ -4,6 +4,12 @@
 import { along, box } from './nodes.mjs';
 
 /**
+ * How far a rail's line stands back from the edge of the stairwell it guards: less than half a post,
+ * so its face reaches the edge. Any lip of floor left in front of it carries whoever hugs the rail on
+ * the way down, and they walk on air (scripts/stair-walk.mjs finds it).
+ */
+export const WELL_LIP = 0.02;
+/**
  * A railing from a to b ([x, z]) on a floor at y (y1 at b, for a stair's side), 1 m high,
  * posts at most 1.25 m apart.
  */

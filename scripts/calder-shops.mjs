@@ -8,7 +8,7 @@
 // Map meters. The floors stand on the block slab.
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { wallTrims } from './mapkit/trims.mjs';
 import { tower } from './calder-blocks.mjs';
@@ -324,8 +324,8 @@ export function shop(p, street) {
         steps: 20,
         color: '#6b5540',
       },
-      ...railing(id('rail-e'), [x1 + 0.05, head], [x1 + 0.05, foot], U, look.trim),
-      ...railing(id('rail-s'), [x0 + 0.1, foot + 0.05], [x1, foot + 0.05], U, look.trim),
+      ...railing(id('rail-e'), [x1 + WELL_LIP, head], [x1 + WELL_LIP, foot], U, look.trim),
+      ...railing(id('rail-s'), [x0 + 0.1, foot + WELL_LIP], [x1, foot + WELL_LIP], U, look.trim),
     );
     nodes.push(
       ...union([out(bbox, -0.1)], [out(well, 0.1), s.flat.tiles], U, U + 0.02, '#8a6f52', {

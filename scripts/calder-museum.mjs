@@ -14,7 +14,7 @@
 import { ATRIUM, BACK, FLOORS, FOOT, LANDING, UP1, UP2, VOID } from './calder-museum-plan.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { wallTrims } from './mapkit/trims.mjs';
 
@@ -230,9 +230,9 @@ export function museum(street) {
     ...railing(id('rail-1e'), [UP1[2] + 0.05, UP1[3]], [UP1[2] + 0.05, UP1[1]], F, C.rail, U2),
     ...railing(id('rail-2w'), [UP2[0] - 0.05, UP2[1]], [UP2[0] - 0.05, UP2[3]], U2, C.rail, U3),
     ...railing(id('rail-2e'), [UP2[2] + 0.05, UP2[1]], [UP2[2] + 0.05, UP2[3]], U2, C.rail, U3),
-    ...railing(id('rail-back-w'), [BACK[0] - 0.05, BACK[1]], [BACK[0] - 0.05, BACK[3]], U2, C.rail),
-    ...railing(id('rail-back-e'), [BACK[2] + 0.05, BACK[1]], [BACK[2] + 0.05, BACK[3]], U2, C.rail),
-    ...railing(id('rail-back-n'), [BACK[0], BACK[1] - 0.05], [BACK[2], BACK[1] - 0.05], U2, C.rail),
+    ...railing(id('rail-back-w'), [BACK[0] - WELL_LIP, BACK[1]], [BACK[0] - WELL_LIP, BACK[3]], U2, C.rail),
+    ...railing(id('rail-back-e'), [BACK[2] + WELL_LIP, BACK[1]], [BACK[2] + WELL_LIP, BACK[3]], U2, C.rail),
+    ...railing(id('rail-back-n'), [BACK[0], BACK[1] - WELL_LIP], [BACK[2], BACK[1] - WELL_LIP], U2, C.rail),
   ];
 
   // ------------------------------------------------------------ furniture (no loot: calder-loot)

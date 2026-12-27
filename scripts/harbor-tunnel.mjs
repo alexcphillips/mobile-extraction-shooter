@@ -12,7 +12,7 @@ import { piece, settle } from './harbor-dorms-interior.mjs';
 import { cornersOf, dresser } from './mapkit/cladding.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
 const C = { concrete: '#9a978d', lining: '#8d8a80', rib: '#7d7a71', floor: '#8b887e', steel: '#4a5056', cable: '#26282a', lamp: '#c9c6b4', plate: '#d8d3c2', word: '#26282a', band: '#c9a63f', stair: '#98958b', brick: '#8a5644', stone: '#b3ab98', roof: '#565d63', inside: '#b3b0a4', door: '#3f4b46', dark: '#2b2f31', louver: '#59646a' };
@@ -103,7 +103,7 @@ function ventHouse() {
   const bones = [
     ...ided('vent-floor', union([grow(HOUSE, T)], [WELL], UNDER, F, C.floor)),
     ...roomWalls({ rooms: [{ r: HOUSE, yb: F, yt: TOP }], segs: [seg('x', b, a, c), seg('x', d, a, c), seg('z', a, b, d), seg('z', c, b, d)], openings, inside: C.inside, outside: C.brick }), ...ided('vent-door', doors),
-    ...railing('vent-rail-w', [WELL[0] - 0.02, WELL[1] - 0.1], [WELL[0] - 0.02, WELL[3] + 0.02], F, C.steel), ...railing('vent-rail-s', [WELL[0], WELL[3] + 0.02], [WELL[2], WELL[3] + 0.02], F, C.steel),
+    ...railing('vent-rail-w', [WELL[0] - WELL_LIP, WELL[1] - 0.1], [WELL[0] - WELL_LIP, WELL[3] + WELL_LIP], F, C.steel), ...railing('vent-rail-s', [WELL[0], WELL[3] + WELL_LIP], [WELL[2], WELL[3] + WELL_LIP], F, C.steel),
     // the wall thickened along the stair, or a lip of floor beside it carries whoever hugs the wall down
     { id: 'vent-upstand', ...box(WELL[0], b + T, WELL[2], WELL[1] + 0.01, F, F + 1.1, C.stone) },
     ...ided('vent-step', [box(451.5, d + T, 453.3, d + 0.8, SHELF - 0.2, SHELF + 0.07, C.stone)]),

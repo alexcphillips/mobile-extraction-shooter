@@ -12,7 +12,7 @@ import { BACK, FEATURE, FOOT, HUNTING } from './calder-hunting-plan.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { buildingKit } from './mapkit/building.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { wallTrims } from './mapkit/trims.mjs';
 
@@ -192,7 +192,7 @@ export function hunting(street) {
     ...railing(id('rail-landing'), [30.05, FEATURE[1] - 0.05], [36, FEATURE[1] - 0.05], U, C.steel),
     ...railing(id('rail-stair'), [46, FEATURE[1] - 0.05], [36, FEATURE[1] - 0.05], F, C.steel, U),
     ...railing(id('rail-walk'), [36, 297.95], [47.9, 297.95], U, C.steel),
-    ...railing(id('rail-well-w'), [BACK[0] - 0.05, BACK[1]], [BACK[0] - 0.05, BACK[3]], U, C.steel),
+    ...railing(id('rail-well-w'), [BACK[0] - WELL_LIP, BACK[1]], [BACK[0] - WELL_LIP, BACK[3]], U, C.steel),
   ];
 
   // ------------------------------------------------------------ furniture (no loot: calder-loot)

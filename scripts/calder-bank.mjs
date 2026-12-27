@@ -15,7 +15,7 @@ import { BANK, FOOT, PUBLIC, STAFF } from './calder-bank-plan.mjs';
 import { DEPOSIT_KEY } from './calder-loot.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
-import { railing } from './mapkit/railing.mjs';
+import { railing, WELL_LIP } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { wallTrims } from './mapkit/trims.mjs';
 
@@ -218,29 +218,29 @@ export function bank(street) {
   const rails = [
     ...railing(
       id('rail-public-s'),
-      [PUBLIC[0], PUBLIC[3] + 0.05],
-      [PUBLIC[2], PUBLIC[3] + 0.05],
+      [PUBLIC[0], PUBLIC[3] + WELL_LIP],
+      [PUBLIC[2], PUBLIC[3] + WELL_LIP],
       F,
       C.brass,
     ),
     ...railing(
       id('rail-public-w'),
-      [PUBLIC[0] - 0.05, 142.2],
-      [PUBLIC[0] - 0.05, PUBLIC[3]],
+      [PUBLIC[0] - WELL_LIP, 142.2],
+      [PUBLIC[0] - WELL_LIP, PUBLIC[3]],
       F,
       C.brass,
     ),
     ...railing(
       id('rail-staff-w'),
-      [STAFF[0] - 0.05, STAFF[1]],
-      [STAFF[0] - 0.05, STAFF[3]],
+      [STAFF[0] - WELL_LIP, STAFF[1]],
+      [STAFF[0] - WELL_LIP, STAFF[3]],
       F,
       C.brass,
     ),
     ...railing(
       id('rail-staff-n'),
-      [STAFF[0], STAFF[1] - 0.05],
-      [129.8, STAFF[1] - 0.05],
+      [STAFF[0], STAFF[1] - WELL_LIP],
+      [129.8, STAFF[1] - WELL_LIP],
       F,
       C.brass,
     ),

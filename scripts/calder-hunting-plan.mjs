@@ -17,7 +17,7 @@ import { sheet } from './calder-shop-plans.mjs';
 export const FOOT = [23, 276, 48, 317];
 /** The feature stair (foot at its east end) and the back stair (foot at its north end). */
 export const FEATURE = [36, 295.8, 46, 297.9];
-export const BACK = [33.8, 306, 35.8, 315];
+export const BACK = [33.8, 306, 35.9, 315]; // right up to the store's wall
 
 const T = placer({
   'till-counter': [3.09, 0.85], 'canoe-rack': [4.82, 0.9], 'ridge-tent': [2.65, 3.42], 'pawn-case': [2.44, 0.64], 'outdoor-shelf-low': [3, 0.91], 'store-shelf': [3.03, 0.92, true],
