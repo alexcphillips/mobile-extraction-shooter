@@ -29,6 +29,7 @@ import { TriangleBuilder } from '../render/geometry';
 import { CHUNK, buildDoor, buildGlassPane, buildWater } from '../render/map';
 import { bakedMaterial, setSceneLight, shadedMaterial } from '../render/material';
 import { STUDIO_LIGHT, lightOf } from '../render/shade';
+import { Batches, reveal } from './batches';
 import { nodePos, nodeYaw, round, type NodePath, type Vec3 } from './doc';
 import { disposeLabels } from '../notes';
 import { footprintsOverlap } from './overlap';
@@ -128,7 +129,7 @@ export interface Handles {
 /**
  * The map editor's scene. Each node is its own object at its pos and yaw (a group's holds
  * its nodes' objects, and so does a placed prefab's while it's being edited inside), so it
- * can be picked and moved; nothing is merged as it is in play.
+ * can be picked and moved. They're drawn in batches (batches.ts), but for what's dragged.
  */
 export class EditorView {
   readonly renderer: THREE.WebGLRenderer;
@@ -146,6 +147,14 @@ export class EditorView {
   private overlay: THREE.Object3D | null = null;
   private placingNow = false;
   private readonly material = shadedMaterial();
+  private readonly batches = new Batches(this.material);
+  /**
+   * What a placed prefab of only shapes draws, by its prefab and colors: one geometry for all
+   * its placements, kept from build to build until a prefab changes. `shapesOf` is the
+   * prefabs they were made from.
+   */
+  private readonly shapes = new Map<string, THREE.BufferGeometry>();
+  private shapesOf: readonly unknown[] = [];
   private prefabs: PrefabLookup = new Map();
   private readonly baked = bakedMaterial();
   /** The map's light (shade.ts): the ground is baked under it, the rest shaded by it. */
@@ -289,7 +298,15 @@ export class EditorView {
     this.snapFrame.add(this.snapGuide);
     this.cap.raycast = () => {};
     this.capScene.add(this.cap);
-    this.scene.add(this.ground, this.root, this.bases, this.helpers, this.ring, this.handleGroup);
+    this.scene.add(
+      this.ground,
+      this.root,
+      this.batches.group,
+      this.bases,
+      this.helpers,
+      this.ring,
+      this.handleGroup,
+    );
     this.scene.add(this.gridLines);
 
     const t = compiled.world.terrain;
@@ -410,12 +427,12 @@ export class EditorView {
     r.autoClear = false;
     const sky = this.scene.background;
     this.scene.background = null;
-    only([this.root, this.bases]);
+    only([this.root, this.batches.group, this.bases]);
     // Only closed solids count toward the caps (shapes, doors, bases: this.material). An open
     // surface, a water sheet or a marker, counts one way only and would cap everything it
     // spans: a sea over the whole map turned the whole cut view gray (2026-11-30).
     const open: THREE.Object3D[] = [];
-    for (const g of [this.root, this.bases])
+    for (const g of [this.root, this.batches.group, this.bases])
       g.traverse((o) => {
         if (o instanceof THREE.Mesh && o.visible && o.material !== this.material) {
           o.visible = false;
@@ -523,6 +540,7 @@ export class EditorView {
    */
   build(map: MapFile, prefabs: PrefabLookup, scope: NodePath, selected: readonly number[]): void {
     this.prefabs = prefabs;
+    this.forgetShapes(prefabs);
     const key = JSON.stringify([
       map.terrain,
       map.water,
@@ -539,7 +557,7 @@ export class EditorView {
     this.gizmo.detach();
     this.scene.remove(this.root);
     dispose(this.root, this.material);
-    this.root = new THREE.Group();
+    this.root = this.newRoot();
     this.objects = new Map();
     const problems: string[] = [];
     const add = (
@@ -568,6 +586,7 @@ export class EditorView {
     this.clip(this.root);
     this.scene.add(this.root);
     this.root.updateMatrixWorld(true);
+    this.batches.build(this.root);
     this.buildBases();
     if (problems.length) this.events.broken(problems[0]!);
     this.setSelection(scope, selected);
@@ -786,6 +805,28 @@ export class EditorView {
     mesh.geometry = b.build();
   }
 
+  /**
+   * A root whose objects' places are worked out when it's built and while something is dragged,
+   * not every frame: nothing else moves them, and a big map has tens of thousands.
+   */
+  private newRoot(): THREE.Group {
+    const root = new THREE.Group();
+    const update = root.updateMatrixWorld.bind(root);
+    root.updateMatrixWorld = (force) => {
+      if (force || this.drag) update(force);
+    };
+    return root;
+  }
+
+  /** Drops the shapes kept from the last build if any prefab isn't the one they came from. */
+  private forgetShapes(prefabs: PrefabLookup): void {
+    const now = [...prefabs.values()];
+    if (now.length === this.shapesOf.length && now.every((p, i) => p === this.shapesOf[i])) return;
+    this.shapesOf = now;
+    for (const g of this.shapes.values()) g.dispose();
+    this.shapes.clear();
+  }
+
   /** The concrete bases under buildings, as the game makes them. */
   private buildBases(only?: ReadonlySet<THREE.Object3D>): void {
     for (const m of [...this.bases.children]) {
@@ -970,6 +1011,8 @@ export class EditorView {
     this.previewMaterial.clippingPlanes = this.clipPlanes;
     this.preview = mesh;
     this.scopeObject().add(mesh);
+    reveal(mesh);
+    mesh.updateMatrixWorld();
   }
 
   /** Shows these labels (map notes) over everything, in the world, replacing the last. */
@@ -1250,6 +1293,12 @@ export class EditorView {
       o.rotation.z = (n.roll ?? 0) * DEG;
     }
     if (n.type === 'group') return o;
+    const shape = n.type === 'prefab' && !open ? shapeKey(n, colors) : null;
+    const kept = shape === null ? undefined : this.shapes.get(shape);
+    if (kept) {
+      o.add(new THREE.Mesh(kept, this.material));
+      return o;
+    }
     // Built at the origin, so the object carries the position and the gizmo sits on it.
     const local = structuredClone(n);
     if (local.type === 'patrol') {
@@ -1274,7 +1323,20 @@ export class EditorView {
       if (out.shapes.length) {
         const b = new TriangleBuilder(false);
         for (const s of out.shapes) b.shape(s);
-        o.add(new THREE.Mesh(b.build(), this.material));
+        const g = b.build();
+        o.add(new THREE.Mesh(g, this.material));
+        const only =
+          !out.buildings.length &&
+          !out.invisible.length &&
+          !out.doors.length &&
+          !out.glass.length &&
+          !out.water.length &&
+          !out.markers.length &&
+          !out.patrols.length;
+        if (shape !== null && only) {
+          g.userData.kept = true;
+          this.shapes.set(shape, g);
+        }
       }
       if (out.invisible.length) {
         const b = new TriangleBuilder(false);
@@ -1421,6 +1483,7 @@ export class EditorView {
       box: square && !box.isEmpty() ? box : null,
       targets,
     };
+    this.batches.lift(exclude);
   }
 
   /** Snaps the pivot, then moves the selection with it, dropping it onto surfaces. */
@@ -1713,6 +1776,15 @@ function placementColors(
   return out;
 }
 
+/** What a placed prefab's looks come from: all of it but where it is and its id. */
+function shapeKey(
+  n: Extract<MapNode, { type: 'prefab' }>,
+  colors: Readonly<Record<string, string>>,
+): string {
+  const { id: _id, pos: _pos, yaw: _yaw, pitch: _pitch, roll: _roll, ...rest } = n;
+  return JSON.stringify(n.colors ? [rest, colors] : rest);
+}
+
 const AXIS_X = new THREE.Vector3();
 const AT = new THREE.Vector3();
 
@@ -1739,7 +1811,7 @@ export const typing = (e: KeyboardEvent): boolean => {
 function dispose(root: THREE.Object3D, keep: THREE.Material): void {
   root.traverse((o) => {
     const m = o as THREE.Mesh;
-    m.geometry?.dispose();
+    if (!m.geometry?.userData.kept) m.geometry?.dispose();
     const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
     for (const mat of mats) {
       if (mat === keep) continue;

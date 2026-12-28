@@ -11,6 +11,10 @@
 //          Port's boat, shows here: walk it to be sure)
 // loot     loot spots (containers and loose loot) within --loot meters on foot
 //
+// Below the table, pairs that open up once either party takes a few steps (STEPS m round each
+// spawn): over OPENS of the lines between the two are clear. Spots hidden by a tree trunk or two
+// pass `sees` and still have squads shooting in the first seconds. Break the line or part them.
+//
 // Exits 1 if any two spawns see each other: the one hard rule. The rest is for judging
 // spread: a spawn far below the others on extracts or loot, or a pair much closer on foot
 // than the rest, is worth a look. raid-loop's spreadSpawn starts groups apart, so the
@@ -147,6 +151,33 @@ function line(a, b) {
   return false;
 }
 
+const STEPS = [4, 9];
+const OPENS = 0.05;
+/** Eye points a party reaches in its first steps: the spawn and two rings round it. */
+const round = (s) =>
+  [
+    [0, 0],
+    ...STEPS.flatMap((r) =>
+      [0, 1, 2, 3, 4, 5].map((k) => [
+        r * Math.cos(r + (k * Math.PI) / 3),
+        r * Math.sin(r + (k * Math.PI) / 3),
+      ]),
+    ),
+  ].map(([dx, dz]) => [s.x + dx, world.groundAt(s.x + dx, s.z + dz, 0.3, s.y + 2) + EYE, s.z + dz]);
+/** The share of lines between two spawns' first steps that nothing solid stops. */
+function opens(a, b) {
+  let clear = 0;
+  let all = 0;
+  for (const p of round(a))
+    for (const q of round(b)) {
+      const d = q.map((v, i) => v - p[i]);
+      const len = Math.hypot(...d);
+      all++;
+      if (world.raycast(...p, ...d.map((v) => v / len), len) >= len) clear++;
+    }
+  return clear / all;
+}
+
 const at = (dist, x, y, z) => {
   const n = nav.nearest(x, y, z);
   return n < 0 ? Infinity : dist[n];
@@ -194,6 +225,15 @@ const head = [
 ];
 const w = head.map((h, k) => Math.max(h.length, ...rows.map((r) => r[k].length)));
 for (const r of [head, ...rows]) console.log(r.map((c, k) => c.padEnd(w[k])).join('  '));
+spawns.forEach((s, i) => {
+  for (const o of spawns.slice(i + 1)) {
+    const share = opens(s, o);
+    if (share > OPENS)
+      console.log(
+        `\nopens up within ${STEPS.at(-1)} m: ${s.id} and ${o.id}, ${Math.round(share * 100)}% of lines clear at ${Math.round(Math.hypot(o.x - s.x, o.z - s.z))} m`,
+      );
+  }
+});
 if (seen) {
   console.log(`\n${seen / 2} pair(s) of spawns see each other at eye height: fix before PvP.`);
   process.exit(1);

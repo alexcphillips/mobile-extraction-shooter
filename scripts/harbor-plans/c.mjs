@@ -284,12 +284,14 @@ export default terrainPlan({
     { id: 'field-walls', name: 'Old field walls', line: [[64, 312], [100, 306], [138, 318]], line2: [[100, 306], [104, 352]], what: 'Dry stone walls from before the woods grew back: low lines of cover across the lower hillside, with gaps where they\'ve fallen' },
   ],
   // the pool of spawns round the edge, one squad to each (scripts/harbor-middle-plan.mjs): each looks
-  // toward the map's middle; `out` its two farthest ways out, one of them always open; `clear` how far trees keep off
+  // toward the map's middle; every big place has two within a short run of each other, so none is
+  // one squad's own (scripts/loot-heatmap.mjs measures it); `out` its two farthest ways out, one of them always open; `clear` how far trees keep off
   spawns: [
-    { id: 'west-wood', x: 16, z: 170, clear: 4, out: ['pilot-boat', 'north-gate'] }, { id: 'field-walls', x: 108, z: 316, clear: 4, out: ['pilot-boat', 'north-gate'] },
-    { id: 'north-spruce', x: 240, z: 14, clear: 4, out: ['pilot-boat', 'cable-jetty'] }, { id: 'north-east-wood', x: 520, z: 20, clear: 4, out: ['cable-jetty', 'pilot-boat'] },
-    { id: 'east-shelf', x: 556, z: 216, clear: 4, out: ['cable-jetty', 'north-gate'] }, { id: 'lock-quay', x: 463, z: 416, out: ['north-gate', 'cable-jetty'] },
-    { id: 'south-west-quay', x: 217, z: 427.5, clear: 4, out: ['north-gate', 'pilot-boat'] },
+    { id: 'west-wood', x: 72.5, z: 188, clear: 4, out: ['pilot-boat', 'north-gate'] },
+    { id: 'field-walls', x: 100.5, z: 309.5, clear: 4, out: ['pilot-boat', 'north-gate'] }, { id: 'south-west-quay', x: 189.25, z: 430.25, clear: 4, out: ['north-gate', 'pilot-boat'] },
+    { id: 'north-spruce', x: 251.25, z: 54.25, clear: 4, out: ['pilot-boat', 'cable-jetty'] },
+    { id: 'north-east-wood', x: 454.5, z: 64, clear: 4, out: ['cable-jetty', 'pilot-boat'] }, { id: 'east-shelf', x: 538.75, z: 232.75, clear: 4, out: ['cable-jetty', 'north-gate'] },
+    { id: 'lock-quay', x: 463, z: 416, out: ['north-gate', 'cable-jetty'] },
   ],
   extract: { id: 'north-gate', name: 'North gate', points: [[300, 2], [314, 2], [314, 14], [300, 14]] },
   labels: [],

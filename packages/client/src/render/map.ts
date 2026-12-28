@@ -549,7 +549,7 @@ const rootInverse = new THREE.Matrix4();
  * Non-indexed geometries end to end, each moved by its matrix if given. Normals are
  * turned by the matrix's 3 × 3 part, as the shaded material turns them, unnormalized.
  */
-function mergeGeometry(
+export function mergeGeometry(
   parts: readonly THREE.BufferGeometry[],
   matrices?: readonly THREE.Matrix4[],
 ): THREE.BufferGeometry {
