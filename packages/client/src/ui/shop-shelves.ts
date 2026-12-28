@@ -145,6 +145,8 @@ export function shelve(items: ItemDb, goods: readonly Good[]): { shelf: Shelf; g
 
 /** What a vendor sells in a few words, for its card on the hub: "Guns, ammo, grenades". */
 export function sellsLine(items: ItemDb, vendor: VendorDef): string {
+  // A pool vendor could have anything.
+  if (vendor.pool) return 'A bit of everything';
   const names = new Set(vendor.sells.map((o) => shelfOf(itemDef(items, o.item)).short));
   const line = [...names].join(', ');
   return line.charAt(0).toUpperCase() + line.slice(1);

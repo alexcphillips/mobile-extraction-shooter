@@ -57,6 +57,7 @@ import { rowGrounds } from './harbor-row-grounds.mjs';
 import { TRANSIT_RECTS, timberGround, transitShed } from './harbor-transit.mjs';
 import { seaBlocks, stoneBays, trailerLanes } from './harbor-stone.mjs';
 import { MOORING_RECTS, mooringStore } from './harbor-mooring.mjs';
+import { HARBOR_PMCS, HARBOR_SCAV_PER_SLOT, HARBOR_SCAV_START_SHARE, harborAi } from './harbor-ai.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
 import { shipInterior } from './harbor-ship-interior.mjs';
 import { portalCells, portalZone, railEnd, westPortal } from './harbor-railend.mjs';
@@ -895,6 +896,8 @@ const map = {
     // open to every squad: it isn't among the ways a spawn is kept from
     ...(P.railEnd ? [portalZone(r2(groundAt(...P.railEnd.at)))] : []),
   ],
+  // scavs and AI PMC squads: only draft C has the places they hold (harbor-ai.mjs)
+  ...(P.id === 'harbor' && { scavStartShare: HARBOR_SCAV_START_SHARE, scavPerSlot: HARBOR_SCAV_PER_SLOT, pmcs: HARBOR_PMCS }),
   nodes: [
     group('Spawns', [
 ...spawns(),
@@ -958,6 +961,7 @@ const map = {
     ...(P.dorms.length ? [group('Dorms grounds', dormsGrounds(P, (x, z) => groundAt(x, z) - groundAt(...P.dorms[0].at)), { pos: [0, r2(groundAt(...P.dorms[0].at)), 0] })] : []),
     // the rail end and the west portal, in the map's own coordinates: y 0 is the rails' bed
     ...(P.railEnd ? [group('West portal', westPortal(), { pos: [0, r2(groundAt(...P.railEnd.at)), 0] }), group('Rail end', railEnd(), { pos: [0, r2(groundAt(...P.railEnd.at)), 0] })] : []),
+    ...(P.id === 'harbor' ? [harborAi()] : []),
     group('Map labels', [
       ...P.labels.map(([text, x, z, y]) => (y == null ? label(text, x, z) : label(text, x, z, 'area', y))),
       ...P.sites.map(({ n, name, rect: [x0, z0, x1, z1] }) => label(`${n} ${name}`, (x0 + x1) / 2, (z0 + z1) / 2)),

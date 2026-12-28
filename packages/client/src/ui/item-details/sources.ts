@@ -176,7 +176,8 @@ export function sourceOf(
     hotspots: hotspots ? (itemHotspots().get(id) ?? []) : [],
   };
   for (const v of loadVendors().values()) {
-    if (!known(v, player)) continue;
+    // A pool vendor has an item only now and then: no place to send someone for it.
+    if (!known(v, player) || v.pool) continue;
     const at = levelWith(v, player);
     v.sells.forEach((o, i) => {
       if (o.item !== id) return;

@@ -237,9 +237,9 @@ export default terrainPlan({
     // rail depot, which keeps it clear; the one to the south-west quay crosses the quay's road
     poly: [
       [0, 0], [536, 0], [536, 92], [540, 92], [540, 174], [570, 174], [572, 204], [568, 234], [552, 240], [536, 234], [536, 94], [488, 104],
-      [490, 196], [468, 206], [420, 202], [398, 176], [374, 158], [350, 140], [350, 104], [328, 150],
+      [488, 172], [514, 172], [514, 198], [490, 200], [468, 206], [420, 202], [398, 176], [374, 158], [350, 140], [350, 104], [328, 150],
       [332, 178], [334, 222], [312, 246], [303, 270], [300, 300], [300, 340], [290, 356], [232, 357], [232, 390], [240, 398], [240, 442], [176, 442], [178, 398], [212, 390], [212, 358], [206, 358], [182, 344],
-      [176, 330], [156, 352], [112, 366], [60, 368], [0, 366],
+      [176, 330], [172, 352], [164, 374], [158, 374], [158, 364], [112, 366], [60, 368], [0, 366],
     ],
     zones: [
       { id: 'slope-pines', density: 'medium', mix: 'pine', job: 'Pines down the slope to the quay: the careful way between the depot, Customs and the rail end', poly: [[252, 192], [302, 180], [332, 176], [336, 224], [303, 270], [300, 340], [290, 358], [200, 360], [176, 330], [200, 312], [262, 292], [262, 250], [238, 206]] },
@@ -255,6 +255,9 @@ export default terrainPlan({
       { id: 'bluff-foot', density: 'dense', mix: 'spruce', job: 'A covered west flank under the bluff, from the bluff path down toward the gully', poly: [[10, 132], [50, 128], [60, 150], [56, 186], [44, 210], [18, 214], [6, 180]] },
       { id: 'birch-hollow', density: 'medium', mix: 'birch', job: 'The birch hollow on the gully: pale, known at a glance; covers the gully route to the coast', poly: [[74, 192], [112, 194], [120, 224], [108, 254], [84, 264], [66, 240], [68, 212]] },
       { id: 'meadow-oaks', density: 'sparse', mix: 'oak', job: 'Old oaks among the field walls on the Dorms\' north approach: broken cover that doesn\'t hide the Dorms', poly: [[66, 296], [132, 292], [152, 318], [140, 350], [98, 358], [68, 338]] },
+      // two screens, each across a line two spawns' ways out saw each other along in the first bot raids
+      { id: 'dorms-screen', density: 'dense', mix: 'spruce', job: 'Between the field walls and the Dorms\' lot: a squad off the south-west quay and one at the walls no longer see each other in the first seconds', poly: [[116, 340], [150, 328], [178, 328], [172, 352], [164, 374], [158, 374], [158, 364], [116, 364]] },
+      { id: 'shelf-neck', density: 'dense', mix: 'spruce', job: 'Round the rail yard\'s south-west corner: the north-east wood and the east shelf no longer see each other as they set out', poly: [[474, 128], [488, 128], [488, 172], [514, 172], [514, 198], [474, 204]] },
     ],
   },
   clearings: [
@@ -280,6 +283,18 @@ export default terrainPlan({
       { prefab: 'tree-oak-1', x: 273, z: 131, yaw: 70, scale: 1.6 },
       { prefab: 'shrub-low-1', x: 277, z: 134, yaw: 0 },
       { prefab: 'fern-clump-1', x: 269.5, z: 133, yaw: 90 },
+    ] },
+    // cover placed by hand where the two screens (forest zones dorms-screen and shelf-neck) still let a line through
+    { id: 'hillside-rocks', name: 'Hillside rocks', x: 134, z: 330, clear: 5.5, what: 'An outcrop at the edge of the spruce over the Dorms: the way down from the field walls passes behind it', pieces: [
+      { prefab: 'rock-outcrop-block', x: 134, z: 330, yaw: 35, scale: 1.8 },
+      { prefab: 'rock-boulder-small', x: 138.6, z: 333, yaw: 80 },
+    ] },
+    { id: 'hillside-rocks-west', name: 'Hillside rocks, west', x: 115, z: 337, clear: 6, what: 'The outcrop\'s smaller end, down by the wall', pieces: [
+      { prefab: 'rock-outcrop-block', x: 115, z: 337, yaw: 20, scale: 1.7 },
+    ] },
+    { id: 'yard-ledge', name: 'Yard ledge', x: 494, z: 175, clear: 9.5, what: 'A ledge of the cut rock left standing at the rail yard\'s corner', pieces: [
+      { prefab: 'rock-outcrop-block', x: 490, z: 174.5, yaw: 0, scale: 1.8 },
+      { prefab: 'rock-outcrop-block', x: 497.8, z: 175, yaw: 8, scale: 1.8 },
     ] },
     { id: 'field-walls', name: 'Old field walls', line: [[64, 312], [100, 306], [138, 318]], line2: [[100, 306], [104, 352]], what: 'Dry stone walls from before the woods grew back: low lines of cover across the lower hillside, with gaps where they\'ve fallen' },
   ],

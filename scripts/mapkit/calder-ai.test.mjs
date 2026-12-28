@@ -10,13 +10,17 @@ describe('Calder AI', () => {
     const map = lib.loadById(lib.MAP_FORMAT, file).get('calder');
     const compiled = lib.compileMap(map, loadPrefabs());
     const nav = new lib.NavGrid(new lib.CollisionWorld(compiled.world));
-    const spots = compiled.markers.flatMap((m) =>
-      m.type === 'patrol'
-        ? m.points.map((p, k) => [`${m.id}#${k}`, p.pos])
-        : ['poi', 'enemySpawn', 'playerSpawn'].includes(m.type)
-          ? [[m.id, [m.x, m.y, m.z]]]
-          : [],
+    // (compiled patrols are a list of their own, not markers)
+    const stops = compiled.patrols.flatMap((m) =>
+      m.points.map((p, k) => [`${m.id}#${k}`, p.pos ?? [p.x, p.y, p.z]]),
     );
+    const spots = [
+      ...stops,
+      ...compiled.markers
+        .filter((m) => ['poi', 'enemySpawn', 'playerSpawn'].includes(m.type))
+        .map((m) => [m.id, [m.x, m.y, m.z]]),
+    ];
+    expect(stops.length).toBeGreaterThan(30);
     const home = compiled.markers.find((m) => m.type === 'playerSpawn');
     const main = nav.component[nav.nearest(home.x, home.y, home.z)];
     const bad = spots.filter(([, p]) => {

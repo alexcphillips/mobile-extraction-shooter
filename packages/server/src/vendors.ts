@@ -1,5 +1,13 @@
 import { Hono } from 'hono';
-import { GEAR_SLOTS, MAX_SELL, buyOffer, sellItems, type BagRef, type ItemRef, type Owner } from '@mes/shared';
+import {
+  GEAR_SLOTS,
+  MAX_SELL,
+  buyOffer,
+  sellItems,
+  type BagRef,
+  type ItemRef,
+  type Owner,
+} from '@mes/shared';
 import type { AppEnv } from './auth';
 import { loadItems, vendorDef } from './content';
 import { body, fail, isObject } from './errors';
@@ -145,6 +153,8 @@ vendors.post('/:id/buy', async (c) => {
     raw.offer as number,
     Math.min(page as number, profile.stash.length - 1),
     times as number,
+    Date.now(),
+    current.shopper,
   );
   if (bad) return fail(c, 'invalid', bad);
   // Which offer, for the board: by vendor, its place in the list and its item, since

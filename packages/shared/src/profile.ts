@@ -138,6 +138,12 @@ export interface VendorStanding {
   spent: number;
   /** The highest level reached: it stays when rep falls (quests.ts noteLevels). */
   level?: number;
+  /**
+   * What was last bought from a vendor with a pool (2026-12-27): the draw it was bought
+   * in, by its number (vendors.ts poolWindow), and the items, each sold once per draw.
+   * A draw since then makes it stale: nothing is bought of the new one.
+   */
+  bought?: { draw: number; items: string[] };
 }
 
 export interface Profile {
@@ -280,7 +286,12 @@ const profileShape = z.strictObject({
   quests: z.record(idSchema, questStateShape),
   vendors: z.record(
     idSchema,
-    z.strictObject({ rep: amount, spent: count, level: z.int().min(1).max(4).optional() }),
+    z.strictObject({
+      rep: amount,
+      spent: count,
+      level: z.int().min(1).max(4).optional(),
+      bought: z.strictObject({ draw: count, items: z.array(idSchema) }).optional(),
+    }),
   ),
   hangar: z.record(idSchema, count),
   turnedIn: z.record(idSchema, z.record(idSchema, count)).optional(),

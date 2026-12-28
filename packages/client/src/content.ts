@@ -40,6 +40,7 @@ import {
   type LootBlends,
   checkQuests,
   checkVendors,
+  stockPools,
   checkProfile,
   checkSounds,
   itemSounds,
@@ -706,6 +707,7 @@ export function loadStartingKit(id: string): StartingKitDef {
 export function loadVendors(): ReadonlyMap<string, VendorDef> {
   if (!vendors) {
     const all = loadById(VENDOR_FORMAT, vendorFiles);
+    stockPools(all, loadItems());
     checkVendors(all, loadItems());
     // In their order on the vendors page.
     vendors = new Map([...all].sort(([, a], [, b]) => (a.order ?? 0) - (b.order ?? 0)));
@@ -857,6 +859,7 @@ export function itemContentProblem(items: ItemDb): string | null {
     checkItems(items);
     checkEnemies(c.enemies, c.loadouts, items);
     checkLootTables(c.lootTables, items);
+    stockPools(c.vendors, items);
     checkVendors(c.vendors, items);
     checkQuests(c.quests, c.vendors, items);
     checkSounds(loadById(SOUND_FORMAT, soundFiles), items, []);

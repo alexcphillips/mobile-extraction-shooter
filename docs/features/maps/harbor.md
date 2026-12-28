@@ -123,6 +123,7 @@ The port map that replaces the deleted Port, built on what Port taught ([port-le
   - **The mooring gang's store hides the spawn behind it** from the north, so its back wall has no door or window onto it; the winch and the hawser drum are its cover along the quay. Inside it's a way through from the lock's road to the berth's side, out of sight of the bridge. Built by `scripts/harbor-mooring.mjs`, in tarred boards so it never reads as part of the lock.
   - **The spawns are a pool of single points round the edge, one squad to each**, in cover or behind a building, out of sight of each other and near a place without standing on it. None stands inland between the big places.
   - **Every big place is contested from the start** *(the user's call: one spawn reached Customs far ahead of the rest)*: at least two spawns a close run apart, so no squad has a big place to itself. A spawn is allowed to be second everywhere, which the spread warning calls having no place of its own. Move one and the others' races change: re-measure the whole set, footprints and exits kept clear. Fewer good starts beat more: none in a corner of the map or at the foot of a cliff *(the user's call)*.
+  - **Two dark spruce stands and an outcrop by each screen spawns from one another** (`dorms-screen` and `shelf-neck` in the plan's forest zones, `hillside-rocks` and `yard-ledge` in its landmarks): one between the field walls and the way off the south-west quay, one between the north-east wood and the east shelf. Without them those starts saw each other in seconds. Thin one only with the sight lines re-measured.
   - **Each spawn has a small first find** on its way in, a smugglers' cache in the woods; move the cache with the spawn.
   - **A squad may leave by its two farthest ways out, one of them always open**, so leaving means crossing the map. The west portal is open to every squad: it is nobody's farthest, and it already costs a trip to the lever.
   - **The pilot boat is the way out in the south-east**, always open: without it every way out was in the north or the west. Its shelter has its back to the quay, so nobody up there looks down on whoever waits; standing outside it is the risk. The brow is the only dry way down, but the pontoon can be jumped to and climbed from.
@@ -137,6 +138,14 @@ The port map that replaces the deleted Port, built on what Port taught ([port-le
   - **Nobody gets round the gate**: mesh runs down both sides of the deck to the dredged channel, too deep to wade. Move the mesh or the channel and try the climb again.
   - **The landing shelter hides whoever waits from much of both banks**: the cove is open ground, and without its boards the jetty is watched from start to finish. Arriving and leaving stay in view.
   - **The track runs from the shelf road past the split rock and over the gully on a culvert.** It's worn earth, not paved: a line to follow through the woods, kept as natural ground.
+
+### Enemies
+
+- **No scav stands or patrols in the open** *(the user's call: be careful, the map is quite open)*. Outdoor views here run nearly as far as the AI sees, so a scav on a quay or a road would be shot, and shoot, from across the map. Scavs hold the insides of places; the roamers keep to the close woods, out of view of every player spawn however far. The quays, the lock, the jammed bridge and the roads have none.
+- **A pair at each big place, a single by chance at the smaller ones.** The ship is the exception: the Captain and his crew hold it, with no scavs beside them.
+- **AI PMC squads spread over seven areas**, each with one big place and smaller stops to work first; the big places are the routes' major stops. The ship is an area of its own: squads aren't given one that touches a boss's ground, so sharing it would take the whole south-east from them.
+- **Covered points link the long walks** (`CHOKES`): a squad stops and watches there before the next open stretch. Each spawn has a first stop close by, on the side away from its neighbors (the caches serve), or squads set off for places far away and meet the next spawn's player in the open within a minute. The cable station is no PMC stop, since the way there runs past the field walls' spawn.
+- `scripts/harbor-ai.mjs` is the source; `scripts/harbor-ai-plan.mjs` measures how open each stop and walk is and draws the sheet. A change to a place's rooms, or to the cover round a stop, needs `scripts/mapkit/harbor-ai.test.mjs`: it fails on a stop the AI can't reach or a scav in the open.
 
 ## Where it lives
 

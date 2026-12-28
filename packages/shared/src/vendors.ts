@@ -1,8 +1,15 @@
 import { itemDef, type ItemDb } from './content/items';
-import { VENDOR_LEVELS, type VendorDef, type VendorOffer } from './content/vendors';
+import {
+  POOL_RARITIES,
+  VENDOR_LEVELS,
+  poolRarity,
+  type PoolRarity,
+  type VendorDef,
+  type VendorOffer,
+} from './content/vendors';
 import { removeAt, type Grid, type Item } from './inventory/grid';
 import { PROFILE, type Profile, type VendorStanding } from './profile';
-import { createRng, nextInt } from './rng';
+import { byWeight, createRng, nextInt } from './rng';
 import { type Gear, type GearSlot } from './sim/gear';
 import { settleHand } from './sim/knife';
 import { loadedAmmo } from './sim/weapons';
@@ -189,32 +196,83 @@ export function vendorKnown(profile: Profile, vendor: VendorDef): boolean {
 export const offerLevel = (offer: VendorOffer): number => offer.level ?? 1;
 
 /**
- * Which of a vendor's offers it has at a time (Unix ms), by index: all of them, or for one
- * with a rotation, `shown` of them picked by the vendor and the time window, so everyone
- * sees the same and the server agrees with the page.
+ * A number of a player's own from their account id, for what is drawn apart for each
+ * player (a pool vendor's stock). The server works it out and sends it with the profile
+ * (ProfileResponse.shopper), so the page draws what the server will.
  */
-export function vendorStock(vendor: VendorDef, now: number): number[] {
-  const all = vendor.sells.map((_, i) => i);
-  const r = vendor.rotation;
-  if (!r) return all;
-  const window = Math.floor(now / (r.hours * 3_600_000));
-  let seed = window;
-  for (const ch of vendor.id) seed = (Math.imul(seed, 31) + ch.charCodeAt(0)) | 0;
-  const rng = createRng(seed >>> 0);
-  // A shuffle's first `shown`, back in the vendor's order.
-  for (let i = all.length - 1; i > 0; i--) {
-    const j = nextInt(rng, i + 1);
-    [all[i], all[j]] = [all[j]!, all[i]!];
-  }
-  return all.slice(0, r.shown).sort((a, b) => a - b);
+export function shopperSeed(account: string): number {
+  let seed = 0x811c9dc5;
+  for (let i = 0; i < account.length; i++)
+    seed = Math.imul(seed ^ account.charCodeAt(i), 0x01000193);
+  return seed >>> 0;
 }
 
-/** When a vendor with a rotation next changes its stock (Unix ms), or null for one without. */
+/** The draw a pool vendor is on at a time (Unix ms): they are numbered from 1970. */
+function poolWindow(vendor: VendorDef, now: number): number {
+  return Math.floor(now / (vendor.pool!.hours * 3_600_000));
+}
+
+/** A pool vendor's offers by rarity, worked out once per list of them (stockPools makes it). */
+const poolTiers = new WeakMap<VendorOffer[], Record<PoolRarity, number[]>>();
+
+function tiersOf(vendor: VendorDef, items: ItemDb): Record<PoolRarity, number[]> {
+  let tiers = poolTiers.get(vendor.sells);
+  if (!tiers) {
+    tiers = { common: [], uncommon: [], rare: [], epic: [], legendary: [] };
+    vendor.sells.forEach((o, i) =>
+      tiers![poolRarity(itemDef(items, o.item)) as PoolRarity].push(i),
+    );
+    poolTiers.set(vendor.sells, tiers);
+  }
+  return tiers;
+}
+
+/**
+ * Which of a vendor's offers it has for a player at a time (Unix ms), by index: all of
+ * them, or for one with a pool, a draw of the player's own for the hours it lasts, from
+ * their number (shopperSeed) and their level with the vendor, so the server agrees with
+ * the page. Each slot draws a rarity by the level's weights, then an item of it, none twice.
+ */
+export function vendorStock(
+  vendor: VendorDef,
+  items: ItemDb,
+  now: number,
+  shopper: number,
+  level: number,
+): number[] {
+  if (!vendor.pool) return vendor.sells.map((_, i) => i);
+  const draw = vendor.pool.levels[Math.min(Math.max(level, 1), VENDOR_LEVELS) - 1]!;
+  let seed = (poolWindow(vendor, now) ^ Math.imul(shopper, 0x9e3779b1)) | 0;
+  for (const ch of vendor.id) seed = (Math.imul(seed, 31) + ch.charCodeAt(0)) | 0;
+  const rng = createRng(seed >>> 0);
+  const left = POOL_RARITIES.map((r) => ({
+    weight: draw.weights[r as PoolRarity],
+    offers: [...tiersOf(vendor, items)[r as PoolRarity]],
+  }));
+  const out: number[] = [];
+  while (out.length < draw.slots) {
+    const open = left.filter((t) => t.weight > 0 && t.offers.length);
+    if (!open.length) break;
+    const tier = byWeight(rng, open);
+    out.push(...tier.offers.splice(nextInt(rng, tier.offers.length), 1));
+  }
+  return out.sort((x, y) => x - y);
+}
+
+/** When a vendor with a pool next draws its stock (Unix ms), or null for one without. */
 export function nextRestock(vendor: VendorDef, now: number): number | null {
-  const r = vendor.rotation;
-  if (!r) return null;
-  const span = r.hours * 3_600_000;
-  return (Math.floor(now / span) + 1) * span;
+  if (!vendor.pool) return null;
+  return (poolWindow(vendor, now) + 1) * vendor.pool.hours * 3_600_000;
+}
+
+/** The items a player has bought from a pool vendor's draw at a time: each sells once per draw. */
+export function boughtNow(
+  vendor: VendorDef,
+  standing: VendorStanding,
+  now: number,
+): readonly string[] {
+  const b = standing.bought;
+  return vendor.pool && b && b.draw === poolWindow(vendor, now) ? b.items : [];
 }
 
 /**
@@ -238,7 +296,8 @@ export function barterCost(
  * the money goes down by the price and the spending with the vendor up by it. A barter
  * takes its items from the stash instead (plain ones, as a quest hand-over does), and
  * counts its price (buyPrice) as spending, so trading levels a vendor too. The offer must
- * be in stock now (vendorStock) and at a level the player has reached. Returns why it
+ * be in stock now (vendorStock, for the player's number `shopper`) and at a level the
+ * player has reached; a pool vendor's sells once per draw, one at a time. Returns why it
  * can't be (no such offer, too low a level, not enough money or items, no room), or null
  * once bought; refused, nothing changes.
  */
@@ -250,17 +309,22 @@ export function buyOffer(
   page = 0,
   times = 1,
   now = Date.now(),
+  shopper = 0,
 ): string | null {
   if (!vendorKnown(profile, vendor)) return "you don't know that vendor yet";
   const offer = vendor.sells[index];
   if (!offer || !items.has(offer.item)) return `${vendor.name} has no offer ${index}`;
   if (!Number.isInteger(times) || times < 1 || times > MAX_BUY)
     return `buy 1 to ${MAX_BUY} at a time`;
-  if (!vendorStock(vendor, now).includes(index))
-    return `${vendor.name} doesn't have that any more: the stock has changed`;
   const standing = standingOf(profile, vendor.id);
+  const at = vendorLevel(vendor, standing);
+  if (!vendorStock(vendor, items, now, shopper, at).includes(index))
+    return `${vendor.name} doesn't have that any more: the stock has changed`;
   const need = offerLevel(offer);
-  if (vendorLevel(vendor, standing) < need) return `${vendor.name} sells that from level ${need}`;
+  if (at < need) return `${vendor.name} sells that from level ${need}`;
+  const bought = boughtNow(vendor, standing, now);
+  if (vendor.pool && times > 1) return `${vendor.name} sells one of each at a time`;
+  if (bought.includes(offer.item)) return `you've bought ${vendor.name}'s only one of that`;
   const price = buyPrice(items, offer, vendor) * times;
   if (offer.barter) {
     const short = barterCost(profile, offer, times).find((c) => c.have < c.need);
@@ -279,7 +343,8 @@ export function buyOffer(
       return 'there is no room in your stash';
     profile.money -= price;
   }
-  const next = { ...standing, spent: standing.spent + price };
+  const next: VendorStanding = { ...standing, spent: standing.spent + price };
+  if (vendor.pool) next.bought = { draw: poolWindow(vendor, now), items: [...bought, offer.item] };
   const level = vendorLevel(vendor, next);
   if (level > 1) next.level = level;
   profile.vendors[vendor.id] = next;

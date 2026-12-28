@@ -10,6 +10,7 @@ import {
   checkItems,
   checkQuests,
   checkVendors,
+  stockPools,
   loadById,
   type EnemyDef,
   type HangarModuleDef,
@@ -90,6 +91,7 @@ export function startingKit(id: string): StartingKitDef {
 export function loadVendors(): Map<string, VendorDef> {
   if (!vendors) {
     const all = loadById(VENDOR_FORMAT, ofKind('vendors'));
+    stockPools(all, loadItems());
     checkVendors(all, loadItems());
     vendors = all;
   }

@@ -18,11 +18,15 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - **A PMC is worth about two tier 1 kits, on average over its styles** (AI → PMC kits). The cheap styles pay less and the geared ones far more, as players' kits do. Value is trimmed only where the fight doesn't change (bags, headsets, spare rounds, optics): guns, armor, suppressors, grenades and meds are what make a PMC dangerous, and the AI isn't softened to cut its loot.
 
 **Stock and levels**
-- Stock is unlimited: money (or barter items) is the only limit.
+- Stock is unlimited: money (or barter items) is the only limit. `fence` is the exception (below).
 - Each vendor has levels I to IV per account, everyone starting at I. Each level needs both **reputation** with that vendor (from its quests) and **money spent** with it, plus the levels before. A barter counts toward spending as if bought at its price.
 - Each offer unlocks at a level. Offers above yours show locked, with the level, so you can see what's coming.
-- **An item's rarity sets the level it unlocks at:** common at I, uncommon at II, rare at III, epic at IV. Legendary gear is sold only by `fence`, at IV; mythic gear is loot-only. A few exceptions are set by hand in the vendor files.
-- `fence` marks its prices up and shows only part of its list at a time, a new pick on a fixed schedule, the same for everyone.
+- **An item's rarity sets the level it unlocks at:** common at I, uncommon at II, rare at III, epic at IV. Legendary gear is never on a vendor's list: it turns up only in `fence`'s draw. Mythic gear is loot-only. A few exceptions are set by hand in the vendor files.
+- **`fence` sells from a pool, not a list.** Its pool is every item with a value except money, quest items, keys and mythic gear. Each player is shown a few of them, a draw of their own that changes on a fixed schedule, at marked-up prices.
+  - **Each item of a draw sells once**, so a lucky draw can't be bought in bulk and resold on the market.
+  - **Each slot draws a rarity by weight, then an item of that rarity.** A higher level with `fence` draws more slots and weights the rarer ones more; no rarity is shut out at any level.
+  - **Guns and attachments count by their value, not their rarity**: they are all common by rule, and would otherwise fill every draw.
+  - The server draws from the account's own number and the schedule, and sends the page that number, so both draw the same. A buy names an offer; the server refuses one that isn't in the player's draw or was already bought.
 
 **Barters**
 - An offer can cost items from the stash instead of money.
@@ -99,9 +103,11 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 ## Decisions
 
 - **Unlimited stock** *(user's call)*, for simplicity and stability.
+- **`fence` is a draw per player from every item, with no list of its own** *(user's call)*: a reason to look in between raids, and the only shop where top gear turns up. Keys stay out so a locked room is still a reason to raid, and mythic gear stays loot-only. Its levels widen the draw and better its odds rather than unlocking offers. One of each per draw *(user's call)*, since unlimited stock of a rare draw would pay for shop luck over raids.
+  - Known cost: the page can work out a player's later draws from their number. Hiding that would mean the server keeping a secret and sending each draw.
 - **One sell price for every vendor, selling from the stash** *(user's call)*, so there's no learning which vendor buys what: time between raids stays short and simple. The vendor sell price is also the lowest asking price on the player market (features/market.md).
 - **Vendor levels need reputation and spending, not a player level** *(user's call)*. The PMC level came later, for gating quests only.
-- **One vendor per kind of gear**, so each vendor's id says what it sells *(user's call)*: `guns-ammo-vendor` (every gun, rounds, grenades), `attachments-vendor` (attachments, stocks, extended magazines), `armorer` (armor, helmets, plates, visors, headsets, night vision, rigs, backpacks), `medic` (meds), `fence` (loot, keys, rare finds, the top gear).
+- **One vendor per kind of gear**, so each vendor's id says what it sells *(user's call)*: `guns-ammo-vendor` (every gun, rounds, grenades), `attachments-vendor` (attachments, stocks, extended magazines), `armorer` (armor, helmets, plates, visors, headsets, night vision, rigs, backpacks), `medic` (meds), `fence` is the exception: a few of anything.
 - **Guns are expensive** *(user's call)*: a gun's value scales with how good it is and how rare it is in loot, so the rarer and better a gun, the steeper its price rises. The commonest guns start around 10,000. `mcx-spear` is the most expensive gun, bartered for two gold watches, military binoculars and a waterjet head.
 - **Barters replace crafting** *(user's call)*. They take any mix of items, not only loot for loot, and inputs needn't match what the barter gives. The sets are themed by hand anyway: armor takes framing and fiber, electronics go to optics and headsets, guns mostly take two of one valuable item.
 - **Barter inputs can be any category, for any vendor** *(user's call)*. **A barter is a trade, not a recipe:** you're paying the vendor in goods, not building the item at the counter. So inputs don't have to match what's being sold: a gun can take craftwork or electronics rather than gun parts, and `medic` takes electronics on purpose because they're high value.

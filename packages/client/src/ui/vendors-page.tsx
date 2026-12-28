@@ -7,6 +7,7 @@ import {
   itemSize,
   newStashItem,
   nextRestock,
+  boughtNow,
   standingOf,
   vendorKnown,
   vendorLevel,
@@ -121,7 +122,7 @@ export function VendorsPage({
   const [tab, setTab] = useState<Tab>('shop');
   // The open vendor's About: who they are and the next level in full.
   const [about, setAbout] = useState(false);
-  // The time, for a rotating vendor's stock and its countdown.
+  // The time, for a pool vendor's stock and its countdown.
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30_000);
@@ -136,10 +137,14 @@ export function VendorsPage({
   };
   const known = (v: VendorDef): boolean => vendorKnown(profile, v);
   const vendor = vendors.find((v) => v.id === open && known(v));
+  // What a vendor has for this player now: all it sells, or a pool vendor's draw.
+  const stock = (v: VendorDef): number[] =>
+    vendorStock(v, items, now, me.shopper, vendorLevel(v, standingOf(profile, v.id)));
 
   if (!vendor && within) {
     const ids = new Set(within.ids);
-    const shown = vendors.filter((v) => known(v) && v.sells.some((o) => ids.has(o.item)));
+    const has = (v: VendorDef): number[] => stock(v).filter((i) => ids.has(v.sells[i]!.item));
+    const shown = vendors.filter((v) => known(v) && has(v).length);
     return (
       <Page
         title="Vendors"
@@ -160,10 +165,7 @@ export function VendorsPage({
               <section key={v.id} className="vendors-within-vendor">
                 <h3>{v.name}</h3>
                 <ul className="vendors-grid">
-                  {goodsOf(
-                    v,
-                    v.sells.flatMap((o, i) => (ids.has(o.item) ? [i] : [])),
-                  ).map((g) => (
+                  {goodsOf(v, has(v)).map((g) => (
                     <GoodCard
                       key={mainOffer(g)}
                       items={items}
@@ -303,6 +305,7 @@ export function VendorsPage({
                 profile={profile}
                 level={level}
                 now={now}
+                shopper={me.shopper}
                 start={opening?.vendor === vendor.id ? opening.offer : undefined}
                 player={player}
                 onBuy={(offer, times) => onBuy(vendor, offer, times)}
@@ -522,6 +525,7 @@ function TraderShop({
   profile,
   level,
   now,
+  shopper,
   start,
   player,
   onBuy,
@@ -532,6 +536,8 @@ function TraderShop({
   profile: ProfileResponse['profile'];
   level: number;
   now: number;
+  /** The player's number, for a pool vendor's draw (ProfileResponse.shopper). */
+  shopper: number;
   /** The offer to open on. */
   start?: number | undefined;
   player?: PlayerView | undefined;
@@ -546,16 +552,28 @@ function TraderShop({
   const [unfolded, setUnfolded] = useState<ReadonlySet<number>>(new Set());
   // Each offer as the item it buys, to draw and search (made once per vendor).
   const wares = useMemo(() => vendor.sells.map((o) => newStashItem(items, o)), [vendor, items]);
-  // Every kind it sells, from locked and rotated-out offers too, so chips don't come and go.
-  const kinds = useMemo(
-    () => shelve(items, goodsOf(vendor, [...vendor.sells.keys()])).map((s) => s.shelf),
-    [vendor, items],
+  // What it has now: all it sells, or a pool vendor's draw for this player.
+  const stock = useMemo(
+    () => vendorStock(vendor, items, now, shopper, level),
+    [vendor, items, now, shopper, level],
   );
+  // Every kind it sells, from locked offers too, so chips don't come and go; a pool
+  // vendor's are the kinds in its draw, since it could sell any.
+  const kinds = useMemo(
+    () =>
+      shelve(items, goodsOf(vendor, vendor.pool ? stock : [...vendor.sells.keys()])).map(
+        (s) => s.shelf,
+      ),
+    [vendor, items, stock],
+  );
+  // What's been bought of a pool vendor's draw: each sells once.
+  const bought = boughtNow(vendor, standingOf(profile, vendor.id), now);
+  const sold = (g: Good): boolean => bought.includes(g.item);
   const hit = searcher(items, query);
   const def = (g: Good) => itemDef(items, g.item);
   const price = (g: Good): number => buyPrice(items, vendor.sells[mainOffer(g)]!, vendor);
   const cluster = (g: Good): string => clusterOf(def(g));
-  const goods = goodsOf(vendor, vendorStock(vendor, now))
+  const goods = goodsOf(vendor, stock)
     .filter(
       (g) => (kind === 'all' || shelfOf(def(g)).id === kind) && (!hit || hit(wares[mainOffer(g)]!)),
     )
@@ -593,6 +611,7 @@ function TraderShop({
           item={wares[mainOffer(g)]!}
           level={level}
           profile={profile}
+          sold={sold(g)}
           onClick={() => setInspecting(mainOffer(g))}
         />
       ))}
@@ -601,15 +620,14 @@ function TraderShop({
   const restock = nextRestock(vendor, now);
   const terms = [
     restock !== null && `New stock in ${duration(restock - now)}`,
+    vendor.pool && 'One of each',
     vendor.markup && vendor.markup > 1 && `Prices ×${vendor.markup}`,
   ].filter(Boolean);
   // The good whose details are open, from every offer: `start` may be out of stock by now.
   const inspected =
     inspecting === null
       ? undefined
-      : goodsOf(vendor, vendorStock(vendor, now)).find(
-          (g) => g.cash === inspecting || g.barter === inspecting,
-        );
+      : goodsOf(vendor, stock).find((g) => g.cash === inspecting || g.barter === inspecting);
   return (
     <>
       <Tools
@@ -683,6 +701,15 @@ function TraderShop({
           level={level}
           profile={profile}
           player={player}
+          out={
+            !vendor.pool
+              ? undefined
+              : !inspected
+                ? `${vendor.name} doesn't have this right now.`
+                : sold(inspected)
+                  ? `Bought. ${vendor.name} has new stock in ${duration((restock ?? now) - now)}.`
+                  : undefined
+          }
           onBuy={onBuy}
           onClose={() => setInspecting(null)}
         />
@@ -759,6 +786,7 @@ function GoodCard({
   item,
   level,
   profile,
+  sold,
   onClick,
 }: {
   items: ItemDb;
@@ -767,6 +795,8 @@ function GoodCard({
   item: Item;
   level: number;
   profile: ProfileResponse['profile'];
+  /** Bought already from a pool vendor's draw, which sells each once. */
+  sold?: boolean | undefined;
   onClick: () => void;
 }): ReactNode {
   const def = itemDef(items, good.item);
@@ -781,6 +811,7 @@ function GoodCard({
     price !== null && `${formatMoney(price)}${short ? ', short' : ''}`,
     barter && `barter: ${barter}${lacking ? ', short' : ''}`,
     lock && `from level ${good.level}`,
+    sold && 'bought',
   ].filter(Boolean);
   return (
     <li>
@@ -789,7 +820,7 @@ function GoodCard({
         amount={n}
         rarity={colorOf(def)}
         art={itemPortrait(items, item, itemSize(items, item))}
-        locked={lock ? `Lv ${ROMAN[good.level]}` : undefined}
+        locked={lock ? `Lv ${ROMAN[good.level]}` : sold ? 'Bought' : undefined}
         label={`${def.name}${n > 1 ? ` ×${n}` : ''}, ${said.join(', ')}`}
         price={
           <span className="vendors-price">
@@ -824,6 +855,7 @@ function OfferDetails({
   level,
   profile,
   player,
+  out,
   onBuy,
   onClose,
 }: {
@@ -831,6 +863,8 @@ function OfferDetails({
   quests: readonly QuestDef[];
   vendor: VendorDef;
   good: Good;
+  /** Why a pool vendor's offer can't be bought now (bought already, or not in the draw). */
+  out?: string | undefined;
   /** The offer asked for by an item's link, picked whatever the player can pay. */
   start?: number | undefined;
   level: number;
@@ -857,7 +891,8 @@ function OfferDetails({
   const affordable = barter
     ? Math.min(...barterCost(profile, offer).map((c) => Math.floor(c.have / c.need)))
     : Math.floor(money / each);
-  const most = Math.max(1, Math.min(MAX_BUY, affordable));
+  // A pool vendor sells one of each.
+  const most = vendor.pool ? 1 : Math.max(1, Math.min(MAX_BUY, affordable));
   const total = each * times;
   const cost = barterCost(profile, offer, times);
   const short = barter ? cost.some((c) => c.have < c.need) : money < total;
@@ -907,7 +942,9 @@ function OfferDetails({
       player={player}
       onClose={onClose}
       actions={
-        need > level ? (
+        out ? (
+          <span className="vendors-locked-note">{out}</span>
+        ) : need > level ? (
           <>
             {ways}
             {barterList}
@@ -919,18 +956,24 @@ function OfferDetails({
           <>
             {ways}
             {barterList}
-            <span className="vendors-qty" aria-label="How many">
-              <button aria-label="One fewer" disabled={times <= 1} onClick={() => set(times - 1)}>
-                −
-              </button>
-              <b>×{times}</b>
-              <button aria-label="One more" disabled={times >= most} onClick={() => set(times + 1)}>
-                +
-              </button>
-              <button disabled={times >= most} onClick={() => set(most)}>
-                Max
-              </button>
-            </span>
+            {!vendor.pool && (
+              <span className="vendors-qty" aria-label="How many">
+                <button aria-label="One fewer" disabled={times <= 1} onClick={() => set(times - 1)}>
+                  −
+                </button>
+                <b>×{times}</b>
+                <button
+                  aria-label="One more"
+                  disabled={times >= most}
+                  onClick={() => set(times + 1)}
+                >
+                  +
+                </button>
+                <button disabled={times >= most} onClick={() => set(most)}>
+                  Max
+                </button>
+              </span>
+            )}
             <ConfirmButton
               kind="main"
               label={barter ? 'Trade' : `Buy · ${formatMoney(total)}`}

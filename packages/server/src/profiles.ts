@@ -21,6 +21,7 @@ import {
   settlePockets,
   type Profile,
   type ProfileResponse,
+  shopperSeed,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { loadItems } from './content';
@@ -87,6 +88,7 @@ export async function profileResponse(db: D1Database, account: string): Promise<
     settings: row.settings
       ? { settings: loadSettings(JSON.parse(row.settings)), at: row.settings_at }
       : null,
+    shopper: shopperSeed(account),
     now: Date.now(),
   };
 }

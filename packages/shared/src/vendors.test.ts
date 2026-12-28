@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { loadContent } from './content/format';
 import { STARTING_KIT_FORMAT } from './content/starting-kits';
-import { VENDOR_FORMAT, checkVendors, type VendorDef } from './content/vendors';
+import {
+  VENDOR_FORMAT,
+  checkVendors,
+  inPool,
+  poolRarity,
+  stockPools,
+  type VendorDef,
+} from './content/vendors';
+import { stackSize, type ItemDb } from './content/items';
 import { addItem, countOf, createGrid } from './inventory/grid';
 import { PROFILE, PROFILE_FORMAT, newProfile, overRepaired, type Profile } from './profile';
 import { completeQuest } from './quests';
@@ -18,8 +26,10 @@ import {
   VENDOR,
   condition,
   buyOffer,
+  boughtNow,
   buyPrice,
   nextRestock,
+  shopperSeed,
   standingOf,
   vendorKnown,
   vendorLevel,
@@ -517,33 +527,111 @@ describe('vendor levels', () => {
     expect(buyOffer(p, items, v, 1)).toBeNull();
   });
 
-  it('mark prices up, and a rotation shows the same few to everyone for a while', () => {
-    const v = leveled({
-      markup: 1.5,
-      rotation: { shown: 2, hours: 2 },
-      sells: [
-        { item: 'bandage' },
-        { item: 'watch' },
-        { item: 'medkit' },
-        { item: 'round', count: 10 },
-        { item: 'surgery' },
-      ],
-    });
+  it('mark prices up', () => {
+    const v = leveled({ markup: 1.5, sells: [{ item: 'bandage' }] });
     expect(buyPrice(items, v.sells[0]!, v)).toBe(150);
+    // A vendor without a pool has all it sells, for anyone, and never restocks.
+    expect(vendorStock(v, items, 0, 7, 1)).toEqual([0]);
+    expect(nextRestock(v, 0)).toBeNull();
+  });
+
+  describe('with a pool', () => {
+    const weights = { common: 1, uncommon: 1, rare: 1, epic: 1, legendary: 1 };
+    const pooled = (
+      levels = [2, 3, 4, 5].map((slots) => ({ slots, weights })),
+      db: ItemDb = items,
+    ): VendorDef => {
+      const v = leveled({ markup: 1.5, pool: { hours: 2, levels }, sells: [] });
+      stockPools(new Map([[v.id, v]]), db);
+      checkVendors(new Map([[v.id, v]]), db);
+      return v;
+    };
     const t = Date.UTC(2026, 10, 6, 12, 30);
-    const now = vendorStock(v, t);
-    expect(now).toHaveLength(2);
-    expect(vendorStock(v, t + 60 * 60_000)).toEqual(now);
-    expect(nextRestock(v, t)).toBe(Date.UTC(2026, 10, 6, 14));
-    // Over a day, the picks change.
-    const seen = new Set<string>();
-    for (let h = 0; h < 24; h += 2) seen.add(vendorStock(v, t + h * 3_600_000).join());
-    expect(seen.size).toBeGreaterThan(3);
-    // What's not in stock now can't be bought.
-    const gone = [0, 1, 2, 3, 4].find((i) => !now.includes(i))!;
-    const p = profile();
-    expect(buyOffer(p, items, v, gone, 0, 1, t)).toMatch(/stock has changed/);
-    expect(buyOffer(p, items, v, now[0]!, 0, 1, t)).toBeNull();
+
+    it('offers every item a shop may sell, a round as a full stack', () => {
+      const v = pooled();
+      const sold = new Set(v.sells.map((o) => o.item));
+      for (const def of items.values()) expect(sold.has(def.id)).toBe(inPool(def));
+      for (const o of v.sells) {
+        const def = items.get(o.item)!;
+        expect(def.type).not.toBe('key');
+        expect(def.type).not.toBe('quest');
+        expect(poolRarity(def)).not.toBe('mythic');
+        expect(o.count ?? 1).toBe(def.type === 'ammo' ? stackSize(def) : 1);
+      }
+      // Filled again, it's the same; offers of its own and a pool don't mix.
+      const before = v.sells.length;
+      stockPools(new Map([[v.id, v]]), items);
+      expect(v.sells).toHaveLength(before);
+      const own = leveled({ pool: v.pool, sells: [{ item: 'bandage' }] });
+      expect(() => stockPools(new Map([[own.id, own]]), items)).toThrow(/offers of its own/);
+    });
+
+    it('draws a few for each player, new each time, more of them at a higher level', () => {
+      const v = pooled();
+      const mine = vendorStock(v, items, t, 1, 1);
+      expect(mine).toHaveLength(2);
+      expect(new Set(mine).size).toBe(2);
+      expect(vendorStock(v, items, t + 60 * 60_000, 1, 1)).toEqual(mine);
+      expect(nextRestock(v, t)).toBe(Date.UTC(2026, 10, 6, 14));
+      expect(vendorStock(v, items, t, 1, 4)).toHaveLength(5);
+      // Over a day the draws change, and other players get other ones.
+      const seen = new Set<string>();
+      for (let h = 0; h < 24; h += 2)
+        seen.add(vendorStock(v, items, t + h * 3_600_000, 1, 1).join());
+      expect(seen.size).toBeGreaterThan(3);
+      const others = new Set<string>();
+      for (let who = 0; who < 12; who++) others.add(vendorStock(v, items, t, who, 1).join());
+      expect(others.size).toBeGreaterThan(3);
+    });
+
+    it("draws by the level's weights", () => {
+      const none = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 };
+      const low = { slots: 1, weights: { ...none, common: 1 } };
+      // The test items are all common: a rarer watch, and a mythic one no pool offers.
+      const watch = items.get('watch')!;
+      const db: ItemDb = new Map([
+        ...items,
+        ['gem', { ...watch, id: 'gem', rarity: 'uncommon' }],
+        ['relic', { ...watch, id: 'relic', rarity: 'mythic' }],
+      ]);
+      const high = { slots: 1, weights: { ...none, common: 1, uncommon: 99 } };
+      const v = pooled([low, low, low, high], db);
+      expect(v.sells.some((o) => o.item === 'relic')).toBe(false);
+      const rarity = (level: number, who: number): string =>
+        poolRarity(db.get(v.sells[vendorStock(v, db, t, who, level)[0]!]!.item)!);
+      let uncommon = 0;
+      for (let who = 0; who < 200; who++) {
+        expect(rarity(1, who)).toBe('common');
+        if (rarity(4, who) === 'uncommon') uncommon++;
+      }
+      expect(uncommon).toBeGreaterThan(180);
+      // A level can't draw more than there is of the rarities it draws.
+      expect(() => pooled([low, low, low, { slots: 9999, weights }])).toThrow(/level 4 draws/);
+    });
+
+    it('sells each of a draw once, to the player it was drawn for', () => {
+      const v = pooled();
+      const p = profile();
+      p.money = 10_000_000;
+      const [a, b] = vendorStock(v, items, t, 1, 1) as [number, number];
+      const gone = v.sells.findIndex((_, i) => i !== a && i !== b);
+      expect(buyOffer(p, items, v, gone, 0, 1, t, 1)).toMatch(/stock has changed/);
+      expect(buyOffer(p, items, v, a, 0, 2, t, 1)).toMatch(/one of each/);
+      expect(buyOffer(p, items, v, a, 0, 1, t, 1)).toBeNull();
+      expect(boughtNow(v, standingOf(p, v.id), t)).toEqual([v.sells[a]!.item]);
+      expect(buyOffer(p, items, v, a, 0, 1, t, 1)).toMatch(/only one/);
+      expect(buyOffer(p, items, v, b, 0, 1, t, 1)).toBeNull();
+      expect(standingOf(p, v.id).bought?.items).toHaveLength(2);
+      // The next draw starts clean, and the profile with its record is still a valid one.
+      expect(boughtNow(v, standingOf(p, v.id), t + 2 * 3_600_000)).toEqual([]);
+      expect(() => loadContent(PROFILE_FORMAT, JSON.parse(JSON.stringify(p)), 'p')).not.toThrow();
+    });
+
+    it('gives each account a number of its own', () => {
+      expect(shopperSeed('a1')).toBe(shopperSeed('a1'));
+      expect(shopperSeed('a1')).not.toBe(shopperSeed('a2'));
+    });
   });
 
   it('refuses levels that need less than the one before', () => {

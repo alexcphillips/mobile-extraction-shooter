@@ -1,14 +1,55 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "fence",
   "name": "Fence",
-  "blurb": "An elusive black-market intermediary. Buys and sells just about anything, no questions asked.",
+  "blurb": "An elusive black-market intermediary. What he has changes by the hour, and no two buyers are shown the same.",
   "order": 5,
   "color": "#8a6bb3",
   "markup": 1.6,
-  "rotation": {
-    "shown": 8,
-    "hours": 3
+  "pool": {
+    "hours": 1,
+    "levels": [
+      {
+        "slots": 6,
+        "weights": {
+          "common": 60,
+          "uncommon": 25,
+          "rare": 11,
+          "epic": 3.5,
+          "legendary": 0.5
+        }
+      },
+      {
+        "slots": 8,
+        "weights": {
+          "common": 48,
+          "uncommon": 28,
+          "rare": 17,
+          "epic": 6,
+          "legendary": 1
+        }
+      },
+      {
+        "slots": 10,
+        "weights": {
+          "common": 38,
+          "uncommon": 28,
+          "rare": 21,
+          "epic": 10,
+          "legendary": 3
+        }
+      },
+      {
+        "slots": 12,
+        "weights": {
+          "common": 30,
+          "uncommon": 26,
+          "rare": 24,
+          "epic": 14,
+          "legendary": 6
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -24,90 +65,5 @@
       "spent": 1200000
     }
   ],
-  "sells": [
-    {
-      "item": "bottle-of-water"
-    },
-    {
-      "item": "smartphone"
-    },
-    {
-      "item": "gold-watch",
-      "level": 2
-    },
-    {
-      "item": "graphics-card",
-      "level": 2
-    },
-    {
-      "item": "ruby-ring",
-      "level": 2
-    },
-    {
-      "item": "jade-dragon",
-      "level": 3
-    },
-    {
-      "item": "diamond-necklace",
-      "level": 3
-    },
-    {
-      "item": "gold-bar",
-      "level": 3
-    },
-    {
-      "item": "a5-kuroge-prime-ribeye",
-      "level": 3
-    },
-    {
-      "item": "awm",
-      "level": 4
-    },
-    {
-      "item": "heavy-helmet",
-      "level": 4
-    },
-    {
-      "item": "heavy-plate-carrier",
-      "level": 4
-    },
-    {
-      "item": "ammo-46x30-ap",
-      "count": 30,
-      "level": 4
-    },
-    {
-      "item": "ammo-545x39-bs",
-      "count": 30,
-      "level": 4
-    },
-    {
-      "item": "ammo-556x45-m995",
-      "count": 30,
-      "level": 4
-    },
-    {
-      "item": "ammo-762-m80a1",
-      "count": 20,
-      "level": 4
-    },
-    {
-      "item": "ammo-762x39-ap",
-      "count": 30,
-      "level": 4
-    },
-    {
-      "item": "ammo-9x39-bp",
-      "count": 25,
-      "level": 4
-    },
-    {
-      "item": "dragoon-chest-rig",
-      "level": 4
-    },
-    {
-      "item": "r-45b-chest-harness",
-      "level": 4
-    }
-  ]
+  "sells": []
 }

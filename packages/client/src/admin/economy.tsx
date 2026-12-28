@@ -208,7 +208,7 @@ function Vendors({ e }: { e: Economy }): ReactNode {
           if (stat) claimed.add(stat);
           return stat;
         });
-        const rows = v.sells.map((offer, index) => {
+        const all = v.sells.map((offer, index) => {
           let stat = exact[index];
           if (!stat) {
             stat = used.find((o) => !claimed.has(o) && o.item === offer.item);
@@ -216,6 +216,8 @@ function Vendors({ e }: { e: Economy }): ReactNode {
           }
           return { offer, index, stat };
         });
+        // A pool vendor offers every item, a few at a time: only what's been bought says anything.
+        const rows = v.pool ? all.filter((r) => r.stat) : all;
         rows.sort((a, b) => (b.stat?.bought ?? 0) - (a.stat?.bought ?? 0));
         const never = rows.filter((r) => !r.stat).length;
         return <VendorCard key={v.id} name={v.name} rows={rows} never={never} />;

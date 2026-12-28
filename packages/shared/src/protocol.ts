@@ -53,6 +53,11 @@ export interface ProfileResponse {
   profile: Profile;
   /** While set, the gear is in the raid and the profile can't be edited. */
   raid: OpenRaid | null;
+  /**
+   * A number of the player's own (vendors.ts shopperSeed), for what is drawn apart for
+   * each player: a pool vendor's stock.
+   */
+  shopper: number;
   /** The settings last saved from any device, or null if none ever were. */
   settings: SavedSettings | null;
   /**

@@ -129,6 +129,8 @@ export interface RaidReport {
   players: PlayerRow[];
   /** Raid time (s) a bot first saw anyone (AI or player). */
   firstSight: number | null;
+  /** Who that was: the seeing player's spawn, 'player' or the AI's type, how far, and where it stood. */
+  firstSeen: { spawn: string; who: string; dist: number; x: number; z: number } | null;
   /** Raid time (s) of the first hit a bot gave or took: the first fight. */
   firstHit: number | null;
   /** Raid time (s) two players first saw each other, by spawn pair "a|b" (a < b). */
@@ -141,10 +143,15 @@ export interface RaidReport {
    */
   deaths: [number, number, number, string, string][];
   /**
-   * Every 10 s, each living AI PMC: [raid time (s), x, z, squad id], for where squads go
-   * over a raid and when they come together.
+   * Every 10 s, each living AI PMC: [raid time (s), x, z, squad id, its squad's area, and the
+   * stop it's heading for as "x,z"], for where squads go over a raid, why, and when they
+   * come together.
    */
-  pmcTrack: [number, number, number, number][];
+  pmcTrack: [number, number, number, number, string, string][];
+  /** Every 5 s, each living AI: [raid time (s), type, id, x, y, z], for who is at which place (presence.mjs). */
+  aiTrack: [number, string, number, number, number, number][];
+  /** Each second with gunfire, by who fires: [raid time (s), x, z, 'player' or the AI's type]. */
+  shotTrack: [number, number, number, string][];
   /** Shots fired and hits landed (damage events), by 'player' or AI type. */
   accuracy: Record<string, { shots: number; hits: number }>;
   /** Each player's death, in more detail, for how they die (killed by whom, from how far, seen or not). */
@@ -168,6 +175,8 @@ export interface PlayerDeath {
   killer: string;
   /** Meters from its killer when it died; null if no killer. */
   dist: number | null;
+  /** Where its killer stood; null if no killer. */
+  from: [number, number] | null;
   /** Whether it had its killer in sight (as its target) at any time before dying. */
   saw: boolean;
   /** Seconds from the first hit it took in this fight to its death. */
@@ -381,6 +390,15 @@ export function botRaid(
   for (const [account, w] of welcomes) {
     const c = sim.entities.find((e) => e.id === w.you)!;
     bots.push(new Bot(c, account, w.spawn, { v: (rng.v ^ (c.id * 7919)) >>> 0 }));
+    // the watcher can't be hurt or noticed: a dead one stopped the scavs' refills for the rest of the raid
+    if (watch)
+      c.admin = {
+        infiniteHealth: true,
+        infiniteAmmo: false,
+        peaceful: true,
+        infiniteConsumables: false,
+        fast: false,
+      } as NonNullable<Character['admin']>;
   }
   const botOf = new Map<EntityId, Bot>(bots.map((b) => [b.c.id, b]));
 
@@ -389,6 +407,7 @@ export function botRaid(
     ticks: 0,
     players: [],
     firstSight: null,
+    firstSeen: null,
     firstHit: null,
     pvpSight: {},
     fights: [],
@@ -396,6 +415,8 @@ export function botRaid(
     playerDeaths: [],
     accuracy: {},
     pmcTrack: [],
+    aiTrack: [],
+    shotTrack: [],
     ai: {},
     bags: {},
   };
@@ -419,12 +440,32 @@ export function botRaid(
     if (f > 0.9) row.full++;
   };
 
+  const shotAt = new Map<number, number>();
   const end = opts.seconds * TICK_RATE + 2 * TICK_RATE;
   while (sim.tick < end && (loop.anyoneIn || watch)) {
+    if (sim.tick % (5 * TICK_RATE) === 0)
+      for (const e of sim.entities)
+        if (e.ai && !e.health.dead)
+          report.aiTrack.push([
+            sim.tick / TICK_RATE,
+            e.look?.type ?? 'ai',
+            e.id,
+            ...([e.x, e.y, e.z].map((v) => Math.round(v * 10) / 10) as [number, number, number]),
+          ]);
     if (sim.tick % (10 * TICK_RATE) === 0)
       for (const e of sim.entities)
-        if (e.ai && !e.health.dead && e.look?.type === 'pmc' && e.ai.squad !== undefined)
-          report.pmcTrack.push([sim.tick / TICK_RATE, e.x, e.z, e.ai.squad]);
+        if (e.ai && !e.health.dead && e.look?.type === 'pmc' && e.ai.squad !== undefined) {
+          const sq = sim.squads?.find((s) => s.id === e.ai?.squad);
+          const to = sim.pois?.[sq?.stop ?? -1];
+          report.pmcTrack.push([
+            sim.tick / TICK_RATE,
+            e.x,
+            e.z,
+            e.ai.squad,
+            sq?.area ?? '',
+            to ? `${Math.round(to.x)},${Math.round(to.z)}` : '',
+          ]);
+        }
     for (const e of sim.entities)
       if (e.ai && !aiSeen.has(e.id)) {
         aiSeen.add(e.id);
@@ -448,6 +489,12 @@ export function botRaid(
       if (e.type === 'shot') {
         const k = kindOf(e.by);
         if (k) (report.accuracy[k] ??= { shots: 0, hits: 0 }).shots++;
+        const from = sim.entities.find((x) => x.id === e.by);
+        const s = Math.floor(sim.tick / TICK_RATE);
+        if (k && from && shotAt.get(e.by) !== s) {
+          shotAt.set(e.by, s);
+          report.shotTrack.push([s, Math.round(from.x), Math.round(from.z), k]);
+        }
       }
       if (e.type === 'damage' && e.by && e.by !== e.target && e.cause === 'shot') {
         const k = kindOf(e.by);
@@ -508,6 +555,7 @@ export function botRaid(
             dist: kc
               ? Math.hypot(kc.x - victimChar.x, kc.y - victimChar.y, kc.z - victimChar.z)
               : null,
+            from: kc ? [kc.x, kc.z] : null,
             saw: kc ? victim.seen.has(kc.id) : false,
             fightSecs: (sim.tick - victim.hitFirst) / TICK_RATE,
             hitsTaken: victim.hitsTaken,
@@ -720,6 +768,13 @@ function look(
   }
   if (!best) return;
   report.firstSight ??= sim.tick / TICK_RATE;
+  report.firstSeen ??= {
+    spawn: b.spawn,
+    who: best.ai ? (best.look?.type ?? 'ai') : 'player',
+    dist: bd,
+    x: best.x,
+    z: best.z,
+  };
   if (best !== b.target) {
     b.target = best;
     b.seen.add(best.id);
