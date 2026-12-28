@@ -8,7 +8,7 @@
 //
 // --file: quests to judge in place of content/quests, an array in the same format (a marker or
 // zone not on the map yet is taken as open ground). --strict exits 1 on a quest over its
-// band or a set out of shape. --measure prints what real raids on the live map get done, to
+// band, a set out of shape, or a locked room's spot that can be used from outside it. --measure prints what real raids on the live map get done, to
 // hold RAID's measured values to (totals only, read-only; needs this machine's wrangler
 // sign-in). A key to find and a wait for a PMC level are shown, never failed.
 import { execFileSync } from 'node:child_process';
@@ -22,6 +22,8 @@ import {
   bandOf,
   climb,
   huntFinds,
+  LEVELS_OPEN,
+  LONG_ON_PURPOSE,
   questRaids,
   RAID,
   shapeProblems,
@@ -75,6 +77,8 @@ for (const v of vendors)
     if (!o.barter && (o.level ?? 1) === 1)
       cash.set(o.item, Math.min(cash.get(o.item) ?? Infinity, lib.buyPrice(items, o, v)));
 
+/** Locked-room spots a player can use from outside, through the door or a wall. */
+const through = [];
 const keyOf = lockedMarkers();
 const byId = new Map(quests.map((q) => [q.id, q]));
 const world = {
@@ -106,10 +110,12 @@ for (const v of vendors) {
     const e = questRaids(q, world);
     effort.set(q.id, e.raids + e.keyRaids);
     const fit = bandFit(q, e);
-    if (fit === 'over') bad++;
+    const why = fit === 'over' && LONG_ON_PURPOSE[q.id];
+    if (fit === 'over' && !why) bad++;
     const band = BANDS[bandOf(q.minLevel ?? 1)].raids.join('–');
     const say = [
-      ...(fit === 'over' ? [`TOO LONG for its levels (${band})`] : []),
+      ...(why ? [`long on purpose: ${why}`] : []),
+      ...(fit === 'over' && !why ? [`TOO LONG for its levels (${band})`] : []),
       ...(fit === 'under' ? [`light for its levels (${band})`] : []),
       ...e.keys.map((k) => `find ${k}`),
       ...e.notes,
@@ -120,8 +126,10 @@ for (const v of vendors) {
   }
 }
 
-const shape = shapeProblems(quests, vendors);
+const shape = shapeProblems(quests, vendors, flags.file ? 4 : LEVELS_OPEN);
 console.log(shape.length ? `\nshape:\n${shape.map((s) => `  ${s}`).join('\n')}` : '\nshape: fine');
+
+if (through.length) console.log(`\nused from outside their locked room: ${through.join(', ')}`);
 
 const way = climb(quests, effort, { levelOf: lib.levelOf });
 console.log(
@@ -133,7 +141,7 @@ for (const s of way.quiet)
     console.log(
       `  nothing open for ${s.to - s.from + 1} raids at level ${s.level}, from raid ${s.from}`,
     );
-if (flags.strict && (bad || shape.length)) process.exit(1);
+if (flags.strict && (bad || shape.length || through.length)) process.exit(1);
 
 /** Each quest marker behind a locked door -> the key that opens the way to it. */
 function lockedMarkers() {
@@ -158,6 +166,17 @@ function lockedMarkers() {
     nav.updateComponents();
     const cut = (m) => nav.component[node(m)] !== nav.component[node(spawn)];
     const shut = markers.filter(cut);
+    // A spot is used by distance alone, so a locked one must be out of reach from outside.
+    const home = nav.component[node(spawn)];
+    for (const m of shut)
+      for (let n = 0; n < nav.nodeCount; n++) {
+        if (nav.component[n] !== home || Math.abs(nav.nodeY(n) - m.y) > lib.RAID.extractHeight)
+          continue;
+        if (Math.hypot(nav.nodeX(n) - m.x, nav.nodeZ(n) - m.z) > lib.RAID.investigateReach + 0.25)
+          continue;
+        through.push(m.id);
+        break;
+      }
     for (const [key, list] of shut.length ? doors : []) {
       for (const i of list) nav.setDoorLocked(i, false);
       nav.updateComponents();

@@ -1,0 +1,183 @@
+{
+  "formatVersion": 14,
+  "id": "sealed-pacemaker",
+  "name": "Sealed pacemaker",
+  "type": "loot",
+  "size": [1, 1],
+  "view": "top",
+  "value": 24500,
+  "weight": 0.1,
+  "rarity": "epic",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.096, 0.004, 0.126],
+        "name": "tray flange",
+        "group": "pack",
+        "pos": [0, 0.002, 0],
+        "color": "#e8ecee"
+      },
+      {
+        "type": "box",
+        "size": [0.078, 0.008, 0.07],
+        "name": "blister well",
+        "group": "pack",
+        "pos": [0, 0.008, -0.022],
+        "color": "#5f7f96"
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.002, 0.026],
+        "name": "peel tab",
+        "group": "pack",
+        "pos": [0.046, 0.001, -0.061],
+        "color": "#c9d2d8",
+        "yaw": 45
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.028,
+        "height": 0.006,
+        "name": "can",
+        "group": "device",
+        "pos": [0, 0.015, -0.012],
+        "color": "#d4d7da",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "size": [0.044, 0.0052, 0.018],
+        "name": "can shoulder",
+        "group": "device",
+        "pos": [0, 0.0146, -0.031],
+        "color": "#bfc3c7"
+      },
+      {
+        "type": "box",
+        "size": [0.034, 0.0066, 0.011],
+        "name": "header",
+        "group": "device",
+        "pos": [0, 0.0153, -0.0425],
+        "color": "#eef3f6"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.001, 0.007],
+        "name": "port 1",
+        "group": "device",
+        "pos": [-0.008, 0.0189, -0.0425],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.001, 0.007],
+        "name": "port 2",
+        "group": "device",
+        "pos": [0.008, 0.0189, -0.0425],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.0008, 0.0026],
+        "name": "engraving 1",
+        "group": "device",
+        "pos": [0, 0.0184, -0.018],
+        "color": "#6d7175"
+      },
+      {
+        "type": "box",
+        "size": [0.018, 0.0008, 0.0022],
+        "name": "engraving 2",
+        "group": "device",
+        "pos": [0, 0.0184, -0.011],
+        "color": "#6d7175"
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.0008, 0.006],
+        "name": "maker mark",
+        "group": "device",
+        "pos": [0, 0.0184, -0.001],
+        "color": "#4677b3"
+      },
+      {
+        "type": "box",
+        "size": [0.082, 0.001, 0.038],
+        "name": "label",
+        "group": "label",
+        "pos": [0, 0.0045, 0.039],
+        "color": "#fbfbf8"
+      },
+      {
+        "type": "box",
+        "size": [0.082, 0.001, 0.008],
+        "name": "label band",
+        "group": "label",
+        "pos": [0, 0.0052, 0.0245],
+        "color": "#4677b3"
+      },
+      {
+        "type": "box",
+        "size": [0.04, 0.0006, 0.003],
+        "name": "text 1",
+        "group": "label",
+        "pos": [-0.017, 0.0053, 0.035],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.0006, 0.0024],
+        "name": "text 2",
+        "group": "label",
+        "pos": [-0.022, 0.0053, 0.0415],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.004, 0.0006, 0.011],
+        "name": "barcode 1",
+        "group": "label",
+        "pos": [-0.034, 0.0053, 0.05],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.0022, 0.0006, 0.011],
+        "name": "barcode 2",
+        "group": "label",
+        "pos": [-0.026800000000000004, 0.0053, 0.05],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.004, 0.0006, 0.011],
+        "name": "barcode 3",
+        "group": "label",
+        "pos": [-0.019600000000000003, 0.0053, 0.05],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.0022, 0.0006, 0.011],
+        "name": "barcode 4",
+        "group": "label",
+        "pos": [-0.012400000000000001, 0.0053, 0.05],
+        "color": "#141516"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0065,
+        "height": 0.001,
+        "name": "sterile dot",
+        "group": "label",
+        "pos": [0.026, 0.0055, 0.043],
+        "color": "#d8461c",
+        "sides": 6
+      }
+    ]
+  },
+  "shortName": "Pacemaker",
+  "category": "Medical item"
+}

@@ -37,14 +37,15 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room. A reward can also take reputation from other vendors. A key can be given with fewer uses than a new one: a quest into a locked room usually follows one that gives its key with a single use, so the key isn't a way in for good. Some may make the player find the key instead *(user's call)*.
 - The server does all buying, selling, standing and quest progress; the client only shows it. A stash edit that changes standing is refused.
 
-**Quest chains** *(planned with the user)*
-- **Six quests a vendor, one chain, each giving the same reputation**, so the six together reach level IV's need exactly. Every quest in a chain is needed for the top level; that's intended, and nothing fails for good, so a hard one only takes longer.
-- **A content test holds the chains to this**: one chain a vendor, at most six, each a sixth of level IV's reputation, PMC levels never falling along it.
-- **No quest takes reputation from another vendor** for now: with no spare reputation in a chain, a loss would leave that vendor short with nothing left to make it up. If losses come, add a quest to win it back.
-- **Each vendor's chain has its own theme**, so they don't all read as fetch quests: `guns-ammo-vendor` kills with conditions, `attachments-vendor` gun builds and tech, `armorer` getting out alive and scouting, `medic` the evacuation, `fence` contraband and the locked rooms.
-- **PMC levels are dense**: every level up to the chains' end opens at least one quest, so no stretch of levels brings nothing new.
-- **Map quests need only the chain before them**, not a vendor level: reputation adds up in any order, and spending, not quests, paces levels III and IV.
-- **The chains' order:** openers that bring each vendor to II, then each map's quests, then the long ones. One chain runs across both maps with a banked quest item (`fence`'s last).
+**A vendor's quests** *(planned with the user)*
+- **Two strands a vendor, nine quests in all once Harbor opens**, each giving the same reputation. The story strand goes to places and tells what the vendor is after; the trade strand can mostly be done on any map. A hard quest stops only its own strand.
+- **One to spare at each vendor level:** a level never needs every quest open by then. Until Harbor opens, the quests reach level III; level IV waits for Harbor's *(user's call)*.
+- **Each vendor has its own theme**, so they don't all read as fetch quests: `guns-ammo-vendor` kills with conditions, `attachments-vendor` gun builds and tech, `armorer` getting out alive and scouting, `medic` the evacuation, `fence` contraband and the locked rooms.
+- **How long a quest takes is worked out, not guessed**, in raids for its PMC levels, from the maps' loot and what real raids get done. `scripts/quest-climb.mjs` holds the quests to it and to the shape above, with the ones kept long on purpose. Waiting on a PMC level with nothing else open is allowed *(user's call)*.
+- **A build never asks for a part its vendor level can't sell yet**, or the quest that would raise the level waits on itself.
+- **A locked room's quest spot is out of reach from outside:** spots are used by distance alone, so one near the door could be done through it without the key.
+- **No quest takes reputation from another vendor** for now. If losses come, add a quest to win it back.
+- **Map quests need only the quest before them**, not a vendor level: spending, not quests, paces levels III and IV.
 
 **Locked vendors** *(user's call)*
 - A vendor can need quests done before it's known (`requires` in its file; `attachments-vendor` needs `guns-ammo-vendor`'s first two, both on Calder). Until then it shows as an unknown "?" vendor that says which quests it waits on, as locked quests do; it can't be opened, and the server refuses buying from it. Selling isn't affected: it's one price from the stash.

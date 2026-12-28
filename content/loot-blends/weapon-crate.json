@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "weapon-crate",
+  "name": "Weapon crate",
+  "about": "A weapons crate: gun parts, sights, guns and rigs.",
+  "mix": {
+    "tables": {
+      "attachments": 0.85,
+      "optics": 0.15,
+      "weapons": 0.53,
+      "rigs": 0.25,
+      "rigs-fine": 0.05
+    },
+    "each": true
+  }
+}

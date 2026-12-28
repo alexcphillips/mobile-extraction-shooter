@@ -1,0 +1,100 @@
+{
+  "formatVersion": 1,
+  "id": "armor-fine",
+  "name": "Fine armor",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "steel-helmet",
+      "weight": 1
+    },
+    {
+      "item": "sentry-sealed",
+      "weight": 1
+    },
+    {
+      "item": "warden-soft-armor",
+      "weight": 0.8
+    },
+    {
+      "item": "tactical-vest",
+      "weight": 0.8
+    },
+    {
+      "item": "kite-lv-carrier",
+      "weight": 0.6
+    },
+    {
+      "item": "combat-helmet",
+      "weight": 0.5
+    },
+    {
+      "item": "crest-ath-helmet",
+      "weight": 0.5
+    },
+    {
+      "item": "plate-carrier",
+      "weight": 0.4
+    },
+    {
+      "item": "bastion-soft-armor",
+      "weight": 0.4
+    },
+    {
+      "item": "heavy-helmet",
+      "weight": 0.2
+    },
+    {
+      "item": "basalt-mk2-helmet",
+      "weight": 0.2
+    },
+    {
+      "item": "heavy-plate-carrier",
+      "weight": 0.12
+    },
+    {
+      "item": "vanguard-carrier",
+      "weight": 0.12
+    },
+    {
+      "item": "assault-helmet",
+      "weight": 0.05
+    },
+    {
+      "item": "assault-armor",
+      "weight": 0.05
+    },
+    {
+      "item": "tactical-headset",
+      "weight": 0.3
+    },
+    {
+      "item": "elite-headset",
+      "weight": 0.08
+    },
+    {
+      "item": "phantom-headset",
+      "weight": 0.03
+    },
+    {
+      "item": "face-shield",
+      "weight": 0.15
+    },
+    {
+      "item": "heavy-visor",
+      "weight": 0.05
+    },
+    {
+      "item": "anvil-faceplate",
+      "weight": 0.03
+    },
+    {
+      "item": "nvg-monocular",
+      "weight": 0.06
+    },
+    {
+      "item": "nvg-binocular",
+      "weight": 0.03
+    }
+  ]
+}

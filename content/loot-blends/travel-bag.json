@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "travel-bag",
+  "name": "Travel bag",
+  "about": "A bag someone packed for themselves: their kit and things from home.",
+  "mix": {
+    "tables": {
+      "personal-kit": 0.6,
+      "household": 0.4
+    },
+    "each": true
+  }
+}

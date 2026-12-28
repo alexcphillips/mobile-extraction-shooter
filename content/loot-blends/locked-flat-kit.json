@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "locked-flat-kit",
+  "name": "Locked flat, kit",
+  "about": "The locked flat of someone who dealt in kit: rigs, armor and gun parts.",
+  "mix": {
+    "tables": {
+      "rigs-fine": 1,
+      "armor-fine": 0.7,
+      "attachments": 0.5,
+      "optics": 0.1,
+      "household": 0.5,
+      "safekeeping": 0.4
+    },
+    "each": true,
+    "rolls": [1, 1]
+  }
+}

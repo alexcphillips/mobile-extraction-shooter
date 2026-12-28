@@ -3,8 +3,8 @@
   "id": "quiet-work",
   "name": "Quiet work",
   "vendor": "attachments-vendor",
-  "requires": ["voltex-racks"],
-  "minLevel": 12,
+  "requires": ["glass-work"],
+  "minLevel": 9,
   "description": "A can on a rifle is easy. A can on a rifle that still shoots flat and comes up fast is work. Bring me an M416 like that: field suppressor, the recoil tamed, the handling kept.",
   "objectives": [
     {
@@ -19,7 +19,8 @@
         "handling": {
           "min": 65
         }
-      }
+      },
+      "text": "Hand over an M416 with a field suppressor, vertical recoil of 35 or less and handling of 65 or more"
     }
   ],
   "rewards": {

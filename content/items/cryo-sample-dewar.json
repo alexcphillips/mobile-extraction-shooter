@@ -1,0 +1,179 @@
+{
+  "formatVersion": 14,
+  "id": "cryo-sample-dewar",
+  "name": "Cryo sample dewar",
+  "type": "loot",
+  "size": [2, 3],
+  "value": 80000,
+  "weight": 16,
+  "rarity": "legendary",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "radius": 0.168,
+        "height": 0.03,
+        "name": "base ring",
+        "group": "flask",
+        "pos": [0, 0.015, 0],
+        "color": "#2b2d2f",
+        "sides": 10,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.16,
+        "height": 0.4,
+        "name": "body",
+        "group": "flask",
+        "pos": [0, 0.23, 0],
+        "color": "#b9bcc0",
+        "sides": 10,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.16,
+        "height": 0.08,
+        "name": "shoulder",
+        "group": "flask",
+        "pos": [0, 0.47, 0],
+        "color": "#a3a7ab",
+        "sides": 10,
+        "yaw": 0,
+        "radiusTop": 0.085
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.085,
+        "height": 0.05,
+        "name": "neck",
+        "group": "flask",
+        "pos": [0, 0.535, 0],
+        "color": "#8d8f91",
+        "sides": 10,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.09,
+        "height": 0.022,
+        "name": "frost",
+        "group": "flask",
+        "pos": [0, 0.522, 0],
+        "color": "#eef6fa",
+        "sides": 10,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.07,
+        "height": 0.04,
+        "name": "cap",
+        "group": "flask",
+        "pos": [0, 0.58, 0],
+        "color": "#4677b3",
+        "sides": 8
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.02, 0.02],
+        "name": "cap handle",
+        "group": "flask",
+        "pos": [0, 0.61, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.09, 0.03],
+        "name": "handle left",
+        "group": "flask",
+        "pos": [-0.17, 0.4, 0],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.09, 0.03],
+        "name": "handle right",
+        "group": "flask",
+        "pos": [0.17, 0.4, 0],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.09, 0.13, 0.002],
+        "name": "label",
+        "group": "label",
+        "pos": [0, 0.27, -0.153],
+        "color": "#fbfbf8"
+      },
+      {
+        "type": "box",
+        "size": [0.09, 0.03, 0.001],
+        "name": "label band",
+        "group": "label",
+        "pos": [0, 0.315, -0.1544],
+        "color": "#4677b3"
+      },
+      {
+        "type": "box",
+        "size": [0.04, 0.04, 0.001],
+        "name": "hazard diamond",
+        "group": "label",
+        "pos": [0, 0.255, -0.1544],
+        "color": "#d8461c",
+        "roll": 45
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.05, 0.008],
+        "name": "rod 1",
+        "group": "canisters",
+        "pos": [-0.0846, 0.565, -0.0308],
+        "color": "#c9cac6"
+      },
+      {
+        "type": "box",
+        "size": [0.024, 0.024, 0.006],
+        "name": "tag 1",
+        "group": "canisters",
+        "pos": [-0.0947, 0.6, -0.0345],
+        "color": "#c8312b"
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.05, 0.008],
+        "name": "rod 2",
+        "group": "canisters",
+        "pos": [-0.0156, 0.565, -0.0886],
+        "color": "#c9cac6"
+      },
+      {
+        "type": "box",
+        "size": [0.024, 0.024, 0.006],
+        "name": "tag 2",
+        "group": "canisters",
+        "pos": [-0.0175, 0.6, -0.0993],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.05, 0.008],
+        "name": "rod 3",
+        "group": "canisters",
+        "pos": [0.0689, 0.565, -0.0579],
+        "color": "#c9cac6"
+      },
+      {
+        "type": "box",
+        "size": [0.024, 0.024, 0.006],
+        "name": "tag 3",
+        "group": "canisters",
+        "pos": [0.0772, 0.6, -0.0648],
+        "color": "#5c9a4a"
+      }
+    ]
+  },
+  "shortName": "Cryo dewar",
+  "category": "Medical item"
+}

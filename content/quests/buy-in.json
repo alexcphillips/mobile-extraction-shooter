@@ -4,7 +4,7 @@
   "name": "Buy-in",
   "vendor": "fence",
   "requires": ["shiny-stock"],
-  "minLevel": 3,
+  "minLevel": 4,
   "description": "Phones were a start. The people I work with want to see money before they see you.",
   "objectives": [
     {
@@ -17,6 +17,6 @@
     "money": 0,
     "items": [],
     "rep": 0.1,
-    "xp": 1500
+    "xp": 2000
   }
 }

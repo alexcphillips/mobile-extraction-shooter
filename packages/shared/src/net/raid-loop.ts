@@ -7,7 +7,7 @@ import { NavGrid } from '../nav/nav-grid';
 import { readNavBake } from '../nav/bake';
 import { createRng, pick, type Rng } from '../rng';
 import { createGear, type Gear } from '../sim/gear';
-import { nameOwnRounds, retireKnife } from '../profile';
+import { nameOwnRounds, nameVeinFinder, retireKnife } from '../profile';
 import { killCharacter } from '../sim/health';
 import { placeLootContainers } from '../sim/looting';
 import {
@@ -42,11 +42,13 @@ import {
   type SimState,
 } from '../sim/state';
 import { moveOnce, step } from '../sim/step';
+import type { ShotEvent } from '../sim/weapons';
 import { spawnRequested, startEnemies } from '../sim/waves';
 import { TICK_RATE } from '../tick';
 import { Cushion } from './cushion';
 import {
   NET_MARKS_KEPT,
+  SHOT_MARKS_KEPT,
   type EndRaidRequest,
   type NetMark,
   type RaidDeath,
@@ -58,7 +60,7 @@ import { newTally, raidResult, type Tally } from './raid-result';
 import { RaidSync } from './raid-sync';
 import type { Patch } from './sync';
 import type { RaidUi } from './raid-ui';
-import { hypot } from '../math';
+import { hypot, hypot3 } from '../math';
 
 /*
  * One raid as the raid server runs it (docs/coop.md C14), with no Cloudflare in it: the
@@ -262,6 +264,9 @@ const SEED_RESTART = TICK_RATE;
 const RESTARTED = TICK_RATE;
 /** How many of a player's recent delays (ticks from what they saw to using the input) are kept. */
 const LAG_WINDOW = 2 * TICK_RATE;
+/** The most ticks back a ShotMark says a phone asked for: anything staler reads the same. */
+const SHOT_ASKED_MOST = 999;
+
 /** A shot is judged no further back than the player's usual delay and this. */
 const LAG_SLACK = 4;
 
@@ -297,7 +302,7 @@ export interface RaidCheckpoint {
  * kept (checkpoint-fixtures.ts, written by scripts/checkpoint-fixture.mjs) and the test
  * resumes every one of them: a version without its fixture fails it.
  */
-export const CHECKPOINT_VERSION = 4;
+export const CHECKPOINT_VERSION = 5;
 
 /** Each version's step to the next, changing the checkpoint in place. */
 const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
@@ -313,6 +318,8 @@ const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
         seats.flatMap((s) => (s.id === null ? [] : [[s.id, s.joiner.group]])),
       );
   },
+  // Saved while the vein finder's id was `ledx`: one in the raid has no item under that id.
+  4: (c) => void nameVeinFinder(c),
 };
 
 /**
@@ -399,6 +406,13 @@ interface Seat {
   lags: Uint8Array;
   lagAt: number;
   lagCount: Uint16Array;
+  /**
+   * This tick's shot, for its ShotMark: the ticks back it's judged at, the ticks back their
+   * phone said it saw, and whether a new input came. Not checkpointed.
+   */
+  shotBack: number;
+  shotAsked: number;
+  shotFresh: boolean;
 }
 
 type Spawn = Extract<CompiledMarker, { type: 'playerSpawn' }>;
@@ -572,6 +586,9 @@ export class RaidLoop {
       lags: new Uint8Array(LAG_WINDOW),
       lagAt: 0,
       lagCount: new Uint16Array(REWIND_TICKS + 1),
+      shotBack: 0,
+      shotAsked: 0,
+      shotFresh: true,
     };
   }
 
@@ -901,7 +918,14 @@ export class RaidLoop {
       if (merged) {
         // Turned no faster than a flick allows, from where they face now.
         merged.yaw = limitTurn(c.yaw, merged.yaw);
-        if (merged.seen !== undefined) merged.seen = this.judgedAt(s, merged.seen, now.length > 0);
+        s.shotFresh = now.length > 0;
+        s.shotAsked = s.shotBack = 0;
+        if (merged.seen !== undefined) {
+          const judged = this.judgedAt(s, merged.seen, s.shotFresh);
+          s.shotAsked = Math.min(SHOT_ASKED_MOST, Math.max(0, sim.tick - merged.seen));
+          s.shotBack = sim.tick - judged;
+          merged.seen = judged;
+        }
         s.last = merged;
         inputs[c.id] = merged;
       }
@@ -990,6 +1014,9 @@ export class RaidLoop {
       } else if (e.type === 'search') {
         const s = this.byId.get(e.by);
         if (s) s.tally.searched++;
+      } else if (e.type === 'shot') {
+        const s = this.byId.get(e.by);
+        if (s) this.countShot(s, e);
       } else if (e.type === 'leave') {
         const s = this.byId.get(e.by);
         if (!s) continue;
@@ -998,6 +1025,35 @@ export class RaidLoop {
         this.finish(s, e.how, why);
       }
     }
+  }
+
+  /**
+   * A player's shot, as it was judged, for their result (RaidShots). A shell's pellets come
+   * one event each, the first making the mark: it's a hit if any of them struck someone.
+   */
+  private countShot(s: Seat, e: ShotEvent): void {
+    const { sim } = this;
+    const { shots } = s.tally;
+    const dist = Math.round(hypot3(e.toX - e.fromX, e.toY - e.fromY, e.toZ - e.fromZ) * 10) / 10;
+    let m = shots.last[shots.last.length - 1];
+    if (e.pellet === 0) {
+      shots.fired++;
+      if (s.shotAsked > s.shotBack) shots.capped++;
+      if (!s.shotFresh) shots.stale++;
+      m = { at: sim.tick, hit: 'none', dist, back: s.shotBack, asked: s.shotAsked };
+      if (!s.shotFresh) m.stale = true;
+      shots.last.push(m);
+      if (shots.last.length > SHOT_MARKS_KEPT) shots.last.shift();
+    }
+    if (!m || m.at !== sim.tick || m.hit === 'character') return;
+    if (e.hit === 'character') {
+      shots.hit++;
+      m.hit = 'character';
+      m.dist = dist;
+      m.target = this.byId.has(e.target)
+        ? 'player'
+        : (sim.entities.find((x) => x.id === e.target)?.look?.type ?? 'unknown');
+    } else if (e.hit === 'world') m.hit = 'world';
   }
 
   private nameOf(id: EntityId): string {
@@ -1043,6 +1099,7 @@ export class RaidLoop {
     const { net: device, ...perf } = s.perf ?? {};
     if (s.perf) end.perf = perf as RaidPerf;
     if (death) end.death = death;
+    if (s.tally.shots.fired) end.shots = s.tally.shots;
     // The API honors it only on the dev server (raids.ts).
     if (s.joiner.cheats?.keepGear) end.keepGear = true;
     // Dying mid-stall is the case the marks are for: kept as far as it got.

@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "footlocker",
+  "name": "Footlocker",
+  "about": "A soldier's footlocker: kit, things from home, medicine and a rig now and then.",
+  "mix": {
+    "tables": {
+      "personal-kit": 0.6,
+      "household": 0.25,
+      "meds": 0.15,
+      "rigs": 0.12
+    },
+    "each": true
+  }
+}

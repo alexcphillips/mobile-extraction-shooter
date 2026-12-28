@@ -33,14 +33,14 @@ export const PLACES = [
 /** Vehicles, drops and small searches along the woods and roads, spread over the ground between places. */
 export const BETWEEN = 95;
 
-/** The locked rooms; `key` the key item, `fresh` one the loot pass would make. */
+/** The locked rooms; `key` the key item, `fresh` one the loot pass made. */
 export const KEYS = [
   { room: 'Customs: director\'s strongroom', key: 'harbor-strongroom-key', rarity: 'epic', at: [268, 394] },
   { room: 'Customs: antiquities room', key: 'harbor-antiquities-key', rarity: 'rare', at: [320, 394] },
   { room: 'Rail depot: parts store', key: 'harbor-spares-key', rarity: 'uncommon', at: [561, 121] },
-  { room: 'Ship: strongroom', key: 'new', rarity: 'epic', at: [582, 392], fresh: true },
-  { room: 'Coast guard: armory', key: 'new', rarity: 'epic', at: [93, 52], fresh: true },
-  { room: 'Substation: key room', key: 'new', rarity: 'rare', at: [308, 66], fresh: true },
+  { room: 'Ship: strongroom', key: 'harbor-ship-strongroom-key', rarity: 'epic', at: [582, 392], fresh: true },
+  { room: 'Coast guard: armory', key: 'harbor-armory-key', rarity: 'epic', at: [93, 52], fresh: true },
+  { room: 'Substation: key room', key: 'harbor-substation-key', rarity: 'rare', at: [308, 66], fresh: true },
   // a key each, the user's call
   { room: 'Dorms: flat 1-210', key: 'harbor-dorms-1-210-key', rarity: 'rare', at: [78, 386], fresh: true },
   { room: 'Dorms: flat 2-203', key: 'harbor-dorms-2-203-key', rarity: 'rare', at: [89, 424], fresh: true },
@@ -98,7 +98,7 @@ if (import.meta.filename === process.argv[1]) {
   for (const p of PLACES) s += row((y += 22), [[0, p.name], [270, p.now ?? '-', 'end'], [340, p.target, 'end'], [415, p.locked || '-', 'end'], [440, p.what]], p.major ? 'font-weight="700"' : '');
   s += row((y += 22), [[0, 'Between places'], [340, BETWEEN, 'end'], [440, 'Vehicles and small searches on the way']]);
   s += row((y += 26), [[0, 'Whole map'], [270, 1384, 'end'], [340, total(), 'end'], [440, 'Calder: 2,016 (five spawns; Harbor has seven)']], 'font-weight="700"');
-  s += tx(rx, (y += 44), 'Locked rooms (purple squares; white inside: a new key)', 18, 'font-weight="700"');
+  s += tx(rx, (y += 44), 'Locked rooms (purple squares; white inside: a key made with the loot pass)', 18, 'font-weight="700"');
   for (const q of KEYS) s += row((y += 22), [[0, q.room], [270, q.rarity], [350, q.key]]);
   s += tx(rx, (y += 28), 'Every key turns up on any map, from reception desks and lab coats. None gets a spot of its own.', 14, 'fill="#444"');
   s += tx(rx, (y += 44), 'Spots that suit a quest, by example (red circles)', 18, 'font-weight="700"');

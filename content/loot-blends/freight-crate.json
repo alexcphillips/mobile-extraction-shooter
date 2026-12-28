@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "id": "freight-crate",
+  "name": "Freight crate",
+  "about": "A crate of general freight: building stock mostly, with whatever else was shipped.",
+  "mix": {
+    "tables": {
+      "building-materials": 0.5,
+      "fabrication-stock": 0.1,
+      "building-services": 0.12,
+      "household": 0.2,
+      "machine-parts": 0.04,
+      "documents": 0.04,
+      "legendary-industrial": 0.01
+    }
+  }
+}

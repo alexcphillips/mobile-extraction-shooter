@@ -45,7 +45,7 @@ export const testContent: Record<string, unknown> = {
     name: 'Test notes',
     vendor: 'medic',
     description: 'Tests only.',
-    requires: ['field-dressing'],
+    requires: ['case-notes'],
     objectives: [
       {
         id: 'notes',

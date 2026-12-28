@@ -2,12 +2,12 @@
 // bones only, Operations, the crew block and the hangar. Used by gen-harbor.mjs. y 0 is the
 // buildings' floor, GROUND over the site's ground. It builds:
 // - Operations, two floors: the U stair in its well, the steel stair outside to the watch room, the
-//   watch room's long window, the armory (its door unlocked until the loot pass gives it a key).
+//   watch room's long window, the armory (locked).
 // - The crew block, one floor, its hall right through it to the way out over the bluff.
 // - The hangar, 8 m tall, its mouth the width of two sliding doors: the south one shut, the north
 //   one slid back over it; the workshop and the rescue gear under a low roof down its west side.
 // The furniture is harbor-coastguard-interior.mjs; the wall, the court and what stands in it are
-// harbor-coastguard-grounds.mjs; the outsides harbor-coastguard-exterior.mjs. Not yet: loot.
+// harbor-coastguard-grounds.mjs; the outsides harbor-coastguard-exterior.mjs. Its loot is harbor-loot.mjs.
 import { CREW, FLOOR, FLOORS, HANGAR, MOUTH, OPS } from './harbor-coastguard-plan.mjs';
 import { box, drawn, r2, r3 } from './mapkit/nodes.mjs';
 import { railing, WELL_LIP } from './mapkit/railing.mjs';
@@ -40,7 +40,7 @@ function ways(id, floor, y, high = () => 2.7) {
     if (d.style === 'open') { const h = high(d); if (h) openings.push({ ...o, h }); continue; }
     const solid = d.style !== 'door', h = solid ? 2.3 : 2.1;
     openings.push({ ...o, h });
-    doors.push({ type: 'door', pos: d.axis === 'x' ? [at, y, c] : [c, y, at], ...(d.axis === 'z' && { yaw: 90 }), size: [r2(d.w - 0.04), r2(h - 0.02)], ...(d.style === 'locked' && { name: 'Armory', thickness: 0.12 }), color: solid ? LOOK.steel : LOOK.door });
+    doors.push({ type: 'door', pos: d.axis === 'x' ? [at, y, c] : [c, y, at], ...(d.axis === 'z' && { yaw: 90 }), size: [r2(d.w - 0.04), r2(h - 0.02)], ...(d.style === 'locked' && { name: 'Armory', key: 'harbor-armory-key', thickness: 0.12 }), color: solid ? LOOK.steel : LOOK.door });
   }
   for (const r of floor.rooms) for (const [x0, z0, x1, z1] of r.windows ?? []) {
     if (r.name === 'Hangar hall') continue; // high up, below

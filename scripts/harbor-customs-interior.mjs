@@ -28,7 +28,7 @@ const ONE = {
   'statue plinth': 'museum-bust', 'relic crate': 'freight-crate', 'seized goods case': 'museum-vitrine', 'cataloging table': 'cataloging-table', rubble: 'rubble-heap', 'cargo pallet': 'contraband-pallet',
   workbench: 'workbench', 'tool chest': 'tool-chest', 'van panels': 'van-panels', 'haul table': 'folding-table', cabinet: 'metal-cabinet',
   toilet: 'dorm-toilet', basin: 'dorm-sink', 'counting table': 'cash-counting-table', 'cash pallet': 'cash-pallet', 'cash shelf': 'cash-shelf',
-  'bag cage': 'cash-bag-cage', 'fume hood': 'fume-hood', 'map table': 'chart-table', 'equipment rack': 'radio-rack', bookcase: 'bookcase-tall',
+  'bag cage': 'cash-bag-cage', 'fume hood': 'fume-hood', 'map table': 'chart-table', 'equipment rack': 'radio-rack', server: 'loot-server', bookcase: 'bookcase-tall',
   barricade: 'corridor-barricade', console: 'scanner-console', 'light table': 'light-table', 'ops table': 'ops-table',
 };
 const ROW = {

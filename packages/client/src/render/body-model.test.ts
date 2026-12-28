@@ -158,6 +158,28 @@ describe('our body (CH-2)', () => {
     expect(on(chest, db)).toBe(on(chest, items));
   });
 
+  it('leaves out a piece that cannot be built and names it, the rest still drawn', () => {
+    const whole = bodyGeometry(body, skeleton, outfit, NO_WORN, items);
+    // A loft whose ring isn't a ring: what a phone once threw on, leaving an enemy undrawn.
+    const broken = {
+      kind: 'loft',
+      x: 0,
+      y: 0,
+      z: 0,
+      yaw: 0,
+      pitch: 0,
+      roll: 0,
+      color: 0,
+      sides: 6,
+      rings: [5, 6],
+    } as unknown as Parameters<TriangleBuilder['shape']>[0];
+    const g = bodyGeometry(body, skeleton, outfit, NO_WORN, items, [broken]);
+    expect(g.getAttribute('position').count).toBe(whole.getAttribute('position').count);
+    expect(g.userData.failed).toHaveLength(1);
+    expect(g.userData.failed[0]).toContain('"rings":[5,6]');
+    expect(whole.userData.failed).toBeUndefined();
+  });
+
   it('draws the fist round a knife in place of the open right hand', () => {
     const { rest, index } = skeleton;
     const fist = fistInRest([0, 0, 0], outfit.hands, rest, index.handR);

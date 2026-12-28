@@ -57,17 +57,17 @@ describe('mail', () => {
     const client = new TestClient(testEnv());
     await client.register();
     await client.editProfile((p) => {
-      // Every page full of bandages, and a LEDX (1×2) over the first, as saved when it was 1×1.
+      // Every page full of bandages, and a `vein-finder` (1×2) over the first, as saved when it was 1×1.
       for (const page of p.stash) {
         page.items = [];
         for (;;) if (addItem(items, page, createItem(items, 'bandage')) > 0) break;
       }
-      p.stash[0]!.items.push({ x: 0, y: 0, rotated: false, item: createItem(items, 'ledx') });
+      p.stash[0]!.items.push({ x: 0, y: 0, rotated: false, item: createItem(items, 'vein-finder') });
     });
     const me = await client.ok('GET', '/profile');
-    expect(me.profile.stash.some((g) => countOf(g, 'ledx') > 0)).toBe(false);
+    expect(me.profile.stash.some((g) => countOf(g, 'vein-finder') > 0)).toBe(false);
     const sent = me.profile.mail!.at(-1)!;
-    expect(sent.items.map((i) => i.item)).toEqual(['ledx']);
+    expect(sent.items.map((i) => i.item)).toEqual(['vein-finder']);
     // The same message on every read until a write, so the client's copy matches.
     const again = await client.ok('GET', '/profile');
     expect(again.profile.mail).toEqual(me.profile.mail);

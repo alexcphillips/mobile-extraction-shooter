@@ -6,7 +6,7 @@
 // - The ventilation house on the shelf over the stair's head: brick, no windows, so nobody holds
 //   the shelf from inside it.
 // The terrain is open over the bore, the room and the stair (tunnelStairCells, and gen-harbor's own
-// for the first two), and roofed just over the shelf. Not yet: loot, light.
+// for the first two), and roofed just over the shelf. Its loot is harbor-loot.mjs. Not yet: light.
 import { BORE, FLOORS, HOUSE, LOW, PIECES, REFUGE, ROOM, SHELF, STAIR, WALL, WAY_IN, WELL } from './harbor-tunnel-plan.mjs';
 import { piece, settle } from './harbor-dorms-interior.mjs';
 import { cornersOf, dresser } from './mapkit/cladding.mjs';

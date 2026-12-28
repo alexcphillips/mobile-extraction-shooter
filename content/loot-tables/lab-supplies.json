@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "id": "lab-supplies",
+  "name": "Lab supplies",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "glass-sample-vial",
+      "weight": 2.3
+    },
+    {
+      "item": "glass-petri-dish-set",
+      "weight": 1.09
+    },
+    {
+      "item": "micropipette-set",
+      "weight": 0.587
+    }
+  ]
+}

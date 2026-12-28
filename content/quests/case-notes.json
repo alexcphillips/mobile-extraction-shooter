@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "case-notes",
+  "name": "Case notes",
+  "vendor": "medic",
+  "minLevel": 2,
+  "description": "Somebody in Calder was writing it all down: who fell ill, and when. Bring me a laboratory notebook. I'll take anybody's.",
+  "objectives": [
+    {
+      "id": "notebook",
+      "type": "handOver",
+      "item": "laboratory-notebook",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "money": 6000,
+    "items": [
+      {
+        "item": "bandage"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 1200
+  }
+}

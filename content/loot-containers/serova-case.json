@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "serova-case",
+  "name": "Serova transit case",
+  "grid": [
+    4,
+    3
+  ],
+  "loot": {
+    "blend": "serova-shipment"
+  },
+  "maxEmpty": 0.1
+}

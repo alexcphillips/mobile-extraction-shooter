@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "serova-shipment",
+  "name": "Serova shipment",
+  "about": "A sealed Serova transit case: instruments and lab equipment in foam, never medicine to use.",
+  "mix": {
+    "tables": {
+      "medical-devices": 1,
+      "lab-tech": 0.6,
+      "legendary-medical": 0.3,
+      "mythic-medical": 0.01
+    },
+    "each": true,
+    "rolls": [2, 2]
+  }
+}

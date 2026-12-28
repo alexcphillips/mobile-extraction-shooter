@@ -1,0 +1,234 @@
+{
+  "formatVersion": 14,
+  "id": "micropipette-set",
+  "name": "Micropipette set",
+  "type": "loot",
+  "size": [1, 2],
+  "view": "top",
+  "value": 11600,
+  "weight": 0.5,
+  "rarity": "rare",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.12, 0.012, 0.3],
+        "name": "tray",
+        "group": "tray",
+        "pos": [0, 0.006, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.108, 0.004, 0.288],
+        "name": "foam",
+        "group": "tray",
+        "pos": [0, 0.013, 0],
+        "color": "#3f444a"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.008,
+        "height": 0.02,
+        "name": "plunger",
+        "group": "pipette 1",
+        "pos": [-0.034, 0.026, -0.128],
+        "color": "#f0c93a",
+        "sides": 5,
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "size": [0.022, 0.018, 0.115],
+        "name": "handle",
+        "group": "pipette 1",
+        "pos": [-0.034, 0.024, -0.06],
+        "color": "#e4e5e1"
+      },
+      {
+        "type": "box",
+        "size": [0.024, 0.02, 0.012],
+        "name": "color band",
+        "group": "pipette 1",
+        "pos": [-0.034, 0.024, -0.108],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.001, 0.03],
+        "name": "volume window",
+        "group": "pipette 1",
+        "pos": [-0.034, 0.0335, -0.07],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.008, 0.018],
+        "name": "finger hook",
+        "group": "pipette 1",
+        "pos": [-0.022000000000000002, 0.022, -0.1],
+        "color": "#c9cac6"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0075,
+        "height": 0.12,
+        "name": "shaft",
+        "group": "pipette 1",
+        "pos": [-0.034, 0.022, 0.057],
+        "color": "#c9cac6",
+        "sides": 5,
+        "pitch": 90,
+        "radiusTop": 0.004
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.025,
+        "name": "tip",
+        "group": "pipette 1",
+        "pos": [-0.034, 0.022, 0.129],
+        "color": "#f6f3d8",
+        "sides": 4,
+        "pitch": 90,
+        "radiusTop": 0.0012
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.008,
+        "height": 0.02,
+        "name": "plunger",
+        "group": "pipette 2",
+        "pos": [0, 0.026, -0.128],
+        "color": "#4677b3",
+        "sides": 5,
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "size": [0.022, 0.018, 0.115],
+        "name": "handle",
+        "group": "pipette 2",
+        "pos": [0, 0.024, -0.06],
+        "color": "#e4e5e1"
+      },
+      {
+        "type": "box",
+        "size": [0.024, 0.02, 0.012],
+        "name": "color band",
+        "group": "pipette 2",
+        "pos": [0, 0.024, -0.108],
+        "color": "#4677b3"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.001, 0.03],
+        "name": "volume window",
+        "group": "pipette 2",
+        "pos": [0, 0.0335, -0.07],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.008, 0.018],
+        "name": "finger hook",
+        "group": "pipette 2",
+        "pos": [0.012, 0.022, -0.1],
+        "color": "#c9cac6"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0075,
+        "height": 0.12,
+        "name": "shaft",
+        "group": "pipette 2",
+        "pos": [0, 0.022, 0.057],
+        "color": "#c9cac6",
+        "sides": 5,
+        "pitch": 90,
+        "radiusTop": 0.004
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.025,
+        "name": "tip",
+        "group": "pipette 2",
+        "pos": [0, 0.022, 0.129],
+        "color": "#f6f3d8",
+        "sides": 4,
+        "pitch": 90,
+        "radiusTop": 0.0012
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.008,
+        "height": 0.02,
+        "name": "plunger",
+        "group": "pipette 3",
+        "pos": [0.034, 0.026, -0.128],
+        "color": "#c8312b",
+        "sides": 5,
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "size": [0.022, 0.018, 0.115],
+        "name": "handle",
+        "group": "pipette 3",
+        "pos": [0.034, 0.024, -0.06],
+        "color": "#e4e5e1"
+      },
+      {
+        "type": "box",
+        "size": [0.024, 0.02, 0.012],
+        "name": "color band",
+        "group": "pipette 3",
+        "pos": [0.034, 0.024, -0.108],
+        "color": "#c8312b"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.001, 0.03],
+        "name": "volume window",
+        "group": "pipette 3",
+        "pos": [0.034, 0.0335, -0.07],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.008, 0.018],
+        "name": "finger hook",
+        "group": "pipette 3",
+        "pos": [0.046, 0.022, -0.1],
+        "color": "#c9cac6"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0075,
+        "height": 0.12,
+        "name": "shaft",
+        "group": "pipette 3",
+        "pos": [0.034, 0.022, 0.057],
+        "color": "#c9cac6",
+        "sides": 5,
+        "pitch": 90,
+        "radiusTop": 0.004
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.025,
+        "name": "tip",
+        "group": "pipette 3",
+        "pos": [0.034, 0.022, 0.129],
+        "color": "#f6f3d8",
+        "sides": 4,
+        "pitch": 90,
+        "radiusTop": 0.0012
+      }
+    ]
+  },
+  "shortName": "Pipettes",
+  "category": "Medical item"
+}

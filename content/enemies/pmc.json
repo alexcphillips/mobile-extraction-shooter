@@ -90,9 +90,15 @@
   "loot": {
     "rolls": [1, 3],
     "tables": {
+      "ammo": 1.9,
+      "ammo-fine": 0.1,
+      "weapons": 0.2,
+      "attachments": 0.12,
+      "armor": 0.08,
+      "armor-fine": 0.04,
+      "rigs": 0.04,
+      "packs-fine": 0.02,
       "meds": 2,
-      "ammo": 1.5,
-      "military-gear": 1,
       "household": 0.5,
       "gadgets": 0.5
     }

@@ -122,6 +122,13 @@ const sphere = new THREE.Sphere();
 const m1 = new THREE.Matrix4();
 const handGrip = new THREE.Matrix4();
 
+/** Reports a fault to the page's error watcher (errors.ts) without throwing: the frame goes on. */
+function fault(message: string): void {
+  const err = new Error(message);
+  console.error(err);
+  (globalThis as { reportError?: (e: unknown) => void }).reportError?.(err);
+}
+
 /** The gun slots that may be carried while something else is held. */
 const CARRIED_SLOTS = ['primary1', 'primary2', 'sidearm'] as const;
 
@@ -352,18 +359,28 @@ export class OwnBody implements GameBody {
     let geometry = byKey.get(key);
     if (!geometry) {
       const shapes = this.gun?.shapes ?? k?.shapes ?? null;
-      geometry = bodyGeometry(
-        body,
-        skeleton,
-        this.outfit,
-        worn,
-        items,
-        shapes,
-        this.gun?.mag,
-        carriedPieces(g, worn, items, sheath),
-        this.detail,
-        k ? fistInRest(k.grip, this.outfit.hands, skeleton.rest, skeleton.index.handR) : null,
-      );
+      // A look that can't be built whole is still drawn, less what failed, and reported
+      // with the look: the key is already taken as seen, so a throw here would leave the
+      // body undrawn (a new one has no geometry yet) and cut the frame short.
+      try {
+        geometry = bodyGeometry(
+          body,
+          skeleton,
+          this.outfit,
+          worn,
+          items,
+          shapes,
+          this.gun?.mag,
+          carriedPieces(g, worn, items, sheath),
+          this.detail,
+          k ? fistInRest(k.grip, this.outfit.hands, skeleton.rest, skeleton.index.handR) : null,
+        );
+      } catch (err) {
+        fault(`body look "${key}" not built: ${String(err)}`);
+        geometry = bodyGeometry(body, skeleton, this.outfit, worn, items);
+      }
+      for (const f of (geometry.userData.failed as string[] | undefined) ?? [])
+        fault(`body look "${key}": ${f}`);
       byKey.set(key, geometry);
     }
     this.mesh.mesh.geometry = geometry;

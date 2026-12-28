@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "id": "third-floor",
+  "name": "Third floor",
+  "vendor": "attachments-vendor",
+  "requires": ["spare-relays"],
+  "minLevel": 3,
+  "description": "Voltex kept a server room in the office tower, third floor. Find me the door and see that it's still shut. If it is, I know somebody with a key.",
+  "objectives": [
+    {
+      "id": "door",
+      "type": "investigate",
+      "map": "calder",
+      "marker": "calder-quest-server-door",
+      "text": "Find the Voltex server room's door in the office building"
+    }
+  ],
+  "rewards": {
+    "money": 2000,
+    "items": [
+      {
+        "item": "voltex-server-key",
+        "left": 1
+      }
+    ],
+    "rep": 0.1,
+    "xp": 1500
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "telecom-rack",
+  "name": "A telecom rack",
+  "about": "A cable or exchange station's racks: computer parts, coded radio gear, a top board rarely.",
+  "mix": {
+    "tables": {
+      "computer-parts": 1,
+      "military-tech": 0.2,
+      "grid-electrical": 0.3,
+      "legendary-electronics": 0.08,
+      "mythic-electronics": 0.009
+    },
+    "each": true
+  }
+}

@@ -7,7 +7,10 @@
     "tables": {
       "ammo": 1,
       "personal-kit": 0.6,
-      "rigs": 0.4,
+      "rigs": 0.3,
+      "rigs-fine": 0.05,
+      "armor": 0.1,
+      "packs-fine": 0.02,
       "military-tech": 0.25,
       "mythic-military": 0.02
     },

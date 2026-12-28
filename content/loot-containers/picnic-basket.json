@@ -4,9 +4,7 @@
   "name": "Picnic basket",
   "grid": [3, 2],
   "loot": {
-    "tables": {
-      "groceries": 1
-    },
+    "blend": "picnic-basket",
     "empty": 0.15
   },
   "maxEmpty": 0.1

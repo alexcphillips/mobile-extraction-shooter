@@ -524,10 +524,9 @@ export function calderLoot(nodes, lib, prefabs) {
     chance: 0.6,
     under: 1.3,
   });
-  L.spots(['restaurant-kitchen-prep-table-1', 'restaurant-cold-metal-shelving-1'], 'diner', {
-    chance: 0.5,
-    under: 1.3,
-  });
+  L.spots(['restaurant-kitchen-prep-table-1'], 'diner', { chance: 0.5, under: 1.3 });
+  // the cold room is where the restaurant's fine goods are kept
+  L.spots(['restaurant-cold-metal-shelving-1'], blend('cold-store'), { chance: 0.5, under: 1.3 });
 
   // ---- Laundromat, the decon point (CA-9): what evacuees handed over, the crew's kit, the
   // samples; no medical (the user's call). The tagged bags are the draw: open bays a fair
@@ -602,13 +601,13 @@ export function calderLoot(nodes, lib, prefabs) {
       },
     );
   // sampling: the bench, the cooler, the swab shelf
-  L.spots([lm('f38-lab-bench')], 'decon-samples', { chance: 0.6 });
-  L.spot(lm('f39-sample-cooler'), lm('cooler-loot'), 'decon-samples', {
+  L.spots([lm('f38-lab-bench')], blend('decon-samples'), { chance: 0.6 });
+  L.spot(lm('f39-sample-cooler'), lm('cooler-loot'), blend('decon-samples'), {
     at: [-0.2, 0],
     under: 1.2,
     chance: 0.5,
   });
-  L.spots([lm('f40-metal-shelving')], 'decon-samples', { chance: 0.4, under: 1.3 });
+  L.spots([lm('f40-metal-shelving')], blend('decon-samples'), { chance: 0.4, under: 1.3 });
 
   // inside the glass cases, on the felt toward the front pane (pawn-case: break it to take it)
   L.spots(['pawn-sales-pawn-case-2', 'pawn-sales-pawn-case-3'], blend('pawn-case'), {

@@ -1,7 +1,7 @@
 {
   "formatVersion": 14,
-  "id": "ledx",
-  "name": "LEDX",
+  "id": "vein-finder",
+  "name": "Vein finder",
   "type": "loot",
   "size": [1, 2],
   "view": "top",

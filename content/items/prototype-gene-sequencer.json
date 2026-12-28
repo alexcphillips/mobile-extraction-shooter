@@ -1,0 +1,279 @@
+{
+  "formatVersion": 14,
+  "id": "prototype-gene-sequencer",
+  "name": "Prototype gene sequencer",
+  "type": "loot",
+  "size": [3, 2],
+  "value": 215000,
+  "weight": 14,
+  "rarity": "mythic",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.48, 0.012, 0.3],
+        "name": "plinth",
+        "group": "case",
+        "pos": [0, 0.006, 0],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.52, 0.13, 0.34],
+        "name": "lower case",
+        "group": "case",
+        "pos": [0, 0.077, 0],
+        "color": "#e4e5e1"
+      },
+      {
+        "type": "box",
+        "size": [0.5, 0.15, 0.32],
+        "name": "upper case",
+        "group": "case",
+        "pos": [0, 0.217, 0.006],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.524, 0.008, 0.344],
+        "name": "glow strip",
+        "group": "case",
+        "pos": [0, 0.142, 0],
+        "color": "#8a56b3"
+      },
+      {
+        "type": "box",
+        "size": [0.3, 0.12, 0.003],
+        "name": "glass",
+        "group": "front",
+        "pos": [-0.085, 0.217, -0.15450000000000003],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.05, 0.0015],
+        "name": "base call 1",
+        "group": "front",
+        "pos": [-0.19, 0.19, -0.1565],
+        "color": "#5c9a4a"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.085, 0.0015],
+        "name": "base call 2",
+        "group": "front",
+        "pos": [-0.138, 0.20750000000000002, -0.1565],
+        "color": "#c8312b"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.035, 0.0015],
+        "name": "base call 3",
+        "group": "front",
+        "pos": [-0.08600000000000001, 0.1825, -0.1565],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.095, 0.0015],
+        "name": "base call 4",
+        "group": "front",
+        "pos": [-0.034, 0.21250000000000002, -0.1565],
+        "color": "#4677b3"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.06, 0.0015],
+        "name": "base call 5",
+        "group": "front",
+        "pos": [0.017999999999999988, 0.195, -0.1565],
+        "color": "#5c9a4a"
+      },
+      {
+        "type": "box",
+        "size": [0.13, 0.1, 0.01],
+        "name": "screen bezel",
+        "group": "screen",
+        "pos": [0.165, 0.215, -0.162],
+        "color": "#3a3d40",
+        "pitch": 12
+      },
+      {
+        "type": "box",
+        "size": [0.112, 0.082, 0.002],
+        "name": "screen",
+        "group": "screen",
+        "pos": [0.165, 0.2162, -0.1676],
+        "color": "#2a5d9c",
+        "pitch": 12
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.016, 0.001],
+        "name": "screen warning",
+        "group": "screen",
+        "pos": [0.17, 0.196, -0.1734],
+        "color": "#d8461c",
+        "pitch": 12
+      },
+      {
+        "type": "box",
+        "size": [0.2, 0.03, 0.002],
+        "name": "drawer slot",
+        "group": "flow cell",
+        "pos": [-0.1, 0.095, -0.1706],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.17, 0.014, 0.1],
+        "name": "drawer",
+        "group": "flow cell",
+        "pos": [-0.1, 0.092, -0.21500000000000002],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.12, 0.004, 0.05],
+        "name": "flow cell",
+        "group": "flow cell",
+        "pos": [-0.1, 0.1008, -0.225],
+        "color": "#bfe3ee"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.001, 0.008],
+        "name": "lane 1",
+        "group": "flow cell",
+        "pos": [-0.1, 0.1032, -0.23600000000000002],
+        "color": "#8a56b3"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.001, 0.008],
+        "name": "lane 2",
+        "group": "flow cell",
+        "pos": [-0.1, 0.1032, -0.21500000000000002],
+        "color": "#8a56b3"
+      },
+      {
+        "type": "box",
+        "size": [0.2, 0.026, 0.0015],
+        "name": "hazard tape",
+        "group": "prototype",
+        "pos": [0.14, 0.05, -0.1705],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "box",
+        "size": [0.016, 0.03, 0.001],
+        "name": "hazard bar 1",
+        "group": "prototype",
+        "pos": [0.1, 0.05, -0.1716],
+        "color": "#141516",
+        "roll": 35
+      },
+      {
+        "type": "box",
+        "size": [0.016, 0.03, 0.001],
+        "name": "hazard bar 2",
+        "group": "prototype",
+        "pos": [0.18, 0.05, -0.1716],
+        "color": "#141516",
+        "roll": 35
+      },
+      {
+        "type": "box",
+        "size": [0.09, 0.05, 0.0015],
+        "name": "tag",
+        "group": "prototype",
+        "pos": [0.16, 0.1, -0.1706],
+        "color": "#fbfbf8",
+        "roll": -6
+      },
+      {
+        "type": "box",
+        "size": [0.06, 0.01, 0.001],
+        "name": "tag text",
+        "group": "prototype",
+        "pos": [0.16, 0.103, -0.1718],
+        "color": "#c8312b",
+        "roll": -6
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.11, 0.2],
+        "name": "open bay",
+        "group": "prototype",
+        "pos": [-0.2508, 0.217, 0.02],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.09, 0.17],
+        "name": "board",
+        "group": "prototype",
+        "pos": [-0.2522, 0.217, 0.02],
+        "color": "#3f8a4c"
+      },
+      {
+        "type": "box",
+        "size": [0.004, 0.035, 0.045],
+        "name": "chip 1",
+        "group": "prototype",
+        "pos": [-0.2545, 0.228, -0.02],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.2, 0.004, 0.09],
+        "name": "reagent bay",
+        "group": "reagents",
+        "pos": [0.1, 0.293, 0.06],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.017,
+        "height": 0.04,
+        "name": "reagent 1",
+        "group": "reagents",
+        "pos": [0.034, 0.315, 0.06],
+        "color": "#5c9a4a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.017,
+        "height": 0.04,
+        "name": "reagent 2",
+        "group": "reagents",
+        "pos": [0.078, 0.315, 0.06],
+        "color": "#c8312b",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.017,
+        "height": 0.04,
+        "name": "reagent 3",
+        "group": "reagents",
+        "pos": [0.122, 0.315, 0.06],
+        "color": "#f0c93a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.017,
+        "height": 0.04,
+        "name": "reagent 4",
+        "group": "reagents",
+        "pos": [0.166, 0.315, 0.06],
+        "color": "#4677b3",
+        "sides": 5
+      }
+    ]
+  },
+  "shortName": "Sequencer",
+  "category": "Medical item"
+}

@@ -4,14 +4,8 @@
   "name": "Footlocker",
   "grid": [5, 3],
   "loot": {
-    "tables": {
-      "personal-kit": 0.6,
-      "household": 0.25,
-      "meds": 0.15,
-      "rigs": 0.12
-    },
-    "empty": 0.3,
-    "each": true
+    "blend": "footlocker",
+    "empty": 0.3
   },
   "maxEmpty": 0.1
 }

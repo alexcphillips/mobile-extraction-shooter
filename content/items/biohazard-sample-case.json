@@ -1,0 +1,221 @@
+{
+  "formatVersion": 14,
+  "id": "biohazard-sample-case",
+  "name": "Biohazard sample case",
+  "type": "loot",
+  "size": [2, 1],
+  "value": 58000,
+  "weight": 3,
+  "rarity": "legendary",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.34, 0.13, 0.18],
+        "name": "body",
+        "group": "case",
+        "pos": [0, 0.065, 0],
+        "color": "#e0b428"
+      },
+      {
+        "type": "box",
+        "size": [0.344, 0.008, 0.184],
+        "name": "seam",
+        "group": "case",
+        "pos": [0, 0.134, 0],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.34, 0.03, 0.18],
+        "name": "lid",
+        "group": "case",
+        "pos": [0, 0.153, 0],
+        "color": "#ecc23a"
+      },
+      {
+        "type": "box",
+        "size": [0.02, 0.164, 0.188],
+        "name": "bumper left",
+        "group": "case",
+        "pos": [-0.166, 0.08, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.02, 0.164, 0.188],
+        "name": "bumper right",
+        "group": "case",
+        "pos": [0.166, 0.08, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.022, 0.014],
+        "name": "handle post 1",
+        "group": "case",
+        "pos": [-0.05, 0.179, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.022, 0.014],
+        "name": "handle post 2",
+        "group": "case",
+        "pos": [0.05, 0.179, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.13, 0.012, 0.02],
+        "name": "handle grip",
+        "group": "case",
+        "pos": [0, 0.196, 0],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.04, 0.006],
+        "name": "latch 1",
+        "group": "lock",
+        "pos": [-0.115, 0.134, -0.094],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.06, 0.006],
+        "name": "keypad",
+        "group": "lock",
+        "pos": [-0.045, 0.07, -0.093],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.008, 0.002],
+        "name": "lock light",
+        "group": "lock",
+        "pos": [-0.045, 0.09, -0.0968],
+        "color": "#c8312b"
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.014, 0.002],
+        "name": "key 1",
+        "group": "lock",
+        "pos": [-0.065, 0.065, -0.0968],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.014, 0.002],
+        "name": "key 2",
+        "group": "lock",
+        "pos": [-0.045, 0.065, -0.0968],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.014, 0.002],
+        "name": "key 3",
+        "group": "lock",
+        "pos": [-0.025, 0.065, -0.0968],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.096, 0.002],
+        "name": "sign plate",
+        "group": "sign",
+        "pos": [0.085, 0.066, -0.09079999999999999],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.022,
+        "height": 0.002,
+        "name": "ring 1",
+        "group": "sign",
+        "pos": [0.085, 0.086, -0.0926],
+        "color": "#141516",
+        "sides": 6,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 0.002,
+        "name": "ring hole 1",
+        "group": "sign",
+        "pos": [0.085, 0.092, -0.0938],
+        "color": "#f2f2ee",
+        "sides": 5,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.022,
+        "height": 0.002,
+        "name": "ring 2",
+        "group": "sign",
+        "pos": [0.1023, 0.056, -0.0926],
+        "color": "#141516",
+        "sides": 6,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 0.002,
+        "name": "ring hole 2",
+        "group": "sign",
+        "pos": [0.1075, 0.053, -0.0938],
+        "color": "#f2f2ee",
+        "sides": 5,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.022,
+        "height": 0.002,
+        "name": "ring 3",
+        "group": "sign",
+        "pos": [0.0677, 0.056, -0.0926],
+        "color": "#141516",
+        "sides": 6,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 0.002,
+        "name": "ring hole 3",
+        "group": "sign",
+        "pos": [0.0625, 0.053, -0.0938],
+        "color": "#f2f2ee",
+        "sides": 5,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.008,
+        "height": 0.002,
+        "name": "hub",
+        "group": "sign",
+        "pos": [0.085, 0.066, -0.0944],
+        "color": "#f2f2ee",
+        "sides": 5,
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.05, 0.1],
+        "name": "side label",
+        "group": "case",
+        "pos": [-0.1768, 0.07, 0],
+        "color": "#d8461c"
+      }
+    ]
+  },
+  "shortName": "Biohaz case",
+  "category": "Medical item"
+}

@@ -7,11 +7,7 @@
     3
   ],
   "loot": {
-    "tables": {
-      "personal-kit": 0.6,
-      "household": 0.4
-    },
-    "each": true
+    "blend": "travel-bag"
   },
   "maxEmpty": 0.1
 }

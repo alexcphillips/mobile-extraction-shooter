@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "id": "works-safe",
+  "name": "A works' safe",
+  "about": "A works' or depot's safe: what the shop can't replace, with a strongroom's valuables the rest of the picks.",
+  "mix": {
+    "tables": {
+      "legendary-industrial": 0.4,
+      "fabrication-stock": 0.5,
+      "safekeeping": 0.4,
+      "top-shelf": 0.2,
+      "craftwork-fine": 0.12,
+      "craftwork": 0.15,
+      "classified-files": 0.06,
+      "red-valuables": 0.003,
+      "strongroom-files": 0.0022
+    },
+    "each": true
+  }
+}

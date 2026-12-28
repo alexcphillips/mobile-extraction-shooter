@@ -68,7 +68,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | S4 | Panel readings | Read the panels in the cable landing station | H | 3 | change |
 | S5 | Watch log | Take the radio log from the coast guard station and get out with it | H | 3 | new |
 | T1 | Bench test | Build an ADAR with a red dot and a compensator | – | 1 | keep |
-| T2 | Close work | Build an SMG with a suppressor and good handling | – | 2 | new |
+| T2 | Close work | Build an MP5 with a laser and quick handling (no suppressor: none is sold before level III) | – | 2 | new |
 | T3 | Glass work | Two headshots on anyone with a 3x scope or stronger (was three PMCs) | – | 2 | change |
 | T4 | Quiet work | Build a suppressed M416 with its recoil tamed | – | 3 | keep |
 
@@ -104,7 +104,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 
 | | Quest | Asks | Map | Band | From |
 |---|---|---|---|---|---|
-| S1 | Smokes | Hand over one cigarette carton | – | 1 | new |
+| S1 | Smokes | Hand over one pack of cigarettes | – | 1 | new |
 | S2 | Case the bank | Find the deposit room's door. Gives its key | C | 1 | new |
 | S3 | Deposit boxes | Get into the deposit room | C | 2 | change |
 | S4 | The ledger | Find Customs' seizure room, then copy the books in the transit shed's tally office | H | 3 | change |
@@ -123,4 +123,4 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 - **Friends can feed each other player kills.** Kills in your own party won't count, as in the rankings, but two friends queueing apart could still trade them. Only three quests need PMCs, and the ones that take anyone can be done on scavs, so the prize is small.
 - **Quests draw players to the same rooms.** Good for fights, bad if every new player is sent to the hotel at once: it has four quests. If raids show it too crowded, Room by room moves to the office building first.
 - **Harbor's spots can still move** until the user has walked the map, so its eleven quests are written last.
-- **Kept quests stay done** for players who finished them. A changed quest takes a new id, so everyone plays it.
+- **Everyone starts over** *(user's call)*: the new set goes live with every account's quests and vendor standing reset. Money, items, PMC level and the Hangar stay.

@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "id": "close-work",
+  "name": "Close work",
+  "vendor": "attachments-vendor",
+  "requires": ["bench-test"],
+  "minLevel": 4,
+  "description": "Hallways are won by whoever gets the gun up first. Build me an MP5 for that: a laser on it, and quick in the hands.",
+  "objectives": [
+    {
+      "id": "mp5",
+      "type": "build",
+      "item": "mp5",
+      "attachments": ["laser-sight"],
+      "stats": {
+        "handling": {
+          "min": 75
+        }
+      },
+      "text": "Hand over an MP5-N with a laser sight and handling of 75 or more"
+    }
+  ],
+  "rewards": {
+    "money": 38000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 2500
+  }
+}

@@ -2,7 +2,7 @@
 // used by gen-harbor.mjs in map meters, heights too: the mess and the gear store of the gang that
 // ties the ships up, on the quay between the lock and the berth. Tarred weatherboard on a stone
 // base, white trim and a rusty iron roof, unlike the lock's brick across the road. It hides the
-// spawn south of it from the north, so its south wall has no window. Not yet: loot.
+// spawn south of it from the north, so its south wall has no window. Its loot is harbor-loot.mjs.
 import { BUILDINGS, outline } from './harbor-middle-plan.mjs';
 import { planFurniture, planHouse } from './harbor-plan-house.mjs';
 import { buildingKit } from './mapkit/building.mjs';

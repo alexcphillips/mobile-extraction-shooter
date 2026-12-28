@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "bonded-luxuries",
+  "name": "Goods under bond",
+  "about": "Duty-free goods locked up on board: coffee, spice, spirits, cigars, a fine piece now and then.",
+  "mix": {
+    "tables": {
+      "luxuries": 1,
+      "top-shelf": 0.5,
+      "contraband": 0.5,
+      "craftwork-fine": 0.15
+    },
+    "each": true
+  }
+}

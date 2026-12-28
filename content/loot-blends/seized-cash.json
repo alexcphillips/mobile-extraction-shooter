@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "seized-cash",
+  "name": "Seized cash",
+  "about": "Money taken in evidence, bagged and counted: banknotes, bonds and papers, a piece of jewelry now and then.",
+  "mix": {
+    "tables": {
+      "bank-cash": 1,
+      "safekeeping": 0.7,
+      "craftwork-fine": 0.12
+    },
+    "each": true
+  }
+}

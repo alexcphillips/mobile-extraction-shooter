@@ -4,9 +4,7 @@
   "name": "Cash register",
   "grid": [2, 2],
   "loot": {
-    "tables": {
-      "till": 1
-    },
+    "blend": "cash-register",
     "empty": 0.3
   },
   "maxEmpty": 0.1

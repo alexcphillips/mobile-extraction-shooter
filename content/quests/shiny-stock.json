@@ -3,8 +3,8 @@
   "id": "shiny-stock",
   "name": "Shiny stock",
   "vendor": "fence",
-  "description": "Phones sell. Bring me a couple and we can be friends.",
   "minLevel": 1,
+  "description": "Phones sell. Bring me a couple and we can be friends.",
   "objectives": [
     {
       "id": "hand-over",

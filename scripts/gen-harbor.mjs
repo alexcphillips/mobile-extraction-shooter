@@ -28,6 +28,7 @@ import { DEPOT_RECTS, depotBones, depotGate } from './harbor-depot.mjs';
 import { depotGateInterior, depotInterior } from './harbor-depot-interior.mjs';
 import { depotExterior, depotGateExterior } from './harbor-depot-exterior.mjs';
 import { depotGrounds } from './harbor-depot-grounds.mjs';
+import { harborLoot } from './harbor-loot.mjs';
 import { depotGateLoot, depotLoot, depotYardLoot } from './harbor-depot-loot.mjs';
 import { DOCK } from './harbor-depot-plan.mjs';
 import { GROUND as RAIL_GROUND, RAIL_HOLES, RAIL_RECTS, railBones, signalBox } from './harbor-rail.mjs';
@@ -967,6 +968,8 @@ const map = {
   ],
 };
 mixCars(map.nodes);
+// the loot of every place but Customs and the depot, last, over the built nodes by id
+harborLoot(map.nodes, lib, PREFABS(), groundAt);
 
 const raid = {
   formatVersion: 1,

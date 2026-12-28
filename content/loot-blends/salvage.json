@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "salvage",
+  "name": "Salvage off the sea bed",
+  "about": "What divers bring up: ship's gear and machine parts, a keepsake or a sealed carton out of a wreck.",
+  "mix": {
+    "tables": {
+      "marine-kit": 1,
+      "machine-parts": 0.4,
+      "craftwork": 0.35,
+      "contraband": 0.2
+    },
+    "each": true
+  }
+}

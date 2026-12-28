@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "room-service",
+  "name": "Room service",
+  "vendor": "fence",
+  "requires": ["dead-drop"],
+  "minLevel": 8,
+  "description": "What my carriers brought back is a key to the hotel's command room, and it's nearly worn through: one turn. There's a list in there of who was let through the gates and who paid. Read it for me.",
+  "objectives": [
+    {
+      "id": "list",
+      "type": "investigate",
+      "map": "calder",
+      "marker": "calder-quest-command-list",
+      "text": "Read the list in the hotel's command room"
+    }
+  ],
+  "rewards": {
+    "money": 30000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 5000
+  }
+}

@@ -10,6 +10,16 @@
       "Medical item": [0.02, 0.08],
       "Craftwork": [0.02, 0.09],
       "Military": [0, 0.01]
+    },
+    "harbor": {
+      "reason": "Harbor is a working port: industrial goods lead, household comes from the Dorms, the ship's cabins and seized goods, and papers are many because Customs, the ship and the offices run on them. Medical is one sick bay, craftwork is antique and rare here too: Customs' antiquities and the ship's safes, and little anywhere else. Military is only the mythic finds: a trace.",
+      "Industrial": [0.22, 0.38],
+      "Household": [0.18, 0.3],
+      "Electronics": [0.13, 0.24],
+      "Intel": [0.08, 0.2],
+      "Medical item": [0.02, 0.06],
+      "Craftwork": [0.02, 0.08],
+      "Military": [0, 0.01]
     }
   },
   "rarity-targets": {
@@ -18,20 +28,16 @@
       "mythic": [0.12, 0.3],
       "legendary": [8, 14],
       "storage-shuttle-robot": [0.03, 0.08]
+    },
+    "harbor": {
+      "reason": "Harbor is larger than Calder, with seven big places against its four and five of the seven behind an epic or rare key: its targets are its own, set for that ground and those locks (no map is marked down for another, the user's call).",
+      "mythic": [0.3, 0.6],
+      "legendary": [10, 16],
+      "storage-shuttle-robot": [0.03, 0.08]
     }
   },
-  "unrolled-table": {
-    "contraband": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
-    "lab-tech": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
-    "luxuries": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
-    "marine-kit": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
-    "ships-provisions": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in."
-  },
-  "never-rolled": {
-    "bilge-pump": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
-    "flare-pack": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in.",
-    "mooring-line": "Waits for Harbor's loot pass (roadmap HB-2). Out of the keep file when that is in."
-  },
+  "unrolled-table": {},
+  "never-rolled": {},
   "no-table": {},
   "few-items": {},
   "pricier-likelier": {},
@@ -48,7 +54,7 @@
       "rechargeable-battery": "Cheap everyday find worth little: the most rolled of its rarity by design, and within a rarity a cheaper item is never less likely, so it can't be cut below the pricier ones beside it.",
       "thermobrew": "Cheap everyday find worth little: the most rolled of its rarity by design, and within a rarity a cheaper item is never less likely, so it can't be cut below the pricier ones beside it.",
       "ram-stick": "The cheapest of its rarity in most tables that hold it, so the price rule stops it being cut further; it was trimmed as far as the rule allows.",
-      "ledx": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+      "vein-finder": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
       "medical-ventilator": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
       "military-defibrillator": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
       "bone-saw": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
@@ -77,6 +83,37 @@
       "compressed-air-tank": "Two vendors' barters and the Hangar stash take it, so it is common for a rare factory part on purpose.",
       "dark-rum": "Bar stock: it belongs behind the bar and in the wine store, not in homes, so it stays rarer than the household finds of its rarity.",
       "vhf-radio": "Marine gear for the next port map; on Calder only a guard carries one. Out of the keep file when that map is live."
+    },
+    "harbor": {
+      "gold-bar": "A safe's and a case's find (red-valuables), as on Calder: the most common mythic valuables on purpose (the user's call), beside paintings that only two racks roll.",
+      "jade-dragon": "A safe's and a case's find (red-valuables), as on Calder: the most common mythic valuables on purpose (the user's call), beside paintings that only two racks roll.",
+      "malachite-money-frog": "The cheapest of its tier in the fine craftwork table, so its most common roll; Harbor's other epics of the kind are paintings, which only the antiquities racks roll.",
+      "ruby-ring": "The cheapest of its tier in the fine craftwork table, so its most common roll; Harbor's other epics of the kind are paintings, which only the antiquities racks roll.",
+      "the-tempest": "A painting: only the antiquities racks roll it, beside jewelry that every fine case does.",
+      "marine-compass": "A port rolls more of it on purpose: it is what the boats, the chandler and the seized goods hold.",
+      "cigarette-carton": "A port rolls more of it on purpose: it is what the boats, the chandler and the seized goods hold.",
+      "thermobrew": "In the household table every home and bag rolls, and in the ship's bonded goods besides.",
+      "rechargeable-battery": "The cheapest thing in the gadgets table, which every desk on the map rolls a little of.",
+      "ram-stick": "The cheapest epic computer part, in every office machine and the cable station's racks.",
+      "encrypted-usb-drive": "Working secrets are kept at Customs and in the Captain's and the commander's rooms alone; ordinary papers fill the rest of the tier.",
+      "intelligence-report": "Working secrets are kept at Customs and in the Captain's and the commander's rooms alone; ordinary papers fill the rest of the tier.",
+      "surveillance-report": "Working secrets are kept at Customs and in the Captain's and the commander's rooms alone; ordinary papers fill the rest of the tier.",
+      "bag-of-rice": "Rolls only from the few places that would keep it: Harbor's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
+      "bottle-of-vodka": "Rolls only from the few places that would keep it: Harbor's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
+      "jar-of-raw-honey": "Rolls only from the few places that would keep it: Harbor's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
+      "military-mre": "Rolls only from the few places that would keep it: Harbor's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
+      "dehumidifier": "Building services stock: a wagon's or a shed's find, where the other common industrial goods are in every toolbox.",
+      "fuel-jerrycan": "Fuel and oil come from the three oil stores alone (looting/containers.md: not a common find).",
+      "hydraulic-fluid": "Fuel and oil come from the three oil stores alone (looting/containers.md: not a common find).",
+      "storage-shuttle-robot": "Loose only, in freight (the user's call); its rate is held by rarity-targets.",
+      "benchtop-centrifuge": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "blood-pressure-monitor": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "pcr-thermocycler": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "biohazard-sample-case": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "military-defibrillator": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "oximeter": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "bone-saw": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "glass-petri-dish-set": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little."
     }
   },
   "kind-share": {

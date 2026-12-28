@@ -3,9 +3,9 @@
   "id": "know-the-ground",
   "name": "Know the ground",
   "vendor": "armorer",
-  "requires": ["dressed-for-it"],
-  "minLevel": 4,
-  "description": "Learn Calder before it learns you. Walk the hotel, the bank, the supermarket and the office tower, and get out by the garage ramp.",
+  "requires": ["way-out"],
+  "minLevel": 2,
+  "description": "Learn Calder before it learns you. Walk the hotel and the bank, then get out, any way that's open to you.",
   "objectives": [
     {
       "id": "hotel",
@@ -26,29 +26,10 @@
       "text": "Go into the bank"
     },
     {
-      "id": "supermarket",
-      "type": "discover",
-      "map": "calder",
-      "where": {
-        "zone": "supermarket"
-      },
-      "text": "Go into the supermarket"
-    },
-    {
-      "id": "office",
-      "type": "discover",
-      "map": "calder",
-      "where": {
-        "zone": "office"
-      },
-      "text": "Go into the office building"
-    },
-    {
       "id": "out",
       "type": "survive",
       "map": "calder",
-      "exits": ["garage-ramp"],
-      "text": "Get out of Calder by the garage ramp"
+      "text": "Get out of Calder alive"
     }
   ],
   "rewards": {
@@ -59,6 +40,6 @@
       }
     ],
     "rep": 0.1,
-    "xp": 2500
+    "xp": 1200
   }
 }

@@ -196,10 +196,8 @@ describe('PROFILE_FORMAT', () => {
     old.formatVersion = 14;
     old.vendors = { quartermaster: { rep: 0.2, spent: 100 }, medic: { rep: 0.1, spent: 0 } };
     const p = loadContent(PROFILE_FORMAT, old, 'p');
-    expect(p.vendors).toEqual({
-      'guns-ammo-vendor': { rep: 0.2, spent: 100 },
-      medic: { rep: 0.1, spent: 0 },
-    });
+    // Moved to its new name, then started over with everyone's (format 31 → 32).
+    expect(p.vendors).toEqual({});
   });
 
   it('renames the Quarters module the Stash module, keeping its level (format 16 → 17)', () => {
@@ -373,6 +371,17 @@ describe('PROFILE_FORMAT', () => {
     expect(p.mail![0]!.items[0]!.item).toBe('vest-repair-kit');
   });
 
+  it('renames ledx the vein finder, stored and in Mail (format 32 → 33)', () => {
+    const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+    old.formatVersion = 32;
+    const finder = { item: 'ledx', count: 1 };
+    old.stash[0].items = [{ x: 0, y: 0, rotated: false, item: finder }];
+    old.mail = [{ id: 'm', at: 1, title: 't', text: '', items: [{ ...finder }], money: 0 }];
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    expect(p.stash[0]!.items[0]!.item.item).toBe('vein-finder');
+    expect(p.mail![0]!.items[0]!.item).toBe('vein-finder');
+  });
+
   it('sells stored magazines and gives their rounds back through Mail (format 26 → 27)', () => {
     const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
     old.formatVersion = 26;
@@ -488,7 +497,8 @@ describe('PROFILE_FORMAT', () => {
     const p = loadContent(PROFILE_FORMAT, old, 'p');
     expect(p.xp).toBe(0);
     expect(p.gear.bodyArmor).toBeNull();
-    expect(p.vendors).toEqual({ armorer: { rep: 0.2, spent: 5000 } });
+    // Started over with everyone's (format 31 → 32).
+    expect(p.vendors).toEqual({});
     // Renamed to the armor bench, which format 23 then deleted.
     expect(p.hangar).toEqual({});
     // Renamed to the armor repair kit, which format 28 then named the vest repair kit (ID-13).
@@ -995,5 +1005,37 @@ describe('retireKnife (format 30 → 31)', () => {
     const gear = parseGear(old().raw.gear);
     expect(gear).not.toBeNull();
     expect(gear).not.toHaveProperty('knife');
+  });
+
+  it('starts quests and vendor standing over once (format 31), keeping everything else', () => {
+    const now = newProfile(items, kit) as unknown as Record<string, unknown>;
+    const old = JSON.parse(JSON.stringify(now)) as Record<string, unknown>;
+    Object.assign(old, {
+      formatVersion: 31,
+      money: 1234,
+      xp: 5678,
+      hangar: { stash: 2 },
+      quests: {
+        'street-sweep': { status: 'done' },
+        contractors: { status: 'active', progress: {} },
+      },
+      vendors: { fence: { rep: 0.4, spent: 500_000, level: 3 } },
+    });
+    (old.gear as Record<string, unknown>).quest = [{ item: 'notes', count: 1, banked: true }];
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    expect(p).toMatchObject({
+      money: 1234,
+      xp: 5678,
+      hangar: { stash: 2 },
+      quests: {},
+      vendors: {},
+    });
+    expect(p.gear.quest).toBeUndefined();
+    expect(p.stash).toEqual(now.stash);
+    // Saved again as this format, what's done since stays.
+    p.quests['street-sweep'] = { status: 'done' };
+    expect(loadContent(PROFILE_FORMAT, JSON.parse(JSON.stringify(p)), 'p').quests).toEqual(
+      p.quests,
+    );
   });
 });

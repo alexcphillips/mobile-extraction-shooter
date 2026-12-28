@@ -3,7 +3,7 @@
 // The smallest house of the row, set furthest back from the road: blue-gray boards and white trim
 // under a hipped roof, a signal mast over it, the pilot flag by its door. Behind it one of their
 // launches stands ashore on a cradle, square across the back lane, which goes round her bow. She is
-// the same boat as the way out off the south quay (harbor-boat-kit.mjs). Not yet: loot.
+// the same boat as the way out off the south quay (harbor-boat-kit.mjs). Its loot is harbor-loot.mjs.
 import { CRADLE_H } from './harbor-boat-kit.mjs';
 import { hip } from './harbor-lock.mjs';
 import { BUILDINGS, PIECES, outline } from './harbor-middle-plan.mjs';

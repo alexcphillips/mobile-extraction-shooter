@@ -8,6 +8,10 @@
     {
       "item": "portable-x-ray-unit",
       "weight": 1
+    },
+    {
+      "item": "prototype-gene-sequencer",
+      "weight": 1
     }
   ]
 }

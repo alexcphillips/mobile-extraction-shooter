@@ -24,11 +24,6 @@
       "count": [1, 10]
     },
     {
-      "item": "ammo-762x39-bp",
-      "weight": 0.5,
-      "count": [1, 10]
-    },
-    {
       "item": "ammo-762x39",
       "weight": 1,
       "count": [1, 10]
@@ -56,11 +51,6 @@
     {
       "item": "ammo-9mm-ap",
       "weight": 1,
-      "count": [1, 10]
-    },
-    {
-      "item": "ammo-9mm-pbp",
-      "weight": 0.5,
       "count": [1, 10]
     },
     {
@@ -188,6 +178,18 @@
     },
     {
       "item": "ammo-57x28-sb193",
+      "weight": 1
+    },
+    {
+      "item": "ammo-45acp-ap",
+      "weight": 1
+    },
+    {
+      "item": "ammo-357-ap",
+      "weight": 1
+    },
+    {
+      "item": "ammo-57x28",
       "weight": 1
     }
   ]

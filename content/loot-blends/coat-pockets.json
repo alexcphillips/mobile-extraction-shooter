@@ -5,8 +5,7 @@
   "about": "A coat someone took off and left: what was in its pockets.",
   "mix": {
     "tables": {
-      "personal-kit": 1,
-      "craftwork": 0.03
+      "personal-kit": 1
     },
     "rolls": [1, 2],
     "each": true

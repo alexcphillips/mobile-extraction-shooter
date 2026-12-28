@@ -1,0 +1,148 @@
+{
+  "formatVersion": 14,
+  "id": "glucose-meter",
+  "name": "Glucose meter",
+  "type": "loot",
+  "size": [1, 1],
+  "view": "top",
+  "value": 4200,
+  "weight": 0.1,
+  "rarity": "uncommon",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.052, 0.016, 0.09],
+        "name": "body",
+        "group": "meter",
+        "pos": [-0.014, 0.008, 0.006],
+        "color": "#e4e5e1",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.054, 0.008, 0.07],
+        "name": "side band",
+        "group": "meter",
+        "pos": [-0.013000000000000001, 0.008, 0.009899999999999999],
+        "color": "#4677b3",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.04, 0.001, 0.036],
+        "name": "screen",
+        "group": "meter",
+        "pos": [-0.0179, 0.0165, -0.0095],
+        "color": "#141516",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.001, 0.016],
+        "name": "reading",
+        "group": "meter",
+        "pos": [-0.0213, 0.0172, -0.0107],
+        "color": "#39ff6a",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.001, 0.004],
+        "name": "units",
+        "group": "meter",
+        "pos": [-0.007200000000000001, 0.0172, 0.00020000000000000052],
+        "color": "#8d8f91",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.002, 0.012],
+        "name": "button 1",
+        "group": "meter",
+        "pos": [-0.0189, 0.017, 0.0319],
+        "color": "#4677b3",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.002, 0.012],
+        "name": "button 2",
+        "group": "meter",
+        "pos": [0.0025000000000000005, 0.017, 0.0266],
+        "color": "#8d8f91",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.002, 0.034],
+        "name": "strip",
+        "group": "meter",
+        "pos": [-0.0285, 0.009, -0.0522],
+        "color": "#fbfbf8",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.001, 0.008],
+        "name": "strip contacts",
+        "group": "meter",
+        "pos": [-0.026099999999999998, 0.0104, -0.0425],
+        "color": "#2b2d2f",
+        "yaw": 14
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.001, 0.006],
+        "name": "blood spot",
+        "group": "meter",
+        "pos": [-0.0317, 0.0104, -0.0648],
+        "color": "#c8312b",
+        "yaw": 14
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0075,
+        "height": 0.075,
+        "name": "pen body",
+        "group": "pen",
+        "pos": [0.04, 0.0075, 0.012],
+        "color": "#4677b3",
+        "sides": 6,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0082,
+        "height": 0.022,
+        "name": "pen cap",
+        "group": "pen",
+        "pos": [0.04, 0.0082, -0.036],
+        "color": "#e4e5e1",
+        "sides": 6,
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.003, 0.012],
+        "name": "pen button",
+        "group": "pen",
+        "pos": [0.04, 0.0158, 0.02],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.005,
+        "height": 0.012,
+        "name": "pen plunger",
+        "group": "pen",
+        "pos": [0.04, 0.0075, 0.055],
+        "color": "#2b2d2f",
+        "sides": 5,
+        "pitch": 90
+      }
+    ]
+  },
+  "shortName": "Glucose mtr",
+  "category": "Medical item"
+}

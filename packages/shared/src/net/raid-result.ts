@@ -1,5 +1,5 @@
 import type { EnemyDef } from '../content/enemies';
-import type { EndRaidRequest, RaidOutcome } from '../protocol';
+import type { EndRaidRequest, RaidOutcome, RaidShots } from '../protocol';
 import type { Gear } from '../sim/gear';
 import { investigatedBy, settleFound } from '../sim/raid';
 import type { Character, SimState } from '../sim/state';
@@ -23,6 +23,8 @@ export interface Tally {
   playerHeads: number;
   /** Containers they searched first. */
   searched: number;
+  /** Their shots as judged (the result's shots). */
+  shots: RaidShots;
 }
 
 export const newTally = (): Tally => ({
@@ -31,6 +33,7 @@ export const newTally = (): Tally => ({
   players: 0,
   playerHeads: 0,
   searched: 0,
+  shots: { fired: 0, hit: 0, capped: 0, stale: 0, last: [] },
 });
 
 /** The result for `c`, as the raid is now. */

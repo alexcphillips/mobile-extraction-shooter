@@ -19735,6 +19735,8 @@
           "type": "door",
           "pos": [5.25, 3.6, 7.4],
           "size": [0.86, 2.08],
+          "key": "harbor-dorms-2-203-key",
+          "thickness": 0.12,
           "name": "Dorms 2-203",
           "color": "#7a6048"
         },
@@ -19831,6 +19833,8 @@
           "pos": [20.6, 7.2, 9.25],
           "yaw": 90,
           "size": [0.86, 2.08],
+          "key": "harbor-dorms-2-307-key",
+          "thickness": 0.12,
           "name": "Dorms 2-307",
           "color": "#7a6048"
         },
@@ -23332,9 +23336,7 @@
           "loot": {
             "container": "toolbox",
             "mix": {
-              "tables": {
-                "hand-tools": 1
-              },
+              "blend": "toolbox",
               "empty": 0.25
             }
           }
@@ -23358,7 +23360,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [24.4, 0.04, 16.39],
           "id": "dorms-2-1-2-103-12-in-3",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -23429,7 +23437,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [4.81, 3.6, 1.2],
           "id": "dorms-2-2-2-201-2-in-3",
-          "yaw": 90
+          "yaw": 90,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -23538,7 +23552,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [7.11, 3.6, 12],
           "id": "dorms-2-2-2-203-5-in-3",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "locked-flat-kit"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -23597,7 +23617,13 @@
           "type": "prefab",
           "prefab": "dorm-wardrobe",
           "pos": [20.91, 3.6, 0.41],
-          "id": "dorms-2-2-2-205-7-in-3"
+          "id": "dorms-2-2-2-205-7-in-3",
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -23696,7 +23722,13 @@
           "type": "prefab",
           "prefab": "dorm-wardrobe",
           "pos": [16.75, 3.6, 17.21],
-          "id": "dorms-2-2-2-208-11-in-4"
+          "id": "dorms-2-2-2-208-11-in-4",
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -23759,7 +23791,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [22.05, 3.6, 20.79],
           "id": "dorms-2-2-2-210-13-in-4",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -23848,7 +23886,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [14, 7.2, 1.2],
           "id": "dorms-2-3-2-302-3-in-3",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -23917,7 +23961,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [4.81, 7.2, 11.2],
           "id": "dorms-2-3-2-303-5-in-3",
-          "yaw": 90
+          "yaw": 90,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -23977,7 +24027,13 @@
           "type": "prefab",
           "prefab": "dorm-wardrobe",
           "pos": [20.5, 7.2, 0.41],
-          "id": "dorms-2-3-2-306-8-in-2"
+          "id": "dorms-2-3-2-306-8-in-2",
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -24032,7 +24088,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [22.7, 7.2, 12],
           "id": "dorms-2-3-2-307-9-in-3",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "locked-flat-armory"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -24073,7 +24135,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [17.79, 7.2, 8.85],
           "id": "dorms-2-3-2-305-10-in-4",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -24177,6 +24245,275 @@
           "pos": [20.96, 7.2, 20.84],
           "id": "dorms-2-3-2-311-14-in-5",
           "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [9.4, 3.6, 11.9],
+          "id": "dorms-loot-2-203-case",
+          "yaw": 180,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "blend": "locked-flat-kit"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "briefcase",
+          "pos": [11.3, 4.35, 9.5],
+          "id": "dorms-loot-2-203-papers",
+          "yaw": -90,
+          "loot": {
+            "container": "briefcase",
+            "mix": {
+              "tables": {
+                "safekeeping": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [13.8, 3.6, 20.6],
+          "id": "dorms-loot-2-208-bag",
+          "yaw": 60,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [24.6, 3.6, 17.4],
+          "id": "dorms-loot-2-210-bag",
+          "yaw": -90,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [13.8, 7.2, 11.8],
+          "id": "dorms-loot-2-305-bag",
+          "yaw": 130,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [25, 7.2, 11.6],
+          "id": "dorms-loot-2-307-case",
+          "yaw": -90,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "blend": "locked-flat-armory"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "briefcase",
+          "pos": [21.1, 7.2, 11.8],
+          "id": "dorms-loot-2-307-papers",
+          "yaw": 160,
+          "loot": {
+            "container": "briefcase",
+            "mix": {
+              "tables": {
+                "safekeeping": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-2-2-203-5-in-6-loot",
+          "pos": [11.4, 4.37, 9.21],
+          "mix": {
+            "blend": "locked-flat-kit"
+          },
+          "chance": 0.8
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-3-2-307-9-in-4-loot",
+          "pos": [25.19, 8.12, 10.48],
+          "lootTable": "kitted-guns",
+          "chance": 0.8
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-307-bed-loot-1",
+          "pos": [24.47, 7.59, 8.72],
+          "mix": {
+            "blend": "locked-flat-armory"
+          },
+          "chance": 0.9
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-307-bed-loot-2",
+          "pos": [24.47, 7.59, 7.82],
+          "mix": {
+            "blend": "locked-flat-armory"
+          },
+          "chance": 0.9
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-1-2-101-9-in-2-loot",
+          "pos": [13.61, 0.81, 11.25],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-1-2-102-10-in-3-loot",
+          "pos": [13.61, 0.81, 14.6],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-2-2-202-3-in-3-loot",
+          "pos": [12.2, 4.37, 0.41],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-2-2-207-10-in-2-loot",
+          "pos": [14.35, 4.37, 16.39],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-2-2-209-12-in-3-loot",
+          "pos": [25.19, 4.37, 14.6],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-3-2-301-2-in-3-loot",
+          "pos": [7.2, 7.97, 0.41],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-3-2-304-6-in-2-loot",
+          "pos": [9.21, 7.97, 11.25],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-3-2-308-11-in-3-loot",
+          "pos": [13.61, 7.97, 14.6],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-3-2-310-13-in-2-loot",
+          "pos": [24.45, 7.97, 12.81],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-3-2-311-14-in-3-loot",
+          "pos": [25.19, 7.97, 19],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-1-receptiontv-4-in-1-loot",
+          "pos": [11.77, 1.1, 9.6],
+          "mix": {
+            "blend": "living-room"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-1-pantry-3-in-1-loot",
+          "pos": [4.04, 1.43, 10.05],
+          "mix": {
+            "blend": "ships-stores"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-1-pantry-3-in-3-loot",
+          "pos": [0.36, 1.43, 10.05],
+          "mix": {
+            "blend": "ships-stores"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-1-pantry-3-in-5-loot",
+          "pos": [2.2, 1.43, 12.04],
+          "mix": {
+            "blend": "ships-stores"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-3-linen-4-in-2-loot",
+          "pos": [4.04, 8.59, 11.55],
+          "lootTable": "household",
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-2-3-linen-4-in-4-loot",
+          "pos": [0.36, 8.59, 11.55],
+          "lootTable": "household",
+          "chance": 0.4
         }
       ]
     },
@@ -28086,6 +28423,8 @@
           "type": "door",
           "pos": [20.25, 3.6, 7.2],
           "size": [0.86, 2.08],
+          "key": "harbor-dorms-1-210-key",
+          "thickness": 0.12,
           "name": "Dorms 1-210",
           "color": "#7a6048"
         },
@@ -29787,7 +30126,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [3.6, 0.04, 1.2],
           "id": "dorms-1-1-1-101-1-in-3",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -29892,7 +30237,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [15.6, 0.04, 3.35],
           "id": "dorms-1-1-1-104-4-in-4",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -30138,7 +30489,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [15.6, 0.04, 10.8],
           "id": "dorms-1-1-1-106-11-in-3",
-          "yaw": 90
+          "yaw": 90,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -30289,7 +30646,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [15.6, 3.6, 3.35],
           "id": "dorms-1-2-1-203-4-in-4",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -30328,7 +30691,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [28.59, 3.6, 1.2],
           "id": "dorms-1-2-1-206-7-in-3",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -30411,7 +30780,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [7.6, 3.6, 10.8],
           "id": "dorms-1-2-1-207-9-in-3",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "home"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -30480,7 +30855,13 @@
           "prefab": "dorm-wardrobe",
           "pos": [22.11, 3.6, 11.6],
           "id": "dorms-1-2-1-210-13-in-3",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "cabinet",
+            "mix": {
+              "blend": "locked-flat"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -30522,6 +30903,141 @@
           "pos": [24.45, 3.6, 9.05],
           "id": "dorms-1-2-1-210-13-in-9",
           "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [12.6, 0.04, 0.7],
+          "id": "dorms-loot-1-104-bag",
+          "yaw": 40,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [12.6, 3.6, 0.7],
+          "id": "dorms-loot-1-203-bag",
+          "yaw": 30,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [25.9, 3.6, 11.4],
+          "id": "dorms-loot-1-210-case",
+          "yaw": 180,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "blend": "locked-flat"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "briefcase",
+          "pos": [27.1, 4.35, 9.3],
+          "id": "dorms-loot-1-210-papers",
+          "yaw": -90,
+          "loot": {
+            "container": "briefcase",
+            "mix": {
+              "tables": {
+                "safekeeping": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-1-1-102-2-in-3-loot",
+          "pos": [6, 0.81, 0.41],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-1-1-103-3-in-2-loot",
+          "pos": [8.41, 0.81, 1.15],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-1-1-105-8-in-3-loot",
+          "pos": [4.8, 0.81, 11.59],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-1-1-107-12-in-3-loot",
+          "pos": [21.8, 0.81, 11.59],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-2-1-201-2-in-3-loot",
+          "pos": [6, 4.37, 0.41],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-2-1-209-12-in-2-loot",
+          "pos": [15.61, 4.37, 10.85],
+          "mix": {
+            "blend": "bedside"
+          },
+          "chance": 0.35
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-1-reception-5-in-1-loot",
+          "pos": [18.57, 1.1, 2.7],
+          "mix": {
+            "blend": "living-room"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-1-common-6-in-4-loot",
+          "pos": [26.25, 0.81, 3.35],
+          "mix": {
+            "blend": "living-room"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "dorms-1-1-laundry-9-in-7-loot",
+          "pos": [9.3, 0.8, 11.51],
+          "mix": {
+            "blend": "living-room"
+          },
+          "chance": 0.4
         }
       ]
     },
@@ -32740,13 +33256,6 @@
         },
         {
           "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [326.75, 0.04, 405.91],
-          "id": "customs-1-case-officer-19-in-4",
-          "yaw": 180
-        },
-        {
-          "type": "prefab",
           "prefab": "metal-desk",
           "pos": [331.6, 0.04, 405.05],
           "id": "customs-1-seizure-clerk-20-in-1",
@@ -32814,13 +33323,6 @@
         },
         {
           "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [297.58, 4.2, 398.05],
-          "id": "customs-2-security-post-8-in-5",
-          "yaw": 270
-        },
-        {
-          "type": "prefab",
           "prefab": "file-shelf",
           "pos": [280.34, 4.2, 396.29],
           "id": "customs-2-archive-12-in-1",
@@ -32846,20 +33348,6 @@
           "pos": [283.6, 4.2, 398.06],
           "id": "customs-2-archive-12-in-4",
           "yaw": 180
-        },
-        {
-          "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [284.58, 4.2, 395.05],
-          "id": "customs-2-archive-12-in-5",
-          "yaw": 270
-        },
-        {
-          "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [284.58, 4.2, 395.65],
-          "id": "customs-2-archive-12-in-6",
-          "yaw": 270
         },
         {
           "type": "prefab",
@@ -33239,20 +33727,6 @@
         },
         {
           "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [287.58, 4.2, 390.95],
-          "id": "customs-2-case-room-18-in-4",
-          "yaw": 270
-        },
-        {
-          "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [287.58, 4.2, 391.55],
-          "id": "customs-2-case-room-18-in-5",
-          "yaw": 270
-        },
-        {
-          "type": "prefab",
           "prefab": "executive-desk",
           "pos": [290.9, 4.2, 409.76],
           "id": "customs-2-director-19-in-1",
@@ -33307,28 +33781,28 @@
         },
         {
           "type": "prefab",
-          "prefab": "metal-desk",
-          "pos": [295.5, 4.2, 405.5],
-          "id": "customs-2-strongroom-20-in-2"
-        },
-        {
-          "type": "prefab",
-          "prefab": "jewelry-case",
-          "pos": [295.5, 4.96, 405.5],
-          "id": "customs-2-strongroom-20-in-3"
+          "prefab": "loot-server",
+          "pos": [294.95, 4.2, 405.44],
+          "id": "customs-2-strongroom-20-in-2",
+          "loot": {
+            "container": "server",
+            "mix": {
+              "blend": "server-highend"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "dorm-shelving",
           "pos": [297.64, 4.2, 406.08],
-          "id": "customs-2-strongroom-20-in-4",
+          "id": "customs-2-strongroom-20-in-3",
           "yaw": 270
         },
         {
           "type": "prefab",
           "prefab": "dorm-shelving",
           "pos": [297.64, 4.2, 407.63],
-          "id": "customs-2-strongroom-20-in-5",
+          "id": "customs-2-strongroom-20-in-4",
           "yaw": 270
         },
         {
@@ -33482,19 +33956,6 @@
         },
         {
           "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [323.38, 4.2, 394.85],
-          "id": "customs-2-file-room-29-in-9",
-          "yaw": 270,
-          "loot": {
-            "container": "filing-drawer",
-            "mix": {
-              "blend": "secrets-cabinet"
-            }
-          }
-        },
-        {
-          "type": "prefab",
           "prefab": "scanner-console",
           "pos": [328.8, 4.2, 394.15],
           "id": "customs-2-scanner-control-30-in-1"
@@ -33537,13 +33998,6 @@
           "pos": [333.6, 4.2, 403],
           "id": "customs-2-scan-review-31-in-5",
           "yaw": 180
-        },
-        {
-          "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [335.18, 4.2, 399.35],
-          "id": "customs-2-scan-review-31-in-6",
-          "yaw": 270
         },
         {
           "type": "prefab",
@@ -33613,6 +34067,19 @@
         },
         {
           "type": "prefab",
+          "prefab": "loot-server",
+          "pos": [319, 4.2, 412.53],
+          "id": "customs-2-intelligence-32-in-11",
+          "yaw": 180,
+          "loot": {
+            "container": "server",
+            "mix": {
+              "blend": "server-highend"
+            }
+          }
+        },
+        {
+          "type": "prefab",
           "prefab": "metal-desk",
           "pos": [325.84, 4.2, 409.32],
           "id": "customs-2-analysts-33-in-1",
@@ -33675,20 +34142,6 @@
           "prefab": "office-chair",
           "pos": [330.3, 4.2, 409.02],
           "id": "customs-2-analysts-33-in-10"
-        },
-        {
-          "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [332.58, 4.2, 407.05],
-          "id": "customs-2-analysts-33-in-11",
-          "yaw": 270
-        },
-        {
-          "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [332.58, 4.2, 407.65],
-          "id": "customs-2-analysts-33-in-12",
-          "yaw": 270
         },
         {
           "type": "prefab",
@@ -40892,7 +41345,7 @@
           "loot": {
             "container": "briefcase",
             "mix": {
-              "blend": "smuggler-bag"
+              "blend": "personal-bag"
             }
           }
         },
@@ -40905,7 +41358,7 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "blend": "smuggler-bag"
+              "blend": "personal-bag"
             }
           }
         },
@@ -40950,6 +41403,19 @@
         },
         {
           "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [266.7, 4.2, 407.95],
+          "id": "customs-loot-cash-bag",
+          "yaw": 90,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "seized-cash"
+            }
+          }
+        },
+        {
+          "type": "prefab",
           "prefab": "laptop-bag",
           "pos": [323.6, 4.2, 403.6],
           "id": "customs-loot-conference-laptop",
@@ -40957,7 +41423,7 @@
           "loot": {
             "container": "laptop-bag",
             "mix": {
-              "blend": "secrets-desk"
+              "blend": "office-pc"
             }
           }
         },
@@ -40966,13 +41432,6 @@
           "prefab": "office-computer",
           "pos": [280, 0.8, 390.05],
           "id": "customs-loot-1-declarations-pc-1",
-          "yaw": 180
-        },
-        {
-          "type": "prefab",
-          "prefab": "office-computer",
-          "pos": [285, 0.8, 390.05],
-          "id": "customs-loot-1-declarations-pc-3",
           "yaw": 180
         },
         {
@@ -40991,21 +41450,8 @@
         {
           "type": "prefab",
           "prefab": "office-computer",
-          "pos": [322.36, 4.96, 410.38],
-          "id": "customs-loot-2-intelligence-pc-4"
-        },
-        {
-          "type": "prefab",
-          "prefab": "office-computer",
           "pos": [325.84, 4.96, 410.08],
           "id": "customs-loot-2-analysts-pc-2"
-        },
-        {
-          "type": "prefab",
-          "prefab": "office-computer",
-          "pos": [327.36, 4.96, 409.32],
-          "id": "customs-loot-2-analysts-pc-3",
-          "yaw": 180
         },
         {
           "type": "lootSpawn",
@@ -41145,7 +41591,7 @@
           "mix": {
             "blend": "secrets-desk"
           },
-          "chance": 0.6
+          "chance": 0.4
         },
         {
           "type": "lootSpawn",
@@ -41156,21 +41602,48 @@
         },
         {
           "type": "lootSpawn",
-          "id": "customs-2-strongroom-20-in-4-loot",
+          "id": "customs-2-seized-cash-13-in-1-loot",
+          "pos": [264.94, 4.98, 407.95],
+          "mix": {
+            "blend": "seized-cash"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "customs-2-seized-cash-13-in-5-loot",
+          "pos": [271.64, 5.27, 410.1],
+          "mix": {
+            "blend": "seized-cash"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "customs-2-seized-cash-13-in-4-loot",
+          "pos": [266.6, 5.22, 411],
+          "mix": {
+            "blend": "seized-cash"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "customs-2-strongroom-20-in-3-loot",
           "pos": [297.64, 5.19, 406.08],
           "mix": {
             "blend": "high-value-goods"
           },
-          "chance": 0.4
+          "chance": 0.3
         },
         {
           "type": "lootSpawn",
-          "id": "customs-2-strongroom-20-in-5-loot",
+          "id": "customs-2-strongroom-20-in-4-loot",
           "pos": [297.64, 5.19, 407.63],
           "mix": {
             "blend": "high-value-goods"
           },
-          "chance": 0.4
+          "chance": 0.3
         },
         {
           "type": "lootSpawn",
@@ -41188,7 +41661,7 @@
           "mix": {
             "blend": "bonded-store"
           },
-          "chance": 0.5
+          "chance": 0.35
         },
         {
           "type": "lootSpawn",
@@ -41197,7 +41670,7 @@
           "mix": {
             "blend": "bonded-store"
           },
-          "chance": 0.5
+          "chance": 0.35
         },
         {
           "type": "lootSpawn",
@@ -41269,7 +41742,7 @@
           "mix": {
             "blend": "seized-goods"
           },
-          "chance": 0.6
+          "chance": 0.4
         },
         {
           "type": "lootSpawn",
@@ -41346,7 +41819,7 @@
           "id": "customs-2-file-room-29-in-2-loot",
           "pos": [317.73, 5.23, 393.54],
           "mix": {
-            "blend": "secrets-cabinet"
+            "blend": "records-cabinet"
           },
           "chance": 0.35
         },
@@ -41355,7 +41828,7 @@
           "id": "customs-2-file-room-29-in-6-loot",
           "pos": [319.8, 5.23, 395.35],
           "mix": {
-            "blend": "secrets-cabinet"
+            "blend": "records-cabinet"
           },
           "chance": 0.35
         },
@@ -41375,7 +41848,7 @@
           "mix": {
             "blend": "secrets-desk"
           },
-          "chance": 0.5
+          "chance": 0.35
         },
         {
           "type": "lootSpawn",
@@ -41384,7 +41857,7 @@
           "mix": {
             "blend": "secrets-desk"
           },
-          "chance": 0.5
+          "chance": 0.35
         },
         {
           "type": "lootSpawn",
@@ -41947,9 +42420,9 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
+          "prefab": "box-van-closed",
           "pos": [294.8, 0.12, 383.6],
-          "id": "customs-yard-5-box-van",
+          "id": "customs-yard-5-box-van-closed",
           "yaw": 90
         },
         {
@@ -46251,35 +46724,9 @@
         },
         {
           "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [169.58, 0.04, 207.25],
-          "id": "depot-1-dispatch-4-in-6",
-          "yaw": 270,
-          "loot": {
-            "container": "filing-drawer",
-            "mix": {
-              "blend": "records-cabinet"
-            }
-          }
-        },
-        {
-          "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [169.58, 0.04, 207.85],
-          "id": "depot-1-dispatch-4-in-7",
-          "yaw": 270,
-          "loot": {
-            "container": "filing-drawer",
-            "mix": {
-              "blend": "records-cabinet"
-            }
-          }
-        },
-        {
-          "type": "prefab",
           "prefab": "dorm-key-board",
           "pos": [162.61, 0.04, 207.5],
-          "id": "depot-1-dispatch-4-in-8",
+          "id": "depot-1-dispatch-4-in-6",
           "yaw": 90
         },
         {
@@ -46836,22 +47283,9 @@
         },
         {
           "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [155.42, 4.2, 207.45],
-          "id": "depot-2-transport-office-4-in-8",
-          "yaw": 90,
-          "loot": {
-            "container": "filing-drawer",
-            "mix": {
-              "blend": "records-cabinet"
-            }
-          }
-        },
-        {
-          "type": "prefab",
           "prefab": "chart-table",
           "pos": [163.5, 4.2, 211.5],
-          "id": "depot-2-transport-office-4-in-9",
+          "id": "depot-2-transport-office-4-in-8",
           "yaw": 180
         },
         {
@@ -52817,7 +53251,7 @@
         },
         {
           "type": "lootSpawn",
-          "id": "depot-2-transport-office-4-in-9-loot",
+          "id": "depot-2-transport-office-4-in-8-loot",
           "pos": [163.5, 5.14, 211.5],
           "mix": {
             "blend": "harbor-office"
@@ -52936,35 +53370,9 @@
         },
         {
           "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [202.58, 0.14, 207.45],
-          "id": "depot-gate-in-6",
-          "yaw": 270,
-          "loot": {
-            "container": "filing-drawer",
-            "mix": {
-              "blend": "records-cabinet"
-            }
-          }
-        },
-        {
-          "type": "prefab",
-          "prefab": "filing-cabinet",
-          "pos": [202.58, 0.14, 208.05],
-          "id": "depot-gate-in-7",
-          "yaw": 270,
-          "loot": {
-            "container": "filing-drawer",
-            "mix": {
-              "blend": "records-cabinet"
-            }
-          }
-        },
-        {
-          "type": "prefab",
           "prefab": "mall-bench",
           "pos": [193.5, 0.14, 208.7],
-          "id": "depot-gate-in-8",
+          "id": "depot-gate-in-6",
           "yaw": 90
         },
         {
@@ -55029,6 +55437,33 @@
               "blend": "ship-cargo"
             }
           }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-loot-container-1-find",
+          "pos": [240.4, 1.38, 222.42],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "oneOf": "depot-yard-find"
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-loot-container-2-find",
+          "pos": [241.4, 1.38, 234.62],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "oneOf": "depot-yard-find"
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-loot-container-3-find",
+          "pos": [231.2, 1.38, 259.02],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "oneOf": "depot-yard-find"
         }
       ]
     },
@@ -56381,28 +56816,46 @@
           "prefab": "workbench",
           "pos": [550.8, 0, 154.49],
           "id": "rail-1-engine-hall-1-in-7",
-          "yaw": 180
+          "yaw": 180,
+          "spotLoot": {
+            "blend": "machine-shop"
+          }
         },
         {
           "type": "prefab",
           "prefab": "tool-chest",
           "pos": [552.72, 0, 154.35],
           "id": "rail-1-engine-hall-1-in-8",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "tool-cabinet",
+            "mix": {
+              "blend": "tool-chest"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "workbench",
           "pos": [555.8, 0, 154.49],
           "id": "rail-1-engine-hall-1-in-9",
-          "yaw": 180
+          "yaw": 180,
+          "spotLoot": {
+            "blend": "machine-shop"
+          }
         },
         {
           "type": "prefab",
           "prefab": "tool-chest",
           "pos": [557.72, 0, 154.35],
           "id": "rail-1-engine-hall-1-in-10",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "tool-cabinet",
+            "mix": {
+              "blend": "tool-chest"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -56416,7 +56869,10 @@
           "prefab": "fab-table",
           "pos": [548.2, 0, 146.5],
           "id": "rail-1-engine-hall-1-in-12",
-          "yaw": 180
+          "yaw": 180,
+          "spotLoot": {
+            "blend": "machine-shop"
+          }
         },
         {
           "type": "prefab",
@@ -56443,13 +56899,19 @@
           "type": "prefab",
           "prefab": "fab-table",
           "pos": [534.2, 0, 139.5],
-          "id": "rail-1-engine-hall-1-in-16"
+          "id": "rail-1-engine-hall-1-in-16",
+          "spotLoot": {
+            "blend": "machine-shop"
+          }
         },
         {
           "type": "prefab",
           "prefab": "workbench",
           "pos": [533.8, 0, 136.51],
-          "id": "rail-1-engine-hall-1-in-17"
+          "id": "rail-1-engine-hall-1-in-17",
+          "spotLoot": {
+            "blend": "machine-shop"
+          }
         },
         {
           "type": "prefab",
@@ -56486,14 +56948,20 @@
           "prefab": "workbench",
           "pos": [534.4, 0, 130.4],
           "id": "rail-1-machine-shop-2-in-6",
-          "yaw": 270
+          "yaw": 270,
+          "spotLoot": {
+            "blend": "machine-shop"
+          }
         },
         {
           "type": "prefab",
           "prefab": "workbench",
           "pos": [534.4, 0, 133.1],
           "id": "rail-1-machine-shop-2-in-7",
-          "yaw": 270
+          "yaw": 270,
+          "spotLoot": {
+            "blend": "machine-shop"
+          }
         },
         {
           "type": "prefab",
@@ -56576,7 +57044,10 @@
           "prefab": "issue-counter",
           "pos": [554.3, 0, 132.05],
           "id": "rail-1-stores-6-in-1",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "mechanic-desk"
+          }
         },
         {
           "type": "prefab",
@@ -56759,14 +57230,26 @@
           "prefab": "freight-crate",
           "pos": [565.3, 0, 119.75],
           "id": "rail-1-parts-store-7-in-11",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "works-spares"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "freight-crate",
           "pos": [565.3, 0, 122.05],
           "id": "rail-1-parts-store-7-in-12",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "works-spares"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -60457,6 +60940,282 @@
           "size": [0.4, 0.5, 0.6],
           "color": "#b8923a",
           "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [556.55, 0, 118.65],
+          "id": "rail-loot-parts-safe",
+          "yaw": 90,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "blend": "works-safe"
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [522.45, 0, 129.2],
+          "id": "rail-loot-shop-cabinet",
+          "yaw": 90,
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "machine-shop"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [522.5, 0, 133.4],
+          "id": "rail-loot-shop-chest",
+          "yaw": 90,
+          "loot": {
+            "container": "tool-cabinet",
+            "mix": {
+              "blend": "mechanic"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [559.3, 0, 139.4],
+          "id": "rail-loot-hall-crate-1",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "works-spares"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [559.3, 0, 141.2],
+          "id": "rail-loot-hall-crate-2",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "works-spares"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [565.6, 0, 128.2],
+          "id": "rail-loot-stores-cabinet",
+          "yaw": -90,
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "machine-shop"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [552.55, 0, 128.4],
+          "id": "rail-loot-oil-cabinet",
+          "yaw": -90,
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "fuel-store"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [552, 0, 135.4],
+          "id": "rail-loot-oil-toolbox",
+          "yaw": 180,
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "blend": "toolbox"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [541.5, 0, 131.8],
+          "id": "rail-loot-mess-bag",
+          "yaw": -90,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "worker-locker"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [537.95, 5.76, 133.8],
+          "id": "rail-loot-foreman-pc",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [551.6, 5, 135.4],
+          "id": "rail-loot-drawing-laptop",
+          "yaw": 180
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-parts-store-7-in-2-loot",
+          "pos": [559.48, 0.97, 120.45],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-parts-store-7-in-5-loot",
+          "pos": [558.23, 0.97, 122.65],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-parts-store-7-in-9-loot",
+          "pos": [558.23, 0.97, 124.85],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-stores-6-in-3-loot",
+          "pos": [556.83, 0.97, 127.4],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-stores-6-in-6-loot",
+          "pos": [560.23, 0.97, 129.85],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-stores-6-in-8-loot",
+          "pos": [562.73, 0.97, 129.85],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-stores-6-in-10-loot",
+          "pos": [560.23, 0.97, 132.05],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-stores-6-in-12-loot",
+          "pos": [562.73, 0.97, 132.05],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-stores-6-in-14-loot",
+          "pos": [560.23, 0.97, 134.25],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-stores-6-in-16-loot",
+          "pos": [562.73, 0.97, 134.25],
+          "mix": {
+            "blend": "works-spares"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-machine-shop-2-in-1-loot",
+          "pos": [529.65, 1.3, 127.73],
+          "mix": {
+            "blend": "machine-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-machine-shop-2-in-3-loot",
+          "pos": [525.1, 1.07, 131.35],
+          "mix": {
+            "blend": "machine-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-machine-shop-2-in-4-loot",
+          "pos": [527.9, 1.07, 131.35],
+          "mix": {
+            "blend": "machine-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-1-engine-hall-1-in-13-loot",
+          "pos": [554.65, 0.14, 146.7],
+          "mix": {
+            "blend": "machine-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-2-foreman-s-office-5-in-3-loot",
+          "pos": [538.6, 5.94, 130.8],
+          "mix": {
+            "blend": "mechanic-desk"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-2-drawing-office-7-in-1-loot",
+          "pos": [550, 5.94, 128.5],
+          "mix": {
+            "blend": "mechanic-desk"
+          },
+          "chance": 0.5
         }
       ]
     },
@@ -62948,6 +63707,31 @@
           "size": [0.02, 0.09, 0.18],
           "color": "#e2dccb",
           "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [516.6, 0, 134.2],
+          "id": "rail-loot-relay-toolbox",
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "blend": "toolbox"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [516.6, 3.6, 137.9],
+          "id": "rail-loot-lever-bag",
+          "yaw": 200,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "worker-locker"
+            }
+          }
         }
       ]
     },
@@ -64968,6 +65752,42 @@
           "prefab": "flood-light",
           "pos": [552.6, 0, 117.9],
           "id": "rail-yard-light-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [536.4, 1.3, 156.6],
+          "id": "rail-loot-wagon-crate-3",
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "wagon-freight"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [538.2, 1.3, 156.6],
+          "id": "rail-loot-wagon-crate-1",
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "wagon-freight"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [545, 1.3, 156.6],
+          "id": "rail-loot-wagon-crate-2",
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "wagon-freight"
+            }
+          }
         }
       ]
     },
@@ -65426,7 +66246,8 @@
                   "size": [1, 2.18],
                   "thickness": 0.12,
                   "name": "Substation key room",
-                  "color": "#6b4a3a"
+                  "color": "#6b4a3a",
+                  "key": "harbor-substation-key"
                 },
                 {
                   "type": "wall",
@@ -65535,129 +66356,170 @@
                   "type": "prefab",
                   "prefab": "notice-board",
                   "pos": [-37.22, -0.01, -13.73],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-notice-board-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "notice-board",
                   "pos": [-44.03, -0.32, -9.09],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-notice-board-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "stock-crate",
                   "pos": [-43.35, 0.2, -4.4],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-stock-crate-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "stock-cartons",
                   "pos": [-43.4, 0.2, -3.2],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-stock-cartons-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "water-cooler",
-                  "pos": [-37.55, 0.2, -2.8]
+                  "pos": [-37.55, 0.2, -2.8],
+                  "id": "sub-water-cooler-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-42.5, 0.21, -15.2]
+                  "pos": [-42.5, 0.21, -15.2],
+                  "id": "sub-folding-table-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-40.65, 0.21, -15.2]
+                  "pos": [-40.65, 0.21, -15.2],
+                  "id": "sub-folding-table-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-42.5, 0.21, -14.4]
+                  "pos": [-42.5, 0.21, -14.4],
+                  "id": "sub-folding-table-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-40.65, 0.21, -14.4]
+                  "pos": [-40.65, 0.21, -14.4],
+                  "id": "sub-folding-table-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-42.5, 0.21, -11.5]
+                  "pos": [-42.5, 0.21, -11.5],
+                  "id": "sub-folding-table-5"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-40.65, 0.21, -11.5]
+                  "pos": [-40.65, 0.21, -11.5],
+                  "id": "sub-folding-table-6"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-42.5, 0.21, -10.7]
+                  "pos": [-42.5, 0.21, -10.7],
+                  "id": "sub-folding-table-7"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-40.65, 0.21, -10.7]
+                  "pos": [-40.65, 0.21, -10.7],
+                  "id": "sub-folding-table-8"
                 },
                 {
                   "type": "prefab",
                   "prefab": "couch",
                   "pos": [-37.7, 0.21, -11.65],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-couch-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "couch",
                   "pos": [-37.7, 0.2, -5.85],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-couch-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "couch",
                   "pos": [-37.7, 0.2, -4.3],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-couch-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "locker-bank",
                   "pos": [-43.8, 0.21, -6.95],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-locker-bank-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-hook",
                   "pos": [-44.05, 1.75, -7],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-wall-hook-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-hook",
                   "pos": [-44.05, 1.75, -7.4],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-wall-hook-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-hook",
                   "pos": [-44.05, 1.75, -8.17],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-wall-hook-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "lab-coat",
                   "pos": [-44.04, 1.75, -8.17],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-lab-coat-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "desk-with-lamp",
-                  "pos": [-40.68, 0.2, -6.16]
+                  "pos": [-40.68, 0.2, -6.16],
+                  "id": "sub-desk-with-lamp-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-chair",
                   "pos": [-40.68, 0.2, -5.35],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-office-chair-1"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "sub-folding-table-2-loot",
+                  "pos": [-40.65, 0.97, -15.2],
+                  "mix": {
+                    "blend": "watch-desk"
+                  },
+                  "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "sub-folding-table-5-loot",
+                  "pos": [-42.5, 0.97, -11.5],
+                  "mix": {
+                    "blend": "watch-desk"
+                  },
+                  "chance": 0.4
                 }
               ]
             },
@@ -65670,28 +66532,33 @@
                 {
                   "type": "prefab",
                   "prefab": "locker-bank",
-                  "pos": [-35.9, 0.2, -17.04]
+                  "pos": [-35.9, 0.2, -17.04],
+                  "id": "sub-locker-bank-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "locker-bank",
-                  "pos": [-34.1, 0.2, -17.04]
+                  "pos": [-34.1, 0.2, -17.04],
+                  "id": "sub-locker-bank-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-hook",
-                  "pos": [-32.4, 1.75, -17.3]
+                  "pos": [-32.4, 1.75, -17.3],
+                  "id": "sub-wall-hook-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "lab-coat",
-                  "pos": [-32.4, 1.75, -17.3]
+                  "pos": [-32.4, 1.75, -17.3],
+                  "id": "sub-lab-coat-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "electrical-panel",
                   "pos": [-41, 1.1, 12.3],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-electrical-panel-1"
                 },
                 {
                   "type": "box",
@@ -65704,18 +66571,21 @@
                   "type": "prefab",
                   "prefab": "metal-shelving",
                   "pos": [-32.92, 0.2, -6.9],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-metal-shelving-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-breach",
                   "pos": [-28.35, 0.2, -14.58],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-wall-breach-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "crate-row",
-                  "pos": [-30, 0.21, -8.5]
+                  "pos": [-30, 0.21, -8.5],
+                  "id": "sub-crate-row-1"
                 }
               ]
             },
@@ -65729,65 +66599,88 @@
                   "type": "prefab",
                   "prefab": "server-row-short",
                   "pos": [-29.95, 0.21, 0],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-server-row-short-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "server-row-short",
                   "pos": [-42.55, 0.21, 1.27],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-server-row-short-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "server-row-short",
                   "pos": [-29.95, 0.21, 4.07],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-server-row-short-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "server-row-short",
                   "pos": [-42.55, 0.21, 5],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-server-row-short-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "transformer-enclosure",
-                  "pos": [-36, 0.21, 7.5]
+                  "pos": [-36, 0.21, 7.5],
+                  "id": "sub-transformer-enclosure-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "ups-cabinet",
                   "pos": [-35.878, 0.2, 2.323],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-ups-cabinet-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-cabinet",
                   "pos": [-28.75, 0.21, -2],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-metal-cabinet-1",
+                  "loot": {
+                    "container": "metal-cabinet",
+                    "mix": {
+                      "blend": "grid-stores"
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-cabinet",
-                  "pos": [-30.65, 3.61, -16.95]
+                  "pos": [-30.65, 3.61, -16.95],
+                  "id": "sub-metal-cabinet-2",
+                  "loot": {
+                    "container": "metal-cabinet",
+                    "mix": {
+                      "blend": "grid-stores"
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "substation-control-panel",
                   "pos": [-28.45, 0.21, 2],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-substation-control-panel-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "switchgear-cabinet",
                   "pos": [-43.62, 0.2, 11.03],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-switchgear-cabinet-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-36.59, 0.21, -3.61],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-folding-table-9"
                 }
               ]
             },
@@ -65800,36 +66693,42 @@
                 {
                   "type": "prefab",
                   "prefab": "electrical-panel",
-                  "pos": [-27.5, 1.1, 4.57]
+                  "pos": [-27.5, 1.1, 4.57],
+                  "id": "sub-electrical-panel-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "electrical-panel",
-                  "pos": [-22, 1.1, 4.57]
+                  "pos": [-22, 1.1, 4.57],
+                  "id": "sub-electrical-panel-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "battery-rack",
                   "pos": [-20.87, 0.2, 6.6],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-battery-rack-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "battery-rack",
                   "pos": [-20.87, 0.2, 9.4],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-battery-rack-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "battery-rack",
                   "pos": [-24, 0.2, 11.88],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-battery-rack-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "high-voltage-sign",
                   "pos": [-20.44, 2.5, 8],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-high-voltage-sign-1"
                 }
               ]
             },
@@ -65843,97 +66742,156 @@
                   "type": "prefab",
                   "prefab": "loot-server",
                   "pos": [-37.947, 3.6, -3.12],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-loot-server-1",
+                  "loot": {
+                    "container": "server",
+                    "mix": {
+                      "blend": "server-highend"
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [-37.06, 3.6, -14.7],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-metal-desk-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
-                  "pos": [-37.06, 3.6, -13.9]
+                  "pos": [-37.06, 3.6, -13.9],
+                  "id": "sub-metal-desk-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [-35.46, 3.6, -14.7],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-metal-desk-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
-                  "pos": [-35.46, 3.6, -13.9]
+                  "pos": [-35.46, 3.6, -13.9],
+                  "id": "sub-metal-desk-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-screen",
-                  "pos": [-36.47, 3.61, -17.23]
+                  "pos": [-36.47, 3.61, -17.23],
+                  "id": "sub-office-screen-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [-43.5, 3.6, -3.4]
+                  "pos": [-43.5, 3.6, -3.4],
+                  "id": "sub-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [-33.251, 3.6, -3.4]
+                  "pos": [-33.251, 3.6, -3.4],
+                  "id": "sub-potted-plant-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-41.25, 3.61, -8],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-folding-table-10"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-40.45, 3.61, -8],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-folding-table-11"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-41.25, 3.61, -9.8],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-folding-table-12"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-40.45, 3.61, -9.8],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-folding-table-13"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
-                  "pos": [-36.1, 3.61, -3.35]
+                  "pos": [-36.1, 3.61, -3.35],
+                  "id": "sub-folding-table-14"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-41.25, 3.61, -11.7],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-folding-table-15"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-40.45, 3.61, -11.7],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-folding-table-16"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-41.25, 3.61, -13.5],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-folding-table-17"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table",
                   "pos": [-40.45, 3.61, -13.5],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-folding-table-18"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "sub-folding-table-13-loot",
+                  "pos": [-40.45, 4.37, -9.8],
+                  "mix": {
+                    "blend": "watch-desk"
+                  },
+                  "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "sub-folding-table-17-loot",
+                  "pos": [-41.25, 4.37, -13.5],
+                  "mix": {
+                    "blend": "watch-desk"
+                  },
+                  "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "sub-metal-desk-2-loot",
+                  "pos": [-37.06, 4.38, -13.9],
+                  "mix": {
+                    "blend": "watch-desk"
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "sub-metal-desk-4-loot",
+                  "pos": [-35.46, 4.38, -13.9],
+                  "mix": {
+                    "blend": "watch-desk"
+                  },
+                  "chance": 0.5
                 }
               ]
             },
@@ -65947,38 +66905,57 @@
                   "type": "prefab",
                   "prefab": "loot-server",
                   "pos": [-40.45, 3.61, 2.14],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-loot-server-2",
+                  "loot": {
+                    "container": "server",
+                    "mix": {
+                      "blend": "office-pc"
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "loot-server",
-                  "pos": [-38.15, 3.6, -2.54]
+                  "pos": [-38.15, 3.6, -2.54],
+                  "id": "sub-loot-server-3",
+                  "loot": {
+                    "container": "server",
+                    "mix": {
+                      "blend": "server-highend"
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-hook",
-                  "pos": [-37.4, 5.15, -2.7]
+                  "pos": [-37.4, 5.15, -2.7],
+                  "id": "sub-wall-hook-5"
                 },
                 {
                   "type": "prefab",
                   "prefab": "lab-coat",
-                  "pos": [-37.4, 5.15, -2.69]
+                  "pos": [-37.4, 5.15, -2.69],
+                  "id": "sub-lab-coat-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-hook",
-                  "pos": [-36.8, 5.15, -2.7]
+                  "pos": [-36.8, 5.15, -2.7],
+                  "id": "sub-wall-hook-6"
                 },
                 {
                   "type": "prefab",
                   "prefab": "lab-coat",
-                  "pos": [-36.8, 5.15, -2.69]
+                  "pos": [-36.8, 5.15, -2.69],
+                  "id": "sub-lab-coat-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "desk-with-lamp",
                   "pos": [-38.15, 3.61, 1.95],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-desk-with-lamp-2"
                 }
               ]
             },
@@ -66076,58 +67053,68 @@
                   "type": "prefab",
                   "prefab": "ac-condenser",
                   "pos": [-44.565, 0.05, -11],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-ac-condenser-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "ac-condenser",
                   "pos": [-44.565, 0.05, 1.5],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-ac-condenser-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "cable-drum",
-                  "pos": [-47.2, 0.05, -4]
+                  "pos": [-47.2, 0.05, -4],
+                  "id": "sub-cable-drum-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "cable-drum",
-                  "pos": [-45.7, 0.05, -15.5]
+                  "pos": [-45.7, 0.05, -15.5],
+                  "id": "sub-cable-drum-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-light",
                   "pos": [-44.25, 3, -13],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-wall-light-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-light",
                   "pos": [-44.25, 3, -1],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-wall-light-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-light",
                   "pos": [-44.25, 3, 9],
-                  "yaw": -90
+                  "yaw": -90,
+                  "id": "sub-wall-light-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-light",
                   "pos": [-36, 3, -17.5],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-wall-light-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-light",
-                  "pos": [-36, 3, 12.5]
+                  "pos": [-36, 3, 12.5],
+                  "id": "sub-wall-light-5"
                 },
                 {
                   "type": "prefab",
                   "prefab": "wall-light",
                   "pos": [-22.9, 2.9, 4.3],
-                  "yaw": 180
+                  "yaw": 180,
+                  "id": "sub-wall-light-6"
                 },
                 {
                   "type": "box",
@@ -66287,7 +67274,8 @@
                   "type": "prefab",
                   "prefab": "high-voltage-sign",
                   "pos": [-28.2, 2.1, -16.9],
-                  "yaw": 90
+                  "yaw": 90,
+                  "id": "sub-high-voltage-sign-2"
                 }
               ]
             }
@@ -68275,85 +69263,141 @@
               "type": "prefab",
               "prefab": "wall-light",
               "pos": [-9, 2.75, 20.28],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-wall-light-7"
             },
             {
               "type": "prefab",
               "prefab": "depot-sign",
               "pos": [-4.6, 2.2, 20.28],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-depot-sign-1"
             },
             {
               "type": "prefab",
               "prefab": "metal-shelving",
               "pos": [-8.8, 0.2, 28.8],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-metal-shelving-2"
             },
             {
               "type": "prefab",
               "prefab": "metal-shelving",
               "pos": [-7.5, 0.2, 28.8],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-metal-shelving-3"
             },
             {
               "type": "prefab",
               "prefab": "metal-shelving",
               "pos": [-6.2, 0.2, 28.8],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-metal-shelving-4"
             },
             {
               "type": "prefab",
               "prefab": "metal-shelving",
               "pos": [-4.9, 0.2, 28.8],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-metal-shelving-5"
             },
             {
               "type": "prefab",
               "prefab": "metal-shelving",
               "pos": [-9.55, 0.2, 26.4],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-metal-shelving-6"
             },
             {
               "type": "prefab",
               "prefab": "metal-shelving",
               "pos": [-9.55, 0.2, 25.1],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-metal-shelving-7"
             },
             {
               "type": "prefab",
               "prefab": "workbench",
               "pos": [-9.25, 0.2, 23.1],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-workbench-1",
+              "spotLoot": {
+                "blend": "electrician"
+              }
             },
             {
               "type": "prefab",
               "prefab": "tool-chest",
               "pos": [-9.55, 0.2, 21.1],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-tool-chest-1"
             },
             {
               "type": "prefab",
               "prefab": "metal-cabinet",
               "pos": [-3, 0.2, 28.6],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-metal-cabinet-3",
+              "loot": {
+                "container": "metal-cabinet",
+                "mix": {
+                  "blend": "grid-stores"
+                }
+              }
             },
             {
               "type": "prefab",
               "prefab": "freight-crate",
               "pos": [-4.8, 0.2, 25.4],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-freight-crate-1",
+              "loot": {
+                "container": "freight-crate",
+                "mix": {
+                  "blend": "grid-stores"
+                }
+              }
             },
             {
               "type": "prefab",
               "prefab": "cable-drum-small",
               "pos": [-3.4, 0.2, 23.3],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-cable-drum-small-1"
             },
             {
               "type": "prefab",
               "prefab": "crate-pallet",
               "pos": [-6.4, 0.2, 23.7],
-              "yaw": 100
+              "yaw": 100,
+              "id": "sub-crate-pallet-1"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "sub-metal-shelving-2-loot",
+              "pos": [-8.8, 1.17, 28.8],
+              "mix": {
+                "blend": "grid-stores"
+              },
+              "chance": 0.6
+            },
+            {
+              "type": "lootSpawn",
+              "id": "sub-metal-shelving-4-loot",
+              "pos": [-6.2, 1.17, 28.8],
+              "mix": {
+                "blend": "grid-stores"
+              },
+              "chance": 0.6
+            },
+            {
+              "type": "lootSpawn",
+              "id": "sub-metal-shelving-6-loot",
+              "pos": [-9.55, 1.17, 26.4],
+              "mix": {
+                "blend": "grid-stores"
+              },
+              "chance": 0.6
             }
           ]
         },
@@ -68367,7 +69411,8 @@
               "type": "prefab",
               "prefab": "openable-truck",
               "pos": [-39.028, 0.5, -24.05],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-openable-truck-1"
             }
           ]
         },
@@ -68381,7 +69426,8 @@
               "type": "prefab",
               "prefab": "skip-bin",
               "pos": [-43.2, 0.05, -27.9],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-skip-bin-1"
             }
           ]
         },
@@ -68477,7 +69523,8 @@
                 {
                   "type": "prefab",
                   "prefab": "power-transformer",
-                  "pos": [24, 1.15, -23]
+                  "pos": [24, 1.15, -23],
+                  "id": "sub-power-transformer-1"
                 }
               ]
             }
@@ -68549,53 +69596,68 @@
             {
               "type": "prefab",
               "prefab": "drum-rack",
-              "pos": [37.8, 0.17, -28.7]
+              "pos": [37.8, 0.17, -28.7],
+              "id": "sub-drum-rack-1"
             },
             {
               "type": "prefab",
               "prefab": "drum-rack",
-              "pos": [39.6, 0.17, -28.7]
+              "pos": [39.6, 0.17, -28.7],
+              "id": "sub-drum-rack-2"
             },
             {
               "type": "prefab",
               "prefab": "drum-rack",
-              "pos": [41.4, 0.17, -28.7]
+              "pos": [41.4, 0.17, -28.7],
+              "id": "sub-drum-rack-3"
             },
             {
               "type": "prefab",
               "prefab": "spill-pallet-drums",
               "pos": [43.4, 0.17, -25.4],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-spill-pallet-drums-1"
             },
             {
               "type": "prefab",
               "prefab": "spill-pallet-drums",
               "pos": [43.4, 0.17, -23.6],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-spill-pallet-drums-2"
             },
             {
               "type": "prefab",
               "prefab": "ibc-tote",
               "pos": [43.5, 0.17, -22],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-ibc-tote-1"
             },
             {
               "type": "prefab",
               "prefab": "gas-cylinder-cage",
               "pos": [36.4, 0.17, -25.6],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-gas-cylinder-cage-1"
             },
             {
               "type": "prefab",
               "prefab": "metal-cabinet",
               "pos": [41.6, 0.17, -21.1],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-metal-cabinet-4",
+              "loot": {
+                "container": "metal-cabinet",
+                "mix": {
+                  "blend": "fuel-store"
+                }
+              }
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [35.6, 1.6, -20.8],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-high-voltage-sign-3"
             }
           ]
         },
@@ -68609,7 +69671,8 @@
               "type": "prefab",
               "prefab": "shipping-container-closed-doors",
               "pos": [-13.49, 0.05, -10.2],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-shipping-container-closed-doors-1"
             }
           ]
         },
@@ -68623,7 +69686,8 @@
               "type": "prefab",
               "prefab": "crane-mat-stack",
               "pos": [-6.995, 0.05, -28.1],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-crane-mat-stack-1"
             }
           ]
         },
@@ -68637,7 +69701,8 @@
               "type": "prefab",
               "prefab": "steel-stock-rack",
               "pos": [3, 0.05, -8.775],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-steel-stock-rack-1"
             }
           ]
         },
@@ -68651,7 +69716,8 @@
               "type": "prefab",
               "prefab": "jersey-barrier",
               "pos": [-24, 0.05, -18.6],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-jersey-barrier-1"
             }
           ]
         },
@@ -68665,7 +69731,8 @@
               "type": "prefab",
               "prefab": "shipping-container-sealed",
               "pos": [-24.3, 0.05, -11.3],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-shipping-container-sealed-1"
             }
           ]
         },
@@ -68679,7 +69746,8 @@
               "type": "prefab",
               "prefab": "crane-mat-stack",
               "pos": [-45.85, 0.05, 10.245],
-              "yaw": 270
+              "yaw": 270,
+              "id": "sub-crane-mat-stack-2"
             }
           ]
         },
@@ -68693,7 +69761,8 @@
               "type": "prefab",
               "prefab": "container-genset",
               "pos": [-46.95, 0.05, -11.1],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-container-genset-1"
             }
           ]
         },
@@ -68705,12 +69774,13 @@
           "nodes": [
             {
               "type": "prefab",
-              "prefab": "box-van",
-              "pos": [-5.5, 0.05, -2.65],
+              "prefab": "box-van-closed",
+              "pos": [-5.5, 0.05, -2.6],
               "yaw": 180,
               "colors": {
                 "paint": "#e9e7e2"
-              }
+              },
+              "id": "sub-box-van-closed-1"
             }
           ]
         },
@@ -68724,7 +69794,8 @@
               "type": "prefab",
               "prefab": "crane-mat-stack",
               "pos": [-6.5, 0.05, 22.505],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-crane-mat-stack-3"
             }
           ]
         },
@@ -68738,7 +69809,8 @@
               "type": "prefab",
               "prefab": "oil-tank-horizontal",
               "pos": [-15.4, 0.05, 24],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-oil-tank-horizontal-1"
             }
           ]
         },
@@ -68752,7 +69824,8 @@
               "type": "prefab",
               "prefab": "cable-drum",
               "pos": [-18.15, 0.05, -2.9],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-cable-drum-3"
             }
           ]
         },
@@ -68766,7 +69839,8 @@
               "type": "prefab",
               "prefab": "cable-drum",
               "pos": [-18.2, 0.05, -5.4],
-              "yaw": 160
+              "yaw": 160,
+              "id": "sub-cable-drum-4"
             }
           ]
         },
@@ -68780,7 +69854,8 @@
               "type": "prefab",
               "prefab": "circuit-breaker",
               "pos": [8.55, 0.05, 8.6],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-circuit-breaker-1"
             }
           ]
         },
@@ -68794,7 +69869,8 @@
               "type": "prefab",
               "prefab": "power-transformer",
               "pos": [3, 0.09, 8.778],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-power-transformer-2"
             },
             {
               "type": "box",
@@ -68836,7 +69912,8 @@
               "type": "prefab",
               "prefab": "circuit-breaker",
               "pos": [8.55, 0.05, -0.4],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-circuit-breaker-2"
             }
           ]
         },
@@ -68850,7 +69927,8 @@
               "type": "prefab",
               "prefab": "power-transformer",
               "pos": [3, 0.09, -0.222],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-power-transformer-3"
             },
             {
               "type": "box",
@@ -68892,7 +69970,8 @@
               "type": "prefab",
               "prefab": "container-genset",
               "pos": [1.7, 0.05, -5.8],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-container-genset-2"
             }
           ]
         },
@@ -68985,31 +70064,36 @@
               "type": "prefab",
               "prefab": "wall-light",
               "pos": [33.58, 2.6, 22.4],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-wall-light-8"
             },
             {
               "type": "prefab",
               "prefab": "wall-light",
               "pos": [42.2, 2.6, 19.38],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-wall-light-9"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [33.58, 1.6, 23.2],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-high-voltage-sign-4"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [41.3, 1.6, 19.38],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-high-voltage-sign-5"
             },
             {
               "type": "prefab",
               "prefab": "ac-condenser",
               "pos": [39.6, 0.05, 19],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-ac-condenser-3"
             },
             {
               "type": "box",
@@ -69023,60 +70107,79 @@
               "type": "prefab",
               "prefab": "server-rack",
               "pos": [34.6, 0.2, 28.75],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-server-rack-1"
             },
             {
               "type": "prefab",
               "prefab": "server-rack",
               "pos": [35.4, 0.2, 28.75],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-server-rack-2"
             },
             {
               "type": "prefab",
               "prefab": "server-rack",
               "pos": [36.2, 0.2, 28.75],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-server-rack-3"
             },
             {
               "type": "prefab",
               "prefab": "console-bank",
               "pos": [34.3, 0.2, 25.4],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-console-bank-1"
             },
             {
               "type": "prefab",
               "prefab": "office-chair",
               "pos": [35.4, 0.2, 25.6],
-              "yaw": -90
-            },
-            {
-              "type": "prefab",
-              "prefab": "filing-cabinet",
-              "pos": [34.5, 0.2, 19.9]
+              "yaw": -90,
+              "id": "sub-office-chair-2"
             },
             {
               "type": "prefab",
               "prefab": "battery-rack",
               "pos": [40.2, 0.2, 24.8],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-battery-rack-4"
             },
             {
               "type": "prefab",
               "prefab": "battery-rack",
               "pos": [42.8, 0.2, 24.8],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-battery-rack-5"
             },
             {
               "type": "prefab",
               "prefab": "ups-cabinet",
               "pos": [41.5, 0.2, 28.75],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-ups-cabinet-2"
             },
             {
               "type": "prefab",
               "prefab": "electrical-cabinet",
               "pos": [38.97, 0.2, 22.2],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-electrical-cabinet-1",
+              "loot": {
+                "container": "electrical-cabinet",
+                "mix": {
+                  "blend": "grid-stores"
+                }
+              }
+            },
+            {
+              "type": "lootSpawn",
+              "id": "sub-console-bank-1-loot",
+              "pos": [34.3, 0.98, 25.4],
+              "mix": {
+                "blend": "grid-stores"
+              },
+              "chance": 0.6
             }
           ]
         },
@@ -69169,48 +70272,62 @@
               "type": "prefab",
               "prefab": "wall-light",
               "pos": [15, 3.8, 14.19],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-wall-light-10"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [11.99, 2.8, 11.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-high-voltage-sign-6"
             },
             {
               "type": "prefab",
               "prefab": "substation-control-panel",
               "pos": [13.6, 1.2, 14.19],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-substation-control-panel-2"
             },
             {
               "type": "prefab",
               "prefab": "substation-control-panel",
               "pos": [15, 1.2, 14.19],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-substation-control-panel-3"
             },
             {
               "type": "prefab",
               "prefab": "substation-control-panel",
               "pos": [16.4, 1.2, 14.19],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-substation-control-panel-4"
             },
             {
               "type": "prefab",
               "prefab": "switching-desk",
-              "pos": [15, 1.2, 10.9]
+              "pos": [15, 1.2, 10.9],
+              "id": "sub-switching-desk-1"
             },
             {
               "type": "prefab",
               "prefab": "electrical-cabinet",
               "pos": [12.45, 1.2, 10.1],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-electrical-cabinet-2",
+              "loot": {
+                "container": "electrical-cabinet",
+                "mix": {
+                  "blend": "grid-stores"
+                }
+              }
             },
             {
               "type": "prefab",
               "prefab": "toolbox",
               "pos": [17.3, 1.2, 5.4],
-              "yaw": 110
+              "yaw": 110,
+              "id": "sub-toolbox-1"
             },
             {
               "type": "box",
@@ -69421,6 +70538,15 @@
               "size": [0.06, 0.95, 0.06],
               "color": "#e0b23a",
               "collide": false
+            },
+            {
+              "type": "lootSpawn",
+              "id": "sub-switching-desk-1-loot",
+              "pos": [15, 2.34, 10.9],
+              "mix": {
+                "blend": "grid-stores"
+              },
+              "chance": 0.6
             }
           ]
         },
@@ -69434,18 +70560,21 @@
               "type": "prefab",
               "prefab": "guard-booth",
               "pos": [-19.5, 0.05, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-guard-booth-1"
             },
             {
               "type": "prefab",
               "prefab": "boom-barrier",
               "pos": [-21.8, 0.05, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-boom-barrier-1"
             },
             {
               "type": "prefab",
               "prefab": "boom-barrier",
-              "pos": [-17.2, 0.05, -30]
+              "pos": [-17.2, 0.05, -30],
+              "id": "sub-boom-barrier-2"
             },
             {
               "type": "box",
@@ -69479,13 +70608,15 @@
               "type": "prefab",
               "prefab": "jersey-barrier",
               "pos": [-29, 0, -33.5],
-              "yaw": 20
+              "yaw": 20,
+              "id": "sub-jersey-barrier-2"
             },
             {
               "type": "prefab",
               "prefab": "jersey-barrier",
               "pos": [-9.5, 0, -33.5],
-              "yaw": -20
+              "yaw": -20,
+              "id": "sub-jersey-barrier-3"
             }
           ]
         },
@@ -69499,412 +70630,484 @@
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-46.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-1"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-43.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-2"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-40.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-3"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-37.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-4"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-34.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-5"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-31.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-6"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-28.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-7"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-10.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-8"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-7.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-9"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-4.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-10"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-1.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-11"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [1.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-12"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [4.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-13"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [7.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-14"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [10.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-15"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [13.5, 0, -30],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-concrete-wall-panel-16"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-46.5, 0, 27]
+              "pos": [-46.5, 0, 27],
+              "id": "sub-concrete-wall-panel-17"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-43.5, 0, 27]
+              "pos": [-43.5, 0, 27],
+              "id": "sub-concrete-wall-panel-18"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-40.5, 0, 27]
+              "pos": [-40.5, 0, 27],
+              "id": "sub-concrete-wall-panel-19"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-37.5, 0, 27]
+              "pos": [-37.5, 0, 27],
+              "id": "sub-concrete-wall-panel-20"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-34.5, 0, 27]
+              "pos": [-34.5, 0, 27],
+              "id": "sub-concrete-wall-panel-21"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-31.5, 0, 27]
+              "pos": [-31.5, 0, 27],
+              "id": "sub-concrete-wall-panel-22"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-28.5, 0, 27]
+              "pos": [-28.5, 0, 27],
+              "id": "sub-concrete-wall-panel-23"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-25.5, 0, 27]
+              "pos": [-25.5, 0, 27],
+              "id": "sub-concrete-wall-panel-24"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-22.5, 0, 27]
+              "pos": [-22.5, 0, 27],
+              "id": "sub-concrete-wall-panel-25"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-19.5, 0, 27]
+              "pos": [-19.5, 0, 27],
+              "id": "sub-concrete-wall-panel-26"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-16.5, 0, 27]
+              "pos": [-16.5, 0, 27],
+              "id": "sub-concrete-wall-panel-27"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-13.5, 0, 27]
+              "pos": [-13.5, 0, 27],
+              "id": "sub-concrete-wall-panel-28"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel-holed",
-              "pos": [-10.5, 0, 27]
+              "pos": [-10.5, 0, 27],
+              "id": "sub-concrete-wall-panel-holed-1"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-7.5, 0, 27]
+              "pos": [-7.5, 0, 27],
+              "id": "sub-concrete-wall-panel-29"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-4.5, 0, 27]
+              "pos": [-4.5, 0, 27],
+              "id": "sub-concrete-wall-panel-30"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [-1.5, 0, 27]
+              "pos": [-1.5, 0, 27],
+              "id": "sub-concrete-wall-panel-31"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [1.5, 0, 27]
+              "pos": [1.5, 0, 27],
+              "id": "sub-concrete-wall-panel-32"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [4.5, 0, 27]
+              "pos": [4.5, 0, 27],
+              "id": "sub-concrete-wall-panel-33"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [7.5, 0, 27]
+              "pos": [7.5, 0, 27],
+              "id": "sub-concrete-wall-panel-34"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [10.5, 0, 27]
+              "pos": [10.5, 0, 27],
+              "id": "sub-concrete-wall-panel-35"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
-              "pos": [13.5, 0, 27]
+              "pos": [13.5, 0, 27],
+              "id": "sub-concrete-wall-panel-36"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -28.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-37"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -25.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-38"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -22.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-39"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -19.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-40"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -16.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-41"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -13.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-42"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -10.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-43"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -7.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-44"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -4.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-45"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, -1.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-46"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, 1.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-47"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, 4.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-48"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, 7.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-49"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, 10.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-50"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, 13.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-51"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, 16.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-52"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, 22.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-53"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [-48.5, 0, 25.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-concrete-wall-panel-54"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -28.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-55"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -25.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-56"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -22.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-57"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -19.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-58"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -16.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-59"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -13.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-60"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -10.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-61"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -7.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-62"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, -4.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-63"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, 4.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-64"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, 7.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-65"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, 10.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-66"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, 13.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-67"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, 16.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-68"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, 19.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-69"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, 22.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-70"
             },
             {
               "type": "prefab",
               "prefab": "concrete-wall-panel",
               "pos": [15, 0, 25.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-wall-panel-71"
             },
             {
               "type": "box",
@@ -69959,73 +71162,85 @@
               "yaw": -70,
               "colors": {
                 "paint": "#7a3b32"
-              }
+              },
+              "id": "sub-car-1"
             },
             {
               "type": "prefab",
               "prefab": "concrete-bag",
               "pos": [13.6, 0.05, -1.5],
-              "yaw": 20
+              "yaw": 20,
+              "id": "sub-concrete-bag-1"
             },
             {
               "type": "prefab",
               "prefab": "concrete-bag",
               "pos": [13.2, 0.05, -0.4],
-              "yaw": 70
+              "yaw": 70,
+              "id": "sub-concrete-bag-2"
             },
             {
               "type": "prefab",
               "prefab": "concrete-bag",
               "pos": [14.1, 0.05, 2.6],
-              "yaw": 35
+              "yaw": 35,
+              "id": "sub-concrete-bag-3"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [-34.5, 1.9, -30.1],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-high-voltage-sign-7"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [-7.5, 1.9, -30.1],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-high-voltage-sign-8"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [7.5, 1.9, -30.1],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-high-voltage-sign-9"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [-48.6, 1.9, -13.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-high-voltage-sign-10"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [-48.6, 1.9, 7.5],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-high-voltage-sign-11"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [15.1, 1.9, -19.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-high-voltage-sign-12"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [15.1, 1.9, 10.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-high-voltage-sign-13"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [15.1, 1.9, 22.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-high-voltage-sign-14"
             },
             {
               "type": "box",
@@ -70043,25 +71258,29 @@
               "type": "prefab",
               "prefab": "palisade-fence",
               "pos": [-48.85, 0, 23],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-palisade-fence-1"
             },
             {
               "type": "prefab",
               "prefab": "flood-light",
               "pos": [2.6, 0.05, 25.4],
-              "yaw": 45
+              "yaw": 45,
+              "id": "sub-flood-light-1"
             },
             {
               "type": "prefab",
               "prefab": "flood-light",
               "pos": [-46.9, 0.05, 25.4],
-              "yaw": -45
+              "yaw": -45,
+              "id": "sub-flood-light-2"
             },
             {
               "type": "prefab",
               "prefab": "flood-light",
               "pos": [-46.9, 0.05, -28.4],
-              "yaw": -135
+              "yaw": -135,
+              "id": "sub-flood-light-3"
             }
           ]
         },
@@ -70075,126 +71294,148 @@
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-20, 0, -6],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-1"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-2, 0, -6],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-2"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-20, 0, -3],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-3"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-2, 0, -3],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-4"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-20, 0, 0],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-5"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-2, 0, 0],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-6"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-20, 0, 3],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-7"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-2, 0, 3],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-8"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-2, 0, 6],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-9"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-20, 0, 9],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-10"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-2, 0, 9],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-11"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-20, 0, 12],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-12"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-2, 0, 12],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-13"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-20, 0, 15],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-14"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
               "pos": [-2, 0, 15],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-concrete-panel-fence-15"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
-              "pos": [-18.5, 0, -7.5]
+              "pos": [-18.5, 0, -7.5],
+              "id": "sub-concrete-panel-fence-16"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
-              "pos": [-15.5, 0, -7.5]
+              "pos": [-15.5, 0, -7.5],
+              "id": "sub-concrete-panel-fence-17"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
-              "pos": [-12.5, 0, -7.5]
+              "pos": [-12.5, 0, -7.5],
+              "id": "sub-concrete-panel-fence-18"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
-              "pos": [-9.5, 0, -7.5]
+              "pos": [-9.5, 0, -7.5],
+              "id": "sub-concrete-panel-fence-19"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
-              "pos": [-0.5, 0, -7.5]
+              "pos": [-0.5, 0, -7.5],
+              "id": "sub-concrete-panel-fence-20"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
-              "pos": [2.5, 0, -7.5]
+              "pos": [2.5, 0, -7.5],
+              "id": "sub-concrete-panel-fence-21"
             },
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
-              "pos": [5.5, 0, -7.5]
+              "pos": [5.5, 0, -7.5],
+              "id": "sub-concrete-panel-fence-22"
             },
             {
               "type": "box",
@@ -70230,37 +71471,43 @@
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [-20.17, 1.6, -2],
-              "yaw": -90
+              "yaw": -90,
+              "id": "sub-high-voltage-sign-15"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [-10, 1.6, -7.67],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-high-voltage-sign-16"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [-1.83, 1.6, 7.5],
-              "yaw": 90
+              "yaw": 90,
+              "id": "sub-high-voltage-sign-17"
             },
             {
               "type": "prefab",
               "prefab": "high-voltage-sign",
               "pos": [4, 1.6, -7.67],
-              "yaw": 180
+              "yaw": 180,
+              "id": "sub-high-voltage-sign-18"
             },
             {
               "type": "prefab",
               "prefab": "cctv-column",
               "pos": [-19.4, 0.05, 15.6],
-              "yaw": -135
+              "yaw": -135,
+              "id": "sub-cctv-column-1"
             },
             {
               "type": "prefab",
               "prefab": "cctv-column",
               "pos": [-2.6, 0.05, -6.9],
-              "yaw": 45
+              "yaw": 45,
+              "id": "sub-cctv-column-2"
             }
           ]
         },
@@ -71097,6 +72344,7 @@
           "pos": [94.4, 0, 55],
           "size": [1.16, 2.28],
           "name": "Armory",
+          "key": "harbor-armory-key",
           "thickness": 0.12,
           "color": "#5a6166"
         },
@@ -72031,9 +73279,15 @@
         },
         {
           "type": "prefab",
-          "prefab": "server-rack",
+          "prefab": "loot-server",
           "pos": [72.97, 0, 50.05],
-          "id": "cg-ops-radar-plant-in-4"
+          "id": "cg-ops-radar-plant-in-4",
+          "loot": {
+            "container": "server",
+            "mix": {
+              "blend": "military-pc"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -72095,10 +73349,16 @@
         },
         {
           "type": "prefab",
-          "prefab": "server-rack",
+          "prefab": "loot-server",
           "pos": [73.7, 0, 52.45],
           "id": "cg-ops-radar-plant-in-14",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "server",
+            "mix": {
+              "blend": "military-pc"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -72208,7 +73468,10 @@
           "type": "prefab",
           "prefab": "fab-table",
           "pos": [93, 0, 51.3],
-          "id": "cg-ops-armory-in-4"
+          "id": "cg-ops-armory-in-4",
+          "spotLoot": {
+            "blend": "army-stores"
+          }
         },
         {
           "type": "prefab",
@@ -72243,7 +73506,10 @@
           "prefab": "monitor-desk",
           "pos": [69.84, 3.8, 53.6],
           "id": "cg-upper-watch-room-in-1",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "watch-desk"
+          }
         },
         {
           "type": "prefab",
@@ -72257,7 +73523,10 @@
           "prefab": "monitor-desk",
           "pos": [69.84, 3.8, 56.6],
           "id": "cg-upper-watch-room-in-3",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "watch-desk"
+          }
         },
         {
           "type": "prefab",
@@ -72271,7 +73540,10 @@
           "prefab": "monitor-desk",
           "pos": [69.84, 3.8, 59.6],
           "id": "cg-upper-watch-room-in-5",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "watch-desk"
+          }
         },
         {
           "type": "prefab",
@@ -72285,7 +73557,10 @@
           "prefab": "monitor-desk",
           "pos": [72.84, 3.8, 53.6],
           "id": "cg-upper-watch-room-in-7",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "watch-desk"
+          }
         },
         {
           "type": "prefab",
@@ -72299,7 +73574,10 @@
           "prefab": "monitor-desk",
           "pos": [72.84, 3.8, 56.6],
           "id": "cg-upper-watch-room-in-9",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "watch-desk"
+          }
         },
         {
           "type": "prefab",
@@ -72313,7 +73591,10 @@
           "prefab": "monitor-desk",
           "pos": [72.84, 3.8, 59.6],
           "id": "cg-upper-watch-room-in-11",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "watch-desk"
+          }
         },
         {
           "type": "prefab",
@@ -72407,7 +73688,10 @@
           "prefab": "desk",
           "pos": [94.85, 3.8, 51],
           "id": "cg-upper-commander-in-1",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "officers-cabin"
+          }
         },
         {
           "type": "prefab",
@@ -72428,14 +73712,26 @@
           "prefab": "metal-cabinet",
           "pos": [97.58, 3.8, 50.2],
           "id": "cg-upper-commander-in-4",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "officers-cabin"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "metal-cabinet",
           "pos": [97.58, 3.8, 51.8],
           "id": "cg-upper-commander-in-5",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "officers-cabin"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -72765,14 +74061,20 @@
           "prefab": "workbench",
           "pos": [64.6, 0, 79.3],
           "id": "cg-hangar-workshop-in-1",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "aircraft-parts"
+          }
         },
         {
           "type": "prefab",
           "prefab": "workbench",
           "pos": [64.6, 0, 82.5],
           "id": "cg-hangar-workshop-in-2",
-          "yaw": 90
+          "yaw": 90,
+          "spotLoot": {
+            "blend": "aircraft-parts"
+          }
         },
         {
           "type": "prefab",
@@ -72786,14 +74088,26 @@
           "prefab": "tool-chest",
           "pos": [68.61, 0, 85.45],
           "id": "cg-hangar-workshop-in-4",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "tool-cabinet",
+            "mix": {
+              "blend": "mechanic"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "tool-chest",
           "pos": [69.43, 0, 85.45],
           "id": "cg-hangar-workshop-in-5",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "tool-cabinet",
+            "mix": {
+              "blend": "mechanic"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -72821,7 +74135,10 @@
           "prefab": "workbench",
           "pos": [68.3, 0, 95.39],
           "id": "cg-hangar-rescue-gear-in-4",
-          "yaw": 180
+          "yaw": 180,
+          "spotLoot": {
+            "blend": "boat-tools"
+          }
         },
         {
           "type": "prefab",
@@ -77397,6 +78714,323 @@
           "size": [0.2, 0.25, 0.2],
           "color": "#d9582b",
           "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [97.45, 0, 54.35],
+          "id": "cg-loot-armory-safe",
+          "yaw": -90,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "blend": "command-safe"
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "weapon-crate",
+          "pos": [96.58, 0, 50.1],
+          "id": "cg-loot-armory-crate-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "weapon-crate",
+          "pos": [90.2, 0, 54.1],
+          "id": "cg-loot-armory-crate-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [88.6, 0, 60.4],
+          "id": "cg-loot-ready-locker",
+          "yaw": 90,
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "blend": "soldier-kit"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [97.3, 0, 60.6],
+          "id": "cg-loot-ready-bag",
+          "yaw": -90,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "soldier-kit"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [69.9, 0, 56.6],
+          "id": "cg-loot-briefing-laptop",
+          "yaw": 90,
+          "loot": {
+            "container": "laptop-bag",
+            "mix": {
+              "blend": "office-pc"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [143.3, 0, 48.79],
+          "id": "cg-loot-bunk-locker-1",
+          "yaw": -90,
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "blend": "soldier-kit"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [143.3, 0, 53.39],
+          "id": "cg-loot-bunk-locker-2",
+          "yaw": -90,
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "blend": "soldier-kit"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [141.7, 0, 55.71],
+          "id": "cg-loot-bunk-locker-3",
+          "yaw": 90,
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "blend": "soldier-kit"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "medical-crate",
+          "pos": [134.4, 0, 59.45],
+          "id": "cg-loot-sick-crate",
+          "yaw": 180,
+          "loot": {
+            "container": "medical-crate",
+            "mix": {
+              "blend": "pharmacist"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "medicine-cabinet",
+          "pos": [133.12, 0, 55.6],
+          "id": "cg-loot-sick-cabinet",
+          "yaw": 90,
+          "loot": {
+            "container": "medicine-cabinet",
+            "mix": {
+              "blend": "pharmacy"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "crash-cart",
+          "pos": [138.55, 0, 59.2],
+          "id": "cg-loot-sick-cart",
+          "yaw": -90,
+          "loot": {
+            "container": "crash-cart",
+            "mix": {
+              "blend": "crash-cart"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [80.6, 0, 82.2],
+          "id": "cg-loot-hangar-toolbox",
+          "yaw": 100,
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "blend": "toolbox"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [91.3, 0, 79.6],
+          "id": "cg-loot-hangar-crate",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "aircraft-parts"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "ems-bag",
+          "pos": [69.4, 0, 88.2],
+          "id": "cg-loot-rescue-kit",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [88.6, 3.8, 53.6],
+          "id": "cg-loot-commander-laptop",
+          "yaw": 90,
+          "loot": {
+            "container": "laptop-bag",
+            "mix": {
+              "blend": "office-pc"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-armory-bench-loot",
+          "pos": [93.8, 1.04, 51.3],
+          "mix": {
+            "blend": "armory"
+          },
+          "chance": 0.8
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-ops-lobby-in-1-loot",
+          "pos": [82.48, 1.06, 60.65],
+          "mix": {
+            "blend": "watch-desk"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-upper-watch-room-in-13-loot",
+          "pos": [76.3, 4.77, 55.4],
+          "mix": {
+            "blend": "watch-desk"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-upper-radio-room-in-1-loot",
+          "pos": [91, 4.58, 55.8],
+          "mix": {
+            "blend": "radio-room"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-upper-radio-room-in-3-loot",
+          "pos": [93.7, 4.58, 55.8],
+          "mix": {
+            "blend": "radio-room"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-upper-radio-room-in-5-loot",
+          "pos": [96.4, 4.58, 55.8],
+          "mix": {
+            "blend": "radio-room"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-crew-mess-in-1-loot",
+          "pos": [137.6, 0.92, 75.55],
+          "mix": {
+            "blend": "galley"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-crew-mess-in-7-loot",
+          "pos": [141, 0.97, 72.51],
+          "mix": {
+            "blend": "galley"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-crew-sick-bay-in-3-loot",
+          "pos": [133.99, 0.97, 54.36],
+          "mix": {
+            "blend": "pharmacist"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-crew-sick-bay-in-4-loot",
+          "pos": [135.21, 0.97, 54.36],
+          "mix": {
+            "blend": "pharmacist"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-hangar-hangar-hall-in-6-loot",
+          "pos": [82.07, 0.97, 76.55],
+          "mix": {
+            "blend": "aircraft-parts"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-hangar-hangar-hall-in-8-loot",
+          "pos": [84.73, 0.97, 76.55],
+          "mix": {
+            "blend": "aircraft-parts"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-hangar-hangar-hall-in-10-loot",
+          "pos": [87.4, 0.97, 76.55],
+          "mix": {
+            "blend": "aircraft-parts"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cg-hangar-hangar-hall-in-11-loot",
+          "pos": [88.73, 0.97, 76.55],
+          "mix": {
+            "blend": "aircraft-parts"
+          },
+          "chance": 0.5
         }
       ]
     },
@@ -79023,9 +80657,9 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
-          "pos": [112.2, -0.04, 53.33],
-          "id": "cg-yard-7-box-van",
+          "prefab": "box-van-closed",
+          "pos": [112.2, -0.04, 53.13],
+          "id": "cg-yard-7-box-van-closed",
           "colors": {
             "paint": "#c4512f",
             "stripe": "#dcdedb",
@@ -79040,9 +80674,9 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van",
-          "pos": [121.2, -0.04, 53.33],
-          "id": "cg-yard-9-box-van",
+          "prefab": "box-van-closed",
+          "pos": [121.2, -0.04, 53.13],
+          "id": "cg-yard-9-box-van-closed",
           "colors": {
             "paint": "#c4512f",
             "stripe": "#dcdedb",
@@ -79270,6 +80904,31 @@
           "pos": [144.8, -0.04, 94.8],
           "id": "cg-flood-4",
           "yaw": -135
+        },
+        {
+          "type": "prefab",
+          "prefab": "ammo-crate",
+          "pos": [69, -0.04, 69],
+          "id": "cg-loot-gate-ammo",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [80.2, -0.04, 63.1],
+          "id": "cg-loot-fuel-cabinet",
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "fuel-store"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "ammo-crate",
+          "pos": [106, -0.04, 94.5],
+          "id": "cg-loot-pad-ammo"
         }
       ]
     },
@@ -79537,10 +81196,16 @@
         },
         {
           "type": "prefab",
-          "prefab": "server-rack",
+          "prefab": "loot-server",
           "pos": [28.45, 4, 302.84],
           "id": "cable-transmission-room-in-5",
-          "yaw": 90
+          "yaw": 90,
+          "loot": {
+            "container": "server",
+            "mix": {
+              "blend": "telecom-rack"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -79597,10 +81262,16 @@
         },
         {
           "type": "prefab",
-          "prefab": "server-rack",
+          "prefab": "loot-server",
           "pos": [31.05, 4, 304.27],
           "id": "cable-transmission-room-in-14",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "server",
+            "mix": {
+              "blend": "telecom-rack"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -79666,10 +81337,16 @@
         },
         {
           "type": "prefab",
-          "prefab": "server-rack",
+          "prefab": "loot-server",
           "pos": [33.65, 4, 302.94],
           "id": "cable-transmission-room-in-24",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "server",
+            "mix": {
+              "blend": "telecom-rack"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -81517,6 +83194,65 @@
           "size": [3.24, 0.13, 0.08],
           "color": "#8d9296",
           "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "electrical-cabinet",
+          "pos": [38.75, 4, 308.2],
+          "id": "cable-loot-power-cabinet",
+          "yaw": 90,
+          "loot": {
+            "container": "electrical-cabinet",
+            "mix": {
+              "blend": "grid-stores"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [27, 1, 298.5],
+          "id": "cable-loot-vault-chest"
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [45.3, 4, 303.4],
+          "id": "cable-loot-control-laptop",
+          "yaw": 180,
+          "loot": {
+            "container": "laptop-bag",
+            "mix": {
+              "blend": "office-pc"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cable-control-room-in-1-loot",
+          "pos": [37.66, 5.26, 300.1],
+          "mix": {
+            "blend": "telecom-rack"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cable-control-room-in-5-loot",
+          "pos": [44.05, 4.81, 301.85],
+          "mix": {
+            "blend": "telecom-rack"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "cable-cable-vault-in-3-loot",
+          "pos": [35.35, 2.24, 301.49],
+          "mix": {
+            "blend": "electrician"
+          },
+          "chance": 0.7
         }
       ]
     },
@@ -83601,6 +85337,7 @@
           "yaw": 90,
           "size": [1.16, 2.28],
           "name": "Strongroom",
+          "key": "harbor-ship-strongroom-key",
           "thickness": 0.12,
           "color": "#59626a"
         },
@@ -89687,6 +91424,366 @@
           "size": [0.12, 0.02, 21.5],
           "color": "#c9a63f",
           "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [578.55, 0.5, 391.8],
+          "id": "ship-loot-strongroom-safe",
+          "yaw": 90,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "blend": "bonded-safe"
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [578.75, 0.5, 389.6],
+          "id": "ship-loot-strongroom-crate-1",
+          "yaw": 90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "high-value-cage"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "serova-case",
+          "pos": [578.75, 0.5, 394],
+          "id": "ship-loot-strongroom-serova",
+          "yaw": 90,
+          "loot": {
+            "container": "serova-case",
+            "mix": {
+              "blend": "serova-shipment"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [584.3, 0.5, 389.9],
+          "id": "ship-loot-strongroom-trunk",
+          "yaw": -90,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "blend": "bonded-luxuries"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "briefcase",
+          "pos": [581.4, 1.38, 391.6],
+          "id": "ship-loot-strongroom-case",
+          "yaw": 20,
+          "loot": {
+            "container": "briefcase",
+            "mix": {
+              "blend": "bonded-luxuries"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [595.2, 0.5, 336],
+          "id": "ship-loot-deck-crate-1",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [595.2, 0.5, 338],
+          "id": "ship-loot-deck-crate-2",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [595.2, 0.5, 340],
+          "id": "ship-loot-deck-crate-3",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [578.6, 0.5, 385.4],
+          "id": "ship-loot-lobby-bag",
+          "yaw": 90,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "worker-locker"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [585.45, 0.5, 375],
+          "id": "ship-loot-engine-chest",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "electrical-cabinet",
+          "pos": [585.35, 0.5, 389.4],
+          "id": "ship-loot-control-cabinet",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [595.4, 0.5, 394.4],
+          "id": "ship-loot-control-toolbox",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [593.3, 5.3, 383.9],
+          "id": "ship-loot-bunk-locker-1",
+          "yaw": -90,
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "blend": "sailor-kit",
+              "empty": 0.1
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [593.3, 5.3, 388.3],
+          "id": "ship-loot-bunk-locker-2",
+          "yaw": -90,
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "blend": "sailor-kit",
+              "empty": 0.1
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [578.58, 6.09, 383.6],
+          "id": "ship-loot-office-pc",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "medicine-cabinet",
+          "pos": [581.6, 5.3, 390.88],
+          "id": "ship-loot-wash-cabinet",
+          "yaw": 180,
+          "loot": {
+            "container": "medicine-cabinet",
+            "mix": {
+              "blend": "pharmacy"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [595.5, 8.5, 381],
+          "id": "ship-loot-captain-safe",
+          "yaw": -90,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "blend": "private-safe"
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [587.2, 5.3, 313.6],
+          "id": "ship-loot-foredeck-toolbox"
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-strongroom-table-loot",
+          "pos": [582.4, 1.4, 391.8],
+          "mix": {
+            "blend": "high-value-goods"
+          },
+          "chance": 0.9
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-strongroom-goods-loot",
+          "pos": [582.4, 1.4, 391.3],
+          "mix": {
+            "blend": "bonded-luxuries"
+          },
+          "chance": 0.9
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-vehicle-engine-room-in-4-loot",
+          "pos": [585.58, 1.44, 377.6],
+          "mix": {
+            "blend": "machine-shop"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-vehicle-control-room-in-5-loot",
+          "pos": [595.6, 1.43, 389.79],
+          "mix": {
+            "blend": "boat-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-vehicle-control-room-in-6-loot",
+          "pos": [595.6, 1.43, 392.21],
+          "mix": {
+            "blend": "boat-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-vehicle-control-room-in-1-loot",
+          "pos": [590.7, 1.92, 389.34],
+          "mix": {
+            "blend": "electrician"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-top-mess-and-galley-in-1-loot",
+          "pos": [595.54, 6.24, 372.03],
+          "mix": {
+            "blend": "galley"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-top-mess-and-galley-in-6-loot",
+          "pos": [592.97, 6.27, 375.5],
+          "mix": {
+            "blend": "galley"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-top-mess-and-galley-in-8-loot",
+          "pos": [588.6, 6.09, 372],
+          "mix": {
+            "blend": "sailor-kit"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-top-mess-and-galley-in-10-loot",
+          "pos": [588.6, 6.09, 377.4],
+          "mix": {
+            "blend": "sailor-kit"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-top-ship-office-in-1-loot",
+          "pos": [578.68, 6.11, 384.4],
+          "mix": {
+            "blend": "harbor-office"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-command-bridge-in-1-loot",
+          "pos": [589.7, 9.8, 371.65],
+          "mix": {
+            "blend": "radio-room"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-command-bridge-in-2-loot",
+          "pos": [589.3, 9.5, 375.9],
+          "mix": {
+            "blend": "boat-locker"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-command-radio-room-in-1-loot",
+          "pos": [578.61, 9.32, 386.9],
+          "mix": {
+            "blend": "radio-room"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-command-captain-s-cabin-in-1-loot",
+          "pos": [593.02, 9.32, 384.5],
+          "mix": {
+            "blend": "executive-desk"
+          },
+          "chance": 0.7
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-command-captain-s-cabin-in-6-loot",
+          "pos": [588.7, 8.94, 382.4],
+          "mix": {
+            "blend": "officers-cabin"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-command-captain-s-cabin-in-8-loot",
+          "pos": [589, 9.3, 385.3],
+          "mix": {
+            "blend": "officers-cabin"
+          },
+          "chance": 0.5
         }
       ]
     },
@@ -92161,6 +94258,86 @@
           "pos": [573.4, 0.12, 394],
           "id": "berth-flood-4",
           "yaw": -143
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [538.35, 0.2, 381],
+          "id": "berth-loot-office-files",
+          "yaw": 90,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [539.98, 0.99, 387.8],
+          "id": "berth-loot-office-pc",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [552.9, 0.2, 386.6],
+          "id": "berth-loot-drivers-bag",
+          "yaw": -90,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "worker-locker"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [570.4, 0.12, 391.5],
+          "id": "berth-loot-store-crate-1",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [557.2, 0.12, 391.3],
+          "id": "berth-loot-store-toolbox",
+          "yaw": 180
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-berth-drivers-check-in-in-1-loot",
+          "pos": [547.35, 1.3, 384.4],
+          "mix": {
+            "blend": "harbor-office"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-berth-berth-office-in-1-loot",
+          "pos": [539.98, 1.01, 384],
+          "mix": {
+            "blend": "harbor-office"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "ship-berth-berth-office-in-7-loot",
+          "pos": [543.6, 1.2, 384.9],
+          "mix": {
+            "blend": "harbor-office"
+          },
+          "chance": 0.5
         }
       ]
     },
@@ -93920,7 +96097,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car",
+          "prefab": "car-trunk-open",
           "pos": [119.5, 0.06, 402.6],
           "id": "dorms-car-8",
           "colors": {
@@ -97235,6 +99412,111 @@
           "id": "dorms-north-wood-clutter-58",
           "yaw": 113,
           "scale": 0.76
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [134.2, 0.36, 395.6],
+          "id": "dorms-loot-bus-bag",
+          "yaw": 80,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "evacuee-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [137.4, 0.36, 395.8],
+          "id": "dorms-loot-bus-case",
+          "yaw": 100,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "blend": "evacuee-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [140.2, 0.36, 395.5],
+          "id": "dorms-loot-bus-pack",
+          "yaw": 60,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "evacuee-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [84.1, 1.09, 397.2],
+          "id": "dorms-loot-van-case-1",
+          "yaw": 10,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "blend": "home"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [84.9, 1.09, 397.3],
+          "id": "dorms-loot-van-case-2",
+          "yaw": 170,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "blend": "home"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [101.3, 0.12, 401.2],
+          "id": "dorms-loot-switch-toolbox",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [65.6, 0.12, 394.4],
+          "id": "dorms-loot-shed-toolbox",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [61.4, 0.6, 390.2],
+          "id": "dorms-loot-boat-tackle",
+          "yaw": 15,
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "blend": "toolbox"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [61.5, 0.6, 388.6],
+          "id": "dorms-loot-boat-bag",
+          "yaw": 80,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
         }
       ]
     },
@@ -99803,6 +102085,52 @@
           "pos": [367.2, 0, 179.9],
           "id": "railend-track-panels",
           "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [362, 1.3, 209.4],
+          "id": "railend-loot-wagon-crate-1",
+          "yaw": 90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "wagon-freight"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [362, 1.3, 216.2],
+          "id": "railend-loot-wagon-crate-2",
+          "yaw": 90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "wagon-freight"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [365.65, 1.3, 229.65],
+          "id": "railend-loot-platform-crate",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "wagon-freight"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [369.2, 0.06, 211.2],
+          "id": "railend-loot-tunnel-side-toolbox",
+          "yaw": 80
         }
       ]
     },
@@ -239188,7 +241516,165 @@
       "name": "Landmarks",
       "gen": "landmarks",
       "pos": [0, 0, 0],
-      "nodes": []
+      "nodes": [
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [148.2, 7.83, 287.6],
+          "id": "woods-loot-rock-pack",
+          "yaw": 120,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [83.4, 4.42, 250.2],
+          "id": "woods-loot-giant-locker",
+          "yaw": 30,
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "blend": "soldier-kit"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "ammo-crate",
+          "pos": [196.4, 16, 89.6],
+          "id": "woods-loot-pine-ammo",
+          "yaw": 70
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [199.4, 16, 86.6],
+          "id": "woods-loot-pine-bag",
+          "yaw": 200,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "picnic-basket",
+          "pos": [271, 7.88, 129.4],
+          "id": "woods-loot-oak-picnic",
+          "yaw": 30
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [99.4, 2.72, 327],
+          "id": "woods-loot-walls-pack",
+          "yaw": 80,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [62, 7.75, 190],
+          "id": "woods-loot-cache-west",
+          "yaw": 20,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [262, 8, 40],
+          "id": "woods-loot-cache-north",
+          "yaw": 100,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [480, 8, 84],
+          "id": "woods-loot-cache-north-east",
+          "yaw": 60,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [530, 2.5, 200],
+          "id": "woods-loot-cache-shelf",
+          "yaw": 140,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [218, 2, 422],
+          "id": "woods-loot-cache-quay",
+          "yaw": 80,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "smuggler-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [134, 3.38, 314.8],
+          "id": "woods-loot-cache-walls",
+          "yaw": 10,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [76, 4.02, 257.4],
+          "id": "woods-loot-cache-gully",
+          "yaw": 70,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "smuggler-bag"
+            }
+          }
+        }
+      ]
     },
     {
       "type": "group",
@@ -241197,6 +243683,48 @@
           "pos": [436.95, 3, 159.45],
           "id": "tunnel-low-in-3",
           "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "electrical-cabinet",
+          "pos": [433, 3, 156],
+          "id": "tunnel-loot-relay-cabinet",
+          "yaw": 90,
+          "loot": {
+            "container": "electrical-cabinet",
+            "mix": {
+              "blend": "grid-stores"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [439.6, 3, 159.2],
+          "id": "tunnel-loot-relay-toolbox",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [423.2, 4.3, 149.3],
+          "id": "tunnel-loot-wagon-crate",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "wagon-freight"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "tunnel-low-in-3-loot",
+          "pos": [436.95, 3.81, 159.45],
+          "mix": {
+            "blend": "electrician"
+          },
+          "chance": 0.6
         }
       ]
     },
@@ -242026,6 +244554,12 @@
           "prefab": "tunnel-fan",
           "pos": [448.6, 8.14, 162.14],
           "id": "tunnel-up-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [446, 8.14, 160.4],
+          "id": "tunnel-loot-vent-chest"
         }
       ]
     },
@@ -242163,7 +244697,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car",
+          "prefab": "car-trunk-open",
           "pos": [381, 2.12, 386.4],
           "id": "jammed-bridge-car-4",
           "yaw": 100,
@@ -242193,7 +244727,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car",
+          "prefab": "car-trunk-open",
           "pos": [399.6, 2.12, 381.7],
           "id": "jammed-bridge-car-7",
           "yaw": -76,
@@ -243609,6 +246143,57 @@
           "pos": [388.6, 8.24, 429.8],
           "size": [0.94, 0.14, 0.94],
           "color": "#8f4f3c"
+        },
+        {
+          "type": "prefab",
+          "prefab": "briefcase",
+          "pos": [388.9, 3.16, 427.79],
+          "id": "lock-loot-watch-bag",
+          "yaw": 200,
+          "loot": {
+            "container": "briefcase",
+            "mix": {
+              "blend": "keepers-things"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [394.5, 2.24, 429.6],
+          "id": "lock-loot-pump-chest",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [394.4, 2.24, 425.6],
+          "id": "lock-loot-watch-pc",
+          "yaw": -90,
+          "loot": {
+            "container": "laptop-bag",
+            "mix": {
+              "blend": "office-pc"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "lock-desk-loot",
+          "pos": [390.8, 3.12, 424.4],
+          "mix": {
+            "blend": "keepers-things"
+          },
+          "chance": 0.8
+        },
+        {
+          "type": "lootSpawn",
+          "id": "lock-table-loot",
+          "pos": [389.1, 3.18, 427.79],
+          "mix": {
+            "blend": "keepers-things"
+          },
+          "chance": 0.8
         }
       ]
     },
@@ -248381,6 +250966,48 @@
           "pos": [469.6, 2, 416.4],
           "id": "mooring-drum",
           "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [457.6, 2.16, 411.9],
+          "id": "mooring-loot-mess-bag",
+          "yaw": 90,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "worker-locker"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [468.6, 2.16, 411.6],
+          "id": "mooring-loot-gear-toolbox",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [469.4, 2.16, 407.2],
+          "id": "mooring-loot-gear-cabinet",
+          "yaw": -90,
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "boat-shop"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "mooring-room-2-in-5-loot",
+          "pos": [465.6, 3.1, 412.43],
+          "mix": {
+            "blend": "boat-tools"
+          },
+          "chance": 0.6
         }
       ]
     },
@@ -250327,6 +252954,91 @@
           "prefab": "mooring-buoy",
           "pos": [314.85, 2, 326.45],
           "id": "divers-buoy-10"
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [326.1, 2.12, 317.6],
+          "id": "divers-loot-shop-chest",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [337.7, 2.12, 322.3],
+          "id": "divers-loot-shop-crate",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "salvage"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [335.4, 2.12, 315.5],
+          "id": "divers-loot-shop-cabinet",
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "salvage"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [324.6, 2.12, 330.2],
+          "id": "divers-loot-suit-bag",
+          "yaw": 200,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "worker-locker"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "medical-crate",
+          "pos": [326.2, 2.12, 330.3],
+          "id": "divers-loot-bay-kit",
+          "yaw": 90,
+          "loot": {
+            "container": "medical-crate",
+            "mix": {
+              "blend": "ship-medic"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "divers-room-1-in-2-loot",
+          "pos": [329, 3.06, 315.66],
+          "mix": {
+            "blend": "salvage"
+          },
+          "chance": 0.9
+        },
+        {
+          "type": "lootSpawn",
+          "id": "divers-room-1-in-3-loot",
+          "pos": [332.6, 3.06, 315.66],
+          "mix": {
+            "blend": "salvage"
+          },
+          "chance": 0.9
+        },
+        {
+          "type": "lootSpawn",
+          "id": "divers-room-1-in-4-loot",
+          "pos": [336.6, 3.05, 324.4],
+          "mix": {
+            "blend": "salvage"
+          },
+          "chance": 0.7
         }
       ]
     },
@@ -252519,6 +255231,61 @@
           "prefab": "ship-anchor",
           "pos": [337.75, 2.06, 338.75],
           "id": "chandler-anchor-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "cash-register",
+          "pos": [329.53, 3.13, 348.3],
+          "id": "chandler-loot-till",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [321.7, 2.14, 337.5],
+          "id": "chandler-loot-store-crate",
+          "yaw": 90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "boat-shop"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [331.55, 2.14, 344.4],
+          "id": "chandler-loot-shop-cabinet",
+          "yaw": -90,
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "blend": "boat-shop"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [322, 2.14, 353.3],
+          "id": "chandler-loot-shop-toolbox",
+          "yaw": 180,
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "blend": "boat-shop"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "chandler-counter-loot",
+          "pos": [329.53, 3.15, 346.7],
+          "mix": {
+            "blend": "harbor-counter"
+          },
+          "chance": 0.6
         }
       ]
     },
@@ -254003,6 +256770,69 @@
           "prefab": "pilot-launch",
           "pos": [307.6, 2.5, 297.7],
           "id": "pilots-launch"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [329.5, 3, 301.6],
+          "id": "pilots-loot-duty-pc",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [333.9, 2.14, 309.2],
+          "id": "pilots-loot-chart-laptop",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [326.7, 2.14, 302.4],
+          "id": "pilots-loot-duty-bag",
+          "yaw": 90,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "worker-locker"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "pilots-duty-loot",
+          "pos": [329.7, 3.02, 300.2],
+          "mix": {
+            "blend": "harbor-office"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "pilots-room-2-in-1-loot",
+          "pos": [330.4, 3.08, 306.6],
+          "mix": {
+            "blend": "boat-locker"
+          },
+          "chance": 0.9
+        },
+        {
+          "type": "lootSpawn",
+          "id": "pilots-room-2-in-4-loot",
+          "pos": [333.92, 3.06, 307.3],
+          "mix": {
+            "blend": "boat-locker"
+          },
+          "chance": 0.9
+        },
+        {
+          "type": "lootSpawn",
+          "id": "pilots-room-2-in-2-loot",
+          "pos": [328.9, 2.96, 309.3],
+          "mix": {
+            "blend": "radio-room"
+          },
+          "chance": 0.8
         }
       ]
     },
@@ -255737,10 +258567,72 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-van-orchard",
+          "prefab": "box-van-orchard-closed",
           "pos": [312.95, 2, 284.2],
           "id": "canteen-van",
           "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "fridge-v2",
+          "pos": [330.6, 2.12, 281.1],
+          "id": "canteen-loot-fridge",
+          "yaw": -90,
+          "loot": {
+            "container": "fridge",
+            "mix": {
+              "blend": "fridge"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "chest-freezer",
+          "pos": [323.6, 2.12, 288.4],
+          "id": "canteen-loot-freezer",
+          "yaw": 90,
+          "loot": {
+            "container": "fridge",
+            "mix": {
+              "blend": "fridge"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "canteen-room-1-in-2-loot",
+          "pos": [333.66, 3.09, 283.3],
+          "mix": {
+            "blend": "kitchen"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "canteen-room-2-in-3-loot",
+          "pos": [327.3, 3.04, 283.4],
+          "mix": {
+            "blend": "kitchen"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "canteen-room-3-in-1-loot",
+          "pos": [326.22, 3.49, 292.08],
+          "mix": {
+            "blend": "ships-stores"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "canteen-room-3-in-4-loot",
+          "pos": [326.65, 3.49, 289.12],
+          "mix": {
+            "blend": "ships-stores"
+          },
+          "chance": 0.6
         }
       ]
     },
@@ -257017,7 +259909,10 @@
           "prefab": "tally-counter",
           "pos": [452.9, 2.12, 351.34],
           "id": "transit-room-3-in-1",
-          "yaw": 270
+          "yaw": 270,
+          "spotLoot": {
+            "blend": "tally-books"
+          }
         },
         {
           "type": "prefab",
@@ -260291,6 +263186,76 @@
           "size": [0.08, 0.18, 0.08],
           "color": "#5b6266",
           "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [453.2, 2.12, 311],
+          "id": "transit-loot-timber-crate",
+          "yaw": 90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [466.9, 2.12, 334.4],
+          "id": "transit-loot-paper-crate",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [466.9, 2.12, 341],
+          "id": "transit-loot-paper-crate-2",
+          "yaw": -90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "briefcase",
+          "pos": [450.55, 3.07, 352.5],
+          "id": "transit-loot-tally-case",
+          "yaw": 185,
+          "loot": {
+            "container": "briefcase",
+            "mix": {
+              "blend": "tally-books"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "transit-tally-haul",
+          "pos": [449.05, 3.09, 352.5],
+          "mix": {
+            "blend": "smugglers-haul"
+          },
+          "chance": 0.8
+        },
+        {
+          "type": "lootSpawn",
+          "id": "transit-tally-haul-2",
+          "pos": [450.35, 3.09, 352.5],
+          "mix": {
+            "blend": "smugglers-haul"
+          },
+          "chance": 0.5
         }
       ]
     },
@@ -266079,7 +269044,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "box-trailer",
+          "prefab": "dock-trailer",
           "pos": [537.75, 2, 279.25],
           "id": "wait-trailer-5"
         },
@@ -266094,6 +269059,39 @@
           "prefab": "plate-trailer",
           "pos": [559.75, 2, 279.25],
           "id": "wait-trailer-7"
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [537.2, 3.08, 273.6],
+          "id": "quay-loot-trailer-crate-1",
+          "yaw": 90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [537.2, 3.08, 275.4],
+          "id": "quay-loot-trailer-crate-2",
+          "yaw": 90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [545, 2, 268.6],
+          "id": "quay-loot-trailer-toolbox",
+          "yaw": 30
         }
       ]
     },
@@ -266176,72 +269174,72 @@
       "shore": "6c1aa81ff575",
       "paving": "937a1b8f6064",
       "buildings": "4d6b9dcd4743",
-      "dorms-block-2": "8278f4d3f1f0",
-      "dorms-block-1": "2a40d1fc097d",
+      "dorms-block-2": "e1aeb30076d8",
+      "dorms-block-1": "579519bfb9f3",
       "dorms-halls-2": "72094d1a3078",
       "dorms-halls-1": "9ab628d0bd01",
-      "customs": "38cb8265deeb",
-      "customs-grounds": "16148c340d00",
-      "depot-warehouse": "bebbcffd7b69",
-      "depot-gate": "090b6d943a9e",
-      "depot-grounds": "df945acbbab7",
-      "rail-depot": "067fcc80f779",
-      "rail-signal-box": "0734668edad4",
-      "rail-yard": "ba525116d331",
+      "customs": "77df5cb651e1",
+      "customs-grounds": "481ac349beef",
+      "depot-warehouse": "094a285f815f",
+      "depot-gate": "99123245151b",
+      "depot-grounds": "10cab192899e",
+      "rail-depot": "4a241c1268f7",
+      "rail-signal-box": "0c1bf0b11b01",
+      "rail-yard": "0a29f9a1d826",
       "substation/control-house/house-shell": "0772fc32f1d8",
-      "substation/control-house/house-walls": "79df2ecabbfd",
+      "substation/control-house/house-walls": "fc1da469ff19",
       "substation/control-house/canopy": "5e37ddb6d01f",
-      "substation/control-house/desks-room": "98cd0c9865e9",
-      "substation/control-house/lobby": "196fcc7e6a21",
-      "substation/control-house/server-hall": "012ac3c28b44",
-      "substation/control-house/switch-room": "b19d846dd839",
-      "substation/control-house/desk-floor": "0c5a8f97f253",
-      "substation/control-house/key-room": "5936e6c810e7",
-      "substation/control-house/house-exterior": "4906e3132144",
+      "substation/control-house/desks-room": "e018be3db84b",
+      "substation/control-house/lobby": "e2f7f2c7ece1",
+      "substation/control-house/server-hall": "1a8e19eaf798",
+      "substation/control-house/switch-room": "ee104121901e",
+      "substation/control-house/desk-floor": "0da9f8776c57",
+      "substation/control-house/key-room": "692adf0a0cc0",
+      "substation/control-house/house-exterior": "9e3f2e02b358",
       "substation/control-house": "19a0c6ae681a",
       "substation/house-outside": "320e18eab8c9",
-      "substation/substation-parts-shed": "1cecaccba0df",
-      "substation/substation-truck-2": "94195ba41095",
-      "substation/substation-skip-3": "5cfd3831a313",
-      "substation/substation-low-loader-a-transformer-on-it/low-loader-parts": "038c8e5dd30c",
+      "substation/substation-parts-shed": "902a15efbadb",
+      "substation/substation-truck-2": "5c90dbde26bc",
+      "substation/substation-skip-3": "a2124f32e94b",
+      "substation/substation-low-loader-a-transformer-on-it/low-loader-parts": "dc174c2c1780",
       "substation/substation-low-loader-a-transformer-on-it": "f492f2817e52",
-      "substation/substation-oil-shelter": "f72fb23e84a4",
-      "substation/substation-container-6": "75ef7f09aa62",
-      "substation/substation-crane-mats-7": "f814560fb664",
-      "substation/substation-steel-rack-8": "e6f23acc2b66",
-      "substation/substation-barrier-9": "08c09c7e1910",
-      "substation/substation-sealed-container-10": "e0624d25d830",
-      "substation/substation-crane-mats-11": "c50f86500b1c",
-      "substation/substation-standby-genset-12": "7d0a6db005b0",
-      "substation/substation-van-13": "68ecb3a5e67f",
-      "substation/substation-crane-mats-14": "4ec722a903f6",
-      "substation/substation-oil-tank-15": "9c2cf5beaf23",
-      "substation/substation-cable-drum-16": "c5a4db0ff7b0",
-      "substation/substation-cable-drum-17": "1979ab2c2da7",
-      "substation/substation-breaker-18": "f9dcfb64047d",
-      "substation/substation-transformer-19": "f8d443adca41",
-      "substation/substation-breaker-20": "59b6ec11ba43",
-      "substation/substation-transformer-21": "50feb65965e2",
-      "substation/substation-genset-22": "002a7939f69d",
-      "substation/substation-relay-building": "63bcd48dd77a",
-      "substation/substation-platform": "cddf0e433b11",
-      "substation/substation-gate": "de4a767eff7f",
-      "substation/substation-wall": "7eaf28a5d928",
-      "substation/substation-fence": "fc8f7697b233",
+      "substation/substation-oil-shelter": "da76be6fe53c",
+      "substation/substation-container-6": "995e1def0579",
+      "substation/substation-crane-mats-7": "67e612aa0811",
+      "substation/substation-steel-rack-8": "8d4dcca292ba",
+      "substation/substation-barrier-9": "37796f9ebb8c",
+      "substation/substation-sealed-container-10": "4a4aa9797f4e",
+      "substation/substation-crane-mats-11": "3dd68f37e0e9",
+      "substation/substation-standby-genset-12": "7120b0832eb8",
+      "substation/substation-van-13": "d30988846457",
+      "substation/substation-crane-mats-14": "14f851e6f60c",
+      "substation/substation-oil-tank-15": "f0baff7af704",
+      "substation/substation-cable-drum-16": "6d5e65c11a36",
+      "substation/substation-cable-drum-17": "e5a1f20a931a",
+      "substation/substation-breaker-18": "33c380f44c58",
+      "substation/substation-transformer-19": "22e7a27affc1",
+      "substation/substation-breaker-20": "bbb37c2bdbc6",
+      "substation/substation-transformer-21": "38d45875340f",
+      "substation/substation-genset-22": "9bd1680c9a6f",
+      "substation/substation-relay-building": "a05160d537d8",
+      "substation/substation-platform": "c5b8f764d0c7",
+      "substation/substation-gate": "9b8998a10eeb",
+      "substation/substation-wall": "b5531087b0b9",
+      "substation/substation-fence": "dd6607efe75c",
       "substation/substation-ground": "bfaa97857aac",
       "substation": "eed9a0080188",
       "substation-line/substation-wires": "8eee3fc7a417",
       "substation-line": "8110548ffa34",
-      "coast-guard-station": "d96797f3a9d9",
-      "coast-guard-grounds": "597dc27572ad",
-      "cable-station": "52970aa6f85c",
+      "coast-guard-station": "2324eb15fdec",
+      "coast-guard-grounds": "578a4269939a",
+      "cable-station": "bf093451a8f6",
       "cable-station-grounds": "7e088025eb37",
-      "ship": "7239d9388be3",
-      "berth": "65c5ba572938",
+      "ship": "a65c26fd89cf",
+      "berth": "d33f9b53e20b",
       "captain": "ecd15d759433",
-      "dorms-grounds": "41694f76bcfb",
+      "dorms-grounds": "218d7557180e",
       "west-portal": "208454087bf8",
-      "rail-end": "3192ee8530d2",
+      "rail-end": "1917adc1465c",
       "props": "a1b30788409a",
       "woods/trees": "91f7caeb2c87",
       "woods/undergrowth": "1dd3509607e3",
@@ -266250,25 +269248,25 @@
       "woods/ground-clutter": "4b72d97fb7c1",
       "woods": "61333723caf9",
       "rock-faces": "5df630ce0d78",
-      "landmarks": "9fb28cbcc779",
+      "landmarks": "68f76b5933ba",
       "railways": "379302cf9826",
-      "rail-tunnel": "9c05db13b625",
-      "tunnel-ventilation-house": "ff38d897ad52",
-      "bridges": "d23552094763",
+      "rail-tunnel": "d3f6321256e1",
+      "tunnel-ventilation-house": "1a400eef7fb3",
+      "bridges": "a4a2408c11f1",
       "pilot-boat": "3b8e407f7991",
-      "lock-keeper": "69ac2e6b2c8a",
+      "lock-keeper": "7c47580486f5",
       "lock": "2c3dee735a30",
-      "mooring-store": "ce599571d28f",
-      "divers-workshop": "dea6937a1a78",
-      "ship-chandler": "5b6be58854c9",
-      "pilots-office": "8228c13633c2",
-      "dockers-canteen": "3100bb1df762",
+      "mooring-store": "2e006fcfd029",
+      "divers-workshop": "6b091fc20d30",
+      "ship-chandler": "6170ee4d4514",
+      "pilots-office": "14a7c0a1cc39",
+      "dockers-canteen": "abef7ec5ee35",
       "harbor-row-grounds": "be14e5927f9c",
-      "transit-shed": "fd25a315e711",
+      "transit-shed": "0f9d04add1b0",
       "timber-ground": "006af93e65b0",
       "stone-bays": "8f1f539495ec",
       "breakwater-blocks": "d6526d1d1cb6",
-      "waiting-trailers": "5c4a4ac979ba",
+      "waiting-trailers": "90f565726770",
       "map-labels": "232ab0924ef0"
     }
   }

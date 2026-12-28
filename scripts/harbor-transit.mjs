@@ -4,7 +4,7 @@
 // each other, each under its own barrel roof, in weathered concrete with rust-red doors, and the
 // tally office on their south end. The shed is the covered way from the jammed bridge to the ship;
 // the timber ground is the broken one beside it. Two timber trailers wait up the berth's road, for
-// whoever walks down from the rail depot. Not yet: loot.
+// whoever walks down from the rail depot. Its loot is harbor-loot.mjs.
 import { BUILDINGS, PIECES } from './harbor-middle-plan.mjs';
 import { planFurniture, planHouse } from './harbor-plan-house.mjs';
 import { dresser } from './mapkit/cladding.mjs';

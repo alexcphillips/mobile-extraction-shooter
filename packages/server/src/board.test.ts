@@ -158,9 +158,9 @@ describe('the admin board', () => {
     expect(p.profile).toMatchObject({ xp: 5000, vendors: { medic: { rep: 2 } } });
     // Quests and the Hangar are only shown, never changed, from the board.
     expect((await edit({ type: 'hangar', module: 'stash', level: 1 } as never)).ok).toBe(false);
-    expect(
-      (await edit({ type: 'quest', quest: 'field-dressing', state: 'done' } as never)).ok,
-    ).toBe(false);
+    expect((await edit({ type: 'quest', quest: 'case-notes', state: 'done' } as never)).ok).toBe(
+      false,
+    );
     expect((await edit({ type: 'wipe' })).ok).toBe(true);
     expect((await player()).row.xp).toBe(0);
     expect((await edit({ type: 'signOut' })).ok).toBe(true);

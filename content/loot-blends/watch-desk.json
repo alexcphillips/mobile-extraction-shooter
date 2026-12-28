@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "watch-desk",
+  "name": "A watch-keeper's desk",
+  "about": "A radar or watch room's desks: small electronics and computer parts, service radio gear now and then.",
+  "mix": {
+    "tables": {
+      "gadgets": 0.5,
+      "computer-parts": 0.5,
+      "documents": 0.15,
+      "military-tech": 0.12,
+      "mythic-electronics": 0.009
+    },
+    "each": true
+  }
+}

@@ -2,7 +2,7 @@
 // (harbor-middle-plan.mjs, STONE_BAYS, and the sea blocks and waiting trailers among PIECES), used by
 // gen-harbor.mjs in map meters, heights too. Stone for the breakwater waits in bays of stacked
 // concrete blocks at the basin's head; the blocks cast from it stand in courses along the basin's east
-// quay and over the south-east quay; trailers wait in numbered lanes north of the berth. Not yet: loot.
+// quay and over the south-east quay; trailers wait in numbered lanes north of the berth. Its loot is harbor-loot.mjs.
 import { PIECES, STONE_BAYS, TRAILER_LANES } from './harbor-middle-plan.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';

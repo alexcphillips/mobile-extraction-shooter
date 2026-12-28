@@ -50,24 +50,12 @@
       "weight": 2.5
     },
     {
-      "item": "water-purification-tablets",
-      "weight": 2
-    },
-    {
-      "item": "allergy-medication",
-      "weight": 2
-    },
-    {
       "item": "drain-cleaner",
       "weight": 1.9
     },
     {
       "item": "thermobrew",
       "weight": 1.9
-    },
-    {
-      "item": "black-gold-coffee-beans",
-      "weight": 0.13
     },
     {
       "item": "midnight-onyx-fountain-pen",

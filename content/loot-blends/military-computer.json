@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "military-computer",
+  "name": "Military computer",
+  "about": "A military computer: its parts and military electronics.",
+  "mix": {
+    "tables": {
+      "military-tech": 0.4,
+      "computer-parts": 0.6
+    },
+    "each": true
+  }
+}

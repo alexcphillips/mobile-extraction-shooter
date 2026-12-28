@@ -4,12 +4,7 @@
   "name": "Weapon crate",
   "grid": [6, 3],
   "loot": {
-    "tables": {
-      "attachments": 1,
-      "weapons": 0.53,
-      "rigs": 0.3
-    },
-    "each": true
+    "blend": "weapon-crate"
   },
   "maxEmpty": 0.1
 }

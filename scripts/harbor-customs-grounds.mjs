@@ -48,7 +48,7 @@ const PLACED = [
   // the forecourt: waist-high planters either side of the front doors, vehicles parked along the road
   ['hedge-planter', 268.9, 386.9, 0], ['hedge-planter', 279.0, 386.6, 0],
   ['car-wagon', 264.4, 382.4, 90], ['car', 285.6, 382.6, 90],
-  ['box-van', 294.8, 383.6, 90], // seized: hides the staff door from the road's east
+  ['box-van-closed', 294.8, 383.6, 90], // seized: hides the staff door from the road's east
   // the yard, side to side from the gate: a pickup by the house, goods by the bonded store, stacks under the bridge
   ['car-pickup', 299.8, 394.2, 0],
   ['pallet-stack-double', 310.9, 393.6, 90], ['crate-pallet', 310.9, 395.0, 90],

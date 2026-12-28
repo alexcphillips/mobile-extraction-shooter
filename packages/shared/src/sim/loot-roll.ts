@@ -1,6 +1,6 @@
 import type { CompiledMap } from '../content/compile';
 import type { EnemyLoot } from '../content/enemies';
-import { caliberOf, itemDef, weaponDef, type ItemDb } from '../content/items';
+import { caliberOf, itemDef, placeParts, weaponDef, type ItemDb } from '../content/items';
 import type { LootContainerDef } from '../content/loot-containers';
 import type { LootEntry, LootTableDef } from '../content/loot-tables';
 import { resolveMix, type LootBlends } from '../content/loot-blends';
@@ -54,12 +54,26 @@ export function lootRounds(items: ItemDb, caliber: string): readonly string[] {
 
 /**
  * A gun found in a raid (2026-11-09): one full magazine of a round picked at random from
- * lootRounds for its caliber; empty if its caliber has none.
+ * lootRounds for its caliber; empty if its caliber has none. `fitted` is a kitted gun's
+ * parts (a loot entry's `attachments`), each rolled by its chance and fitted one a slot, as
+ * equipLoadout fits an enemy's.
  */
-export function createLootGun(items: ItemDb, id: string, rng: Rng): WeaponState {
-  const rounds = lootRounds(items, caliberOf(items, weaponDef(items, id)));
-  if (!rounds.length) return createWeapon(items, id);
-  return createWeapon(items, id, [], rounds[nextInt(rng, rounds.length)]);
+export function createLootGun(
+  items: ItemDb,
+  id: string,
+  rng: Rng,
+  fitted?: LootEntry['attachments'],
+): WeaponState {
+  const gun = weaponDef(items, id);
+  const parts: string[] = [];
+  for (const a of fitted ?? []) {
+    if (nextFloat(rng) >= (a.chance ?? 1)) continue;
+    if (placeParts(gun, items, [...parts, a.item]).at(-1) === null) continue;
+    parts.push(a.item);
+  }
+  const rounds = lootRounds(items, caliberOf(items, gun));
+  if (!rounds.length) return createWeapon(items, id, parts);
+  return createWeapon(items, id, parts, rounds[nextInt(rng, rounds.length)]);
 }
 
 /** A table's entry picked by weight, or undefined when its empty weight wins. */
@@ -80,7 +94,8 @@ function pickEntry(t: LootTableDef, rng: Rng): LootEntry | undefined {
 export function rollItem(items: ItemDb, t: LootTableDef, rng: Rng): Item | undefined {
   const e = pickEntry(t, rng);
   if (!e) return undefined;
-  if (itemDef(items, e.item).type === 'weapon') return createLootGun(items, e.item, rng);
+  if (itemDef(items, e.item).type === 'weapon')
+    return createLootGun(items, e.item, rng, e.attachments);
   const count = e.count ? nextIntIn(rng, e.count[0], e.count[1]) : 1;
   return createItem(items, e.item, Math.max(1, count), rng);
 }

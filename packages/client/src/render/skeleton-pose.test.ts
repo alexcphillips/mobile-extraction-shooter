@@ -444,18 +444,19 @@ describe('IK and the gun', () => {
     const grip = [0, -0.055, 0.005] as const;
     const pose = new Pose(skeleton);
     holdKnife(pose, grip);
-    close(at(pose, index.handR), [0.2, 1.1, -0.3], 3);
+    close(at(pose, index.handR), [0.14, 1.14, -0.28], 3);
     close(at(pose, index.handL), [-0.05, 1.3, -0.3], 3);
     // The knife's grip is in the right fist: the wrist where the fist's model has it, the
-    // blade forward and up, its edge down.
+    // blade lying sideways, in and forward, the palm down (the back of the hand up).
     const weapon = new THREE.Matrix4().fromArray(pose.weapon);
     const wrist = wristOnKnife(grip, new THREE.Vector3()).applyMatrix4(weapon);
     close(wrist.toArray(), at(pose, index.handR), 3);
     const blade = new THREE.Vector3(0, 0, -1).transformDirection(weapon);
-    expect(blade.z).toBeLessThan(-0.7);
-    expect(blade.y).toBeGreaterThan(0.2);
-    expect(new THREE.Vector3(0, -1, 0).transformDirection(weapon).y).toBeLessThan(-0.7);
-    // The slash: from by the right shoulder, through the middle at 0.5, to low on the left;
+    expect(blade.x).toBeLessThan(-0.7);
+    expect(blade.z).toBeLessThan(-0.4);
+    expect(Math.abs(blade.y)).toBeLessThan(0.2);
+    expect(new THREE.Vector3(1, 0, 0).transformDirection(weapon).y).toBeGreaterThan(0.9);
+    // The slash: level from out to the right, through the middle at 0.5, to the left;
     // every point in reach, and the guard stays up.
     const path = [0, 0.5, 1].map((p) => {
       const slash = new Pose(skeleton);
@@ -463,9 +464,9 @@ describe('IK and the gun', () => {
       close(at(slash, index.handL), [-0.05, 1.3, -0.3], 3);
       return at(slash, index.handR);
     });
-    close(path[0]!, [0.3, 1.45, -0.15], 3);
-    close(path[1]!, [0, 1.35, -0.48], 3);
-    close(path[2]!, [-0.15, 1.2, -0.32], 3);
+    close(path[0]!, [0.34, 1.3, -0.18], 3);
+    close(path[1]!, [0.02, 1.3, -0.47], 3);
+    close(path[2]!, [-0.17, 1.22, -0.3], 3);
     // The blade goes from right to left, its edge leading.
     const axes = [0, 1].map((p) => {
       const slash = new Pose(skeleton);

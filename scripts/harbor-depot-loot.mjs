@@ -61,7 +61,6 @@ export function depotLoot(nodes, lib, prefabs) {
   // ---- the offices, ground floor
   fill(['depot-loot-waiting-bag', 'depot-loot-waiting-backpack'], blend('personal-bag'));
   spots(ids('1-dispatch', 'chart-table'), blend('harbor-office'), { chance: 0.6 });
-  fill(ids('1-dispatch', 'filing-cabinet'), blend('records-cabinet'));
   fill(ids('1-charging-bay', 'tool-chest'), blend('tool-chest'));
   spotLoot(ids('1-charging-bay', 'workbench'), blend('electrician'));
 
@@ -100,7 +99,6 @@ export function depotGateLoot(nodes, lib, prefabs) {
   const L = lootPass(nodes, lib, prefabs);
   const at = (id) => nodes.filter((n) => n.prefab === id).map((n) => n.id);
   L.spotLoot([...at('clearance-counter'), ...at('monitor-desk')], blend('harbor-office'));
-  L.fill(at('filing-cabinet'), blend('records-cabinet'));
   L.done('depot gate');
   return nodes;
 }
@@ -112,6 +110,8 @@ export function depotYardLoot(nodes, lib, prefabs) {
   nodes.push(...crates);
   const L = lootPass(nodes, lib, prefabs);
   L.fill(crates.map((n) => n.id), blend('ship-cargo'));
+  // the best of the shipment, in one of the open containers a raid: a reason to look in each (the user's call)
+  for (const n of crates) L.spot(n.id, `${n.id}-find`, blend('high-value-cage'), { oneOf: 'depot-yard-find' });
   L.done('depot yard');
   return nodes;
 }

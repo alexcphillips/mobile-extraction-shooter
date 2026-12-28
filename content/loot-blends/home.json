@@ -2,11 +2,12 @@
   "formatVersion": 1,
   "id": "home",
   "name": "Home",
-  "about": "A home or living quarters: what people kept around them.",
+  "about": "What a home's cupboards and wardrobes hold: household things and what people keep on them, with a keepsake now and then. Craftwork is antique and rare, so a home is not where it comes from.",
   "mix": {
     "tables": {
       "household": 1,
-      "craftwork": 1.2,
+      "personal-kit": 0.4,
+      "craftwork": 0.15,
       "mythic-household": 0.003
     },
     "each": true

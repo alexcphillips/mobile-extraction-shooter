@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "legendary-medical",
+  "name": "Legendary medical",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "oximeter",
+      "weight": 0.17
+    },
+    {
+      "item": "biohazard-sample-case",
+      "weight": 0.15
+    },
+    {
+      "item": "medical-ventilator",
+      "weight": 0.14
+    },
+    {
+      "item": "military-defibrillator",
+      "weight": 0.14
+    },
+    {
+      "item": "vein-finder",
+      "weight": 0.13
+    },
+    {
+      "item": "cryo-sample-dewar",
+      "weight": 0.12
+    },
+    {
+      "item": "bionic-hand",
+      "weight": 0.12
+    },
+    {
+      "item": "surgical-robot-wrist",
+      "weight": 0.11
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "id": "weight",
+  "name": "Weight",
+  "vendor": "armorer",
+  "requires": ["pay-your-way"],
+  "minLevel": 6,
+  "description": "People buy plates and then fight like they've none. Put on something heavy, class three or better, and take down two of the other crews in it.",
+  "objectives": [
+    {
+      "id": "pmcs",
+      "type": "eliminate",
+      "count": 2,
+      "targets": ["pmc"],
+      "conditions": {
+        "armorLevel": 3
+      },
+      "text": "Kill PMCs, AI or players, in level 3 body armor or better"
+    }
+  ],
+  "rewards": {
+    "money": 18000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 3500
+  }
+}

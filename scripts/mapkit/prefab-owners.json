@@ -206,6 +206,7 @@
   "sample-cooler": "scripts/calder-decon-props.mjs",
   "sculpture-abstract": "scripts/calder-south-props.mjs",
   "sea-block": "scripts/harbor-stone-kit.mjs",
+  "serova-case": "scratchpad/serova.cjs",
   "ship-basins": "scripts/harbor-ship-cabin-kit.mjs",
   "ship-bench": "scripts/harbor-ship-cabin-kit.mjs",
   "ship-bridge-console": "scripts/harbor-ship-cabin-kit.mjs",

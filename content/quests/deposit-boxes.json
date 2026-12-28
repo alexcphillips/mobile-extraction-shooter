@@ -3,9 +3,9 @@
   "id": "deposit-boxes",
   "name": "Deposit boxes",
   "vendor": "fence",
-  "requires": ["buy-in"],
-  "minLevel": 6,
-  "description": "Somebody drilled at Calder bank's deposit room and gave up. The wall held. Find the key, get inside, and tell me what's left.",
+  "requires": ["case-the-bank"],
+  "minLevel": 5,
+  "description": "Somebody drilled at that room and gave up. The wall held. You've a key now, good for one turn: keep it in your vault till you're down there. Get inside, and tell me what's left.",
   "objectives": [
     {
       "id": "room",
@@ -19,6 +19,6 @@
     "money": 15000,
     "items": [],
     "rep": 0.1,
-    "xp": 3000
+    "xp": 2500
   }
 }

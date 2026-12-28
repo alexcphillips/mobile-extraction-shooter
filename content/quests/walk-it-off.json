@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "id": "walk-it-off",
+  "name": "Walk it off",
+  "vendor": "medic",
+  "requires": ["field-dressing"],
+  "minLevel": 7,
+  "description": "Splints run out before broken bones do. Get out of Calder on a broken leg or arm, and you'll know what you can push through.",
+  "objectives": [
+    {
+      "id": "out",
+      "type": "survive",
+      "map": "calder",
+      "conditions": {
+        "status": ["brokenLimb"]
+      },
+      "text": "Get out of Calder with a broken limb"
+    }
+  ],
+  "rewards": {
+    "money": 15000,
+    "items": [
+      {
+        "item": "surgery-kit"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 3500
+  }
+}

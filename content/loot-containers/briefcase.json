@@ -4,11 +4,7 @@
   "name": "Briefcase",
   "grid": [4, 2],
   "loot": {
-    "tables": {
-      "documents": 0.75,
-      "intel": 0.25
-    },
-    "each": true
+    "blend": "briefcase"
   },
   "maxEmpty": 0.1
 }

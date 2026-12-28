@@ -2,11 +2,13 @@
   "formatVersion": 1,
   "id": "crash-cart",
   "name": "Crash cart",
-  "about": "A hospital or sick bay's crash cart: emergency kit and medicine.",
+  "about": "A sick bay's crash cart: medicine, the kit to use it and ward equipment, with a long shot at the best of it.",
   "mix": {
     "tables": {
       "meds": 0.6,
-      "crash-cart": 0.5,
+      "medical-supplies": 0.3,
+      "medical-devices": 0.3,
+      "legendary-medical": 0.03,
       "mythic-medical": 0.01
     },
     "each": true

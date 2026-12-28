@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "id": "wagon-freight",
+  "name": "A wagon's freight",
+  "about": "Freight in a rail wagon's crates: building stock, plant and machine parts, a top piece rarely.",
+  "mix": {
+    "tables": {
+      "building-materials": 0.5,
+      "building-services": 0.25,
+      "fabrication-stock": 0.2,
+      "machine-parts": 0.25,
+      "household": 0.15,
+      "hand-tools": 0.1,
+      "legendary-industrial": 0.05,
+      "mythic-industrial": 0.006
+    },
+    "each": true
+  }
+}

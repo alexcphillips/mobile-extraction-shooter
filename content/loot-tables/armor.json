@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "armor",
+  "name": "Armor",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "riot-helmet",
+      "weight": 1
+    },
+    {
+      "item": "scout-high-cut",
+      "weight": 0.8
+    },
+    {
+      "item": "police-vest",
+      "weight": 1
+    },
+    {
+      "item": "vest-repair-kit",
+      "weight": 1
+    },
+    {
+      "item": "helmet-repair-kit",
+      "weight": 0.7
+    },
+    {
+      "item": "echo-headset",
+      "weight": 0.8
+    },
+    {
+      "item": "basic-headset",
+      "weight": 0.6
+    },
+    {
+      "item": "clearguard-riot-visor",
+      "weight": 0.4
+    }
+  ]
+}

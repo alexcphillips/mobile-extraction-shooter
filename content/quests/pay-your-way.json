@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "pay-your-way",
+  "name": "Pay your way",
+  "vendor": "armorer",
+  "requires": ["dressed-for-it"],
+  "minLevel": 4,
+  "description": "Armor costs, and so does everything else. Come out of Calder with a haul worth the trip: found in there, not carried in.",
+  "objectives": [
+    {
+      "id": "out",
+      "type": "survive",
+      "map": "calder",
+      "foundValue": 100000,
+      "text": "Get out of Calder with 100,000 worth of found loot"
+    }
+  ],
+  "rewards": {
+    "money": 10000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 2500
+  }
+}

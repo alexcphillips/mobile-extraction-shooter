@@ -51,6 +51,10 @@
     {
       "item": "tandem-combo-sight",
       "weight": 0.05
+    },
+    {
+      "item": "offset-reflex-sight",
+      "weight": 0.15
     }
   ]
 }

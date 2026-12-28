@@ -129,6 +129,29 @@ describe('loot tables', () => {
     expect(lootRounds(db, 'round')).toEqual(['soft', 'fmj']);
   });
 
+  it('fits a kitted gun’s parts by their chance, one a slot', () => {
+    const kitted = table(
+      'kitted',
+      [1, 1],
+      [
+        {
+          item: 'rifle',
+          weight: 1,
+          // the second optic has no slot left; the 0.5 part is there about half the time
+          attachments: [{ item: 'scope' }, { item: 'combo-scope' }],
+        },
+      ],
+    )[1];
+    const rng = createRng(5);
+    for (let i = 0; i < 20; i++) {
+      const gun = rollTable(items, kitted, rng)[0]!;
+      expect(Object.values(gun.attachments!).filter(Boolean)).toEqual(['scope']);
+    }
+    // a plain entry still comes bare
+    const bare = rollTable(items, tables.get('guns')!, rng)[0]!;
+    expect(Object.values(bare.attachments!).filter(Boolean)).toEqual([]);
+  });
+
   it('fills containers from their markers’ tables, the same for the same seed', () => {
     const map = {
       markers: [

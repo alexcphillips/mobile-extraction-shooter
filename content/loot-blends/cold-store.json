@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "cold-store",
+  "name": "Cold store",
+  "about": "A restaurant's cold room: the kitchen's food, and the fine goods kept under lock for the best tables.",
+  "mix": {
+    "tables": {
+      "diner": 1,
+      "luxuries": 0.3
+    },
+    "each": true
+  }
+}

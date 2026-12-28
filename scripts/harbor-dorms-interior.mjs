@@ -208,8 +208,8 @@ function lay(thing, r, v) {
       return [piece('dorm-locker', rect, room, { yaw })];
     }
     case 'toolbox':
-      // searchable like every toolbox (the user's rule: lootable all or nothing); the plan names hand tools
-      return [{ ...piece('toolbox', rect, room), loot: { container: 'toolbox', mix: { tables: { 'hand-tools': 1 }, empty: 0.25 } } }];
+      // searchable like every toolbox (the user's rule: lootable all or nothing); the plan names the toolbox blend
+      return [{ ...piece('toolbox', rect, room), loot: { container: 'toolbox', mix: { blend: 'toolbox', empty: 0.25 } } }];
     case 'bookcase':
       return [piece(v % 2 ? 'dorm-bookcase-bare' : 'dorm-bookcase', rect, room)];
     case 'mattress (floor)':

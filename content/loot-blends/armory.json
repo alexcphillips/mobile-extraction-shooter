@@ -6,7 +6,8 @@
   "mix": {
     "tables": {
       "weapons": 0.3,
-      "attachments": 1,
+      "attachments": 0.85,
+      "optics": 0.15,
       "ammo": 0.6
     },
     "each": true

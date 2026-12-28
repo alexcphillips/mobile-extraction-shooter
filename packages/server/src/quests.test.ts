@@ -9,7 +9,7 @@ const items = loadItems();
 async function signedIn() {
   const client = new TestClient(testEnv());
   await client.register();
-  // field-dressing needs PMC level 3.
+  // case-notes needs PMC level 2.
   await client.editProfile((p) => (p.xp = xpForLevel(3)));
   return client;
 }
@@ -17,40 +17,38 @@ async function signedIn() {
 describe('quests', () => {
   it('accept, hand over from the stash and complete, once per version', async () => {
     const client = await signedIn();
-    expect(questDef('field-dressing')).toBeDefined();
+    expect(questDef('case-notes')).toBeDefined();
     let me = await client.ok('GET', '/profile');
     const locked = await client.fails('POST', '/quests/test-notes/accept', { version: me.version });
     expect(locked.message).toMatch(/first/);
-    me = await client.ok('POST', '/quests/field-dressing/accept', { version: me.version });
-    expect(me.profile.quests['field-dressing']).toEqual({ status: 'active', progress: {} });
-    const retry = await client.fails('POST', '/quests/field-dressing/accept', {
+    me = await client.ok('POST', '/quests/case-notes/accept', { version: me.version });
+    expect(me.profile.quests['case-notes']).toEqual({ status: 'active', progress: {} });
+    const retry = await client.fails('POST', '/quests/case-notes/accept', {
       version: me.version - 1,
     });
     expect(retry.error).toBe('stale');
 
-    const kitPacks = countOf(me.profile.stash[0]!, 'sterile-dressing-pack');
-    const kitMedkits = countOf(me.profile.stash[0]!, 'field-first-aid-kit');
+    const kitNotes = countOf(me.profile.stash[0]!, 'laboratory-notebook');
+    const kitBandages = countOf(me.profile.stash[0]!, 'bandage');
     await client.editProfile((p) => {
       for (let i = 0; i < 2; i++)
-        addItem(items, p.stash[0]!, createItem(items, 'sterile-dressing-pack'));
+        addItem(items, p.stash[0]!, createItem(items, 'laboratory-notebook'));
     });
     me = await client.ok('GET', '/profile');
-    const notYet = await client.fails('POST', '/quests/field-dressing/complete', {
+    const notYet = await client.fails('POST', '/quests/case-notes/complete', {
       version: me.version,
     });
     expect(notYet.message).toMatch(/isn't finished/);
-    const give = { version: me.version, objective: 'sterile-dressing-pack' };
-    me = await client.ok('POST', '/quests/field-dressing/hand-over', give);
+    const give = { version: me.version, objective: 'notebook' };
+    me = await client.ok('POST', '/quests/case-notes/hand-over', give);
     // It wants one: one of the two is left.
-    expect(countOf(me.profile.stash[0]!, 'sterile-dressing-pack')).toBe(kitPacks + 1);
-    expect((await client.fails('POST', '/quests/field-dressing/hand-over', give)).error).toBe(
-      'stale',
-    );
+    expect(countOf(me.profile.stash[0]!, 'laboratory-notebook')).toBe(kitNotes + 1);
+    expect((await client.fails('POST', '/quests/case-notes/hand-over', give)).error).toBe('stale');
     const money = me.profile.money;
-    me = await client.ok('POST', '/quests/field-dressing/complete', { version: me.version });
-    expect(me.profile.quests['field-dressing']).toEqual({ status: 'done' });
-    expect(me.profile.money).toBe(money + questDef('field-dressing')!.rewards.money);
-    expect(countOf(me.profile.stash[0]!, 'field-first-aid-kit')).toBe(kitMedkits + 1);
+    me = await client.ok('POST', '/quests/case-notes/complete', { version: me.version });
+    expect(me.profile.quests['case-notes']).toEqual({ status: 'done' });
+    expect(me.profile.money).toBe(money + questDef('case-notes')!.rewards.money);
+    expect(countOf(me.profile.stash[0]!, 'bandage')).toBe(kitBandages + 1);
     // The next in the chain opens.
     me = await client.ok('POST', '/quests/test-notes/accept', { version: me.version });
     expect(me.profile.quests['test-notes']?.status).toBe('active');
@@ -61,19 +59,15 @@ describe('quests', () => {
     const me = await client.ok('GET', '/profile');
     const v = { version: me.version };
     expect((await client.fails('POST', '/quests/nobody/accept', v)).error).toBe('not-found');
-    expect((await client.fails('POST', '/quests/field-dressing/steal', v)).error).toBe('not-found');
-    expect((await client.fails('POST', '/quests/field-dressing/toString', v)).error).toBe(
-      'not-found',
-    );
-    expect((await client.fails('POST', '/quests/field-dressing/accept', {})).error).toBe(
-      'bad-request',
-    );
+    expect((await client.fails('POST', '/quests/case-notes/steal', v)).error).toBe('not-found');
+    expect((await client.fails('POST', '/quests/case-notes/toString', v)).error).toBe('not-found');
+    expect((await client.fails('POST', '/quests/case-notes/accept', {})).error).toBe('bad-request');
     const bad = { version: me.version, objective: 'nope' };
-    await client.ok('POST', '/quests/field-dressing/accept', v);
+    await client.ok('POST', '/quests/case-notes/accept', v);
     const after = await client.ok('GET', '/profile');
     expect(
       (
-        await client.fails('POST', '/quests/field-dressing/hand-over', {
+        await client.fails('POST', '/quests/case-notes/hand-over', {
           ...bad,
           version: after.version,
         })

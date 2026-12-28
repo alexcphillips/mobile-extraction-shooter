@@ -4,35 +4,165 @@
   "name": "Weapons",
   "rolls": [1, 1],
   "items": [
-    { "item": "akm", "weight": 0.4 },
-    { "item": "aks-74u", "weight": 0.6 },
-    { "item": "ak-74m", "weight": 0.5 },
-    { "item": "sks", "weight": 0.6 },
-    { "item": "aug-a3", "weight": 0.3 },
-    { "item": "mp5", "weight": 0.7 },
-    { "item": "mp7", "weight": 0.2 },
-    { "item": "mpx", "weight": 0.3 },
-    { "item": "ump45", "weight": 0.7 },
-    { "item": "adar", "weight": 0.8 },
-    { "item": "m416", "weight": 0.2 },
-    { "item": "g3", "weight": 0.15 },
-    { "item": "rpk-16", "weight": 0.15 },
-    { "item": "mp-133", "weight": 0.8 },
-    { "item": "saiga-12", "weight": 0.25 },
-    { "item": "m9a3", "weight": 1.6 },
-    { "item": "p226", "weight": 0.8 },
-    { "item": "g18c", "weight": 0.25 },
-    { "item": "glock-17", "weight": 1.2 },
-    { "item": "m1911a1", "weight": 0.9 },
-    { "item": "five-seven", "weight": 0.4 },
-    { "item": "python", "weight": 0.6 },
-    { "item": "desert-eagle", "weight": 0.25 },
-    { "item": "r93", "weight": 0.4 },
-    { "item": "svt-40", "weight": 0.5 },
-    { "item": "sv-98", "weight": 0.3 },
-    { "item": "uzi", "weight": 0.8 },
-    { "item": "uzi-pro", "weight": 0.3 },
-    { "item": "smoke-grenade", "weight": 0.6 },
-    { "item": "frag-grenade", "weight": 0.4 }
+    {
+      "item": "akm",
+      "weight": 0.4
+    },
+    {
+      "item": "aks-74u",
+      "weight": 0.6
+    },
+    {
+      "item": "ak-74m",
+      "weight": 0.5
+    },
+    {
+      "item": "sks",
+      "weight": 0.6
+    },
+    {
+      "item": "aug-a3",
+      "weight": 0.3
+    },
+    {
+      "item": "mp5",
+      "weight": 0.7
+    },
+    {
+      "item": "mp7",
+      "weight": 0.2
+    },
+    {
+      "item": "mpx",
+      "weight": 0.3
+    },
+    {
+      "item": "ump45",
+      "weight": 0.7
+    },
+    {
+      "item": "adar",
+      "weight": 0.8
+    },
+    {
+      "item": "m416",
+      "weight": 0.2
+    },
+    {
+      "item": "g3",
+      "weight": 0.15
+    },
+    {
+      "item": "rpk-16",
+      "weight": 0.15
+    },
+    {
+      "item": "mp-133",
+      "weight": 0.8
+    },
+    {
+      "item": "saiga-12",
+      "weight": 0.25
+    },
+    {
+      "item": "m9a3",
+      "weight": 1.6
+    },
+    {
+      "item": "p226",
+      "weight": 0.8
+    },
+    {
+      "item": "g18c",
+      "weight": 0.25
+    },
+    {
+      "item": "glock-17",
+      "weight": 1.2
+    },
+    {
+      "item": "m1911a1",
+      "weight": 0.9
+    },
+    {
+      "item": "five-seven",
+      "weight": 0.4
+    },
+    {
+      "item": "python",
+      "weight": 0.6
+    },
+    {
+      "item": "desert-eagle",
+      "weight": 0.25
+    },
+    {
+      "item": "r93",
+      "weight": 0.4
+    },
+    {
+      "item": "svt-40",
+      "weight": 0.5
+    },
+    {
+      "item": "sv-98",
+      "weight": 0.3
+    },
+    {
+      "item": "uzi",
+      "weight": 0.8
+    },
+    {
+      "item": "uzi-pro",
+      "weight": 0.3
+    },
+    {
+      "item": "smoke-grenade",
+      "weight": 0.6
+    },
+    {
+      "item": "frag-grenade",
+      "weight": 0.4
+    },
+    {
+      "item": "k10",
+      "weight": 0.25
+    },
+    {
+      "item": "p90",
+      "weight": 0.35
+    },
+    {
+      "item": "scar-h",
+      "weight": 0.2
+    },
+    {
+      "item": "mcx-spear",
+      "weight": 0.15
+    },
+    {
+      "item": "pkm",
+      "weight": 0.12
+    },
+    {
+      "item": "m250",
+      "weight": 0.1
+    },
+    {
+      "item": "aa-12",
+      "weight": 0.15
+    },
+    {
+      "item": "as-val",
+      "weight": 0.25
+    },
+    {
+      "item": "vss",
+      "weight": 0.25
+    },
+    {
+      "item": "awm",
+      "weight": 0.1
+    }
   ]
 }

@@ -5,7 +5,7 @@
   "about": "A pharmacy's or first-aid room's shelves.",
   "mix": {
     "tables": {
-      "medicine-cabinet": 1,
+      "medical-supplies": 1,
       "meds": 0.67,
       "mythic-medical": 0.01
     },

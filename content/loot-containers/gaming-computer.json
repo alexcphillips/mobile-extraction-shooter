@@ -4,11 +4,7 @@
   "name": "Gaming computer",
   "grid": [3, 4],
   "loot": {
-    "tables": {
-      "computer-parts": 1,
-      "legendary-electronics": 0.1
-    },
-    "each": true
+    "blend": "gaming-computer"
   },
   "maxEmpty": 0.1
 }

@@ -755,28 +755,34 @@ export function gunInHand(
 
 /**
  * The knife and empty hands (2026-11-13), by IK from the shoulders, in the character's
- * frame. Ready: the knife low and forward of the right hip, point forward and up; the left
- * hand up in front of the chest as a guard. A slash sweeps the right hand from drawn back
- * by the right shoulder, across the front at full stretch, to low on the left. Empty: arms
+ * frame. Ready, as first person holds it (viewmodel.ts): the forearm across the belly, the
+ * palm down and the blade lying sideways, point in and forward; the left hand up in front
+ * of the chest as a guard. A slash sweeps the right hand level, from drawn back out to the
+ * right, across the front at full stretch, to the left, the point tipped up. Empty: arms
  * hanging, a little bent, elbows back. The sim's arm zones for each are fitted to these.
  */
 export const KNIFE = {
-  /** The right wrist, ready, and the blade turned in (left) and tipped up (radians). */
-  ready: [0.2, 1.1, -0.3],
-  readyYaw: 0.25,
-  readyTip: 0.5,
+  /**
+   * The right wrist, ready, and the blade turned in (left), tipped up and rolled about
+   * itself so the palm is down (radians).
+   */
+  ready: [0.14, 1.14, -0.28],
+  readyYaw: 0.95,
+  readyTip: 0.1,
+  readyRoll: 1.35,
   /** The left wrist, guarding. */
   guard: [-0.05, 1.3, -0.3],
   /** The slash's right-wrist path: start, middle (at p = 0.5) and end. */
   slash: [
-    [0.3, 1.45, -0.15],
-    [0.0, 1.35, -0.48],
-    [-0.15, 1.2, -0.32],
+    [0.34, 1.3, -0.18],
+    [0.02, 1.3, -0.47],
+    [-0.17, 1.22, -0.3],
   ],
   /** The blade turns from this far right of forward at the start to left at the end. */
   slashYaw: [-0.7, 0.9],
-  /** The edge leads the slash, left and down, the palm turned up. */
+  /** The edge leads the slash, left and down, the palm turned up and the point tipped up. */
   slashRoll: -1.1,
+  slashTip: 0.45,
 } as const;
 /** Empty hands: each wrist (the right's; the left mirrors it). */
 export const ARMS_DOWN = [0.21, 0.93, -0.06] as const;
@@ -827,7 +833,7 @@ export function holdKnife(
   );
   straightWrist(pose, index.forearmL, index.handL);
   if (slash < 0) {
-    knifeArm(pose, target.fromArray(KNIFE.ready), KNIFE.readyYaw, KNIFE.readyTip, 0);
+    knifeArm(pose, target.fromArray(KNIFE.ready), KNIFE.readyYaw, KNIFE.readyTip, KNIFE.readyRoll);
   } else {
     // A curve through start, middle and end (a quadratic Bézier through the middle at 0.5).
     const [s0, s1, s2] = KNIFE.slash;
@@ -838,7 +844,7 @@ export function holdKnife(
       v1.setComponent(k, u * u * s0[k]! + 2 * u * p * c + p * p * s2[k]!);
     }
     const yaw = KNIFE.slashYaw[0] + (KNIFE.slashYaw[1] - KNIFE.slashYaw[0]) * p;
-    knifeArm(pose, target.copy(v1), yaw, 0, KNIFE.slashRoll);
+    knifeArm(pose, target.copy(v1), yaw, KNIFE.slashTip, KNIFE.slashRoll);
   }
   knifeHand.fromArray(pose.world, index.handR * 16).multiply(knifeInHand(grip, gunMatrix));
   knifeHand.toArray(pose.weapon);

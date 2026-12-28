@@ -4,7 +4,7 @@
 // moved from its place there to its place on the plan. What's new is what the trim needs: the wall
 // and fence runs on their panels' 3 m, the ground, the pylon and its wires.
 //
-// - Left out: loot, keys and quest markers (set last, for the whole map), the trapdoor with its
+// - Left out: loot and quest markers (set for the whole map: harbor-loot.mjs), the trapdoor with its
 //   ladder and rail, the tunnel, the dig, the roller gate and its switch.
 // - substation(): everything in the build's own frame, turned half round by the group it goes in
 //   (FRAME). substationLine(): the pylon and wires, in map coordinates. y 0 is the ground.
@@ -27,6 +27,7 @@ function bare(n) {
   if (n.type === 'questMarker' || n.type === 'lootSpawn' || n.prefab === 'elevator-power-switch') return [];
   const { loot, lootTable, key, switch: _, ...rest } = n;
   if (n.name === 'Store door') rest.name = 'Parts shed'; // storage, never a shop (the user's call)
+  if (n.name === 'Substation key room') rest.key = 'harbor-substation-key';
   return [{ ...rest, ...(n.nodes && { nodes: n.nodes.flatMap(bare) }) }];
 }
 const BUILD = (doc.nodes ?? doc).flatMap(bare);

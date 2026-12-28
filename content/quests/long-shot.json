@@ -3,31 +3,31 @@
   "id": "long-shot",
   "name": "Long shot",
   "vendor": "guns-ammo-vendor",
-  "requires": ["hold-the-line"],
-  "minLevel": 11,
-  "description": "Anyone can spray a room. Take a bolt gun, find your range, and drop three of the other crews from far enough out that they never knew where it came from.",
+  "requires": ["room-by-room"],
+  "minLevel": 6,
+  "description": "Anyone can spray a room. Take a bolt gun, find your range, and drop two of them from far enough out that they never knew where it came from.",
   "objectives": [
     {
       "id": "pmcs",
       "type": "eliminate",
-      "count": 3,
-      "targets": ["pmc"],
+      "count": 2,
       "conditions": {
         "weapons": ["sv-98", "awm", "r93"],
         "distance": {
-          "min": 80
+          "min": 40
         }
-      }
+      },
+      "text": "Kill anyone from over 40 m with a bolt-action rifle"
     }
   ],
   "rewards": {
-    "money": 25000,
+    "money": 18000,
     "items": [
       {
         "item": "harrow-6x-scope"
       }
     ],
     "rep": 0.1,
-    "xp": 6000
+    "xp": 3000
   }
 }

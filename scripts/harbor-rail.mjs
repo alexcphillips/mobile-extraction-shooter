@@ -8,7 +8,7 @@
 // - The workshops and stores along the north side, two offices over them, the U stair, the gallery,
 //   the footbridge over the engines and the stair down the south wall; the locked parts store.
 // - The signal box, relays below and the lever room above.
-// The furniture is harbor-rail-interior.mjs. Not yet: the outsides, the yard, loot.
+// The furniture is harbor-rail-interior.mjs. Its loot is harbor-loot.mjs.
 import { FLOOR, FLOORS, PIT_DEPTH, PITS, RANGE, ROADS, SHED, SIDING, SIGNAL, SIGNAL_FLOOR, WING } from './harbor-rail-plan.mjs';
 import { box, r2, r3 } from './mapkit/nodes.mjs';
 import { railing, WELL_LIP } from './mapkit/railing.mjs';

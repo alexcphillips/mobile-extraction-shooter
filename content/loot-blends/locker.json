@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "locker",
+  "name": "Locker",
+  "about": "A locker: someone's things, a rig now and then.",
+  "mix": {
+    "tables": {
+      "household": 1,
+      "rigs": 0.15
+    }
+  }
+}

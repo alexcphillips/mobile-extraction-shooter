@@ -1,0 +1,256 @@
+{
+  "formatVersion": 14,
+  "id": "infusion-pump",
+  "name": "Infusion pump",
+  "type": "loot",
+  "size": [2, 2],
+  "value": 27000,
+  "weight": 2.5,
+  "rarity": "epic",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.03, 0.01, 0.11],
+        "name": "foot left",
+        "group": "case",
+        "pos": [-0.07, 0.005, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.01, 0.11],
+        "name": "foot right",
+        "group": "case",
+        "pos": [0.07, 0.005, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.2, 0.24, 0.13],
+        "name": "case",
+        "group": "case",
+        "pos": [0, 0.13, 0],
+        "color": "#e4e5e1"
+      },
+      {
+        "type": "box",
+        "size": [0.196, 0.008, 0.002],
+        "name": "front stripe",
+        "group": "case",
+        "pos": [0, 0.03, -0.0658],
+        "color": "#2a8f8a"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.008, 0.126],
+        "name": "side stripe",
+        "group": "case",
+        "pos": [-0.1008, 0.03, 0],
+        "color": "#2a8f8a"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.006, 0.07],
+        "name": "vent 1",
+        "group": "case",
+        "pos": [-0.1008, 0.19, 0.015],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.006, 0.07],
+        "name": "vent 2",
+        "group": "case",
+        "pos": [-0.1008, 0.205, 0.015],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.128, 0.19, 0.006],
+        "name": "door",
+        "group": "door",
+        "pos": [-0.032, 0.142, -0.068],
+        "color": "#cfd1cd"
+      },
+      {
+        "type": "box",
+        "size": [0.108, 0.07, 0.003],
+        "name": "screen bezel",
+        "group": "door",
+        "pos": [-0.032, 0.192, -0.0722],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.096, 0.058, 0.002],
+        "name": "screen",
+        "group": "door",
+        "pos": [-0.032, 0.192, -0.0742],
+        "color": "#2a5d9c"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.02, 0.001],
+        "name": "rate readout",
+        "group": "door",
+        "pos": [-0.05, 0.2, -0.0754],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.007, 0.001],
+        "name": "volume bar",
+        "group": "door",
+        "pos": [-0.04, 0.174, -0.0754],
+        "color": "#39ff6a"
+      },
+      {
+        "type": "box",
+        "size": [0.028, 0.02, 0.003],
+        "name": "key 1",
+        "group": "door",
+        "pos": [-0.068, 0.128, -0.0722],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.028, 0.02, 0.003],
+        "name": "key 2",
+        "group": "door",
+        "pos": [-0.03200000000000001, 0.128, -0.0722],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.028, 0.02, 0.003],
+        "name": "key 3",
+        "group": "door",
+        "pos": [0.00399999999999999, 0.128, -0.0722],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.028, 0.02, 0.003],
+        "name": "key 4",
+        "group": "door",
+        "pos": [-0.068, 0.098, -0.0722],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.028, 0.02, 0.003],
+        "name": "key 5",
+        "group": "door",
+        "pos": [-0.03200000000000001, 0.098, -0.0722],
+        "color": "#5c9a4a"
+      },
+      {
+        "type": "box",
+        "size": [0.028, 0.02, 0.003],
+        "name": "key 6",
+        "group": "door",
+        "pos": [0.00399999999999999, 0.098, -0.0722],
+        "color": "#c8312b"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.05, 0.008],
+        "name": "door latch",
+        "group": "door",
+        "pos": [0.026, 0.08, -0.07250000000000001],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.236, 0.002],
+        "name": "channel",
+        "group": "tube",
+        "pos": [0.068, 0.13, -0.0656],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.005,
+        "height": 0.3,
+        "name": "tube",
+        "group": "tube",
+        "pos": [0.068, 0.158, -0.07100000000000001],
+        "color": "#dfeaf0",
+        "sides": 5
+      },
+      {
+        "type": "box",
+        "size": [0.022, 0.06, 0.006],
+        "name": "pump fingers",
+        "group": "tube",
+        "pos": [0.068, 0.13, -0.069],
+        "color": "#d8461c"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.005,
+        "height": 0.09,
+        "name": "tube tail",
+        "group": "tube",
+        "pos": [0.068, 0.006, -0.115],
+        "color": "#dfeaf0",
+        "sides": 5,
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.03, 0.014],
+        "name": "handle post 1",
+        "group": "top",
+        "pos": [-0.055, 0.265, 0.02],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.03, 0.014],
+        "name": "handle post 2",
+        "group": "top",
+        "pos": [0.03, 0.265, 0.02],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.11, 0.012, 0.018],
+        "name": "handle grip",
+        "group": "top",
+        "pos": [-0.0125, 0.286, 0.02],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.008, 0.02],
+        "name": "alarm lamp",
+        "group": "top",
+        "pos": [-0.03, 0.254, -0.04],
+        "color": "#f0a01e"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.07, 0.04],
+        "name": "pole clamp",
+        "group": "clamp",
+        "pos": [0, 0.15, 0.085],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.02,
+        "height": 0.03,
+        "name": "clamp knob",
+        "group": "clamp",
+        "pos": [-0.05, 0.15, 0.09],
+        "color": "#141516",
+        "sides": 6,
+        "roll": 90
+      }
+    ]
+  },
+  "shortName": "Inf. pump",
+  "category": "Medical item"
+}

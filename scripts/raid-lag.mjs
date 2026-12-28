@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // How each recent raid ran: frame rate, load time and rubber-banding (pulled back, jumps,
 // stalls, dropped inputs), one row a raid; with --raid or --last, one raid's timeline of
-// when the connection faltered (NetMark), set against how it ended. Read from the live
+// when the connection faltered (NetMark) and the player's shots as the raid server judged
+// them (RaidShots, in bursts), set against how it ended. Read from the live
 // database (read-only; needs this machine's wrangler sign-in). The board shows only medians.
 //
 //   node scripts/raid-lag.mjs [--days 1] [--who <username>] [--map <raid id>] [--local]
@@ -9,7 +10,7 @@
 //
 // --days 1 is since midnight today (this machine's time); 2 adds yesterday, and so on.
 // --local reads wrangler's local database instead. Per-minute figures match the board's.
-// Raids from before the marks were kept have no timeline.
+// Raids from before the marks were kept have no timeline; from before shots were, no shots.
 import { execFile } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,7 +52,13 @@ const sql = `SELECT r.id, r.started_at AS t, a.username AS who, r.raid AS map, r
   ${j('perf.graphics')} AS gfx, ${j('perf.fps')} AS fps, ${j('perf.low')} AS low,
   ${j('perf.loadMs')} AS loadMs, ${j('net.corrections')} AS corr, ${j('net.pulled')} AS pulled,
   ${j('net.snaps')} AS snaps, ${j('net.held')} AS held, ${j('net.dropped')} AS dropped,
-  ${one ? j('net.marks') : `json_array_length(${j('net.marks')})`} AS marks
+  ${one ? j('net.marks') : `json_array_length(${j('net.marks')})`} AS marks${
+    one
+      ? `,
+  ${j('shots')} AS shots, ${j('net.shown')} AS shown, ${j('net.shownHits')} AS shownHits,
+  ${j('net.lostHits')} AS lostHits`
+      : ''
+  }
   FROM raids r JOIN accounts a ON a.id = r.account_id
   ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
   ORDER BY r.started_at ${one ? 'DESC LIMIT 2' : ''}`;
@@ -114,9 +121,59 @@ function describe(m) {
       return ['phone', `ran too far ahead: cut ${m.amount} inputs it had shown`];
     case 'freeze':
       return ['phone', `its own frames stopped for ${fmt(m.amount / 1000, 2)} s`];
+    case 'lost':
+      return ['phone', `drew ${m.amount} shots striking someone that the server judged misses`];
     default:
       return ['?', JSON.stringify(m)];
   }
+}
+
+/** Shots less than this many ticks apart are one burst, one line of the timeline. */
+const BURST_GAP = TICK_RATE;
+
+/** A raid's ShotMarks as timeline rows, a burst each: what they struck and how they were judged. */
+function bursts(shots) {
+  const out = [];
+  let burst = [];
+  const close = () => {
+    if (!burst.length) return;
+    const hits = burst.filter((m) => m.hit === 'character');
+    const struck = new Map();
+    for (const m of hits) struck.set(m.target ?? '?', (struck.get(m.target ?? '?') ?? 0) + 1);
+    const reach = (list) => {
+      const d = list.map((m) => m.dist);
+      const [lo, hi] = [Math.min(...d), Math.max(...d)];
+      return hi - lo < 1 ? `${fmt(hi)} m` : `${fmt(lo)}-${fmt(hi)} m`;
+    };
+    const parts = [
+      hits.length
+        ? `${hits.length} hit (${[...struck].map(([t, n]) => `${t}${n > 1 ? ` x${n}` : ''}`).join(', ')} at ${reach(hits)})`
+        : 'none hit',
+    ];
+    const world = burst.filter((m) => m.hit === 'world');
+    if (world.length) parts.push(`${world.length} struck the map at ${reach(world)}`);
+    const none = burst.length - hits.length - world.length;
+    if (none) parts.push(`${none} struck nothing`);
+    const capped = burst.filter((m) => m.asked > m.back);
+    if (capped.length) {
+      const short = Math.max(...capped.map((m) => m.asked - m.back)) / TICK_RATE;
+      parts.push(`${capped.length} judged up to ${fmt(short, 2)} s later than the phone saw`);
+    }
+    const stale = burst.filter((m) => m.stale).length;
+    if (stale) parts.push(`${stale} on a held trigger with no new input`);
+    out.push({
+      at: burst[0].at,
+      side: 'server',
+      text: `fired ${burst.length}: ${parts.join('; ')}`,
+    });
+    burst = [];
+  };
+  for (const m of shots) {
+    if (burst.length && m.at - burst[burst.length - 1].at >= BURST_GAP) close();
+    burst.push(m);
+  }
+  close();
+  return out;
 }
 
 if (!rows.length) {
@@ -134,22 +191,39 @@ if (one) {
   console.log(`Raid ${r.id}`);
   console.table([summary(r, true)]);
   const marks = r.marks ? JSON.parse(r.marks) : null;
+  const shots = r.shots ? JSON.parse(r.shots) : null;
+  if (shots) {
+    const drawn =
+      r.shown == null
+        ? 'its phone sent no count of its own'
+        : `its phone drew ${r.shown}, ${r.shownHits} striking someone` +
+          `, at least ${r.lostHits} of which the server judged misses`;
+    console.log(
+      `Shots: the server fired ${shots.fired}, ${shots.hit} hit; ${shots.capped} judged later ` +
+        `than the phone saw, ${shots.stale} on a held trigger with no new input; ${drawn}.`,
+    );
+  } else console.log('Shots: none fired, or the raid is from before shots were kept.');
   const end = r.secs ?? 0;
   const ended = `${r.outcome ?? 'open'}${r.detail ? ` (${r.detail})` : ''}`;
-  if (!marks) {
+  if (!marks && !shots) {
     console.log('No timeline: none was marked, or the raid is from before marks were kept.');
     console.log(`Ended at ${clock(end)}: ${ended}.`);
     process.exit(0);
   }
   console.log(`Timeline (raid clock; * = in the last ${BEFORE_END} s):`);
-  for (const m of marks) {
-    const at = m.at / TICK_RATE;
+  const lines = (marks ?? []).map((m) => {
     const [side, text] = describe(m);
+    return { at: m.at, side, text };
+  });
+  if (shots) lines.push(...bursts(shots.last));
+  lines.sort((a, b) => a.at - b.at);
+  for (const { at: tick, side, text } of lines) {
+    const at = tick / TICK_RATE;
     const near = end - at <= BEFORE_END ? '*' : ' ';
     console.log(`${near} ${clock(at).padStart(5)}  ${side.padEnd(6)}  ${text}`);
   }
   console.log(`  ${clock(end).padStart(5)}  ended   ${ended}`);
-  const close = marks.filter((m) => end - m.at / TICK_RATE <= BEFORE_END);
+  const close = (marks ?? []).filter((m) => end - m.at / TICK_RATE <= BEFORE_END);
   const stalled = close
     .filter((m) => m.kind === 'stall' || m.kind === 'quiet' || m.kind === 'late')
     .reduce((s, m) => s + m.ticks / TICK_RATE, 0);
@@ -173,4 +247,4 @@ if (netMins > 0) {
       `dropped ${fmt(sum('dropped') / netMins)} inputs/min`,
   );
 }
-console.log('One raid\'s timeline: --raid <id>, or --last.');
+console.log("One raid's timeline: --raid <id>, or --last.");

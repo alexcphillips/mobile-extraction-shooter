@@ -106,7 +106,7 @@ describe('quest editor', () => {
 
   // A chain of its own, so these don't hang on which quests content holds: FIRST → SECOND,
   // and LOOSE standing alone (copies of the quests in content/quests, relinked).
-  const FIRST = 'field-dressing';
+  const FIRST = 'case-notes';
   const SECOND = 'shiny-stock';
   const LOOSE = 'loose-end';
   const chained = () => {

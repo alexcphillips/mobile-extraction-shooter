@@ -4,12 +4,8 @@
   "name": "Filing cabinet",
   "grid": [4, 2],
   "loot": {
-    "tables": {
-      "documents": 1,
-      "gadgets": 0.25
-    },
-    "empty": 0.5,
-    "each": true
+    "blend": "records-cabinet",
+    "empty": 0.5
   },
   "maxEmpty": 0.1
 }

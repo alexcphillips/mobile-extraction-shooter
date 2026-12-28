@@ -2,11 +2,13 @@
   "formatVersion": 1,
   "id": "pharmacist",
   "name": "Pharmacist",
-  "about": "A pharmacy's back room: stock not yet on the shelves and the gear to dispense it.",
+  "about": "A pharmacy's back room: stock not yet on the shelves, the gear to dispense it, and a long shot at the best medical finds.",
   "mix": {
     "tables": {
       "medical-supplies": 1,
       "meds": 0.5,
+      "medical-devices": 0.2,
+      "legendary-medical": 0.05,
       "household": 0.4,
       "mythic-medical": 0.01
     },

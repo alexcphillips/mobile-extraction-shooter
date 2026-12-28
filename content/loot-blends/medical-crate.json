@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "medical-crate",
+  "name": "Medical crate",
+  "about": "A crate of medical stores: mostly medicine, some kit.",
+  "mix": {
+    "tables": {
+      "meds": 0.75,
+      "medical-supplies": 0.25
+    },
+    "each": true
+  }
+}

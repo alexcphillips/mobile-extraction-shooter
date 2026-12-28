@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "grid-stores",
+  "name": "Grid stores",
+  "about": "A substation's spares and switch rooms: grid electrical, a little plant and hand tools.",
+  "mix": {
+    "tables": {
+      "grid-electrical": 1,
+      "building-services": 0.15,
+      "hand-tools": 0.15,
+      "legendary-industrial": 0.03,
+      "mythic-electronics": 0.009
+    },
+    "each": true
+  }
+}

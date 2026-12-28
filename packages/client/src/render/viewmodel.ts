@@ -107,15 +107,17 @@ const PISTOL_HIP = new THREE.Vector3(0.12, -0.13, -0.38);
 const PISTOL_AIMED_Z = -0.26;
 /**
  * The knife is never aimed. It's keyed by the arm (knife-hold.ts → armKey), the knife
- * following from the fist. Held, the forearm comes up from the lower right, the thumb up and
- * the blade standing, leaning in. A swing cocks it back by the right shoulder, chops down
- * across the view with the edge leading and the palm turned up, and comes back.
+ * following from the fist. Held, the forearm comes in low from the right, the palm down and
+ * the blade lying across the view, point forward and in, under the middle of the screen so
+ * it never covers what's ahead. A swing draws it back out to the right as the
+ * palm rolls up, so the blade points ahead and up with its edge to the left, slashes level across
+ * the whole view with the edge leading, and rolls back to the hold.
  */
 const KNIFE = {
-  rest: armKey([0.16, -0.11, -0.45], [0.27, -0.4, -0.14], 0.3, 0.15),
-  back: armKey([0.22, -0.01, -0.38], [0.31, -0.31, -0.08], 2.17, -0.2),
-  through: armKey([0.05, -0.05, -0.52], [0.3, -0.3, -0.1], 1.3, 0.1),
-  end: armKey([-0.14, -0.13, -0.46], [0.2, -0.2, -0.05], 0.5, 0.25),
+  rest: armKey([0.15, -0.145, -0.44], [0.38, -0.27, -0.14], 0.2, 0.15),
+  back: armKey([0.34, -0.08, -0.36], [0.3, -0.3, -0.06], 2.4, -0.2),
+  through: armKey([0.05, -0.04, -0.52], [0.3, -0.28, -0.14], 2.45, 0.1),
+  end: armKey([-0.2, -0.12, -0.42], [0.12, -0.3, -0.12], 2.3, 0.3),
 } as const;
 /** The shares of a swing at which the knife is drawn back, and at the end of its cut. */
 const SWING_BACK = 0.16;

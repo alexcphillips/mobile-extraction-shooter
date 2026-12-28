@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "id": "grid-electrical",
+  "name": "Grid electrical",
+  "rolls": [
+    1,
+    2
+  ],
+  "items": [
+    {
+      "item": "high-voltage-inverter-board",
+      "weight": 5
+    },
+    {
+      "item": "avr-control-board",
+      "weight": 4.2
+    },
+    {
+      "item": "high-amp-circuit-breaker",
+      "weight": 4
+    },
+    {
+      "item": "insulation-roll",
+      "weight": 2
+    },
+    {
+      "item": "digital-thermostat",
+      "weight": 1.4
+    },
+    {
+      "item": "military-circuit-board",
+      "weight": 1.3
+    },
+    {
+      "item": "condenser-coil",
+      "weight": 0.6
+    }
+  ]
+}

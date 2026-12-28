@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "id": "aid-depot",
+  "name": "Aid depot",
+  "vendor": "medic",
+  "requires": ["the-register"],
+  "minLevel": 5,
+  "description": "They fed them from the supermarket and washed them down at the laundromat. Leave bandages at the depot for whoever's still out there, then go and see what became of the showers.",
+  "objectives": [
+    {
+      "id": "stash",
+      "type": "use",
+      "action": "stash",
+      "map": "calder",
+      "marker": "calder-quest-aid-depot",
+      "item": "bandage",
+      "count": 3,
+      "text": "Leave bandages at the supermarket's aid depot"
+    },
+    {
+      "id": "showers",
+      "type": "investigate",
+      "map": "calder",
+      "marker": "calder-quest-showers",
+      "text": "Check the laundromat's decontamination showers",
+      "step": 2
+    }
+  ],
+  "rewards": {
+    "money": 12000,
+    "items": [
+      {
+        "item": "cat-tourniquet"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 3000
+  }
+}

@@ -4,17 +4,7 @@
   "name": "Metal cabinet",
   "grid": [3, 5],
   "loot": {
-    "tables": {
-      "household": 0.3,
-      "documents": 0.2,
-      "hand-tools": 0.15,
-      "building-materials": 0.08,
-      "building-services": 0.1,
-      "electrical": 0.1,
-      "machine-parts": 0.05,
-      "fabrication-stock": 0.08,
-      "legendary-industrial": 0.01
-    },
+    "blend": "metal-cabinet",
     "empty": 0.15
   },
   "maxEmpty": 0.1

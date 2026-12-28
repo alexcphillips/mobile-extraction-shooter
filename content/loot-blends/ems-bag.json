@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "ems-bag",
+  "name": "EMS bag",
+  "about": "A medic's field bag: medicine and hand kit, nothing that needs a trolley.",
+  "mix": {
+    "tables": {
+      "meds": 0.6,
+      "medical-supplies": 0.5
+    },
+    "each": true
+  }
+}

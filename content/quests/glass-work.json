@@ -3,29 +3,29 @@
   "id": "glass-work",
   "name": "Glass work",
   "vendor": "attachments-vendor",
-  "requires": ["quiet-work"],
-  "minLevel": 14,
-  "description": "Good glass is wasted on a body shot. Put a real scope on something and take three of the other crews through the head with it.",
+  "requires": ["close-work"],
+  "minLevel": 6,
+  "description": "Good glass is wasted on a body shot. Put a real scope on something and take two of them through the head with it.",
   "objectives": [
     {
       "id": "heads",
       "type": "eliminate",
-      "count": 3,
-      "targets": ["pmc"],
+      "count": 2,
       "conditions": {
         "zoom": 3,
         "hit": ["head"]
-      }
+      },
+      "text": "Kill anyone with a headshot through a 3× scope or stronger"
     }
   ],
   "rewards": {
-    "money": 40000,
+    "money": 20000,
     "items": [
       {
-        "item": "longwatch-10x-scope"
+        "item": "rally-combat-sight"
       }
     ],
     "rep": 0.1,
-    "xp": 9000
+    "xp": 3000
   }
 }

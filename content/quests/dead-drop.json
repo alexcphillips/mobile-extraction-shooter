@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "id": "dead-drop",
+  "name": "Dead drop",
+  "vendor": "fence",
+  "requires": ["buy-in"],
+  "minLevel": 6,
+  "description": "Some of the scavs carry for me now. Leave a pack of cigarettes in the museum's back store, and don't shoot my carriers on the way: kill one and the drop's off for that run.",
+  "objectives": [
+    {
+      "id": "drop",
+      "type": "use",
+      "action": "stash",
+      "map": "calder",
+      "marker": "calder-quest-dead-drop",
+      "item": "cigarette-carton",
+      "count": 1,
+      "seconds": 5,
+      "noKills": ["scav"],
+      "text": "Stash a pack of cigarettes in the museum's store, without killing a scav"
+    }
+  ],
+  "rewards": {
+    "money": 10000,
+    "items": [
+      {
+        "item": "hotel-command-key",
+        "left": 1
+      }
+    ],
+    "rep": 0.1,
+    "xp": 3000
+  }
+}

@@ -219,7 +219,7 @@ describe('hit zones', () => {
     // Empty hands hang by the sides, past the stomach.
     expect(at(undefined, 1.0, -0.245)).toBe(RIGHT_ARM);
     expect(at('rifle', 1.0, -0.245)).toBe(null);
-    // The knife is held low and forward of the right hip.
+    // The knife arm comes in across the belly from the right.
     expect(at('knife', 1.12, -0.22)).toBe(RIGHT_ARM);
     expect(at('rifle', 1.12, -0.22)).toBe(null);
     // A pistol's left elbow is out past the side of the chest.

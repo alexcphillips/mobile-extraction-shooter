@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "bonded-safe",
+  "name": "A ship's safe",
+  "about": "A ship's safe: the ship's money and papers and passengers' valuables, with goods under bond.",
+  "mix": {
+    "tables": {
+      "craftwork-fine": 0.5,
+      "safekeeping": 0.4,
+      "luxuries": 0.5,
+      "classified-files": 0.25,
+      "top-shelf": 0.15,
+      "red-valuables": 0.0032,
+      "strongroom-files": 0.0032
+    },
+    "each": true
+  }
+}

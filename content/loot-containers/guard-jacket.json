@@ -4,9 +4,7 @@
   "name": "Guard jacket",
   "grid": [2, 2],
   "loot": {
-    "tables": {
-      "guard-jacket": 1
-    },
+    "blend": "guard-jacket",
     "empty": 0.4
   },
   "maxEmpty": 0.1

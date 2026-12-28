@@ -1,41 +1,24 @@
 {
   "formatVersion": 1,
   "id": "lab-tech",
-  "name": "Lab tech",
-  "rolls": [1, 2],
+  "name": "Lab equipment",
+  "rolls": [1, 1],
   "items": [
     {
-      "item": "cash",
-      "weight": 5,
-      "count": [10, 150]
+      "item": "blood-analyzer",
+      "weight": 0.188
     },
     {
-      "item": "basic-suture-kit",
-      "weight": 4.8
+      "item": "benchtop-centrifuge",
+      "weight": 0.188
     },
     {
-      "item": "surgical-gloves",
-      "weight": 4.5
+      "item": "fluorescence-microscope",
+      "weight": 0.188
     },
     {
-      "item": "allergy-medication",
-      "weight": 4.2
-    },
-    {
-      "item": "glass-sample-vial",
-      "weight": 4
-    },
-    {
-      "item": "flash-drive",
-      "weight": 2.4
-    },
-    {
-      "item": "laboratory-notebook",
-      "weight": 2.2
-    },
-    {
-      "item": "glass-petri-dish-set",
-      "weight": 2
+      "item": "pcr-thermocycler",
+      "weight": 0.17
     }
   ]
 }

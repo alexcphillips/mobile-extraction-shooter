@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "keepers-things",
+  "name": "A keeper's own things",
+  "about": "What someone keeps at a lonely post: keepsakes, papers, a good bottle, a radio. Small, and good for its size.",
+  "mix": {
+    "tables": {
+      "craftwork": 0.5,
+      "safekeeping": 0.5,
+      "top-shelf": 0.35,
+      "gadgets": 0.4,
+      "marine-kit": 0.4
+    },
+    "each": true
+  }
+}

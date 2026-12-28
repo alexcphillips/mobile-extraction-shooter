@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { contentDir } from './loot-math.mjs';
 import {
   bandFit,
   chanceOf,
   climb,
   huntFinds,
+  LEVELS_OPEN,
   questRaids,
   RAID,
   shapeProblems,
@@ -134,5 +136,15 @@ describe("a vendor's set", () => {
     );
     expect([...way.done.keys()]).toEqual(['a', 'b']);
     expect(shapeProblems(qs, [])).toEqual([]);
+  });
+});
+
+describe("the game's own quests", () => {
+  it('are in shape, with one to spare at every vendor level open now', () => {
+    expect(shapeProblems(contentDir('quests'), contentDir('vendors'), LEVELS_OPEN)).toEqual([]);
+  });
+
+  it('take no reputation from another vendor', () => {
+    for (const q of contentDir('quests')) expect(q.rewards.repLoss ?? [], q.id).toEqual([]);
   });
 });

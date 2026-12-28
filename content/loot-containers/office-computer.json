@@ -4,9 +4,7 @@
   "name": "Office computer",
   "grid": [3, 4],
   "loot": {
-    "tables": {
-      "computer-parts": 1
-    },
+    "blend": "plain-computer",
     "empty": 0.05
   },
   "maxEmpty": 0.1

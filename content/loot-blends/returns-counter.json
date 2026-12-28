@@ -5,7 +5,8 @@
   "about": "A hunting store's returns and repairs: scopes and gadgets tagged to go back.",
   "mix": {
     "tables": {
-      "attachments": 1,
+      "attachments": 0.85,
+      "optics": 0.15,
       "gadgets": 0.5
     },
     "each": true

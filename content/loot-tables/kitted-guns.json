@@ -1,0 +1,417 @@
+{
+  "formatVersion": 1,
+  "id": "kitted-guns",
+  "name": "Kitted guns",
+  "rolls": [
+    1,
+    1
+  ],
+  "items": [
+    {
+      "item": "ak-74m",
+      "weight": 1,
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.5
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.4
+        },
+        {
+          "item": "brightline-prism",
+          "chance": 0.1
+        },
+        {
+          "item": "scope-4x",
+          "chance": 0.06
+        },
+        {
+          "item": "echo-compact-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.8
+        },
+        {
+          "item": "ak-rapid-assault-barrel",
+          "chance": 0.8
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.8
+        },
+        {
+          "item": "ak-standard-grip",
+          "chance": 0.8
+        },
+        {
+          "item": "standard-core-stock",
+          "chance": 0.8
+        },
+        {
+          "item": "mag-545x39-45",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "item": "akm",
+      "weight": 1,
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.5
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.4
+        },
+        {
+          "item": "brightline-prism",
+          "chance": 0.1
+        },
+        {
+          "item": "scope-4x",
+          "chance": 0.06
+        },
+        {
+          "item": "echo-compact-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.8
+        },
+        {
+          "item": "ak-rapid-assault-barrel",
+          "chance": 0.8
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.8
+        },
+        {
+          "item": "ak-standard-grip",
+          "chance": 0.8
+        },
+        {
+          "item": "standard-core-stock",
+          "chance": 0.8
+        },
+        {
+          "item": "mag-762x39-45",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "item": "mpx",
+      "weight": 0.9,
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.5
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.4
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "quickdraw-hand-stop",
+          "chance": 0.8
+        },
+        {
+          "item": "reinforced-battle-grip",
+          "chance": 0.8
+        },
+        {
+          "item": "reinforced-rail-stock",
+          "chance": 0.8
+        },
+        {
+          "item": "mag-mpx-41",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "item": "saiga-12",
+      "weight": 0.8,
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.6
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.6
+        },
+        {
+          "item": "quietbore-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "breach-brake",
+          "chance": 0.8
+        },
+        {
+          "item": "longbore-barrel",
+          "chance": 0.8
+        },
+        {
+          "item": "quickdraw-hand-stop",
+          "chance": 0.8
+        },
+        {
+          "item": "ribbed-tactical-grip",
+          "chance": 0.8
+        },
+        {
+          "item": "ak-lightweight-skeleton-stock",
+          "chance": 0.8
+        },
+        {
+          "item": "mag-saiga12-10",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "item": "mp7",
+      "weight": 0.7,
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.5
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.4
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "mp7-chromeline-extended-barrel",
+          "chance": 0.8
+        },
+        {
+          "item": "quickdraw-hand-stop",
+          "chance": 0.8
+        },
+        {
+          "item": "reinforced-stability-grip",
+          "chance": 0.8
+        },
+        {
+          "item": "compact-end-plate",
+          "chance": 0.8
+        },
+        {
+          "item": "mag-mp7-40",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "item": "aug-a3",
+      "weight": 0.7,
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.5
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.4
+        },
+        {
+          "item": "brightline-prism",
+          "chance": 0.1
+        },
+        {
+          "item": "scope-4x",
+          "chance": 0.06
+        },
+        {
+          "item": "echo-compact-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "item": "m416",
+      "weight": 0.6,
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.5
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.4
+        },
+        {
+          "item": "brightline-prism",
+          "chance": 0.1
+        },
+        {
+          "item": "scope-4x",
+          "chance": 0.06
+        },
+        {
+          "item": "echo-compact-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.8
+        },
+        {
+          "item": "m416-heavy-profile-barrel",
+          "chance": 0.8
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.8
+        },
+        {
+          "item": "modular-tactical-grip",
+          "chance": 0.8
+        },
+        {
+          "item": "m416-buffer-tube",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "item": "vss",
+      "weight": 0.5,
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.5
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.4
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.1
+        }
+      ]
+    },
+    {
+      "item": "g3",
+      "weight": 0.5,
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.5
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.4
+        },
+        {
+          "item": "brightline-prism",
+          "chance": 0.1
+        },
+        {
+          "item": "scope-4x",
+          "chance": 0.06
+        },
+        {
+          "item": "echo-compact-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.8
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.8
+        },
+        {
+          "item": "modular-tactical-grip",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "item": "as-val",
+      "weight": 0.4,
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.5
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.4
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.1
+        }
+      ]
+    },
+    {
+      "item": "scar-h",
+      "weight": 0.3,
+      "attachments": [
+        {
+          "item": "tandem-combo-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.2
+        },
+        {
+          "item": "rally-combat-sight",
+          "chance": 0.2
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.6
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "helix-compensator",
+          "chance": 0.8
+        },
+        {
+          "item": "vector-mk2-foregrip",
+          "chance": 0.8
+        },
+        {
+          "item": "ergonomic-precision-grip",
+          "chance": 0.8
+        },
+        {
+          "item": "heavy-integrated-stock",
+          "chance": 0.8
+        }
+      ]
+    }
+  ]
+}

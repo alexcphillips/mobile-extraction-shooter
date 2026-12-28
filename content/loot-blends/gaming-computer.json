@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "gaming-computer",
+  "name": "Gaming computer",
+  "about": "A gaming PC: its parts, with a long shot at a top electronic find.",
+  "mix": {
+    "tables": {
+      "computer-parts": 1,
+      "legendary-electronics": 0.1
+    },
+    "each": true
+  }
+}

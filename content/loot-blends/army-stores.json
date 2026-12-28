@@ -5,8 +5,15 @@
   "about": "An army post's locker: rounds, kit, first aid.",
   "mix": {
     "tables": {
-      "ammo": 1,
-      "military-gear": 0.6,
+      "ammo": 1.2,
+      "ammo-fine": 0.05,
+      "weapons": 0.15,
+      "attachments": 0.1,
+      "armor": 0.05,
+      "armor-fine": 0.03,
+      "rigs": 0.03,
+      "rigs-fine": 0.02,
+      "packs-fine": 0.02,
       "meds": 0.4,
       "military-tech": 0.45,
       "mythic-military": 0.02

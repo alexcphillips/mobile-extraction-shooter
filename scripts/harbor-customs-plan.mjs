@@ -175,7 +175,7 @@ export const FLOORS = [
       {
         name: 'Case officer', why: 'desk, the case files', loot: 'office-desk',
         rect: [322.4, 401.8, 327.7, 406.4], kind: 'room',
-        things: [T('desk', 323.2, 404.6, 324.8, 405.5), T('filing', 327.02, 405.6, 327.52, 406.2), T('filing', 326.5, 405.6, 327, 406.2)],
+        things: [T('desk', 323.2, 404.6, 324.8, 405.5), T('filing', 327.02, 405.6, 327.52, 406.2)],
       },
       {
         name: 'Seizure clerk', why: 'desk, the seizure log', loot: 'records-cabinet',
@@ -229,7 +229,7 @@ export const FLOORS = [
         windows: [[292, 395.6, 292, 398], [294.3, 398.4, 297.6, 398.4]], // two wide windows over a waist-high sill: onto the gallery, onto the bridge door
         things: [
           T('security desk', 294.5, 397.4, 297, 398.3), T('monitor wall', 297.8, 394, 297.95, 396.4, true),
-          T('bench', 296, 393.1, 297.9, 393.6), T('filing', 297.35, 397.8, 297.95, 398.3),
+          T('bench', 296, 393.1, 297.9, 393.6),
         ],
       },
       { name: 'Stairwell', why: '', loot: '', rect: [293, 388, 298, 393], kind: 'stairwell', things: [], stairs: [[293.2, 388.2, 297.8, 392.8, 'U north']] },
@@ -241,15 +241,14 @@ export const FLOORS = [
       // a closed block in the atrium's northeast corner, under the case room: the open part is an L
       { name: '', why: 'closed, no way in', loot: '', rect: [285, 394.4, 288, 398.4], kind: 'solid', things: [] },
       {
-        name: 'Archive', why: 'off the north gallery, against the atrium: file shelving, two cabinets', loot: 'records-cabinet',
+        name: 'Archive', why: 'off the north gallery, against the atrium: file shelving; no cabinet, since it has no desk', loot: 'documents',
         rect: [280, 394.4, 285, 398.4], kind: 'room',
         things: [
           T('shelving', 280.05, 395.6, 280.55, 398.35, true), T('shelving', 281.2, 397.85, 284.4, 398.35, true),
-          T('filing', 284.35, 394.8, 284.95, 395.3), T('filing', 284.35, 395.4, 284.95, 395.9),
         ],
       },
       {
-        name: 'Seized cash', why: 'counting tables, strapped cash on pallets and shelves', loot: 'cash, its blend not yet made',
+        name: 'Seized cash', why: 'counting tables, strapped cash on pallets and shelves', loot: 'cash, the `seized-cash` blend',
         rect: [262, 405, 272, 412], kind: 'room',
         things: [
           T('counting table', 264, 407.5, 265.9, 408.4), T('counting table', 267.5, 407.5, 269.4, 408.4),
@@ -288,7 +287,7 @@ export const FLOORS = [
       {
         name: 'Case room', why: 'against the atrium\'s wall, the hall round it: a case board, a desk', loot: 'office-desk, secrets-desk',
         rect: [283, 390.4, 288, 394.4], kind: 'room', label: [285.5, 391.5],
-        things: [T('case board', 283, 391.2, 283.1, 393.6), T('desk', 284.8, 393.3, 286.6, 394.2), T('filing', 287.35, 390.7, 287.95, 391.2), T('filing', 287.35, 391.3, 287.95, 391.8)],
+        things: [T('case board', 283, 391.2, 283.1, 393.6), T('desk', 284.8, 393.3, 286.6, 394.2)],
       },
       {
         name: 'Director', why: 'the corner office, no windows: desk, meeting table; the strongroom door behind it', loot: 'executive-desk',
@@ -299,10 +298,10 @@ export const FLOORS = [
         ],
       },
       {
-        name: 'Strongroom', why: 'locked, through the director\'s office only: the vault, a jewelry case, high-value loot loose on the shelves', loot: 'office-safe (vault); jewelry-case (boosted: few empty picks); high-value (loose, several)',
+        name: 'Strongroom', why: 'locked, through the director\'s office only: the vault, the evidence server, high-value loot loose on the shelves', loot: 'office-safe (vault); server-highend; high-value (loose, several)',
         rect: [294, 405, 298, 412], kind: 'room', key: true, walls: { s: 'no window', e: 'no window' },
         things: [
-          T('vault', 296.4, 410.3, 297.9, 411.9, true), T('jewelry case', 294.6, 405.2, 296.4, 405.8),
+          T('vault', 296.4, 410.3, 297.9, 411.9, true), T('server', 294.6, 405.2, 295.3, 406, true),
           T('shelving', 297.4, 405.3, 297.9, 408.4, true),
         ],
       },
@@ -332,7 +331,7 @@ export const FLOORS = [
         rect: [314.4, 393.2, 323.8, 397.2], kind: 'room', label: [320, 394.5],
         things: [
           T('file shelves', 315.6, 393.25, 321, 393.75, true), T('file shelves', 318, 395.1, 321.8, 395.6, true),
-          T('filing', 323.15, 394, 323.75, 394.5), T('filing', 323.15, 394.6, 323.75, 395.1),
+          T('filing', 323.15, 394, 323.75, 394.5),
         ],
       },
       {
@@ -351,7 +350,7 @@ export const FLOORS = [
         rect: [326.2, 398.6, 335.6, 404], kind: 'room',
         things: [
           T('desk', 328, 400.2, 329.6, 401.1), T('desk', 331.5, 400.2, 333.1, 401.1),
-          T('light table', 332.6, 402.6, 334.6, 403.4), T('filing', 334.95, 399.1, 335.55, 399.6),
+          T('light table', 332.6, 402.6, 334.6, 403.4),
         ],
       },
       {
@@ -360,14 +359,14 @@ export const FLOORS = [
         windows: [[315.2, 412.8, 317.2, 412.8], [320.8, 412.8, 322.8, 412.8]], // low sills: climbed through onto the roof (players only: the AI doesn't vault)
         things: [
           T('case board', 314.4, 407.8, 314.5, 410.8), T('ops table', 315.8, 409.2, 318.9, 410.4),
-          T('desk block', 320.2, 409.2, 323, 410.8),
+          T('desk block', 320.2, 409.2, 323, 410.8), T('server', 318.65, 412, 319.35, 412.75, true),
         ],
       },
       {
         name: 'Analysts', why: 'over the seizure room: desks, the seizure files; two windows you climb out of onto the lobby roof', loot: 'office-desk, secrets-cabinet',
         rect: [323.8, 406.4, 333, 412.8], kind: 'room',
         windows: [[324.6, 412.8, 326.6, 412.8], [329.6, 412.8, 331.6, 412.8]], // low sills onto the roof, like intelligence's
-        things: [T('desk block', 325, 408.8, 328.2, 410.6), T('desk', 329.5, 409.3, 331.1, 410.2), T('filing', 332.35, 406.8, 332.95, 407.3), T('filing', 332.35, 407.4, 332.95, 407.9)],
+        things: [T('desk block', 325, 408.8, 328.2, 410.6), T('desk', 329.5, 409.3, 331.1, 410.2)],
       },
       { name: 'Stair', why: '', loot: '', rect: [333, 406.4, 338, 412.8], kind: 'stairwell', things: [], stairs: [[333, 406.4, 338, 412.8, 'north']] },
     ],

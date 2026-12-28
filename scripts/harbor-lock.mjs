@@ -5,7 +5,7 @@
 //   side, solid toward the dock.
 // - The keeper's house, the gear house and the accumulator tower: yellow stock brick with red bands
 //   and slate roofs, the dock company's own style, unlike Customs' or the sheds'.
-// Its props are harbor-lock-kit.mjs. Not yet: loot.
+// Its props are harbor-lock-kit.mjs. Its loot is harbor-loot.mjs.
 import { BANKS, FLOOR as PLAN_FLOOR, HOUSE, ISLAND, PIECES, WALKS } from './harbor-lock-plan.mjs';
 import { onWall, piece, settle } from './harbor-dorms-interior.mjs';
 import { cornersOf, dresser } from './mapkit/cladding.mjs';

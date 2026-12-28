@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "id": "medical-devices",
+  "name": "Medical devices",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "bone-saw",
+      "weight": 0.643
+    },
+    {
+      "item": "ecg-monitor",
+      "weight": 0.601
+    },
+    {
+      "item": "handheld-blood-gas-analyzer",
+      "weight": 0.2
+    },
+    {
+      "item": "sealed-pacemaker",
+      "weight": 0.188
+    },
+    {
+      "item": "blood-pressure-monitor",
+      "weight": 0.188
+    },
+    {
+      "item": "infusion-pump",
+      "weight": 0.188
+    }
+  ]
+}

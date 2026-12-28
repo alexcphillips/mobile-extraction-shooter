@@ -4,11 +4,7 @@
   "name": "Medical crate",
   "grid": [4, 3],
   "loot": {
-    "tables": {
-      "meds": 0.75,
-      "medical-supplies": 0.25
-    },
-    "each": true
+    "blend": "medical-crate"
   },
   "maxEmpty": 0.1
 }

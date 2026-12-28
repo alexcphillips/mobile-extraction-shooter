@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "id": "smokes",
+  "name": "Smokes",
+  "vendor": "fence",
+  "minLevel": 1,
+  "description": "Money's paper. Cigarettes are money. Bring me a pack and I'll know you can find things.",
+  "objectives": [
+    {
+      "id": "pack",
+      "type": "handOver",
+      "item": "cigarette-carton",
+      "count": 1
+    }
+  ],
+  "rewards": {
+    "money": 8000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 800
+  }
+}

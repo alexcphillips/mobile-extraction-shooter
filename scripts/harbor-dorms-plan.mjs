@@ -306,7 +306,7 @@ const B2 = {
           ],
           [
             ['', "Women's washroom", '', 0, 4.4, 'washroom', 0.4],
-            ['2-203', 'LOCKED flat (2-203 key)', 'locked-flat', 4.4, 13.2, 'flat', 0.4, { key: true }],
+            ['2-203', 'LOCKED flat (2-203 key)', 'locked-flat-kit', 4.4, 13.2, 'flat', 0.4, { key: true }],
           ],
         ),
         R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
@@ -344,7 +344,7 @@ const B2 = {
         ),
         R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
         R('2-306', "Supervisor's flat", 'the dorm ledger', [18.2, 0, 25.6, 5], 'supervisor', { wall: 's', at: 0.4 }),
-        R('2-307', 'LOCKED flat (2-307 key)', 'locked-flat', [20.6, 7.4, 25.6, 12.4], 'flat', { wall: 'w', at: 1.4 }, { key: true }),
+        R('2-307', 'LOCKED flat (2-307 key)', 'locked-flat-armory', [20.6, 7.4, 25.6, 12.4], 'flat', { wall: 'w', at: 1.4 }, { key: true }),
         // its door is gone, and its east wall has fallen in onto the south wing's hall
         R('2-305', 'squatted, broken through', 'personal-bag', [13.2, 7.4, 18.2, 12.4], 'bed:messy', { wall: 'n', at: 0.4, style: 'missing' }, { links: [[18.1, 9.2, 18.3, 10.8, 17.6, 10.0]] }),
         ...wingS(

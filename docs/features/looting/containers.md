@@ -43,7 +43,7 @@ What can be searched, how full it is and what each kind holds, so a player learn
 
 ## Decisions
 
-- **Medical containers mix consumables with medical loot items** *(user's call)*: a medical crate, cabinet or cart holds medkits and the like as well as the medical valuables, through a mix with `each`, so one search can turn up both. Each kind has its own table for what belongs to the place (a wall cabinet holds pills and small kit, an EMS bag field kit, a crash cart ward equipment).
+- **Medical containers mix consumables with medical loot items** *(user's call)*: a medical crate, cabinet or cart holds medkits and the like as well as the medical valuables, through a mix with `each`, so one search can turn up both. Each kind has its own blend for what belongs to the place, drawn from the medical theme tables: hand kit (`medical-supplies`), equipment (`medical-devices`), lab glass (`lab-supplies`) and bench machines (`lab-tech`). A wall cabinet holds pills and small kit, an EMS bag field kit, a crash cart ward equipment. The best medical finds are `legendary-medical`'s, named only by a medical place's top spot (a crash cart, a pharmacy's back room, a sealed shipment).
 - **Medical loot items are priced high in their rarity's band** *(user's call)*: medical places are few, so a medical item turns up less often than one of another category, and its price makes up for that.
 - **Grid electrical is not office electrical** *(user's call)*: a substation or switch room rolls a grid table of its own, not `electrical`, whose PC and appliance boards belong in offices, shops and homes. Computer parts at a grid site need a reason.
 

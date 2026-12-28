@@ -4,12 +4,8 @@
   "name": "Medicine cabinet",
   "grid": [3, 3],
   "loot": {
-    "tables": {
-      "meds": 0.4,
-      "medicine-cabinet": 0.6
-    },
-    "empty": 0.3,
-    "each": true
+    "blend": "medicine-cabinet",
+    "empty": 0.3
   },
   "maxEmpty": 0.1
 }

@@ -314,6 +314,8 @@ export function lootPass(nodes, lib, prefabs) {
     spotLoot: tried('spotLoot'),
     /** The ids that match a pattern (at least one). */
     ids: (re) => pass.ids(re),
+    /** The prefab a node places. */
+    prefabOf: (id) => pass.find(id).node.prefab,
     spot,
     lean: tried('lean'),
     spots: (anchors, loot, opts) => anchors.forEach((a) => spot(a, `${a}-loot`, loot, opts)),

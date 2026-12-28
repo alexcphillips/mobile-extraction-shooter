@@ -3,7 +3,7 @@
 // in off the quay by the cart door and divers go out by the chamber bay. A tall whitewashed shop
 // under a slate gable to the road, navy trim, the diver's flag in the gable; behind it a low lean-to
 // for the compressors and the suits. Its yard is the buoys stood close for paint, which the back lane
-// bends round. No window at eye height: the light comes in high. Not yet: loot.
+// bends round. No window at eye height: the light comes in high. Its loot is harbor-loot.mjs.
 import { BUILDINGS, PIECES, outline } from './harbor-middle-plan.mjs';
 import { planFurniture, planHouse } from './harbor-plan-house.mjs';
 import { buildingKit } from './mapkit/building.mjs';

@@ -3,7 +3,7 @@
 // eat. The dining room is a tall square hall under a pyramid roof with a louvered vent on top; the
 // kitchen and its dry store are a lower flat-roofed wing behind, with the ranges' flue. Dusty pink
 // render over a dark tiled foot. Deliveries come in by the dry store, off the back lane, where the
-// greengrocer's van stands: the lane's first bend. Not yet: loot.
+// greengrocer's van stands: the lane's first bend. Its loot is harbor-loot.mjs.
 import { hip } from './harbor-lock.mjs';
 import { BUILDINGS, PIECES } from './harbor-middle-plan.mjs';
 import { planFurniture, planHouse } from './harbor-plan-house.mjs';
@@ -64,7 +64,7 @@ const KIT = { 'serving counter': ['dorm-serving-counter', 3], table: 'dorm-mess-
 /** The greengrocer's van, her open tail to the south, toward the dry store's door. */
 function yard() {
   const [a, b, c, d] = PIECES.find((t) => t.name === 'van').rect;
-  return [prefab('box-van-orchard', r2((a + c) / 2), r2((b + d) / 2 - 0.2), { id: 'canteen-van', yaw: 180 }, GROUND)];
+  return [prefab('box-van-orchard-closed', r2((a + c) / 2), r2((b + d) / 2 - 0.2), { id: 'canteen-van', yaw: 180 }, GROUND)];
 }
 
 export const CANTEEN_RECTS = PLAN.rooms.map(({ rect: [a, b, c, d] }) => [a - T, b - T, c + T, d + T]);

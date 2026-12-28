@@ -203,11 +203,29 @@ export function bodyGeometry(
     pieces.push({ shapes: held.slice(mag.from, mag.to), bone: skeleton.count + 1, hard: true });
   } else if (held) pieces.push({ shapes: [...held], bone: skeleton.count, hard: true });
 
-  const built = pieces.map((p) => {
+  // A piece that can't be built is left out and named (userData.failed), never the whole
+  // body lost with it: a throw here once left an enemy undrawn for the rest of a raid.
+  const failed: string[] = [];
+  const built: {
+    geo: THREE.BufferGeometry;
+    bone: number;
+    tint: [number, number, number] | undefined;
+    hard: boolean;
+  }[] = [];
+  for (const p of pieces) {
     const b = new TriangleBuilder(false);
-    for (const s of p.shapes) b.shape(s);
-    return { geo: b.build(), bone: p.bone, tint: p.tint, hard: p.hard === true };
-  });
+    let at: ModelShape | undefined;
+    try {
+      for (const s of p.shapes) {
+        at = s;
+        b.shape(s);
+      }
+    } catch (err) {
+      failed.push(`bone ${p.bone}: ${String(err)}: ${JSON.stringify(at)?.slice(0, 300)}`);
+      continue;
+    }
+    built.push({ geo: b.build(), bone: p.bone, tint: p.tint, hard: p.hard === true });
+  }
   const count = built.reduce((n, b) => n + b.geo.getAttribute('position').count, 0);
   const position = new Float32Array(count * 3);
   const normal = new Float32Array(count * 3);
@@ -240,6 +258,7 @@ export function bodyGeometry(
   g.setAttribute('color', new THREE.BufferAttribute(color, 3));
   g.setAttribute('skinIndex', new THREE.BufferAttribute(skinIndex, 4));
   g.setAttribute('skinWeight', new THREE.BufferAttribute(skinWeight, 4));
+  if (failed.length) g.userData.failed = failed;
   return g;
 }
 

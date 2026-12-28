@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "server",
+  "name": "Server",
+  "about": "A server: its parts, some of what it stored, and a long shot at a top electronic find.",
+  "mix": {
+    "tables": {
+      "intel": 0.2,
+      "computer-parts": 0.7,
+      "legendary-electronics": 0.15
+    }
+  }
+}

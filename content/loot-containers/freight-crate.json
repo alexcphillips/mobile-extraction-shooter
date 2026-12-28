@@ -4,15 +4,7 @@
   "name": "Freight crate",
   "grid": [5, 4],
   "loot": {
-    "tables": {
-      "building-materials": 0.5,
-      "fabrication-stock": 0.1,
-      "building-services": 0.12,
-      "household": 0.2,
-      "machine-parts": 0.04,
-      "documents": 0.04,
-      "legendary-industrial": 0.01
-    }
+    "blend": "freight-crate"
   },
   "maxEmpty": 0.1
 }

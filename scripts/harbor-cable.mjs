@@ -5,7 +5,7 @@
 // - The stair between them in its own walled bay.
 // The ground under the whole house is open (CABLE_CELLS), so its walls and floors stand in for it.
 // The furniture is harbor-cable-interior.mjs, the outside harbor-cable-exterior.mjs, the yard, the
-// terrace and the jetty harbor-cable-grounds.mjs. Not yet: loot.
+// terrace and the jetty harbor-cable-grounds.mjs. Its loot is harbor-loot.mjs.
 import { FLOORS, HOUSE, LOW, STAIR, TOP, VAULT } from './harbor-cable-plan.mjs';
 import { box, r2, r3 } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';

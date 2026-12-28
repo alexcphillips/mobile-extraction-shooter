@@ -4,9 +4,7 @@
   "name": "Laptop bag",
   "grid": [3, 2],
   "loot": {
-    "tables": {
-      "computer-parts": 1
-    }
+    "blend": "plain-computer"
   },
   "maxEmpty": 0.1
 }

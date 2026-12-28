@@ -4,10 +4,7 @@
   "name": "Locker",
   "grid": [3, 4],
   "loot": {
-    "tables": {
-      "household": 1,
-      "rigs": 0.15
-    }
+    "blend": "locker"
   },
   "maxEmpty": 0.1
 }

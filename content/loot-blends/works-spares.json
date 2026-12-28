@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "id": "works-spares",
+  "name": "A works' costly spares",
+  "about": "An engine works' stores: machine parts and sheet stock, a power tool, a top industrial piece now and then.",
+  "mix": {
+    "tables": {
+      "machine-parts": 1,
+      "fabrication-stock": 0.4,
+      "power-tools": 0.25,
+      "hand-tools": 0.15,
+      "legendary-industrial": 0.08,
+      "mythic-industrial": 0.006
+    },
+    "each": true
+  }
+}

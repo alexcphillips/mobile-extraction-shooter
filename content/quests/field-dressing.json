@@ -3,24 +3,26 @@
   "id": "field-dressing",
   "name": "Field dressing",
   "vendor": "medic",
-  "description": "Medical supplies are becoming harder to come by. Bring me a dressing pack if you find one.",
-  "minLevel": 3,
+  "requires": ["case-notes"],
+  "minLevel": 4,
+  "description": "I've people bleeding here and belts for tourniquets. Bring me a real one, found out there. What's in the shops was stripped from someone.",
   "objectives": [
     {
-      "id": "sterile-dressing-pack",
+      "id": "tourniquet",
       "type": "handOver",
-      "item": "sterile-dressing-pack",
-      "count": 1
+      "item": "cat-tourniquet",
+      "count": 1,
+      "foundInRaid": true
     }
   ],
   "rewards": {
-    "money": 2000,
+    "money": 6000,
     "items": [
       {
         "item": "field-first-aid-kit"
       }
     ],
     "rep": 0.1,
-    "xp": 1500
+    "xp": 2000
   }
 }

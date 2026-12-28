@@ -4,9 +4,7 @@
   "name": "Ammo crate",
   "grid": [3, 3],
   "loot": {
-    "tables": {
-      "ammo": 1
-    }
+    "blend": "ammo-crate"
   },
   "maxEmpty": 0.1
 }

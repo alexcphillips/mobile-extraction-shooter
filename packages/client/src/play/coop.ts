@@ -97,6 +97,16 @@ const FREEZE_MS = 200;
 /** Corrections or trims this few ticks apart are one run (one NetMark). */
 const RUN_GAP = 5;
 
+/** A shot of your own drawn as you fired, before the host's word of it. */
+interface ShownShot {
+  /** Drawn striking someone. */
+  hit: boolean;
+  /** The host had it striking someone. */
+  struck: boolean;
+  /** The host has spoken of it, and it's been counted. */
+  judged: boolean;
+}
+
 export class CoopGuest {
   private readonly ticks: Extract<ToGuest, { t: 'tick' }>[] = [];
   private readonly events: SimEvent[] = [];
@@ -108,8 +118,13 @@ export class CoopGuest {
   private readonly ahead: PlayerInput[] = [];
   /** Your character as the host last had it. */
   private own: OwnState | null = null;
-  /** Inputs whose shots have been drawn already, so the host's word of them isn't drawn too. */
-  private readonly shown = new Set<number>();
+  /**
+   * Inputs whose shots have been drawn already, so the host's word of them isn't drawn too;
+   * each with how it was drawn and what the host said of it (RaidNetDevice's lostHits).
+   */
+  private readonly shown = new Map<number, ShownShot>();
+  /** The shown shots the host spoke of in the tick being taken. */
+  private readonly answered: ShownShot[] = [];
   /** How far you're drawn from where you are, easing a correction in. */
   readonly ease = { x: 0, y: 0, z: 0 };
   /** Rubber-banding so far, for the admin board (RaidNet): sent with the raid's perf. */
@@ -118,6 +133,9 @@ export class CoopGuest {
     pulled: 0,
     snaps: 0,
     marks: [],
+    shown: 0,
+    shownHits: 0,
+    lostHits: 0,
   };
   /** Counts NetMarks made or grown, so the raid's perf goes sooner when there's news. */
   marksChanged = 0;
@@ -304,7 +322,12 @@ export class CoopGuest {
     const shots: SimEvent[] = [];
     predictOwn(sim, me, this.ahead[last]!, world, items, shots);
     if (shots.length) {
-      this.shown.add(input.seed);
+      const hit = shots.some((e) => e.type === 'shot' && e.hit === 'character');
+      this.shown.set(input.seed, { hit, struck: false, judged: false });
+      this.net.shown!++;
+      // News for the raid's perf, so a death's last shots are in the count.
+      this.marksChanged++;
+      if (hit) this.net.shownHits!++;
       sim.events.push(...shots);
     }
   }
@@ -355,14 +378,33 @@ export class CoopGuest {
     for (const t of this.ticks.splice(0, this.cushion.take(this.ticks.length))) {
       if (t.p) apply(sim, t.p);
       this.used = t.a;
+      const { answered } = this;
       for (const e of t.e) {
-        const drawn = e.type === 'shot' && e.by === me && e.seed !== undefined;
-        if (!drawn || !this.shown.has(e.seed!)) this.events.push(e);
+        const shown =
+          e.type === 'shot' && e.by === me && e.seed !== undefined
+            ? this.shown.get(e.seed)
+            : undefined;
+        if (!shown || e.type !== 'shot') {
+          this.events.push(e);
+          continue;
+        }
+        if (e.hit === 'character') shown.struck = true;
+        if (!answered.includes(shown)) answered.push(shown);
       }
+      // Each as the host first fired it (a shell's pellets all come in the one tick): a
+      // trigger held through a stall fires the same input again, which isn't the shot drawn.
+      for (const shown of answered) {
+        if (!shown.judged && shown.hit && !shown.struck) {
+          this.net.lostHits!++;
+          this.markRun('lost', sim.tick, 1);
+        }
+        shown.judged = true;
+      }
+      answered.length = 0;
     }
     sim.events = this.events;
     // Older than anything the host can still send word of.
-    for (const seed of this.shown) if (seed < this.used - 300) this.shown.delete(seed);
+    for (const seed of this.shown.keys()) if (seed < this.used - 300) this.shown.delete(seed);
   }
 
   /**

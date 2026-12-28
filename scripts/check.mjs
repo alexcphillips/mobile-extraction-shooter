@@ -47,6 +47,8 @@
 //              validate every item, gun and prefab. Left out when vitest runs them anyway.
 //   loot       items, loot tables, blends, container kinds, maps, prefabs, enemies or the loot
 //              scripts: scripts/loot-check.mjs, failing on its errors (its warnings are a report)
+//   quests     quests, vendors, Calder's quest spots or the climb's scripts:
+//              scripts/quest-climb.mjs --strict
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
@@ -169,6 +171,10 @@ let loot = false;
 const LOOT =
   /^content\/(items|loot-tables|loot-blends|loot-containers|maps|prefabs|enemies|vendors)\/|^scripts\/(loot-check|.*-loot\.mjs$|mapkit\/loot-)/;
 
+/** What the quests' climb is judged from; loot changes are left to loot-check. */
+const QUESTS =
+  /^content\/(quests|vendors)\/|^scripts\/(quest-climb|calder-quests|mapkit\/quest-climb)\.mjs$/;
+
 const OVERLAP_CHECK = [
   'scripts/map-overlaps.mjs',
   'scripts/mapkit/joins.mjs',
@@ -192,8 +198,7 @@ if (all) {
     if ((m = f.match(/^content\/maps\/([^/]+)\.json$/))) {
       // a deleted map has nothing left to check (its gates would fail loading it)
       if (exists(f)) maps.add(m[1]);
-    }
-    else if ((m = f.match(/^content\/prefabs\/([^/]+)\.json$/)) && exists(f)) prefabs.add(m[1]);
+    } else if ((m = f.match(/^content\/prefabs\/([^/]+)\.json$/)) && exists(f)) prefabs.add(m[1]);
     if (OVERLAP_CHECK.includes(f)) MAPS.forEach((x) => maps.add(x));
     if (FAKE_CHECK.includes(f) || ROOMS_CHECK.includes(f)) MAPS.forEach((x) => fakeMaps.add(x));
     if (f === 'scripts/stair-walk.mjs') MAPS.forEach((x) => stairMaps.add(x));
@@ -307,7 +312,11 @@ if (prefabs.size)
 // prefab-flicker meets only boxes and cylinders; a prefab built from hulls (the woods kit)
 // gets the coplanar check, which meets every hull face
 const hulled = [...prefabs]
-  .filter((id) => /"type"\s*:\s*"hull"/.test(readFileSync(resolve(ROOT, 'content/prefabs', `${id}.json`), 'utf8')))
+  .filter((id) =>
+    /"type"\s*:\s*"hull"/.test(
+      readFileSync(resolve(ROOT, 'content/prefabs', `${id}.json`), 'utf8'),
+    ),
+  )
   .sort();
 if (hulled.length)
   gate('coplanar', hulled.join(' '), node, [
@@ -368,6 +377,11 @@ if (rules && !(tests.has('mapkit') && tests.has('shared')))
 if (loot)
   gate('loot', 'loot-check', node, ['scripts/loot-check.mjs'], {
     show: pick(/^errors|^ {2}\S|^ {4}\S/),
+  });
+
+if (all || changed.some((f) => QUESTS.test(f)))
+  gate('quests', 'quest-climb', node, ['scripts/quest-climb.mjs', '--strict'], {
+    show: pick(/TOO LONG|^shape|takes \d|used from outside|^ {2}\S+: /),
   });
 
 if (planOnly) {

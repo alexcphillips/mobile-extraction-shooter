@@ -72,7 +72,7 @@ function wall() {
 const VAN = { paint: '#c4512f', stripe: '#dcdedb', box: '#dcdedb' };
 /** Plan names to prefabs: [id, yaw, extra]. */
 const PIECES = {
-  helicopter: ['rescue-helicopter', 90], 'fuel tank': ['oil-tank-horizontal'], pump: ['pump-set', 180], 'fuel truck': ['fuel-truck', 0], 'rescue truck': ['box-van', 0, { colors: VAN }], pickup: ['car-pickup', 0], 'boat on its trailer': ['boat-on-trailer', 0],
+  helicopter: ['rescue-helicopter', 90], 'fuel tank': ['oil-tank-horizontal'], pump: ['pump-set', 180], 'fuel truck': ['fuel-truck', 0], 'rescue truck': ['box-van-closed', 0, { colors: VAN }], pickup: ['car-pickup', 0], 'boat on its trailer': ['boat-on-trailer', 0],
   'fire tender': ['fire-tender', 90], generator: ['bunker-generator', 180], 'stores container': ['shipping-container-sealed', 90], 'rescue truck, leaving': ['box-van', 90, { colors: VAN }], 'guard booth': ['guard-booth', 90], sandbags: ['sandbag-wall'],
 };
 /** A concrete wall standing on its own: coping, a buttress every few meters on both faces, the station's orange along its foot. */

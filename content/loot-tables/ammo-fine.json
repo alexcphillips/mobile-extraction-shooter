@@ -1,0 +1,123 @@
+{
+  "formatVersion": 1,
+  "id": "ammo-fine",
+  "name": "Fine ammunition",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "ammo-762x39-bp",
+      "weight": 1,
+      "count": [20, 40]
+    },
+    {
+      "item": "ammo-762x39-ap",
+      "weight": 0.3,
+      "count": [10, 30]
+    },
+    {
+      "item": "ammo-9mm-pbp",
+      "weight": 0.6,
+      "count": [15, 30]
+    },
+    {
+      "item": "ammo-556x45-m855a1",
+      "weight": 0.8,
+      "count": [20, 40]
+    },
+    {
+      "item": "ammo-556x45-m995",
+      "weight": 0.3,
+      "count": [15, 30]
+    },
+    {
+      "item": "ammo-545x39-bp",
+      "weight": 1,
+      "count": [20, 40]
+    },
+    {
+      "item": "ammo-545x39-bs",
+      "weight": 0.4,
+      "count": [15, 30]
+    },
+    {
+      "item": "ammo-545x39-igolnik",
+      "weight": 0.1,
+      "count": [10, 20]
+    },
+    {
+      "item": "ammo-46x30",
+      "weight": 0.8,
+      "count": [20, 40]
+    },
+    {
+      "item": "ammo-46x30-ap",
+      "weight": 0.3,
+      "count": [15, 30]
+    },
+    {
+      "item": "ammo-9x39-pab9",
+      "weight": 0.8,
+      "count": [10, 30]
+    },
+    {
+      "item": "ammo-9x39-sp6",
+      "weight": 0.5,
+      "count": [10, 30]
+    },
+    {
+      "item": "ammo-9x39-bp",
+      "weight": 0.2,
+      "count": [10, 20]
+    },
+    {
+      "item": "ammo-762",
+      "weight": 1,
+      "count": [10, 25]
+    },
+    {
+      "item": "ammo-762-m62",
+      "weight": 0.6,
+      "count": [8, 20]
+    },
+    {
+      "item": "ammo-762-m80a1",
+      "weight": 0.4,
+      "count": [8, 20]
+    },
+    {
+      "item": "ammo-762-m61",
+      "weight": 0.1,
+      "count": [5, 15]
+    },
+    {
+      "item": "ammo-68x51-hybrid",
+      "weight": 0.3,
+      "count": [8, 20]
+    },
+    {
+      "item": "ammo-762x54r",
+      "weight": 1,
+      "count": [10, 25]
+    },
+    {
+      "item": "ammo-762x54r-7n1",
+      "weight": 0.4,
+      "count": [8, 20]
+    },
+    {
+      "item": "ammo-762x54r-bs",
+      "weight": 0.1,
+      "count": [5, 15]
+    },
+    {
+      "item": "ammo-338",
+      "weight": 0.4,
+      "count": [5, 15]
+    },
+    {
+      "item": "ammo-338-ap",
+      "weight": 0.05,
+      "count": [3, 10]
+    }
+  ]
+}

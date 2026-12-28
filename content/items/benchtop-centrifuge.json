@@ -1,0 +1,252 @@
+{
+  "formatVersion": 14,
+  "id": "benchtop-centrifuge",
+  "name": "Benchtop centrifuge",
+  "type": "loot",
+  "size": [2, 2],
+  "value": 28000,
+  "weight": 9,
+  "rarity": "epic",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.03, 0.012, 0.26],
+        "name": "foot left",
+        "group": "case",
+        "pos": [-0.1, 0.006, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.012, 0.26],
+        "name": "foot right",
+        "group": "case",
+        "pos": [0.1, 0.006, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.27, 0.15, 0.3],
+        "name": "case",
+        "group": "case",
+        "pos": [0, 0.087, 0],
+        "color": "#d9dbd8"
+      },
+      {
+        "type": "box",
+        "size": [0.266, 0.008, 0.002],
+        "name": "front stripe",
+        "group": "case",
+        "pos": [0, 0.03, -0.1508],
+        "color": "#2a8f8a"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.008, 0.296],
+        "name": "side stripe",
+        "group": "case",
+        "pos": [-0.1358, 0.03, 0],
+        "color": "#2a8f8a"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.007, 0.11],
+        "name": "vent 1",
+        "group": "case",
+        "pos": [-0.1358, 0.075, 0.06],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.23, 0.06, 0.003],
+        "name": "control strip",
+        "group": "controls",
+        "pos": [0, 0.105, -0.1512],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.09, 0.034, 0.002],
+        "name": "display",
+        "group": "controls",
+        "pos": [-0.055, 0.105, -0.15339999999999998],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.014, 0.001],
+        "name": "readout",
+        "group": "controls",
+        "pos": [-0.055, 0.108, -0.1548],
+        "color": "#39ff6a"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.02,
+        "height": 0.014,
+        "name": "speed dial",
+        "group": "controls",
+        "pos": [0.035, 0.105, -0.159],
+        "color": "#c9cac6",
+        "sides": 8,
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "size": [0.004, 0.016, 0.002],
+        "name": "dial mark",
+        "group": "controls",
+        "pos": [0.035, 0.112, -0.1668],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.02, 0.016, 0.004],
+        "name": "start",
+        "group": "controls",
+        "pos": [0.08, 0.116, -0.154],
+        "color": "#5c9a4a"
+      },
+      {
+        "type": "box",
+        "size": [0.02, 0.016, 0.004],
+        "name": "stop",
+        "group": "controls",
+        "pos": [0.08, 0.093, -0.154],
+        "color": "#c8312b"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.112,
+        "height": 0.003,
+        "name": "chamber",
+        "group": "rotor",
+        "pos": [0, 0.1635, -0.015],
+        "color": "#3a3d40",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.09,
+        "height": 0.034,
+        "name": "rotor",
+        "group": "rotor",
+        "pos": [0, 0.182, -0.015],
+        "color": "#8d8f91",
+        "sides": 8,
+        "radiusTop": 0.04
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.02,
+        "height": 0.016,
+        "name": "rotor nut",
+        "group": "rotor",
+        "pos": [0, 0.207, -0.015],
+        "color": "#2b2d2f",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.03,
+        "name": "tube 1",
+        "group": "rotor",
+        "pos": [0.032, 0.2, 0.0404],
+        "color": "#c8312b",
+        "sides": 5,
+        "yaw": 30,
+        "pitch": -34
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.03,
+        "name": "tube 2",
+        "group": "rotor",
+        "pos": [0.064, 0.2, -0.015],
+        "color": "#9a7cc4",
+        "sides": 5,
+        "yaw": 90,
+        "pitch": -34
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.03,
+        "name": "tube 3",
+        "group": "rotor",
+        "pos": [0.032, 0.2, -0.0704],
+        "color": "#c8312b",
+        "sides": 5,
+        "yaw": 150,
+        "pitch": -34
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.03,
+        "name": "tube 4",
+        "group": "rotor",
+        "pos": [-0.032, 0.2, -0.0704],
+        "color": "#f0c93a",
+        "sides": 5,
+        "yaw": 210,
+        "pitch": -34
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.03,
+        "name": "tube 5",
+        "group": "rotor",
+        "pos": [-0.064, 0.2, -0.015],
+        "color": "#9a7cc4",
+        "sides": 5,
+        "yaw": 270,
+        "pitch": -34
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.03,
+        "name": "tube 6",
+        "group": "rotor",
+        "pos": [-0.032, 0.2, 0.0404],
+        "color": "#c8312b",
+        "sides": 5,
+        "yaw": 330,
+        "pitch": -34
+      },
+      {
+        "type": "box",
+        "size": [0.25, 0.25, 0.016],
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.283, 0.158],
+        "color": "#e4e5e1",
+        "pitch": 10
+      },
+      {
+        "type": "box",
+        "size": [0.14, 0.14, 0.003],
+        "name": "lid window",
+        "group": "lid",
+        "pos": [0, 0.283, 0.1485],
+        "color": "#7fa6bd",
+        "pitch": 10
+      },
+      {
+        "type": "box",
+        "size": [0.2, 0.02, 0.02],
+        "name": "hinge",
+        "group": "lid",
+        "pos": [0, 0.165, 0.142],
+        "color": "#3a3d40"
+      }
+    ]
+  },
+  "shortName": "Centrifuge",
+  "category": "Medical item"
+}

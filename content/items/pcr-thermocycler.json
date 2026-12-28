@@ -1,0 +1,236 @@
+{
+  "formatVersion": 14,
+  "id": "pcr-thermocycler",
+  "name": "PCR thermocycler",
+  "type": "loot",
+  "size": [2, 2],
+  "value": 29900,
+  "weight": 8,
+  "rarity": "epic",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.03, 0.012, 0.26],
+        "name": "foot left",
+        "group": "case",
+        "pos": [-0.09, 0.006, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.012, 0.26],
+        "name": "foot right",
+        "group": "case",
+        "pos": [0.09, 0.006, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.24, 0.14, 0.3],
+        "name": "case",
+        "group": "case",
+        "pos": [0, 0.082, 0],
+        "color": "#e4e5e1"
+      },
+      {
+        "type": "box",
+        "size": [0.236, 0.008, 0.002],
+        "name": "front stripe",
+        "group": "case",
+        "pos": [0, 0.03, -0.1508],
+        "color": "#d8461c"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.008, 0.296],
+        "name": "side stripe",
+        "group": "case",
+        "pos": [-0.1208, 0.03, 0],
+        "color": "#d8461c"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.007, 0.1],
+        "name": "vent 1",
+        "group": "case",
+        "pos": [-0.1208, 0.085, 0.07],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.007, 0.1],
+        "name": "vent 2",
+        "group": "case",
+        "pos": [-0.1208, 0.102, 0.07],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.22, 0.012, 0.1],
+        "name": "console",
+        "group": "controls",
+        "pos": [0, 0.164, -0.098],
+        "color": "#2b2d2f",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.002, 0.07],
+        "name": "screen",
+        "group": "controls",
+        "pos": [-0.05, 0.1715, -0.1],
+        "color": "#2a5d9c",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.001, 0.008],
+        "name": "step 1",
+        "group": "controls",
+        "pos": [-0.08, 0.1812, -0.092],
+        "color": "#f0c93a",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.001, 0.008],
+        "name": "step 2",
+        "group": "controls",
+        "pos": [-0.05, 0.1764, -0.104],
+        "color": "#f0c93a",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.001, 0.008],
+        "name": "step 3",
+        "group": "controls",
+        "pos": [-0.02, 0.1788, -0.098],
+        "color": "#f0c93a",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.004, 0.022],
+        "name": "key 1",
+        "group": "controls",
+        "pos": [0.04, 0.1775, -0.085],
+        "color": "#8d8f91",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.004, 0.022],
+        "name": "key 2",
+        "group": "controls",
+        "pos": [0.076, 0.1775, -0.085],
+        "color": "#8d8f91",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.004, 0.022],
+        "name": "key 3",
+        "group": "controls",
+        "pos": [0.04, 0.16549999999999998, -0.115],
+        "color": "#5c9a4a",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.004, 0.022],
+        "name": "key 4",
+        "group": "controls",
+        "pos": [0.076, 0.16549999999999998, -0.115],
+        "color": "#c8312b",
+        "pitch": -22
+      },
+      {
+        "type": "box",
+        "size": [0.15, 0.008, 0.1],
+        "name": "block",
+        "group": "block",
+        "pos": [0, 0.156, 0.03],
+        "color": "#b9bcc0"
+      },
+      {
+        "type": "box",
+        "size": [0.134, 0.001, 0.01],
+        "name": "well row 1",
+        "group": "block",
+        "pos": [0, 0.1605, -0.003],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.134, 0.001, 0.01],
+        "name": "well row 2",
+        "group": "block",
+        "pos": [0, 0.1605, 0.019],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.134, 0.001, 0.01],
+        "name": "well row 3",
+        "group": "block",
+        "pos": [0, 0.1605, 0.040999999999999995],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.134, 0.001, 0.01],
+        "name": "well row 4",
+        "group": "block",
+        "pos": [0, 0.1605, 0.063],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.11, 0.01, 0.012],
+        "name": "tube strip",
+        "group": "block",
+        "pos": [0, 0.1655, 0.041],
+        "color": "#7fc7e8"
+      },
+      {
+        "type": "box",
+        "size": [0.2, 0.19, 0.05],
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.26, 0.135],
+        "color": "#c9cac6",
+        "pitch": 12
+      },
+      {
+        "type": "box",
+        "size": [0.15, 0.1, 0.004],
+        "name": "heated plate",
+        "group": "lid",
+        "pos": [0, 0.26, 0.108],
+        "color": "#8d8f91",
+        "pitch": 12
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.016, 0.02],
+        "name": "lid handle",
+        "group": "lid",
+        "pos": [0, 0.352, 0.132],
+        "color": "#2b2d2f",
+        "pitch": 12
+      },
+      {
+        "type": "box",
+        "size": [0.18, 0.02, 0.02],
+        "name": "hinge",
+        "group": "lid",
+        "pos": [0, 0.158, 0.1],
+        "color": "#3a3d40"
+      }
+    ]
+  },
+  "shortName": "PCR cycler",
+  "category": "Medical item"
+}

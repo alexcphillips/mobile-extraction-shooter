@@ -29,8 +29,8 @@ describe('what the board records', () => {
     expect(start).toEqual([{ ref: 'start', n: expect.any(Number) }]);
     await ana.editProfile((p) => (p.xp = 20_000));
     let me = await ana.ok('GET', '/profile');
-    me = await ana.ok('POST', '/quests/field-dressing/accept', { version: me.version });
-    expect(await events(env, 'quest')).toEqual([{ ref: 'field-dressing', n: 1 }]);
+    me = await ana.ok('POST', '/quests/case-notes/accept', { version: me.version });
+    expect(await events(env, 'quest')).toEqual([{ ref: 'case-notes', n: 1 }]);
     await app.request(`/players/${id}/edit`, {
       method: 'POST',
       body: JSON.stringify({ version: me.version, edit: { type: 'money', add: 250 } }),
@@ -110,6 +110,44 @@ describe('what the board records', () => {
     ]);
   });
 
+  it('keeps a raid’s shots that are well-formed, and the phone’s own count, for raid-lag.mjs', async () => {
+    const { env, ana } = await setUp();
+    const started = await ana.ok('POST', '/raids', { raid: 'calder' });
+    await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
+      how: 'killed',
+      gear: started.profile.gear,
+      seconds: 60,
+      kills: 0,
+      net: { dropped: 0, held: 0, merged: 0, shown: 4, shownHits: 3, lostHits: 2 },
+      shots: {
+        fired: 3,
+        hit: 1,
+        capped: 1,
+        stale: 1,
+        last: [
+          { at: 900, hit: 'character', target: 'scav', dist: 13.4567, back: 6, asked: 14 },
+          { at: 903, hit: 'world', dist: 20, back: 6, asked: 6, stale: true, extra: 1 },
+          { at: 906, hit: 'ghost', dist: 20, back: 6, asked: 6 },
+          'nonsense',
+        ],
+      },
+    });
+    const row = await env.DB.prepare(
+      "SELECT json_extract(result, '$.shots') AS s, json_extract(result, '$.net') AS n FROM raids",
+    ).first<{ s: string; n: string }>();
+    expect(JSON.parse(row!.s)).toEqual({
+      fired: 3,
+      hit: 1,
+      capped: 1,
+      stale: 1,
+      last: [
+        { at: 900, hit: 'character', target: 'scav', dist: 13.5, back: 6, asked: 14 },
+        { at: 903, hit: 'world', dist: 20, back: 6, asked: 6, stale: true },
+      ],
+    });
+    expect(JSON.parse(row!.n)).toMatchObject({ shown: 4, shownHits: 3, lostHits: 2 });
+  });
+
   it('drops a raid’s perf that is out of bounds, and keeps the raid', async () => {
     const { ana, get } = await setUp();
     const started = await ana.ok('POST', '/raids', { raid: 'calder' });
@@ -153,7 +191,7 @@ describe('the Content and Economy pages', () => {
     const { ana, get } = await setUp();
     await ana.editProfile((p) => (p.xp = 20_000));
     const me = await ana.ok('GET', '/profile');
-    await ana.ok('POST', '/quests/field-dressing/accept', { version: me.version });
+    await ana.ok('POST', '/quests/case-notes/accept', { version: me.version });
     const started = await ana.ok('POST', '/raids', { raid: 'calder' });
     await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
       how: 'killed',
@@ -164,7 +202,7 @@ describe('the Content and Economy pages', () => {
     });
     const s = await get<ContentStats>('/content-stats');
     expect(s.players).toBe(1);
-    expect(s.quests.find((q) => q.id === 'field-dressing')).toMatchObject({ active: 1 });
+    expect(s.quests.find((q) => q.id === 'case-notes')).toMatchObject({ active: 1 });
     expect(s.maps).toEqual([
       expect.objectContaining({ raid: 'calder', raids: 1, killed: 1, kills: 2, seconds: 120 }),
     ]);

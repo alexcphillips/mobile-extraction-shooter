@@ -2,11 +2,13 @@
   "formatVersion": 1,
   "id": "lab-kit",
   "name": "Lab kit",
-  "about": "A lab coat's pockets: small lab things, a little cash, now and then a key.",
+  "about": "A lab worker's pockets: glass and small kit, a drive, now and then a key.",
   "mix": {
     "tables": {
-      "lab-tech": 1,
+      "lab-supplies": 1,
+      "gadgets": 0.5,
       "keys": 0.06
-    }
+    },
+    "each": true
   }
 }

@@ -3,13 +3,13 @@
 // - The hull: solid from the sea bed to the vehicle deck, its walls the ship's side above that, the
 //   bow a drawn hull over unseen solid bands (a hull shape never collides), its bulwark solid.
 // - The vehicle deck, trucks then cars, its ramp down to the quay; the companion up to the bow.
-// - The house: the engine room, control room and strongroom at the vehicle deck's level (its door
-//   unlocked until the loot pass gives it a key), the crew floor, the command floor; the U stair
+// - The house: the engine room, control room and strongroom at the vehicle deck's level (its
+//   door locked), the crew floor, the command floor; the U stair
 //   through all three, the steel stair up its back.
 // - The gangway, and the gangplank to the side door.
 // - The Captain's round and the zone that is his ground.
 // The furniture and what stands on the decks are harbor-ship-interior.mjs; the quay is
-// harbor-berth.mjs; the outsides harbor-ship-exterior.mjs. Not yet: loot.
+// harbor-berth.mjs; the outsides harbor-ship-exterior.mjs. Its loot is harbor-loot.mjs.
 import { AFT_LANDING, AFT_STAIR, BOW, COMPANION, FLOORS, GANGWAY, HOUSE, LEVELS, PATROL, RAMP, SHIP, WELL } from './harbor-ship-plan.mjs';
 import { along, box, drawn, r2, r3 } from './mapkit/nodes.mjs';
 import { railing, WELL_LIP } from './mapkit/railing.mjs';
@@ -35,7 +35,7 @@ export function ways(id, floor, y, high = () => 2.4) {
     if (d.style === 'open') { openings.push({ ...o, h: high(d) }); continue; }
     const steel = d.style !== 'door', h = steel ? 2.3 : 2.1;
     openings.push({ ...o, h });
-    doors.push({ type: 'door', pos: d.axis === 'x' ? [at, y, c] : [c, y, at], ...(d.axis === 'z' && { yaw: 90 }), size: [r2(d.w - 0.04), r2(h - 0.02)], ...(d.style === 'locked' && { name: 'Strongroom', thickness: 0.12 }), ...(d.style === 'release' && { id: ENGINE_DOOR, name: 'Engine room', lamp: { pos: [0, 2.42, 0], size: [0.3, 0.12, 0.34] } }), color: steel ? LOOK.steel : LOOK.door });
+    doors.push({ type: 'door', pos: d.axis === 'x' ? [at, y, c] : [c, y, at], ...(d.axis === 'z' && { yaw: 90 }), size: [r2(d.w - 0.04), r2(h - 0.02)], ...(d.style === 'locked' && { name: 'Strongroom', key: 'harbor-ship-strongroom-key', thickness: 0.12 }), ...(d.style === 'release' && { id: ENGINE_DOOR, name: 'Engine room', lamp: { pos: [0, 2.42, 0], size: [0.3, 0.12, 0.34] } }), color: steel ? LOOK.steel : LOOK.door });
   }
   for (const r of floor.rooms) for (const [x0, z0, x1, z1] of r.windows ?? []) openings.push({ ...(z0 === z1 ? { axis: 'x', c: z0, at: (x0 + x1) / 2, w: r2(x1 - x0) } : { axis: 'z', c: x0, at: (z0 + z1) / 2, w: r2(z1 - z0) }), y: r2(y + (r.name === 'Bridge' ? 1 : 0.9)), h: 1.4, glass: LOOK.glass });
   return { openings, doors: ided(`${id}-door`, doors) };

@@ -3,7 +3,7 @@ import type { Profile } from '@mes/shared';
 import type { Env } from './env';
 import { TestClient } from './test/client';
 import { testEnv } from './test/d1';
-import { wipeSql, wipeTargetsSql, wipedProfile, type WipeTarget } from './wipe';
+import { questWipeSql, wipeSql, wipeTargetsSql, wipedProfile, type WipeTarget } from './wipe';
 
 /** Two players with progress: money, an extra stash page and a finished quest. */
 async function players() {
@@ -114,5 +114,53 @@ describe('wiping accounts', () => {
     });
     await wipe(env, ["x' OR '1'='1"]);
     expect(await env.DB.prepare(wipeTargetsSql(['ana'])).first()).toMatchObject({ money: 5000 });
+  });
+});
+
+describe('wiping only quests', () => {
+  async function questWipe(env: Env, target: WipeTarget) {
+    await env.DB.batch(questWipeSql(target, Date.now()).map((sql) => env.DB.prepare(sql)));
+  }
+
+  /** Gives every player vendor standing and a quest item, on top of players()'s progress. */
+  async function withStanding() {
+    const made = await players();
+    const { results } = await made.env.DB.prepare('SELECT account_id, data FROM profiles').all<{
+      account_id: string;
+      data: string;
+    }>();
+    for (const row of results) {
+      const p = JSON.parse(row.data) as Profile;
+      p.vendors['medic'] = { rep: 0.2, spent: 400, level: 2 };
+      p.gear.quest = [{ item: 'some-quest-item', count: 1 }];
+      await made.env.DB.prepare('UPDATE profiles SET data = ? WHERE account_id = ?')
+        .bind(JSON.stringify(p), row.account_id)
+        .run();
+    }
+    return made;
+  }
+
+  it('clears quests, vendor standing and the pouch, and keeps the rest', async () => {
+    const { env, ana, bob } = await withStanding();
+    const before = await ana.ok('GET', '/profile');
+    await questWipe(env, ['ANA']);
+    const after = await ana.ok('GET', '/profile');
+    const kept = structuredClone(before.profile);
+    kept.quests = {};
+    kept.vendors = {};
+    delete kept.gear.quest;
+    expect(after.profile).toEqual(kept);
+    expect(after.profile.money).toBe(5000);
+    expect(after.version).toBe(before.version + 1);
+    const other = await bob.ok('GET', '/profile');
+    expect(other.profile.quests).toEqual({ 'some-quest': { status: 'done' } });
+    expect(other.profile.vendors['medic']?.spent).toBe(400);
+  });
+
+  it('leaves an open raid open', async () => {
+    const { env, ana } = await withStanding();
+    const { raid } = await ana.ok('POST', '/raids', { raid: 'calder' });
+    await questWipe(env, ['ana']);
+    expect((await ana.ok('GET', '/profile')).raid?.id).toBe(raid!.id);
   });
 });

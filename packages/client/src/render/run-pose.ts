@@ -40,24 +40,24 @@ interface Carry {
 const CARRY: Record<'rifle' | 'pistol', Carry> = {
   // Muzzle up to the left, the stock by the right elbow, low enough to see over.
   rifle: {
-    at: [0.13, -0.205, -0.43],
+    at: [0.13, -0.275, -0.43],
     turn: [0.95, 0.2, 0.25],
     side: { at: [0.022, 0.002, 0.012], turn: [0.07, 0.01, 0.08] },
     bounce: { at: [0, 0.013, 0.004], turn: [0, 0.035, 0.015] },
     elbows: {
-      right: new THREE.Vector3(0.36, -0.42, 0),
-      left: new THREE.Vector3(-0.3, -0.5, -0.12),
+      right: new THREE.Vector3(0.36, -0.49, 0),
+      left: new THREE.Vector3(-0.3, -0.57, -0.12),
     },
   },
   // Drawn in to the chest, muzzle down to the left.
   pistol: {
-    at: [0.1, -0.125, -0.36],
+    at: [0.1, -0.155, -0.36],
     turn: [0.32, -0.3, 0.12],
     side: { at: [0.03, 0.006, 0.02], turn: [0.1, 0.05, 0.12] },
     bounce: { at: [0, 0.014, 0.005], turn: [0, 0.05, 0.02] },
     elbows: {
-      right: new THREE.Vector3(0.32, -0.42, 0),
-      left: new THREE.Vector3(-0.26, -0.46, -0.08),
+      right: new THREE.Vector3(0.32, -0.45, 0),
+      left: new THREE.Vector3(-0.26, -0.49, -0.08),
     },
   },
 };
@@ -93,7 +93,8 @@ export function runElbows(hold: 'rifle' | 'pistol'): Carry['elbows'] {
 
 /**
  * The right arm at the two ends of its pump, keyed as an arm (knife-hold.ts → armKey): the
- * fist up ahead of the chest, the thumb up and the blade standing, then down by the hip.
+ * fist up ahead of the chest, the blade leaning in and kept under the middle of the view,
+ * then down by the hip.
  */
 const key = (wrist: Triple, elbow: Triple, roll: number, ulnar: number) => {
   const arm = armKey(wrist, elbow, roll, ulnar);
@@ -104,8 +105,8 @@ const key = (wrist: Triple, elbow: Triple, roll: number, ulnar: number) => {
   };
 };
 const PUMP = {
-  front: key([0.15, -0.1, -0.43], [0.27, -0.37, -0.14], 1.25, 0.3),
-  rear: key([0.27, -0.48, -0.15], [0.31, -0.27, 0.1], 1.35, 0.3),
+  front: key([0.16, -0.2, -0.43], [0.32, -0.4, -0.14], 0.7, 0.4),
+  rear: key([0.27, -0.36, -0.15], [0.31, -0.24, 0.1], 1.0, 0.4),
 } as const;
 /** How far the fist bows outward midway, so it swings past the hip and not along a line. */
 const PUMP_BOW = 0.025;

@@ -1,0 +1,150 @@
+{
+  "formatVersion": 14,
+  "id": "surgical-loupes",
+  "name": "Surgical loupes",
+  "type": "loot",
+  "size": [1, 2],
+  "view": "top",
+  "value": 12000,
+  "weight": 0.3,
+  "rarity": "rare",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.1, 0.022, 0.2],
+        "name": "case",
+        "group": "case",
+        "pos": [0, 0.011, 0],
+        "color": "#243248"
+      },
+      {
+        "type": "box",
+        "size": [0.086, 0.004, 0.186],
+        "name": "lining",
+        "group": "case",
+        "pos": [0, 0.023, 0],
+        "color": "#3c5578"
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.008, 0.15],
+        "name": "brow bar",
+        "group": "frame",
+        "pos": [-0.03, 0.03, 0],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.006, 0.018],
+        "name": "bridge",
+        "group": "frame",
+        "pos": [-0.02, 0.029, 0],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.005, 0.004, 0.13],
+        "name": "temple 1",
+        "group": "frame",
+        "pos": [0.03, 0.027, -0.006],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.005, 0.004, 0.13],
+        "name": "temple 2",
+        "group": "frame",
+        "pos": [0.038, 0.0275, 0.008],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.046, 0.003, 0.058],
+        "name": "lens",
+        "group": "left eye",
+        "pos": [-0.004, 0.0265, -0.04],
+        "color": "#bcd5e0"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.015,
+        "height": 0.034,
+        "name": "barrel",
+        "group": "left eye",
+        "pos": [-0.006, 0.045, -0.04],
+        "color": "#1d1f21",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.017,
+        "height": 0.007,
+        "name": "rim",
+        "group": "left eye",
+        "pos": [-0.006, 0.064, -0.04],
+        "color": "#8d8f91",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 0.001,
+        "name": "glass",
+        "group": "left eye",
+        "pos": [-0.006, 0.0682, -0.04],
+        "color": "#7fc7e8",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "size": [0.046, 0.003, 0.058],
+        "name": "lens",
+        "group": "right eye",
+        "pos": [-0.004, 0.0265, 0.04],
+        "color": "#bcd5e0"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.015,
+        "height": 0.034,
+        "name": "barrel",
+        "group": "right eye",
+        "pos": [-0.006, 0.045, 0.04],
+        "color": "#1d1f21",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.017,
+        "height": 0.007,
+        "name": "rim",
+        "group": "right eye",
+        "pos": [-0.006, 0.064, 0.04],
+        "color": "#8d8f91",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 0.001,
+        "name": "glass",
+        "group": "right eye",
+        "pos": [-0.006, 0.0682, 0.04],
+        "color": "#7fc7e8",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.002, 0.04],
+        "name": "cloth",
+        "group": "case",
+        "pos": [0.022, 0.026, 0.066],
+        "color": "#e6d48a",
+        "yaw": 14
+      }
+    ]
+  },
+  "shortName": "Loupes",
+  "category": "Medical item"
+}

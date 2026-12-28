@@ -132,8 +132,8 @@ function arm(
 
 /**
  * The arms with a knife or empty hands (2026-11-13, the user's call), each the joints of the
- * client's pose for it (render/skeleton-pose.ts): the knife ready (holdKnife: low by the
- * right hip, the left hand guarding); empty hands hanging (armsDown). A slash keeps the
+ * client's pose for it (render/skeleton-pose.ts): the knife ready (holdKnife: across the
+ * belly, the left hand guarding); empty hands hanging (armsDown). A slash keeps the
  * ready's zones. By layer worn (CH-3c): the client's pose keeps the arms out of the torso
  * and its gear (clearArms), so hanging hands spread wider over armor and a rig. Printed by
  * the client test with FIT_ZONES=1. A gun's arms are its own (ARM_ROWS).
@@ -144,15 +144,15 @@ export const ARM_CAPSULES: Readonly<
   knife: {
     bare: [
       ...arm(LEFT_ARM, [-0.19, 1.43, 0], [-0.237, 1.207, 0.162], [-0.05, 1.3, 0.3]),
-      ...arm(RIGHT_ARM, [0.19, 1.43, 0], [0.239, 1.161, 0.061], [0.2, 1.1, 0.3]),
+      ...arm(RIGHT_ARM, [0.19, 1.43, 0], [0.237, 1.159, 0.05], [0.14, 1.14, 0.28]),
     ],
     armor: [
       ...arm(LEFT_ARM, [-0.19, 1.43, 0], [-0.242, 1.211, 0.167], [-0.05, 1.3, 0.3]),
-      ...arm(RIGHT_ARM, [0.19, 1.43, 0], [0.252, 1.165, 0.064], [0.2, 1.1, 0.3]),
+      ...arm(RIGHT_ARM, [0.19, 1.43, 0], [0.267, 1.169, 0.067], [0.14, 1.14, 0.28]),
     ],
     rig: [
       ...arm(LEFT_ARM, [-0.19, 1.43, 0], [-0.277, 1.259, 0.204], [-0.05, 1.3, 0.3]),
-      ...arm(RIGHT_ARM, [0.19, 1.43, 0], [0.286, 1.179, 0.079], [0.2, 1.1, 0.3]),
+      ...arm(RIGHT_ARM, [0.19, 1.43, 0], [0.286, 1.18, 0.081], [0.14, 1.14, 0.28]),
     ],
   },
   none: {

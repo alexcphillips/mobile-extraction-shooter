@@ -27,6 +27,15 @@ const entrySchema = z.strictObject({
   weight: positive,
   /** How many, rolled between these: only for items that stack. Defaults to [1, 1]. */
   count: countRange.optional(),
+  /**
+   * A gun found with parts fitted (a kitted gun), each rolled by its chance (1 if left out),
+   * as an enemy's loadout lists them. One a slot: a part with no slot of its kind left is
+   * skipped. Only on a weapon.
+   */
+  attachments: z
+    .array(z.strictObject({ item: idSchema, chance: z.number().gt(0).max(1).optional() }))
+    .min(1)
+    .optional(),
 });
 
 export const lootTableSchema = z.strictObject({
@@ -67,6 +76,12 @@ export function checkLootTables(tables: ReadonlyMap<string, LootTableDef>, items
       const max = stackSize(itemDef(items, e.item));
       if (e.count && e.count[1] > max)
         throw new ContentError(source, `${e.item}: count above its stack of ${max}`);
+      if (!e.attachments) continue;
+      if (itemDef(items, e.item).type !== 'weapon')
+        throw new ContentError(source, `${e.item}: attachments on an item that isn't a gun`);
+      for (const a of e.attachments)
+        if (items.get(a.item)?.type !== 'attachment')
+          throw new ContentError(source, `${e.item}: no attachment "${a.item}"`);
     }
   }
 }

@@ -200,6 +200,45 @@ export interface EndRaidRequest {
   at?: [number, number, number];
   /** Killed by someone: the killing blow (RaidDeath). Set by the raid server. */
   death?: RaidDeath;
+  /** Their shots as the raid server judged them (RaidShots). Left out when they fired none. */
+  shots?: RaidShots;
+}
+
+/** The most ShotMarks kept for a raid: the latest, so a death's last fight is there. */
+export const SHOT_MARKS_KEPT = 100;
+
+/**
+ * A player's shots as the raid server judged them, kept with the raid's result: a report of
+ * shots that should have landed is settled from it (scripts/raid-lag.mjs --raid). A shotgun
+ * shell is one shot, a hit if any pellet struck someone. The phone's own count of what it
+ * drew is RaidNetDevice's, in the result's net.
+ */
+export interface RaidShots {
+  fired: number;
+  /** Of those, the ones that struck a character. */
+  hit: number;
+  /** Judged nearer to now than the phone said it saw: the rewind's limit (RaidLoop.judgedAt). */
+  capped: number;
+  /** Fired with no new input that tick: the trigger held on from the last one, in a stall. */
+  stale: number;
+  /** The latest SHOT_MARKS_KEPT, oldest first. */
+  last: ShotMark[];
+}
+
+/** One shot of RaidShots. */
+export interface ShotMark {
+  /** The raid's tick it was fired on. */
+  at: number;
+  hit: 'none' | 'world' | 'character';
+  /** Who it struck: an enemy's type by id, or 'player'. */
+  target?: string;
+  /** Meters to where it stopped. */
+  dist: number;
+  /** Ticks back it was judged at, and ticks back the phone said it saw (capped when more). */
+  back: number;
+  asked: number;
+  /** No new input that tick (RaidShots.stale). */
+  stale?: true;
 }
 
 /**
@@ -265,6 +304,7 @@ export const NET_MARKS_KEPT = 60;
  * - jump (phone): put right too far to ease in, `amount` meters.
  * - trim (phone): so far ahead of the raid server it cut `amount` inputs it had shown.
  * - freeze (phone): its own ticks stopped for `amount` ms (a hitch, or the app put away).
+ * - lost (phone): `amount` shots it drew striking someone, which the raid server judged misses.
  */
 export interface NetMark {
   /** The raid's tick it began on (seconds = at / TICK_RATE, as RaidResult's seconds). */
@@ -283,6 +323,7 @@ export const NET_MARK_KINDS = [
   'jump',
   'trim',
   'freeze',
+  'lost',
 ] as const;
 export type NetMarkKind = (typeof NET_MARK_KINDS)[number];
 
@@ -293,8 +334,17 @@ export interface RaidNetDevice {
   pulled: number;
   /** Of those, the ones too far to ease in, which jumped. */
   snaps: number;
-  /** The phone's NetMarks (quiet, pull, jump, trim, freeze), the latest NET_MARKS_KEPT. */
+  /** The phone's NetMarks (quiet, pull, jump, trim, freeze, lost), the latest NET_MARKS_KEPT. */
   marks?: NetMark[];
+  /**
+   * Your own shots as the phone drew them when you fired, to set beside the raid server's
+   * (RaidShots): how many, and how many it had striking someone. lostHits are those the
+   * raid server fired on the same input and judged a miss; a shot it fired on another input
+   * (a stall) is in neither, so it is the least there were.
+   */
+  shown?: number;
+  shownHits?: number;
+  lostHits?: number;
 }
 
 /** POST /api/errors: an error caught on the player's device. */

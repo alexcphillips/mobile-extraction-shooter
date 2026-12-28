@@ -141,7 +141,7 @@ export interface VendorStanding {
 }
 
 export interface Profile {
-  formatVersion: 31;
+  formatVersion: 33;
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
@@ -272,7 +272,7 @@ const questStateShape = z.discriminatedUnion('status', [
 ]);
 
 const profileShape = z.strictObject({
-  formatVersion: z.literal(31),
+  formatVersion: z.literal(33),
   money: count,
   xp: count,
   stash: z.array(gridShape).min(1),
@@ -299,7 +299,7 @@ const profileShape = z.strictObject({
     .optional(),
 });
 
-export const PROFILE_FORMAT_VERSION = 31;
+export const PROFILE_FORMAT_VERSION = 33;
 
 export const PROFILE_FORMAT: ContentFormat<Profile> = {
   kind: 'profile',
@@ -423,8 +423,24 @@ export const PROFILE_FORMAT: ContentFormat<Profile> = {
     // The knife and the vault aren't items (sim/knife.ts): out of the gear, and out of
     // wherever the admin board could have put a loose one.
     30: (doc) => retireKnife(doc),
+    // The quests were redone: everyone starts them, and their standing with every vendor, over.
+    31: (doc) => restartQuests(doc),
+    // `ledx` took an id of our own, `vein-finder`.
+    32: (doc) => nameVeinFinder(doc),
   },
 };
+
+/**
+ * Renames `ledx` to `vein-finder` (format 32 → 33) in anything holding items at any depth:
+ * a profile with its Mail, a raid's checkpoint, gear from a raid that started before, a
+ * market listing's item. Returns the same object.
+ */
+export function nameVeinFinder<T>(o: T): T {
+  eachObject(o, (x) => {
+    if (x.item === 'ledx') x.item = 'vein-finder';
+  });
+  return o;
+}
 
 /** The items the knife and the vault were until they stopped being items (format 30 → 31). */
 const RETIRED_KNIFE: ReadonlySet<unknown> = new Set(['knife', 'small-vault']);
@@ -725,6 +741,15 @@ const RENAMED_VENDORS_IN_15: Readonly<Record<string, string>> = {
   gunsmith: 'attachments-vendor',
 };
 
+/**
+ * Format 31 → 32 (the user's call): no quest taken or done, no reputation, spending or level
+ * with any vendor, and an empty quest pouch. Money, items, PMC XP and the Hangar stay.
+ */
+function restartQuests(doc: Record<string, unknown>): Record<string, unknown> {
+  const { quest: _pouch, ...gear } = doc.gear as Record<string, unknown>;
+  return { ...doc, gear, quests: {}, vendors: {} };
+}
+
 /** Moves a stored profile's standing with renamed vendors, and crafts that pay them rep. */
 function renameVendors(
   doc: Record<string, unknown>,
@@ -897,7 +922,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
   }
   return {
-    formatVersion: 31,
+    formatVersion: 33,
     money: kit.money,
     xp: 0,
     stash: [stash],

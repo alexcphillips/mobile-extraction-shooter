@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "clean-sheet",
+  "name": "Clean sheet",
+  "vendor": "guns-ammo-vendor",
+  "requires": ["long-shot"],
+  "minLevel": 9,
+  "description": "Two of the other crews, in one trip, and you walk out after. Do that and I'll stop asking if you can shoot.",
+  "objectives": [
+    {
+      "id": "pmcs",
+      "type": "eliminate",
+      "count": 2,
+      "targets": ["pmc"],
+      "oneRaid": true,
+      "survive": true,
+      "text": "Kill two PMCs, AI or players, in one raid and get out alive"
+    }
+  ],
+  "rewards": {
+    "money": 35000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 6000
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "electrical-cabinet",
+  "name": "Electrical cabinet",
+  "about": "An electrician's cabinet: parts and the odd tool.",
+  "mix": {
+    "tables": {
+      "electrical": 0.9,
+      "hand-tools": 0.1
+    }
+  }
+}

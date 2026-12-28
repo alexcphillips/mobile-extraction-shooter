@@ -9,7 +9,7 @@
     {
       "id": "scavs",
       "type": "eliminate",
-      "count": 5,
+      "count": 4,
       "targets": ["scav"],
       "conditions": {
         "map": "calder"

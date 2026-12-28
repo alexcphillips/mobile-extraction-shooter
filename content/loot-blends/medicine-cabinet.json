@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "medicine-cabinet",
+  "name": "Medicine cabinet",
+  "about": "A wall cabinet: pills and small kit.",
+  "mix": {
+    "tables": {
+      "medical-supplies": 0.6,
+      "meds": 0.4
+    },
+    "each": true
+  }
+}

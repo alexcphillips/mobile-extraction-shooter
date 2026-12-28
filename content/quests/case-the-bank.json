@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "id": "case-the-bank",
+  "name": "Case the bank",
+  "vendor": "fence",
+  "requires": ["smokes"],
+  "minLevel": 2,
+  "description": "There's a deposit room under Calder's bank that nobody's opened. Go down and look at the door for me. Don't touch it. Just tell me it's there.",
+  "objectives": [
+    {
+      "id": "door",
+      "type": "investigate",
+      "map": "calder",
+      "marker": "calder-quest-deposit-door",
+      "text": "Find the safe deposit room's door under the bank"
+    }
+  ],
+  "rewards": {
+    "money": 2000,
+    "items": [
+      {
+        "item": "bank-deposit-key",
+        "left": 1
+      }
+    ],
+    "rep": 0.1,
+    "xp": 1500
+  }
+}

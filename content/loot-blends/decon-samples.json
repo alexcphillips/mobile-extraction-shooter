@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "decon-samples",
+  "name": "Decon samples",
+  "about": "A decontamination point's sampling bench: lab glass, a bench machine now and then, the drives and the notes.",
+  "mix": {
+    "tables": {
+      "lab-supplies": 1,
+      "lab-tech": 0.2,
+      "gadgets": 0.4,
+      "documents": 0.4
+    },
+    "each": true
+  }
+}

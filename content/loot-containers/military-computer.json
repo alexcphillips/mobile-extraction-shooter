@@ -4,11 +4,7 @@
   "name": "Military computer",
   "grid": [3, 4],
   "loot": {
-    "tables": {
-      "military-tech": 0.4,
-      "computer-parts": 0.6
-    },
-    "each": true
+    "blend": "military-computer"
   },
   "maxEmpty": 0.1
 }

@@ -7,7 +7,7 @@
 // - The U stair, the gallery and catwalk over the sorting hall, and the catwalk's own stair.
 // - The steps up to the doors, the ramp at the south, the high-value cage's mesh.
 // - The gate office, one room at the shelf road, drawn with y 0 the ground.
-// The furniture is harbor-depot-interior.mjs. Not yet: the outsides, the container yard, loot.
+// The furniture is harbor-depot-interior.mjs. Its loot is harbor-depot-loot.mjs.
 import { DOCK, DOCKS, FLOOR, FLOORS, GATE, GATE_WAYS, HALL, RELEASE } from './harbor-depot-plan.mjs';
 import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
 import { paint } from './mapkit/lettering.mjs';

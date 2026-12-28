@@ -4,6 +4,7 @@ import { createGear } from '../sim/gear';
 import { predictOwn } from '../sim/predict';
 import { eyeHeight, eyeX, eyeZ, type PlayerInput, type SimState } from '../sim/state';
 import { TEST_ITEMS as items } from '../sim/test-items';
+import { createWeapon } from '../sim/weapons';
 import { createRng } from '../rng';
 import {
   GRACE_TICKS,
@@ -722,6 +723,33 @@ describe('what the raid server takes from a player (C16)', () => {
     r.tick();
     // The median delay is 2 ticks, and 4 more are allowed (it claimed 14).
     expect(now - inside(r).inputs[you]!.seen!).toBe(2 + 4);
+  });
+
+  it("keeps each shot as it was judged, for the player's result", () => {
+    const { r, me } = begun();
+    me.gear.primary1 = createWeapon(items, 'rifle', [], 'round');
+    for (let n = 1; n <= 40; n++) {
+      r.receive('a', { t: 'input', i: [input(n, { seen: Math.max(0, r.sim.tick - 2) })] });
+      r.tick();
+    }
+    const now = r.sim.tick;
+    r.receive('a', { t: 'input', i: [input(41, { fire: true, seen: now - 14 })] });
+    r.tick();
+    // A stall: the trigger is held on from that input.
+    for (let t = 0; t < 10; t++) r.tick();
+    r.receive('a', { t: 'giveUp' });
+    r.tick();
+    const { shots } = r.takeResults()[0]!.end;
+    expect(shots!.fired).toBeGreaterThan(1);
+    expect(shots!.last.length).toBe(shots!.fired);
+    expect(shots!.hit).toBe(shots!.last.filter((m) => m.hit === 'character').length);
+    // The first claimed 14 ticks back and was judged 6 back (the test above); the rest
+    // came with no new input.
+    expect(shots!.last[0]).toMatchObject({ at: now + 1, back: 6, asked: 14 });
+    expect(shots!.last[0]!.stale).toBeUndefined();
+    expect(shots!.capped).toBeGreaterThanOrEqual(1);
+    expect(shots!.stale).toBe(shots!.fired - 1);
+    expect(shots!.last[1]!.stale).toBe(true);
   });
 });
 

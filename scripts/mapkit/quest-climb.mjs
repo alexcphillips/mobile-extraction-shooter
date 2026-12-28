@@ -41,6 +41,17 @@ export const RAID = {
   together: 2,
 };
 
+/** Quests kept over their band on purpose, each with why. */
+export const LONG_ON_PURPOSE = {
+  'walk-it-off': "the user's call: a broken limb at the exit is guessed, not measured",
+};
+
+/**
+ * The vendor levels the quests in the game must open with one to spare: IV waits for
+ * Harbor's quests (the user's call), so it joins when Harbor opens.
+ */
+export const LEVELS_OPEN = 3;
+
 /** The bands: up to which PMC level, and the fewest and most raids a quest there takes. */
 export const BANDS = [
   { to: 3, raids: [1, 2] },
@@ -214,9 +225,10 @@ export function bandFit(q, { raids }) {
  * vendor's, and is followed by at most one), levels that never fall along one, the same
  * reputation for each quest, and one to spare at each vendor level: the quests open by a
  * band's end outnumber those the level after it takes. Waiting for a PMC level with nothing
- * open is allowed (the user's call), so it's not looked for here (see climb).
+ * open is allowed (the user's call), so it's not looked for here (see climb). `levels`: the
+ * highest vendor level they must open.
  */
-export function shapeProblems(quests, vendors) {
+export function shapeProblems(quests, vendors, levels = 4) {
   const out = [];
   const byId = new Map(quests.map((q) => [q.id, q]));
   for (const v of vendors) {
@@ -236,7 +248,7 @@ export function shapeProblems(quests, vendors) {
     }
     for (const [id, n] of next) if (n > 1) out.push(`${id}: ${n} of its vendor's quests follow it`);
     if (rep <= 0) continue;
-    v.levels.forEach((l, i) => {
+    v.levels.slice(0, levels - 1).forEach((l, i) => {
       const takes = Math.ceil(l.rep / rep - 1e-9);
       const open = mine.filter((q) => bandOf(q.minLevel ?? 1) <= i).length;
       if (open <= takes)

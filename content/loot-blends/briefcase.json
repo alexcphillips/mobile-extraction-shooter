@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "briefcase",
+  "name": "Briefcase",
+  "about": "A briefcase: papers, now and then something that was meant to stay private.",
+  "mix": {
+    "tables": {
+      "documents": 0.75,
+      "intel": 0.25
+    },
+    "each": true
+  }
+}

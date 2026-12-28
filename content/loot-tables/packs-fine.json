@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "packs-fine",
+  "name": "Fine packs",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "cascade-assault-pack",
+      "weight": 0.6
+    },
+    {
+      "item": "highline-molle-pack",
+      "weight": 0.4
+    },
+    {
+      "item": "narrows-pack",
+      "weight": 0.4
+    },
+    {
+      "item": "sapper-assault-pack",
+      "weight": 0.35
+    }
+  ]
+}

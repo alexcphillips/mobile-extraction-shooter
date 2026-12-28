@@ -28,11 +28,15 @@ import {
   type NetMarkKind,
   NET_MARKS_KEPT,
   NET_MARK_KINDS,
+  type RaidShots,
+  type ShotMark,
+  SHOT_MARKS_KEPT,
   type ProfileResponse,
   SOCIAL,
   type RaidKillXp,
   type ApiErrorCode,
   nameOwnRounds,
+  nameVeinFinder,
   faultResult,
   unfitOwnMagazines,
 } from '@mes/shared';
@@ -158,6 +162,13 @@ function parseNet(raw: unknown): RaidNet | undefined {
     net.snaps = snaps;
     net.pulled = Math.round(pulled * 10) / 10;
   }
+  // Its own count of the shots it drew, from a build that sends one.
+  const { shown, shownHits, lostHits } = raw;
+  if (count(shown) && count(shownHits) && count(lostHits)) {
+    net.shown = shown;
+    net.shownHits = shownHits;
+    net.lostHits = lostHits;
+  }
   const marks = parseMarks(raw.marks);
   if (marks.length) net.marks = marks;
   return net;
@@ -183,6 +194,33 @@ function parseMarks(raw: unknown): NetMark[] {
     });
   }
   return out;
+}
+
+/** A result's shots as the raid server judged them, for the board: kept only if well-formed. */
+function parseShots(raw: unknown): RaidShots | undefined {
+  if (!isObject(raw)) return undefined;
+  const count = (n: unknown): n is number =>
+    Number.isInteger(n) && (n as number) >= 0 && (n as number) <= 1e7;
+  const { fired, hit, capped, stale } = raw;
+  if (!count(fired) || !count(hit) || !count(capped) || !count(stale)) return undefined;
+  const last: ShotMark[] = [];
+  for (const m of Array.isArray(raw.last) ? raw.last.slice(-SHOT_MARKS_KEPT) : []) {
+    if (!isObject(m)) continue;
+    const { at, dist, back, asked, target } = m;
+    if (!count(at) || !count(back) || !count(asked)) continue;
+    if (typeof dist !== 'number' || !Number.isFinite(dist) || dist < 0 || dist > 100_000) continue;
+    if (m.hit !== 'none' && m.hit !== 'world' && m.hit !== 'character') continue;
+    last.push({
+      at,
+      hit: m.hit,
+      ...(typeof target === 'string' && target.length <= 64 ? { target } : {}),
+      dist: Math.round(dist * 10) / 10,
+      back,
+      asked,
+      ...(m.stale === true ? { stale: true as const } : {}),
+    });
+  }
+  return { fired, hit, capped, stale, last };
 }
 
 function parseEnd(raw: unknown): EndRaidRequest | string {
@@ -242,6 +280,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
       ? (raw.at.map((n: number) => Math.round(n * 10) / 10) as [number, number, number])
       : undefined;
   const death = parseDeath(raw.death);
+  const shots = parseShots(raw.shots);
   return {
     how: how as EndRaidRequest['how'],
     gear,
@@ -260,6 +299,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(spawn ? { spawn } : {}),
     ...(at ? { at } : {}),
     ...(death ? { death } : {}),
+    ...(shots ? { shots } : {}),
   };
 }
 
@@ -654,6 +694,8 @@ async function endRaid(
   unfitOwnMagazines(gear);
   // A raid started while a gun holding its own round didn't name it.
   nameOwnRounds(gear);
+  // A raid started while the vein finder's id was `ledx`.
+  nameVeinFinder(gear);
   // What the stash has no room for goes to Mail (features/mail.md).
   const spill: Item[] = [];
   settleGuns(items, gear, profile.stash, spill);

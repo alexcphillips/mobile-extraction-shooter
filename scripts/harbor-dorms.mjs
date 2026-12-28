@@ -15,7 +15,6 @@
 //   back, back down to the hall), stacked for each storey, in a bay that fits it.
 // - The timber stairs outside, at the halls' ends: a switchback of two lanes against the end
 //   wall, a landing at each upper floor's door and a half landing between.
-// Not yet: rails, furniture, the outside dressing, loot, the locked flats' locks.
 import { BLOCKS, layoutFloor } from './harbor-dorms-plan.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { along, box, drawn, r2, r3 } from './mapkit/nodes.mjs';
@@ -43,11 +42,8 @@ const LOOK = {
   boardedBack: '#2b2a27',
   trimSill: '#4b4741',
 };
-// The locked flats' keys (1-210, 2-203; 2-307's is still to make). Locked only once the loot pass
-// places their keys: a locked door's key must be findable on its map (loot-rules.test.mjs).
-// the locked flats' keys: Harbor's own items, made with the loot pass (Port's dorm keys stay Port's)
+// The locked flats' keys, one each (the user's call); like every key, they turn up from `keys` alone.
 const KEYS = { '1-210': 'harbor-dorms-1-210-key', '2-203': 'harbor-dorms-2-203-key', '2-307': 'harbor-dorms-2-307-key' };
-const LOCKED = false;
 const T = 0.1; // half a wall
 const FLIGHT = { rise: STOREY / 2, run: 2.8, landing: 1.15, slab: 0.25 };
 
@@ -383,7 +379,7 @@ export function dormBlock(b, { pave = 0 } = {}) {
             w: r2(Math.max(o.w, 0.9)),
             y: yb,
             h: 2.1,
-            door: { color: LOOK.wood, name: `Dorms ${r.num || r.name}`, ...(LOCKED && KEYS[r.num] && { key: KEYS[r.num] }) },
+            door: { color: LOOK.wood, name: `Dorms ${r.num || r.name}`, ...(KEYS[r.num] && { key: KEYS[r.num] }) },
           });
       }
       if (r.kind === 'stairwell' && k === 0) stair = r;

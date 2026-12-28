@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "radio-room",
+  "name": "A radio room",
+  "about": "A ship's or station's radio room: sets, wiring and boards, coded gear a fair share of the time.",
+  "mix": {
+    "tables": {
+      "electrical": 0.6,
+      "gadgets": 0.4,
+      "marine-kit": 0.3,
+      "military-tech": 0.35
+    },
+    "each": true
+  }
+}

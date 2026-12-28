@@ -4,10 +4,8 @@
   "name": "Jacket",
   "grid": [2, 2],
   "loot": {
-    "tables": {
-      "household": 1
-    },
-    "empty": 1
+    "blend": "jacket",
+    "empty": 0.5
   },
   "maxEmpty": 0.1
 }

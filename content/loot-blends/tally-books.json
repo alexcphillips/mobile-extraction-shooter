@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "tally-books",
+  "name": "A tally clerk's share",
+  "about": "A shed office where goods went missing on paper: the books, cartons held back, the money for them.",
+  "mix": {
+    "tables": {
+      "documents": 0.5,
+      "contraband": 0.8,
+      "safekeeping": 0.4,
+      "luxuries": 0.2,
+      "gadgets": 0.3
+    },
+    "each": true
+  }
+}

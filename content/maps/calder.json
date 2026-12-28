@@ -2020,6 +2020,36 @@
       ]
     },
     {
+      "id": "museum",
+      "name": "City museum",
+      "points": [
+        [282, 212],
+        [312, 212],
+        [312, 258],
+        [282, 258]
+      ]
+    },
+    {
+      "id": "hunting",
+      "name": "Hunting store",
+      "points": [
+        [23, 276],
+        [48, 276],
+        [48, 317],
+        [23, 317]
+      ]
+    },
+    {
+      "id": "laundromat",
+      "name": "Laundromat",
+      "points": [
+        [130, 34],
+        [148, 34],
+        [148, 66],
+        [130, 66]
+      ]
+    },
+    {
       "id": "checkpoint",
       "name": "Inner checkpoint",
       "points": [
@@ -2083,7 +2113,12 @@
         {
           "type": "questMarker",
           "id": "calder-quest-servers",
-          "pos": [175.2, 7.3500000000000005, 202]
+          "pos": [177.8, 7.3500000000000005, 201.3]
+        },
+        {
+          "type": "questMarker",
+          "id": "calder-quest-server-door",
+          "pos": [171.8, 7.3500000000000005, 202]
         },
         {
           "type": "questMarker",
@@ -2098,7 +2133,27 @@
         {
           "type": "questMarker",
           "id": "calder-quest-deposit",
-          "pos": [117, -3.85, 153.6]
+          "pos": [117.2, -3.85, 156.3]
+        },
+        {
+          "type": "questMarker",
+          "id": "calder-quest-deposit-door",
+          "pos": [117, -3.85, 150.8]
+        },
+        {
+          "type": "questMarker",
+          "id": "calder-quest-showers",
+          "pos": [134, 0.15, 39.8]
+        },
+        {
+          "type": "questMarker",
+          "id": "calder-quest-dead-drop",
+          "pos": [298, 4.45, 247.6]
+        },
+        {
+          "type": "questMarker",
+          "id": "calder-quest-command-list",
+          "pos": [167.3, 3.75, 89.3]
         }
       ]
     },
@@ -44501,7 +44556,9 @@
                   "type": "lootSpawn",
                   "id": "restaurant-cold-metal-shelving-1-loot",
                   "pos": [235.2, 1.12, 292.4],
-                  "lootTable": "diner",
+                  "mix": {
+                    "blend": "cold-store"
+                  },
                   "chance": 0.5
                 }
               ]
@@ -47378,21 +47435,27 @@
                   "type": "lootSpawn",
                   "id": "laundromat-f38-lab-bench-loot",
                   "pos": [138, 1.09, 49],
-                  "lootTable": "decon-samples",
+                  "mix": {
+                    "blend": "decon-samples"
+                  },
                   "chance": 0.6
                 },
                 {
                   "type": "lootSpawn",
                   "id": "laundromat-cooler-loot",
                   "pos": [142.5, 1.15, 47],
-                  "lootTable": "decon-samples",
+                  "mix": {
+                    "blend": "decon-samples"
+                  },
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
                   "id": "laundromat-f40-metal-shelving-loot",
                   "pos": [142.65, 1.12, 50.4],
-                  "lootTable": "decon-samples",
+                  "mix": {
+                    "blend": "decon-samples"
+                  },
                   "chance": 0.4
                 }
               ]
@@ -104481,11 +104544,11 @@
       "scavStartShare": "7177575ab526",
       "scavPerSlot": "77de68daecd8",
       "pmcs": "c8f6fe8ef9a8",
-      "zones": "085d8c4732a9"
+      "zones": "36b2a51f9c55"
     },
     "groups": {
       "spawns": "9c45b02ba3e7",
-      "quests": "b13fe5dd9570",
+      "quests": "f0cbcf2bbe68",
       "ai/scavs-at-the-places": "1aefabcf77da",
       "ai/roaming-scavs": "88c9fd9c36cd",
       "ai/points-of-interest": "ba6db931d293",
@@ -104526,10 +104589,10 @@
       "places/gas/gas-furniture": "eb5c300193f0",
       "places/gas": "7e102fbab868",
       "places/restaurant/restaurant-building": "992e179d122c",
-      "places/restaurant/restaurant-furniture": "dca444d13da2",
+      "places/restaurant/restaurant-furniture": "21e1c5bd915e",
       "places/restaurant": "adb18ea79bc6",
       "places/laundromat/laundromat-inside": "46fe24670802",
-      "places/laundromat/laundromat-furniture": "c0e69c3f8645",
+      "places/laundromat/laundromat-furniture": "e98cfaba455b",
       "places/laundromat/laundromat-outside": "1699c55d3a4f",
       "places/laundromat": "d455ddbdd394",
       "places/pawn/pawn-building": "6535329a2aca",

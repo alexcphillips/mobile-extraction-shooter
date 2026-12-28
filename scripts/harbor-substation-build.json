@@ -4008,11 +4008,6 @@
       },
       {
         "type": "prefab",
-        "prefab": "filing-cabinet",
-        "pos": [34.5, 0.2, 19.9]
-      },
-      {
-        "type": "prefab",
         "prefab": "elevator-power-switch",
         "pos": [38.38, 0.2, 21.8],
         "yaw": -90,
@@ -4920,7 +4915,7 @@
     "nodes": [
       {
         "type": "prefab",
-        "prefab": "box-van",
+        "prefab": "box-van-closed",
         "pos": [-12.4, 0.05, -3.2],
         "yaw": 180,
         "colors": {

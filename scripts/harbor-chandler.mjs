@@ -2,7 +2,7 @@
 // gen-harbor.mjs in map meters, heights too: the shop that fits ships out, with its rope store beside
 // it. A shopfront and not a shed: sea-green boards under a flat roof behind a stepped parapet, a wide
 // window under an awning, its name over it. Its yard is the back lane's southern bend: crated stock
-// two high along the back wall, and the anchors for sale in the bay out front. Not yet: loot.
+// two high along the back wall, and the anchors for sale in the bay out front. Its loot is harbor-loot.mjs.
 import { BUILDINGS, PIECES, outline } from './harbor-middle-plan.mjs';
 import { ROW_PAVING, planFurniture, planHouse } from './harbor-plan-house.mjs';
 import { dresser } from './mapkit/cladding.mjs';

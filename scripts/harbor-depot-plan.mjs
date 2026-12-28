@@ -87,7 +87,7 @@ export const FLOORS = [
       },
       {
         name: 'Dispatch', label: [166.4, 213.2], why: 'trailers booked in and out', loot: 'office-pc; harbor-office; records-cabinet', rect: [162.5, 206, 170, 216], kind: 'room',
-        things: [T('desk', 163.6, 208.6, 164.4, 210.1), T('desk', 163.6, 211, 164.4, 212.5), T('map table', 166.7, 209.9, 169.1, 211.1), T('filing', 169.35, 207, 169.95, 207.5), T('filing', 169.35, 207.6, 169.95, 208.1), T('key board', 162.6, 207, 162.75, 208)],
+        things: [T('desk', 163.6, 208.6, 164.4, 210.1), T('desk', 163.6, 211, 164.4, 212.5), T('map table', 166.7, 209.9, 169.1, 211.1), T('key board', 162.6, 207, 162.75, 208)],
       },
       {
         name: 'Charging bay', label: [173.5, 208.4], why: 'forklifts charged and mended', loot: 'tool-chest; electrician', rect: [170, 206, 176, 216], kind: 'room',
@@ -130,7 +130,7 @@ export const FLOORS = [
       { name: '', why: 'gallery, railed, over the hall', loot: '', rect: [155, 213.5, 176, 216], kind: 'hall', things: [] },
       {
         name: 'Transport office', label: [158.4, 210.6], why: 'planners\' desks', loot: 'office-pc; records-cabinet', rect: [155, 206, 165.5, 213.5], kind: 'room', windows: [[159, 213.5, 164, 213.5]],
-        things: [T('desks', 157.4, 207.6, 160.4, 209.2), T('desk', 162, 208.4, 163.5, 209.2), T('filing', 155.05, 206.6, 155.65, 207.1), T('filing', 155.05, 207.2, 155.65, 207.7), T('map table', 162.4, 210.9, 164.6, 212.1)],
+        things: [T('desks', 157.4, 207.6, 160.4, 209.2), T('desk', 162, 208.4, 163.5, 209.2), T('filing', 155.05, 206.6, 155.65, 207.1), T('map table', 162.4, 210.9, 164.6, 212.1)],
       },
       {
         name: 'Sort control', label: [170.4, 209.2], why: 'runs the line below, and releases the cage\'s gates', loot: 'tech-desk; one server', rect: [165.5, 206, 176, 213.5], kind: 'room', windows: [[166.6, 213.5, 171.6, 213.5]],
@@ -166,7 +166,7 @@ export const laneZ = (r) => YZ + r * (6.2 + LANE) + 6.2 + LANE / 2;
 /** The gate office's one room: drivers at the counter, the gatekeeper behind it at the road window. */
 export const GATE_ROOM = {
   name: 'Gate office', why: 'trucks checked in and out', loot: 'harbor-office', rect: GATE, kind: 'room',
-  things: [T('gate counter', 198.4, 209.4, 199.2, 212.5), T('gate desk', 201.3, 209.8, 202.1, 212.2), T('desk', 197.2, 207.2, 198.7, 208), T('filing', 202.3, 207.2, 202.9, 207.7), T('filing', 202.3, 207.8, 202.9, 208.3), T('bench', 193.15, 207.4, 193.85, 210)],
+  things: [T('gate counter', 198.4, 209.4, 199.2, 212.5), T('gate desk', 201.3, 209.8, 202.1, 212.2), T('desk', 197.2, 207.2, 198.7, 208), T('bench', 193.15, 207.4, 193.85, 210)],
 };
 
 /** The yard gantry, the site's landmark: over the middle row's gap, a leg line in the lane on either side. */

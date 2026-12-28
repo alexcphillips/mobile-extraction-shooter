@@ -4,9 +4,7 @@
   "name": "Suitcase",
   "grid": [3, 3],
   "loot": {
-    "tables": {
-      "documents": 1
-    }
+    "blend": "suitcase"
   },
   "maxEmpty": 0.1
 }
