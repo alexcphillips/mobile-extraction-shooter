@@ -47,6 +47,9 @@ describe('nav bake (PT-17)', () => {
     const loaded = new NavGrid(new CollisionWorld(d), baked);
     expect(loaded.nodeCount).toBe(live.nodeCount);
     expect([...loaded.heights]).toEqual([...live.heights]);
+    // the heights are packed, not stored: most are the terrain's own and left out
+    expect(baked!.heights.kind.filter((k) => k === 0).length).toBeGreaterThan(live.nodeCount / 2);
+    expect(baked!.heights.cm.length + baked!.heights.raw.length).toBeLessThan(live.nodeCount / 2);
     expect([...loaded.links]).toEqual([...live.links]);
     expect([...loaded.columnStart]).toEqual([...live.columnStart]);
     expect([...loaded.nodeColumn]).toEqual([...live.nodeColumn]);

@@ -5,7 +5,8 @@ import type { RegionsBake } from './regions';
 /**
  * A nav grid baked at build time (PT-17): the columns' surfaces, links and wading, and the
  * coarse graph over them, the parts that cost seconds to build, so a raid loads them
- * instead. Doors' and ladders' links and the components are still worked out at load.
+ * instead. Doors' and ladders' links and the components are still worked out at load, and
+ * the nodes' heights are filled back in from the terrain (PackedHeights).
  *
  * A bake is for one collision world: it carries that world's fingerprint, and the loader
  * builds live when it doesn't match (an edited map, or no bake at all). The bake is made by
@@ -17,7 +18,8 @@ export interface NavBake {
   cols: number;
   rows: number;
   columnStart: Uint32Array;
-  heights: Float32Array;
+  /** The nodes' heights, packed (packHeights); NavGrid unpacks them over its terrain. */
+  heights: PackedHeights;
   links: Uint8Array;
   wading: Uint8Array;
   /** Each node's clearance (AI-23, NavGrid.clearance). */
@@ -31,14 +33,98 @@ export interface NavBake {
 }
 
 /** Bumped whenever the layout below changes. */
-export const NAV_BAKE_VERSION = 5;
+export const NAV_BAKE_VERSION = 6;
 const MAGIC = 0x4e415642; // "NAVB"
 /** Magic, version, cols, rows, the fingerprint (16 bytes). */
 const HEADER = 4 * 4 + 16;
 
-type Typed = Uint8Array | Uint16Array | Uint32Array | Int32Array | Float32Array;
+type Typed = Uint8Array | Uint16Array | Uint32Array | Int32Array | Float32Array | Int16Array;
 /** Each section's array type, by its code. */
-const KINDS = [Uint8Array, Uint16Array, Uint32Array, Int32Array, Float32Array] as const;
+const KINDS = [Uint8Array, Uint16Array, Uint32Array, Int32Array, Float32Array, Int16Array] as const;
+
+/**
+ * The nodes' heights without what the world already says (most of a bake's size was these,
+ * as floats): each node's `kind` is ON_TERRAIN (its height is the terrain's under it, left
+ * out), IN_CM (a whole number of centimeters, the next of `cm`) or AS_IS (the next of `raw`).
+ * Nothing is rounded: a kind is used only where it gives the very same float back.
+ */
+export interface PackedHeights {
+  kind: Uint8Array;
+  cm: Int16Array;
+  raw: Float32Array;
+}
+const ON_TERRAIN = 0;
+const IN_CM = 1;
+const AS_IS = 2;
+
+/** What packHeights and unpackHeights need of a grid: its columns and where each stands. */
+interface Columns {
+  cols: number;
+  rows: number;
+  columnStart: Uint32Array;
+  x(q: number): number;
+  z(r: number): number;
+}
+
+/** A grid's heights packed against its terrain. */
+export function packHeights(
+  grid: Columns,
+  heights: Float32Array,
+  terrain: { heightAt(x: number, z: number): number },
+): PackedHeights {
+  const kind = new Uint8Array(heights.length);
+  const cm: number[] = [];
+  const raw: number[] = [];
+  for (let r = 0; r < grid.rows; r++) {
+    const z = grid.z(r);
+    for (let q = 0; q < grid.cols; q++) {
+      const c = r * grid.cols + q;
+      const end = grid.columnStart[c + 1]!;
+      if (grid.columnStart[c] === end) continue;
+      const ground = Math.fround(terrain.heightAt(grid.x(q), z));
+      for (let k = grid.columnStart[c]!; k < end; k++) {
+        const h = heights[k]!;
+        const i = Math.round(h * 100);
+        if (h === ground) kind[k] = ON_TERRAIN;
+        else if (i >= -32768 && i <= 32767 && Math.fround(i / 100) === h) {
+          kind[k] = IN_CM;
+          cm.push(i);
+        } else {
+          kind[k] = AS_IS;
+          raw.push(h);
+        }
+      }
+    }
+  }
+  return { kind, cm: Int16Array.from(cm), raw: Float32Array.from(raw) };
+}
+
+/** The heights back from packHeights, over the same terrain; null if they don't fit the grid. */
+export function unpackHeights(
+  grid: Columns,
+  packed: PackedHeights,
+  terrain: { heightAt(x: number, z: number): number },
+): Float32Array | null {
+  const n = grid.columnStart[grid.cols * grid.rows]!;
+  if (packed.kind.length !== n) return null;
+  const heights = new Float32Array(n);
+  let c = 0;
+  let w = 0;
+  for (let r = 0; r < grid.rows; r++) {
+    const z = grid.z(r);
+    for (let q = 0; q < grid.cols; q++) {
+      const col = r * grid.cols + q;
+      const end = grid.columnStart[col + 1]!;
+      for (let k = grid.columnStart[col]!; k < end; k++) {
+        const kind = packed.kind[k]!;
+        if (kind === ON_TERRAIN) heights[k] = terrain.heightAt(grid.x(q), z);
+        else if (kind === IN_CM) heights[k] = packed.cm[c++]! / 100;
+        else heights[k] = packed.raw[w++]!;
+      }
+    }
+  }
+  return c === packed.cm.length && w === packed.raw.length ? heights : null;
+}
 
 /**
  * A fingerprint of everything in a world def, numbers by their bits, in key order: a world
@@ -100,9 +186,12 @@ export function bakeNav(nav: NavGrid, fingerprint: string): Uint8Array {
     doorFlat.set(l, at);
     at += l.length;
   }
+  const h = packHeights(nav, nav.heights, nav.terrain);
   const sections: Typed[] = [
     counts,
-    nav.heights,
+    h.kind,
+    h.cm,
+    h.raw,
     nav.links,
     nav.wading,
     r.region,
@@ -165,16 +254,21 @@ export function readNavBake(bytes: Uint8Array): NavBake | null {
     sections.push(a);
     o = align4(o + 8 + byteLength);
   }
-  if (sections.length !== 18) return null;
-  const [counts, heights, links, wading, region, rep, edgeStart, edgeTo, edgeCost, edgeOpen] =
-    sections;
-  const [portalX, portalY, portalZ, doorLengths, doorFlat] = sections.slice(10);
-  const clearance = sections[15];
-  const cover = sections[16];
-  const over = sections[17];
+  if (sections.length !== 20) return null;
+  const [counts, kind, cm, raw, links, wading, region, rep, edgeStart, edgeTo] = sections;
+  const [edgeCost, edgeOpen, portalX, portalY, portalZ, doorLengths, doorFlat] = sections.slice(10);
+  const clearance = sections[17];
+  const cover = sections[18];
+  const over = sections[19];
+  if (
+    !(kind instanceof Uint8Array) ||
+    !(cm instanceof Int16Array) ||
+    !(raw instanceof Float32Array)
+  )
+    return null;
   const columns = cols * rows;
   if (!(counts instanceof Uint8Array) || counts.length !== columns) return null;
-  const n = heights!.length;
+  const n = kind.length;
   const columnStart = new Uint32Array(columns + 1);
   let total = 0;
   for (let c = 0; c < columns; c++) {
@@ -198,7 +292,7 @@ export function readNavBake(bytes: Uint8Array): NavBake | null {
     cols,
     rows,
     columnStart,
-    heights: heights as Float32Array,
+    heights: { kind, cm, raw },
     links: links as Uint8Array,
     wading: wading as Uint8Array,
     clearance,

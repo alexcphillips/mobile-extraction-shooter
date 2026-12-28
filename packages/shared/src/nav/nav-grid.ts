@@ -5,7 +5,7 @@ import {
   type Ladder,
   type SpotDef,
 } from '../world/collision-world';
-import type { NavBake } from './bake';
+import { unpackHeights, type NavBake } from './bake';
 import { NavRegions } from './regions';
 import { dcos, dsin } from '../math';
 
@@ -157,6 +157,8 @@ export class NavGrid {
   private readonly side = new Int32Array(4);
   /** The coarse graph over the grid that long searches plan on first (DS-4). */
   readonly regions: NavRegions;
+  /** The terrain it stands on: a bake packs its heights against it (nav/bake.ts). */
+  readonly terrain: CollisionWorld['terrain'];
 
   /**
    * baked: the grid's columns, links and wading made at build time for this world (PT-17,
@@ -169,10 +171,26 @@ export class NavGrid {
     this.minZ = t.minZ;
     this.cols = Math.max(1, Math.floor((t.maxX - t.minX) / this.cellSize));
     this.rows = Math.max(1, Math.floor((t.maxZ - t.minZ) / this.cellSize));
-    const fromBake = !!baked && baked.cols === this.cols && baked.rows === this.rows;
-    if (baked && fromBake) {
+    this.terrain = t;
+    // a bake's heights are packed against the terrain: unpacked here, or it's not this world's
+    const heights =
+      baked && baked.cols === this.cols && baked.rows === this.rows
+        ? unpackHeights(
+            {
+              cols: this.cols,
+              rows: this.rows,
+              columnStart: baked.columnStart,
+              x: (q) => this.x(q),
+              z: (r) => this.z(r),
+            },
+            baked.heights,
+            t,
+          )
+        : null;
+    const fromBake = !!heights;
+    if (baked && heights) {
       this.columnStart = baked.columnStart;
-      this.heights = baked.heights;
+      this.heights = heights;
       this.links = baked.links;
       this.wading = baked.wading;
       this.nodeColumn = new Uint32Array(this.heights.length);
