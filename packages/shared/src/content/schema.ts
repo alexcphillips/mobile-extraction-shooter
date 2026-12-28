@@ -628,6 +628,25 @@ const poiSchema = z.strictObject({
   radius: nonNegative.optional(),
 });
 
+/**
+ * A spot the map marks by hand for its AI (AI-32b), over what the nav grid finds for
+ * itself: where no enemy takes cover or holds (cover that isn't, an unfair perch), or
+ * where one looks first. Moving a spot is a forbid on the old one and a mark on the new.
+ */
+const aiSpotSchema = z.strictObject({
+  type: z.literal('aiSpot'),
+  ...marker,
+  /**
+   * forbid: never cover nor a place to hold. cover: tried first as cover. hold: tried
+   * first as a place to hold and watch from. Each is still checked against the threat.
+   * overwatch: a perch a lookout (skill.lookout, AI-34) moves to between shots, from its
+   * spawn or another; nobody else uses it.
+   */
+  kind: z.enum(['forbid', 'cover', 'hold', 'overwatch']),
+  /** Meters round it that it covers. Defaults to 0: the one spot. */
+  radius: nonNegative.optional(),
+});
+
 const questMarkerSchema = z.strictObject({
   type: z.literal('questMarker'),
   id: idSchema,
@@ -748,6 +767,7 @@ export const nodeSchema: z.ZodDiscriminatedUnion<
     typeof lootSpawnSchema,
     typeof questMarkerSchema,
     typeof poiSchema,
+    typeof aiSpotSchema,
     typeof mapLabelSchema,
     typeof groupSchema,
   ]
@@ -772,6 +792,7 @@ export const nodeSchema: z.ZodDiscriminatedUnion<
   lootSpawnSchema,
   questMarkerSchema,
   poiSchema,
+  aiSpotSchema,
   mapLabelSchema,
   groupSchema,
 ]);

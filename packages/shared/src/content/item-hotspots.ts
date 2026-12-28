@@ -78,7 +78,12 @@ export function hotspotIndex(c: HotspotContent): ReadonlyMap<string, Hotspot[]> 
     };
     const total = new Map<string, number>();
     const places = new Map<string, Map<string, number>>();
-    for (const { marker: m, rolls } of markerRolls(map, c.lootContainers, c.lootBlends, c.lootTables)) {
+    for (const { marker: m, rolls } of markerRolls(
+      map,
+      c.lootContainers,
+      c.lootBlends,
+      c.lootTables,
+    )) {
       const place = placeOf(m.x, m.z);
       for (const [t, r] of rolls) {
         if (r <= 0) continue;

@@ -10,6 +10,7 @@ const MARKER_COLORS: Record<CompiledMarker['type'], number> = {
   lootSpawn: 0xf39c12,
   questMarker: 0x9b59b6,
   poi: 0x00cec9,
+  aiSpot: 0xe84393,
   mapLabel: 0xf2efe6,
 };
 const ZONE_COLOR = 0xffffff;

@@ -5,7 +5,22 @@
 //   RAID_RUN=1 npx vitest run packages/client/src/raid-runner.measure.test.ts --silent=false
 // RAID_MAPS=port (default), RAID_SEEDS=3, RAID_MINUTES (default the raid's),
 // VS_AI=<degrees> and SCAV_VS_AI override AI.vsAiError and AI.scavVsAiError (0 for the old
-// aim between AI).
+// aim between AI). TRAVEL=off turns off the squads' travel (AI-23: no runs across open
+// ground, halts or looks off the path), for a before and after. COVER_TRY=0 has enemies
+// find cover, flanks and firing spots at random alone (before AI-32). PLACE=off has squads
+// walk straight into a stop and out again (before AI-25; the watch stays). CONTACT=off has
+// PMCs fight as before AI-26 (no threat judged: cover on a timer, peeks from where they left).
+// READ=off has them roll to hold or push as before AI-27 (no read, no giving up, never wary).
+// AIM=off has every enemy aim as before AI-28 (a swing on a sine). NERVE=off has scavs
+// never break contact nor hurry to cover under a gun (before AI-30).
+// LEAN=off has no enemy lean out to peek or hold a corner, nor crouch holding a spot (before AI-31).
+// SPOTS=off has holds search all cover and hand-marked spots ignored (before AI-32b).
+// TEMPER=off has no squad lean its decisions by a temperament (before AI-33; the read's
+// cover term stays).
+// OTHER_GUN=off has no enemy draw its sidearm with its long gun empty (before AI-35).
+// SCAVENGE=off has no scav go through a body (before AI-36).
+// NOWHERE=off has an enemy shot at by someone unseen go straight at the shot (before AI-38).
+// DOORS=off has PMCs open doors from the middle and leave them open (before AI-39).
 // Prints one RAIDRUN JSON line per raid and one summary per map:
 // - contact: an enemy within sight range with a clear line to the bot (one a real player
 //   would have been seen by, or seen). First contact, how many episodes (after 20 s with
@@ -13,23 +28,37 @@
 // - gunfire: AI shots the bot would hear, with today's falloff (near) and with the distant
 //   layer (audio/spatial.ts DISTANT_SHOT); seconds of each minute with any, and the longest
 //   silence.
+// - route: how squad leaders on their routes spend their time (running, standing, walking).
 // - fights between AI: from the killer's first shot to the kill, and its shots in that time.
 import {
   AI,
+  AIM,
   CollisionWorld,
   createState,
   fillLootContainers,
   findPath,
   NavGrid,
+  LEAN,
+  NERVE,
+  DOORS,
+  NOWHERE,
+  OTHER_GUN,
+  SCAVENGE,
+  SPOTS,
+  TEMPER,
   openExtractions,
   placeLootContainers,
+  CONTACT,
   rollLootSpawns,
   spawnCharacter,
   startEnemies,
   startRaid,
   step,
   syncDoors,
+  PLACE,
+  READ,
   TICK_RATE,
+  TRAVEL,
 } from '@mes/shared';
 import { describe, it } from 'vitest';
 import { DISTANT_SHOT } from './audio/spatial';
@@ -49,6 +78,35 @@ const SEEDS = +((import.meta.env.RAID_SEEDS as string | undefined) ?? 3);
 const MINUTES = import.meta.env.RAID_MINUTES ? +import.meta.env.RAID_MINUTES : null;
 if (import.meta.env.VS_AI !== undefined)
   (AI as { vsAiError: number }).vsAiError = +import.meta.env.VS_AI;
+if (import.meta.env.TRAVEL === 'off')
+  Object.assign(TRAVEL, {
+    open: Infinity,
+    doorAhead: -1,
+    listenEvery: [1e9, 1e9],
+    glanceEvery: [1e9, 1e9],
+  });
+if (import.meta.env.PLACE === 'off')
+  Object.assign(PLACE, {
+    viewRange: 0,
+    between: [0, 0],
+    holdChance: 0,
+    holdMajor: 0,
+    holdSigns: 0,
+    leaveFor: 0,
+  });
+if (import.meta.env.CONTACT === 'off') CONTACT.on = false;
+if (import.meta.env.READ === 'off') READ.on = false;
+if (import.meta.env.AIM === 'off') AIM.on = false;
+if (import.meta.env.NERVE === 'off') NERVE.on = false;
+if (import.meta.env.LEAN === 'off') LEAN.on = false;
+if (import.meta.env.SPOTS === 'off') SPOTS.on = false;
+if (import.meta.env.OTHER_GUN === 'off') OTHER_GUN.on = false;
+if (import.meta.env.SCAVENGE === 'off') SCAVENGE.on = false;
+if (import.meta.env.NOWHERE === 'off') NOWHERE.on = false;
+if (import.meta.env.DOORS === 'off') DOORS.on = false;
+if (import.meta.env.TEMPER === 'off') TEMPER.on = false;
+if (import.meta.env.COVER_TRY !== undefined)
+  (AI as { coverTry: number }).coverTry = +import.meta.env.COVER_TRY;
 if (import.meta.env.SCAV_VS_AI !== undefined)
   (AI as { scavVsAiError: number }).scavVsAiError = +import.meta.env.SCAV_VS_AI;
 
@@ -188,6 +246,9 @@ function runMap(id: string): void {
         : [],
     );
     let bossOffS = 0;
+    let routeTicks = 0;
+    let routeRun = 0;
+    let routeStand = 0;
     let bossOffM = 0;
     const alive: Record<string, number>[] = [];
     let near = false;
@@ -242,6 +303,12 @@ function runMap(id: string): void {
       const t0 = performance.now();
       step(sim, world, items, {}, nav);
       stepMs.push(performance.now() - t0);
+      for (const c of sim.entities) {
+        if (c.health.dead || c.ai?.activity !== 'route') continue;
+        routeTicks++;
+        if (c.sprinting) routeRun++;
+        else if (Math.hypot(c.vx, c.vz) < 0.3) routeStand++;
+      }
 
       for (const e of sim.events) {
         if (e.type === 'shot' && e.pellet === 0) {
@@ -355,6 +422,9 @@ function runMap(id: string): void {
       aiFights: fightSecs.length,
       aiFightMedianS: median(fightSecs),
       aiFightMedianShots: median(fightShots),
+      // squad leaders on their routes: % of that time running and standing (the rest walking)
+      routeRunPct: routeTicks ? Math.round((routeRun / routeTicks) * 100) : null,
+      routeStandPct: routeTicks ? Math.round((routeStand / routeTicks) * 100) : null,
     };
     rows.push(row);
     log({

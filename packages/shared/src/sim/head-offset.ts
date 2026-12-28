@@ -1,4 +1,4 @@
-import { hypot } from '../math';
+import { dcos, dsin, hypot } from '../math';
 import { OWN_HEAD_CROUCH, OWN_HEAD_MOVING, OWN_HEAD_PRONE } from './head-table';
 import { MOVEMENT } from './movement';
 import { HEAD_LOOK, HEAD_LOOK_AIMS, HEAD_LOOK_PITCHES } from './zone-table';
@@ -49,7 +49,7 @@ function stanceOf(c: Character): void {
 }
 
 /** Beyond this far from where it faces, the clip plays backwards and still leans forward. */
-const HEAD_BACKWARDS = Math.cos(1.9);
+const HEAD_BACKWARDS = dcos(1.9);
 const LOOK = [0, 0, 0];
 
 /**
@@ -133,8 +133,8 @@ export function headOffset(c: Character, out: number[]): void {
       cd = p[3] + (q[3] - p[3]) * t;
     }
   // Right is (cos yaw, −sin yaw) and forward is (−sin yaw, −cos yaw).
-  const cy = Math.cos(c.yaw);
-  const sy = Math.sin(c.yaw);
+  const cy = dcos(c.yaw);
+  const sy = dsin(c.yaw);
   let right = 0;
   let forward = 0;
   if (speed > 1e-6) {

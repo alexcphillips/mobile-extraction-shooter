@@ -207,13 +207,33 @@ function PerfTable({
                 <td className={r.low < 20 ? 'bad' : r.low < 30 ? 'note' : ''}>{r.low}</td>
                 <td className={r.choppy > 0.25 ? 'bad' : ''}>{Math.round(r.choppy * 100)}%</td>
                 <td>{(r.loadMs / 1000).toFixed(1)} s</td>
-                <td className={r.pulled === null ? 'muted' : r.pulled > 1 ? 'bad' : r.pulled > 0.2 ? 'note' : ''}>
+                <td
+                  className={
+                    r.pulled === null
+                      ? 'muted'
+                      : r.pulled > 1
+                        ? 'bad'
+                        : r.pulled > 0.2
+                          ? 'note'
+                          : ''
+                  }
+                >
                   {r.pulled === null ? '–' : `${r.pulled} m`}
                 </td>
                 <td className={r.snapped === null ? 'muted' : r.snapped > 0.1 ? 'bad' : ''}>
                   {r.snapped === null ? '–' : `${Math.round(r.snapped * 100)}%`}
                 </td>
-                <td className={r.stalled === null ? 'muted' : r.stalled > 1 ? 'bad' : r.stalled > 0.2 ? 'note' : ''}>
+                <td
+                  className={
+                    r.stalled === null
+                      ? 'muted'
+                      : r.stalled > 1
+                        ? 'bad'
+                        : r.stalled > 0.2
+                          ? 'note'
+                          : ''
+                  }
+                >
                   {r.stalled === null ? '–' : `${r.stalled} s`}
                 </td>
                 <td className={r.dropped === null ? 'muted' : r.dropped > 0 ? 'bad' : ''}>

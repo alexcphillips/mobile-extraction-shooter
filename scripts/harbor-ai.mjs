@@ -22,6 +22,10 @@ export const SECTORS = [
   { id: 'depot', area: 'depot', major: true, chance: 1, group: true,
     spawns: [[156.75, 9.2, 246.25], [174.75, 9.2, 209.75]],
     stops: [[156.75, 9.2, 246.25], [151.75, 9.2, 261.75], [166.75, 9.2, 258.75], [174.75, 9.2, 209.75], [163.25, 9.2, 209.75], [167.75, 13.4, 210.75]] },
+  // one or two in the container yard's lanes, past its three open containers
+  { id: 'containers', area: 'depot', chance: 0.6, size: [1, 2],
+    spawns: [[234.75, 8.32, 221.75], [237.25, 8.32, 257.75]],
+    stops: [[234.75, 8.32, 221.75], [247.75, 8.32, 219.25], [247.75, 8.32, 233.75], [247.75, 8.32, 243.25], [237.25, 8.32, 257.75], [231.75, 8.32, 243.25], [231.75, 8.32, 231.25]] },
   { id: 'coastguard', area: 'coastguard', major: true, chance: 1, group: true,
     spawns: [[81.75, 16.14, 60.75], [81.75, 16.14, 77.25]],
     stops: [[81.75, 16.14, 60.75], [69.75, 16.14, 56.75], [91.75, 19.94, 55.75], [70.75, 19.94, 52.75], [81.75, 16.14, 77.25], [65.25, 16.14, 79.75]] },
@@ -79,7 +83,6 @@ export const STOPS = [
   { id: 'railend', area: 'north', spawns: [[365.75, 4.3, 228.75]] },
   { id: 'signal', area: 'rail', spawns: [[516.75, 3, 133.25]] },
   { id: 'vent', area: 'rail', spawns: [[445.75, 8.14, 159.75]] },
-  { id: 'containers', area: 'depot', spawns: [[238.75, 8.32, 221.75]] },
   { id: 'rock', area: 'depot', spawns: [[147.75, 7.76, 287.75]] },
   { id: 'giant', area: 'coastguard', spawns: [[82.75, 4.42, 249.75]] },
   { id: 'oak', area: 'north', spawns: [[271.25, 7.87, 128.75]] },

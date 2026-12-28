@@ -1357,7 +1357,9 @@ body:has(#mag-check.on) #ammo {
   border-radius: 6px;
   background: var(--panel-glass);
   color: var(--text);
-  font: var(--fs-body) / 1.2 system-ui, sans-serif;
+  font:
+    var(--fs-body) / 1.2 system-ui,
+    sans-serif;
   white-space: nowrap;
   transform: translateX(-50%);
 }
@@ -1379,6 +1381,80 @@ body:has(#raid:not([hidden])) #watch-bar {
 }
 
 #watch-bar button[hidden] {
+  display: none;
+}
+
+/* A replayed raid's strip (replay/replay-bar.ts): the watch bar, with its time and slider. */
+#watch-bar.replay-bar {
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom) + 8px);
+  pointer-events: auto;
+}
+
+#watch-bar.replay-bar {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+}
+
+#watch-bar.replay-bar input[type='range'] {
+  width: min(24vw, 420px);
+  accent-color: var(--text);
+}
+
+#watch-bar.replay-bar select {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+}
+
+#watch-bar.replay-bar button[aria-pressed='true'] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg, #000);
+}
+
+/* What the viewer marks over the picture (replay/overlay.ts): names and AI states. */
+#replay-labels {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#replay-labels > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 55%);
+  color: #4fd1ff;
+  font:
+    11px/1.25 system-ui,
+    sans-serif;
+  text-align: center;
+  white-space: pre;
+}
+
+#replay-labels > div.enemy {
+  color: #ffa94d;
+}
+
+#replay-labels > div[hidden] {
+  display: none;
+}
+
+#watch-bar.replay-bar .replay-note {
+  color: var(--warn, var(--text));
+}
+
+#watch-bar.replay-bar .replay-note[hidden] {
   display: none;
 }
 

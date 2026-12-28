@@ -20,12 +20,18 @@ export interface NavBake {
   heights: Float32Array;
   links: Uint8Array;
   wading: Uint8Array;
+  /** Each node's clearance (AI-23, NavGrid.clearance). */
+  clearance: Uint8Array;
+  /** The ways each node is hidden from (AI-32, NavGrid.cover). */
+  cover: Uint8Array;
+  /** The ways each node's cover is seen over (AI-32b, NavGrid.over). */
+  over: Uint8Array;
   /** The coarse graph (DS-4) made from this grid. */
   regions: RegionsBake;
 }
 
 /** Bumped whenever the layout below changes. */
-export const NAV_BAKE_VERSION = 2;
+export const NAV_BAKE_VERSION = 5;
 const MAGIC = 0x4e415642; // "NAVB"
 /** Magic, version, cols, rows, the fingerprint (16 bytes). */
 const HEADER = 4 * 4 + 16;
@@ -71,7 +77,8 @@ export function worldFingerprint(def: WorldDef): string {
       word(0x7d);
     }
   };
-  walk(def);
+  // Not the hand-marked AI spots: the bake holds nothing of them (NavGrid.markSpots).
+  walk({ ...def, spots: undefined });
   return (a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0');
 }
 
@@ -109,6 +116,9 @@ export function bakeNav(nav: NavGrid, fingerprint: string): Uint8Array {
     r.portalZ,
     doorLengths,
     doorFlat,
+    nav.clearance,
+    nav.cover,
+    nav.over,
   ];
   let size = HEADER;
   for (const a of sections) size = align4(size + 8 + a.byteLength);
@@ -155,10 +165,13 @@ export function readNavBake(bytes: Uint8Array): NavBake | null {
     sections.push(a);
     o = align4(o + 8 + byteLength);
   }
-  if (sections.length !== 15) return null;
+  if (sections.length !== 18) return null;
   const [counts, heights, links, wading, region, rep, edgeStart, edgeTo, edgeCost, edgeOpen] =
     sections;
   const [portalX, portalY, portalZ, doorLengths, doorFlat] = sections.slice(10);
+  const clearance = sections[15];
+  const cover = sections[16];
+  const over = sections[17];
   const columns = cols * rows;
   if (!(counts instanceof Uint8Array) || counts.length !== columns) return null;
   const n = heights!.length;
@@ -171,6 +184,9 @@ export function readNavBake(bytes: Uint8Array): NavBake | null {
   columnStart[columns] = total;
   if (total !== n || links!.length !== n || wading!.length !== n || region!.length !== n)
     return null;
+  if (!(clearance instanceof Uint8Array) || clearance.length !== n) return null;
+  if (!(cover instanceof Uint8Array) || cover.length !== n) return null;
+  if (!(over instanceof Uint8Array) || over.length !== n) return null;
   const doorEdges: Uint32Array[] = [];
   let at = 0;
   for (const len of doorLengths as Uint32Array) {
@@ -185,6 +201,9 @@ export function readNavBake(bytes: Uint8Array): NavBake | null {
     heights: heights as Float32Array,
     links: links as Uint8Array,
     wading: wading as Uint8Array,
+    clearance,
+    cover,
+    over,
     regions: {
       region: region as Uint16Array | Uint32Array,
       rep: rep as Int32Array,

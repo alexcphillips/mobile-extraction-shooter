@@ -167,7 +167,8 @@ describe('walking and sprinting', () => {
         if (c.ai!.seesTarget) return;
         if (c.x < -AI.blindAhead - 2 && running(c)) far++;
         if (Math.abs(c.x) < 2.5 && Math.abs(c.z) < 3) {
-          if (running(c)) near++;
+          // Toward the door: one that took cover beside it runs back from there (AI-32).
+          if (running(c) && c.vx > 0) near++;
           if (c.ai!.input.aim) aimed = true;
         }
         if (c.x > -0.8) through = true;

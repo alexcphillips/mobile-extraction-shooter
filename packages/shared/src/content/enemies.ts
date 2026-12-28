@@ -108,6 +108,18 @@ const skillSchema = z.strictObject({
    * sprint, as if it had heard a reload (2026-11-08, PMCs): one of a squad at a time.
    */
   pushChance: fraction.optional(),
+  /**
+   * Judges the threat on contact (AI-26): to cover at once from a target with a gun on it,
+   * standing to shoot one without; peeks from a fresh side, closes from cover to cover and
+   * holds an angle from behind something.
+   */
+  contact: z.boolean().optional(),
+  /**
+   * A scav's nerve (AI-30): badly hurt or the last of its group it breaks contact, bandages
+   * and hides, and comes back to its ground wary; with a gun turned on it, it mostly goes
+   * for cover sooner.
+   */
+  nerve: z.boolean().optional(),
   /** Sprints to cover rather than backing into it facing you (AI rework session 5). */
   sprintToCover: z.boolean().optional(),
   /**
@@ -199,6 +211,19 @@ const skillSchema = z.strictObject({
    * further back from the target.
    */
   ambush: z.boolean().optional(),
+  /**
+   * Goes through the dead (AI-36, scavs): calm, with a body in sight nearby that nobody is
+   * fighting over, it walks over, searches it, takes a thing or two and a gun better than
+   * its own. A body is gone through once by any of them.
+   */
+  scavenges: z.boolean().optional(),
+  /**
+   * A lookout (AI-34): fights from where it stands with slow aimed shots at a target beyond
+   * LOOKOUT.near, its first at a new target a miss, moves to another of the map's overwatch
+   * spots (or ducks) after a few, and never goes after one it has lost. Closer than that
+   * it fights as its type does. Give it `anchored` so noise doesn't draw it off its perch.
+   */
+  lookout: z.boolean().optional(),
   /**
    * Drives its target onto its leader's ambush (PT-16, the Captain's crew): knowing where
    * the target is without seeing it, it pushes there at a sprint, keeping out of the line
@@ -388,6 +413,18 @@ export const enemySchema = z.strictObject({
       grenade: idSchema.optional(),
       breathe: idSchema.optional(),
       mutter: idSchema.optional(),
+      /** Said when it hears someone it hasn't seen (AI-29): the tell that it has. */
+      heard: idSchema.optional(),
+      /**
+       * Said to its squad in a fight, each only when true (AI-37): an empty gun going back
+       * in, a mate killed, going after its target, breaking off or giving the fight up, and
+       * the target lost with nobody on it.
+       */
+      reloading: idSchema.optional(),
+      mateDown: idSchema.optional(),
+      pushing: idSchema.optional(),
+      fallingBack: idSchema.optional(),
+      lostSight: idSchema.optional(),
     })
     .optional(),
   /**
@@ -427,6 +464,22 @@ const weaponOptionSchema = z.strictObject({
   /** Each attachment goes on with its chance (1 if left out); the first to roll in a slot wins. */
   attachments: z.array(z.strictObject({ item: idSchema, chance: fraction.optional() })).optional(),
 });
+
+/**
+ * A pistol carried holstered beside the long gun (AI-35), or none (null). Loaded with a
+ * round picked like a gun's; it carries no spares.
+ */
+const sidearmOptionSchema = z
+  .strictObject({
+    weight: positive,
+    /** null: no sidearm. */
+    item: idSchema.nullable(),
+    ammo: z
+      .array(z.strictObject({ weight: positive, item: idSchema }))
+      .min(1)
+      .optional(),
+  })
+  .refine((o) => o.item === null || !!o.ammo, { message: 'a sidearm names its round' });
 
 const armorOptionSchema = z.strictObject({
   weight: positive,
@@ -486,6 +539,12 @@ export const loadoutSchema = z.strictObject({
   id: idSchema,
   /** A pistol goes in the sidearm slot, anything else in the first primary. */
   weapons: z.array(weaponOptionSchema).min(1),
+  /**
+   * A sidearm beside a long gun (AI-35), by weight; none if left out, or when the gun
+   * rolled is itself a pistol. An enemy draws it close to its target with its long gun
+   * empty (sim/ai.ts OTHER_GUN).
+   */
+  sidearms: z.array(sidearmOptionSchema).optional(),
   spares: sparesSchema,
   helmets: z.array(armorOptionSchema).optional(),
   /** GZ-2: a headset (PMCs wear them). One rolled with a helmet that covers the ears is left off. */
@@ -643,6 +702,17 @@ export function checkEnemies(
         for (const a of w.ammo) {
           if (!firesRound(items, gun, a.item))
             throw new Error(`"${w.item}" doesn't fire "${a.item}"`);
+        }
+      });
+    }
+    for (const o of l.sidearms ?? []) {
+      if (o.item === null) continue;
+      const id = o.item;
+      check(() => {
+        const gun = weaponDef(items, id);
+        if (gun.hold !== 'pistol') throw new Error(`"${id}" is not a pistol`);
+        for (const a of o.ammo ?? []) {
+          if (!firesRound(items, gun, a.item)) throw new Error(`"${id}" doesn't fire "${a.item}"`);
         }
       });
     }

@@ -670,7 +670,16 @@ describe('compileMap', () => {
   it("leaves no strip of an open stair's risers open, however thin its slab", () => {
     // 8 steps of 0.375 m: a 0.3 m slab is under 1.5 risers, where the gap used to show
     const m = compileMap(
-      map([{ type: 'stairs', pos: [0, 0, 0], size: [2, 3, 6], color: '#ffffff', thickness: 0.3, steps: 8 }]),
+      map([
+        {
+          type: 'stairs',
+          pos: [0, 0, 0],
+          size: [2, 3, 6],
+          color: '#ffffff',
+          thickness: 0.3,
+          steps: 8,
+        },
+      ]),
       prefabs(),
     );
     type Box = { y: number; z: number; hy: number; hz: number };
@@ -685,7 +694,8 @@ describe('compileMap', () => {
     const topAt = (z: number) => soffit.y + soffit.hy / Math.cos(Math.atan(k)) + k * (z - soffit.z);
     steps.forEach((s) => {
       const back = s.z + s.hz;
-      if (back > soffit.z - soffit.hz && back <= 3) expect(topAt(back - 1e-6)).toBeLessThanOrEqual(s.y + s.hy + 1e-9);
+      if (back > soffit.z - soffit.hz && back <= 3)
+        expect(topAt(back - 1e-6)).toBeLessThanOrEqual(s.y + s.hy + 1e-9);
     });
   });
 
@@ -1076,7 +1086,14 @@ describe('compileMap', () => {
       nodes: [
         { type: 'box', pos: [0, 0, 0], size: [2, 1, 0.6], color: '#ff0000' },
         { type: 'lootSpawn', id: 'loose', pos: [-0.5, 1, 0], lootTable: 'documents' },
-        { type: 'lootSpawn', id: 'key', pos: [0.5, 1, 0], lootTable: 'keys', chance: 0.06, keep: true },
+        {
+          type: 'lootSpawn',
+          id: 'key',
+          pos: [0.5, 1, 0],
+          lootTable: 'keys',
+          chance: 0.06,
+          keep: true,
+        },
       ],
     };
     const spots = (extra: object) =>
@@ -1241,5 +1258,27 @@ describe('compileNodes', () => {
     expect(() => compileNodes([overlapping], new Map())).toThrow('overlap');
     const past = { ...wall, openings: [{ along: 2.8, width: 1, bottom: 0.9, top: 2 }] };
     expect(() => compileNodes([past], new Map())).toThrow('past the end');
+  });
+});
+
+describe("the map's hand-marked AI spots (AI-32b)", () => {
+  it('compiles aiSpot markers into the world, a group moving them, a radius defaulting to none', () => {
+    const m = compileMap(
+      map([
+        { type: 'playerSpawn', pos: [0, 0, 0] },
+        { type: 'aiSpot', id: 'perch', pos: [4, 0, 2], kind: 'forbid', radius: 3 },
+        {
+          type: 'group',
+          name: 'Yard',
+          pos: [10, 0, 0],
+          nodes: [{ type: 'aiSpot', id: 'corner', pos: [1, 0, 1], kind: 'hold' }],
+        },
+      ]),
+      prefabs(),
+    );
+    expect(m.world.spots).toEqual([
+      { x: 4, y: 0, z: 2, kind: 'forbid', radius: 3 },
+      { x: 11, y: 0, z: 1, kind: 'hold', radius: 0 },
+    ]);
   });
 });

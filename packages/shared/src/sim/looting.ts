@@ -68,7 +68,7 @@ import {
   weaponStats,
   type WeaponState,
 } from './weapons';
-import { hypot, hypot3 } from '../math';
+import { dcos, dsin, hypot, hypot3 } from '../math';
 
 /**
  * How far a body or a loot container can be from your feet to loot it, in meters:
@@ -378,8 +378,8 @@ export function bodyInReach(c: Character, b: Character, world: CollisionWorld | 
     return false;
   if (!world) return true;
   // Its feet, and along it either way, as it may lie (BODY_RADIUS).
-  const fx = -Math.sin(b.yaw) * BODY_RADIUS * 0.6;
-  const fz = -Math.cos(b.yaw) * BODY_RADIUS * 0.6;
+  const fx = -dsin(b.yaw) * BODY_RADIUS * 0.6;
+  const fz = -dcos(b.yaw) * BODY_RADIUS * 0.6;
   const y = b.y + 0.2;
   return (
     lootInSight(world, c, b.x, y, b.z) ||
@@ -446,8 +446,8 @@ export function containerInReach(
   if (!footprintInReach(c, l, l.shape)) return false;
   if (!world) return true;
   const { hx, hz, yaw, solids } = l.shape;
-  const cs = Math.cos(yaw);
-  const sn = Math.sin(yaw);
+  const cs = dcos(yaw);
+  const sn = dsin(yaw);
   const y = l.y + CONTAINER_SIGHT_Y;
   for (let k = 0; k < 5; k++) {
     // The middle, then the corners pulled in a little.
@@ -496,8 +496,8 @@ function footprintInReach(
   const { hx, hz, yaw } = shape;
   const dx = c.x - l.x;
   const dz = c.z - l.z;
-  const cs = Math.cos(yaw);
-  const sn = Math.sin(yaw);
+  const cs = dcos(yaw);
+  const sn = dsin(yaw);
   const ox = Math.max(0, Math.abs(dx * cs - dz * sn) - hx);
   const oz = Math.max(0, Math.abs(dx * sn + dz * cs) - hz);
   return hypot(ox, oz) <= LOOT_REACH;

@@ -173,3 +173,6 @@ packages/client/public/light/
 # The task queue (scripts/tasks.mjs): task files, logs and the runner lock are personal
 tasks/*
 !tasks/README.md
+
+# Replay kits (scripts/replay-kit.mjs): each deploy's game code and raid assets, kept locally
+.replay-kits/

@@ -182,7 +182,7 @@ import { deviceKind } from '../social';
 import { FrameRecord } from './frame-record';
 import type { RaidContext, RaidScreenHandle } from '../ui/raid';
 import type { RaidKill, RaidResult } from '../ui/results';
-import { CoopGuest, type CoopOptions, type Welcome } from './coop';
+import { CoopGuest, type CoopOptions, type WatchStrip, type Welcome } from './coop';
 import { WatchBar } from './watch-bar';
 import { watchUrl } from '../net/watch-link';
 import { giveUp, skipTutorial } from './give-up';
@@ -383,7 +383,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   /** Watching someone's raid (Phase 7): their view and HUD, with no part in it. */
   const watching = coop?.role === 'watch' ? coop : null;
   if (watching) {
-    ({ guest, welcome } = await CoopGuest.watch(watching.target, status));
+    ({ guest, welcome } = await CoopGuest.watch(watching.target, status, watching.replay));
     status('');
   } else if (coop?.role === 'server') {
     // On the raid server (C14): your gear and quests went from the database, not from here.
@@ -721,8 +721,12 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   drawNewEnemies(true);
   /** The view jumped (a watcher changed player): the next frame starts there, not eased. */
   let viewJumped = false;
-  const watchBar =
-    watching && guest ? new WatchBar(document.body, guest, () => watching.over('left')) : null;
+  const watchBar: WatchStrip | null =
+    watching && guest
+      ? watching.replay
+        ? watching.replay.bar(document.body, () => watching.over('left'), scene)
+        : new WatchBar(document.body, guest, () => watching.over('left'))
+      : null;
   if (guest && watching) {
     // A whole new view, perhaps another player's (the one watched went out, or a swap).
     guest.onView = (w) => {
@@ -1922,6 +1926,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     props.update(camera);
     showSealed(mapView, camera.position);
     showDetail(mapView, camera.position);
+    watchBar?.draw?.(camera);
     renderer.render(scene, camera);
     renderer.clearDepth();
     gunCamera.position.copy(camera.position);

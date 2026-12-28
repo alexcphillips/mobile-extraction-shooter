@@ -256,6 +256,17 @@ async function answer(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const [name, ...rest] = url.pathname.slice(1).split('/');
   if (name === 'deploy') return json(res, 200, await deployInfo(url.searchParams.has('fresh')));
+  // The raid server's own maps, nav bakes and content, as built on this machine: what a
+  // recording is replayed on (docs/features/replays.md).
+  if (name === 'raid-assets') {
+    const file = rest.join('/');
+    const path = join(root, 'packages/raid/assets', file);
+    if (!/^[\w.-]+$/.test(file) || !existsSync(path))
+      return json(res, 404, { message: `no raid asset ${file}: run node scripts/raid-assets.mjs` });
+    res.statusCode = 200;
+    res.setHeader('content-type', 'application/octet-stream');
+    return res.end(readFileSync(path));
+  }
   if (name !== 'live' && name !== 'local') return json(res, 404, { message: 'no such place' });
   if (rest[0] === 'health') return json(res, 200, await health(name));
   if (req.method === 'POST') await readUncommitted();

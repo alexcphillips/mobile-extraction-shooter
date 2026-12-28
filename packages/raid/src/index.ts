@@ -1,7 +1,9 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
   NO_UI,
+  RECORDING_VERSION,
   RaidLoop,
+  Recorder,
   cleanUi,
   maySwap,
   faultResult,
@@ -13,6 +15,7 @@ import {
   type RaidContent,
   type RaidJoiner,
   type RaidResultOut,
+  type RecordingStart,
   type ToPlayer,
   type ToRaid,
   type ToWatcher,
@@ -39,7 +42,17 @@ interface ResultsApi {
     raid: string,
     end: unknown,
   ): Promise<{ error: string; message?: string } | null>;
+  /** A part of the raid's recording (RaidResults.recording): null once kept, or why not. */
+  recording(
+    room: string,
+    seg: number,
+    seq: number,
+    data: Uint8Array,
+  ): Promise<{ error: string } | null>;
 }
+
+/** A stored part of a recording not yet with the API: `rec:<seg>:<seq>`. */
+const REC = 'rec:';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -66,6 +79,8 @@ export interface RaidSetup {
   /** The accounts matched to it, each with its group (a party starts together, at its
    * own spawn): no one else is let in. */
   members: Record<string, string>;
+  /** The room's name, as the API knows it (raids.room): what its recording is kept under. */
+  room?: string;
 }
 
 export { RaidQueue } from './queue';
@@ -128,6 +143,11 @@ const WAKE_MS = 30_000;
 const MOST_FAILED = 10;
 /** How soon a result the API didn't take (unreachable, or a clash) is sent again (ms). */
 const RETRY_MS = 2_000;
+/**
+ * How many times in a row the recording may fail to reach the API before what's stored of
+ * it is dropped: unlike a result, it's never worth holding a room open for.
+ */
+const MOST_REC_TRIES = 20;
 
 const unzip = async (res: Response): Promise<Uint8Array> => {
   if (!res.ok || !res.body) throw new Error(`asset ${res.url}: ${res.status}`);
@@ -165,6 +185,22 @@ export class RaidRoom extends DurableObject<Env> {
   private saving = false;
   private results: Results = {};
   private delivering = false;
+  /** Asked to deliver while delivering: once more after. */
+  private deliverAgain = false;
+  /**
+   * The raid's recording (docs/features/replays.md): what reaches the loop, stored in parts
+   * with each checkpoint, so it never runs past what a reset keeps, and handed to the API.
+   */
+  private rec: Recorder | null = null;
+  /** Which recording of this room this is: one more each time the raid is carried on. */
+  private recSeg = 0;
+  /** Its next part. Part 0 is the head, written with the first. */
+  private recSeq = 0;
+  private recHead = '';
+  /** Parts may be stored that the API hasn't got. True after a reset: delivering finds out. */
+  private recPending = true;
+  /** Sends of the recording that failed, in a row (MOST_REC_TRIES). */
+  private recTries = 0;
   /** Ticks that threw, in a row. */
   private failed = 0;
   /**
@@ -179,11 +215,13 @@ export class RaidRoom extends DurableObject<Env> {
     // Woken after a reset with a raid saved: it carries on from there, its players
     // reconnecting. One that ended stays ended.
     void ctx.blockConcurrencyWhile(async () => {
-      const [over, setup, results] = await Promise.all([
+      const [over, setup, results, recSeg] = await Promise.all([
         ctx.storage.get<boolean>('over'),
         ctx.storage.get<RaidSetup>('setup'),
         ctx.storage.get<Results>('results'),
+        ctx.storage.get<number>('recSeg'),
       ]);
+      this.recSeg = recSeg ?? 0;
       if (results) {
         this.results = results;
         void this.deliver();
@@ -251,9 +289,17 @@ export class RaidRoom extends DurableObject<Env> {
         // hanging. A failure to fetch the assets above is another matter: thrown, and tried
         // again by the next call or the alarm.
         try {
-          const unzipped = await unzip(new Response(saved));
-          const checkpoint: RaidCheckpoint = loadCheckpoint(JSON.parse(text.decode(unzipped)));
+          const stored = text.decode(await unzip(new Response(saved)));
+          const checkpoint: RaidCheckpoint = loadCheckpoint(JSON.parse(stored));
           this.loop = RaidLoop.restore(content, map, nav, checkpoint);
+          // Before anything else reaches the loop. The start is the checkpoint as stored.
+          this.record(
+            this.loop,
+            setup,
+            // The head holds the checkpoint's text; the recorder needs none of it.
+            { how: 'restore', checkpoint: null },
+            `{"how":"restore","checkpoint":${stored}}`,
+          );
         } catch (err) {
           await this.resumeFailed(setup, err);
           return;
@@ -265,14 +311,95 @@ export class RaidRoom extends DurableObject<Env> {
         return;
       }
     }
-    this.loop = new RaidLoop(
-      content,
-      map,
-      nav,
-      setup.seconds,
-      crypto.getRandomValues(new Uint32Array(1))[0]!,
-    );
+    const seed = crypto.getRandomValues(new Uint32Array(1))[0]!;
+    this.loop = new RaidLoop(content, map, nav, setup.seconds, seed);
+    this.record(this.loop, setup, { how: 'begin', seed, seconds: setup.seconds });
     for (const j of this.waiting.splice(0)) this.loop.join(j);
+  }
+
+  /**
+   * Records the loop from here, as a new recording of this room. `text` is the start as
+   * JSON, where it's a checkpoint: its own stored text, not parsed and written out again.
+   * Nothing is stored until the next checkpoint: a reset before it starts this one over.
+   */
+  private record(
+    loop: RaidLoop,
+    setup: RaidSetup,
+    start: RecordingStart,
+    text = JSON.stringify(start),
+  ): void {
+    this.rec = new Recorder(start);
+    loop.recordTo(this.rec);
+    this.recSeq = 0;
+    this.recHead = `{"v":${RECORDING_VERSION},"build":${JSON.stringify(this.build)},"map":${JSON.stringify(setup.map)},"start":${text}}`;
+  }
+
+  /**
+   * The recording's parts made since the last were taken (the head first, once), as text by
+   * storage key. Taken in the same breath as the checkpoint they're stored with.
+   */
+  private recParts(): Record<string, string> {
+    const parts: Record<string, string> = {};
+    if (!this.rec) return parts;
+    const ops = this.rec.take();
+    if (this.recSeq === 0) {
+      parts[`${REC}${this.recSeg}:0`] = this.recHead;
+      this.recHead = '';
+      this.recSeq = 1;
+    }
+    if (ops.length) parts[`${REC}${this.recSeg}:${this.recSeq++}`] = JSON.stringify(ops);
+    return parts;
+  }
+
+  /** Those parts gzipped, with which recording the next one will be, to store in one write. */
+  private async recStored(parts: Record<string, string>): Promise<Record<string, unknown>> {
+    const put: Record<string, unknown> = {};
+    for (const [key, text] of Object.entries(parts)) put[key] = await gzip(text);
+    if (Object.keys(put).length) {
+      put.recSeg = this.recSeg + 1;
+      this.recPending = true;
+    }
+    return put;
+  }
+
+  /**
+   * Hands the API each stored part of the recording, dropping it once kept, or refused for
+   * good (logged: a recording is never worth holding a room open for). False if any is
+   * still to send.
+   */
+  private async deliverRecording(): Promise<boolean> {
+    const room = this.setup?.room ?? this.ctx.id.toString();
+    for (;;) {
+      const parts = await this.ctx.storage.list<Uint8Array>({ prefix: REC, limit: 16 });
+      if (!parts.size) {
+        this.recPending = false;
+        return true;
+      }
+      for (const [key, data] of parts) {
+        const [seg, seq] = key.slice(REC.length).split(':').map(Number);
+        try {
+          const refused = await this.env.API.recording(room, seg!, seq!, data);
+          if (refused) console.error(`recording part ${key} of ${room} refused: ${refused.error}`);
+        } catch (err) {
+          console.warn(`recording part ${key} of ${room} not sent: ${String(err)}`);
+          if (++this.recTries < MOST_REC_TRIES) return false;
+          // Given up on: recording stops, and what's stored of it goes.
+          console.error(`recording of ${room} dropped: the API hasn't taken it`);
+          this.rec = null;
+          this.loop?.recordTo(null);
+          // A delete takes so many keys at a time.
+          for (;;) {
+            const some = await this.ctx.storage.list({ prefix: REC, limit: 100 });
+            if (!some.size) break;
+            await this.ctx.storage.delete([...some.keys()]);
+          }
+          this.recPending = false;
+          return true;
+        }
+        this.recTries = 0;
+        await this.ctx.storage.delete(key);
+      }
+    }
   }
 
   /**
@@ -291,8 +418,10 @@ export class RaidRoom extends DurableObject<Env> {
     this.over = true;
     this.loop = null;
     await this.ctx.storage.put('results', this.results);
-    await this.ctx.storage.delete(['raid', 'setup', 'raids']);
+    // Over first, so the setup can stay (it names the room the recording is kept under)
+    // without a reset here starting the raid afresh.
     await this.ctx.storage.put('over', true);
+    await this.ctx.storage.delete(['raid', 'raids']);
     await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
     void this.deliver();
   }
@@ -549,7 +678,7 @@ export class RaidRoom extends DurableObject<Env> {
   override async alarm(): Promise<void> {
     await this.loading;
     await this.deliver();
-    if ((this.loop && !this.over) || this.undelivered)
+    if ((this.loop && !this.over) || this.undelivered || this.recPending)
       await this.ctx.storage.setAlarm(Date.now() + WAKE_MS);
   }
 
@@ -571,8 +700,12 @@ export class RaidRoom extends DurableObject<Env> {
    * clash, it's sent again soon, and by the alarm after a reset.
    */
   private async deliver(): Promise<void> {
-    if (this.delivering) return;
+    if (this.delivering) {
+      this.deliverAgain = true;
+      return;
+    }
     this.delivering = true;
+    this.deliverAgain = false;
     let again = false;
     /** Sent this run: a result made while one was being sent is sent in the same run. */
     const tried = new Set<string>();
@@ -599,11 +732,14 @@ export class RaidRoom extends DurableObject<Env> {
         }
       }
       await this.ctx.storage.put('results', this.results);
+      // After the results, which matter more.
+      if (this.recPending && !(await this.deliverRecording())) again = true;
     } finally {
       this.delivering = false;
     }
-    if (again) setTimeout(() => void this.deliver(), RETRY_MS);
-    else if (this.over && !this.undelivered) {
+    if (this.deliverAgain) void this.deliver();
+    else if (again) setTimeout(() => void this.deliver(), RETRY_MS);
+    else if (this.over && !this.undelivered && !this.recPending) {
       await this.ctx.storage.deleteAlarm();
       await this.ctx.storage.deleteAll();
       await this.ctx.storage.put('over', true);
@@ -622,7 +758,10 @@ export class RaidRoom extends DurableObject<Env> {
     if (!this.loop || this.saving) return;
     this.saving = true;
     try {
-      await this.ctx.storage.put('raid', await gzip(JSON.stringify(this.loop.checkpoint())));
+      // The checkpoint and the recording up to it, read together and stored in one write.
+      const state = JSON.stringify(this.loop.checkpoint());
+      const parts = this.recParts();
+      await this.ctx.storage.put({ raid: await gzip(state), ...(await this.recStored(parts)) });
     } finally {
       this.saving = false;
     }
@@ -733,17 +872,17 @@ export class RaidRoom extends DurableObject<Env> {
     console.log(`raid ${this.setup?.raid} stopped at tick ${loop.sim.tick}`);
     this.over = true;
     this.loop = null;
+    // The recording's last part: what ran since the last checkpoint did happen, now.
+    const parts = this.recParts();
+    this.rec = null;
     // Nothing kept but that it ended, so a late player or a reset can't start it again.
-    // Results not yet taken by the API are kept, and the alarm with them, until they are.
-    if (this.undelivered)
-      void this.ctx.storage
-        .delete(['raid', 'setup'])
-        .then(() => this.ctx.storage.put('over', true));
-    else
-      void this.ctx.storage
-        .deleteAlarm()
-        .then(() => this.ctx.storage.deleteAll())
-        .then(() => this.ctx.storage.put('over', true));
+    // Results and recording parts not yet taken by the API are kept, and the alarm with
+    // them, until they are: delivering clears the rest once they're gone.
+    void this.recStored(parts)
+      .then((put) => this.ctx.storage.put({ ...put, over: true }))
+      // The setup stays while parts do: it names the room they're kept under.
+      .then(() => this.ctx.storage.delete(['raid']))
+      .then(() => this.deliver());
     return true;
   }
 }

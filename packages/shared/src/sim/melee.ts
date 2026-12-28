@@ -15,6 +15,7 @@ import {
   type PlayerInput,
   type SimState,
 } from './state';
+import { dcos, dsin } from '../math';
 
 const DEG = Math.PI / 180;
 
@@ -92,10 +93,10 @@ export function updateMelee(
   for (let i = 0; i < FAN.length; i++) {
     const yaw = yaw0 + FAN[i]![0] * MELEE.fan;
     const pitch = pitch0 + FAN[i]![1] * MELEE.fan;
-    const cp = Math.cos(pitch);
-    const rx = -Math.sin(yaw) * cp;
-    const ry = Math.sin(pitch);
-    const rz = -Math.cos(yaw) * cp;
+    const cp = dcos(pitch);
+    const rx = -dsin(yaw) * cp;
+    const ry = dsin(pitch);
+    const rz = -dcos(yaw) * cp;
     const wall = world.raycast(ox, oy, oz, rx, ry, rz, KNIFE.reach, worldHit);
     const reach = Math.min(wall, KNIFE.reach);
     const body = raycastCharacters(state, ox, oy, oz, rx, ry, rz, reach, c.id, charHit, world);

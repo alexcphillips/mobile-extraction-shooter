@@ -44,6 +44,7 @@ import {
   type LootContainer,
   type PlayerInput,
   type RaidContent,
+  type Recorder,
   type SimState,
 } from '@mes/shared';
 import { playerKit } from './player-kit';
@@ -212,6 +213,8 @@ export interface RaidOptions {
   players?: number;
   /** An extra player spawn, put in for this raid (a deliberately unfair one, to test). */
   addSpawn?: { x: number; z: number; y?: number; yaw?: number };
+  /** Takes the raid down, to replay it (run.mjs --replay). */
+  record?: Recorder;
 }
 
 const rand = (s: { v: number }): number => {
@@ -354,6 +357,7 @@ export function botRaid(
   const watch = opts.players === 0;
   const count = watch ? 1 : (opts.players ?? spawns.length);
   const loop = new RaidLoop(content, m, navBytes, opts.seconds, opts.seed);
+  if (opts.record) loop.recordTo(opts.record);
   const { sim, world, nav } = loop;
   const items = content.items;
   const rng = { v: opts.seed * 2654435761 };

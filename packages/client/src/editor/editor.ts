@@ -144,6 +144,7 @@ export type MarkerKind =
   | 'lootSpawn'
   | 'questMarker'
   | 'poi'
+  | 'aiSpot'
   | 'mapLabel'
   | 'door';
 export const MARKERS: Readonly<Record<MarkerKind, string>> = {
@@ -154,6 +155,7 @@ export const MARKERS: Readonly<Record<MarkerKind, string>> = {
   lootSpawn: 'loose loot',
   questMarker: 'quest marker',
   poi: 'point of interest',
+  aiSpot: 'AI spot',
   mapLabel: 'map label',
   door: 'door',
 };
@@ -166,6 +168,7 @@ export const MARKER_LIST: readonly MarkerKind[] = [
   'lootSpawn',
   'questMarker',
   'poi',
+  'aiSpot',
   'mapLabel',
   'door',
 ];
@@ -2695,6 +2698,8 @@ function newMarker(kind: MarkerKind, pos: Vec3, taken: Set<string>, color: strin
       return { type: 'questMarker', id: uniqueId('quest-marker', taken), pos };
     case 'poi':
       return { type: 'poi', id: uniqueId('poi', taken), pos, kind: 'loot' };
+    case 'aiSpot':
+      return { type: 'aiSpot', id: uniqueId('ai-spot', taken), pos, kind: 'forbid' };
     case 'mapLabel':
       return { type: 'mapLabel', pos, text: 'New label' };
     case 'door':

@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "id": "scav-lost-sight",
+  "name": "Scav says it has lost its target",
+  "gain": 0.8,
+  "range": 35,
+  "pitchJitter": 0.12,
+  "layers": [
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0,
+      "attack": 0.002,
+      "hold": 0.01,
+      "decay": 0.03,
+      "curve": 2,
+      "gain": 0.252,
+      "filter": {
+        "type": "highpass",
+        "freq": [3000, 3000],
+        "q": 0.7
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [125, 119],
+      "at": 0.03,
+      "attack": 0.015,
+      "hold": 0.1,
+      "decay": 0.12,
+      "curve": 1.6,
+      "gain": 0.45,
+      "drive": 0.35,
+      "filter": {
+        "type": "bandpass",
+        "freq": [550, 495],
+        "q": 2.2
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [125, 119],
+      "at": 0.03,
+      "attack": 0.015,
+      "hold": 0.1,
+      "decay": 0.12,
+      "curve": 1.6,
+      "gain": 0.198,
+      "filter": {
+        "type": "bandpass",
+        "freq": [950, 903],
+        "q": 3
+      }
+    },
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0.22,
+      "attack": 0.002,
+      "hold": 0.01,
+      "decay": 0.03,
+      "curve": 2,
+      "gain": 0.252,
+      "filter": {
+        "type": "highpass",
+        "freq": [3000, 3000],
+        "q": 0.7
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [119, 156],
+      "at": 0.25,
+      "attack": 0.015,
+      "hold": 0.09,
+      "decay": 0.111,
+      "curve": 1.6,
+      "gain": 0.45,
+      "drive": 0.35,
+      "filter": {
+        "type": "bandpass",
+        "freq": [350, 315],
+        "q": 2.2
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [119, 156],
+      "at": 0.25,
+      "attack": 0.015,
+      "hold": 0.09,
+      "decay": 0.111,
+      "curve": 1.6,
+      "gain": 0.198,
+      "filter": {
+        "type": "bandpass",
+        "freq": [2200, 2090],
+        "q": 3
+      }
+    }
+  ]
+}

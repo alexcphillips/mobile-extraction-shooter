@@ -19,9 +19,9 @@ describe("a player's word of their screens (Phase 7)", () => {
       screen: { tab: 'map', target: null },
       picker: null,
     });
-    expect(cleanUi({ screen: { tab: 'quests', target: { kind: 'body', id: 12 } } })?.screen).toEqual(
-      { tab: 'quests', target: { kind: 'body', id: 12 } },
-    );
+    expect(
+      cleanUi({ screen: { tab: 'quests', target: { kind: 'body', id: 12 } } })?.screen,
+    ).toEqual({ tab: 'quests', target: { kind: 'body', id: 12 } });
   });
 
   it('refuses what is not one', () => {

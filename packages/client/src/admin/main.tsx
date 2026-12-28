@@ -19,6 +19,8 @@ import { GamePage } from './game';
 import { OverviewPage } from './overview';
 import { PlayerPage } from './player';
 import { PlayersPage } from './players';
+import { PlayPage } from './play';
+import { RecordingsPage } from './recordings';
 import './admin.css';
 
 /*
@@ -33,6 +35,8 @@ const PAGES = [
   { id: 'content', name: 'Content' },
   { id: 'economy', name: 'Economy' },
   { id: 'game', name: 'Game' },
+  { id: 'play', name: 'Play' },
+  { id: 'recordings', name: 'Recordings' },
   { id: 'log', name: 'Changes' },
 ] as const;
 
@@ -177,6 +181,10 @@ function App(): ReactNode {
               <EconomyPage />
             ) : page === 'game' ? (
               <GamePage health={health} deploy={deploy} />
+            ) : page === 'play' ? (
+              <PlayPage />
+            ) : page === 'recordings' ? (
+              <RecordingsPage />
             ) : page === 'log' ? (
               <LogPage key={undone} onUndo={(e) => void undo(e)} />
             ) : (

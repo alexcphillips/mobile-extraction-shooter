@@ -243,6 +243,7 @@ type MarkerNode = Extract<
       | 'lootSpawn'
       | 'questMarker'
       | 'poi'
+      | 'aiSpot'
       | 'mapLabel';
   }
 >;
@@ -253,6 +254,7 @@ const MARKER_TYPES = new Set<string>([
   'lootSpawn',
   'questMarker',
   'poi',
+  'aiSpot',
   'mapLabel',
 ]);
 
@@ -660,6 +662,9 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
       wires: out.wires!,
       water: out.water!,
       foliage: out.foliage!,
+      spots: out
+        .markers!.filter((m) => m.type === 'aiSpot')
+        .map((m) => ({ x: m.x, y: m.y, z: m.z, kind: m.kind, radius: m.radius ?? 0 })),
     },
     shapes: out.shapes!,
     landmarks: out.landmarks!,

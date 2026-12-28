@@ -193,6 +193,43 @@ describe('NavGrid', () => {
     expect(nav.nodeY(nav.nearest(0, 2.6, 0))).toBeCloseTo(2.6);
   });
 
+  it('marks how clear the ground is, and none under a roof (AI-23)', () => {
+    // A wall along z = 0, and a roof 3 m up over x > 8.
+    const nav = new NavGrid(
+      makeWorld({ boxes: [aabb(-6, 0, -0.2, 6, 3, 0.2), aabb(8, 3, -10, 18, 3.2, 10)] }),
+    );
+    const at = (x: number, z: number) => nav.clearance[nav.nearest(x, 0, z)]!;
+    expect(at(0, 0.75)).toBeLessThanOrEqual(2);
+    expect(at(0, 8)).toBeGreaterThan(at(0, 3));
+    expect(at(0, 8)).toBeGreaterThanOrEqual(12);
+    expect(at(12, 0)).toBe(0);
+  });
+
+  it('marks cover by the way it hides from, low or tall, and none in the open (AI-32)', () => {
+    // A tall wall along z = 0 and a 1.1 m crate at (10, 10); glass along z = −10.
+    const world = makeWorld({
+      boxes: [aabb(-6, 0, -0.2, 6, 3, 0.2), aabb(9.5, 0, 9.5, 10.5, 1.1, 10.5)],
+      glass: [{ x: 0, y: 0, z: -10, yaw: 0, width: 12, height: 3, thickness: 0.1 }],
+    });
+    const nav = new NavGrid(world);
+    const at = (x: number, z: number) => nav.cover[nav.nearest(x, 0, z)]!;
+    // Directions: +x, +z, −x, −z, then the diagonals.
+    const NORTH = 1 << 3;
+    const SOUTH = 1 << 1;
+    expect(at(0, 0.75) & NORTH).toBe(NORTH);
+    expect(at(0, 0.75) & SOUTH).toBe(0);
+    expect(at(0, -0.75) & SOUTH).toBe(SOUTH);
+    expect(at(10.25, 11.25) & NORTH).toBe(NORTH);
+    // Seen over the crate standing, not over the wall (AI-32b).
+    const over = (x: number, z: number) => nav.over[nav.nearest(x, 0, z)]!;
+    expect(over(10.25, 11.25) & NORTH).toBe(NORTH);
+    expect(over(0, 0.75)).toBe(0);
+    expect(at(0, 6)).toBe(0);
+    // Glass stops a body (no way through it) but hides nothing.
+    expect(nav.neighbor(nav.nearest(0, 0, -9.75), 3)).toBe(-1);
+    expect(at(0, -9.75)).toBe(0);
+  });
+
   it('keeps 1 m doorways open however the grid lines up', () => {
     for (const offset of [0, 0.1, 0.2, 0.3, 0.4]) {
       // A wall along x = 0 with a 1 m gap.

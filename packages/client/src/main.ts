@@ -179,6 +179,19 @@ if (location.pathname === '/bodies') {
       test.startPlayTest(playElements(), debugOptions(new URLSearchParams(location.search))),
     )
     .catch((err: unknown) => (status.textContent = `play-test failed: ${message(err)}`));
+} else if (location.pathname === '/replay' && import.meta.env.DEV) {
+  // A recorded raid, watched again (docs/features/replays.md): opened from the admin
+  // board's Recordings page, on the board's own server.
+  import('./replay')
+    .then((replay) =>
+      replay.startReplay(
+        playElements(),
+        new URLSearchParams(location.search),
+        debugOptions(new URLSearchParams(location.search)),
+        (text) => (status.textContent = text),
+      ),
+    )
+    .catch((err: unknown) => (status.textContent = `replay failed: ${message(err)}`));
 } else if (location.pathname === '/perf') {
   mountPresets(byId('presets'));
   startPerfTest(

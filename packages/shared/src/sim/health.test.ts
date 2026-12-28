@@ -162,7 +162,7 @@ describe('armor', () => {
     expect(c.health.bleeding[CHEST]).toBe(false);
   });
 
-  it("tells the hit what durability it cost, never more than the armor had left", () => {
+  it('tells the hit what durability it cost, never more than the armor had left', () => {
     const { state, c } = setup();
     wearArmor(c, TEST_ITEMS, 'vest');
     shootCharacter(state, TEST_ITEMS, c, CHEST, round, 0);

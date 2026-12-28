@@ -9,12 +9,12 @@ import {
   type GrenadeDef,
   type ItemDb,
 } from '../content/items';
-import { NAV, type NavGrid } from '../nav/nav-grid';
+import { NAV, SPOT_COVER, SPOT_FORBID, SPOT_HOLD, type NavGrid } from '../nav/nav-grid';
 import { findPath, type Avoid } from '../nav/path';
-import { chance, nextFloat, nextRange } from '../rng';
+import { chance, nextFloat, nextIntIn, nextRange } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
-import { openDoorAhead } from './doors';
+import { closeDoor, doorAhead, doorSide, openDoorAhead, shuts, useDoor } from './doors';
 import { hostile } from './factions';
 import { breakGlass, glassHit } from './glass';
 import {
@@ -38,13 +38,23 @@ import { MOVEMENT } from './movement';
 import {
   entityById,
   eyeHeight,
+  eyeX,
+  eyeZ,
   spawnCharacter,
   type Character,
   type EntityId,
   type PlayerInput,
   type SimState,
 } from './state';
-import { QUICK_GRIDS, carriedGrid, chestArmor, heldWeapon } from './gear';
+import {
+  QUICK_GRIDS,
+  carriedGrid,
+  chestArmor,
+  equip,
+  heldWeapon,
+  switchHand,
+  unequip,
+} from './gear';
 import { canReload, createWeaponStats, weaponStats } from './weapons';
 import { loadNoise } from './weight';
 import {
@@ -56,17 +66,20 @@ import {
   pickBody,
   pickContainer,
   pickStop,
+  reachable,
   searchTime,
   squadState,
+  temperOf,
   stopToward,
   takeLoot,
   lootInReach,
   type LootTarget,
+  type Poi,
   type SquadState,
 } from './routes';
 import { searchContainer } from './looting';
 import { timeLeft } from './raid';
-import { hypot, hypot3 } from '../math';
+import { datan, datan2, dcos, dexp, dpow, dsin, hypot, hypot3 } from '../math';
 
 /*
  * Enemy AI. Session 7: getting around, seeing and hearing. Session 8: fighting. Each
@@ -332,6 +345,11 @@ export const AI = {
   coverRadius: 10,
   coverSamples: 12,
   coverMinThreat: 4,
+  /**
+   * The grid's own cover is looked at before any spot at random (AI-32): this many of its
+   * nodes, the nearest first. 0 for the random spots alone.
+   */
+  coverTry: 24,
   /** A spot is only cover if it's still hidden this far either side of it. */
   coverMargin: 0.4,
   /** A spot tried in the threat's view moves this far behind what's on the way to it. */
@@ -517,6 +535,384 @@ export const TACTICS = {
 };
 
 /**
+ * How a squad's leader travels its route (AI-23; features/ai.md → Walking and sprinting):
+ * its pace and where it looks come from the ground it's on (NavGrid.clearance), not one
+ * walk along the path. Distances in meters, times in seconds, angles in degrees; first
+ * guesses to tune in play.
+ */
+export const TRAVEL = {
+  /** Ground this far or more from anything solid, with no roof, is open: crossed at a run... */
+  open: 3,
+  /** ...and this close to something solid, or under a roof, is tucked in: where a run ends. */
+  tucked: 1.5,
+  /**
+   * A crossing is run only if this long. It's looked for along the path, a point a `step`,
+   * as far as `scan`, and counts once it starts within `edgeAhead`.
+   */
+  dashMin: 8,
+  step: 1,
+  scan: 40,
+  edgeAhead: 2.5,
+  /** At the edge of a crossing it stands looking over it this long, sweeping `edgeSweep` either way... */
+  edgeHalt: [1.2, 2.5] as const,
+  edgeSweep: 50,
+  /**
+   * ...and across, it runs on up to `runIn` seconds for something to stop by, then stands
+   * looking about (`coverSweep` either way) this long.
+   */
+  runIn: 0.8,
+  coverHalt: [1, 2.2] as const,
+  coverSweep: 110,
+  /** No two of those halts closer together than this. */
+  haltGap: 3,
+  /**
+   * A doorway this close ahead on its path stops it this long, facing it, before it goes
+   * through; then none for doorAgain (the door it has just come through).
+   */
+  doorAhead: 2,
+  doorHalt: [0.7, 1.4] as const,
+  doorSweep: 12,
+  doorAgain: 5,
+  /**
+   * Every so often, off open ground, it stops to listen this long, looking about; majorRate
+   * times as often within majorNear of a major place it's heading for.
+   */
+  listenEvery: [25, 50] as const,
+  listenHalt: [2.5, 4.5] as const,
+  listenSweep: 90,
+  majorNear: 60,
+  majorRate: 0.5,
+  /** How fast a halt's look sweeps, in radians of its sine a second. */
+  sweepRate: 1.6,
+  /**
+   * Careful ground, walked with no runs: within nearStop of where it's going, or within
+   * heardNear of anything it heard in the last heardFor.
+   */
+  nearStop: 20,
+  heardNear: 35,
+  heardFor: 90,
+  /**
+   * Walking, it looks off the path every glanceEvery or so for glanceFor: the way of what
+   * it last heard (heardChance, while that's fresh), behind it (behindChance; it slows to
+   * do it), else the one of glanceSides it sees furthest along, out to glanceReach.
+   */
+  glanceEvery: [2.5, 6] as const,
+  glanceFor: [0.7, 1.5] as const,
+  glanceSides: [-55, -30, 30, 55] as const,
+  glanceReach: 40,
+  heardChance: 0.5,
+  behindChance: 0.12,
+} as const;
+
+/**
+ * How a squad works a place on its route (AI-25; features/ai.md → Working a place). Distances
+ * in meters, times in seconds, angles in degrees; first guesses to tune in play.
+ */
+/**
+ * Contact (AI-26, skill.contact): how an enemy that judges the threat fights one it sees.
+ */
+export const CONTACT = {
+  /** Off for the raid runner's before and after. */
+  on: true as boolean,
+  /** A target with a gun up, turned within this of it (degrees), is a threat to it. */
+  facing: 50,
+  /** Seconds before it looks for cover again after finding none. */
+  again: 1.5,
+  /** Seconds it fires from a peek before going back behind cover. */
+  peekFire: [1.2, 2.5] as const,
+  /** Hit on a peek, it keeps this far (m) from that cover for this long (s). */
+  burnRadius: 2.5,
+  burnFor: 20,
+  /** Out of its gun's range of a threat, the cover it goes to is looked for this far toward it (m). */
+  boundStep: 9,
+  /** A peek steps out this far from its cover (m), the nearest that sees first. */
+  peekReach: [1, 1.5, 2.5] as const,
+  /** Holding an angle, low cover it can see over is looked for within this (m). */
+  angleRadius: 8,
+};
+
+/**
+ * The read of a fight (AI-27, skill.contact; features/ai.md → Reading a fight): what a PMC
+ * weighs when its target goes out of sight, and how long it stays wary after. Times in
+ * seconds, distances in meters; first guesses to tune in play.
+ */
+export const READ = {
+  /** Off for the raid runner's before and after. */
+  on: true as boolean,
+  /** Mates within this of it count on its side; anyone hostile within `group` of its target, on the other. */
+  near: 40,
+  group: 15,
+  /** The score: each one more of them than of the other side, */
+  numbers: 1,
+  /** each whole share of its side's health above (or below) hpEven, */
+  health: 3,
+  hpEven: 0.6,
+  /** a target it saw badly hurt (below hurtShare of its health), */
+  hurtTarget: 1.5,
+  hurtShare: 0.5,
+  /** a target with its hands full (reloading, treating itself), */
+  busy: 1,
+  /** having seen the target before the target turned on it, */
+  first: 0.5,
+  /** standing by cover on the other's side, against the other by none (AI-33), */
+  cover: 0.75,
+  /** and up to this either way that nobody can account for. */
+  dice: 0.4,
+  /** At this or over it presses; at `back` or under, the squad gives the fight up. */
+  press: 1.5,
+  back: -1.5,
+  /** A squad's read stands for this long: its members take it rather than make their own. */
+  keep: 8,
+  /** Below this share of its health (or with nothing left to fire) it breaks off to cover. */
+  breakHp: 0.45,
+  /** Breaking off, cover is looked for this far back from the threat, and taken only at least backMin further from it. */
+  backStep: 8,
+  backMin: 3,
+  /** Giving the fight up: only once nobody of the squad has seen the target for this long. */
+  awayUnseen: 3,
+  /** Wary for this long after a fight, a mate's death or a body found, */
+  waryFor: 240,
+  /** reacting in this share of its time, stopping to listen this much sooner, */
+  waryReaction: 0.75,
+  waryListen: 0.5,
+  /** and reading a stop within this of where the threat was as one with signs of someone. */
+  waryNear: 60,
+};
+
+/**
+ * The hand on the gun (AI-28; features/ai.md → How it aims): where inside its aim error an
+ * enemy's aim sits from moment to moment. Times in seconds; tuned against
+ * shots-to-kill.measure.test.ts, still and strafing.
+ */
+export const AIM = {
+  /** Off (the old swing on a sine, all recoil pulled out) for a before and after. */
+  on: true as boolean,
+  /** Every so often it corrects: its aim goes for a new spot inside its error, */
+  correct: [0.25, 0.45] as const,
+  /**
+   * easing there over about this long (a flick, on a fresh sight, lands at once). Short:
+   * every pass between spots crosses the middle, and at 0.09 it hit a still target with a
+   * third fewer rounds than the old swing did.
+   */
+  ease: 0.04,
+  /** Its error up by this many degrees at once is a fresh sight: a flick. */
+  flick: 0.5,
+  /** It reads a target's change of pace over about this long, */
+  read: 0.25,
+  /** and until it has, its aim trails by this many seconds of the change. */
+  trail: 0.1,
+  /**
+   * Firing without a break it pulls out less of its recoil side to side: down by `loosen`
+   * after `climbOver`. Never up and down: the climb left in walked long bursts into the head
+   * (34 of 40 kills at 10 m through a plate carrier, from none), against the user's call on
+   * head hits.
+   */
+  loosen: 0.2,
+  climbOver: 1,
+  /** getting it back this many times as fast once it stops. */
+  recover: 3,
+};
+
+/**
+ * Holding for footsteps (AI-29; features/ai.md → Hearing them come): steps heard close and
+ * out of sight are waited for, not walked up to. Distances in meters, times in seconds;
+ * first guesses to tune in play.
+ */
+/**
+ * Spots to hold, and spots marked by hand (AI-32b; docs/features/ai.md → Cover and firing
+ * spots).
+ */
+export const SPOTS = {
+  /** Off for a before and after: holds search all cover, and hand marks are ignored. */
+  on: true as boolean,
+  /** A hand-marked spot counts as this much nearer than it is, so it's tried first. */
+  first: 0.3,
+};
+
+/**
+ * Doors (AI-39; features/ai.md → Doors). Meters and seconds; first guesses to tune in play.
+ */
+export const DOORS = {
+  /** Off for a before and after: doors are opened from the middle and left open. */
+  on: true as boolean,
+  /** The door it came in by is one within this of where it noted the doorway. */
+  find: 3.5,
+  /** It shuts it from this far inside, at the middle of the doorway, */
+  shutFrom: 1.2,
+  /** and gives up after this long (someone in the doorway, or no way to it). */
+  shutMost: 6,
+  /** A squad remembers this many doors it shut. */
+  keep: 8,
+  /** One of them heard opening within this is checked like footsteps. */
+  heard: 14,
+  /** Expecting someone, it goes to the side of a closed door from this far off: */
+  from: 2.4,
+  /** this far past the frame's edge, and this far back from the doorway, */
+  side: 0.45,
+  back: 0.7,
+  /** opens it from there and looks in this long before it goes through. */
+  look: 0.7,
+  /** It gives the side up after this long (something in the way). */
+  most: 3,
+  /** Wary of something heard within this, it expects someone behind a door. */
+  expectNear: 25,
+};
+
+export const HOLD = {
+  /** Off for a before and after. */
+  on: true as boolean,
+  /** Steps within this of it, with no line of sight to them, are held for. */
+  near: 14,
+  /** It waits this long aimed at the opening, then creeps in. */
+  wait: [6, 12] as const,
+  /** One of a group holds: not with a mate holding already within this. */
+  group: 25,
+  /** Its spot: cover that sees the opening within this of it (else where it stands), */
+  radius: 6,
+  /** and never this close to the opening itself. */
+  back: 2.5,
+  /** A group says it has heard someone at most this often. */
+  sayGap: 8,
+};
+
+/**
+ * Shot at from nowhere (AI-38; features/ai.md → Shot at from nowhere). Meters and seconds;
+ * first guesses to tune in play.
+ */
+export const NOWHERE = {
+  /** Off for a before and after: it turns and goes at the shooter as before. */
+  on: true as boolean,
+  /** A shooter in plain view nearer than this is no surprise: it turns and fights. */
+  far: 25,
+  /** It stays down behind its cover (or low, with none) this long before it looks out. */
+  stay: [4, 8] as const,
+  /** Where it thinks the shot came from is off by up to this share of the distance, */
+  fuzz: 0.15,
+  /** and never by more than this. */
+  fuzzMost: 10,
+  /** Squad mates within this of it take cover with it. */
+  group: 20,
+};
+
+/**
+ * Scavs go through the dead (AI-36, skill.scavenges; features/ai.md → Scavs take from the
+ * dead). Meters; first guesses to tune in play.
+ */
+export const SCAVENGE = {
+  /** Off for a before and after. */
+  on: true as boolean,
+  /** A body it can see within this, */
+  range: 14,
+  /** with nobody alert or searching within this of it. */
+  quiet: 30,
+  /** It takes this many things, the most valuable for their size, */
+  take: [1, 2] as const,
+};
+
+/**
+ * The other gun (AI-35; features/ai.md → The other gun). Meters and seconds; first guesses
+ * to tune in play.
+ */
+export const OTHER_GUN = {
+  /** Off for a before and after: it waits out the reload as before. */
+  on: true as boolean,
+  /** Its long gun empty with its target in sight within this, it draws its sidearm, */
+  near: 12,
+  /** unless the reload under way has less than this left. */
+  worth: 0.7,
+  /** Its target out of sight this long (or gone), the long gun comes back out to reload. */
+  back: 1.5,
+};
+
+/**
+ * A lookout (AI-34, skill.lookout; features/ai.md → Lookouts). Meters and seconds; first
+ * guesses to tune in play.
+ */
+export const LOOKOUT = {
+  /** Off for a before and after: it fights as its type does. */
+  on: true as boolean,
+  /** A target nearer than this is fought as its type fights: no slow shots, no perch. */
+  near: 18,
+  /** Between its shots. */
+  gap: [1.6, 3] as const,
+  /** After this many it moves to another perch, or ducks. */
+  shots: [2, 4] as const,
+  /** Another perch: one of the map's overwatch spots within this of where it's posted, */
+  move: 30,
+  /** and not this near where it stands. */
+  apart: 3,
+  /** With none, down where it is for this long. */
+  down: [3, 6] as const,
+  /** Its first shot at a new target lands this far to its side: the tell. */
+  missBy: 1.1,
+  /** A target out of sight is watched for this long, then left: it never goes looking. */
+  watch: 12,
+};
+
+/**
+ * A scav's nerve (AI-30, skill.nerve; features/ai.md → Scavs lose their nerve). Times in
+ * seconds; first guesses to tune in play.
+ */
+export const NERVE = {
+  /** Off for the raid runner's before and after. */
+  on: true as boolean,
+  /** Below this share of its health, or the last of its group, it breaks contact, */
+  hurt: 0.5,
+  /** hides this long (and until it has bandaged, if it carries one), */
+  hide: [6, 12] as const,
+  /** and doesn't break again for this long. */
+  again: 60,
+  /** A gun turned on it, it goes for cover in this share of its usual time in the open, */
+  threat: 0.35,
+  /** unless it's one of the share that stand their ground anyway. */
+  stays: 0.3,
+};
+
+/** Body language (AI-31; features/ai.md → Leaning and crouching). */
+export const LEAN = {
+  /** Off (no lean on a peek or an angle, no crouch while holding) for a before and after. */
+  on: true as boolean,
+};
+
+export const PLACE = {
+  /**
+   * Heading for a loot stop, the first time it sees it from viewMin to viewRange away, off
+   * open ground (or anywhere, this close to viewMin), it stops to watch it this long.
+   */
+  viewRange: 28,
+  viewMin: 10,
+  viewLate: 4,
+  viewHalt: [3, 6] as const,
+  viewSweep: 25,
+  /** Signs of someone there (a body, a searched container) in sight within this of the stop: it watches signsLonger times as long. */
+  signRange: 25,
+  signsLonger: 2,
+  /** A doorway passed this long or less before it arrives is the way it came in. */
+  doorFresh: 20,
+  /** Alone, it looks up between containers this long, sweeping this far either way. */
+  between: [1.2, 2.8] as const,
+  betweenSweep: 80,
+  /**
+   * Done searching, it may hold a spot over the way it came in before moving on: this
+   * likely (a major place; one with signs of someone), at the grid's cover within
+   * holdRadius of the stop that sees the way in from at least holdOff away, this long.
+   */
+  holdChance: 0.3,
+  holdMajor: 0.5,
+  holdSigns: 0.8,
+  holdRadius: 12,
+  holdOff: 4,
+  holdTime: [15, 40] as const,
+  /**
+   * Leaving, its path keeps off the doorway it came in by (within leaveRadius, each node
+   * there costing leaveCost meters more) for leaveFor: another way out where there's one.
+   */
+  leaveRadius: 2.5,
+  leaveCost: 8,
+  leaveFor: 30,
+} as const;
+
+/**
  * How Jug fights (AI-7; design.md → AI → Jug), through his skill's `bold`, `charge`, `slide`
  * and `relentless`. Distances in meters, times in seconds; first guesses to tune in play.
  */
@@ -663,8 +1059,26 @@ export const AMBUSH = {
 export interface VoiceEvent {
   type: 'voice';
   by: EntityId;
-  line: 'breathe' | 'mutter';
+  line: 'breathe' | 'mutter' | 'heard' | TalkLine;
 }
+
+/** What a squad member tells its mates in a fight (AI-37): each said only when true. */
+export type TalkLine = 'reloading' | 'mateDown' | 'pushing' | 'fallingBack' | 'lostSight';
+
+/**
+ * Talk in a fight (AI-37; features/ai.md → Talk you can act on). Meters and seconds; first
+ * guesses to tune in play.
+ */
+export const TALK = {
+  /** Off for a before and after: only the spotting shout, the grenade shout and `heard`. */
+  on: true as boolean,
+  /** Said to a mate: only with one alive within this. */
+  earshot: 30,
+  /** A squad says one thing at a time: this long between any two lines, */
+  gap: 2.5,
+  /** and this long before the same line again. */
+  again: 12,
+};
 
 /**
  * Treating itself (skill.heals, 2026-11-08, PMCs; design.md → AI → PMCs → Healing).
@@ -697,6 +1111,7 @@ export type AiActivity =
   | 'investigate' // suspicious: walking over to check it
   | 'watch' // suspicious: stopped short of gunfire or a blast, watching where it was, aimed
   | 'creep' // suspicious: done watching, creeping in to check it, aimed
+  | 'await' // suspicious: holding the opening it heard steps beyond, aimed (AI-29)
   | 'scan' // looking around where it was, or at a noise not worth checking
   | 'engage' // alert: fighting you, or pushing to (or holding) where it last saw you
   | 'takeCover' // alert: moving to cover
@@ -713,6 +1128,7 @@ export type AiActivity =
   | 'follow' // a squad member (AI-3): keeping its place beside its leader
   | 'route' // a squad's leader (AI-4): walking to its next point of interest, or its extraction
   | 'loot' // a squad member (AI-4): walking to a container or body and searching it
+  | 'scavenge' // a calm scav (AI-36): walking to a body nobody is fighting over and going through it
   | 'extract'; // a squad member (AI-4): standing in its extraction zone until it leaves
 
 export interface AiState {
@@ -1020,6 +1436,133 @@ export interface AiState {
     set: boolean;
     crew: number;
   } | null;
+  /**
+   * Travelling a route (AI-23, TRAVEL). The ground under it and ahead on its path, as
+   * AHEAD_* bits, kept up on its perception ticks.
+   */
+  ahead?: number | undefined;
+  /** Standing to look or listen until this tick, about haltYaw, sweeping haltSweep radians either way. */
+  haltTill?: number;
+  haltYaw?: number;
+  haltSweep?: number;
+  /** Running a crossing: 1 setting off for it, 2 out on it, 3 across and running on (till runTill) for somewhere to stop. Missing or 0, not. */
+  dash?: number;
+  runTill?: number;
+  /** No halt for a doorway before this tick. */
+  doorTill?: number;
+  /** The tick of its next halt to listen. */
+  listenAt?: number;
+  /** Looking off its path by `glance` radians until glanceTill; the next look is at glanceAt. */
+  glance?: number;
+  glanceTill?: number;
+  glanceAt?: number;
+  /** Where and when (the tick) it last heard something. */
+  heardX?: number;
+  heardZ?: number;
+  heardTick?: number;
+  /** A follower's own place in a loose squad (AI-24, SQUAD.looseBack, looseSide); missing, not rolled yet. */
+  looseBack?: number | undefined;
+  looseSide?: number | undefined;
+  /** A leader across a crossing waits for its squad until this tick (SQUAD.coverWait). */
+  waitTill?: number | undefined;
+  /**
+   * Working a place (AI-25, PLACE). The stop (index into SimState.pois) it has stopped to
+   * watch from outside; the way it came in to stop inStop (a doorway, with inDoor), and
+   * the last doorway it stopped at on its route, with the tick.
+   */
+  viewed?: number | undefined;
+  inStop?: number | undefined;
+  inX?: number;
+  inY?: number;
+  inZ?: number;
+  inDoor?: boolean;
+  doorX?: number;
+  doorY?: number;
+  doorZ?: number;
+  doorTick?: number;
+  /**
+   * Doors (AI-39). The stop whose way in it has seen to, the door it's going to shut and the
+   * tick it gives that up; the door it's at the side of, its spot there, the tick it gives
+   * that up, the tick it's done looking in once it has opened it, and the last door it
+   * came through that way.
+   */
+  shutFor?: number | undefined;
+  shutDoor?: number | undefined;
+  shutTill?: number | undefined;
+  stack?: number | undefined;
+  stackX?: number;
+  stackZ?: number;
+  stackTill?: number;
+  stackOpen?: number | undefined;
+  stacked?: number | undefined;
+  /** The stop it has seen signs of someone at, and the one it has held (or passed up holding). */
+  signs?: number | undefined;
+  held?: number | undefined;
+  /** Waiting at a stop, it's holding the spot in coverX, Y, Z over the way in. */
+  overlook?: boolean;
+  /** Its path keeps off the doorway it came in by until this tick. */
+  leaveTill?: number | undefined;
+  /** Its hand (AI-28): where in its error its aim is (aimO*) and is going (aimG*), as shares of it, */
+  aimOx?: number | undefined;
+  aimOy?: number | undefined;
+  aimGx?: number | undefined;
+  aimGy?: number | undefined;
+  /** the tick of its next correction, its error when it last aimed (a jump is a flick), */
+  aimNext?: number | undefined;
+  aimWas?: number | undefined;
+  /** how fast it thinks its target is going (m/s), */
+  estVx?: number | undefined;
+  estVz?: number | undefined;
+  /** and how long it has been firing without a break (s). */
+  fireFor?: number | undefined;
+  /** Leaning out from its cover (AI-31): −1 left, 1 right, on a peek or holding an angle. */
+  leanTo?: number | undefined;
+  /** Crouched while it holds a spot (AI-31): what it watches is in sight from down there. */
+  duck?: boolean | undefined;
+  /**
+   * A lookout's (AI-34): the tick of its next shot, its shots from this perch and how many
+   * it fires from one, who has had its first miss, the perch it's moving to, and the tick
+   * it stays down until.
+   */
+  nextShot?: number | undefined;
+  shots?: number | undefined;
+  shotsFor?: number | undefined;
+  warned?: EntityId | undefined;
+  perchX?: number | undefined;
+  perchY?: number | undefined;
+  perchZ?: number | undefined;
+  downTill?: number | undefined;
+  /** Its nerve (AI-30): the tick it last broke contact, the tick it hides until, */
+  brokeTick?: number | undefined;
+  hideTill?: number | undefined;
+  /** and the most its group has numbered while it fought. */
+  crewWas?: number | undefined;
+  /** The tick it last said something to its squad (AI-29, AI-37), and what (a TalkLine). */
+  saidAt?: number | undefined;
+  saidLine?: TalkLine | undefined;
+  /** Shot at from nowhere (AI-38): the tick it stays down until. */
+  pinTill?: number | undefined;
+  /** Its gun was reloading last tick (AI-37): the line is said as a reload starts. */
+  reloadSaid?: boolean | undefined;
+  /** The squad's read of the fight (AI-27) and the tick it was made. */
+  stance?: 'press' | 'hold' | 'back' | undefined;
+  stanceTick?: number | undefined;
+  /** Broken off to cover to treat itself: it stays there until it has. */
+  breaking?: boolean | undefined;
+  /** Whether it saw this target before the target turned on it. */
+  first?: boolean | undefined;
+  /** Wary until this tick: where the threat was is heardX, Z. */
+  waryTill?: number | undefined;
+  /** Out from cover on a peek (AI-26): it fires for exposeLimit, then back behind. */
+  peeked?: boolean | undefined;
+  /** The tick it may next look for cover, after finding none. */
+  coverAgain?: number | undefined;
+  /** Cover it was hit peeking from, kept away from until burnTill (a tick). */
+  burnX?: number | undefined;
+  burnZ?: number | undefined;
+  burnTill?: number | undefined;
+  /** Holding an angle over low cover (true), or found none to hold from (false). */
+  angle?: boolean | undefined;
 }
 
 export type Quirk = 'stop' | 'crouch';
@@ -1150,6 +1693,83 @@ const AI_OPTIONAL = [
   'ambushAgain',
   'closeIn',
   'bound',
+  'ahead',
+  'haltTill',
+  'haltYaw',
+  'haltSweep',
+  'dash',
+  'runTill',
+  'doorTill',
+  'listenAt',
+  'glance',
+  'glanceTill',
+  'glanceAt',
+  'heardX',
+  'heardZ',
+  'heardTick',
+  'looseBack',
+  'looseSide',
+  'waitTill',
+  'viewed',
+  'inStop',
+  'inX',
+  'inY',
+  'inZ',
+  'inDoor',
+  'doorX',
+  'doorY',
+  'doorZ',
+  'doorTick',
+  'shutFor',
+  'shutDoor',
+  'shutTill',
+  'stack',
+  'stackX',
+  'stackZ',
+  'stackTill',
+  'stackOpen',
+  'stacked',
+  'signs',
+  'held',
+  'overlook',
+  'leaveTill',
+  'leanTo',
+  'duck',
+  'nextShot',
+  'shots',
+  'shotsFor',
+  'warned',
+  'perchX',
+  'perchY',
+  'perchZ',
+  'downTill',
+  'brokeTick',
+  'hideTill',
+  'crewWas',
+  'saidAt',
+  'saidLine',
+  'pinTill',
+  'reloadSaid',
+  'aimOx',
+  'aimOy',
+  'aimGx',
+  'aimGy',
+  'aimNext',
+  'aimWas',
+  'estVx',
+  'estVz',
+  'fireFor',
+  'stance',
+  'stanceTick',
+  'breaking',
+  'first',
+  'waryTill',
+  'peeked',
+  'coverAgain',
+  'burnX',
+  'burnZ',
+  'burnTill',
+  'angle',
 ] as const satisfies readonly OptionalKeys<AiState>[];
 // An optional field missing from AI_OPTIONAL is a type error here, naming it.
 type MissingAiOptional = Exclude<OptionalKeys<AiState>, (typeof AI_OPTIONAL)[number]>;
@@ -1185,8 +1805,8 @@ export function spawnEnemy(
   for (let tries = 0; radius > 0 && tries < 10; tries++) {
     const r = radius * Math.sqrt(nextFloat(state.rng));
     const a = nextFloat(state.rng) * Math.PI * 2;
-    const tx = x + Math.cos(a) * r;
-    const tz = z + Math.sin(a) * r;
+    const tx = x + dcos(a) * r;
+    const tz = z + dsin(a) * r;
     const ground = world.groundAt(tx, tz, MOVEMENT.radius, y + 0.5);
     const low = ground + MOVEMENT.stepUp;
     if (!world.overlaps(tx, tz, MOVEMENT.radius, low, ground + MOVEMENT.standHeight)) {
@@ -1295,8 +1915,8 @@ export function resetEnemy(c: Character, world: CollisionWorld): void {
 
 const DT = TICK_SECONDS;
 const PERCEIVE_DT = AI.perceiveEvery * DT;
-const HALF_FOV_COS = Math.cos((AI.fov / 2) * DEG);
-const CENTER_COS = Math.cos(AI.centerAngle * DEG);
+const HALF_FOV_COS = dcos((AI.fov / 2) * DEG);
+const CENTER_COS = dcos(AI.centerAngle * DEG);
 
 /** How far above a goal's given height its ground may be (patrol points on a slope). */
 const GOAL_RISE = 1.5;
@@ -1318,6 +1938,7 @@ export function updateAi(
 ): void {
   plansLeft = AI.plansPerTick;
   coversLeft = AI.coversPerTick;
+  tickNow = state.tick;
   for (const c of state.entities) {
     const ai = c.ai;
     if (!ai) continue;
@@ -1326,17 +1947,21 @@ export function updateAi(
     input.fire = input.aim = input.reload = input.crouch = input.sprint = false;
     input.throw = input.slide = false;
     input.use = null;
+    input.lean = 0;
+    input.draw = null;
     if (c.health.dead) continue;
     {
       if ((state.tick + c.id) % AI.perceiveEvery === 0) {
         // Passive (the tutorial's scav, TU-2): nothing is noticed until it's hit.
-        if (!ai.passive) look(state, c, ai, world, nav);
-        if (!ai.deaf && !ai.passive) listenForSteps(state, c, ai, items);
+        if (!ai.passive) look(state, c, ai, world, items, nav);
+        if (!ai.deaf && !ai.passive) listenForSteps(state, c, ai, world, items, nav);
         if (!ai.deaf && !ai.passive) listenForHands(state, c, ai);
         if (ai.squad !== undefined) shareTarget(state, c, ai);
         if (ai.ground && ai.skill.aboard && !ai.passive) senseAboard(state, c, ai, nav);
         if (ai.quarry) track(state, c, ai);
         if (ai.awareness === 'alert') considerThrow(state, c, ai, world, items);
+        if (ai.awareness === 'unaware' && ai.skill.scavenges)
+          considerBody(state, c, ai, world, nav);
         // Out in the open on the way out (skill.sprints): sprinting across it.
         if (ai.skill.sprints)
           ai.open = !!squadState(state, ai.squad)?.leaving && openAround(world, c);
@@ -1346,14 +1971,24 @@ export function updateAi(
       // Out of a fight, it tops its gun up (2026-11-08: PMCs walked into the next fight
       // half empty). Its reloads never run out (features/reloading.md → Enemies).
       if (ai.awareness === 'unaware' && !c.using) reloadIfLow(state, c, items, 1);
+      otherGun(state, c, ai);
+      // An empty gun going back in, in a fight: said as the reload starts (AI-37).
+      const held = heldWeapon(c);
+      const loading = !!held && held.reloading > 0;
+      if (loading && !ai.reloadSaid && ai.awareness === 'alert' && held.mag === 0)
+        say(state, c, ai, 'reloading');
+      ai.reloadSaid = loading;
       if (ai.voiced) breathe(state, c, ai);
     }
     // A closed door on the way to the next waypoint opens as it gets there; Jug, alert,
     // kicks it open from further off (AI-8).
     const i = ai.pathIndex * 3;
-    if (ai.hasGoal && i < ai.path.length && (input.moveX !== 0 || input.moveY !== 0)) {
+    const going = ai.hasGoal && i < ai.path.length && (input.moveX !== 0 || input.moveY !== 0);
+    // Expecting someone behind it, a PMC opens it from the side of the frame (AI-39).
+    if (sideOfDoor(state, c, ai, world, items, nav, going ? i : -1)) continue;
+    if (going) {
       const kick = !!ai.skill.smash && ai.awareness === 'alert';
-      openDoorAhead(
+      const used = openDoorAhead(
         state,
         world,
         items,
@@ -1362,6 +1997,7 @@ export function updateAi(
         ai.path[i + 2]!,
         kick ? JUG.kickReach : undefined,
       );
+      if (used >= 0) unshut(state, ai, used);
     }
   }
 }
@@ -1393,6 +2029,7 @@ function look(
   c: Character,
   ai: AiState,
   world: CollisionWorld,
+  items: ItemDb,
   nav: NavGrid,
 ): void {
   let best: Character | undefined;
@@ -1448,7 +2085,8 @@ function look(
       const moved = hypot(target.x - ai.focusX, target.z - ai.focusZ);
       if (
         (ai.activity === 'ambush' && ai.ambush?.set) ||
-        (ai.activity === 'advance' && ai.bound?.set)
+        (ai.activity === 'advance' && ai.bound?.set) ||
+        (ai.activity === 'cover' && ai.angle)
       ) {
         // In place on an ambush (PT-16), aimed at the corner you came round: quicker, and
         // its aim already near where you appear.
@@ -1464,11 +2102,17 @@ function look(
         ai.reaction = reactionTo(ai, target);
         ai.aimError = Math.max(
           ai.aimError,
-          Math.min(ai.skill.aimError * DEG, 2 * Math.atan2(moved, d)),
+          Math.min(ai.skill.aimError * DEG, 2 * datan2(moved, d)),
         );
       } else if (ai.unseen > AI.blink) {
         ai.reaction = Math.max(ai.reaction, AI.quickReaction);
       }
+    } else if (saw && !ai.seesTarget && reads(ai)) {
+      readLoss(state, c, ai, world, items, nav, target);
+      // What it's about to do, said (AI-37): after it, off out of it, or it has lost it.
+      if (ai.breaking) say(state, c, ai, 'fallingBack');
+      else if (ai.stance === 'press' && ai.push) say(state, c, ai, 'pushing');
+      else lostIt(state, c, ai);
     } else if (saw && !ai.seesTarget) {
       // Holds the angle only if it can see where it last saw you (focus, not yet moved on).
       ai.push =
@@ -1484,6 +2128,8 @@ function look(
         ai.push = true;
         ai.rush = TACTICS.rushTime;
       }
+      if (ai.rush) say(state, c, ai, 'pushing');
+      else lostIt(state, c, ai);
     }
     if (ai.seesTarget) ai.aggro = false;
     // Seeing it again, it may take its part in the squad's plan afresh next time it loses it.
@@ -1542,15 +2188,16 @@ function sightRate(
   e: Character,
   world: CollisionWorld,
 ): number {
-  const ox = c.x;
+  // From its eye where a lean has put it (AI-31): leaned out, it sees round the edge.
+  const ox = eyeX(c);
   const oy = eyeHeight(c);
-  const oz = c.z;
+  const oz = eyeZ(c);
   const dx = e.x - ox;
   const dz = e.z - oz;
   const across = hypot(dx, dz);
   if (across > AI.sightRange) return 0;
-  const ahead = across > 1e-6 ? (dx * -Math.sin(c.yaw) + dz * -Math.cos(c.yaw)) / across : 1;
-  const halfFov = ai.skill.fov === undefined ? HALF_FOV_COS : Math.cos((ai.skill.fov / 2) * DEG);
+  const ahead = across > 1e-6 ? (dx * -dsin(c.yaw) + dz * -dcos(c.yaw)) / across : 1;
+  const halfFov = ai.skill.fov === undefined ? HALF_FOV_COS : dcos((ai.skill.fov / 2) * DEG);
   if (ahead < halfFov) return 0;
   // In sight if the head or the middle of the body is, leaned out from cover or not.
   const h = headPoint;
@@ -1568,7 +2215,7 @@ function sightRate(
   if (d < AI.instantRange) return Infinity;
 
   let rate = 1 / AI.reaction;
-  if (d > AI.nearRange) rate *= (AI.nearRange / d) ** AI.farFalloff;
+  if (d > AI.nearRange) rate *= dpow(AI.nearRange / d, AI.farFalloff);
   if (ahead < CENTER_COS) {
     const edge = (CENTER_COS - ahead) / (CENTER_COS - halfFov);
     rate *= 1 - (1 - AI.peripheralRate) * edge;
@@ -1647,13 +2294,19 @@ function slowForBlind(state: SimState, c: Character, ai: AiState, world: Collisi
 }
 
 /** Whether its path, in the next AI.blindAhead meters, has a doorway or (hunting) a corner it can't see round. */
-function blindAhead(c: Character, ai: AiState, world: CollisionWorld, hunting: boolean): boolean {
+function blindAhead(
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  hunting: boolean,
+  reach: number = AI.blindAhead,
+): boolean {
   if (!ai.hasGoal) return false;
   const corners = hunting && hypot(ai.focusX - c.x, ai.focusZ - c.z) < AI.blindNear;
   const eye = eyeHeight(c);
   const step = 0.5;
-  // Every point it looks at is within AI.blindAhead (and a step) of it: the doors there.
-  const near = world.doorsNear(c.x, c.z, AI.blindAhead + step);
+  // Every point it looks at is within reach (and a step) of it: the doors there.
+  const near = world.doorsNear(c.x, c.z, reach + step);
   let x = c.x;
   let y = c.y;
   let z = c.z;
@@ -1676,7 +2329,7 @@ function blindAhead(c: Character, ai: AiState, world: CollisionWorld, hunting: b
       }
       if (corners && !clearLine(world, c.x, eye, c.z, px, py + AI.watchHeight, pz)) return true;
       gone += hypot(dx, dz) / n;
-      if (gone >= AI.blindAhead) return false;
+      if (gone >= reach) return false;
     }
     x += dx;
     y += dy;
@@ -1778,8 +2431,7 @@ function openAround(world: CollisionWorld, c: Character): boolean {
   const y = c.y + 1.2;
   for (let k = 0; k < 8; k++) {
     const a = (k / 8) * Math.PI * 2;
-    if (world.raycast(c.x, y, c.z, Math.cos(a), 0, Math.sin(a), TACTICS.openReach) === Infinity)
-      clear++;
+    if (world.raycast(c.x, y, c.z, dcos(a), 0, dsin(a), TACTICS.openReach) === Infinity) clear++;
   }
   return clear >= TACTICS.openRays;
 }
@@ -1800,9 +2452,186 @@ function pmcSeesBoss(ai: AiState, e: Character): boolean {
  */
 function reactionTo(ai: AiState, target: Character): number {
   return (
-    ai.skill.reaction * (scavSeesPmc(ai, target) ? TACTICS.scavReactsPmc : 1) +
+    ai.skill.reaction *
+      (scavSeesPmc(ai, target) ? TACTICS.scavReactsPmc : 1) *
+      (wary(ai, tickNow) ? READ.waryReaction : 1) +
     (pmcSeesBoss(ai, target) ? TACTICS.pmcReactsBoss : 0)
   );
+}
+
+// This tick, for what has no state to hand (set by updateAi).
+let tickNow = 0;
+
+/** Whether it's wary still (AI-27): after a fight, a mate's death or a body found. */
+function wary(ai: AiState, tick: number): boolean {
+  return ai.waryTill !== undefined && ai.waryTill > tick;
+}
+
+/** Wary from now, of a threat last known at (x, z): kept as somewhere it heard something. */
+function markWary(state: SimState, ai: AiState, x: number, z: number): void {
+  ai.waryTill = state.tick + Math.round(READ.waryFor / DT);
+  ai.heardX = x;
+  ai.heardZ = z;
+  ai.heardTick = state.tick;
+}
+
+/** Whether what it last heard still counts: for TRAVEL.heardFor, or as long as it's wary. */
+function heardFresh(ai: AiState, tick: number): boolean {
+  if (ai.heardTick === undefined) return false;
+  return tick - ai.heardTick < (wary(ai, tick) ? READ.waryFor : TRAVEL.heardFor) / DT;
+}
+
+/** Whether it reads the fight (AI-27) rather than rolling for it. */
+function reads(ai: AiState): boolean {
+  return READ.on && judges(ai);
+}
+
+// readFight's scratch: who the other side is, by id.
+const foes: EntityId[] = [];
+
+/**
+ * The squad's read of its fight with target (AI-27): a mate's, if one made it within
+ * READ.keep, else its own, from who is left on each side nearby, how hurt its side is,
+ * whether it saw the target hurt or with its hands full, and who saw whom first.
+ */
+function readFight(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  nav: NavGrid,
+  target: Character,
+): void {
+  const keep = READ.keep / DT;
+  if (ai.squad !== undefined)
+    for (const e of state.entities) {
+      const m = e.ai;
+      if (e === c || !m || m.squad !== ai.squad || e.health.dead) continue;
+      if (m.stance && m.stanceTick !== undefined && state.tick - m.stanceTick < keep) {
+        ai.stance = m.stance;
+        ai.stanceTick = m.stanceTick;
+        return;
+      }
+    }
+  let mine = 0;
+  let hp = 0;
+  foes.length = 0;
+  if (!target.health.dead) foes.push(target.id);
+  for (const e of state.entities) {
+    const m = e.ai;
+    if (e.health.dead || e === target) continue;
+    // By its target: with it, as far as the squad can tell.
+    if (hostile(c, e) && hypot(e.x - target.x, e.z - target.z) < READ.group && !foes.includes(e.id))
+      foes.push(e.id);
+    if (!m) continue;
+    const mate = e === c || (ai.squad !== undefined && m.squad === ai.squad);
+    if (mate) {
+      if (hypot(e.x - c.x, e.z - c.z) > READ.near) continue;
+      mine++;
+      hp += totalHp(e.health) / TOTAL_HP;
+      if (m.awareness === 'alert' && m.target && !foes.includes(m.target)) foes.push(m.target);
+    } else if (m.awareness === 'alert' && m.target && !foes.includes(e.id)) {
+      // After one of the squad: on the other side.
+      const after = m.target === c.id ? c : entityById(state, m.target);
+      if (after === c || (ai.squad !== undefined && after?.ai?.squad === ai.squad)) foes.push(e.id);
+    }
+  }
+  const tw = heldWeapon(target);
+  // Its squad's temperament leans the read (AI-33).
+  const lean = temperOf(squadState(state, ai.squad));
+  const score =
+    (mine - foes.length) * READ.numbers +
+    // Who has something to fight from behind (AI-33): its own side of some, or the target's.
+    ((byCover(nav, c, target) ? 1 : 0) - (byCover(nav, target, c) ? 1 : 0)) *
+      READ.cover *
+      lean.cover +
+    (hp / Math.max(1, mine) - READ.hpEven) * READ.health +
+    (totalHp(target.health) < TOTAL_HP * READ.hurtShare ? READ.hurtTarget : 0) +
+    (target.using || (tw?.reloading ?? 0) > 0 ? READ.busy : 0) +
+    (ai.first ? READ.first : 0) +
+    nextRange(state.rng, -READ.dice, READ.dice);
+  ai.stance =
+    score >= READ.press + lean.press ? 'press' : score <= READ.back + lean.back ? 'back' : 'hold';
+  ai.stanceTick = state.tick;
+}
+
+/** Whether a stands by cover on the side toward b, by the grid's marks (no ray). */
+function byCover(nav: NavGrid, a: Character, b: Character): boolean {
+  const n = nav.nearest(a.x, a.y, a.z);
+  if (n < 0) return false;
+  const o = Math.round(datan2(b.z - a.z, b.x - a.x) / (Math.PI / 4)) & 7;
+  const ways = (1 << OCTANT[o]!) | (1 << OCTANT[(o + 1) & 7]!) | (1 << OCTANT[(o + 7) & 7]!);
+  return (nav.cover[n]! & ways) !== 0;
+}
+
+/** Whether it's too worn to stay in the fight: badly hurt, or with nothing left to fire. */
+function worn(state: SimState, c: Character, items: ItemDb): boolean {
+  if (totalHp(c.health) < TOTAL_HP * READ.breakHp) return true;
+  const w = heldWeapon(c);
+  return !!w && w.mag === 0 && w.reloading === 0 && !canReload(state, c, items, w);
+}
+
+/**
+ * Its target just out of sight, what it does about it by the read (AI-27), in place of the
+ * hold and push rolls: worn, it breaks off; pressing, it goes after it (at a run for one
+ * hurt or with its hands full, one of a squad at a time); holding, it holds the angle if it
+ * can see where the target was and works round by bounds if it can't; the fight given up,
+ * it holds until nobody has seen the target for a while (giveUp).
+ */
+function readLoss(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  items: ItemDb,
+  nav: NavGrid,
+  target: Character,
+): void {
+  readFight(state, c, ai, nav, target);
+  const sees = clearLine(world, c.x, eyeHeight(c), c.z, ai.focusX, ai.focusY + 1.2, ai.focusZ);
+  if (worn(state, c, items)) {
+    // Its mates hold meanwhile rather than push on without it.
+    ai.breaking = true;
+    ai.push = false;
+    if (ai.stance === 'press') ai.stance = 'hold';
+    ai.stanceTick = state.tick;
+    return;
+  }
+  if (ai.stance === 'press') {
+    ai.push = true;
+    const tw = heldWeapon(target);
+    const opening =
+      target.using ||
+      (tw?.reloading ?? 0) > 0 ||
+      totalHp(target.health) < TOTAL_HP * READ.hurtShare;
+    if (opening && ai.reachable && !mateRushing(state, c, ai)) ai.rush = TACTICS.rushTime;
+  } else {
+    ai.push = ai.stance === 'hold' && !sees;
+  }
+}
+
+/**
+ * The fight given up (AI-27, the squad's read 'back'): once none of the squad fighting this
+ * target has seen it for READ.awayUnseen, all of them leave it, wary. Returns whether so.
+ */
+function giveUp(state: SimState, c: Character, ai: AiState): boolean {
+  if (ai.stance !== 'back' || ai.unseen < READ.awayUnseen) return false;
+  if (ai.squad !== undefined)
+    for (const e of state.entities) {
+      const m = e.ai;
+      if (e === c || !m || m.squad !== ai.squad || e.health.dead) continue;
+      if (m.awareness === 'alert' && m.target === ai.target && m.unseen < READ.awayUnseen)
+        return false;
+    }
+  for (const e of state.entities) {
+    const m = e.ai;
+    if (!m || e.health.dead || m.awareness !== 'alert' || m.target !== ai.target) continue;
+    if (e !== c && (ai.squad === undefined || m.squad !== ai.squad)) continue;
+    if (e !== c && e.using) continue;
+    markWary(state, m, m.focusX, m.focusZ);
+    calmDown(e, m);
+  }
+  say(state, c, ai, 'fallingBack');
+  return true;
 }
 
 /**
@@ -1838,12 +2667,14 @@ function shotStopped(
   y: number,
   z: number,
 ): boolean {
+  const ox = eyeX(c);
   const oy = eyeHeight(c);
-  const dx = x - c.x;
+  const oz = eyeZ(c);
+  const dx = x - ox;
   const dy = y - oy;
-  const dz = z - c.z;
+  const dz = z - oz;
   const d = hypot3(dx, dy, dz);
-  return d > 1e-6 && world.bulletproofWithin(c.x, oy, c.z, dx / d, dy / d, dz / d, d);
+  return d > 1e-6 && world.bulletproofWithin(ox, oy, oz, dx / d, dy / d, dz / d, d);
 }
 
 /**
@@ -1918,7 +2749,14 @@ function stepNoise(items: ItemDb, e: Character): number {
  * Footsteps: sprinting and walking are heard nearby; crouching is silent. Players' only:
  * enemies don't go looking for each other (AI rework session 1), they fight on sight.
  */
-function listenForSteps(state: SimState, c: Character, ai: AiState, items: ItemDb): void {
+function listenForSteps(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  items: ItemDb,
+  nav: NavGrid,
+): void {
   for (const e of state.entities) {
     if (e.ai || e.health.dead || e.admin?.peaceful || e.mode !== 'ground') continue;
     if (e.height < MOVEMENT.standHeight - 0.1) continue;
@@ -1932,9 +2770,210 @@ function listenForSteps(state: SimState, c: Character, ai: AiState, items: ItemD
     if (ai.awareness === 'alert') {
       if (e.id === ai.target) setFocus(ai, e.x, e.y, e.z);
     } else {
+      const was = ai.awareness;
       heardAt(state, c, ai, e, d, true);
+      if (HOLD.on && ai.awareness === 'suspicious') {
+        // Heard someone: it says so (a scav's tell, AI-29), and close by and out of
+        // sight, waits for them rather than walk up to them.
+        if (was === 'unaware') sayHeard(state, c, ai);
+        holdFor(state, c, ai, world, nav, e, d);
+      }
     }
   }
+}
+
+/** Says it has heard someone (voice.heard), once for a group every HOLD.sayGap. */
+function sayHeard(state: SimState, c: Character, ai: AiState): void {
+  const gap = HOLD.sayGap / DT;
+  if (ai.squad !== undefined)
+    for (const e of state.entities) {
+      const m = e.ai;
+      if (m && m.squad === ai.squad && !e.health.dead && state.tick - (m.saidAt ?? -Infinity) < gap)
+        return;
+    }
+  if (state.tick - (ai.saidAt ?? -Infinity) < gap) return;
+  ai.saidAt = state.tick;
+  state.events.push({ type: 'voice', by: c.id, line: 'heard' });
+}
+
+/**
+ * Shot at, or hit, by someone it hasn't got eyes on (AI-38): it and its squad mates nearby
+ * get off the line of the shot, each to cover that hides it from that way, or down low
+ * where it stands with none, and stay there a while before looking out. It has only a
+ * rough fix on where the shot came from. Not one in plain view up close, nor the types
+ * with a response of their own (Jug's rage, a charge, an ambush).
+ */
+function fromNowhere(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+  by: Character,
+): void {
+  if (!NOWHERE.on) return;
+  const d = hypot(by.x - c.x, by.z - c.z);
+  if (d < NOWHERE.far && clearLine(world, c.x, eyeHeight(c), c.z, by.x, eyeHeight(by), by.z))
+    return;
+  takeShelter(state, c, ai, world, nav, by);
+  if (ai.squad === undefined) return;
+  for (const e of state.entities) {
+    const m = e.ai;
+    if (e === c || !m || m.squad !== ai.squad || e.health.dead) continue;
+    if (hypot(e.x - c.x, e.z - c.z) > NOWHERE.group) continue;
+    if (m.awareness === 'alert' && m.seesTarget) continue;
+    alarm(m, by, by.x, by.y, by.z);
+    takeShelter(state, e, m, world, nav, by);
+  }
+}
+
+/** One enemy's part of fromNowhere. */
+function takeShelter(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+  by: Character,
+): void {
+  const k = ai.skill;
+  if (k.enrage || k.charge || k.bold || k.ambush || k.drive || ai.harmless) return;
+  if (ai.pinTill !== undefined && state.tick < ai.pinTill) return;
+  const d = hypot(by.x - c.x, by.z - c.z);
+  const off = Math.min(NOWHERE.fuzzMost, d * NOWHERE.fuzz);
+  const fx = by.x + nextRange(state.rng, -off, off);
+  const fz = by.z + nextRange(state.rng, -off, off);
+  setFocus(ai, fx, by.y, fz);
+  ai.seenX = fx;
+  ai.seenZ = fz;
+  ai.push = false;
+  ai.aggro = false;
+  ai.rush = 0;
+  ai.pinTill = state.tick + Math.round(nextRange(state.rng, NOWHERE.stay[0], NOWHERE.stay[1]) / DT);
+  ai.peekX = c.x;
+  ai.peekY = c.y;
+  ai.peekZ = c.z;
+  if (coversLeft <= 0) return;
+  coversLeft--;
+  if (!findCover(state, c, ai, world, nav, c.x, c.y, c.z, by.x, eyeHeight(by), by.z)) return;
+  ai.activity = 'takeCover';
+  ai.hasGoal = false;
+}
+
+/** Whether it's keeping down after a shot from nowhere (AI-38): until its time, or it sees who. */
+function pinned(state: SimState, ai: AiState): boolean {
+  if (ai.pinTill === undefined) return false;
+  if (state.tick < ai.pinTill && !ai.seesTarget) return true;
+  ai.pinTill = undefined;
+  return false;
+}
+
+/** Says it has lost its target (AI-37), unless a mate still has eyes on it. */
+function lostIt(state: SimState, c: Character, ai: AiState): void {
+  for (const e of state.entities) {
+    const m = e.ai;
+    if (e === c || !m || m.squad !== ai.squad || e.health.dead) continue;
+    if (m.target === ai.target && m.seesTarget) return;
+  }
+  say(state, c, ai, 'lostSight');
+}
+
+/**
+ * Tells its squad something that's true of it now (AI-37): only with a mate alive in
+ * earshot to tell, a squad saying one thing at a time and not the same thing over. The
+ * client plays the line in its type's voice (`voice.<line>`), where it has one.
+ */
+function say(state: SimState, c: Character, ai: AiState, line: TalkLine): void {
+  if (!TALK.on || c.health.dead || ai.squad === undefined) return;
+  let mate = false;
+  for (const e of state.entities) {
+    const m = e.ai;
+    if (!m || m.squad !== ai.squad || e.health.dead) continue;
+    const since = (state.tick - (m.saidAt ?? -Infinity)) * DT;
+    if (since < TALK.gap || (m.saidLine === line && since < TALK.again)) return;
+    if (e !== c && hypot(e.x - c.x, e.z - c.z) <= TALK.earshot) mate = true;
+  }
+  if (!mate) return;
+  ai.saidAt = state.tick;
+  ai.saidLine = line;
+  state.events.push({ type: 'voice', by: c.id, line });
+}
+
+// holdFor's scratch: its way to the steps, as flat x, y, z.
+const holdWay: number[] = [];
+
+/**
+ * Steps heard from e, d away (AI-29): close and out of sight, it holds for them. The
+ * opening is where its way to them passes out of its sight (the door or corner they'd
+ * come through); its spot is cover nearby that sees the opening, or where it stands; there
+ * it waits aimed ('await'), then creeps in. One of a group; never Jug (bold). Nothing
+ * changes when they're in plain view, far off, or a search has to wait a tick.
+ */
+function holdFor(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+  e: Character,
+  d: number,
+): void {
+  if (d > HOLD.near || ai.activity === 'await' || ai.skill.bold || !heldWeapon(c)) return;
+  const eye = eyeHeight(c);
+  if (clearLine(world, c.x, eye, c.z, e.x, e.y + AI.watchHeight, e.z)) return;
+  if (ai.squad !== undefined)
+    for (const o of state.entities) {
+      const m = o.ai;
+      if (o === c || !m || m.squad !== ai.squad || o.health.dead) continue;
+      if (m.activity === 'await' && hypot(o.x - c.x, o.z - c.z) < HOLD.group) return;
+    }
+  if (plansLeft <= 0 || coversLeft <= 0) return;
+  const here = nav.nearest(c.x, c.y, c.z);
+  const there = nav.nearest(e.x, e.y, e.z);
+  if (here < 0 || there < 0 || nav.component[here] !== nav.component[there]) return;
+  plansLeft--;
+  if (findPath(nav, here, there, holdWay) === 'none') return;
+  const n = holdWay.length / 3;
+  if (n < 2) return;
+  // The last point on its way that it can see from here: past it is where they'd appear.
+  let last = 0;
+  for (let k = 1; k < n; k++) {
+    const i = k * 3;
+    if (
+      !clearLine(
+        world,
+        c.x,
+        eye,
+        c.z,
+        holdWay[i]!,
+        holdWay[i + 1]! + AI.watchHeight,
+        holdWay[i + 2]!,
+      )
+    )
+      break;
+    last = k;
+  }
+  if (last === n - 1) return;
+  const o = Math.max(1, last) * 3;
+  ai.wayX = holdWay[o]!;
+  ai.wayY = holdWay[o + 1]!;
+  ai.wayZ = holdWay[o + 2]!;
+  coversLeft--;
+  ai.leanTo = undefined;
+  const found =
+    holdSpot(state, c, ai, world, nav, here) ||
+    (findCover(state, c, ai, world, nav, c.x, c.y, c.z, e.x, eyeHeight(e), e.z, true) &&
+      hypot(ai.coverX - c.x, ai.coverZ - c.z) <= HOLD.radius &&
+      hypot(ai.coverX - ai.wayX, ai.coverZ - ai.wayZ) >= HOLD.back);
+  if (!found) {
+    ai.coverX = c.x;
+    ai.coverY = c.y;
+    ai.coverZ = c.z;
+  }
+  ai.activity = 'await';
+  ai.investigate = true;
+  ai.hasGoal = false;
+  ai.timer = nextRange(state.rng, HOLD.wait[0], HOLD.wait[1]);
 }
 
 /**
@@ -2008,7 +3047,9 @@ function hearEvents(
         (ai as { passive?: unknown }).passive = undefined;
         // Hurt by someone it can't see (asked before it turns to them): Jug's rage (AI-8).
         if (ai.skill.enrage && !ai.rage) hurtUnseen(state, c, ai, world, by, ev.amount);
+        const blind = !ai.seesTarget || ai.target !== by.id;
         alarm(ai, by, by.x, by.y, by.z);
+        if (blind) fromNowhere(state, c, ai, world, nav, by);
         ai.hurt = true;
         ai.aimError += AI.hitFlinch * DEG;
         if (ai.skill.stagger && ev.cause === 'shot')
@@ -2027,6 +3068,20 @@ function hearEvents(
       const by = entityById(state, ev.by);
       if (ev.result === 'kicked' && d && by && hostile(c, by))
         heardExplosion(state, c, ai, world, d.x, d.y + 1, d.z, JUG.kickLoudness * scale, ev.by);
+      // A door its squad shut, opened by someone else close by (AI-39): checked like steps.
+      else if (
+        DOORS.on &&
+        d &&
+        by &&
+        ev.result !== 'closed' &&
+        ev.result !== 'locked' &&
+        ai.awareness === 'unaware' &&
+        by.ai?.squad !== ai.squad &&
+        squadState(state, ai.squad)?.shut?.includes(ev.door)
+      ) {
+        const far = hypot3(d.x - c.x, d.y - c.y, d.z - c.z);
+        if (far < DOORS.heard) heardNoise(state, c, ai, d.x, d.y, d.z, far, true);
+      }
       continue;
     }
     if (ev.type === 'explosion') {
@@ -2057,6 +3112,15 @@ function hearEvents(
         const sq = squadState(state, ai.squad);
         if (sq && !sq.kills.includes(ev.target)) sq.kills.push(ev.target);
       }
+      // A mate's death makes the rest wary (AI-27), of where it fell, and one of them
+      // says so (AI-37).
+      if (ev.target !== c.id && ai.squad !== undefined) {
+        const dead = entityById(state, ev.target);
+        if (dead?.ai?.squad === ai.squad) {
+          if (reads(ai)) markWary(state, ai, dead.x, dead.z);
+          if (hypot(dead.x - c.x, dead.z - c.z) <= TALK.earshot) say(state, c, ai, 'mateDown');
+        }
+      }
       continue;
     }
     if (ev.type !== 'shot' || ev.by === c.id) continue;
@@ -2083,7 +3147,9 @@ function hearEvents(
     );
     const d = hypot3(ev.fromX - c.x, ev.fromY - eyeHeight(c), ev.fromZ - c.z);
     if (miss <= AI.nearMiss) {
+      const blind = !ai.seesTarget || ai.target !== by.id;
       alarm(ai, by, by.x, by.y, by.z);
+      if (blind) fromNowhere(state, c, ai, world, nav, by);
       continue;
     }
     // A PMC squad fights AI it runs into or sees, but doesn't go looking for their fights
@@ -2214,8 +3280,11 @@ function heardNoise(
 ): void {
   const off = Math.min(AI.noiseErrorMax, d * AI.noiseError) * Math.sqrt(nextFloat(state.rng));
   const around = nextFloat(state.rng) * Math.PI * 2;
-  const nx = x + Math.cos(around) * off;
-  const nz = z + Math.sin(around) * off;
+  const nx = x + dcos(around) * off;
+  const nz = z + dsin(around) * off;
+  ai.heardX = nx;
+  ai.heardZ = nz;
+  ai.heardTick = state.tick;
   // A boss leaves its ground only for what's within skill.roam of it (2026-11-08): further
   // off, it turns to look and stays.
   if (investigate && ai.skill.roam !== undefined && !onGround(ai, x, z, ai.skill.roam))
@@ -2251,7 +3320,8 @@ function responding(ai: AiState): boolean {
     (ai.activity === 'look' ||
       ai.activity === 'investigate' ||
       ai.activity === 'watch' ||
-      ai.activity === 'creep')
+      ai.activity === 'creep' ||
+      ai.activity === 'await')
   );
 }
 
@@ -2365,7 +3435,10 @@ function suspect(
   if (
     investigate &&
     was === 'suspicious' &&
-    (ai.activity === 'investigate' || ai.activity === 'watch' || ai.activity === 'creep')
+    (ai.activity === 'investigate' ||
+      ai.activity === 'watch' ||
+      ai.activity === 'creep' ||
+      ai.activity === 'await')
   ) {
     if (cautious && ai.activity === 'investigate') ai.cautious = true;
     return;
@@ -2485,6 +3558,20 @@ function calmDown(c: Character, ai: AiState, resume = true): void {
   ai.loot = null;
   ai.hunt = undefined;
   ai.rush = 0;
+  ai.dash = 0;
+  ai.waitTill = undefined;
+  ai.looseBack = undefined;
+  ai.overlook = false;
+  ai.peeked = undefined;
+  ai.angle = undefined;
+  ai.coverAgain = undefined;
+  ai.stance = undefined;
+  ai.breaking = undefined;
+  ai.first = undefined;
+  ai.leanTo = undefined;
+  ai.duck = undefined;
+  ai.shots = ai.shotsFor = ai.warned = ai.perchX = ai.downTill = undefined;
+  ai.pinTill = undefined;
   if (ai.squad !== undefined && (ai.squadSlot ?? 0) > 0) {
     // A squad member keeps its place by the leader (or leads, if the leader's gone).
     ai.activity = 'follow';
@@ -2518,6 +3605,9 @@ function behave(
   nav: NavGrid,
 ): void {
   ai.timer -= DT;
+  // A fight is remembered (AI-27): wary from its last moment, of where the threat was.
+  if ((ai.awareness === 'alert' || ai.awareness === 'searching') && reads(ai))
+    markWary(state, ai, ai.focusX, ai.focusZ);
   if (ai.stagger) ai.stagger = Math.max(0, ai.stagger - DT);
   if (ai.ambushAgain) ai.ambushAgain = Math.max(0, ai.ambushAgain - DT);
   let faceYaw = c.yaw;
@@ -2537,7 +3627,10 @@ function behave(
     faceYaw = aimYaw;
     facePitch = aimPitch;
     turn = AI.alertTurnRate;
-  } else if (ai.skill.heals && treating(state, c, ai, world, items, nav)) {
+  } else if (
+    (ai.skill.heals || (ai.skill.nerve && ai.breaking)) &&
+    treating(state, c, ai, world, items, nav)
+  ) {
     faceYaw = treatYaw;
     turn = AI.alertTurnRate;
   } else if (
@@ -2570,6 +3663,42 @@ function behave(
         break;
       }
       case 'wait':
+        if (ai.overlook) {
+          // Holding a spot over the way it came in (AI-25): to it first, then watching.
+          // Right onto the spot: a little off it may not be behind anything.
+          if (hypot(ai.coverX - c.x, ai.coverZ - c.z) > (ai.leanTo ? 0.15 : 0.4)) {
+            const r = moveTo(
+              state,
+              c,
+              ai,
+              nav,
+              ai.coverX,
+              ai.coverY,
+              ai.coverZ,
+              AI.walkPace,
+              false,
+              ai.leanTo ? 0.12 : 0.3,
+            );
+            if (r === 'moving') {
+              faceYaw = moveYaw;
+              ai.timer += DT;
+              break;
+            }
+            ai.coverX = c.x;
+            ai.coverY = c.y;
+            ai.coverZ = c.z;
+          }
+          faceYaw = yawTo(c, ai.inX!, ai.inZ!) + dsin(ai.timer * 0.7) * 0.35;
+          ai.input.aim = true;
+          if (ai.leanTo) {
+            // At a corner: leaning round it, square to the way in (AI-32b).
+            faceYaw = yawTo(c, ai.inX!, ai.inZ!);
+            ai.input.lean = ai.leanTo;
+            settle(c, ai);
+          } else ai.input.crouch = ducks(state, c, ai, world, ai.inX!, ai.inY!, ai.inZ!);
+          if (ai.timer <= 0) endStop(state, ai);
+          break;
+        }
         faceYaw = lookAround(ai);
         if (ai.timer <= 0) {
           // A squad on a route; a boss's with his guards (MT-12) walks his patrol.
@@ -2629,8 +3758,10 @@ function behave(
         if (ai.timer <= 0 && ai.investigate && tellLeader(state, c, ai)) break;
         if (ai.timer <= 0) {
           // Off its route to check something: back on it at the nearest stop afterwards.
-          if (ai.investigate && ai.squad !== undefined) ai.reroute = true;
-          ai.activity = ai.investigate ? 'investigate' : 'scan';
+          // A lookout keeps its perch (AI-34): it looks that way, and doesn't go.
+          const goes = ai.investigate && !(ai.skill.lookout && LOOKOUT.on);
+          if (goes && ai.squad !== undefined) ai.reroute = true;
+          ai.activity = goes ? 'investigate' : 'scan';
           ai.timer = AI.calmTime;
           ai.lookYaw = faceYaw;
           ai.hasGoal = false;
@@ -2660,9 +3791,50 @@ function behave(
       case 'watch': {
         faceYaw = yawTo(c, ai.focusX, ai.focusZ);
         const across = hypot(ai.focusX - c.x, ai.focusZ - c.z);
-        facePitch = Math.atan2(ai.focusY + AI.watchHeight - eyeHeight(c), across);
+        facePitch = datan2(ai.focusY + AI.watchHeight - eyeHeight(c), across);
         ai.input.aim = true;
         reloadIfLow(state, c, items, 1);
+        if (ai.timer <= 0) {
+          ai.activity = 'creep';
+          ai.hasGoal = false;
+        }
+        break;
+      }
+      case 'await': {
+        // Back to its spot facing the opening, then waiting on it, aimed (AI-29).
+        faceYaw = yawTo(c, ai.wayX, ai.wayZ);
+        facePitch = datan2(
+          ai.wayY + AI.watchHeight - eyeHeight(c),
+          hypot(ai.wayX - c.x, ai.wayZ - c.z),
+        );
+        ai.input.aim = true;
+        reloadIfLow(state, c, items, 1);
+        if (hypot(ai.coverX - c.x, ai.coverZ - c.z) > (ai.leanTo ? 0.15 : 0.4)) {
+          const r = moveTo(
+            state,
+            c,
+            ai,
+            nav,
+            ai.coverX,
+            ai.coverY,
+            ai.coverZ,
+            AI.walkPace,
+            true,
+            ai.leanTo ? 0.12 : 0.3,
+          );
+          // No way there: it holds where it is.
+          if (r !== 'moving') {
+            ai.coverX = c.x;
+            ai.coverY = c.y;
+            ai.coverZ = c.z;
+            ai.leanTo = undefined;
+          }
+        } else if (ai.leanTo) {
+          // At a corner: leaning round it at the opening (AI-32b).
+          ai.input.lean = ai.leanTo;
+          settle(c, ai);
+        } else ai.input.crouch = ducks(state, c, ai, world, ai.wayX, ai.wayY, ai.wayZ);
+        // Nobody came: in after them, aimed.
         if (ai.timer <= 0) {
           ai.activity = 'creep';
           ai.hasGoal = false;
@@ -2688,6 +3860,24 @@ function behave(
         const target = entityById(state, ai.target);
         if (!target || target.health.dead) {
           calmDown(c, ai);
+          break;
+        }
+        // A scav's nerve (AI-30): badly hurt or the last of its group, it breaks contact.
+        if (loseNerve(state, c, ai, world, nav, target)) break;
+        // Shot at from nowhere with no cover to go to (AI-38): low where it is, and it
+        // fights from down there once it sees who.
+        if (ai.pinTill !== undefined && state.tick < ai.pinTill) {
+          ai.input.crouch = true;
+          if (!ai.seesTarget) {
+            faceYaw = yawTo(c, ai.focusX, ai.focusZ);
+            reloadIfLow(state, c, items, 1);
+            break;
+          }
+        }
+        // A lookout fights from its perch (AI-34).
+        if (ai.skill.lookout && LOOKOUT.on && keepWatch(state, c, ai, world, items, nav, target)) {
+          faceYaw = aimYaw;
+          facePitch = aimPitch;
           break;
         }
         // Heard you reload or heal: pushing at you meanwhile (listenForHands).
@@ -2723,6 +3913,35 @@ function behave(
             takePart(state, c, ai, world, nav)
           ) {
             break;
+          } else if (reads(ai) && giveUp(state, c, ai)) {
+            break;
+          } else if (
+            // Judging the threat (AI-26), it works its way to you a corner at a time, as the
+            // ambushers do, rather than walk at where you went.
+            judges(ai) &&
+            ai.push &&
+            !ai.closeIn &&
+            ai.unseen >= AI.intuition &&
+            !ai.ambushAgain &&
+            pushOn(state, c, ai, nav)
+          ) {
+            break;
+          } else if (
+            // Or, holding the angle, it holds it from behind something it can see over.
+            judges(ai) &&
+            !ai.push &&
+            ai.angle === undefined &&
+            ai.unseen >= AI.intuition &&
+            coversLeft > 0 &&
+            (ai.coverAgain ?? 0) <= state.tick
+          ) {
+            coversLeft--;
+            ai.angle = findAngle(state, c, ai, world, nav);
+            if (ai.angle) {
+              ai.activity = 'takeCover';
+              ai.hasGoal = false;
+              break;
+            }
           } else if (!ai.fixed && ai.unseen >= (ai.push ? AI.loseTrack : AI.holdAngle)) {
             searchOrReturn(state, c, ai);
             break;
@@ -2733,7 +3952,7 @@ function behave(
           // Unarmed: faces you and closes in.
           faceYaw = yawTo(c, ai.focusX, ai.focusZ);
           const across = hypot(ai.focusX - c.x, ai.focusZ - c.z);
-          facePitch = Math.atan2(ai.focusY + MOVEMENT.standHeight * 0.8 - eyeHeight(c), across);
+          facePitch = datan2(ai.focusY + MOVEMENT.standHeight * 0.8 - eyeHeight(c), across);
           if (!ai.seesTarget || across > AI.approachRange)
             moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace, true);
           break;
@@ -2749,7 +3968,14 @@ function behave(
           wishZ = wz;
         } else {
           if (climbing) ai.push = true;
-          fight(state, c, ai, world, items, nav, target);
+          // A target that isn't a threat to it (AI-26) is shot from where it stands.
+          // Out on a leaning peek (AI-31): staying leaned and still while it sees its target.
+          const leaning = !!ai.leanTo && !!ai.peeked && ai.seesTarget;
+          if (leaning) ai.input.lean = ai.leanTo!;
+          else if (ai.unseen >= AI.intuition) ai.leanTo = undefined;
+          const stand =
+            leaning || (judges(ai) && ai.seesTarget && !ai.hurt && !threatens(target, c));
+          fight(state, c, ai, world, items, nav, target, false, stand);
         }
         faceYaw = aimYaw;
         facePitch = aimPitch;
@@ -2781,7 +4007,7 @@ function behave(
         if (ai.skill.slide && !pinning) {
           const s = slideIn(state, c, ai, world, nav);
           if (s === 'sprint') {
-            faceYaw = Math.atan2(-wishX, -wishZ);
+            faceYaw = datan2(-wishX, -wishZ);
             facePitch = 0;
           } else if (c.slide && !ai.seesTarget) {
             // Coming round the corner low, facing where it's after.
@@ -2790,18 +4016,78 @@ function behave(
         }
         if (!ai.seesTarget) break;
         ai.exposed += DT;
+        // Who saw whom first (AI-27): set the first tick it has its target in sight.
+        ai.first ??= !threatens(target, c);
         // Not hiding while you reload: that's the moment to push. Jug never hides (AI-7).
+        // How long in the open: its own time, or judging the threat (AI-26), none from one
+        // with a gun on it (a peek's worth, out on a peek) and any amount from one without.
+        const judged = judges(ai);
+        const threat = judged && threatens(target, c);
+        const limit = !judged
+          ? nervy(ai) && threatens(target, c) && !stubborn(ai)
+            ? ai.exposeLimit * NERVE.threat
+            : ai.exposeLimit
+          : !threat
+            ? Infinity
+            : ai.peeked
+              ? ai.exposeLimit
+              : 0;
         const wantCover =
           !rushing &&
           !ai.skill.charge &&
           !(ai.skill.sprintToCover && hypot(target.x - c.x, target.z - c.z) < TACTICS.closeFight) &&
-          (ai.hurt || ai.exposed >= ai.exposeLimit || (w.mag === 0 && ai.exposed > 0.5));
+          (ai.hurt || ai.exposed >= limit || (w.mag === 0 && ai.exposed > 0.5)) &&
+          (!judged || (ai.coverAgain ?? 0) <= state.tick);
         if (!wantCover || coversLeft <= 0) break;
         coversLeft--;
+        // Hit on a peek: not from that cover again for a while.
+        if (judged && ai.peeked && ai.hurt) {
+          ai.burnX = ai.coverX;
+          ai.burnZ = ai.coverZ;
+          ai.burnTill = state.tick + Math.round(CONTACT.burnFor / DT);
+        }
         ai.hurt = false;
-        if (
-          findCover(state, c, ai, world, nav, c.x, c.y, c.z, target.x, eyeHeight(target), target.z)
+        // Out of its gun's range of a threat, the cover is looked for nearer to it: closing
+        // from cover to cover, not across the open.
+        let fromX = c.x;
+        let fromZ = c.z;
+        const gap = hypot(target.x - c.x, target.z - c.z);
+        const off = reads(ai) && worn(state, c, items);
+        if (off && gap > 0) {
+          // Worn (AI-27): back from it, to stay until it has seen to itself.
+          if (!ai.breaking) say(state, c, ai, 'fallingBack');
+          ai.breaking = true;
+          ai.stance = 'hold';
+          ai.stanceTick = state.tick;
+          fromX -= ((target.x - c.x) / gap) * READ.backStep;
+          fromZ -= ((target.z - c.z) / gap) * READ.backStep;
+          coverFrom = gap + READ.backMin;
+        } else if (
+          threat &&
+          gap >
+            Math.min(
+              statAt('range', weaponDef(items, w.item).stats.range) * AI.engageRange,
+              AI.maxEngage,
+            )
         ) {
+          fromX += ((target.x - c.x) / gap) * CONTACT.boundStep;
+          fromZ += ((target.z - c.z) / gap) * CONTACT.boundStep;
+        }
+        const found = findCover(
+          state,
+          c,
+          ai,
+          world,
+          nav,
+          fromX,
+          c.y,
+          fromZ,
+          target.x,
+          eyeHeight(target),
+          target.z,
+        );
+        coverFrom = 0;
+        if (found) {
           ai.activity = 'takeCover';
           ai.hasGoal = false;
           ai.peekX = c.x;
@@ -2809,6 +4095,12 @@ function behave(
           ai.peekZ = c.z;
         } else {
           ai.exposed = 0;
+          // None about: fighting where it is for a moment, then another look, the cover it
+          // was hit at counting again.
+          if (judged) {
+            ai.coverAgain = state.tick + Math.round(CONTACT.again / DT);
+            ai.burnTill = undefined;
+          }
         }
         break;
       }
@@ -2843,7 +4135,8 @@ function behave(
           ai.coverZ,
           AI.walkPace,
           !sprint,
-          0.3,
+          // A corner to lean at is a spot a step wide: off it, it stands in view (AI-31).
+          ai.leanTo ? 0.12 : 0.3,
         );
         if (sprint && r === 'moving') {
           faceYaw = moveYaw;
@@ -2871,15 +4164,61 @@ function behave(
       }
       case 'cover':
         faceYaw = yawTo(c, ai.focusX, ai.focusZ);
+        // Shot at from nowhere (AI-38): down behind it until it looks out.
+        if (pinned(state, ai)) {
+          ai.input.crouch = true;
+          reloadIfLow(state, c, items, 1);
+          break;
+        }
+        if (ai.angle && !ai.hurt) {
+          // Holding the angle (AI-26): up over its cover, aimed at where it last saw its
+          // target, until that shows or has plainly gone.
+          const sx = ai.seenX ?? ai.focusX;
+          const sz = ai.seenZ ?? ai.focusZ;
+          faceYaw = yawTo(c, sx, sz);
+          facePitch = datan2(
+            (ai.seenY ?? ai.focusY) + AI.watchHeight - eyeHeight(c),
+            hypot(sx - c.x, sz - c.z),
+          );
+          ai.input.aim = true;
+          // At a wall's corner the angle is held leaning out (AI-31); what shows gets a
+          // peek's worth of fire from there.
+          if (ai.leanTo) {
+            ai.input.lean = ai.leanTo;
+            settle(c, ai);
+          }
+          reloadIfLow(state, c, items, 1);
+          if (ai.seesTarget) backToFight(state, ai, !!ai.leanTo);
+          else if (!ai.fixed && ai.unseen >= AI.holdAngle) searchOrReturn(state, c, ai);
+          break;
+        }
+        // Hit holding it: down behind it, as any cover.
+        ai.angle = undefined;
         ai.input.crouch = ai.coverLow;
         reloadIfLow(state, c, items, 1);
         // Time in cover. Once it has crouched and looked again, still seeing its target
         // means it's seen from somewhere else: this cover is no good.
         ai.exposed += DT;
-        if (ai.seesTarget && ai.exposed > AI.settleInCover) backToFight(state, ai);
-        else if (ai.timer <= 0 && !heldWeapon(c)?.reloading) {
+        if (ai.seesTarget && ai.exposed > AI.settleInCover) {
+          ai.breaking = undefined;
+          backToFight(state, ai);
+        } else if (
+          ai.breaking &&
+          (pickMed(c, items, bandageOnly(ai)) || (ai.hideTill ?? 0) > state.tick)
+        ) {
+          // Broken off (AI-27, AI-30): staying behind it until it has seen to itself
+          // (treating), a scav for its while in hiding too.
+        } else if (ai.breaking && ai.skill.nerve && !ai.skill.contact) {
+          // A scav that hid (AI-30) doesn't go back in after it: back to its ground, wary.
+          markWary(state, ai, ai.focusX, ai.focusZ);
+          calmDown(c, ai);
+        } else if (ai.timer <= 0 && !heldWeapon(c)?.reloading) {
+          ai.breaking = undefined;
           ai.activity = 'peek';
           ai.hasGoal = false;
+          // Out the nearest side that sees (AI-26), not back to where it left.
+          ai.leanTo = undefined;
+          if (judges(ai) && !ai.coverLow) peekSpot(state, c, ai, world, nav);
           ai.timer =
             AI.peekTime + hypot(ai.peekX - c.x, ai.peekZ - c.z) / (MOVEMENT.walkSpeed * 0.8);
         }
@@ -2887,11 +4226,27 @@ function behave(
       case 'peek': {
         faceYaw = yawTo(c, ai.focusX, ai.focusZ);
         // Stands up over low cover, or steps back out to where it was fighting from.
+        // Judging the threat (AI-26), right onto the spot it picked: short of it sees nothing.
         const out =
           ai.coverLow ||
-          near(c, ai.peekX, ai.peekY, ai.peekZ) ||
-          moveTo(state, c, ai, nav, ai.peekX, ai.peekY, ai.peekZ, AI.walkPace, true) !== 'moving';
-        if (ai.seesTarget || (out && ai.timer <= 0)) backToFight(state, ai);
+          (judges(ai)
+            ? hypot(ai.peekX - c.x, ai.peekZ - c.z) < 0.35
+            : near(c, ai.peekX, ai.peekY, ai.peekZ)) ||
+          moveTo(
+            state,
+            c,
+            ai,
+            nav,
+            ai.peekX,
+            ai.peekY,
+            ai.peekZ,
+            AI.walkPace,
+            true,
+            judges(ai) ? 0.3 : AI.arrive,
+          ) !== 'moving';
+        // There: leaning out, where that's what sees (AI-31).
+        if (out && ai.leanTo) ai.input.lean = ai.leanTo;
+        if (ai.seesTarget || (out && ai.timer <= 0)) backToFight(state, ai, judges(ai));
         break;
       }
       case 'suppress':
@@ -2905,7 +4260,7 @@ function behave(
           const v = ai.vantage;
           const r = moveTo(state, c, ai, nav, v.x, v.y, v.z, AI.walkPace, true, 0.4);
           faceYaw = yawTo(c, ai.focusX, ai.focusZ);
-          facePitch = Math.atan2(
+          facePitch = datan2(
             ai.focusY + MOVEMENT.standHeight * 0.6 - eyeHeight(c),
             hypot(ai.focusX - c.x, ai.focusZ - c.z),
           );
@@ -2973,7 +4328,7 @@ function behave(
         }
         faceYaw = yawTo(c, ai.focusX, ai.focusZ);
         const across = hypot(ai.focusX - c.x, ai.focusZ - c.z);
-        facePitch = Math.atan2(ai.focusY + 1.2 - eyeHeight(c), across);
+        facePitch = datan2(ai.focusY + 1.2 - eyeHeight(c), across);
         ai.input.aim = true;
         reloadIfLow(state, c, items, 1);
         if (ai.timer <= 0) searchOrReturn(state, c, ai);
@@ -3024,7 +4379,7 @@ function behave(
         const now = ai.ambush!;
         const across = hypot(now.px - c.x, now.pz - c.z);
         faceYaw = yawTo(c, now.px, now.pz);
-        facePitch = Math.atan2(now.py + AI.watchHeight - eyeHeight(c), across);
+        facePitch = datan2(now.py + AI.watchHeight - eyeHeight(c), across);
         if (!now.set) {
           // Out of its target's sight: sprints there, then comes up on it aimed.
           // Sprinting only to a spot no nearer its target than it is: never a run at you.
@@ -3069,7 +4424,7 @@ function behave(
         }
         // Aimed down the stretch it's working toward, walking: never a run at you.
         faceYaw = yawTo(c, b.lx, b.lz);
-        facePitch = Math.atan2(b.ly + AI.watchHeight - eyeHeight(c), hypot(b.lx - c.x, b.lz - c.z));
+        facePitch = datan2(b.ly + AI.watchHeight - eyeHeight(c), hypot(b.lx - c.x, b.lz - c.z));
         ai.input.aim = true;
         if (!b.set) {
           const r = moveTo(state, c, ai, nav, b.x, b.y, b.z, AI.walkPace, true, 0.5);
@@ -3087,7 +4442,7 @@ function behave(
         reloadIfLow(state, c, items, 1);
         if (ai.timer > 0) break;
         // Lost a man or badly hurt on the way: back to an ambush, further back.
-        if (fallingBack(state, c, ai, b.crew)) {
+        if (ai.skill.ambush && fallingBack(state, c, ai, b.crew)) {
           ai.bound = null;
           ai.ambushAgain = 0;
           if (!setAmbush(state, c, ai, world, nav)) backToFight(state, ai);
@@ -3122,7 +4477,7 @@ function behave(
         // Watching the way up, ready.
         faceYaw = yawTo(c, ai.wayX, ai.wayZ);
         const across = hypot(ai.wayX - c.x, ai.wayZ - c.z);
-        facePitch = Math.atan2(ai.wayY + 1 - eyeHeight(c), across);
+        facePitch = datan2(ai.wayY + 1 - eyeHeight(c), across);
         ai.input.aim = true;
         reloadIfLow(state, c, items, 1);
         if (
@@ -3192,11 +4547,56 @@ function behave(
         }
         // The leader searching a loot spot, or leaving: it helps, or goes too (AI-4).
         if (joinLeader(state, c, ai, leader, nav)) break;
+        // A squad on a route keeps loose (AI-24).
+        const loose = squadState(state, ai.squad) !== undefined;
+        const perceives = (state.tick + c.id) % AI.perceiveEvery === 0;
+        if (loose && (perceives || ai.ahead === undefined)) {
+          const node = nav.nearest(c.x, c.y, c.z);
+          ai.ahead =
+            node >= 0 && nav.clearance[node]! >= TRAVEL.open / nav.cellSize ? AHEAD_OPEN : 0;
+        }
+        const onOpen = loose && (ai.ahead! & AHEAD_OPEN) !== 0;
+        const l = leader.ai!;
+        // Its leader searching: the last of the squad keeps watch on the way in (AI-25).
+        if (
+          loose &&
+          l.activity === 'loot' &&
+          hypot(leader.x - c.x, leader.z - c.z) < SQUAD.regroup + 3 &&
+          followRank(state, c, ai) === followers(state, ai)
+        ) {
+          // First it shuts the door they came in by (AI-39).
+          const sq = squadState(state, ai.squad)!;
+          if (shutBehind(state, c, ai, world, nav, l, sq)) {
+            faceYaw = moveYaw;
+            ai.legSet = false;
+            break;
+          }
+          ai.hasGoal = false;
+          ai.legSet = false;
+          const out =
+            l.inStop !== undefined && l.inX !== undefined
+              ? yawTo(c, l.inX, l.inZ!)
+              : yawTo(c, leader.x, leader.z) + Math.PI;
+          faceYaw = out + dsin(state.tick * DT * 0.8) * 0.9;
+          break;
+        }
+        // Its leader running a crossing: it stays back and watches it over, then goes.
+        if (
+          loose &&
+          !onOpen &&
+          (l.dash ?? 0) > 0 &&
+          state.tick >= (l.haltTill ?? 0) &&
+          hypot(leader.x - c.x, leader.z - c.z) < SQUAD.boundMax
+        ) {
+          ai.hasGoal = false;
+          ai.legSet = false;
+          faceYaw = yawTo(c, leader.x, leader.z);
+          break;
+        }
         // Where to stand, checked on its perception ticks (a few rays).
-        if (!ai.legSet || (state.tick + c.id) % AI.perceiveEvery === 0)
-          followSpot(state, c, ai, world, leader);
+        if (!ai.legSet || perceives) followSpot(state, c, ai, world, leader);
         const d = hypot(ai.legX - c.x, ai.legZ - c.z);
-        if (ai.hasGoal || d > SQUAD.slack) {
+        if (ai.hasGoal || d > (loose ? SQUAD.looseSlack : SQUAD.slack)) {
           // Walking back to its place, sprinting to catch up when well behind.
           const r = moveTo(
             state,
@@ -3208,12 +4608,21 @@ function behave(
             ai.legZ,
             AI.walkPace,
             false,
-            SQUAD.arrive,
+            loose ? SQUAD.looseArrive : SQUAD.arrive,
             ROUTES.greed,
           );
           if (r === 'moving') {
             faceYaw = moveYaw;
-            sprintFar(ai, d, SQUAD.catchUp);
+            if (!loose) {
+              sprintFar(ai, d, SQUAD.catchUp);
+              break;
+            }
+            // Open ground is run; the rest walked, watching its side, unless well behind.
+            sprintFar(ai, d, onOpen ? SQUAD.runFrom : SQUAD.looseCatchUp);
+            if (!ai.input.sprint) {
+              const sector = angleDiff(ai.followYaw ?? moveYaw, ai.lookYaw);
+              faceYaw += glanceOff(state, c, ai, world, sector);
+            }
             break;
           }
           // As close as it gets (or no way there): here will do until the leader moves on,
@@ -3238,7 +4647,10 @@ function behave(
         break;
       }
       case 'loot':
-        faceYaw = lootStep(state, c, ai, items, nav);
+        faceYaw = lootStep(state, c, ai, world, items, nav);
+        break;
+      case 'scavenge':
+        faceYaw = scavengeStep(state, c, ai, items, nav);
         break;
       case 'extract': {
         const sq = squadState(state, ai.squad);
@@ -3309,8 +4721,8 @@ function behave(
   input.yaw = turnToward(c.yaw, faceYaw, turn * DT);
   input.pitch = c.pitch + Math.max(-turn * DT, Math.min(turn * DT, facePitch - c.pitch));
   // The stick is relative to where it faces; moveTo left a world direction in wishX, Z.
-  const sy = Math.sin(input.yaw);
-  const cy = Math.cos(input.yaw);
+  const sy = dsin(input.yaw);
+  const cy = dcos(input.yaw);
   input.moveX = cy * wishX - sy * wishZ;
   input.moveY = -(sy * wishX + cy * wishZ);
   wishX = wishZ = 0;
@@ -3390,7 +4802,7 @@ function treating(
   if (c.draw > 0 || c.mode !== 'ground' || ai.flee) return false;
   if ((heldWeapon(c)?.reloading ?? 0) > 0) return false;
   if (alert && ai.unseen < HEAL.unseen) return false;
-  const med = pickMed(c, items);
+  const med = pickMed(c, items, bandageOnly(ai));
   if (!med) {
     ai.healCover = false;
     return false;
@@ -3439,9 +4851,10 @@ function treating(
 
 /**
  * The med to use now, if it carries one in reach (pockets, then rig): a bandage while
- * bleeding, a medkit when below HEAL's shares. Never a surgery kit. Null when nothing it carries is called for.
+ * bleeding, a medkit when below HEAL's shares (never with `bandage`: a scav only bandages,
+ * AI-30). Never a surgery kit. Null when nothing it carries is called for.
  */
-function pickMed(c: Character, items: ItemDb): MedRef | null {
+function pickMed(c: Character, items: ItemDb, bandage = false): MedRef | null {
   const h = c.health;
   let bleeding = false;
   let low = totalHp(h) < TOTAL_HP * HEAL.hpShare;
@@ -3453,7 +4866,7 @@ function pickMed(c: Character, items: ItemDb): MedRef | null {
   if (low && zoneToTreat(h, 'heal') < 0) low = false;
   if (!bleeding && !low) return null;
   for (const effect of MED_ORDER) {
-    if (effect === 'bandage' ? !bleeding : !low) continue;
+    if (effect === 'bandage' ? !bleeding : !low || bandage) continue;
     for (let g = 0; g < QUICK_GRIDS; g++) {
       const list = carriedGrid(c.gear, g)?.items;
       if (!list) continue;
@@ -3847,6 +5260,34 @@ export const SQUAD = {
   close: 2.5,
   /** A place is no good more than this above or below the leader's feet. */
   rise: 0.6,
+  /**
+   * A squad on a route keeps loose instead (AI-24): each follower rolls its own place, this
+   * far back a rank and this far to its side (sides by turns), again after every stop and
+   * fight, and drifts looseSlack off it before closing up to looseArrive...
+   */
+  looseBack: [4, 7] as const,
+  looseSide: [1, 3.5] as const,
+  looseSlack: 3.5,
+  looseArrive: 1.5,
+  /** ...sprints to it from this far, or from runFrom across open ground... */
+  looseCatchUp: 12,
+  runFrom: 4,
+  /** ...never takes a place this close to a doorway (it stands off this much further back)... */
+  doorClear: 1.5,
+  doorBack: 2.5,
+  /** ...and watches its side as it walks: this far off the heading, the last of three or more behind. */
+  sector: 65,
+  /** A follower looks behind this often among its looks off the path; the rear one, rearChance. */
+  behindChance: 0.25,
+  rearChance: 0.5,
+  /**
+   * Crossing by turns: while the leader runs a crossing within boundMax of a follower not
+   * yet out on it, the follower stands and watches it over; across, the leader waits up to
+   * coverWait for the rest to come within regroup of it.
+   */
+  boundMax: 25,
+  coverWait: 8,
+  regroup: 9,
 };
 
 /** Puts an enemy in a squad at a place (0 leads); followers start following. */
@@ -3877,6 +5318,14 @@ function leadSquad(c: Character, ai: AiState): void {
   ai.homeZ = c.z;
   ai.homeYaw = c.yaw;
   calmDown(c, ai, false);
+}
+
+/** How many living followers its squad has. */
+function followers(state: SimState, ai: AiState): number {
+  let n = 0;
+  for (const e of state.entities)
+    if (e.ai && e.ai.squad === ai.squad && !e.health.dead && (e.ai.squadSlot ?? 0) > 0) n++;
+  return n;
 }
 
 /** Its rank among the living followers, from 1. */
@@ -3911,12 +5360,12 @@ function followSpot(
   const moving = hypot(leader.vx, leader.vz) > 0.5;
   if (ai.legSet && !moving) return;
   const heading = moving
-    ? Math.atan2(-leader.vx, -leader.vz)
+    ? datan2(-leader.vx, -leader.vz)
     : leader.ai?.activity === 'guard'
       ? leader.ai.homeYaw
       : leader.yaw;
-  const fx = -Math.sin(heading);
-  const fz = -Math.cos(heading);
+  const fx = -dsin(heading);
+  const fz = -dcos(heading);
   // The leader turning back on itself: the squad keeps to its sides of the way rather
   // than crossing over (each follower's sides swap, so it stays where it is).
   if (
@@ -3928,11 +5377,28 @@ function followSpot(
   const flip = ai.followSide ?? 1;
   const rank = followRank(state, c, ai);
   const n = SQUAD.formation.length;
-  const [back0, side0, watch] = SQUAD.formation[Math.min(rank, n) - 1] ?? SQUAD.formation[0];
-  const back = back0 + 3 * Math.max(0, rank - n);
-  const side = side0 * flip;
+  // A squad on a route keeps loose (AI-24); a scav group or a boss's guards, the formation.
+  const loose = squadState(state, ai.squad) !== undefined;
+  let back: number;
+  let side: number;
+  let watch: number;
+  if (loose) {
+    if (ai.looseBack === undefined) {
+      ai.looseBack = nextRange(state.rng, SQUAD.looseBack[0], SQUAD.looseBack[1]);
+      ai.looseSide = nextRange(state.rng, SQUAD.looseSide[0], SQUAD.looseSide[1]);
+    }
+    const hand = rank % 2 ? 1 : -1;
+    back = ai.looseBack * rank;
+    side = ai.looseSide! * hand * flip;
+    watch = rank >= 2 && rank === followers(state, ai) ? 180 : SQUAD.sector * hand * flip;
+  } else {
+    const [back0, side0, watch0] = SQUAD.formation[Math.min(rank, n) - 1] ?? SQUAD.formation[0];
+    back = back0 + 3 * Math.max(0, rank - n);
+    side = side0 * flip;
+    watch = watch0 * flip;
+  }
   ai.legSet = true;
-  ai.lookYaw = heading + watch * flip * DEG;
+  ai.lookYaw = heading + watch * DEG;
   // Where the leader is about to be, so it keeps up rather than trailing.
   const lx = leader.x + leader.vx * SQUAD.lead;
   const lz = leader.z + leader.vz * SQUAD.lead;
@@ -3941,6 +5407,18 @@ function followSpot(
     standable(world, leader, lx - fx * back + fz * side, lz - fz * back - fx * side) ||
     standable(world, leader, lx - fx * back, lz - fz * back)
   ) {
+    // Not in a doorway: further back, where there's room.
+    if (loose && world.doorsNear(standX, standZ, SQUAD.doorClear) > 0) {
+      const b = back + SQUAD.doorBack;
+      const x = standX;
+      const y = standY;
+      const z = standZ;
+      if (!standable(world, leader, lx - fx * b + fz * side, lz - fz * b - fx * side)) {
+        standX = x;
+        standY = y;
+        standZ = z;
+      }
+    }
     ai.legX = standX;
     ai.legY = standY;
     ai.legZ = standZ;
@@ -4152,17 +5630,54 @@ function findFlank(
   const fx = ai.focusX;
   const fz = ai.focusZ;
   const fy = ai.focusY + 1.2;
-  const from =
-    hypot(hx - fx, hz - fz) > 1 ? Math.atan2(hz - fz, hx - fx) : Math.atan2(c.z - fz, c.x - fx);
-  const minCos = Math.cos(TACTICS.flankAngle * DEG);
+  const from = hypot(hx - fx, hz - fz) > 1 ? datan2(hz - fz, hx - fx) : datan2(c.z - fz, c.x - fx);
+  const minCos = dcos(TACTICS.flankAngle * DEG);
   const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
+  // By something solid first (AI-32): the grid's cover round where it was that still sees
+  // it, the nearest; spots at random only where there's none.
+  const marked = coverNodes(
+    nav,
+    c,
+    here,
+    fx,
+    ai.focusY,
+    fz,
+    TACTICS.flankRange[1],
+    fx,
+    fz,
+    TACTICS.flankRange[0],
+    from,
+    minCos,
+  );
+  for (let i = 0; i < marked; i++) {
+    const n = coverList[i]!;
+    const x = nav.nodeX(n);
+    const y = nav.nodeY(n);
+    const z = nav.nodeZ(n);
+    if (coverDist[i]! < 2 || taken(state, c, x, z)) continue;
+    const sx = x - fx;
+    const sz = z - fz;
+    const sd = hypot(sx, sz);
+    const mx = (-sz / sd) * TACTICS.flankMargin;
+    const mz = (sx / sd) * TACTICS.flankMargin;
+    if (
+      !clearLine(world, x, y + eye, z, fx, fy, fz) ||
+      !clearLine(world, x + mx, y + eye, z + mz, fx, fy, fz) ||
+      !clearLine(world, x - mx, y + eye, z - mz, fx, fy, fz)
+    )
+      continue;
+    ai.coverX = x;
+    ai.coverY = y;
+    ai.coverZ = z;
+    return true;
+  }
   let best = Infinity;
   for (let i = 0; i < TACTICS.flankSamples; i++) {
     // 45°–135° to one side or the other of the holders' line.
     const off = nextRange(state.rng, TACTICS.flankAngle, 180 - TACTICS.flankAngle) * DEG;
     const a = from + (chance(state.rng, 0.5) ? off : -off);
     const r = nextRange(state.rng, TACTICS.flankRange[0], TACTICS.flankRange[1]);
-    const n = nav.nearest(fx + Math.cos(a) * r, ai.focusY, fz + Math.sin(a) * r);
+    const n = nav.nearest(fx + dcos(a) * r, ai.focusY, fz + dsin(a) * r);
     if (n < 0 || nav.component[n] !== nav.component[here]) continue;
     const x = nav.nodeX(n);
     const y = nav.nodeY(n);
@@ -4174,7 +5689,7 @@ function findFlank(
     const sz = z - fz;
     const sd = hypot(sx, sz);
     if (sd < TACTICS.flankRange[0] * 0.8) continue;
-    if ((sx * Math.cos(from) + sz * Math.sin(from)) / sd > minCos) continue;
+    if ((sx * dcos(from) + sz * dsin(from)) / sd > minCos) continue;
     // Seeing it from a little either side too, not just past a corner's edge.
     const mx = (-sz / sd) * TACTICS.flankMargin;
     const mz = (sx / sd) * TACTICS.flankMargin;
@@ -4244,8 +5759,8 @@ function senseAboard(state: SimState, c: Character, ai: AiState, nav: NavGrid): 
   for (let t = 0; t < 4; t++) {
     const r = sense.fuzz * Math.sqrt(nextFloat(state.rng)) * (1 - t / 4);
     const turn = nextFloat(state.rng) * Math.PI * 2;
-    const tx = best.x + Math.cos(turn) * r;
-    const tz = best.z + Math.sin(turn) * r;
+    const tx = best.x + dcos(turn) * r;
+    const tz = best.z + dsin(turn) * r;
     const n = nav.nearest(tx, best.y, tz);
     if (at >= 0 && n >= 0 && nav.component[n] !== nav.component[at]) continue;
     x = n >= 0 ? nav.nodeX(n) : tx;
@@ -4325,7 +5840,7 @@ function setAmbush(
   const nx = ambushWay[i + 3]! - px;
   const nz = ambushWay[i + 5]! - pz;
   const nd = hypot(nx, nz) || 1;
-  const sideCos = Math.cos(AMBUSH.side * DEG);
+  const sideCos = dcos(AMBUSH.side * DEG);
   const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
   const chest = 1.2;
   const fromTarget = hypot(c.x - ai.focusX, c.z - ai.focusZ);
@@ -4341,7 +5856,7 @@ function setAmbush(
     const r =
       AMBUSH.range[0] +
       ((AMBUSH.range[1] - AMBUSH.range[0]) * ((t % 3) + nextFloat(state.rng))) / 3;
-    const s = nav.nearest(px + Math.cos(turn) * r, py, pz + Math.sin(turn) * r);
+    const s = nav.nearest(px + dcos(turn) * r, py, pz + dsin(turn) * r);
     if (s < 0 || nav.component[s] !== nav.component[here]) continue;
     const x = nav.nodeX(s);
     const y = nav.nodeY(s);
@@ -4540,7 +6055,7 @@ function suppress(
   const tz = ai.focusZ;
   const across = hypot(tx - c.x, tz - c.z);
   const settled = ai.skill.aimSettled * DEG;
-  ai.aimError = settled + (ai.aimError - settled) * Math.exp(-DT / ai.skill.aimSettle);
+  ai.aimError = settled + (ai.aimError - settled) * dexp(-DT / ai.skill.aimSettle);
   aimAt(state, c, ai, tx, ty, tz);
   ai.input.aim = across > AI.aimDownRange;
   reloadIfLow(state, c, items, 0.3);
@@ -4585,11 +6100,38 @@ function findVantage(
   if (here < 0) return false;
   const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
   const ty = ai.focusY + MOVEMENT.standHeight * 0.6;
+  // By something solid first (AI-32), the nearest it can fire from; else spots at random.
+  const marked = coverNodes(
+    nav,
+    c,
+    here,
+    c.x,
+    c.y,
+    c.z,
+    TACTICS.vantageRadius,
+    ai.focusX,
+    ai.focusZ,
+  );
+  for (let i = 0; i < marked; i++) {
+    const n = coverList[i]!;
+    const x = nav.nodeX(n);
+    const y = nav.nodeY(n);
+    const z = nav.nodeZ(n);
+    if (coverDist[i]! < 1.5 || hypot(x - ai.focusX, z - ai.focusZ) < TACTICS.vantageMin) continue;
+    if (taken(state, c, x, z)) continue;
+    if (!landsFrom(world, x, y + eye, z, ai.focusX, ty, ai.focusZ)) continue;
+    if (ai.vantage) {
+      ai.vantage.x = x;
+      ai.vantage.y = y;
+      ai.vantage.z = z;
+    } else ai.vantage = { x, y, z };
+    return true;
+  }
   let best = Infinity;
   for (let i = 0; i < TACTICS.vantageSamples; i++) {
     const r = nextRange(state.rng, 1.5, TACTICS.vantageRadius);
     const a = nextFloat(state.rng) * Math.PI * 2;
-    const n = nav.nearest(c.x + Math.cos(a) * r, c.y, c.z + Math.sin(a) * r);
+    const n = nav.nearest(c.x + dcos(a) * r, c.y, c.z + dsin(a) * r);
     if (n < 0 || nav.component[n] !== nav.component[here]) continue;
     const x = nav.nodeX(n);
     const y = nav.nodeY(n);
@@ -4741,15 +6283,15 @@ function throwArc(
   const h = y + 0.1 - eyeHeight(c);
   const v = def.throwSpeed;
   const g = GRENADE.gravity;
-  const yaw = Math.atan2(-dx, -dz);
+  const yaw = datan2(-dx, -dz);
   const ty = y + MOVEMENT.standHeight * 0.5;
   for (let sign = -1; sign <= 1; sign += 2) {
     for (const k of ARC_SHORT) {
       // Launch angles reaching (kd, h) at speed v: tan θ = (v² ∓ √(v⁴ − g(g(kd)² + 2hv²))) / (g kd).
       const r = d * k;
-      const disc = v ** 4 - g * (g * r * r + 2 * h * v * v);
+      const disc = v * v * v * v - g * (g * r * r + 2 * h * v * v);
       if (disc < 0) continue;
-      const pitch = Math.atan((v * v + sign * Math.sqrt(disc)) / (g * r)) - GRENADE.loft;
+      const pitch = datan((v * v + sign * Math.sqrt(disc)) / (g * r)) - GRENADE.loft;
       if (pitch > MOVEMENT.pitchLimit || pitch < -MOVEMENT.pitchLimit) continue;
       if (arcLands(state, world, c, def, yaw, pitch, x, y, z, ty)) return true;
     }
@@ -4838,7 +6380,13 @@ function atStop(sq: SquadState): boolean {
 /** The leader is done with its stop (or gives it up): on to the next. */
 function endStop(state: SimState, ai: AiState): void {
   const sq = squadState(state, ai.squad);
+  // Out another way than it came in by (AI-25), where it came in by a door.
+  if (sq && atStop(sq) && ai.inStop === sq.stop && ai.inDoor)
+    ai.leaveTill = state.tick + Math.round(PLACE.leaveFor / DT);
   if (sq && atStop(sq)) sq.stop = -1;
+  ai.viewed = ai.held = ai.signs = ai.inStop = undefined;
+  ai.overlook = false;
+  ai.leanTo = undefined;
   ai.activity = 'route';
   ai.loot = null;
   ai.legSet = false;
@@ -4921,6 +6469,11 @@ function walkRoute(
       }
     }
   }
+  // Out of time: straight out at a run, as ever. Otherwise its pace is the ground's (AI-23),
+  // leaving or not.
+  const late = sq.leaving && timeLeft(state) < ROUTES.leaveBy;
+  // Stopped to look or listen, or for its squad to cross: standing, its path kept.
+  if (!late && (halted(state, ai) || regrouping(state, c, ai))) return haltLook;
   const r = moveTo(
     state,
     c,
@@ -4933,13 +6486,16 @@ function walkRoute(
     false,
     AI.arrive,
     ROUTES.greed,
-    bossAvoid(state),
+    bossAvoid(state) ?? leaveAvoid(state, ai),
   );
   if (r === 'moving') {
-    if (sq.leaving) sprintOpen(ai);
+    if (!late) return travel(state, c, ai, world, nav, sq);
+    ai.dash = 0;
+    sprintOpen(ai);
     sprintRoute(state, ai, sq, hypot(ai.legX - c.x, ai.legZ - c.z));
     return moveYaw;
   }
+  ai.dash = 0;
   // The end of a path that got only part way (a long way round): on from here.
   const short = r === 'failed' || hypot(ai.legX - c.x, ai.legZ - c.z) > ROUTES.partial;
   if (r === 'arrived' && short) {
@@ -4982,12 +6538,621 @@ function walkRoute(
     ai.activity = 'loot';
     ai.loot = null;
     ai.timer = ROUTES.lootMax;
+    // The way it came in (AI-25): the doorway it has just come through, else where it
+    // stopped to watch the place from.
+    if (ai.doorTick !== undefined && state.tick - ai.doorTick <= PLACE.doorFresh / DT) {
+      ai.inStop = sq.stop;
+      ai.inX = ai.doorX!;
+      ai.inY = ai.doorY!;
+      ai.inZ = ai.doorZ!;
+      ai.inDoor = true;
+    }
+    // Signs of someone, or wary still of a threat that was near here (AI-27).
+    const uneasy =
+      wary(ai, state.tick) && hypot(ai.heardX! - p.x, ai.heardZ! - p.z) < READ.waryNear;
+    if (ai.signs !== sq.stop && (uneasy || signsAt(state, c, world, sq, p)))
+      readSigns(state, ai, sq, p, uneasy);
   } else {
     ai.activity = 'wait';
     ai.timer = nextRange(state.rng, ROUTES.chokeWait[0], ROUTES.chokeWait[1]);
     ai.lookYaw = c.yaw;
   }
   return c.yaw;
+}
+
+const AHEAD_OPEN = 1;
+const AHEAD_TUCKED = 2;
+const AHEAD_CROSSING = 4;
+const AHEAD_DOOR = 8;
+
+/**
+ * The ground under a traveller and ahead on its path (TRAVEL), as AHEAD_* bits: whether
+ * it's on open ground or tucked in by something, whether a crossing worth running starts
+ * here or just ahead, and whether a doorway is right ahead.
+ */
+function groundAhead(c: Character, ai: AiState, world: CollisionWorld, nav: NavGrid): number {
+  const open = TRAVEL.open / nav.cellSize;
+  const here = nav.nearest(c.x, c.y, c.z);
+  const clear = here < 0 ? 0 : nav.clearance[here]!;
+  let flags = clear >= open ? AHEAD_OPEN : 0;
+  if (clear <= TRAVEL.tucked / nav.cellSize) flags |= AHEAD_TUCKED;
+  if (!ai.hasGoal) return flags;
+  if (blindAhead(c, ai, world, false, TRAVEL.doorAhead)) flags |= AHEAD_DOOR;
+  // Along the path: where open ground starts (here, if it's on it) and how far it goes on.
+  let start = flags & AHEAD_OPEN ? 0 : -1;
+  let end = 0;
+  let x = c.x;
+  let y = c.y;
+  let z = c.z;
+  let gone = 0;
+  walk: for (let i = ai.pathIndex * 3; i + 2 < ai.path.length; i += 3) {
+    const dx = ai.path[i]! - x;
+    const dy = ai.path[i + 1]! - y;
+    const dz = ai.path[i + 2]! - z;
+    const leg = hypot(dx, dz);
+    const n = Math.max(1, Math.ceil(leg / TRAVEL.step));
+    for (let k = 1; k <= n; k++) {
+      gone += leg / n;
+      const node = nav.nearest(x + (dx * k) / n, y + (dy * k) / n, z + (dz * k) / n);
+      const o = node >= 0 && nav.clearance[node]! >= open;
+      if (o) {
+        if (start < 0) start = gone;
+        end = gone;
+      } else if (start >= 0 || gone > TRAVEL.edgeAhead) break walk;
+      if (gone >= TRAVEL.scan) break walk;
+    }
+    x += dx;
+    y += dy;
+    z += dz;
+  }
+  if (start >= 0 && end - start >= TRAVEL.dashMin) flags |= AHEAD_CROSSING;
+  return flags;
+}
+
+// Where a halted traveller looks (halted).
+let haltLook = 0;
+
+/** Whether it's standing at a halt (TRAVEL): its look left in haltLook, and it isn't stuck. */
+function halted(state: SimState, ai: AiState): boolean {
+  const left = (ai.haltTill ?? 0) - state.tick;
+  if (left <= 0) return false;
+  ai.stuck = 0;
+  haltLook = ai.haltYaw! + dsin(left * DT * TRAVEL.sweepRate) * ai.haltSweep!;
+  return true;
+}
+
+/**
+ * A leader across a crossing, its halt over, waiting on for a follower still further than
+ * SQUAD.regroup (AI-24): looking about as at the halt. Over at waitTill, or once they're up.
+ */
+function regrouping(state: SimState, c: Character, ai: AiState): boolean {
+  if (ai.waitTill === undefined) return false;
+  if (state.tick < ai.waitTill)
+    for (const e of state.entities) {
+      const m = e.ai;
+      if (!m || e === c || m.squad !== ai.squad || e.health.dead || m.activity !== 'follow')
+        continue;
+      if (hypot(e.x - c.x, e.z - c.z) <= SQUAD.regroup) continue;
+      ai.stuck = 0;
+      haltLook =
+        ai.haltYaw! + dsin((ai.waitTill - state.tick) * DT * TRAVEL.sweepRate) * ai.haltSweep!;
+      return true;
+    }
+  ai.waitTill = undefined;
+  return false;
+}
+
+/** Stops it this tick for a time in `range`, looking about `yaw`, `sweep` degrees either way. */
+function halt(
+  state: SimState,
+  ai: AiState,
+  range: readonly [number, number],
+  yaw: number,
+  sweep: number,
+): number {
+  ai.haltTill = state.tick + Math.round(nextRange(state.rng, range[0], range[1]) / DT);
+  ai.haltYaw = yaw;
+  ai.haltSweep = sweep * DEG;
+  wishX = wishZ = 0;
+  return yaw;
+}
+
+/**
+ * A squad's leader on the move along its route (AI-23): moveTo has set its way this tick.
+ * It stops before a doorway, and at the edge of open ground to look over it; runs the
+ * crossing and stops again by the first thing across; stops to listen now and then; and
+ * walks, looking about, the rest. Near its stop or something it heard it only walks.
+ * Returns its heading.
+ */
+function travel(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+  sq: SquadState,
+): number {
+  const tick = state.tick;
+  if (ai.ahead === undefined || (tick + c.id) % AI.perceiveEvery === 0)
+    ai.ahead = groundAhead(c, ai, world, nav);
+  const ahead = ai.ahead;
+  const onOpen = (ahead & AHEAD_OPEN) !== 0;
+  const toStop = hypot(ai.legX - c.x, ai.legZ - c.z);
+  const careful =
+    toStop < TRAVEL.nearStop ||
+    (heardFresh(ai, tick) && hypot(ai.heardX! - c.x, ai.heardZ! - c.z) < TRAVEL.heardNear);
+  const rested = ai.haltTill === undefined || tick >= ai.haltTill + TRAVEL.haltGap / DT;
+
+  if (ahead & AHEAD_DOOR && tick >= (ai.doorTill ?? 0)) {
+    ai.doorTill = tick + Math.round(TRAVEL.doorAgain / DT);
+    ai.dash = 0;
+    ai.ahead = undefined;
+    // About where the doorway is, for the way it came in to a place (AI-25).
+    ai.doorX = c.x - dsin(moveYaw) * TRAVEL.doorAhead;
+    ai.doorY = c.y;
+    ai.doorZ = c.z - dcos(moveYaw) * TRAVEL.doorAhead;
+    ai.doorTick = tick;
+    return halt(state, ai, TRAVEL.doorHalt, moveYaw, TRAVEL.doorSweep);
+  }
+
+  // A loot stop in sight for the first time, from short of it: it stops to watch it (AI-25).
+  const stop = !sq.leaving && sq.stop >= 0 ? state.pois![sq.stop] : undefined;
+  if (
+    stop?.kind === 'loot' &&
+    ai.viewed !== sq.stop &&
+    toStop <= PLACE.viewRange &&
+    toStop >= PLACE.viewMin &&
+    (!onOpen || toStop < PLACE.viewMin + PLACE.viewLate) &&
+    (tick + c.id) % AI.perceiveEvery === 0 &&
+    clearLine(world, c.x, eyeHeight(c), c.z, stop.x, stop.y + 1, stop.z)
+  ) {
+    ai.viewed = sq.stop;
+    ai.dash = 0;
+    ai.inStop = sq.stop;
+    ai.inX = c.x;
+    ai.inY = c.y;
+    ai.inZ = c.z;
+    ai.inDoor = false;
+    const yaw = halt(state, ai, PLACE.viewHalt, yawTo(c, stop.x, stop.z), PLACE.viewSweep);
+    // A careful squad looks longer, an aggressive one barely stops (AI-33).
+    ai.haltTill = tick + Math.round((ai.haltTill! - tick) * temperOf(sq).view);
+    if (signsAt(state, c, world, sq, stop)) {
+      readSigns(state, ai, sq, stop);
+      ai.haltTill = tick + (ai.haltTill! - tick) * PLACE.signsLonger;
+    }
+    return yaw;
+  }
+
+  if (ai.dash) {
+    if (careful) ai.dash = 0;
+    else if (ai.dash === 1) {
+      // Setting off: out on it, or the crossing has gone (a new path).
+      if (onOpen) ai.dash = 2;
+      else if (!(ahead & AHEAD_CROSSING)) ai.dash = 0;
+    } else if (onOpen) ai.dash = 2;
+    else if (ai.dash === 2) {
+      ai.dash = 3;
+      ai.runTill = tick + Math.round(TRAVEL.runIn / DT);
+    }
+    if (ai.dash === 3 && (ahead & AHEAD_TUCKED || tick >= ai.runTill!)) {
+      ai.dash = 0;
+      if (rested) {
+        const yaw = halt(state, ai, TRAVEL.coverHalt, moveYaw, TRAVEL.coverSweep);
+        // And for the rest of its squad to come across (AI-24).
+        ai.waitTill = ai.haltTill! + Math.round(SQUAD.coverWait / DT);
+        return yaw;
+      }
+    }
+    if (ai.dash) {
+      // Not while moveTo has it turning to face its way first.
+      const w = hypot(wishX, wishZ);
+      if (w > 0.5 && ai.skill.sprints) {
+        wishX /= w;
+        wishZ /= w;
+        ai.input.sprint = true;
+      }
+      return moveYaw;
+    }
+  } else if (!careful && ahead & AHEAD_CROSSING) {
+    if (onOpen || !rested) ai.dash = onOpen ? 2 : 1;
+    else {
+      ai.dash = 1;
+      return halt(state, ai, TRAVEL.edgeHalt, moveYaw, TRAVEL.edgeSweep);
+    }
+    return moveYaw;
+  }
+
+  if (ai.listenAt === undefined) ai.listenAt = tick + listenGap(state, ai, sq, toStop);
+  if (tick >= ai.listenAt && !onOpen && rested && !sq.leaving) {
+    ai.listenAt = tick + listenGap(state, ai, sq, toStop);
+    return halt(state, ai, TRAVEL.listenHalt, c.yaw, TRAVEL.listenSweep);
+  }
+  return moveYaw + glanceOff(state, c, ai, world);
+}
+
+/**
+ * Whether c sees signs of someone at a stop (AI-25): a body that isn't its squad's kill, or
+ * a container there searched by someone else, in sight within PLACE.signRange of the stop.
+ */
+function signsAt(
+  state: SimState,
+  c: Character,
+  world: CollisionWorld,
+  sq: SquadState,
+  stop: Poi,
+): boolean {
+  const eye = eyeHeight(c);
+  for (const e of state.entities) {
+    if (!e.health.dead || sq.kills.includes(e.id)) continue;
+    if (hypot(e.x - stop.x, e.z - stop.z) > PLACE.signRange) continue;
+    if (clearLine(world, c.x, eye, c.z, e.x, e.y + 0.4, e.z)) return true;
+  }
+  for (const l of state.loot) {
+    if (!l.searched || sq.looted.includes(l.id)) continue;
+    if (Math.abs(l.y - stop.y) > ROUTES.lootRise) continue;
+    if (hypot(l.x - stop.x, l.z - stop.z) > stop.radius) continue;
+    if (clearLine(world, c.x, eye, c.z, l.x, l.y + 0.6, l.z)) return true;
+  }
+  // A door the squad shut, open again (AI-39): someone has been through.
+  if (DOORS.on && sq.shut)
+    for (let k = 0; k < sq.shut.length; k++) {
+      const j = sq.shut[k]!;
+      const d = world.doors[j];
+      if (!d || !state.doors[j]?.open) continue;
+      if (hypot(d.x - stop.x, d.z - stop.z) > PLACE.signRange) continue;
+      if (!clearLine(world, c.x, eye, c.z, d.x, d.y + 1, d.z)) continue;
+      sq.shut.splice(k, 1);
+      return true;
+    }
+  return false;
+}
+
+/** Its squad opened door i itself: no sign of anyone, then. */
+function unshut(state: SimState, ai: AiState, i: number): void {
+  const shut = squadState(state, ai.squad)?.shut;
+  const k = shut ? shut.indexOf(i) : -1;
+  if (k >= 0) shut!.splice(k, 1);
+}
+
+/**
+ * Shuts the door its leader l came in to their stop by (AI-39), once everyone of the squad
+ * is inside: to the middle of the doorway from inside, and shut. True while it's at it
+ * (moveYaw set); once a stop.
+ */
+function shutBehind(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+  l: AiState,
+  sq: SquadState,
+): boolean {
+  if (!DOORS.on || !ai.skill.contact || sq.stop < 0 || ai.shutFor === sq.stop) return false;
+  if (l.inStop !== sq.stop || !l.inDoor || l.inX === undefined) return false;
+  const stop = state.pois![sq.stop]!;
+  if (ai.shutDoor === undefined) {
+    if ((state.tick + c.id) % AI.perceiveEvery !== 0) return false;
+    let best = -1;
+    let bestD = Infinity;
+    const n = world.doorsNear(l.inX, l.inZ!, DOORS.find);
+    for (let k = 0; k < n; k++) {
+      const j = world.near[k]!;
+      const d = world.doors[j]!;
+      if (Math.abs(d.y - l.inY!) > 1 || !shuts(state, world, j)) continue;
+      const far = hypot(d.x - l.inX, d.z - l.inZ!);
+      if (far < bestD) {
+        bestD = far;
+        best = j;
+      }
+    }
+    if (best < 0) {
+      ai.shutFor = sq.stop;
+      return false;
+    }
+    // Everyone inside first: on the stop's side of it.
+    const d = world.doors[best]!;
+    const inside = doorSide(d, stop.x, stop.z);
+    for (const e of state.entities)
+      if (e.ai && e.ai.squad === ai.squad && !e.health.dead && doorSide(d, e.x, e.z) !== inside)
+        return false;
+    ai.shutDoor = best;
+    ai.shutTill = state.tick + Math.round(DOORS.shutMost / DT);
+    ai.hasGoal = false;
+  }
+  const j = ai.shutDoor;
+  const d = world.doors[j]!;
+  const done = (): boolean => {
+    ai.shutFor = sq.stop;
+    ai.shutDoor = ai.shutTill = undefined;
+    ai.hasGoal = false;
+    return false;
+  };
+  if (!shuts(state, world, j) || state.tick >= ai.shutTill!) return done();
+  const side = doorSide(d, stop.x, stop.z) ? 1 : -1;
+  const x = d.x + dsin(d.yaw) * side * DOORS.shutFrom;
+  const z = d.z + dcos(d.yaw) * side * DOORS.shutFrom;
+  if (hypot(x - c.x, z - c.z) > 0.5) {
+    if (moveTo(state, c, ai, nav, x, d.y, z, AI.walkPace, false, 0.4) === 'moving') return true;
+    if (hypot(x - c.x, z - c.z) > DOORS.shutFrom + 0.6) return done();
+  }
+  if (closeDoor(state, world, c, j)) {
+    (sq.shut ??= []).push(j);
+    if (sq.shut.length > DOORS.keep) sq.shut.shift();
+    return done();
+  }
+  // Someone in the doorway: it waits, facing it.
+  moveYaw = yawTo(c, d.x, d.z);
+  return true;
+}
+
+/** Whether it expects someone behind a closed door on its way (AI-39). */
+function expectsSomeone(state: SimState, c: Character, ai: AiState): boolean {
+  if (ai.flee || ai.toss || ai.breaking || ai.activity === 'takeCover') return false;
+  if (ai.awareness === 'alert') return !ai.seesTarget;
+  if (ai.awareness !== 'unaware') return true;
+  if (ai.signs !== undefined) return true;
+  return (
+    wary(ai, state.tick) &&
+    heardFresh(ai, state.tick) &&
+    hypot(ai.heardX! - c.x, ai.heardZ! - c.z) < DOORS.expectNear
+  );
+}
+
+/**
+ * Through a closed door from the side of its frame (AI-39): a PMC that expects someone
+ * behind the door ahead on its path (path index i, or −1 while it isn't walking one) steps
+ * beside the frame, opens it from there and looks in before it goes on. True while it's at
+ * it: this tick's stick and facing are then its own.
+ */
+function sideOfDoor(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  items: ItemDb,
+  nav: NavGrid,
+  i: number,
+): boolean {
+  if (!DOORS.on || !ai.skill.contact) return false;
+  const tick = state.tick;
+  if (ai.stack === undefined) {
+    if (i < 0 || !expectsSomeone(state, c, ai)) return false;
+    const j = doorAhead(state, world, c, ai.path[i]!, ai.path[i + 2]!, DOORS.from);
+    if (j < 0 || j === ai.stacked) return false;
+    const d = world.doors[j]!;
+    const cs = dcos(d.yaw);
+    const sn = dsin(d.yaw);
+    const mine = doorSide(d, c.x, c.z) ? 1 : -1;
+    // Along the frame, the side it's nearer first.
+    const along = cs * (c.x - d.x) - sn * (c.z - d.z) >= 0 ? 1 : -1;
+    let found = false;
+    for (let k = 0; k < 2 && !found; k++) {
+      const ax = (k === 0 ? along : -along) * (d.width / 2 + DOORS.side);
+      const az = mine * DOORS.back;
+      const x = d.x + cs * ax + sn * az;
+      const z = d.z - sn * ax + cs * az;
+      const node = nav.nearest(x, c.y, z);
+      if (node < 0 || hypot(nav.nodeX(node) - x, nav.nodeZ(node) - z) > 0.6) continue;
+      if (!clearLine(world, c.x, c.y + 0.9, c.z, x, c.y + 0.9, z)) continue;
+      ai.stackX = x;
+      ai.stackZ = z;
+      found = true;
+    }
+    if (!found) {
+      ai.stacked = j;
+      return false;
+    }
+    ai.stack = j;
+    ai.stackTill = tick + Math.round(DOORS.most / DT);
+    ai.stackOpen = undefined;
+  }
+  const j = ai.stack;
+  const d = world.doors[j]!;
+  const s = state.doors[j]!;
+  const end = (): boolean => {
+    ai.stacked = j;
+    ai.stack = ai.stackOpen = undefined;
+    return false;
+  };
+  if (c.health.dead || ai.seesTarget || s.locked || s.gone) return end();
+  if (ai.stackOpen === undefined && tick >= ai.stackTill!) return end();
+  const input = ai.input;
+  let wx = 0;
+  let wz = 0;
+  if (ai.stackOpen === undefined) {
+    const dx = ai.stackX! - c.x;
+    const dz = ai.stackZ! - c.z;
+    const far = hypot(dx, dz);
+    if (s.open) ai.stackOpen = tick + Math.round(DOORS.look / DT);
+    else if (far > 0.25) {
+      wx = (dx / far) * AI.walkPace;
+      wz = (dz / far) * AI.walkPace;
+    } else {
+      useDoor(state, world, items, c, j);
+      if (!state.doors[j]!.open) return end();
+      unshut(state, ai, j);
+      ai.stackOpen = tick + Math.round(DOORS.look / DT);
+    }
+  } else if (tick >= ai.stackOpen) return end();
+  // Aimed in through the doorway, from beside it.
+  const mine = doorSide(d, c.x, c.z) ? 1 : -1;
+  const lx = d.x - dsin(d.yaw) * mine * 1.5;
+  const lz = d.z - dcos(d.yaw) * mine * 1.5;
+  input.yaw = turnToward(c.yaw, yawTo(c, lx, lz), AI.alertTurnRate * DT);
+  input.fire = input.sprint = input.slide = input.crouch = false;
+  input.aim = true;
+  input.lean = 0;
+  const sy = dsin(input.yaw);
+  const cy = dcos(input.yaw);
+  input.moveX = cy * wx - sy * wz;
+  input.moveY = -(sy * wx + cy * wz);
+  return true;
+}
+
+/** Signs of someone at its stop: it treats the place as somewhere it heard something. */
+function readSigns(
+  state: SimState,
+  ai: AiState,
+  sq: SquadState,
+  stop: Poi,
+  /** Wary already of something near: that stays what it heard. */
+  uneasy = false,
+): void {
+  ai.signs = sq.stop;
+  if (uneasy) return;
+  // A body or a searched container makes it wary too (AI-27).
+  if (reads(ai)) markWary(state, ai, stop.x, stop.z);
+  ai.heardX = stop.x;
+  ai.heardZ = stop.z;
+  ai.heardTick = state.tick;
+}
+
+/**
+ * Done searching a stop, the leader may hold a spot over the way it came in (AI-25): the
+ * nearest of the grid's cover near the stop that sees it. Once a stop; true if it holds.
+ */
+function overlook(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+  sq: SquadState,
+  stop: Poi,
+): boolean {
+  if (ai.held === sq.stop || ai.inStop !== sq.stop || sq.leaving) return false;
+  ai.held = sq.stop;
+  const temper = temperOf(sq);
+  const likely =
+    (ai.signs === sq.stop ? PLACE.holdSigns : stop.major ? PLACE.holdMajor : PLACE.holdChance) *
+    temper.hold;
+  if (!chance(state.rng, Math.min(1, likely))) return false;
+  const here = nav.nearest(c.x, c.y, c.z);
+  if (here < 0) return false;
+  const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
+  const n = coverNodes(
+    nav,
+    c,
+    here,
+    stop.x,
+    stop.y,
+    stop.z,
+    PLACE.holdRadius,
+    ai.inX!,
+    ai.inZ!,
+    0,
+    0,
+    2,
+    true,
+  );
+  for (let i = 0; i < n; i++) {
+    const node = coverList[i]!;
+    const x = nav.nodeX(node);
+    const y = nav.nodeY(node);
+    const z = nav.nodeZ(node);
+    if (hypot(x - ai.inX!, z - ai.inZ!) < PLACE.holdOff || taken(state, c, x, z)) continue;
+    // Seen over what it stands behind, or round its corner leaning (AI-32b).
+    const lean = clearLine(world, x, y + eye, z, ai.inX!, ai.inY! + 1, ai.inZ!)
+      ? 0
+      : leanSees(world, x, y, z, ai.inX!, ai.inY! + 1, ai.inZ!);
+    if (lean === 0 && !clearLine(world, x, y + eye, z, ai.inX!, ai.inY! + 1, ai.inZ!)) continue;
+    ai.leanTo = lean || undefined;
+    ai.coverX = x;
+    ai.coverY = y;
+    ai.coverZ = z;
+    ai.overlook = true;
+    ai.activity = 'wait';
+    ai.timer = nextRange(state.rng, PLACE.holdTime[0], PLACE.holdTime[1]) * temper.holdTime;
+    ai.hasGoal = false;
+    return true;
+  }
+  return false;
+}
+
+// leaveAvoid's one spot, and the avoid it hands out.
+const leaveSpot = { x: 0, y: 0, z: 0 };
+const avoidLeave: Avoid = { spots: [leaveSpot], radius: PLACE.leaveRadius, cost: PLACE.leaveCost };
+
+/** Off the doorway it came in by, for a while after a stop (AI-25, PLACE.leaveFor). */
+function leaveAvoid(state: SimState, ai: AiState): Avoid | undefined {
+  if (ai.leaveTill === undefined || state.tick >= ai.leaveTill || ai.inX === undefined)
+    return undefined;
+  leaveSpot.x = ai.inX;
+  leaveSpot.y = ai.inY!;
+  leaveSpot.z = ai.inZ!;
+  return avoidLeave;
+}
+
+/** Ticks to a traveller's next halt to listen: sooner near a major place it's heading for. */
+function listenGap(state: SimState, ai: AiState, sq: SquadState, toStop: number): number {
+  const major = sq.stop >= 0 && !!state.pois?.[sq.stop]?.major && toStop < TRAVEL.majorNear;
+  const [min, max] = TRAVEL.listenEvery;
+  // Sooner near a major place, and sooner still while wary (AI-27).
+  const rate =
+    (major ? TRAVEL.majorRate : 1) *
+    (wary(ai, state.tick) ? READ.waryListen : 1) *
+    temperOf(sq).listen;
+  return Math.round((nextRange(state.rng, min, max) * rate) / DT);
+}
+
+/**
+ * How far off its heading a walking traveller looks this tick, in radians (TRAVEL.glance*):
+ * mostly ahead, and every so often toward what it last heard, behind it, or down the
+ * longest view to either side, where someone could be.
+ */
+function glanceOff(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  /** A follower's side to watch, in radians off the heading (AI-24); left out, the longest view. */
+  sector?: number,
+): number {
+  const tick = state.tick;
+  if (tick < (ai.glanceTill ?? 0)) return ai.glance ?? 0;
+  const [gapMin, gapMax] = TRAVEL.glanceEvery;
+  if (ai.glanceAt === undefined)
+    ai.glanceAt = tick + Math.round(nextRange(state.rng, gapMin, gapMax) / DT);
+  if (tick < ai.glanceAt) return 0;
+  const [forMin, forMax] = TRAVEL.glanceFor;
+  ai.glanceTill = tick + Math.round(nextRange(state.rng, forMin, forMax) / DT);
+  ai.glanceAt = ai.glanceTill + Math.round(nextRange(state.rng, gapMin, gapMax) / DT);
+  const r = nextFloat(state.rng);
+  const fresh = heardFresh(ai, tick);
+  if (fresh && r < TRAVEL.heardChance) {
+    ai.glance = angleDiff(moveYaw, yawTo(c, ai.heardX!, ai.heardZ!));
+  } else if (
+    r >
+    1 -
+      (sector === undefined
+        ? TRAVEL.behindChance
+        : Math.abs(sector) > Math.PI / 2
+          ? SQUAD.rearChance
+          : SQUAD.behindChance)
+  ) {
+    ai.glance = Math.PI + nextRange(state.rng, -0.5, 0.5);
+  } else if (sector !== undefined) {
+    // Its own side (the rear one's, either), as far off its way as it can look and still walk.
+    const hand = Math.abs(sector) > Math.PI / 2 ? (r < 0.5 ? 1 : -1) : Math.sign(sector);
+    ai.glance = hand * nextRange(state.rng, 30, 55) * DEG;
+  } else {
+    const eye = eyeHeight(c);
+    let best = 0;
+    let far = -1;
+    for (const side of TRAVEL.glanceSides) {
+      const yaw = moveYaw + side * DEG;
+      const d = world.raycast(c.x, eye, c.z, -dsin(yaw), 0, -dcos(yaw), TRAVEL.glanceReach);
+      // A little chance in it, so equal views aren't always the first.
+      const seen = Math.min(d, TRAVEL.glanceReach) + nextFloat(state.rng) * 4;
+      if (seen > far) {
+        far = seen;
+        best = side * DEG;
+      }
+    }
+    ai.glance = best;
+  }
+  return ai.glance;
 }
 
 /** Whether any living squad mate of c is searching something. */
@@ -5005,13 +7170,26 @@ function squadLooting(state: SimState, c: Character): boolean {
  * left waits for the rest (up to ROUTES.lootMax there) before moving on; the others go back
  * to following. Returns its heading.
  */
-function lootStep(state: SimState, c: Character, ai: AiState, items: ItemDb, nav: NavGrid): number {
+function lootStep(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  items: ItemDb,
+  nav: NavGrid,
+): number {
   const sq = squadState(state, ai.squad);
   if (!sq) {
     calmDown(c, ai);
     return c.yaw;
   }
   const leads = squadLeader(state, c) === c;
+  // Alone, looking up between containers (AI-25).
+  if (leads && halted(state, ai)) return haltLook;
+  // Alone, it shuts the door it came in by before it searches (AI-39).
+  if (leads && atStop(sq) && followers(state, ai) === 0 && (ai.loot?.search ?? -1) < 0) {
+    if (shutBehind(state, c, ai, world, nav, ai, sq)) return moveYaw;
+  }
   if (!ai.loot) {
     const stop = atStop(sq) ? state.pois![sq.stop]! : null;
     ai.loot =
@@ -5022,7 +7200,7 @@ function lootStep(state: SimState, c: Character, ai: AiState, items: ItemDb, nav
         calmDown(c, ai);
       } else if (ai.timer > 0 && squadLooting(state, c)) {
         return lookAround(ai);
-      } else {
+      } else if (!stop || !overlook(state, c, ai, world, nav, sq, stop)) {
         endStop(state, ai);
       }
       return c.yaw;
@@ -5065,6 +7243,11 @@ function lootStep(state: SimState, c: Character, ai: AiState, items: ItemDb, nav
     takeLoot(state, items, c, t.key);
     doneWith(sq, t);
     ai.loot = null;
+    // Nobody to watch for it: it looks up before the next (AI-25).
+    if (leads && followers(state, ai) === 0) {
+      const way = ai.inStop === sq.stop ? yawTo(c, ai.inX!, ai.inZ!) : c.yaw + Math.PI;
+      return halt(state, ai, PLACE.between, way, PLACE.betweenSweep);
+    }
   }
   return yawTo(c, t.x, t.z);
 }
@@ -5103,6 +7286,8 @@ function joinLeader(
   if ((state.tick + c.id) % AI.perceiveEvery !== 0 || !atStop(sq)) return false;
   const stop = state.pois![sq.stop]!;
   if (stop.kind !== 'loot') return false;
+  // The last of the squad keeps watch instead (AI-25; the 'follow' case).
+  if (followRank(state, c, ai) === followers(state, ai)) return false;
   const t = pickContainer(state, c, sq, stop, nav);
   if (!t) return false;
   ai.activity = 'loot';
@@ -5124,6 +7309,9 @@ function headToward(
   z: number,
   nav: NavGrid,
 ): void {
+  ai.heardX = x;
+  ai.heardZ = z;
+  ai.heardTick = state.tick;
   if (squadLeader(state, c) !== c) return;
   const sq = squadState(state, ai.squad);
   if (!sq || sq.leaving) return;
@@ -5224,7 +7412,7 @@ function pickFleeSpot(
   let bestD = Infinity;
   for (let k = 0; k < AI.fleeDirections; k++) {
     const a = (k / AI.fleeDirections) * Math.PI * 2;
-    const node = nav.nearest(g.x + Math.cos(a) * dist, c.y, g.z + Math.sin(a) * dist, 3);
+    const node = nav.nearest(g.x + dcos(a) * dist, c.y, g.z + dsin(a) * dist, 3);
     if (node < 0 || nav.component[node] !== nav.component[from]) continue;
     const x = nav.nodeX(node);
     const z = nav.nodeZ(node);
@@ -5256,7 +7444,7 @@ function pickFleeSpot(
 
 /** Sweeps the view either side of lookYaw while standing. */
 function lookAround(ai: AiState): number {
-  return ai.lookYaw + Math.sin(ai.timer * 1.2) * 0.9;
+  return ai.lookYaw + dsin(ai.timer * 1.2) * 0.9;
 }
 
 /**
@@ -5292,7 +7480,7 @@ function pickLeg(state: SimState, ai: AiState, nav: NavGrid): void {
   for (let tries = 0; tries < 8; tries++) {
     const r = radius * Math.sqrt(nextFloat(state.rng));
     const a = nextFloat(state.rng) * Math.PI * 2;
-    const n = nav.nearest(ai.legX + Math.cos(a) * r, ai.legY, ai.legZ + Math.sin(a) * r, GOAL_RISE);
+    const n = nav.nearest(ai.legX + dcos(a) * r, ai.legY, ai.legZ + dsin(a) * r, GOAL_RISE);
     if (n >= 0 && (center < 0 || nav.component[n] === nav.component[center])) {
       ai.legX = nav.nodeX(n);
       ai.legY = nav.nodeY(n);
@@ -5330,7 +7518,7 @@ function randomSpotNear(
   for (let tries = 0; tries < 8; tries++) {
     const r = radius * Math.sqrt(nextFloat(state.rng));
     const a = nextFloat(state.rng) * Math.PI * 2;
-    const n = nav.nearest(x + Math.cos(a) * r, y + 1, z + Math.sin(a) * r);
+    const n = nav.nearest(x + dcos(a) * r, y + 1, z + dsin(a) * r);
     if (n >= 0 && nav.component[n] === nav.component[here]) {
       spotX = nav.nodeX(n);
       spotY = nav.nodeY(n);
@@ -5371,6 +7559,8 @@ function fight(
   target: Character,
   /** Only aims and fires: moving is the caller's (going to cover, 2026-11-08). */
   hold = false,
+  /** In its range it stands to shoot rather than sidestep (AI-26: a target that's no threat). */
+  stand = false,
 ): void {
   const w = heldWeapon(c)!;
   const def = weaponDef(items, w.item);
@@ -5389,7 +7579,7 @@ function fight(
   if (sees) {
     const p = chestPoint;
     bodyPoint(target, aimHeightOn(c, ai, def, target, sideways), p);
-    if (!clearLine(world, c.x, eyeHeight(c), c.z, p.x, p.y, p.z)) {
+    if (!clearLine(world, eyeX(c), eyeHeight(c), eyeZ(c), p.x, p.y, p.z)) {
       bodyPoint(target, target.height - 0.15, p);
       headOnly = true;
     }
@@ -5436,6 +7626,8 @@ function fight(
   ) {
     moving =
       moveTo(state, c, ai, nav, target.x, target.y, target.z, AI.walkPace, true) === 'moving';
+  } else if (stand) {
+    ai.hasGoal = false;
   } else if (!ai.skill.charge) {
     moving = sidestep(state, c, ai, nav);
   } else {
@@ -5453,9 +7645,20 @@ function fight(
         (moving ? AI.selfMoveError : 0) +
         (target.ai ? ((ai.faction ?? 'scav') === 'scav' ? AI.scavVsAiError : AI.vsAiError) : 0)) *
       DEG;
-    ai.aimError = settled + (ai.aimError - settled) * Math.exp(-DT / ai.skill.aimSettle);
+    ai.aimError = settled + (ai.aimError - settled) * dexp(-DT / ai.skill.aimSettle);
   }
-  aimAt(state, c, ai, tx, ty, tz, headOnly ? AI.headOnlyError * DEG : 0, sideways);
+  aimAt(
+    state,
+    c,
+    ai,
+    tx,
+    ty,
+    tz,
+    headOnly ? AI.headOnlyError * DEG : 0,
+    sideways,
+    sees ? target.vx : 0,
+    sees ? target.vz : 0,
+  );
   input.aim = sees && across > AI.aimDownRange;
   // Jug empties his drum before reloading (AI-8): volume of fire.
   reloadIfLow(state, c, items, sees || ai.skill.charge ? 0 : 0.5);
@@ -5483,6 +7686,9 @@ function fight(
   if (ai.burst > 0) {
     input.fire = ready && clearOfAllies(state, c, target, tx, ty, tz);
     ai.burst -= DT;
+    // Firing on and on, less of the sideways recoil is pulled out (aimAt).
+    if (input.fire) ai.fireFor = Math.min(AIM.climbOver, (ai.fireFor ?? 0) + DT);
+    else restHand(ai);
     if (ai.burst <= 0) {
       const spray = ai.skill.spray && across <= ai.skill.spray.range ? ai.skill.spray : null;
       const [min, max] = semi
@@ -5495,7 +7701,26 @@ function fight(
     }
   } else {
     ai.pause -= DT;
+    restHand(ai);
   }
+}
+
+/**
+ * A number in [0, 1) from an enemy's own phase (aimPhase, from its id), the tick and which
+ * draw it is: the same in every engine and after a checkpoint, with nothing more stored and
+ * nothing taken from the raid's rng.
+ */
+function handRoll(ai: AiState, tick: number, which: number): number {
+  const id = Math.round(ai.aimPhase * 1000);
+  let h = Math.imul(id ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(tick + which * 0x632be5ab, 0xc2b2ae35);
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39);
+  return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+}
+
+/** Not firing: its hold on the recoil comes back (AIM.recover). */
+function restHand(ai: AiState): void {
+  if (ai.fireFor) ai.fireFor = Math.max(0, ai.fireFor - DT * AIM.recover);
 }
 
 /** How high on a seen target's body it aims, from its feet (AI.aimChinGap). */
@@ -5521,7 +7746,13 @@ function aimHeightOn(
 const chinA = [0, 0, 0];
 const chinB = [0, 0, 0];
 
-/** Looks at a point, off by its aim error, wandering smoothly, and pulls against recoil. */
+/**
+ * Looks at a point, off by its aim error, as a hand does (AI-28): on a fresh sight its aim
+ * lands somewhere inside the error at once (a flick), then every so often goes for another
+ * spot there (a correction), which shrinks as the error settles. A target that changes its
+ * pace is trailed until the change is read (vx, vz: the target's velocity, when seen), and
+ * recoil is pulled out, side to side less of it the longer it has fired without a break.
+ */
 function aimAt(
   state: SimState,
   c: Character,
@@ -5533,14 +7764,56 @@ function aimAt(
   extra = 0,
   /** Radians of its own error that are side to side only (AI.targetMoveError). */
   sideways = 0,
+  vx = 0,
+  vz = 0,
 ): void {
-  const t = state.tick * DT;
   const e = ai.aimError + extra;
   const up = Math.max(0, ai.aimError - sideways) + extra;
-  aimYaw = yawTo(c, x, z) + e * Math.sin(t * 2.3 + ai.aimPhase) - c.recoilYaw * AI.recoilControl;
+  if (!AIM.on) {
+    const t = state.tick * DT;
+    aimYaw = yawTo(c, x, z) + e * dsin(t * 2.3 + ai.aimPhase) - c.recoilYaw * AI.recoilControl;
+    aimPitch =
+      datan2(y - eyeHeight(c), hypot(x - c.x, z - c.z)) +
+      up * AI.aimVertical * dsin(t * 3.1 + ai.aimPhase * 1.7) -
+      c.recoilPitch * AI.recoilControl;
+    return;
+  }
+  // Where in its error it is going, and how far it has got.
+  const flick = ai.aimWas === undefined || ai.aimError > ai.aimWas + AIM.flick * DEG;
+  ai.aimWas = ai.aimError;
+  if (flick || ai.aimNext === undefined || state.tick >= ai.aimNext) {
+    // Spread as a swing's is (mostly out toward the edges of its error, never past them):
+    // the shots to kill and where they land stay what the old sine gave.
+    // Its own draws (handRoll), not the raid's dice: aiming takes none from anything else.
+    ai.aimGx = dsin(handRoll(ai, state.tick, 1) * Math.PI * 2);
+    ai.aimGy = dsin(handRoll(ai, state.tick, 2) * Math.PI * 2);
+    const [min, max] = AIM.correct;
+    ai.aimNext = state.tick + Math.round((min + (max - min) * handRoll(ai, state.tick, 3)) / DT);
+    if (flick) {
+      ai.aimOx = ai.aimGx;
+      ai.aimOy = ai.aimGy;
+    }
+  }
+  const k = 1 - dexp(-DT / AIM.ease);
+  const ox = (ai.aimOx = (ai.aimOx ?? 0) + (ai.aimGx! - (ai.aimOx ?? 0)) * k);
+  const oy = (ai.aimOy = (ai.aimOy ?? 0) + (ai.aimGy! - (ai.aimOy ?? 0)) * k);
+  // What it has read of its target's pace; the rest it trails by.
+  const r = 1 - dexp(-DT / AIM.read);
+  const ex = (ai.estVx = (ai.estVx ?? 0) + (vx - (ai.estVx ?? 0)) * r);
+  const ez = (ai.estVz = (ai.estVz ?? 0) + (vz - (ai.estVz ?? 0)) * r);
+  const px = x - (vx - ex) * AIM.trail;
+  const pz = z - (vz - ez) * AIM.trail;
+  // Recoil: the climb always pulled out; side to side less of it after a long burst.
+  const held = ai.fireFor ?? 0;
+  const loose = AI.recoilControl * (1 - AIM.loosen * (held / AIM.climbOver));
+  // From where its eye is: leaned out (AI-31), that's off its middle, and so is its shot.
+  const fx = eyeX(c);
+  const fz = eyeZ(c);
+  const bearing = px === fx && pz === fz ? c.yaw : datan2(-(px - fx), -(pz - fz));
+  aimYaw = bearing + e * ox - c.recoilYaw * loose;
   aimPitch =
-    Math.atan2(y - eyeHeight(c), hypot(x - c.x, z - c.z)) +
-    up * AI.aimVertical * Math.sin(t * 3.1 + ai.aimPhase * 1.7) -
+    datan2(y - eyeHeight(c), hypot(px - fx, pz - fz)) +
+    up * AI.aimVertical * oy -
     c.recoilPitch * AI.recoilControl;
 }
 
@@ -5579,8 +7852,8 @@ function sidestep(state: SimState, c: Character, ai: AiState, nav: NavGrid): boo
   }
   if (ai.strafe === 0) return false;
   // To its right (or left): yaw 0 faces −z, so right is +x.
-  const rx = Math.cos(c.yaw) * ai.strafe;
-  const rz = -Math.sin(c.yaw) * ai.strafe;
+  const rx = dcos(c.yaw) * ai.strafe;
+  const rz = -dsin(c.yaw) * ai.strafe;
   const px = c.x + rx;
   const pz = c.z + rz;
   const n = nav.nearest(px, c.y, pz);
@@ -5606,11 +7879,539 @@ function reloadIfLow(state: SimState, c: Character, items: ItemDb, fraction: num
 }
 
 /** Back to fighting in the open, for a fresh while before looking for cover again. */
-function backToFight(state: SimState, ai: AiState): void {
+function backToFight(state: SimState, ai: AiState, peeked = false): void {
   ai.activity = 'engage';
   ai.hasGoal = false;
   ai.exposed = 0;
-  ai.exposeLimit = nextRange(state.rng, AI.expose[0], AI.expose[1]);
+  // Out on a peek (AI-26): a burst or two, then back behind it.
+  const [min, max] = peeked ? CONTACT.peekFire : AI.expose;
+  ai.exposeLimit = nextRange(state.rng, min, max);
+  ai.peeked = peeked;
+  if (!peeked) ai.leanTo = undefined;
+  ai.angle = undefined;
+}
+
+/** Right onto its spot (coverX, Z): a hand's width off a corner it leans at, its middle shows. */
+function settle(c: Character, ai: AiState): void {
+  const ox = ai.coverX - c.x;
+  const oz = ai.coverZ - c.z;
+  const off = hypot(ox, oz);
+  if (off <= 0.03) return;
+  const pace = Math.min(AI.walkPace, off * 2) / off;
+  wishX = ox * pace;
+  wishZ = oz * pace;
+}
+
+/**
+ * Whether it crouches where it holds a spot (AI-31): down, as long as what it watches at
+ * (x, y, z) is still in sight from there. Looked at on its perception ticks; ai.duck
+ * between them.
+ */
+function ducks(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  x: number,
+  y: number,
+  z: number,
+): boolean {
+  if (!LEAN.on) return false;
+  if (ai.duck === undefined || (state.tick + c.id) % AI.perceiveEvery === 0) {
+    const eye = MOVEMENT.crouchHeight - MOVEMENT.eyeBelowTop;
+    ai.duck = clearLine(world, c.x, c.y + eye, c.z, x, y + AI.watchHeight, z);
+  }
+  return ai.duck;
+}
+
+/**
+ * A calm scav with a body in sight nearby that nobody is fighting over, and that no scav
+ * has been through or is going to, sets off for the nearest (AI-36).
+ */
+function considerBody(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+): void {
+  if (!SCAVENGE.on || ai.loot || (ai.squadSlot ?? 0) > 0) return;
+  const a = ai.activity;
+  if (a !== 'patrol' && a !== 'guard' && a !== 'wait' && a !== 'loiter') return;
+  let best: Character | undefined;
+  let bestD = SCAVENGE.range;
+  for (const e of state.entities) {
+    if (!e.health.dead || state.picked?.includes(e.id)) continue;
+    const d = hypot(e.x - c.x, e.z - c.z);
+    if (d >= bestD || Math.abs(e.y - c.y) > 2) continue;
+    if (!clearLine(world, c.x, eyeHeight(c), c.z, e.x, e.y + 0.3, e.z)) continue;
+    let free = true;
+    for (const o of state.entities) {
+      const m = o.ai;
+      if (o === c || o.health.dead || !m) continue;
+      // Someone else's to search, or a fight still on round it.
+      if (
+        m.loot?.key === `b:${e.id}` ||
+        (m.awareness !== 'unaware' && hypot(o.x - e.x, o.z - e.z) < SCAVENGE.quiet)
+      ) {
+        free = false;
+        break;
+      }
+    }
+    if (!free || !reachable(nav, c, e.x, e.y, e.z)) continue;
+    best = e;
+    bestD = d;
+  }
+  if (!best) return;
+  ai.loot = { key: `b:${best.id}`, x: best.x, y: best.y, z: best.z, search: -1 };
+  ai.activity = 'scavenge';
+  ai.hasGoal = false;
+}
+
+/**
+ * One tick of going through a body (AI-36): to it, down over it for as long as a search
+ * takes, then a thing or two and a better gun, and back to what it was doing. Returns
+ * where to look.
+ */
+function scavengeStep(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  items: ItemDb,
+  nav: NavGrid,
+): number {
+  const t = ai.loot;
+  const body = t ? entityById(state, Number(t.key.slice(2))) : undefined;
+  if (!t || !body) {
+    calmDown(c, ai);
+    return c.yaw;
+  }
+  if (t.search < 0) {
+    if (!lootInReach(state, c, t)) {
+      const r = moveTo(state, c, ai, nav, t.x, t.y, t.z, AI.walkPace);
+      if (r === 'moving') return moveYaw;
+      if (!lootInReach(state, c, t)) {
+        // Can't get to it: left, for good.
+        (state.picked ??= []).push(body.id);
+        calmDown(c, ai);
+        return c.yaw;
+      }
+    }
+    t.search = searchTime(state, t.key);
+    ai.hasGoal = false;
+  }
+  t.search -= DT;
+  ai.input.crouch = true;
+  if (t.search <= 0) {
+    takeLoot(state, items, c, t.key, nextIntIn(state.rng, SCAVENGE.take[0], SCAVENGE.take[1]));
+    takeGun(c, body, items);
+    (state.picked ??= []).push(body.id);
+    calmDown(c, ai);
+    return c.yaw;
+  }
+  return yawTo(c, t.x, t.z);
+}
+
+/**
+ * Takes a body's gun if it's worth more than its own (AI-36), leaving its own in its place:
+ * the better of the body's long guns for its long gun (or with none of its own), else,
+ * carrying no long gun, the body's sidearm for its sidearm. The gun comes as it is, loaded.
+ */
+function takeGun(c: Character, body: Character, items: ItemDb): void {
+  const worth = (w: { item: string } | null): number => (w ? itemDef(items, w.item).value : -1);
+  const theirs = body.gear;
+  const slot = worth(theirs.primary1) >= worth(theirs.primary2) ? 'primary1' : 'primary2';
+  const mine = c.gear.primary1 ? 'primary1' : null;
+  const from = worth(theirs[slot]) > worth(c.gear.primary1) ? slot : mine ? null : 'sidearm';
+  const to = from === 'sidearm' ? 'sidearm' : 'primary1';
+  if (!from || !theirs[from] || worth(theirs[from]) <= worth(c.gear[to])) return;
+  const gun = unequip(body, from)!;
+  const old = unequip(c, to);
+  equip(c, items, to, gun);
+  if (old) equip(body, items, from, old);
+  switchHand(c, items, to);
+}
+
+/**
+ * The other gun (AI-35): its long gun empty with its target in sight up close, it draws its
+ * sidearm rather than reload in the open; with the target out of sight a moment, gone, or
+ * the sidearm empty, the long gun comes back out (and reloads as any held gun does).
+ */
+function otherGun(state: SimState, c: Character, ai: AiState): void {
+  const g = c.gear;
+  const long = g.primary1;
+  const side = g.sidearm;
+  if (!OTHER_GUN.on || !long || !side || c.draw > 0 || c.using) return;
+  const fighting = ai.awareness === 'alert' && ai.seesTarget;
+  if (g.hand === 'primary1') {
+    if (!fighting || long.mag > 0 || side.mag === 0) return;
+    if (long.reloading > 0 && long.reloading < OTHER_GUN.worth) return;
+    const target = entityById(state, ai.target);
+    if (!target || hypot(target.x - c.x, target.z - c.z) > OTHER_GUN.near) return;
+    ai.input.draw = 'sidearm';
+  } else if (g.hand === 'sidearm') {
+    if (side.mag > 0 && (fighting || (ai.awareness === 'alert' && ai.unseen < OTHER_GUN.back)))
+      return;
+    ai.input.draw = 'primary1';
+  }
+}
+
+/**
+ * A lookout's fight with a target (AI-34): from where it stands, slow aimed shots at one
+ * beyond LOOKOUT.near, the first at a new target a miss; after a few, to another of the
+ * map's overwatch spots, or down for a while; one out of sight is watched for a time and
+ * then left. Leaves where to look in aimYaw, aimPitch. False to fight as its type does (a
+ * target up close).
+ */
+function keepWatch(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  items: ItemDb,
+  nav: NavGrid,
+  target: Character,
+): boolean {
+  const tick = state.tick;
+  const d = hypot(target.x - c.x, target.z - c.z);
+  if (ai.seesTarget && d < LOOKOUT.near) {
+    ai.perchX = ai.downTill = undefined;
+    return false;
+  }
+  aimYaw = yawTo(c, ai.focusX, ai.focusZ);
+  aimPitch = 0;
+  wishX = wishZ = 0;
+  if (ai.perchX !== undefined) {
+    // To its next perch, not firing.
+    const r = moveTo(state, c, ai, nav, ai.perchX, ai.perchY!, ai.perchZ!, AI.walkPace, false, 0.3);
+    if (r === 'moving') aimYaw = moveYaw;
+    else ai.perchX = undefined;
+    reloadIfLow(state, c, items, 1);
+    return true;
+  }
+  if (ai.downTill !== undefined) {
+    if (tick < ai.downTill) {
+      ai.input.crouch = true;
+      reloadIfLow(state, c, items, 1);
+      return true;
+    }
+    ai.downTill = undefined;
+  }
+  if (!ai.seesTarget) {
+    if (ai.unseen < LOOKOUT.watch) {
+      ai.input.aim = true;
+      reloadIfLow(state, c, items, 1);
+    } else calmDown(c, ai);
+    return true;
+  }
+  fight(state, c, ai, world, items, nav, target, true, true);
+  wishX = wishZ = 0;
+  ai.input.aim = true;
+  // Its first at someone new goes wide (the tell): a long shot is never the first you know.
+  const warn = ai.warned !== target.id;
+  if (warn) aimYaw += datan2(LOOKOUT.missBy, d) * (c.id & 1 ? 1 : -1);
+  if (!ai.input.fire) return true;
+  if (tick < (ai.nextShot ?? 0)) {
+    ai.input.fire = false;
+    return true;
+  }
+  ai.nextShot = tick + Math.round(nextRange(state.rng, LOOKOUT.gap[0], LOOKOUT.gap[1]) / DT);
+  if (warn) ai.warned = target.id;
+  ai.shotsFor ??= Math.round(nextRange(state.rng, LOOKOUT.shots[0], LOOKOUT.shots[1]));
+  ai.shots = (ai.shots ?? 0) + 1;
+  if (ai.shots < ai.shotsFor) return true;
+  // Enough from here: another perch, or down for a while.
+  ai.shots = ai.shotsFor = undefined;
+  let picked = 0;
+  for (const s of world.spots) {
+    if (s.kind !== 'overwatch' || hypot(s.x - ai.homeX, s.z - ai.homeZ) > LOOKOUT.move) continue;
+    if (hypot(s.x - c.x, s.z - c.z) < LOOKOUT.apart || taken(state, c, s.x, s.z)) continue;
+    // One of them, each as likely as the next.
+    if (nextFloat(state.rng) * ++picked >= 1) continue;
+    ai.perchX = s.x;
+    ai.perchY = s.y;
+    ai.perchZ = s.z;
+  }
+  if (ai.perchX !== undefined) ai.hasGoal = false;
+  else ai.downTill = tick + Math.round(nextRange(state.rng, LOOKOUT.down[0], LOOKOUT.down[1]) / DT);
+  return true;
+}
+
+/** Whether it has a scav's nerve (AI-30). */
+function nervy(ai: AiState): boolean {
+  return NERVE.on && !!ai.skill.nerve;
+}
+
+/** A scav treats itself with a bandage only. */
+function bandageOnly(ai: AiState): boolean {
+  return !ai.skill.heals;
+}
+
+/**
+ * Whether this spell in the open it stands its ground with a gun on it (NERVE.stays): the
+ * longest of its rolls for time in the open are those, so nothing more is stored.
+ */
+function stubborn(ai: AiState): boolean {
+  const [min, max] = AI.expose;
+  return ai.exposeLimit > max - (max - min) * NERVE.stays;
+}
+
+/**
+ * A scav losing its nerve (AI-30): badly hurt, or the last of a group it has fought beside,
+ * it breaks contact, to cover further from its target, where it bandages (if it carries
+ * one) and hides a while, then goes back to its ground wary ('cover'). Never with a mate of
+ * its group broken off already, nor again within NERVE.again, nor turning its back on a
+ * target it sees close (TACTICS.closeFight). Checked on its perception ticks. Returns
+ * whether it broke.
+ */
+function loseNerve(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+  target: Character,
+): boolean {
+  if (!nervy(ai) || (state.tick + c.id) % AI.perceiveEvery !== 0) return false;
+  let crew = 1;
+  let mateBroke = false;
+  if (ai.squad !== undefined) {
+    crew = 0;
+    for (const e of state.entities) {
+      const m = e.ai;
+      if (!m || m.squad !== ai.squad || e.health.dead) continue;
+      crew++;
+      if (e !== c && m.breaking) mateBroke = true;
+    }
+  }
+  ai.crewWas = Math.max(ai.crewWas ?? 0, crew);
+  if (ai.breaking || mateBroke) return false;
+  if (ai.brokeTick !== undefined && state.tick - ai.brokeTick < NERVE.again / DT) return false;
+  const last = crew === 1 && ai.crewWas > 1;
+  if (!last && totalHp(c.health) >= TOTAL_HP * NERVE.hurt) return false;
+  const gap = hypot(target.x - c.x, target.z - c.z);
+  if (ai.seesTarget && gap < TACTICS.closeFight) return false;
+  if (coversLeft <= 0 || (ai.coverAgain ?? 0) > state.tick) return false;
+  coversLeft--;
+  // Back from where it knows its target to be.
+  const tx = ai.seesTarget ? target.x : ai.focusX;
+  const tz = ai.seesTarget ? target.z : ai.focusZ;
+  const far = Math.max(1e-3, hypot(tx - c.x, tz - c.z));
+  coverFrom = far + READ.backMin;
+  const found = findCover(
+    state,
+    c,
+    ai,
+    world,
+    nav,
+    c.x - ((tx - c.x) / far) * READ.backStep,
+    c.y,
+    c.z - ((tz - c.z) / far) * READ.backStep,
+    tx,
+    (ai.seesTarget ? target.y : ai.focusY) + MOVEMENT.standHeight - MOVEMENT.eyeBelowTop,
+    tz,
+  );
+  coverFrom = 0;
+  if (!found) {
+    // Nowhere to go: it fights on, and looks again shortly.
+    ai.coverAgain = state.tick + Math.round(CONTACT.again / DT);
+    return false;
+  }
+  ai.breaking = true;
+  say(state, c, ai, 'fallingBack');
+  ai.brokeTick = state.tick;
+  const [min, max] = NERVE.hide;
+  ai.hideTill = state.tick + Math.round(nextRange(state.rng, min, max) / DT);
+  ai.hurt = false;
+  ai.activity = 'takeCover';
+  ai.hasGoal = false;
+  ai.peekX = c.x;
+  ai.peekY = c.y;
+  ai.peekZ = c.z;
+  return true;
+}
+
+/** Whether it judges the threat on contact (AI-26). */
+function judges(ai: AiState): boolean {
+  return CONTACT.on && !!ai.skill.contact;
+}
+
+/**
+ * Whether e is a threat to c right now: a gun in its hands and not busy with something
+ * else, turned toward c, or (an enemy) after c already.
+ */
+function threatens(e: Character, c: Character): boolean {
+  if (!heldWeapon(e) || e.using) return false;
+  if (e.ai && e.ai.awareness === 'alert' && e.ai.target === c.id) return true;
+  return Math.abs(angleDiff(e.yaw, yawTo(e, c.x, c.z))) < CONTACT.facing * DEG;
+}
+
+/** Whether (x, z) is by the cover it was hit peeking from. */
+function burned(state: SimState, ai: AiState, x: number, z: number): boolean {
+  return (
+    ai.burnTill !== undefined &&
+    ai.burnTill > state.tick &&
+    hypot(x - ai.burnX!, z - ai.burnZ!) < CONTACT.burnRadius
+  );
+}
+
+/**
+ * Where to step out to from its cover for a peek: the nearest spot on its level, a little
+ * way off in any direction, that sees where it last saw its target, into peekX, Y, Z. False (and
+ * peekX left as it was) with none. A ray per spot tried, once a peek.
+ */
+function peekSpot(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+): boolean {
+  const here = nav.nearest(c.x, c.y, c.z);
+  if (here < 0) return false;
+  const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
+  const sx = ai.seenX ?? ai.focusX;
+  const sy = (ai.seenY ?? ai.focusY) + AI.watchHeight;
+  const sz = ai.seenZ ?? ai.focusZ;
+  // Leaning out from where it is, if that sees (AI-31): nothing shows but its head.
+  const fromCover = leanSees(world, ai.coverX, ai.coverY, ai.coverZ, sx, sy, sz);
+  if (fromCover) {
+    ai.peekX = ai.coverX;
+    ai.peekY = ai.coverY;
+    ai.peekZ = ai.coverZ;
+    ai.leanTo = fromCover;
+    return true;
+  }
+  const start = Math.floor(nextFloat(state.rng) * 8);
+  let found = false;
+  for (const reach of LEAN_REACH) {
+    for (let k = 0; k < 8; k++) {
+      const a = ((start + k) * Math.PI) / 4;
+      const px = ai.coverX + dcos(a) * reach;
+      const pz = ai.coverZ + dsin(a) * reach;
+      const n = nav.nearest(px, ai.coverY, pz);
+      if (n < 0 || nav.component[n] !== nav.component[here]) continue;
+      const x = nav.nodeX(n);
+      const y = nav.nodeY(n);
+      const z = nav.nodeZ(n);
+      if (Math.abs(y - ai.coverY) > MOVEMENT.stepUp || hypot(x - px, z - pz) > nav.cellSize)
+        continue;
+      if (clearLine(world, x, y + eye, z, sx, sy, sz)) {
+        // Standing in the open there: kept for want of a spot to lean from at this reach.
+        if (found) continue;
+        found = true;
+        ai.peekX = x;
+        ai.peekY = y;
+        ai.peekZ = z;
+        ai.leanTo = undefined;
+        continue;
+      }
+      const lean = leanSees(world, x, y, z, sx, sy, sz);
+      if (!lean) continue;
+      ai.peekX = x;
+      ai.peekY = y;
+      ai.peekZ = z;
+      ai.leanTo = lean;
+      return true;
+    }
+    if (found) return true;
+  }
+  return false;
+}
+
+// How far out a peek steps (peekSpot): a cell first, where leaning is likeliest to do.
+const LEAN_REACH = [0.5, ...CONTACT.peekReach] as const;
+
+/**
+ * Whether standing at (x, y, z) and leaning shows it (tx, ty, tz), which it faces: 1
+ * leaning right, −1 left, 0 neither (AI-31). The eye where movement.ts's lean puts it; a
+ * ray each way.
+ */
+function leanSees(
+  world: CollisionWorld,
+  x: number,
+  y: number,
+  z: number,
+  tx: number,
+  ty: number,
+  tz: number,
+): number {
+  if (!LEAN.on) return 0;
+  const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
+  const pivot = MOVEMENT.standHeight * MOVEMENT.leanPivot;
+  const side = (eye - pivot) * dsin(MOVEMENT.leanAngle);
+  const up = pivot + (eye - pivot) * dcos(MOVEMENT.leanAngle);
+  const yaw = datan2(-(tx - x), -(tz - z));
+  for (const dir of LEAN_WAYS) {
+    const ex = x + dir * side * dcos(yaw);
+    const ez = z - dir * side * dsin(yaw);
+    if (clearLine(world, ex, y + up, ez, tx, ty, tz)) return dir;
+  }
+  return 0;
+}
+const LEAN_WAYS = [1, -1] as const;
+
+/**
+ * Cover to hold an angle from (AI-26): the nearest marked cover within CONTACT.angleRadius
+ * that hides it crouched from where it last saw its target (not where that went after:
+ * round the corner, mostly) and sees there standing, into
+ * coverX, Y, Z. False with none.
+ */
+function findAngle(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+): boolean {
+  const here = nav.nearest(c.x, c.y, c.z);
+  if (here < 0) return false;
+  const crouchedEye = MOVEMENT.crouchHeight - MOVEMENT.eyeBelowTop;
+  const standingEye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
+  const tx = ai.seenX ?? ai.focusX;
+  const sy = ai.seenY ?? ai.focusY;
+  const ty = sy + standingEye;
+  const tz = ai.seenZ ?? ai.focusZ;
+  skipBurned(state, ai);
+  const marked = coverNodes(
+    nav,
+    c,
+    here,
+    c.x,
+    c.y,
+    c.z,
+    CONTACT.angleRadius,
+    tx,
+    tz,
+    0,
+    0,
+    2,
+    true,
+  );
+  skipX = skipZ = NaN;
+  for (let i = 0; i < marked; i++) {
+    const n = coverList[i]!;
+    const x = nav.nodeX(n);
+    const y = nav.nodeY(n);
+    const z = nav.nodeZ(n);
+    if (hypot(x - tx, z - tz) < AI.coverMinThreat || taken(state, c, x, z)) continue;
+    if (burned(state, ai, x, z)) continue;
+    // Seen over (low cover, all of it hidden crouched), or seen round leaning out (AI-31):
+    // a wall's corner, where a lean reaches less than the margin cover is hidden by, so its
+    // middle is hidden there and a shoulder may show.
+    if (clearLine(world, tx, ty, tz, x, y + crouchedEye, z)) continue;
+    const sees = clearLine(world, x, y + standingEye, z, tx, sy + AI.watchHeight, tz);
+    const over = sees && hiddenFrom(world, tx, ty, tz, x, y + crouchedEye, z) >= 3;
+    const lean = sees ? 0 : leanSees(world, x, y, z, tx, sy + AI.watchHeight, tz);
+    if (!over && !lean) continue;
+    ai.coverX = x;
+    ai.coverY = y;
+    ai.coverZ = z;
+    ai.coverLow = over;
+    ai.leanTo = lean || undefined;
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -5648,6 +8449,45 @@ function startHold(
 }
 
 /**
+ * A spot to hold the opening at (wayX, Y, Z) from (AI-32b): the nearest of the grid's
+ * spots to hold within HOLD.radius, back from the opening, that sees it over its cover or
+ * round its corner leaning (leanTo), into coverX, Y, Z. False with none.
+ */
+function holdSpot(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+  here: number,
+): boolean {
+  if (!SPOTS.on) return false;
+  const crouchedEye = MOVEMENT.crouchHeight - MOVEMENT.eyeBelowTop;
+  const standingEye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
+  const wy = ai.wayY + AI.watchHeight;
+  const n = coverNodes(nav, c, here, c.x, c.y, c.z, HOLD.radius, ai.wayX, ai.wayZ, 0, 0, 2, true);
+  for (let i = 0; i < n; i++) {
+    const node = coverList[i]!;
+    const x = nav.nodeX(node);
+    const y = nav.nodeY(node);
+    const z = nav.nodeZ(node);
+    if (hypot(x - ai.wayX, z - ai.wayZ) < HOLD.back || taken(state, c, x, z)) continue;
+    // Its middle hidden from the opening, down behind its cover.
+    if (clearLine(world, ai.wayX, wy, ai.wayZ, x, y + crouchedEye, z)) continue;
+    const lean = clearLine(world, x, y + standingEye, z, ai.wayX, wy, ai.wayZ)
+      ? 0
+      : leanSees(world, x, y, z, ai.wayX, wy, ai.wayZ);
+    if (lean === 0 && !clearLine(world, x, y + standingEye, z, ai.wayX, wy, ai.wayZ)) continue;
+    ai.coverX = x;
+    ai.coverY = y;
+    ai.coverZ = z;
+    ai.leanTo = lean || undefined;
+    return true;
+  }
+  return false;
+}
+
+/**
  * Looks for cover from a threat's eye at (tx, ty, tz) within coverRadius of (cx, cy, cz):
  * a spot it can walk to where the threat can't see it crouched, not too close to the
  * threat, and not already taken by another enemy. Over low cover it can stand up to see
@@ -5673,11 +8513,34 @@ function findCover(
   if (here < 0) return false;
   const crouchedEye = MOVEMENT.crouchHeight - MOVEMENT.eyeBelowTop;
   const standingEye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
+  // The grid's own cover first (AI-32), the nearest that hides it from where the threat
+  // really is; spots at random only where there's none.
+  skipBurned(state, ai);
+  const marked = coverNodes(nav, c, here, cx, cy, cz, AI.coverRadius, tx, tz);
+  skipX = skipZ = NaN;
+  for (let i = 0; i < marked; i++) {
+    const n = coverList[i]!;
+    const x = nav.nodeX(n);
+    const y = nav.nodeY(n);
+    const z = nav.nodeZ(n);
+    if (coverDist[i]! > AI.coverRadius + 1) break;
+    if (hypot(x - tx, z - tz) < AI.coverMinThreat || taken(state, c, x, z)) continue;
+    if (burned(state, ai, x, z)) continue;
+    if (hiddenFrom(world, tx, ty, tz, x, y + crouchedEye, z) < 3) continue;
+    const low = clearLine(world, tx, ty, tz, x, y + standingEye, z);
+    if (watch && (low || !clearLine(world, x, y + standingEye, z, ai.wayX, ai.wayY + 1, ai.wayZ)))
+      continue;
+    ai.coverX = x;
+    ai.coverY = y;
+    ai.coverZ = z;
+    ai.coverLow = low;
+    return true;
+  }
   let best = Infinity;
   for (let i = 0; i < samples; i++) {
     const r = nextRange(state.rng, 1.5, AI.coverRadius);
     const a = nextFloat(state.rng) * Math.PI * 2;
-    let n = nav.nearest(cx + Math.cos(a) * r, cy, cz + Math.sin(a) * r);
+    let n = nav.nearest(cx + dcos(a) * r, cy, cz + dsin(a) * r);
     if (n < 0 || nav.component[n] !== nav.component[here]) continue;
     // In the threat's view, but its line there passes something solid on the way: the spot
     // just behind that instead (2026-11-08: random spots alone found the shadow of a 6 m
@@ -5707,12 +8570,14 @@ function findCover(
       n = nav.nearest(tx + dx * k, cy, tz + dz * k);
       if (n < 0 || nav.component[n] !== nav.component[here]) continue;
     }
+    if (SPOTS.on && nav.spots[n]! & SPOT_FORBID) continue;
     const x = nav.nodeX(n);
     const y = nav.nodeY(n);
     const z = nav.nodeZ(n);
     const d = hypot(x - c.x, z - c.z);
     if (d >= best || d > AI.coverRadius + 1) continue;
     if (hypot(x - tx, z - tz) < AI.coverMinThreat || taken(state, c, x, z)) continue;
+    if (burned(state, ai, x, z)) continue;
     // Hidden a little either side of the spot too, as it stops near it, not on it.
     if (hiddenFrom(world, tx, ty, tz, x, y + crouchedEye, z) < 3) continue;
     const low = clearLine(world, tx, ty, tz, x, y + standingEye, z);
@@ -5725,6 +8590,108 @@ function findCover(
     ai.coverLow = low;
   }
   return best < Infinity;
+}
+
+/** The most of the grid's cover nodes a search can look at (AI.coverTry). */
+const COVER_TRY = 32;
+// Scratch: coverNodes' nodes and how far each is from the searcher.
+const coverList = new Int32Array(COVER_TRY);
+const coverDist = new Float64Array(COVER_TRY);
+/** The direction (DIR_Q, DIR_R) of each eighth of a turn from +x round through +z. */
+const OCTANT = [0, 4, 1, 5, 2, 6, 3, 7] as const;
+
+// Cover coverNodes leaves out (burned, AI-26): set by skipBurned before a search, NaN for none.
+let skipX = NaN;
+let skipZ = NaN;
+// And how far from the threat marked cover must be (breaking off, AI-27); 0 for any.
+let coverFrom = 0;
+
+/** Has the next coverNodes leave out the cover ai was hit peeking from, while that lasts. */
+function skipBurned(state: SimState, ai: AiState): void {
+  const on = ai.burnTill !== undefined && ai.burnTill > state.tick;
+  skipX = on ? ai.burnX! : NaN;
+  skipZ = on ? ai.burnZ! : NaN;
+}
+
+/**
+ * The grid's cover (AI-32, NavGrid.cover) near (cx, cy, cz): nodes on c's part of the grid,
+ * on that level and within `radius` of it, with something solid on the side toward (tx, tz)
+ * or either way next to it. With `inner`, `from` and `minCos`, only those at least inner
+ * from the middle and further round from the bearing `from` than minCos allows (a flank).
+ * With `hold`, only cover to watch from: seen over that way, or with an open end (AI-32b).
+ * Never a node the map forbids; one it marks by hand comes first whatever the grid says.
+ * Up to AI.coverTry, the nearest to c first, in coverList and coverDist (a hand-marked
+ * one's as SPOTS.first of it). Returns how many. No rays: the caller checks each against
+ * where its threat really is.
+ */
+function coverNodes(
+  nav: NavGrid,
+  c: Character,
+  here: number,
+  cx: number,
+  cy: number,
+  cz: number,
+  radius: number,
+  tx: number,
+  tz: number,
+  inner = 0,
+  from = 0,
+  minCos = 2,
+  hold = false,
+): number {
+  const most = Math.min(AI.coverTry, COVER_TRY);
+  if (most <= 0) return 0;
+  const cs = nav.cellSize;
+  const part = nav.component[here]!;
+  const q0 = Math.floor((cx - radius - nav.minX) / cs);
+  const q1 = Math.floor((cx + radius - nav.minX) / cs);
+  const r0 = Math.floor((cz - radius - nav.minZ) / cs);
+  const r1 = Math.floor((cz + radius - nav.minZ) / cs);
+  const fromX = dcos(from);
+  const fromZ = dsin(from);
+  let count = 0;
+  for (let r = r0; r <= r1; r++) {
+    for (let q = q0; q <= q1; q++) {
+      const n = nav.nodeIn(q, r, cy);
+      if (n < 0) continue;
+      const cover = nav.cover[n]!;
+      // What the map says of it by hand (AI-32b): never here, or here first.
+      const spot = SPOTS.on ? nav.spots[n]! : 0;
+      if (spot & SPOT_FORBID) continue;
+      const hand = (spot & (hold ? SPOT_HOLD : SPOT_COVER)) !== 0;
+      if ((cover === 0 && !hand) || nav.component[n] !== part) continue;
+      const x = nav.nodeX(n);
+      const z = nav.nodeZ(n);
+      const mx = x - cx;
+      const mz = z - cz;
+      const m = hypot(mx, mz);
+      if (m > radius || m < inner) continue;
+      // Not by cover it was hit peeking from (AI-26): those would fill the list.
+      if (hypot(x - skipX, z - skipZ) < CONTACT.burnRadius) continue;
+      if (coverFrom > 0 && hypot(x - tx, z - tz) < coverFrom) continue;
+      if (minCos <= 1 && (mx * fromX + mz * fromZ) / m > minCos) continue;
+      // Hidden from the threat's way, or one either side of it.
+      const o = Math.round(datan2(tz - z, tx - x) / (Math.PI / 4)) & 7;
+      const ways = (1 << OCTANT[o]!) | (1 << OCTANT[(o + 1) & 7]!) | (1 << OCTANT[(o + 7) & 7]!);
+      if (!hand) {
+        if (!(cover & ways)) continue;
+        // To hold and watch from: cover it sees over that way, or the open end of some (a
+        // wall's corner: one way shut, the next way round open).
+        if (hold && SPOTS.on && !(nav.over[n]! & ways) && (cover & ways) === ways) continue;
+      }
+      const d = hypot(x - c.x, z - c.z) * (hand ? SPOTS.first : 1);
+      if (count === most && d >= coverDist[count - 1]!) continue;
+      // Into its place, nearest first; the furthest drops off a full list.
+      let i = count < most ? count++ : count - 1;
+      for (; i > 0 && coverDist[i - 1]! > d; i--) {
+        coverList[i] = coverList[i - 1]!;
+        coverDist[i] = coverDist[i - 1]!;
+      }
+      coverList[i] = n;
+      coverDist[i] = d;
+    }
+  }
+  return count;
 }
 
 /**
@@ -5873,13 +8840,13 @@ function moveTo(
     const up = ai.path[i + 1]! > c.y + 0.05;
     wishX = up ? -rung.nx : rung.nx;
     wishZ = up ? -rung.nz : rung.nz;
-    moveYaw = Math.atan2(rung.nx, rung.nz);
+    moveYaw = datan2(rung.nx, rung.nz);
     return 'moving';
   }
   const dx = ai.path[i]! - c.x;
   const dz = ai.path[i + 2]! - c.z;
   const d = hypot(dx, dz);
-  moveYaw = Math.atan2(-dx, -dz);
+  moveYaw = datan2(-dx, -dz);
   // Turn before walking off sideways, unless it's meant to (alert, facing its target).
   const off = Math.abs(angleDiff(c.yaw, moveYaw));
   const speed = strafe || off < Math.PI / 3 ? pace : pace * 0.3;
@@ -5955,7 +8922,7 @@ function stranded(
   for (const r of AI.offReach) {
     for (let k = 0; k < 16; k++) {
       const a = (k / 16) * Math.PI * 2;
-      const n = nav.nearest(c.x + Math.cos(a) * r, c.y - 0.5, c.z + Math.sin(a) * r);
+      const n = nav.nearest(c.x + dcos(a) * r, c.y - 0.5, c.z + dsin(a) * r);
       if (n < 0 || (!perched && nav.component[n] === island)) continue;
       if ((nav.componentSizes[nav.component[n]!] ?? 0) <= AI.island) continue;
       // Down off it: a small room's floor is level with its surroundings, a tabletop isn't.
@@ -5979,7 +8946,7 @@ function stranded(
   const d = Math.max(1e-6, hypot(dx, dz));
   wishX = (dx / d) * pace;
   wishZ = (dz / d) * pace;
-  moveYaw = Math.atan2(-dx, -dz);
+  moveYaw = datan2(-dx, -dz);
   return true;
 }
 
@@ -6045,7 +9012,7 @@ function bossAvoid(state: SimState): Avoid | undefined {
 function yawTo(c: Character, x: number, z: number): number {
   const dx = x - c.x;
   const dz = z - c.z;
-  return dx === 0 && dz === 0 ? c.yaw : Math.atan2(-dx, -dz);
+  return dx === 0 && dz === 0 ? c.yaw : datan2(-dx, -dz);
 }
 
 /** The signed smallest turn from a to b, in −π..π. */

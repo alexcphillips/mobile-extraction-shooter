@@ -26,6 +26,7 @@ import {
   type SimState,
   hypot3,
 } from '@mes/shared';
+import type { Camera, Scene } from 'three';
 import { RaidLink } from '../net/raid-link';
 import { WatchLink, type WatchTarget } from '../net/watch-link';
 
@@ -47,10 +48,32 @@ export type CoopOptions =
    * Watching someone's raid (Phase 7): the raid server sends their view, and nothing goes
    * back but whom to watch. `over` is called once there's no one left to watch, with why.
    */
-  | { role: 'watch'; target: WatchTarget; over: (why: string) => void };
+  | {
+      role: 'watch';
+      target: WatchTarget;
+      over: (why: string) => void;
+      /**
+       * A recorded raid in place of the room (docs/features/replays.md): the admin's viewer,
+       * which brings its own link and strip, so none of it is in the game's build.
+       */
+      replay?: {
+        link: GuestLink;
+        /** What none of its views hold (CoopGuest's omit). */
+        omit: ReadonlySet<string>;
+        bar(parent: HTMLElement, leave: () => void, scene: Scene): WatchStrip;
+      };
+    };
+
+/** The strip over a watched raid: the watch bar, or a replay's. */
+export interface WatchStrip {
+  update(who: EntityId, names: ReadonlyMap<number, string>): void;
+  /** Each frame before the scene is drawn, for a strip that draws into it (a replay's). */
+  draw?(camera: Camera): void;
+  remove(): void;
+}
 
 /** What a guest needs of its link: the raid server's sockets (net/raid-link.ts). */
-interface GuestLink {
+export interface GuestLink {
   listen(fn: (data: string) => void): void;
   send(data: string): void;
   close(): void;
@@ -58,9 +81,6 @@ interface GuestLink {
   /** Whether a lost connection is dialed again: not once you're dead (you're out). */
   redial: boolean;
 }
-
-/** Never sent: the RNG and the AI's workings stay on the raid server. */
-const OMIT = NEVER_SENT;
 
 /** What the raid server sends once you're in (or back): your first view of the raid. */
 export type Welcome = RaidWelcome;
@@ -163,6 +183,12 @@ export class CoopGuest {
   /** Playing: your screens as last told to the raid server, to tell it only of a change. */
   private toldUi = '';
 
+  /**
+   * What a whole new view leaves as it is in the copy: never sent, so the RNG and the AI's
+   * workings stay on the raid server. A replay's free camera is sent the AI's too.
+   */
+  private omit: ReadonlySet<string> = NEVER_SENT;
+
   private constructor(private readonly link: GuestLink) {}
 
   /**
@@ -172,10 +198,13 @@ export class CoopGuest {
   static async watch(
     target: WatchTarget,
     status: (text: string) => void,
+    /** A recorded raid to watch in the room's place, and what its views never hold. */
+    replay?: { link: GuestLink; omit: ReadonlySet<string> },
   ): Promise<{ guest: CoopGuest; welcome: Welcome }> {
     status('Connecting to the raid…');
-    const link = await WatchLink.connect(target);
+    const link = replay?.link ?? (await WatchLink.connect(target));
     const guest = new CoopGuest(link);
+    if (replay) guest.omit = replay.omit;
     // Until the room says whose view it is: none yet is still a watcher.
     guest.watching = { t: 'watching', who: -1, can: [] };
     const welcome = await guest.welcomed(link);
@@ -416,7 +445,7 @@ export class CoopGuest {
     this.again = null;
     w.state.events = [];
     w.state.noises ??= [];
-    const p = diff(sim, w.state, OMIT);
+    const p = diff(sim, w.state, this.omit);
     if (p) apply(sim, p);
     this.ahead.length = 0;
     this.own = null;

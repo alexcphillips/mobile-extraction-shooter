@@ -1,7 +1,13 @@
 import { MOVEMENT, wades } from '../sim/movement';
-import { DEEP_WATER, type CollisionWorld, type Ladder } from '../world/collision-world';
+import {
+  DEEP_WATER,
+  type CollisionWorld,
+  type Ladder,
+  type SpotDef,
+} from '../world/collision-world';
 import type { NavBake } from './bake';
 import { NavRegions } from './regions';
+import { dcos, dsin } from '../math';
 
 /** Navigation tuning, in meters. */
 export const NAV = {
@@ -23,6 +29,17 @@ export const NAV = {
    * obstacles, not a place: nearest() looks past it to a real area alongside.
    */
   pocket: 8,
+  /** A node's clearance is counted in cells up to this many (AI-23): further is as open. */
+  clearCap: 40,
+  /**
+   * Cover (AI-32): something solid this close to a node, at a crouched body's eye, hides it
+   * from that way. Looked for only from nodes within coverNear cells of something.
+   */
+  coverReach: 1.6,
+  coverEye: MOVEMENT.crouchHeight - MOVEMENT.eyeBelowTop,
+  /** The standing eye that cover is seen over from (NavGrid.over). */
+  overEye: MOVEMENT.standHeight - MOVEMENT.eyeBelowTop,
+  coverNear: 3,
 } as const;
 
 /** Neighbor directions: the four sides (+x, +z, −x, −z), then the four diagonals. */
@@ -76,6 +93,11 @@ const NONE = 0xffffffff;
  * through (enemies open the door on the way). A locked door cuts the links
  * through its doorway; setDoorLocked follows the sim's door state (see syncDoors).
  */
+/** NavGrid.spots flags (AI-32b). */
+export const SPOT_FORBID = 1;
+export const SPOT_COVER = 2;
+export const SPOT_HOLD = 4;
+
 export class NavGrid {
   readonly minX: number;
   readonly minZ: number;
@@ -91,6 +113,35 @@ export class NavGrid {
   readonly links: Uint8Array;
   /** 1 where a body standing on the node wades (2026-11-16): slower, so it costs more. */
   readonly wading: Uint8Array;
+  /**
+   * How clear the ground round each node is (AI-23): cells to the nearest node with a side
+   * it can't be left by (a wall, an obstacle, a drop, the map's edge), from 1, at most
+   * NAV.clearCap; 0 under a roof. Calm AI reads its pace from it: open ground is crossed
+   * at a run, close to something solid is where it stops to look. Static, like the links:
+   * from the bake, or built live without one. Doors count as open.
+   */
+  readonly clearance: Uint8Array;
+  /**
+   * The ways each node is hidden from (AI-32): bit d set when something solid stands within
+   * NAV.coverReach of it in direction d (DIR_Q, DIR_R) at a crouched eye's height; glass
+   * doesn't count. Where an enemy looks for cover, a flank or a place to fire from before
+   * it tries spots at random; it still checks the spot against where its threat really is.
+   * Static, from the bake or built live, like clearance.
+   */
+  readonly cover: Uint8Array;
+  /**
+   * The ways each node's cover is low enough to see over (AI-32b): bit d set when cover's
+   * bit d is and nothing stands that way at a standing eye's height. Where an enemy looks
+   * for a spot to hold and watch from, with the open edges of its cover (a wall's corner,
+   * which the cover bits alone show: one way shut, the next way round open).
+   */
+  readonly over: Uint8Array;
+  /**
+   * What a map says by hand about each node (AI-32b, markSpots): SPOT_FORBID where no
+   * enemy takes cover or holds, SPOT_COVER and SPOT_HOLD where one should look first. Not
+   * baked: it comes from the map's aiSpot markers when the grid is made.
+   */
+  readonly spots: Uint8Array;
   /** Nodes that can reach each other share a component. Numbered from 0. */
   readonly component: Uint32Array;
   componentSizes: readonly number[];
@@ -135,6 +186,23 @@ export class NavGrid {
       this.links = built.links;
       this.wading = built.wading;
     }
+    if (
+      baked &&
+      fromBake &&
+      baked.clearance?.length === this.heights.length &&
+      baked.cover?.length === this.heights.length &&
+      baked.over?.length === this.heights.length
+    ) {
+      this.clearance = baked.clearance;
+      this.cover = baked.cover;
+      this.over = baked.over;
+    } else {
+      const ground = this.buildGround(world);
+      this.clearance = ground.clearance;
+      this.cover = ground.cover;
+      this.over = ground.over;
+    }
+    this.spots = new Uint8Array(this.heights.length);
     this.doorLinks = world.doors.map((_, i) => this.linksThrough(world, i));
     this.doorLocked = new Uint8Array(world.doors.length);
     this.ladders = world.ladders.map((l) => this.linkLadder(l));
@@ -147,6 +215,7 @@ export class NavGrid {
 
     this.component = new Uint32Array(this.heights.length);
     this.componentSizes = this.labelComponents();
+    this.markSpots(world.spots);
   }
 
   /** The columns' surfaces, their links and wading, from the collision world: the slow part. */
@@ -574,8 +643,8 @@ export class NavGrid {
     const q1 = Math.min(this.cols - 1, Math.floor((d.x + reach - this.minX) / this.cellSize));
     const r0 = Math.max(0, Math.floor((d.z - reach - this.minZ) / this.cellSize));
     const r1 = Math.min(this.rows - 1, Math.floor((d.z + reach - this.minZ) / this.cellSize));
-    const c = Math.cos(d.yaw);
-    const s = Math.sin(d.yaw);
+    const c = dcos(d.yaw);
+    const s = dsin(d.yaw);
     // Into the door's frame (the inverse of the rotation in collision-world.ts).
     const localX = (x: number, z: number): number => c * (x - d.x) - s * (z - d.z);
     const localZ = (x: number, z: number): number => s * (x - d.x) + c * (z - d.z);
@@ -601,6 +670,121 @@ export class NavGrid {
       }
     }
     return Int32Array.from(found);
+  }
+
+  /**
+   * Marks the nodes within each spot's radius, on its level, with its flag (see `spots`).
+   * A spot's own node is always marked, so a radius of 0 is one node.
+   */
+  markSpots(list: readonly SpotDef[]): void {
+    this.spots.fill(0);
+    const cs = this.cellSize;
+    for (const s of list) {
+      // A lookout's perch is read from the list itself (AI-34), not from the nodes.
+      if (s.kind === 'overwatch') continue;
+      const flag = s.kind === 'forbid' ? SPOT_FORBID : s.kind === 'cover' ? SPOT_COVER : SPOT_HOLD;
+      const own = this.nearest(s.x, s.y, s.z);
+      if (own >= 0) this.spots[own]! |= flag;
+      if (s.radius <= 0) continue;
+      const q0 = Math.floor((s.x - s.radius - this.minX) / cs);
+      const q1 = Math.floor((s.x + s.radius - this.minX) / cs);
+      const r0 = Math.floor((s.z - s.radius - this.minZ) / cs);
+      const r1 = Math.floor((s.z + s.radius - this.minZ) / cs);
+      for (let r = r0; r <= r1; r++)
+        for (let q = q0; q <= q1; q++) {
+          const n = this.nodeIn(q, r, s.y);
+          if (n < 0) continue;
+          const dx = this.nodeX(n) - s.x;
+          const dz = this.nodeZ(n) - s.z;
+          if (dx * dx + dz * dz <= s.radius * s.radius) this.spots[n]! |= flag;
+        }
+    }
+  }
+
+  /**
+   * Each node's clearance and cover (see `clearance`, `cover`): a flood out from the blocked
+   * nodes, rays from the nodes near them for what hides them, then the roofs.
+   */
+  private buildGround(world: CollisionWorld): {
+    clearance: Uint8Array;
+    cover: Uint8Array;
+    over: Uint8Array;
+  } {
+    const n = this.heights.length;
+    const out = new Uint8Array(n);
+    const queue = new Uint32Array(n);
+    let head = 0;
+    let tail = 0;
+    for (let node = 0; node < n; node++) {
+      if (this.links[node] === 0xff) continue;
+      out[node] = 1;
+      queue[tail++] = node;
+    }
+    while (head < tail) {
+      const a = queue[head++]!;
+      const d = out[a]!;
+      if (d >= NAV.clearCap) continue;
+      for (let k = 0; k < 8; k++) {
+        const b = this.neighbor(a, k);
+        if (b < 0 || out[b] !== 0) continue;
+        out[b] = d + 1;
+        queue[tail++] = b;
+      }
+    }
+    const cover = new Uint8Array(n);
+    const over = new Uint8Array(n);
+    for (let node = 0; node < n; node++) {
+      // Never reached: further than the cap from anything.
+      if (out[node] === 0) out[node] = NAV.clearCap;
+      const y = this.heights[node]!;
+      if (out[node]! <= NAV.coverNear) {
+        const x = this.nodeX(node);
+        const z = this.nodeZ(node);
+        let mask = 0;
+        let low = 0;
+        for (let k = 0; k < 8; k++) {
+          // Only where the way is shut within reach: what hides a body also stops it.
+          let at = node;
+          for (let i = 0; i < NAV.coverNear && at >= 0; i++) at = this.neighbor(at, k);
+          if (at >= 0) continue;
+          const diagonal = k >= 4 ? Math.SQRT1_2 : 1;
+          const dx = DIR_Q[k]! * diagonal;
+          const dz = DIR_R[k]! * diagonal;
+          const d = world.raycast(
+            x,
+            y + NAV.coverEye,
+            z,
+            dx,
+            0,
+            dz,
+            NAV.coverReach,
+            undefined,
+            true,
+          );
+          if (d === Infinity) continue;
+          mask |= 1 << k;
+          // Low enough to see over: nothing that way at a standing eye.
+          if (
+            world.raycast(x, y + NAV.overEye, z, dx, 0, dz, NAV.coverReach, undefined, true) ===
+            Infinity
+          )
+            low |= 1 << k;
+        }
+        cover[node] = mask;
+        over[node] = low;
+      }
+      if (
+        world.ceilingAt(this.nodeX(node), this.nodeZ(node), NAV.radius, y + NAV.height / 2) !==
+        Infinity
+      )
+        out[node] = 0;
+    }
+    return { clearance: out, cover, over };
+  }
+
+  /** The node of column (q, r) nearest height h within a step up or down, or −1. */
+  nodeIn(q: number, r: number, h: number): number {
+    return this.nodeNear(q, r, h);
   }
 
   /** Flood-fills the links, so reachability is a lookup. */

@@ -8,7 +8,7 @@
 //
 //   node scripts/bot-raids/run.mjs [--maps calder] [--raids 8] [--seed 1] [--jobs 3]
 //        [--players n] [--compare <git ref>] [--add-spawn x,z[,yaw]] [--early 30]
-//        [--out <dir>] [--json] [--raw <file>]
+//        [--out <dir>] [--json] [--raw <file>] [--replay]
 //
 // --compare <ref>  runs the same seeds on that ref's sim and content too (the bot is this
 //                  tree's), and shows each figure as before → now
@@ -19,6 +19,10 @@
 // --players 0 runs the raid its full time with the AI alone, to watch it.
 // --raw            writes every raid's own report (deaths with time and place, players'
 //                  leave times) to a JSON file, for questions the table doesn't answer
+// --replay         records each raid (shared net/recording.ts) and runs the recording again,
+//                  then says per raid whether the replay matched, its ticks and its size,
+//                  and whether it carried on the same from a snapshot (the viewer's jumps);
+//                  exits 1 if any drifted (docs/features/replays.md)
 // --jobs           raids at once, each in its own process (default 3: memory is shared)
 //
 // Takes a heavy-work slot first (scripts/heavy-slot.mjs), so it may wait for one.
@@ -28,6 +32,7 @@
 import { execFileSync, fork } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -56,8 +61,11 @@ async function main() {
       out: { type: 'string', default: CACHE },
       json: { type: 'boolean', default: false },
       raw: { type: 'string' },
+      replay: { type: 'boolean', default: false },
     },
   });
+  // A recording replays on the map it was made on, which an added spawn isn't.
+  if (o.replay && o['add-spawn']) throw new Error('--replay and --add-spawn do not go together');
   await (await import('../heavy-slot.mjs')).heavySlot('bot-raids');
   const maps = o.maps.split(',');
   const raids = Number(o.raids);
@@ -89,6 +97,7 @@ async function main() {
           seed: seed0 + k,
           ...(o.players !== undefined ? { players: Number(o.players) } : {}),
           ...(addSpawn ? { addSpawn } : {}),
+          ...(o.replay ? { replay: true } : {}),
         });
   const reports = await pool(jobs, Number(o.jobs));
   if (o.raw) writeFileSync(o.raw, JSON.stringify(reports.map((r) => ({ ...r.job, ...r.report }))));
@@ -113,6 +122,24 @@ async function main() {
     }
   }
   const secs = (performance.now() - t0) / 1000;
+  if (o.replay) {
+    let drifted = 0;
+    for (const { job, report } of reports.sort((a, b) => a.job.seed - b.job.seed)) {
+      const r = report.replay;
+      if (r.drift !== null || r.resumed === false) drifted++;
+      console.log(
+        `replay ${job.map} seed ${job.seed} (${job.side}): ` +
+          (r.drift === null ? 'matched' : `DRIFTED at tick ${r.drift}`) +
+          `, ${r.ticks} ticks, ${r.inputs} inputs, ${(r.bytes / 1024).toFixed(0)} KB` +
+          ` (${(r.gzip / 1024).toFixed(0)} KB gzipped); a checkpoint ${(r.checkpoint / 1024).toFixed(0)} KB gzipped`,
+      );
+      console.log(
+        `  snapshots: ${r.snaps} at ${r.snapMs.toFixed(1)} ms each; carried on from one: ` +
+          (r.resumed === null ? 'none to try' : r.resumed ? 'matched' : 'DRIFTED'),
+      );
+    }
+    if (drifted) process.exitCode = 1;
+  }
   if (o.json) console.log(JSON.stringify(out, null, 1));
   else print(out, sides, maps, raids, early, o.out, secs);
 }
@@ -276,12 +303,58 @@ function worker() {
       const { content, map, nav, seconds } = loaded.get(key);
       // The sim draws on Math.random in places (new armor's seed): seeded per raid.
       seedRandom(job.seed);
+      const record = job.replay
+        ? new L.Recorder({ how: 'begin', seed: job.seed, seconds })
+        : undefined;
       const report = L.botRaid(content, map, nav, {
         seed: job.seed,
         seconds,
         ...(job.players !== undefined ? { players: job.players } : {}),
         ...(job.addSpawn ? { addSpawn: job.addSpawn } : {}),
+        ...(record ? { record } : {}),
       });
+      if (record) {
+        const rec = { v: L.RECORDING_VERSION, build: 'tree', map: map.id, start: record.start };
+        rec.ops = record.take();
+        const text = JSON.stringify(rec);
+        // Another Math.random than the raid had: a sim that draws on it drifts here.
+        seedRandom(job.seed + 0x9e3779b1);
+        // Through JSON, as a stored recording comes back.
+        const stored = JSON.parse(text);
+        const again = new L.Replay(content, map, nav, stored);
+        // A snapshot each half minute, as the viewer keeps them to jump (Replay.snapshot).
+        const snaps = [];
+        let snapMs = 0;
+        while (again.next())
+          if (again.loop.sim.tick % 900 === 0) {
+            const t = performance.now();
+            snaps.push(again.snapshot());
+            snapMs += performance.now() - t;
+          }
+        const end = JSON.stringify(again.loop.checkpoint());
+        // Carried on from the middle one and the last, after the world and nav have been
+        // left at the raid's end: each must reach that same end, every hash matching.
+        let resumed = null;
+        for (const snap of new Set([snaps[snaps.length >> 1], snaps.at(-1)])) {
+          if (!snap) continue;
+          const on = new L.Replay(content, map, nav, stored, snap);
+          while (on.next());
+          resumed = on.drift === null && JSON.stringify(on.loop.checkpoint()) === end;
+          if (!resumed) break;
+        }
+        report.replay = {
+          resumed,
+          snaps: snaps.length,
+          snapMs: snaps.length ? snapMs / snaps.length : 0,
+          drift: again.drift,
+          ticks: again.loop.sim.tick,
+          inputs: rec.ops.filter((op) => op !== 0 && op[0] === 'i').length,
+          bytes: text.length,
+          gzip: gzipSync(text).length,
+          // What a recording that starts from a checkpoint carries as its start.
+          checkpoint: gzipSync(JSON.stringify(again.loop.checkpoint())).length,
+        };
+      }
       process.send({ report });
     } catch (e) {
       process.send({ error: e?.stack ?? String(e) });
@@ -446,7 +519,12 @@ function print(out, sides, maps, raids, early, dir, secs) {
             const b = g(x).bags?.[t];
             return b?.n ? b[key] / b.n : null;
           };
-          return [t, cell((x) => f(x, 'start'), pct), cell((x) => f(x, 'end'), pct), cell((x) => f(x, 'full'), pct)];
+          return [
+            t,
+            cell((x) => f(x, 'start'), pct),
+            cell((x) => f(x, 'end'), pct),
+            cell((x) => f(x, 'full'), pct),
+          ];
         }),
       );
     const pairKeys = [...new Set(sides.flatMap((s) => Object.keys(g(s.name).pairs)))]

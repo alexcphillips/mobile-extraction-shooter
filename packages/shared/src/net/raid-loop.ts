@@ -45,7 +45,10 @@ import { moveOnce, step } from '../sim/step';
 import type { ShotEvent } from '../sim/weapons';
 import { spawnRequested, startEnemies } from '../sim/waves';
 import { TICK_RATE } from '../tick';
+import { cloneGraph, markShared } from './clone';
 import { Cushion } from './cushion';
+import { syncDoors } from '../sim/doors';
+import { syncGlass } from '../sim/glass';
 import {
   NET_MARKS_KEPT,
   SHOT_MARKS_KEPT,
@@ -58,9 +61,10 @@ import { cleanInput, limitTurn, MOST_SEED } from './clean-input';
 import { mergeInputs } from './inputs';
 import { newTally, raidResult, type Tally } from './raid-result';
 import { RaidSync } from './raid-sync';
+import type { Recorder } from './recording';
 import type { Patch } from './sync';
 import type { RaidUi } from './raid-ui';
-import { hypot, hypot3 } from '../math';
+import { dcos, dsin, hypot, hypot3 } from '../math';
 
 /*
  * One raid as the raid server runs it (docs/coop.md C14), with no Cloudflare in it: the
@@ -465,6 +469,20 @@ function drawShotKey(): [number, number] {
   return [k[0]!, k[1]!];
 }
 
+/** A loop as it stood (RaidLoop.snapshot): kept in memory only, never stored. */
+export interface RaidSnapshot<X = unknown> {
+  content: RaidContent;
+  map: CompiledMap;
+  world: CollisionWorld;
+  nav: NavGrid;
+  seconds: number;
+  fixed: WeakSet<object>;
+  held: { own: Record<string, unknown>; extra: X };
+}
+
+/** The loop's fields a snapshot doesn't copy: the same for the raid's whole length, or its recorder. */
+const NOT_OWN = new Set(['content', 'map', 'world', 'nav', 'seconds', 'fixed', 'rec']);
+
 export class RaidLoop {
   readonly sim: SimState;
   readonly world: CollisionWorld;
@@ -480,6 +498,10 @@ export class RaidLoop {
   phase: 'joining' | 'running' = 'joining';
   /** Ended for a fault of ours (fail): everyone is out, and it never ticks again. */
   private failed = false;
+  /** Takes down what reaches the loop, for a replay (recording.ts). */
+  private rec: Recorder | null = null;
+  /** What a snapshot points at and never copies; made by the first. */
+  private fixed: WeakSet<object> | null = null;
 
   constructor(
     private readonly content: RaidContent,
@@ -495,6 +517,67 @@ export class RaidLoop {
     const bake = readNavBake(navBytes);
     this.nav = bake ? new NavGrid(this.world, bake) : new NavGrid(this.world);
     this.sim = sim ?? createState(seed);
+  }
+
+  /**
+   * Records the raid from here: before anyone joins, or straight after `restore`. Everything
+   * that changes what the sim does must reach the recorder, or its replays drift. Null stops
+   * recording.
+   */
+  recordTo(rec: Recorder | null): void {
+    this.rec = rec;
+    rec?.attach(this.seats.keys());
+  }
+
+  /**
+   * The whole loop as it stands, with `extra` (the caller's own state, which may point into
+   * the loop's) copied along: for carrying on from this very tick later in this process, as
+   * a replay does to jump (docs/features/replays.md). Unlike a checkpoint it holds what a
+   * reset loses (the inputs waiting, each player's view, the rewind), so the raid runs on
+   * from it exactly as it ran; it can't be stored. Not while recording.
+   */
+  snapshot<X>(extra: X): RaidSnapshot<X> {
+    if (this.rec) throw new Error('a raid being recorded has no snapshot');
+    if (!this.fixed) {
+      this.fixed = new WeakSet();
+      for (const o of [this.content, this.map, this.world, this.nav]) markShared(o, this.fixed);
+    }
+    const { content, map, world, nav, seconds, fixed } = this;
+    return {
+      content,
+      map,
+      world,
+      nav,
+      seconds,
+      fixed,
+      held: cloneGraph({ own: this.own(), extra }, fixed),
+    };
+  }
+
+  /** What of the loop changes as the raid runs: all but the content, map, world and nav. */
+  private own(): Record<string, unknown> {
+    const own: Record<string, unknown> = {};
+    for (const k of Object.keys(this)) if (!NOT_OWN.has(k)) own[k] = (this as never)[k];
+    return own;
+  }
+
+  /** The loop a snapshot holds, and the caller's state with it; the snapshot can be used again. */
+  static resume<X>(snap: RaidSnapshot<X>): { loop: RaidLoop; extra: X } {
+    const { own, extra } = cloneGraph(snap.held, snap.fixed);
+    const loop = Object.create(RaidLoop.prototype) as RaidLoop;
+    Object.assign(loop, own, {
+      content: snap.content,
+      map: snap.map,
+      world: snap.world,
+      nav: snap.nav,
+      seconds: snap.seconds,
+      fixed: snap.fixed,
+      rec: null,
+    });
+    // The world and nav were left as some other tick had them: to this one's doors and glass.
+    syncDoors(loop.sim, loop.world, loop.nav);
+    syncGlass(loop.sim, loop.world);
+    return { loop, extra };
   }
 
   /** What to save to come back from a reset: the state and who's who. */
@@ -600,6 +683,7 @@ export class RaidLoop {
     if (this.phase !== 'joining') return this.seats.has(joiner.account);
     if (this.seats.has(joiner.account)) return true;
     this.seats.set(joiner.account, this.seat(joiner));
+    this.rec?.join(joiner);
     return true;
   }
 
@@ -622,6 +706,7 @@ export class RaidLoop {
    */
   begin(shotKey: [number, number] = drawShotKey()): Map<string, RaidWelcome> {
     const { sim, world, map, content } = this;
+    this.rec?.begin(shotKey);
     const rng = createRng(sim.rng.s ^ 0x5bd1e995);
     const spawns = map.markers.filter((m): m is Spawn => m.type === 'playerSpawn');
     if (!spawns.length) throw new Error(`${map.id} has no player spawns`);
@@ -638,8 +723,8 @@ export class RaidLoop {
       if (free.includes(spawn)) free.splice(free.indexOf(spawn), 1);
       taken.push(spawn);
       // Side by side across the spawn's facing, either side of it in turn.
-      const rx = Math.cos(spawn.yaw);
-      const rz = -Math.sin(spawn.yaw);
+      const rx = dcos(spawn.yaw);
+      const rz = -dsin(spawn.yaw);
       members.forEach((s, i) => {
         const side = i ? (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.9 : 0;
         const c = spawnCharacter(
@@ -723,8 +808,10 @@ export class RaidLoop {
     const s = this.seats.get(account);
     if (!s) return;
     if (m.t === 'ready') s.ready = true;
-    else if (m.t === 'giveUp') s.givingUp = true;
-    else if (m.t === 'perf' && typeof m.perf === 'object' && m.perf !== null)
+    else if (m.t === 'giveUp') {
+      s.givingUp = true;
+      this.rec?.giveUp(account);
+    } else if (m.t === 'perf' && typeof m.perf === 'object' && m.perf !== null)
       s.perf = m.perf; // Checked by the API with the result; for the admin board only.
     else if (m.t === 'input' && Array.isArray(m.i))
       for (const raw of m.i.slice(-INPUTS_PER_MESSAGE)) {
@@ -764,13 +851,24 @@ export class RaidLoop {
         s.net.dropped += past - 1;
         s.tokens--;
         s.ahead -= past;
-        s.newest = seed;
-        s.queue.push(i);
-        if (s.queue.length > MOST_WAITING) {
-          s.queue.shift();
-          s.net.dropped++;
-        }
+        this.accept(account, i);
       }
+  }
+
+  /**
+   * Takes an input `receive` let through, or a replay's: the recording holds these, so a
+   * replay needs none of what was refused.
+   */
+  accept(account: string, i: PlayerInput): void {
+    const s = this.seats.get(account);
+    if (!s) return;
+    if (i.seed !== undefined) s.newest = i.seed;
+    s.queue.push(i);
+    if (s.queue.length > MOST_WAITING) {
+      s.queue.shift();
+      s.net.dropped++;
+    }
+    this.rec?.input(account, i);
   }
 
   /**
@@ -781,6 +879,7 @@ export class RaidLoop {
     const s = this.seats.get(account);
     if (!s || s.connected === connected) return null;
     s.connected = connected;
+    this.rec?.connection(account, connected);
     s.goneAt = connected ? null : this.sim.tick;
     const c = s.character;
     if (!c || !this.sync) return null;
@@ -961,6 +1060,7 @@ export class RaidLoop {
           e: nameDeaths(t.e, id, (c) => this.byId.get(c)?.joiner.name),
         });
     }
+    this.rec?.tick(sim);
     return out;
   }
 
@@ -1143,6 +1243,7 @@ export class RaidLoop {
   settled(account: string): void {
     const s = this.seats.get(account);
     if (!s) return;
+    this.rec?.settled(account);
     s.done = true;
     const c = s.character;
     if (c && !c.health.dead && this.sim.entities.includes(c))
@@ -1159,6 +1260,7 @@ export class RaidLoop {
   fail(detail: string): void {
     if (this.failed) return;
     this.failed = true;
+    this.rec?.fail(detail);
     for (const s of this.seats.values()) {
       if (s.done) continue;
       s.done = true;

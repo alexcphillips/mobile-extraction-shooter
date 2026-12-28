@@ -140,8 +140,8 @@ export function MapHeat({ m }: { m: MapStat }): ReactNode {
       </svg>
       <p className="muted market-line">
         Squares are spawns; red numbers are deaths in a raid’s first {EARLY_SECONDS / 60} minutes
-        from that spawn. Point at a death for a line back to where the killing blow came from.
-        Raids from before this was recorded aren’t on the map.
+        from that spawn. Point at a death for a line back to where the killing blow came from. Raids
+        from before this was recorded aren’t on the map.
       </p>
     </div>
   );

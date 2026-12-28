@@ -1,12 +1,6 @@
 import { itemDef, stackSize, type ItemDb, type ItemDef } from './content/items';
 import { type Item } from './inventory/grid';
-import {
-  PROFILE,
-  nameOwnRounds,
-  nameVeinFinder,
-  unfitOwnMagazines,
-  type Profile,
-} from './profile';
+import { PROFILE, nameOwnRounds, nameVeinFinder, unfitOwnMagazines, type Profile } from './profile';
 import type { ProfileResponse } from './protocol';
 import { settleHand } from './sim/knife';
 import type { ItemRef } from './sim/looting';

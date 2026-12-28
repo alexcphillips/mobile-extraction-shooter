@@ -13,7 +13,7 @@ import { inExtraction, nearBoss, newSquad, squadState, startPois, stopAreas } fr
 import type { Character, SimState } from './state';
 import { TICK_SECONDS } from '../tick';
 import type { EnemyContent } from './waves';
-import { hypot } from '../math';
+import { dcos, dexp, dsin, hypot } from '../math';
 
 /*
  * PMC squads (AI rework session 3; design.md → AI → PMCs). A map's `pmcs` puts 3–6 (say)
@@ -256,7 +256,7 @@ function pickArea<A extends { id: string; x: number; y: number; z: number }>(
     (a) => hypot(a.x - spot.x, a.z - spot.z) + Math.abs(a.y - spot.y) * PMC_SQUADS.areaFloor,
   );
   const near = Math.min(...d);
-  const w = d.map((x) => Math.exp(-(x - near) / PMC_SQUADS.areaSpread));
+  const w = d.map((x) => dexp(-(x - near) / PMC_SQUADS.areaSpread));
   let r = nextFloat(state.rng) * w.reduce((a, b) => a + b, 0);
   for (let i = 0; i < from.length; i++) {
     r -= w[i]!;
@@ -354,8 +354,8 @@ export function place(
   const n = SQUAD.formation.length;
   const [back0, side] = SQUAD.formation[Math.min(slot, n) - 1]!;
   const back = back0 + 3 * Math.max(0, slot - n);
-  const fx = -Math.sin(spot.yaw);
-  const fz = -Math.cos(spot.yaw);
+  const fx = -dsin(spot.yaw);
+  const fz = -dcos(spot.yaw);
   const x = spot.x - fx * back + fz * side;
   const z = spot.z - fz * back - fx * side;
   const ground = world.groundAt(x, z, MOVEMENT.radius, spot.y + 0.5);

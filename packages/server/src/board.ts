@@ -21,6 +21,7 @@ import {
   type Profile,
 } from '@mes/shared';
 import type {
+  FactsMaps,
   BoardContent,
   Day,
   Edit,
@@ -38,6 +39,9 @@ import type {
   PlayerRow,
   PlayerStats,
   RaidDetail,
+  RecordedRaid,
+  StoredFacts,
+  StoredRecordings,
   RaidRow,
 } from './board-types';
 import {
@@ -54,6 +58,7 @@ import { body, isObject } from './errors';
 import { AT_VERSION, parseProfile, profileResponse, writeProfile } from './profiles';
 import { closedRaids, raidSwitches } from './raid-switches';
 import { LATE_MS, raidRunning } from './social';
+import { recordingParts } from './recordings';
 import { TESTERS } from './testers';
 import { insightRoutes } from './board-insights';
 import { gearWorth as gearWorthOf, inGrid, itemsWorth } from './worth';
@@ -352,6 +357,19 @@ function dayStarts(): number[] {
 }
 
 /** The board on one database. */
+/** The most recorded raids the Recordings page lists. */
+const RECORDINGS_LISTED = 200;
+
+/** The most raids' facts a map's page is given. */
+const FACTS_LISTED = 300;
+
+function base64(bytes: Uint8Array): string {
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 0x8000)
+    text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(text);
+}
+
 export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
   const app = new Hono();
   // Reading a profile is the slow part, so each is worked out once per version.
@@ -648,6 +666,102 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
       worth: end?.gear ? gearWorth(end.gear) : 0,
       killed: end?.killed ?? [],
       searched: end?.searched ?? 0,
+    });
+  });
+
+  // Recorded raids (docs/features/replays.md). Testers' raids are listed too, marked: a
+  // recording is for finding a bug, and a scripted raid's is as good as any for that.
+  app.get('/recordings', async (c) => {
+    const rooms = await all<{
+      room: string;
+      at: number;
+      recordings: number;
+      bytes: number;
+    }>(
+      `SELECT room, max(at) AS at, count(DISTINCT seg) AS recordings, sum(length(data)) AS bytes
+       FROM raid_recordings GROUP BY room ORDER BY at DESC LIMIT ?`,
+      RECORDINGS_LISTED,
+    ).catch((err: unknown) => {
+      if (String(err).includes('no such table'))
+        throw new Refused(
+          "This database has no recordings table yet: the next deploy's migration brings it.",
+        );
+      throw err;
+    });
+    const players = rooms.length
+      ? await all<{
+          room: string;
+          raid: string;
+          outcome: string | null;
+          detail: string | null;
+          username: string;
+          tester: number;
+        }>(
+          `SELECT r.room, r.raid, r.outcome, json_extract(r.result, '$.detail') AS detail,
+                  a.username, a.tester
+           FROM raids r JOIN accounts a ON a.id = r.account_id
+           WHERE r.room IN (${rooms.map(() => '?').join(',')}) ORDER BY a.username`,
+          ...rooms.map((r) => r.room),
+        )
+      : [];
+    return c.json<RecordedRaid[]>(
+      rooms.map((r) => {
+        const theirs = players.filter((p) => p.room === r.room);
+        return {
+          ...r,
+          raid: theirs[0]?.raid ?? null,
+          players: theirs.map((p) => ({
+            name: p.username,
+            outcome: p.outcome,
+            detail: p.detail,
+            tester: p.tester === 1,
+          })),
+        };
+      }),
+    );
+  });
+
+  app.get('/recordings/:room', async (c) => {
+    const parts = await recordingParts(db, c.req.param('room'));
+    if (!parts.length) throw new Refused('no recording of that raid');
+    const out: StoredRecordings = { recordings: [] };
+    for (const p of parts) {
+      let rec = out.recordings.at(-1);
+      if (rec?.seg !== p.seg) out.recordings.push((rec = { seg: p.seg, parts: [] }));
+      // A part missing would put every later one out of place: the viewer is told by a gap.
+      while (rec.parts.length < p.seq) rec.parts.push('');
+      rec.parts.push(base64(p.data));
+    }
+    return c.json(out);
+  });
+
+  // Raids' facts (docs/features/replays.md → Analytics): the maps that have any, then one
+  // map's, newest first. The page adds them up: here they're only handed over.
+  app.get('/facts', async (c) => {
+    const maps = await all<{ map: string; raids: number }>(
+      'SELECT map, count(*) AS raids FROM raid_facts GROUP BY map ORDER BY map',
+    ).catch((err: unknown) => {
+      if (String(err).includes('no such table'))
+        throw new Refused(
+          "This database has no raid facts table yet: the next deploy's migration brings it.",
+        );
+      throw err;
+    });
+    return c.json<FactsMaps>({ maps });
+  });
+
+  app.get('/facts/:map', async (c) => {
+    const [rows, testers] = await Promise.all([
+      all<{ room: string; at: number; build: string; data: ArrayBuffer | number[] | Uint8Array }>(
+        'SELECT room, at, build, data FROM raid_facts WHERE map = ? ORDER BY at DESC LIMIT ?',
+        c.req.param('map'),
+        FACTS_LISTED,
+      ),
+      all<{ id: string }>('SELECT id FROM accounts WHERE tester = 1'),
+    ]);
+    return c.json<StoredFacts>({
+      raids: rows.map((r) => ({ ...r, data: base64(new Uint8Array(r.data)) })),
+      testers: testers.map((t) => t.id),
     });
   });
 

@@ -4,6 +4,11 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+// Engines differ in the last bit of these, and a raid must run the same on all of them
+// (docs/features/replays.md): the sim uses its own, from shared math.ts.
+const OWN_MATH =
+  "Use the sim's own math (shared math.ts: dsin, dcos, datan2, dexp, dlog, dpow, hypot): the engine's differs between runtimes.";
+
 export default tseslint.config(
   {
     ignores: [
@@ -68,7 +73,8 @@ export default tseslint.config(
     // back from a checkpoint as it was: nothing in it is random but the raid's own rng, and
     // nothing reads the clock (time is the tick). A seed for looks, outside a raid: looks-seed.ts.
     files: ['packages/shared/src/{sim,net,world,nav,inventory}/**/*.ts'],
-    ignores: ['**/*.test.ts'],
+    // roads.ts is the map compiler's: it never runs in a raid.
+    ignores: ['**/*.test.ts', 'packages/shared/src/world/roads.ts'],
     rules: {
       'no-restricted-properties': [
         'error',
@@ -79,6 +85,25 @@ export default tseslint.config(
           property: 'now',
           message: 'The sim counts ticks; it has no clock.',
         },
+        { object: 'Math', property: 'sin', message: OWN_MATH },
+        { object: 'Math', property: 'cos', message: OWN_MATH },
+        { object: 'Math', property: 'tan', message: OWN_MATH },
+        { object: 'Math', property: 'asin', message: OWN_MATH },
+        { object: 'Math', property: 'acos', message: OWN_MATH },
+        { object: 'Math', property: 'atan', message: OWN_MATH },
+        { object: 'Math', property: 'atan2', message: OWN_MATH },
+        { object: 'Math', property: 'exp', message: OWN_MATH },
+        { object: 'Math', property: 'expm1', message: OWN_MATH },
+        { object: 'Math', property: 'log', message: OWN_MATH },
+        { object: 'Math', property: 'log2', message: OWN_MATH },
+        { object: 'Math', property: 'log10', message: OWN_MATH },
+        { object: 'Math', property: 'log1p', message: OWN_MATH },
+        { object: 'Math', property: 'pow', message: OWN_MATH },
+        { object: 'Math', property: 'cbrt', message: OWN_MATH },
+        { object: 'Math', property: 'sinh', message: OWN_MATH },
+        { object: 'Math', property: 'cosh', message: OWN_MATH },
+        { object: 'Math', property: 'tanh', message: OWN_MATH },
+        { object: 'Math', property: 'hypot', message: OWN_MATH },
       ],
     },
   },

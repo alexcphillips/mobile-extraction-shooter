@@ -52,6 +52,15 @@ export function equipLoadout(c: Character, items: ItemDb, loadout: LoadoutDef, r
   const share = loadout.spares.byLevel[Math.min(6, Math.max(1, level)) - 1]!;
   const spare = Math.round(nextRange(rng, lo, hi) * share);
   giveWeapon(c, items, w.item, attachments, ammo);
+  // A sidearm beside a long gun (AI-35): loaded, holstered, with no spares.
+  if (loadout.sidearms?.length && gunDef.hold !== 'pistol') {
+    const s = byWeight(rng, loadout.sidearms);
+    if (s.item !== null) {
+      const hand = c.gear.hand;
+      giveWeapon(c, items, s.item, [], byWeight(rng, s.ammo!).item);
+      c.gear.hand = hand;
+    }
+  }
   c.gear.helmet = rollArmor(items, loadout.helmets, rng);
   // GZ-2: a headset, kept off under a helmet that covers the ears (the helmet wins).
   rollContainer(c, items, 'headset', loadout.headsets, rng);

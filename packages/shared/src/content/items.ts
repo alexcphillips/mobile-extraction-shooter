@@ -18,6 +18,7 @@ import {
 import { placeholderModel } from './placeholder-models';
 import { RETIRED_PLATES } from './retired-plates';
 import { idSchema } from './schema';
+import { dlog, dpow } from '../math';
 
 export {
   ATTACHMENT_KINDS,
@@ -236,17 +237,17 @@ export const PELLET_SPREAD_AT = 35;
 /** What this many points of a curved stat comes to (clamped to 0–100). */
 export function statAt(stat: CurvedStat, points: number): number {
   const c = STAT_CURVES[stat];
-  return c.at0 * (c.at100 / c.at0) ** (clampPoints(points) / 100);
+  return c.at0 * dpow(c.at100 / c.at0, clampPoints(points) / 100);
 }
 /** The points a value of a curved stat sits at, unclamped and unrounded. */
 export function pointsFor(stat: CurvedStat, value: number): number {
   const c = STAT_CURVES[stat];
-  return (100 * Math.log(value / c.at0)) / Math.log(c.at100 / c.at0);
+  return (100 * dlog(value / c.at0)) / dlog(c.at100 / c.at0);
 }
 /** The points that multiply a curved stat by this (a change, not a level). */
 export function pointsForScale(stat: CurvedStat, scale: number): number {
   const c = STAT_CURVES[stat];
-  return (100 * Math.log(scale)) / Math.log(c.at100 / c.at0);
+  return (100 * dlog(scale)) / dlog(c.at100 / c.at0);
 }
 
 /**

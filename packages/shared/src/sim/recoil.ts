@@ -2,7 +2,7 @@ import { nextFloat } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { isCrouched, isProne } from './movement';
 import type { Character, SimState } from './state';
-import { hypot } from '../math';
+import { dcos, dexp, dsin, hypot } from '../math';
 
 /*
  * Recoil (2026-11-04, the user's spec, after Delta Force and Tarkov): each shot kicks a
@@ -122,13 +122,13 @@ export function punchAim(state: SimState, c: Character, hp: number): void {
   const size = Math.min(most - off, Math.min(PUNCH.most, PUNCH.base + PUNCH.perHp * hp) * DEG);
   if (size <= 0) return;
   const angle = (punchRoll(state.tick, c.id) * 2 - 1) * PUNCH.spread * DEG;
-  c.recoilPitch += size * Math.cos(angle);
-  c.recoilYaw += size * Math.sin(angle);
+  c.recoilPitch += size * dcos(angle);
+  c.recoilYaw += size * dsin(angle);
 }
 
 /** A number in [0, 1) from the tick and an id, the same every time. */
 function punchRoll(tick: number, id: number): number {
-  const x = Math.sin(tick * 12.9898 + id * 78.233) * 43758.5453;
+  const x = dsin(tick * 12.9898 + id * 78.233) * 43758.5453;
   return x - Math.floor(x);
 }
 
@@ -183,14 +183,14 @@ export function kickRecoil(
         : RECOIL.earlyKick;
   const scale = burst * recoilScale(c) * DEG;
   r.shots++;
-  const rise = up * scale * Math.cos(angle * DEG);
+  const rise = up * scale * dcos(angle * DEG);
   let along = 1;
   if (stableAfter > 0 && r.shots > stableAfter && rise > 0) {
     along = Math.max(0, Math.min(1, ((r.hold ?? r.kickPitch) - r.kickPitch) / rise));
   }
   r.kickPitch = Math.min(RECOIL.maxUp * DEG, r.kickPitch + rise * along);
   r.kickYaw +=
-    up * scale * Math.sin(angle * DEG) * along + side * scale * (nextFloat(state.rng) * 2 - 1);
+    up * scale * dsin(angle * DEG) * along + side * scale * (nextFloat(state.rng) * 2 - 1);
   if (r.shots === stableAfter) r.hold = r.kickPitch;
 }
 
@@ -207,7 +207,7 @@ export function kickRecoil(
 export function gunRecoil(recoil: number, aim: number, zoom = 1): number {
   const r = Math.abs(recoil);
   const max = RECOIL.aimedMax * DEG;
-  const eased = max * (1 - Math.exp((-RECOIL.aimedShare * r) / max));
+  const eased = max * (1 - dexp((-RECOIL.aimedShare * r) / max));
   return (aim * Math.sign(recoil) * (eased + RECOIL.aimedTail * r)) / zoom;
 }
 
@@ -225,9 +225,9 @@ function springStep(x: number, v: number, to: number, w: number): void {
   const wd = w * Math.sqrt(1 - z * z);
   const d = x - to;
   const b = (v + z * w * d) / wd;
-  const e = Math.exp(-z * w * DT);
-  const cos = Math.cos(wd * DT);
-  const sin = Math.sin(wd * DT);
+  const e = dexp(-z * w * DT);
+  const cos = dcos(wd * DT);
+  const sin = dsin(wd * DT);
   springX = to + e * (d * cos + b * sin);
   springV = e * (v * cos - (z * w * b + wd * d) * sin);
 }
@@ -248,8 +248,8 @@ export function settleRecoil(c: Character, snap: number, recovery: number, trigg
   r.idle = trigger ? 0 : r.idle + DT;
   const over = r.idle >= RECOIL.resetTime;
   if (over) r.shots = 0;
-  r.kickPitch *= Math.exp(-recovery * (over ? RECOIL.afterBurst : RECOIL.inBurst) * DT);
-  r.kickYaw *= Math.exp(-recovery * (over ? RECOIL.afterBurst : 1) * DT);
+  r.kickPitch *= dexp(-recovery * (over ? RECOIL.afterBurst : RECOIL.inBurst) * DT);
+  r.kickYaw *= dexp(-recovery * (over ? RECOIL.afterBurst : 1) * DT);
   springStep(c.recoilPitch, r.speedPitch, r.kickPitch, snap);
   c.recoilPitch = springX;
   r.speedPitch = springV;

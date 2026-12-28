@@ -1,6 +1,6 @@
 import { CellWalk, StaticGrid } from './grid';
 import { HeightGrid, setHit, type HeightGridDef, type SurfaceHit } from './terrain';
-import { hypot, hypot3 } from '../math';
+import { dcos, dsin, hypot, hypot3 } from '../math';
 
 /*
  * Rotation convention (matches three.js rotation.y): a local point (lx, lz) on something
@@ -165,6 +165,18 @@ export interface WorldDef {
    * ai.ts). Not solid to movement, shots, grenades or sound.
    */
   foliage?: readonly BoxDef[];
+  /** The map's hand-marked AI spots (AI-32b): the nav grid marks its nodes from them. */
+  spots?: readonly SpotDef[];
+}
+
+/** A spot a map marks by hand for its AI (the map's aiSpot markers, compiled). */
+export interface SpotDef {
+  x: number;
+  y: number;
+  z: number;
+  kind: 'forbid' | 'cover' | 'hold' | 'overwatch';
+  /** Meters round it that it covers; 0 for its own node alone. */
+  radius: number;
 }
 
 /** A body of water: a rectangle centered on (x, z), half-extents hx, hz, turned by yaw. */
@@ -185,8 +197,8 @@ export function waterLevelAt(water: readonly WaterDef[], x: number, z: number): 
     if (w.level <= best) continue;
     const dx = x - w.x;
     const dz = z - w.z;
-    const c = Math.cos(w.yaw);
-    const s = Math.sin(w.yaw);
+    const c = dcos(w.yaw);
+    const s = dsin(w.yaw);
     // Into its frame: yaw turns local +x to (cos, −sin) in world x, z.
     if (Math.abs(dx * c - dz * s) <= w.hx && Math.abs(dx * s + dz * c) <= w.hz) best = w.level;
   }
@@ -260,6 +272,8 @@ export class CollisionWorld {
   /** Bodies of water; empty with none. */
   readonly water: readonly WaterDef[];
   readonly ladders: readonly Ladder[];
+  /** The map's hand-marked AI spots (WorldDef.spots). */
+  readonly spots: readonly SpotDef[];
   readonly doors: readonly DoorDef[];
   /**
    * The doors by DOOR_CELL square, each in the one its middle is in: doorCellStart[k] to
@@ -358,10 +372,7 @@ export class CollisionWorld {
     const wires = def.wires ?? [];
     this.wires = new Float64Array(wires.length * WIRE_STRIDE);
     wires.forEach((w, k) =>
-      this.wires.set(
-        [w.x, w.y, w.z, w.hx, w.hy, w.hz, Math.cos(w.yaw), Math.sin(w.yaw)],
-        k * WIRE_STRIDE,
-      ),
+      this.wires.set([w.x, w.y, w.z, w.hx, w.hy, w.hz, dcos(w.yaw), dsin(w.yaw)], k * WIRE_STRIDE),
     );
     this.firstDoor = def.boxes.length + def.ramps.length;
     this.firstGlass = this.firstDoor + this.doors.length;
@@ -420,7 +431,8 @@ export class CollisionWorld {
     this.grid = new StaticGrid(t.minX, t.minZ, t.maxX - t.minX, t.maxZ - t.minZ, GRID_CELL, rects);
     this.bounds = rects;
     this.found = new Uint32Array(this.solidCount);
-    this.ladders = def.ladders.map((l) => ({ ...l, nx: Math.sin(l.yaw), nz: Math.cos(l.yaw) }));
+    this.ladders = def.ladders.map((l) => ({ ...l, nx: dsin(l.yaw), nz: dcos(l.yaw) }));
+    this.spots = def.spots ?? [];
   }
 
   isDoorOpen(door: number): boolean {
@@ -541,8 +553,8 @@ export class CollisionWorld {
     top1: number,
   ): void {
     const top = Math.max(top0, top1);
-    const c = Math.cos(yaw);
-    const sn = Math.sin(yaw);
+    const c = dcos(yaw);
+    const sn = dsin(yaw);
     this.s.set([x, z, hx, hz, c, sn, bottom, top0, top1, 0, bottom, 0, 0, top], i * STRIDE);
   }
 
@@ -1075,22 +1087,13 @@ function doorPose(
   const top = d.y + d.height;
   if (pose === 0) return [d.x, d.z, hw, d.thickness / 2, d.yaw, d.y, top, top];
   // Turned 90° about the hinge, so the free edge swings towards +z (pose 1) or −z (pose 2).
-  const c = Math.cos(d.yaw);
-  const s = Math.sin(d.yaw);
+  const c = dcos(d.yaw);
+  const s = dsin(d.yaw);
   const hx = d.x + side * hw * c;
   const hz = d.z - side * hw * s;
   const yaw = d.yaw + ((pose === 1 ? side : -side) * Math.PI) / 2;
   const lx = -side * hw;
-  return [
-    hx + lx * Math.cos(yaw),
-    hz - lx * Math.sin(yaw),
-    hw,
-    d.thickness / 2,
-    yaw,
-    d.y,
-    top,
-    top,
-  ];
+  return [hx + lx * dcos(yaw), hz - lx * dsin(yaw), hw, d.thickness / 2, yaw, d.y, top, top];
 }
 
 /** A solid's bounding rectangle in x, z: min x, min z, max x, max z. */

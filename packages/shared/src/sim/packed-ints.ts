@@ -14,7 +14,7 @@ for (let i = 0; i < B64.length; i++) B64_AT[B64.charCodeAt(i)] = i;
 export function packInts(nums: readonly number[]): string {
   const bytes: number[] = [];
   for (const n of nums) {
-    if (!Number.isInteger(n) || Math.abs(n) >= 2 ** 30) throw new Error(`can't pack ${n}`);
+    if (!Number.isInteger(n) || Math.abs(n) >= 0x40000000) throw new Error(`can't pack ${n}`);
     let z = n < 0 ? -2 * n - 1 : 2 * n;
     while (z >= 0x80) {
       bytes.push((z & 0x7f) | 0x80);

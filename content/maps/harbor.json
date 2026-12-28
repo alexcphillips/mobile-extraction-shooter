@@ -102257,6 +102257,44 @@
             },
             {
               "type": "patrol",
+              "id": "pt-containers",
+              "points": [
+                { "pos": [234.75, 8.32, 221.75], "wait": 4, "radius": 1.5 },
+                { "pos": [247.75, 8.32, 219.25], "wait": 4, "radius": 1.5 },
+                { "pos": [247.75, 8.32, 233.75], "wait": 4, "radius": 1.5 },
+                { "pos": [247.75, 8.32, 243.25], "wait": 4, "radius": 1.5 },
+                { "pos": [237.25, 8.32, 257.75], "wait": 4, "radius": 1.5 },
+                { "pos": [231.75, 8.32, 243.25], "wait": 4, "radius": 1.5 },
+                { "pos": [231.75, 8.32, 231.25], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-containers-1",
+              "pos": [234.75, 8.32, 221.75],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-containers",
+              "oneOf": "harbor-containers",
+              "radius": 1.5,
+              "chance": 0.6,
+              "group": [1, 2]
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-containers-2",
+              "pos": [237.25, 8.32, 257.75],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-containers",
+              "oneOf": "harbor-containers",
+              "radius": 1.5,
+              "chance": 0.6,
+              "group": [1, 2]
+            },
+            {
+              "type": "patrol",
               "id": "pt-coastguard",
               "points": [
                 { "pos": [81.75, 16.14, 60.75], "wait": 4, "radius": 1.5 },
@@ -102713,6 +102751,22 @@
             },
             {
               "type": "poi",
+              "id": "poi-containers-1",
+              "pos": [234.75, 8.32, 221.75],
+              "kind": "loot",
+              "radius": 10,
+              "area": "depot"
+            },
+            {
+              "type": "poi",
+              "id": "poi-containers-2",
+              "pos": [237.25, 8.32, 257.75],
+              "kind": "loot",
+              "radius": 10,
+              "area": "depot"
+            },
+            {
+              "type": "poi",
               "id": "poi-coastguard-1",
               "pos": [81.75, 16.14, 60.75],
               "kind": "loot",
@@ -102971,14 +103025,6 @@
               "kind": "loot",
               "radius": 10,
               "area": "rail"
-            },
-            {
-              "type": "poi",
-              "id": "poi-containers-1",
-              "pos": [238.75, 8.32, 221.75],
-              "kind": "loot",
-              "radius": 10,
-              "area": "depot"
             },
             {
               "type": "poi",
@@ -272418,9 +272464,9 @@
       "dorms-grounds": "218d7557180e",
       "west-portal": "208454087bf8",
       "rail-end": "1917adc1465c",
-      "ai/scavs-at-the-places": "143867849733",
+      "ai/scavs-at-the-places": "d1fc3893c5de",
       "ai/roaming-scavs": "ff28b7d0a910",
-      "ai/points-of-interest": "b1711cf72c35",
+      "ai/points-of-interest": "ab418762107a",
       "ai": "b9ae3b4b3576",
       "props": "a1b30788409a",
       "woods/trees": "fae8b004df9a",

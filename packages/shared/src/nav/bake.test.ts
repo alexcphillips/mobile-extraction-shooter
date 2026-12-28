@@ -51,6 +51,9 @@ describe('nav bake (PT-17)', () => {
     expect([...loaded.columnStart]).toEqual([...live.columnStart]);
     expect([...loaded.nodeColumn]).toEqual([...live.nodeColumn]);
     expect([...loaded.component]).toEqual([...live.component]);
+    expect([...loaded.clearance]).toEqual([...live.clearance]);
+    expect([...loaded.cover]).toEqual([...live.cover]);
+    expect([...loaded.over]).toEqual([...live.over]);
     expect(loaded.regions.count).toBe(live.regions.count);
     expect(loaded.regions.parts()).toEqual(live.regions.parts());
     // Locking the door cuts the same links on both.

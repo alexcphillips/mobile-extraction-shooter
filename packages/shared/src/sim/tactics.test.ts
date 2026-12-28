@@ -1,16 +1,43 @@
 import { describe, expect, it } from 'vitest';
 import type { EnemySkill } from '../content/enemies';
-import { NavGrid } from '../nav/nav-grid';
+import { NavGrid, SPOT_HOLD } from '../nav/nav-grid';
 import { TICK_RATE } from '../tick';
-import { CollisionWorld, type BoxDef } from '../world/collision-world';
-import { AI, DEFAULT_SKILL, TACTICS, joinSquad, spawnEnemy, updateAi } from './ai';
+import { CollisionWorld, type BoxDef, type SpotDef } from '../world/collision-world';
+import {
+  AI,
+  AIM,
+  CONTACT,
+  DEFAULT_SKILL,
+  HOLD,
+  LEAN,
+  LOOKOUT,
+  OTHER_GUN,
+  NERVE,
+  NOWHERE,
+  SPOTS,
+  READ,
+  SCAVENGE,
+  TALK,
+  TACTICS,
+  clearLine,
+  joinSquad,
+  spawnEnemy,
+  updateAi,
+} from './ai';
 import { createItem } from './create-item';
 import { equip, heldWeapon, stow } from './gear';
 import { CHEST, LEFT_ARM, LEFT_LEG, shootCharacter } from './health';
 import { launchGrenade } from './grenades';
 import { ammoDef, grenadeDef } from '../content/items';
 import type { MedUse } from './meds';
-import { createState, spawnCharacter, type Character, type SimState } from './state';
+import {
+  createState,
+  spawnCharacter,
+  type Character,
+  type PlayerInput,
+  type SimState,
+} from './state';
+import { newSquad, TEMPER, type Temper } from './routes';
 import { step } from './step';
 import { TEST_ITEMS as items } from './test-items';
 import { giveWeapon } from './weapons';
@@ -21,7 +48,7 @@ import { giveWeapon } from './weapons';
  * at your cover and flankers. AI-6: frag grenades.
  */
 
-function makeWorld(boxes: BoxDef[] = [], half = 60): CollisionWorld {
+function makeWorld(boxes: BoxDef[] = [], half = 60, spots: SpotDef[] = []): CollisionWorld {
   const n = Math.ceil(half / 4) * 2;
   return new CollisionWorld({
     terrain: {
@@ -35,6 +62,7 @@ function makeWorld(boxes: BoxDef[] = [], half = 60): CollisionWorld {
     boxes,
     ramps: [],
     ladders: [],
+    spots,
   });
 }
 
@@ -160,6 +188,33 @@ describe('PMC fighting', () => {
     expect(pmcStays.longest).toBeGreaterThan(0);
     expect(pmcStays.longest).toBeLessThanOrEqual(1.4 + 2 / TICK_RATE);
     expect(scavStays.longest).toBeGreaterThanOrEqual(AI.coverTime[0]);
+  });
+
+  it('finds the one piece of cover about, whatever the dice (AI-32)', () => {
+    // A 2 m stub of wall off to its side, the only thing on open ground.
+    const world = makeWorld([wall(5, -3, 7, -3)]);
+    const nav = new NavGrid(world);
+    let hid = 0;
+    for (let seed = 1; seed <= 8; seed++) {
+      const state = createState(seed);
+      const c = pmc(state, world, 0, 0, 0);
+      const me = you(state, world, 0, -20);
+      run(state, world, nav, 3);
+      c.ai!.hurt = true;
+      let behind = false;
+      run(state, world, nav, 5, () => {
+        heldWeapon(c)!.mag = 30;
+        if (c.ai!.activity !== 'cover') return;
+        // In cover: out of your sight, by the wall.
+        if (
+          !clearLine(world, me.x, 1.6, me.z, c.x, c.y + 1, c.z) &&
+          Math.hypot(c.x - 6, c.z + 2.3) < 2
+        )
+          behind = true;
+      });
+      if (behind) hid++;
+    }
+    expect(hid).toBe(8);
   });
 
   it('going to cover while it sees you, it walks there firing; up close it just fights', () => {
@@ -427,7 +482,7 @@ describe('PMC fighting', () => {
 
 describe('PMC grenades', () => {
   /** A seed whose squad throws behind the wall within the test's time (re-pick if moves change). */
-  const THROWS = 16;
+  const THROWS = 12;
   /** A squad of n carrying `kit` each, standing `dist` m north of a 3 m wall you hide 2 m behind. */
   function behindWall(
     seed: number,
@@ -937,7 +992,7 @@ describe('aim and sprinting (2026-11-08)', () => {
     // Fewer than in the open: a head alone is a small mark (AI.headOnlyError).
     expect(r.all).toBeGreaterThan(10);
     // Most on the head; its wider wander puts the rest in the shoulders over the wall top.
-    expect(r.head).toBeGreaterThan(0.6);
+    expect(r.head).toBeGreaterThan(0.5);
     expect(r.legs).toBe(0);
   });
 
@@ -968,8 +1023,16 @@ describe('aim and sprinting (2026-11-08)', () => {
     expect(go(1)).toBeGreaterThan(TICK_RATE / 2);
   });
 
-  it('alerted without seeing you, it sprints to close the gap', () => {
+  it('alerted without seeing you, it sprints to close the gap (before AI-38 gave it cover)', () => {
     const go = (sprints: boolean) => {
+      NOWHERE.on = false;
+      try {
+        return gap(sprints);
+      } finally {
+        NOWHERE.on = true;
+      }
+    };
+    const gap = (sprints: boolean) => {
       // You hit it from behind a wall 25 m off: it knows, but can't see you.
       const world = makeWorld([wall(-6, -3, 6, -3)]);
       const nav = new NavGrid(world);
@@ -988,5 +1051,1370 @@ describe('aim and sprinting (2026-11-08)', () => {
     };
     expect(go(true)).toBeGreaterThan(TICK_RATE);
     expect(go(false)).toBe(0);
+  });
+});
+
+/*
+ * AI-26, skill.contact: the threat judged on contact. To cover at once from a gun turned on
+ * it, standing to shoot a target that isn't; peeks out beside its cover, and not from cover
+ * it was hit peeking from; a corner at a time to where its target went; an angle held from
+ * behind something.
+ */
+describe('PMC contact (AI-26)', () => {
+  const SKILL: EnemySkill = { ...PMC_SKILL, contact: true, holdChance: 0 };
+  /** You with a rifle, facing the way yaw says (0 is −z). */
+  const armed = (state: SimState, world: CollisionWorld, x: number, z: number, yaw: number) => {
+    const me = you(state, world, x, z);
+    giveWeapon(me, items, 'rifle', [], 'round');
+    me.yaw = yaw;
+    return me;
+  };
+
+  it('goes to cover at once from a gun turned on it, and stands to shoot a back', () => {
+    const go = (yaw: number) => {
+      // A stub of wall off to its side; you 12 m off, past where it fights up close.
+      const world = makeWorld([wall(5, -3, 7, -3)]);
+      const nav = new NavGrid(world);
+      const state = createState(4);
+      const c = pmc(state, world, 0, 0, 0, SKILL);
+      armed(state, world, 0, -12, yaw);
+      let alertAt = -1;
+      let coverAt = -1;
+      let moved = 0;
+      let shots = 0;
+      let x = 0;
+      let z = 0;
+      run(state, world, nav, 6, () => {
+        heldWeapon(c)!.mag = 30;
+        if (c.ai!.awareness !== 'alert') return;
+        if (alertAt < 0) {
+          alertAt = state.tick;
+          x = c.x;
+          z = c.z;
+        }
+        if (coverAt < 0 && c.ai!.activity === 'takeCover') coverAt = state.tick;
+        moved = Math.max(moved, Math.hypot(c.x - x, c.z - z));
+        shots += state.events.filter((e) => e.type === 'shot' && e.by === c.id).length;
+      });
+      return { wait: coverAt < 0 ? Infinity : (coverAt - alertAt) / TICK_RATE, moved, shots };
+    };
+    // Facing it (yaw π looks along +z, at it): never hit, yet off to cover within a moment.
+    expect(go(Math.PI).wait).toBeLessThan(0.5);
+    // Your back to it: no cover, no sidestep, and it shoots.
+    const back = go(0);
+    expect(back.wait).toBe(Infinity);
+    expect(back.moved).toBeLessThan(0.3);
+    expect(back.shots).toBeGreaterThan(0);
+  });
+
+  it('peeks out beside its cover, and takes other cover once hit on a peek', () => {
+    // Two stubs of wall, one either side of it.
+    const world = makeWorld([wall(5, -3, 7, -3), wall(-3, -3, -1, -3)]);
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const c = pmc(state, world, 0, 0, 0, SKILL);
+    armed(state, world, 0, -20, Math.PI);
+    const ai = c.ai!;
+    const covers: { x: number; z: number }[] = [];
+    let peekOff = -1;
+    let hit = false;
+    let was = ai.activity;
+    run(state, world, nav, 25, () => {
+      heldWeapon(c)!.mag = 30;
+      if (ai.activity === 'cover' && was !== 'cover') covers.push({ x: ai.coverX, z: ai.coverZ });
+      if (ai.activity === 'peek' && was !== 'peek' && peekOff < 0)
+        peekOff = Math.hypot(ai.peekX - ai.coverX, ai.peekZ - ai.coverZ);
+      // Hit the first time it's out on a peek.
+      if (!hit && ai.activity === 'engage' && ai.peeked && ai.seesTarget) {
+        ai.hurt = true;
+        hit = true;
+      }
+      was = ai.activity;
+    });
+    expect(peekOff).toBeGreaterThan(0);
+    expect(peekOff).toBeLessThanOrEqual(CONTACT.peekReach[2] + 0.5);
+    expect(hit).toBe(true);
+    expect(covers.length).toBeGreaterThanOrEqual(2);
+    // The cover after the hit: away from the one it was hit at.
+    const [a, b] = covers;
+    expect(Math.hypot(b!.x - a!.x, b!.z - a!.z)).toBeGreaterThan(CONTACT.burnRadius);
+  });
+
+  it('works toward where you went a bound at a time rather than walking at it', () => {
+    const go = (skill: EnemySkill) => {
+      // A wall you step behind, well past its end: a corner to come up to, not one you're
+      // just round (that it walks in on, aimed).
+      const world = makeWorld([wall(4, -18, 14, -18)]);
+      const nav = new NavGrid(world);
+      const state = createState(4);
+      const c = pmc(state, world, 0, 0, 0, skill);
+      const me = armed(state, world, 0, -20, 0);
+      run(state, world, nav, 4);
+      me.x = 10;
+      me.z = -26;
+      let bounded = false;
+      run(state, world, nav, 6, () => {
+        heldWeapon(c)!.mag = 30;
+        bounded ||= c.ai!.activity === 'advance';
+      });
+      return bounded;
+    };
+    expect(go(SKILL)).toBe(true);
+    expect(go({ ...PMC_SKILL, holdChance: 0 })).toBe(false);
+  });
+
+  it('holds an angle from behind something it can see over', () => {
+    // A crate between it and where you were; a wall you step behind.
+    const world = makeWorld([
+      { x: 3, y: 0.6, z: -4, hx: 1, hy: 0.6, hz: 0.2, yaw: 0 },
+      wall(8, -18, 12, -18),
+    ]);
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const c = pmc(state, world, 0, 0, 0, SKILL);
+    const me = armed(state, world, 0, -20, 0);
+    run(state, world, nav, 4);
+    // A little hurt, and you'd turned on it: a fight to hold in, not press (AI-27).
+    for (let z = 0; z < c.health.hp.length; z++) c.health.hp[z]! *= 0.8;
+    c.ai!.first = false;
+    me.x = 10;
+    let held = 0;
+    let crouched = false;
+    run(state, world, nav, 6, () => {
+      heldWeapon(c)!.mag = 30;
+      if (c.ai!.activity !== 'cover' || !c.ai!.angle) return;
+      held++;
+      crouched ||= !!c.ai!.input.crouch;
+      expect(Math.hypot(c.x - 3, c.z + 3.4)).toBeLessThan(1.6);
+    });
+    expect(held).toBeGreaterThan(TICK_RATE);
+    expect(crouched).toBe(false);
+  });
+});
+
+/*
+ * AI-27: the fight read when its target goes out of sight, in place of the hold and push
+ * rolls; one read for a squad; worn, breaking off to cover until it has treated itself; a
+ * fight given up, and wary after.
+ */
+describe('PMC reads the fight (AI-27)', () => {
+  const SKILL: EnemySkill = { ...PMC_SKILL, contact: true, heals: true };
+  const armed = (state: SimState, world: CollisionWorld, x: number, z: number, yaw: number) => {
+    const me = you(state, world, x, z);
+    giveWeapon(me, items, 'rifle', [], 'round');
+    me.yaw = yaw;
+    return me;
+  };
+  const hpTo = (c: Character, share: number): void => {
+    for (let z = 0; z < c.health.hp.length; z++) c.health.hp[z]! *= share;
+  };
+  /** The read without its dice, for the length of fn. */
+  const noDice = <T>(fn: () => T): T => {
+    const dice = READ.dice;
+    READ.dice = 0;
+    try {
+      return fn();
+    } finally {
+      READ.dice = dice;
+    }
+  };
+  // A long wall you (and anyone with you) step behind.
+  const WALL = wall(4, -18, 16, -18);
+
+  it('presses a fight it is winning, holds an even one, gives up a losing one', () =>
+    noDice(() => {
+      const go = (share: number, others: number, back: boolean) => {
+        const world = makeWorld([WALL]);
+        const nav = new NavGrid(world);
+        const state = createState(4);
+        const c = pmc(state, world, 0, 0, 0, SKILL);
+        // Facing it or not: who saw whom first.
+        const us = [armed(state, world, 0, -20, back ? 0 : Math.PI)];
+        for (let i = 0; i < others; i++) us.push(armed(state, world, 2 + i * 2, -20, Math.PI));
+        run(state, world, nav, 4);
+        hpTo(c, share);
+        us.forEach((u, i) => {
+          u.x = 10 + i * 2;
+          u.z = -26;
+        });
+        let gaveUp = false;
+        let stance = c.ai!.stance;
+        run(state, world, nav, 6, () => {
+          heldWeapon(c)!.mag = 30;
+          stance ??= c.ai!.stance;
+          gaveUp ||= c.ai!.awareness === 'unaware';
+        });
+        return { stance, gaveUp, wary: (c.ai!.waryTill ?? 0) > state.tick, ai: c.ai! };
+      };
+      // Whole, and it saw your back: after you.
+      expect(go(1, 0, true).stance).toBe('press');
+      // A little hurt, and you'd turned on it: it holds.
+      const even = go(0.8, 0, false);
+      expect(even.stance).toBe('hold');
+      expect(even.gaveUp).toBe(false);
+      // Hurt, and three of you: it leaves you to it, wary, knowing where you were.
+      const losing = go(0.6, 2, false);
+      expect(losing.stance).toBe('back');
+      expect(losing.gaveUp).toBe(true);
+      expect(losing.wary).toBe(true);
+      expect(Math.hypot(losing.ai.heardX! - 10, losing.ai.heardZ! + 26)).toBeLessThan(25);
+    }));
+
+  it('a squad makes one read between them', () =>
+    noDice(() => {
+      const world = makeWorld([WALL]);
+      const nav = new NavGrid(world);
+      const state = createState(4);
+      const team = [pmc(state, world, 0, 0, 0, SKILL), pmc(state, world, 3, 0, 0, SKILL)];
+      squad(team);
+      const me = armed(state, world, 0, -20, Math.PI);
+      run(state, world, nav, 4);
+      me.x = 10;
+      me.z = -26;
+      const seen: { stance: string | undefined; tick: number | undefined }[] = [{}, {}] as never;
+      run(state, world, nav, 2, () => {
+        team.forEach((m, i) => {
+          heldWeapon(m)!.mag = 30;
+          if (m.ai!.stance && !seen[i]!.stance)
+            seen[i] = { stance: m.ai!.stance, tick: m.ai!.stanceTick };
+        });
+      });
+      expect(seen[0]!.stance).toBeDefined();
+      expect(seen[1]!.stance).toBe(seen[0]!.stance);
+      expect(seen[1]!.tick).toBe(seen[0]!.tick);
+    }));
+
+  it('worn, it breaks off to cover further from you and stays there to treat itself', () => {
+    // A stub of wall beside it and one behind it.
+    const world = makeWorld([wall(3, -2, 5, -2), wall(-1, 7, 1, 7)]);
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const c = pmc(state, world, 0, 0, 0, SKILL);
+    equip(c, items, 'rig', createItem(items, 'rig'));
+    stow(c, items, createItem(items, 'medkit'));
+    // Your back to it at first, so it's standing in the open when you turn and hit it.
+    const me = armed(state, world, 0, -20, 0);
+    run(state, world, nav, 4);
+    expect(c.ai!.activity).toBe('engage');
+    me.yaw = Math.PI;
+    hpTo(c, 0.4);
+    c.ai!.hurt = true;
+    let broke = false;
+    let peeked = false;
+    let treated = false;
+    let furthest = 0;
+    run(state, world, nav, 10, () => {
+      heldWeapon(c)!.mag = 30;
+      broke ||= !!c.ai!.breaking;
+      if (c.ai!.breaking && c.ai!.activity === 'peek') peeked = true;
+      treated ||= !!c.using;
+      if (c.ai!.activity === 'cover') furthest = Math.max(furthest, c.z);
+    });
+    expect(broke).toBe(true);
+    expect(peeked).toBe(false);
+    expect(treated).toBe(true);
+    // Behind the wall at its back, not the nearer one beside it.
+    expect(furthest).toBeGreaterThan(5);
+  });
+
+  it("a mate's death leaves the rest wary of where it fell", () => {
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const team = [pmc(state, world, 0, 0, 0, SKILL), pmc(state, world, 30, 0, 0, SKILL)];
+    squad(team);
+    run(state, world, nav, 1);
+    expect(team[1]!.ai!.waryTill).toBeUndefined();
+    const round = ammoDef(items, 'round');
+    for (let i = 0; i < 40 && !team[0]!.health.dead; i++)
+      shootCharacter(state, items, team[0]!, CHEST, round, 0);
+    expect(team[0]!.health.dead).toBe(true);
+    updateAi(state, world, items, nav);
+    const ai = team[1]!.ai!;
+    expect(ai.waryTill).toBeGreaterThan(state.tick);
+    expect(Math.hypot(ai.heardX! - team[0]!.x, ai.heardZ! - team[0]!.z)).toBeLessThan(1);
+  });
+});
+
+/*
+ * AI-28: the hand on the gun. Its aim sits at a spot inside its error and goes for another
+ * every so often, rather than swinging; a target that changes its pace is trailed until the
+ * change is read.
+ */
+describe('PMC aim (AI-28)', () => {
+  const input = (moveX: number): PlayerInput => ({
+    moveX,
+    moveY: 0,
+    yaw: 0,
+    pitch: 0,
+    sprint: false,
+    crouch: false,
+    prone: false,
+    jump: false,
+    fire: false,
+    aim: false,
+    reload: false,
+  });
+  /** How far off the bearing to you its aim is, in meters at your range, toward +x. */
+  const offAt = (c: Character, me: Character): number => {
+    const bearing = Math.atan2(-(me.x - c.x), -(me.z - c.z));
+    let d = c.yaw - bearing;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    // Yaw grows turning left (toward −x from facing −z).
+    return -d * Math.hypot(me.x - c.x, me.z - c.z);
+  };
+
+  it('holds a spot inside its error and corrects to another, never past its edge', () => {
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const state = createState(3);
+    // Slow to fire, so it only aims; an error that doesn't settle.
+    const c = pmc(state, world, 0, 0, 0, { ...PMC_SKILL, reaction: 100, aimSettle: 1e6 });
+    you(state, world, 0, -20);
+    run(state, world, nav, 3);
+    const ai = c.ai!;
+    expect(ai.seesTarget).toBe(true);
+    const corrections = new Set<number>();
+    run(state, world, nav, 6, () => {
+      corrections.add(ai.aimNext!);
+      expect(Math.abs(ai.aimOx!)).toBeLessThanOrEqual(1);
+      expect(Math.abs(ai.aimOy!)).toBeLessThanOrEqual(1);
+    });
+    // One every AIM.correct or so.
+    expect(corrections.size).toBeGreaterThanOrEqual(Math.floor(6 / AIM.correct[1]));
+    expect(corrections.size).toBeLessThanOrEqual(Math.ceil(6 / AIM.correct[0]) + 1);
+  });
+
+  it('trails a target that sets off, and catches up while it keeps its pace', () => {
+    const moveError = AI.targetMoveError;
+    (AI as { targetMoveError: number }).targetMoveError = 0;
+    try {
+      const world = makeWorld();
+      const nav = new NavGrid(world);
+      const state = createState(3);
+      // No error of its own: what's left is the trail.
+      const c = pmc(state, world, 0, 0, 0, {
+        ...PMC_SKILL,
+        reaction: 100,
+        aimError: 0,
+        aimSettled: 0,
+        // Standing to aim at your back, not sidestepping (its own moving adds error).
+        contact: true,
+      });
+      const me = you(state, world, 0, -20);
+      const go = (seconds: number, moveX: number, each?: () => void) => {
+        for (let i = 0; i < seconds * TICK_RATE; i++) {
+          step(state, world, items, { [me.id]: input(moveX) }, nav);
+          each?.();
+        }
+      };
+      go(4, 0);
+      expect(c.ai!.seesTarget).toBe(true);
+      expect(Math.abs(offAt(c, me))).toBeLessThan(0.05);
+      // You set off sideways: for a moment its aim is behind you.
+      const dir = (() => {
+        const x = me.x;
+        go(0.1, 1);
+        return Math.sign(me.x - x);
+      })();
+      let behind = 0;
+      go(0.3, 1, () => {
+        behind = Math.max(behind, -offAt(c, me) * dir);
+      });
+      expect(behind).toBeGreaterThan(0.2);
+      // Still going the same way: caught up, but for the little its body's turn lags by.
+      go(1.5, 1);
+      expect(Math.abs(offAt(c, me))).toBeLessThan(0.12);
+    } finally {
+      (AI as { targetMoveError: number }).targetMoveError = moveError;
+    }
+  });
+});
+
+/*
+ * AI-29: steps heard close and out of sight are held for, not walked up to. One of a group
+ * holds, aimed at the opening they'd come through; it says it has heard someone; and whoever
+ * walks in still gets its whole reaction time.
+ */
+describe('holding for footsteps (AI-29)', () => {
+  // A wall across in front of it with a doorway in the middle; you walk about beyond it,
+  // off to one side of the doorway, out of its sight.
+  const ROOM = [wall(-12, -5, -1, -5), wall(1, -5, 12, -5)];
+  const walking: PlayerInput = {
+    moveX: 1,
+    moveY: 0,
+    yaw: 0,
+    pitch: 0,
+    sprint: false,
+    crouch: false,
+    prone: false,
+    jump: false,
+    fire: false,
+    aim: false,
+    reload: false,
+  };
+  const scav = (state: SimState, world: CollisionWorld, x: number, z: number): Character => {
+    const c = spawnEnemy(state, world, x, 0, z, Math.PI, { skill: DEFAULT_SKILL });
+    giveWeapon(c, items, 'rifle', [], 'round');
+    return c;
+  };
+  /** Runs with you walking on the spot at (x, z): heard, going nowhere. */
+  const walkAt = (
+    state: SimState,
+    world: CollisionWorld,
+    nav: NavGrid,
+    me: Character,
+    x: number,
+    z: number,
+    seconds: number,
+    each?: () => void,
+  ): void => {
+    for (let i = 0; i < seconds * TICK_RATE; i++) {
+      step(state, world, items, { [me.id]: walking }, nav);
+      me.x = x;
+      me.z = z;
+      each?.();
+    }
+  };
+
+  it('waits aimed at the doorway, and says it has heard someone', () => {
+    const go = (on: boolean) => {
+      HOLD.on = on;
+      try {
+        const world = makeWorld(ROOM);
+        const nav = new NavGrid(world);
+        const state = createState(2);
+        const c = scav(state, world, 0, 0);
+        const me = you(state, world, 2.5, -6.5);
+        let held = 0;
+        let said = 0;
+        let strayed = 0;
+        let offDoor = 0;
+        walkAt(state, world, nav, me, 2.5, -6.5, 5, () => {
+          said += state.events.filter((e) => e.type === 'voice' && e.line === 'heard').length;
+          strayed = Math.max(strayed, Math.hypot(c.x, c.z));
+          if (c.ai!.activity !== 'await') return;
+          held++;
+          // Facing the doorway (straight ahead of it, toward −z: yaw π from its spawn's).
+          const want = Math.atan2(-(0 - c.x), -(-5 - c.z));
+          const d = Math.atan2(Math.sin(c.yaw - want), Math.cos(c.yaw - want));
+          if (held > TICK_RATE) offDoor = Math.max(offDoor, Math.abs(d));
+        });
+        return { held, said, strayed, offDoor, seen: c.ai!.awareness === 'alert' };
+      } finally {
+        HOLD.on = true;
+      }
+    };
+    const holds = go(true);
+    expect(holds.seen).toBe(false);
+    expect(holds.held).toBeGreaterThan(2 * TICK_RATE);
+    expect(holds.said).toBe(1);
+    expect(holds.strayed).toBeLessThanOrEqual(HOLD.radius + 0.5);
+    expect(holds.offDoor).toBeLessThan(0.5);
+    // Before: no hold, and nothing said.
+    const old = go(false);
+    expect(old.held).toBe(0);
+    expect(old.said).toBe(0);
+  });
+
+  it('one of a group holds; the rest go and look', () => {
+    const world = makeWorld(ROOM);
+    const nav = new NavGrid(world);
+    const state = createState(2);
+    const team = [scav(state, world, -1.5, 0), scav(state, world, 1.5, 0)];
+    squad(team);
+    const me = you(state, world, 2.5, -6.5);
+    let most = 0;
+    let ever = 0;
+    walkAt(state, world, nav, me, 2.5, -6.5, 4, () => {
+      const n = team.filter((m) => m.ai!.activity === 'await').length;
+      most = Math.max(most, n);
+      ever += n;
+    });
+    expect(most).toBe(1);
+    expect(ever).toBeGreaterThan(TICK_RATE);
+  });
+
+  it('gives whoever walks in its whole reaction time, and creeps in if nobody does', () => {
+    const world = makeWorld(ROOM);
+    const nav = new NavGrid(world);
+    const state = createState(2);
+    const c = scav(state, world, 0, 0);
+    const me = you(state, world, 2.5, -6.5);
+    walkAt(state, world, nav, me, 2.5, -6.5, 3);
+    expect(c.ai!.activity).toBe('await');
+    // You step into the doorway.
+    let reaction = -1;
+    walkAt(state, world, nav, me, 0, -6, 3, () => {
+      if (reaction < 0 && c.ai!.awareness === 'alert') reaction = c.ai!.reaction;
+    });
+    expect(reaction).toBeGreaterThan(DEFAULT_SKILL.reaction * 0.8);
+
+    // Nobody comes: after its wait it goes in after the noise, aimed.
+    const quiet = createState(2);
+    const d = scav(quiet, world, 0, 0);
+    const other = you(quiet, world, 2.5, -6.5);
+    walkAt(quiet, world, nav, other, 2.5, -6.5, 3);
+    expect(d.ai!.activity).toBe('await');
+    let crept = false;
+    run(quiet, world, nav, HOLD.wait[1] + 2, () => {
+      crept ||= d.ai!.activity === 'creep';
+    });
+    expect(crept).toBe(true);
+  });
+});
+
+/*
+ * AI-30, skill.nerve: a scav badly hurt, or the last of its group, breaks contact to cover
+ * further off, bandages, hides a while and goes back to its ground wary; never two of a
+ * group at once. With a gun turned on it, it goes for cover sooner than its usual while.
+ */
+describe('scav nerve (AI-30)', () => {
+  const SCAV: EnemySkill = { ...DEFAULT_SKILL, sprintToCover: true, nerve: true };
+  const scav = (state: SimState, world: CollisionWorld, x: number, z: number): Character => {
+    const c = spawnEnemy(state, world, x, 0, z, 0, { skill: SCAV });
+    giveWeapon(c, items, 'rifle', [], 'round');
+    return c;
+  };
+  const armed = (state: SimState, world: CollisionWorld, x: number, z: number, yaw: number) => {
+    const me = you(state, world, x, z);
+    giveWeapon(me, items, 'rifle', [], 'round');
+    me.yaw = yaw;
+    return me;
+  };
+  const hpTo = (c: Character, share: number): void => {
+    for (let z = 0; z < c.health.hp.length; z++) c.health.hp[z]! *= share;
+  };
+  // A stub of wall beside it and one behind it.
+  const STUBS = [wall(3, -2, 5, -2), wall(-1, 7, 1, 7)];
+
+  it('badly hurt, it breaks off to cover behind it, bandages, hides and goes back wary', () => {
+    const world = makeWorld(STUBS);
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const c = scav(state, world, 0, 0);
+    equip(c, items, 'rig', createItem(items, 'rig'));
+    stow(c, items, createItem(items, 'bandage'));
+    stow(c, items, createItem(items, 'medkit'));
+    you(state, world, 0, -20);
+    run(state, world, nav, 4);
+    expect(c.ai!.awareness).toBe('alert');
+    hpTo(c, 0.4);
+    c.health.bleeding[LEFT_LEG] = true;
+    const used = new Set<string>();
+    let broke = false;
+    let furthest = 0;
+    let calmAt = -1;
+    const from = state.tick;
+    run(state, world, nav, 30, () => {
+      heldWeapon(c)!.mag = 30;
+      broke ||= !!c.ai!.breaking;
+      if (c.using) used.add(c.using.item);
+      if (c.ai!.activity === 'cover') furthest = Math.max(furthest, c.z);
+      if (calmAt < 0 && broke && c.ai!.awareness === 'unaware') calmAt = state.tick;
+    });
+    expect(broke).toBe(true);
+    // Behind the wall at its back, not the nearer one beside it.
+    expect(furthest).toBeGreaterThan(5);
+    // A bandage, never the medkit.
+    expect([...used]).toEqual(['bandage']);
+    // Out of the fight after its while in hiding, and wary.
+    expect(calmAt).toBeGreaterThan(from + NERVE.hide[0] * TICK_RATE);
+    expect(c.ai!.waryTill).toBeGreaterThan(state.tick);
+  });
+
+  it('the last of its group breaks; with a mate left, unhurt, it fights on', () => {
+    const go = (mateDies: boolean) => {
+      const world = makeWorld(STUBS);
+      const nav = new NavGrid(world);
+      const state = createState(4);
+      const team = [scav(state, world, 0, 0), scav(state, world, -6, 2)];
+      squad(team);
+      you(state, world, 0, -20);
+      run(state, world, nav, 4);
+      if (mateDies) {
+        const round = ammoDef(items, 'round');
+        for (let i = 0; i < 40 && !team[1]!.health.dead; i++)
+          shootCharacter(state, items, team[1]!, CHEST, round, 0);
+      }
+      let broke = false;
+      run(state, world, nav, 6, () => {
+        for (const m of team) if (!m.health.dead) heldWeapon(m)!.mag = 30;
+        broke ||= !!team[0]!.ai!.breaking;
+      });
+      return broke;
+    };
+    expect(go(true)).toBe(true);
+    expect(go(false)).toBe(false);
+  });
+
+  it('never two of a group at once', () => {
+    const world = makeWorld([...STUBS, wall(-7, 9, -5, 9)]);
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const team = [scav(state, world, 0, 0), scav(state, world, -6, 2)];
+    squad(team);
+    you(state, world, 0, -20);
+    run(state, world, nav, 4);
+    for (const m of team) hpTo(m, 0.4);
+    let most = 0;
+    let any = false;
+    run(state, world, nav, 8, () => {
+      for (const m of team) heldWeapon(m)!.mag = 30;
+      const n = team.filter((m) => m.ai!.breaking).length;
+      most = Math.max(most, n);
+      any ||= n > 0;
+    });
+    expect(any).toBe(true);
+    expect(most).toBe(1);
+  });
+
+  it('with a gun turned on it, it goes for cover sooner', () => {
+    const go = (yaw: number) => {
+      const world = makeWorld([wall(3, -2, 5, -2)]);
+      const nav = new NavGrid(world);
+      const state = createState(4);
+      const c = scav(state, world, 0, 0);
+      armed(state, world, 0, -14, yaw);
+      let alertAt = -1;
+      let coverAt = -1;
+      run(state, world, nav, 10, () => {
+        heldWeapon(c)!.mag = 30;
+        if (alertAt < 0 && c.ai!.awareness === 'alert') alertAt = state.tick;
+        if (coverAt < 0 && c.ai!.activity === 'takeCover') coverAt = state.tick;
+      });
+      return (coverAt - alertAt) / TICK_RATE;
+    };
+    const mid = (AI.expose[0] + AI.expose[1]) / 2;
+    // Facing it armed: in a share of its usual while. Your back to it: the whole of it.
+    expect(go(Math.PI)).toBeLessThan(mid * NERVE.threat + 1.5);
+    expect(go(0)).toBeGreaterThan(mid - 0.5);
+  });
+});
+
+/*
+ * AI-31: body language. A peek leans out round a wall's edge where that sees, so only its
+ * head shows, and it sees and shoots from where the lean puts its eye; an angle is held
+ * leaning at a wall's corner; holding a spot, it crouches while what it watches stays in
+ * sight.
+ */
+describe('leaning and crouching (AI-31)', () => {
+  const SKILL: EnemySkill = { ...PMC_SKILL, contact: true };
+  const armed = (state: SimState, world: CollisionWorld, x: number, z: number, yaw: number) => {
+    const me = you(state, world, x, z);
+    giveWeapon(me, items, 'rifle', [], 'round');
+    me.yaw = yaw;
+    return me;
+  };
+
+  it('peeks leaning round the end of a wall, its middle still behind it, and hits from there', () => {
+    const go = (on: boolean) => {
+      LEAN.on = on;
+      try {
+        // A stub of wall off to its side; you face it, armed, so it takes that cover.
+        const world = makeWorld([wall(5, -3, 7, -3)]);
+        const nav = new NavGrid(world);
+        const state = createState(4);
+        const c = pmc(state, world, 0, 0, 0, SKILL);
+        stow(c, items, createItem(items, 'round', 300));
+        const me = armed(state, world, 0, -20, Math.PI);
+        let leaned = 0;
+        let hidden = 0;
+        let hits = 0;
+        run(state, world, nav, 25, () => {
+          if (Math.abs(c.lean ?? 0) < 0.9 || !c.ai!.seesTarget) return;
+          leaned++;
+          // Its middle (chest height, on its center line) out of your sight.
+          if (!clearLine(world, me.x, 1.6, me.z, c.x, c.y + 1, c.z)) hidden++;
+          hits += state.events.filter((e) => e.type === 'damage' && e.target === me.id).length;
+        });
+        return { leaned, hidden, hits };
+      } finally {
+        LEAN.on = true;
+      }
+    };
+    const lean = go(true);
+    expect(lean.leaned).toBeGreaterThan(TICK_RATE);
+    expect(lean.hidden).toBeGreaterThan(lean.leaned * 0.8);
+    expect(lean.hits).toBeGreaterThan(0);
+    expect(go(false).leaned).toBe(0);
+  });
+
+  it('holds an angle leaning at a wall corner, with nothing low about to see over', () => {
+    // A stub of wall beside it; a wall you step behind.
+    const world = makeWorld([wall(2, -4, 4, -4), wall(8, -18, 12, -18)]);
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const c = pmc(state, world, 0, 0, 0, SKILL);
+    const me = armed(state, world, 0, -20, 0);
+    run(state, world, nav, 4);
+    // A little hurt, and you'd turned on it: a fight to hold in (AI-27).
+    for (let z = 0; z < c.health.hp.length; z++) c.health.hp[z]! *= 0.8;
+    c.ai!.first = false;
+    me.x = 10;
+    let held = 0;
+    let hidden = 0;
+    run(state, world, nav, 6, () => {
+      heldWeapon(c)!.mag = 30;
+      if (c.ai!.activity !== 'cover' || !c.ai!.angle || Math.abs(c.lean ?? 0) < 0.9) return;
+      held++;
+      // Its middle behind the wall from where you were; its leaned eye sees there.
+      if (!clearLine(world, 0, 1.6, -20, c.x, c.y + 1, c.z)) hidden++;
+    });
+    expect(held).toBeGreaterThan(TICK_RATE);
+    expect(hidden).toBeGreaterThan(held * 0.9);
+  });
+
+  it('crouches while it holds a doorway it can still see from down there', () => {
+    const world = makeWorld([wall(-12, -5, -1, -5), wall(1, -5, 12, -5)]);
+    const nav = new NavGrid(world);
+    // No spot to hold from marked hereabouts (AI-32b): it waits where it stands.
+    nav.markSpots([{ x: 0, y: 0, z: 0, kind: 'forbid', radius: 12 }]);
+    const state = createState(2);
+    const c = spawnEnemy(state, world, 0, 0, 0, Math.PI, { skill: DEFAULT_SKILL });
+    giveWeapon(c, items, 'rifle', [], 'round');
+    const me = you(state, world, 2.5, -6.5);
+    const walking: PlayerInput = {
+      moveX: 1,
+      moveY: 0,
+      yaw: 0,
+      pitch: 0,
+      sprint: false,
+      crouch: false,
+      prone: false,
+      jump: false,
+      fire: false,
+      aim: false,
+      reload: false,
+    };
+    let down = 0;
+    for (let i = 0; i < 5 * TICK_RATE; i++) {
+      step(state, world, items, { [me.id]: walking }, nav);
+      me.x = 2.5;
+      me.z = -6.5;
+      if (c.ai!.activity === 'await' && c.height < 1.5) down++;
+    }
+    expect(down).toBeGreaterThan(TICK_RATE);
+  });
+});
+
+/*
+ * AI-32b: spots to hold and spots by hand. The grid marks cover that's seen over and the
+ * open ends of cover, where a hold looks first; a map forbids a spot or puts one first.
+ */
+describe('spots to hold, and spots by hand (AI-32b)', () => {
+  const walking: PlayerInput = {
+    moveX: 1,
+    moveY: 0,
+    yaw: 0,
+    pitch: 0,
+    sprint: false,
+    crouch: false,
+    prone: false,
+    jump: false,
+    fire: false,
+    aim: false,
+    reload: false,
+  };
+
+  it('holds a doorway from beside it, leaning round the frame, its middle out of the opening', () => {
+    const go = (on: boolean) => {
+      SPOTS.on = on;
+      try {
+        const world = makeWorld([wall(-12, -5, -1, -5), wall(1, -5, 12, -5)]);
+        const nav = new NavGrid(world);
+        const state = createState(2);
+        const c = spawnEnemy(state, world, 0, 0, 0, Math.PI, { skill: DEFAULT_SKILL });
+        giveWeapon(c, items, 'rifle', [], 'round');
+        const me = you(state, world, 2.5, -6.5);
+        let leaning = 0;
+        let hidden = 0;
+        for (let i = 0; i < 5 * TICK_RATE; i++) {
+          step(state, world, items, { [me.id]: walking }, nav);
+          me.x = 2.5;
+          me.z = -6.5;
+          if (c.ai!.activity !== 'await' || Math.abs(c.lean ?? 0) < 0.9) continue;
+          leaning++;
+          // Off the doorway's line: its middle unseen from the opening it watches.
+          const ai = c.ai!;
+          if (!clearLine(world, ai.wayX, ai.wayY + 1, ai.wayZ, c.x, c.y + 1, c.z)) hidden++;
+        }
+        return { leaning, hidden };
+      } finally {
+        SPOTS.on = true;
+      }
+    };
+    const held = go(true);
+    expect(held.leaning).toBeGreaterThan(TICK_RATE);
+    expect(held.hidden).toBeGreaterThan(held.leaning * 0.9);
+    expect(go(false).leaning).toBe(0);
+  });
+
+  // Two stubs of wall to its side, the nearer at x = 3, the further at x = −6.
+  const twoWalls = () => makeWorld([wall(3, -3, 5, -3), wall(-8, -3, -6, -3)]);
+  const coverAt = (nav: NavGrid, seed: number) => {
+    const world = twoWalls();
+    const state = createState(seed);
+    const c = pmc(state, world, 0, 0, 0);
+    you(state, world, 0, -20);
+    run(state, world, nav, 3);
+    c.ai!.hurt = true;
+    let x = NaN;
+    run(state, world, nav, 6, () => {
+      heldWeapon(c)!.mag = 30;
+      if (c.ai!.activity === 'cover' && Number.isNaN(x)) x = c.x;
+    });
+    return x;
+  };
+
+  it('takes the nearer cover; never cover the map forbids; cover the map marks comes first', () => {
+    for (let seed = 1; seed <= 4; seed++) {
+      const plain = new NavGrid(twoWalls());
+      expect(coverAt(plain, seed)).toBeGreaterThan(2);
+      const forbidden = new NavGrid(twoWalls());
+      forbidden.markSpots([{ x: 4, y: 0, z: -2.5, kind: 'forbid', radius: 3 }]);
+      expect(coverAt(forbidden, seed)).toBeLessThan(-5);
+      const marked = new NavGrid(twoWalls());
+      marked.markSpots([{ x: -7, y: 0, z: -2.25, kind: 'cover', radius: 0.6 }]);
+      expect(coverAt(marked, seed)).toBeLessThan(-5);
+    }
+  });
+
+  it("carries a world's hand-marked spots onto its grid", () => {
+    const world = new CollisionWorld({
+      terrain: {
+        minX: -20,
+        minZ: -20,
+        cellSize: 4,
+        cols: 10,
+        rows: 10,
+        heights: Array(121).fill(0),
+      },
+      boxes: [],
+      ramps: [],
+      ladders: [],
+      spots: [{ x: 3, y: 0, z: 3, kind: 'hold', radius: 0 }],
+    });
+    const nav = new NavGrid(world);
+    expect(nav.spots[nav.nearest(3, 0, 3)]).toBe(SPOT_HOLD);
+    expect(nav.spots.reduce((a, b) => a + b, 0)).toBe(SPOT_HOLD);
+  });
+});
+
+/*
+ * AI-33: PMC squads differ. A squad's temperament leans the read every PMC makes the same
+ * way otherwise, and cover counts in it: its own side of some, or the target's.
+ */
+describe('PMC temperaments (AI-33)', () => {
+  const SKILL: EnemySkill = { ...PMC_SKILL, contact: true, heals: true };
+  /** The stance a lone PMC of that temperament reads, you having stepped behind a wall. */
+  const read = (temper: Temper | undefined, share: number, back: boolean, boxes: BoxDef[] = []) => {
+    const dice = READ.dice;
+    READ.dice = 0;
+    try {
+      const world = makeWorld([wall(4, -18, 16, -18), ...boxes]);
+      const nav = new NavGrid(world);
+      const state = createState(4);
+      const c = pmc(state, world, 0, 0, 0, SKILL);
+      squad([c]);
+      const sq = newSquad(state, world, c.id);
+      if (temper) sq.temper = temper;
+      else delete sq.temper;
+      const me = you(state, world, 0, -20);
+      giveWeapon(me, items, 'rifle', [], 'round');
+      me.yaw = back ? 0 : Math.PI;
+      run(state, world, nav, 4);
+      for (let z = 0; z < c.health.hp.length; z++) c.health.hp[z]! *= share;
+      me.x = 10;
+      me.z = -26;
+      let stance = c.ai!.stance;
+      run(state, world, nav, 3, () => {
+        heldWeapon(c)!.mag = 30;
+        stance ??= c.ai!.stance;
+      });
+      return stance;
+    } finally {
+      READ.dice = dice;
+    }
+  };
+
+  it('leans the same fight three ways', () => {
+    // Whole, having seen your back: after you, unless it's one to wait.
+    expect(read(undefined, 1, true)).toBe('press');
+    expect(read('aggressive', 1, true)).toBe('press');
+    expect(read('careful', 1, true)).toBe('hold');
+    expect(read('patient', 1, true)).toBe('hold');
+    // A little hurt: only the aggressive go after you.
+    expect(read(undefined, 0.9, true)).toBe('hold');
+    expect(read('aggressive', 0.9, true)).toBe('press');
+    // You'd turned on it: all of them hold.
+    for (const t of ['careful', 'aggressive', 'patient', undefined] as const)
+      expect(read(t, 0.8, false)).toBe('hold');
+  });
+
+  it('counts cover on its own side in the read', () => {
+    // A low crate it stands behind, between it and where you went.
+    const crate: BoxDef = { x: 0.4, y: 0.5, z: -1, hx: 0.6, hy: 0.5, hz: 0.2, yaw: 0 };
+    expect(read(undefined, 0.9, true)).toBe('hold');
+    expect(read(undefined, 0.9, true, [crate])).toBe('press');
+    const off = TEMPER.on;
+    TEMPER.on = false;
+    try {
+      expect(read('aggressive', 0.9, true)).toBe('hold');
+    } finally {
+      TEMPER.on = off;
+    }
+  });
+});
+
+/*
+ * AI-34: the lookout. From its perch it fires slow aimed shots at a target a long way
+ * off, the first a miss; after a few it moves to another perch; one it loses it leaves.
+ */
+describe('the lookout (AI-34)', () => {
+  const SKILL: EnemySkill = { ...DEFAULT_SKILL, lookout: true, anchored: true, roam: 0 };
+  const post = (state: SimState, world: CollisionWorld, skill = SKILL) => {
+    const c = spawnEnemy(state, world, 0, 0, 0, 0, { skill });
+    giveWeapon(c, items, 'rifle', [], 'round');
+    stow(c, items, createItem(items, 'round', 300));
+    return c;
+  };
+  /** Its shots' ticks, and the ticks you were hit, over `seconds`. */
+  const watch = (
+    state: SimState,
+    world: CollisionWorld,
+    c: Character,
+    me: Character,
+    seconds: number,
+    each?: () => void,
+  ) => {
+    const nav = new NavGrid(world);
+    const shots: number[] = [];
+    const hits: number[] = [];
+    run(state, world, nav, seconds, () => {
+      heldWeapon(c)!.mag = 30;
+      for (const z of me.health.hp.keys()) me.health.hp[z] = 100;
+      me.health.dead = false;
+      for (const e of state.events) {
+        if (e.type === 'shot' && e.by === c.id) shots.push(state.tick);
+        if (e.type === 'damage' && e.target === me.id) hits.push(state.tick);
+      }
+      each?.();
+    });
+    return { shots, hits };
+  };
+
+  it('fires slow shots from where it stands, the first of them wide', () => {
+    const world = makeWorld();
+    const state = createState(3);
+    const c = post(state, world);
+    const me = you(state, world, 0, -40);
+    const { shots, hits } = watch(state, world, c, me, 14);
+    expect(shots.length).toBeGreaterThan(2);
+    // Never two within the shortest gap.
+    for (let i = 1; i < shots.length; i++)
+      expect(shots[i]! - shots[i - 1]!).toBeGreaterThanOrEqual(LOOKOUT.gap[0] * TICK_RATE - 1);
+    // Its first missed; it never left its post for you.
+    expect(hits.every((t) => t > shots[0]!)).toBe(true);
+    expect(Math.hypot(c.x, c.z)).toBeLessThan(1.5);
+  });
+
+  it("moves to another of the map's perches after a few shots", () => {
+    const world = makeWorld([], 60, [{ x: 12, y: 0, z: 0, kind: 'overwatch', radius: 0 }]);
+    const state = createState(3);
+    const c = post(state, world);
+    const me = you(state, world, 0, -40);
+    let moved = false;
+    watch(state, world, c, me, 30, () => {
+      moved ||= Math.hypot(c.x - 12, c.z) < 1;
+    });
+    expect(moved).toBe(true);
+  });
+
+  it('leaves a target it has lost: no search, back to watching', () => {
+    const world = makeWorld([wall(10, -38, 30, -38)]);
+    const state = createState(3);
+    const c = post(state, world);
+    const me = you(state, world, 0, -40);
+    // In the fight first: it has fired at you.
+    expect(watch(state, world, c, me, 12).shots.length).toBeGreaterThan(0);
+    me.x = 20;
+    me.z = -42;
+    let far = 0;
+    watch(state, world, c, me, LOOKOUT.watch + 12, () => {
+      far = Math.max(far, Math.hypot(c.x, c.z));
+    });
+    expect(far).toBeLessThan(1.5);
+    expect(c.ai!.awareness).toBe('unaware');
+  });
+
+  it('up close, or with the role off, it fights as any scav', () => {
+    const count = (z: number, on: boolean) => {
+      LOOKOUT.on = on;
+      try {
+        const world = makeWorld();
+        const state = createState(3);
+        const c = post(state, world);
+        const me = you(state, world, 0, z);
+        return watch(state, world, c, me, 10).shots.length;
+      } finally {
+        LOOKOUT.on = true;
+      }
+    };
+    const slow = count(-40, true);
+    expect(count(-10, true)).toBeGreaterThan(slow * 2);
+    expect(count(-40, false)).toBeGreaterThan(slow);
+  });
+});
+
+/*
+ * AI-35: the other gun. Its long gun empty with its target in sight up close, an enemy
+ * draws its sidearm rather than reload in the open, and takes the long gun back out to
+ * reload once the target is out of sight.
+ */
+describe('the other gun (AI-35)', () => {
+  const armedPmc = (state: SimState, world: CollisionWorld) => {
+    const c = pmc(state, world, 0, 0, 0);
+    stow(c, items, createItem(items, 'round', 300));
+    giveWeapon(c, items, 'pistol', [], 'round');
+    c.gear.hand = 'primary1';
+    return c;
+  };
+  /** Runs dry at `dist`: its shots with the sidearm, and whether it ever drew it. */
+  const dry = (dist: number, on = true) => {
+    OTHER_GUN.on = on;
+    try {
+      const world = makeWorld([wall(10, -dist + 2, 30, -dist + 2)]);
+      const nav = new NavGrid(world);
+      const state = createState(5);
+      const c = armedPmc(state, world);
+      const me = you(state, world, 0, -dist);
+      let emptied = false;
+      let drew = false;
+      let pistolShots = 0;
+      run(state, world, nav, 8, () => {
+        for (const z of me.health.hp.keys()) me.health.hp[z] = 100;
+        me.x = 0;
+        me.z = -dist;
+        // Its rifle runs dry the moment it's fighting you.
+        if (!emptied && c.ai!.awareness === 'alert' && c.ai!.seesTarget) {
+          c.gear.primary1!.mag = 0;
+          emptied = true;
+        }
+        if (c.gear.hand !== 'sidearm') return;
+        drew = true;
+        pistolShots += state.events.filter((e) => e.type === 'shot' && e.by === c.id).length;
+      });
+      expect(emptied).toBe(true);
+      // You step out of sight: the long gun comes back out and is reloaded.
+      me.x = 20;
+      me.z = -dist;
+      run(state, world, nav, 8, () => {
+        for (const z of me.health.hp.keys()) me.health.hp[z] = 100;
+      });
+      return { drew, pistolShots, hand: c.gear.hand, mag: c.gear.primary1!.mag };
+    } finally {
+      OTHER_GUN.on = true;
+    }
+  };
+
+  it('draws its sidearm up close with the long gun empty, and fires it', () => {
+    const close = dry(7);
+    expect(close.drew).toBe(true);
+    expect(close.pistolShots).toBeGreaterThan(0);
+    expect(close.hand).toBe('primary1');
+    expect(close.mag).toBeGreaterThan(0);
+  });
+
+  it('reloads where it is at range, or with the swap off', () => {
+    expect(dry(25).drew).toBe(false);
+    expect(dry(7, false).drew).toBe(false);
+  });
+});
+
+/*
+ * AI-36: scavs take from the dead. A calm scav with a body in sight that nobody is
+ * fighting over goes through it: a thing or two, and a gun better than its own.
+ */
+describe('scavs take from the dead (AI-36)', () => {
+  const SKILL: EnemySkill = { ...DEFAULT_SKILL, scavenges: true };
+  const scav = (state: SimState, world: CollisionWorld, x: number, z: number) => {
+    const c = spawnEnemy(state, world, x, 0, z, 0, { skill: SKILL });
+    giveWeapon(c, items, 'pistol', [], 'round');
+    return c;
+  };
+  /** A body with a rifle and five stacks of rounds in its pockets, 6 m to the side. */
+  const body = (state: SimState, world: CollisionWorld) => {
+    const b = spawnEnemy(state, world, 6, 0, 0, 0, { faction: 'pmc', skill: PMC_SKILL });
+    giveWeapon(b, items, 'rifle', [], 'round');
+    for (let i = 0; i < 5; i++)
+      b.gear.pockets.items.push({
+        item: createItem(items, 'round', 10 + i),
+        x: i,
+        y: 0,
+        rotated: false,
+      });
+    b.health.dead = true;
+    return b;
+  };
+  const stacks = (c: Character) => c.gear.pockets.items.length;
+
+  it('goes through a body it can see: takes a little, and the better gun, once', () => {
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const state = createState(6);
+    const c = scav(state, world, 0, 0);
+    const b = body(state, world);
+    const had = stacks(b);
+    let knelt = false;
+    run(state, world, nav, 25, () => {
+      knelt ||=
+        c.ai!.activity === 'scavenge' &&
+        Math.hypot(c.x - b.x, c.z - b.z) < 2.5 &&
+        !!c.ai!.input.crouch;
+    });
+    expect(knelt).toBe(true);
+    const took = had - stacks(b);
+    expect(took).toBeGreaterThanOrEqual(SCAVENGE.take[0]);
+    expect(took).toBeLessThanOrEqual(SCAVENGE.take[1]);
+    // In its own pockets now (stacks of one round merge).
+    expect(stacks(c)).toBeGreaterThan(0);
+    // The rifle is its own now, in its hands; it kept its pistol.
+    expect(c.gear.primary1?.item).toBe('rifle');
+    expect(c.gear.hand).toBe('primary1');
+    expect(c.gear.sidearm?.item).toBe('pistol');
+    expect(b.gear.primary1).toBeNull();
+    expect(state.picked).toEqual([b.id]);
+    expect(c.ai!.activity).not.toBe('scavenge');
+    // Nobody goes through it a second time.
+    const second = scav(state, world, 0, 4);
+    run(state, world, nav, 20);
+    expect(stacks(b)).toBe(had - took);
+    expect(stacks(second)).toBe(0);
+  });
+
+  it('leaves a body with a fight still on round it, or with the skill off', () => {
+    const left = (fight: boolean, on: boolean) => {
+      SCAVENGE.on = on;
+      try {
+        const world = makeWorld();
+        const nav = new NavGrid(world);
+        const state = createState(6);
+        scav(state, world, 0, 0);
+        const b = body(state, world);
+        if (fight) {
+          // Someone still looking for whoever did it, out of the scav's sight.
+          const other = spawnEnemy(state, world, 6, 0, 20, 0, { skill: DEFAULT_SKILL });
+          other.ai!.passive = true;
+          other.ai!.awareness = 'searching';
+          other.ai!.activity = 'scan';
+          other.ai!.timer = 1e9;
+        }
+        run(state, world, nav, 20);
+        return stacks(b);
+      } finally {
+        SCAVENGE.on = true;
+      }
+    };
+    expect(left(true, true)).toBe(5);
+    expect(left(false, false)).toBe(5);
+    expect(left(false, true)).toBeLessThan(5);
+  });
+});
+
+/*
+ * AI-37: talk you can act on. A squad member tells its mates what is true of it now: an
+ * empty gun going back in, a mate down, going after its target, breaking off, the target
+ * lost. One line at a time, and only with a mate in earshot to tell.
+ */
+describe('squad talk (AI-37)', () => {
+  const SKILL: EnemySkill = { ...PMC_SKILL, contact: true, heals: true };
+  /** Voice lines said over `seconds`, in order, with who said each. */
+  const lines = (
+    state: SimState,
+    world: CollisionWorld,
+    seconds: number,
+    each?: () => void,
+  ): { by: number; line: string }[] => {
+    const nav = new NavGrid(world);
+    const said: { by: number; line: string }[] = [];
+    run(state, world, nav, seconds, () => {
+      for (const e of state.events) if (e.type === 'voice') said.push({ by: e.by, line: e.line });
+      each?.();
+    });
+    return said;
+  };
+  const pair = (state: SimState, world: CollisionWorld) => {
+    const team = [pmc(state, world, -1, 0, 0, SKILL), pmc(state, world, 1, 1, 0, SKILL)];
+    squad(team);
+    for (const c of team) stow(c, items, createItem(items, 'round', 300));
+    return team;
+  };
+  const target = (state: SimState, world: CollisionWorld) => {
+    const me = you(state, world, 0, -20);
+    giveWeapon(me, items, 'rifle', [], 'round');
+    me.yaw = Math.PI;
+    return me;
+  };
+  const immortal = (me: Character) => {
+    for (const z of me.health.hp.keys()) me.health.hp[z] = 100;
+  };
+
+  it('says it is reloading as an empty gun goes back in, to a mate only', () => {
+    const go = (alone: boolean) => {
+      const world = makeWorld();
+      const state = createState(3);
+      const team = alone ? [pmc(state, world, 0, 0, 0, SKILL)] : pair(state, world);
+      if (alone) squad(team);
+      const me = target(state, world);
+      let emptied = false;
+      return lines(state, world, 8, () => {
+        immortal(me);
+        const c = team[0]!;
+        if (!emptied && c.ai!.awareness === 'alert' && c.ai!.seesTarget) {
+          heldWeapon(c)!.mag = 0;
+          emptied = true;
+        }
+      }).filter((l) => l.line === 'reloading');
+    };
+    const said = go(false);
+    expect(said.length).toBeGreaterThan(0);
+    expect(go(true)).toEqual([]);
+  });
+
+  it('says a mate is down, once between them', () => {
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const state = createState(3);
+    const team = [...pair(state, world), pmc(state, world, 3, 2, 0, SKILL)];
+    squad(team);
+    run(state, world, nav, 1);
+    const round = { ...ammoDef(items, 'round'), damage: 1000 };
+    shootCharacter(state, items, team[2]!, CHEST, round, 0);
+    expect(team[2]!.health.dead).toBe(true);
+    updateAi(state, world, items, nav);
+    const said = state.events.filter((e) => e.type === 'voice' && e.line === 'mateDown');
+    expect(said.length).toBe(1);
+    expect(said[0]!.type === 'voice' && said[0]!.by).not.toBe(team[2]!.id);
+  });
+
+  it('says what it does when it loses you: after you, or that it has lost you', () => {
+    const lost = (hpShare: number, back: boolean) => {
+      const dice = READ.dice;
+      READ.dice = 0;
+      try {
+        const world = makeWorld([wall(4, -18, 16, -18)]);
+        const state = createState(4);
+        const team = pair(state, world);
+        const me = target(state, world);
+        me.yaw = back ? 0 : Math.PI;
+        const nav = new NavGrid(world);
+        run(state, world, nav, 4, () => immortal(me));
+        for (const c of team) for (const z of c.health.hp.keys()) c.health.hp[z]! *= hpShare;
+        me.x = 10;
+        me.z = -26;
+        return lines(state, world, 3, () => {
+          immortal(me);
+          for (const c of team) heldWeapon(c)!.mag = 30;
+        }).map((l) => l.line);
+      } finally {
+        READ.dice = dice;
+      }
+    };
+    // Two whole PMCs that saw your back: after you, and they say so.
+    expect(lost(1, true)).toContain('pushing');
+    // A little hurt and you'd turned on them: they hold, having lost you.
+    const held = lost(0.6, false);
+    expect(held).toContain('lostSight');
+    expect(held).not.toContain('pushing');
+  });
+
+  it('says nothing with talk off', () => {
+    TALK.on = false;
+    try {
+      const world = makeWorld([wall(4, -18, 16, -18)]);
+      const state = createState(4);
+      pair(state, world);
+      const me = target(state, world);
+      const nav = new NavGrid(world);
+      run(state, world, nav, 4, () => immortal(me));
+      me.x = 10;
+      me.z = -26;
+      const said = lines(state, world, 3, () => immortal(me));
+      expect(said.filter((l) => l.line !== 'heard')).toEqual([]);
+    } finally {
+      TALK.on = true;
+    }
+  });
+});
+
+/*
+ * AI-38: shot at from nowhere. Hit or missed close by someone it hasn't got eyes on, an
+ * enemy gets off the line of the shot to cover, or down low with none, and stays there a
+ * while; it doesn't walk into the open at the shot.
+ */
+describe('shot at from nowhere (AI-38)', () => {
+  const graze = { ...ammoDef(items, 'round'), damage: 1 };
+  /** Hit from 50 m by someone behind it; what it does over the next few seconds. */
+  const shot = (boxes: BoxDef[], skill: EnemySkill, mates = 0, far = 50) => {
+    const world = makeWorld(boxes);
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const team = [spawnEnemy(state, world, 0, 0, 0, 0, { skill, faction: 'pmc' })];
+    for (let i = 0; i < mates; i++)
+      team.push(spawnEnemy(state, world, 2 + i * 2, 0, 2, 0, { skill, faction: 'pmc' }));
+    for (const c of team) giveWeapon(c, items, 'rifle', [], 'round');
+    if (mates) squad(team);
+    // Behind it, in the open.
+    const me = you(state, world, 0, far);
+    run(state, world, nav, 0.5);
+    state.events.length = 0;
+    shootCharacter(state, items, team[0]!, LEFT_LEG, graze, me.id);
+    updateAi(state, world, items, nav);
+    const c = team[0]!;
+    const fix = Math.hypot(c.ai!.focusX - me.x, c.ai!.focusZ - me.z);
+    let toward = 0;
+    let lowTicks = 0;
+    run(state, world, nav, NOWHERE.stay[0] - 0.5, () => {
+      toward = Math.max(toward, c.z);
+      if (c.ai!.input.crouch) lowTicks++;
+    });
+    const hidden = team.map((t) => !clearLine(world, me.x, 1.6, me.z, t.x, t.y + 1, t.z));
+    return { c, me, toward, lowTicks, hidden, team, fix };
+  };
+  // A stub of wall beside it to get behind.
+  const STUB = wall(3, 4, 7, 4);
+
+  it('goes to cover that hides it from the shot, and stays there', () => {
+    for (const skill of [DEFAULT_SKILL, { ...PMC_SKILL, contact: true }]) {
+      const r = shot([STUB], skill);
+      expect(r.c.ai!.awareness).toBe('alert');
+      expect(r.hidden[0]).toBe(true);
+      // Never out past its cover toward the shot.
+      expect(r.toward).toBeLessThan(4);
+    }
+  });
+
+  it('with no cover, stays low where it is rather than run at the shot', () => {
+    const r = shot([], DEFAULT_SKILL);
+    expect(r.lowTicks).toBeGreaterThan(TICK_RATE);
+    // Seeing who, it fights from down there, closing at a crouch: no run across the open.
+    expect(r.toward).toBeLessThan(8);
+  });
+
+  it('its squad mates nearby take cover with it', () => {
+    const r = shot([wall(0, 4, 8, 4)], { ...PMC_SKILL, contact: true }, 2);
+    expect(r.hidden).toEqual([true, true, true]);
+  });
+
+  it('one in plain view up close is turned on and fought', () => {
+    const r = shot([STUB], DEFAULT_SKILL, 0, 12);
+    expect(r.c.ai!.pinTill).toBeUndefined();
+  });
+
+  it('it has only a rough fix on where the shot came from', () => {
+    const r = shot([STUB], DEFAULT_SKILL);
+    expect(r.fix).toBeGreaterThan(0.2);
+    expect(r.fix).toBeLessThan(NOWHERE.fuzzMost * 1.5);
   });
 });

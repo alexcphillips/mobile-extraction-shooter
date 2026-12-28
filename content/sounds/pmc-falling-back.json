@@ -1,0 +1,154 @@
+{
+  "formatVersion": 1,
+  "id": "pmc-falling-back",
+  "name": "PMC says it is falling back",
+  "gain": 0.9,
+  "range": 35,
+  "pitchJitter": 0.08,
+  "layers": [
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0,
+      "attack": 0.002,
+      "hold": 0.01,
+      "decay": 0.03,
+      "curve": 2,
+      "gain": 0.252,
+      "filter": {
+        "type": "highpass",
+        "freq": [3000, 3000],
+        "q": 0.7
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [186, 171],
+      "at": 0.03,
+      "attack": 0.015,
+      "hold": 0.07,
+      "decay": 0.093,
+      "curve": 1.6,
+      "gain": 0.45,
+      "drive": 0.3,
+      "filter": {
+        "type": "bandpass",
+        "freq": [550, 495],
+        "q": 2.5
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [186, 171],
+      "at": 0.03,
+      "attack": 0.015,
+      "hold": 0.07,
+      "decay": 0.093,
+      "curve": 1.6,
+      "gain": 0.198,
+      "filter": {
+        "type": "bandpass",
+        "freq": [950, 903],
+        "q": 3
+      }
+    },
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0.14,
+      "attack": 0.002,
+      "hold": 0.01,
+      "decay": 0.03,
+      "curve": 2,
+      "gain": 0.196,
+      "filter": {
+        "type": "highpass",
+        "freq": [3000, 3000],
+        "q": 0.7
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [171, 155],
+      "at": 0.17,
+      "attack": 0.015,
+      "hold": 0.05,
+      "decay": 0.075,
+      "curve": 1.6,
+      "gain": 0.35,
+      "drive": 0.3,
+      "filter": {
+        "type": "bandpass",
+        "freq": [350, 315],
+        "q": 2.5
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [171, 155],
+      "at": 0.17,
+      "attack": 0.015,
+      "hold": 0.05,
+      "decay": 0.075,
+      "curve": 1.6,
+      "gain": 0.154,
+      "filter": {
+        "type": "bandpass",
+        "freq": [2200, 2090],
+        "q": 3
+      }
+    },
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0.27,
+      "attack": 0.002,
+      "hold": 0.01,
+      "decay": 0.03,
+      "curve": 2,
+      "gain": 0.28,
+      "filter": {
+        "type": "highpass",
+        "freq": [3000, 3000],
+        "q": 0.7
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [155, 116],
+      "at": 0.3,
+      "attack": 0.015,
+      "hold": 0.1,
+      "decay": 0.12,
+      "curve": 1.6,
+      "gain": 0.5,
+      "drive": 0.3,
+      "filter": {
+        "type": "bandpass",
+        "freq": [750, 675],
+        "q": 2.5
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "saw",
+      "freq": [155, 116],
+      "at": 0.3,
+      "attack": 0.015,
+      "hold": 0.1,
+      "decay": 0.12,
+      "curve": 1.6,
+      "gain": 0.22,
+      "filter": {
+        "type": "bandpass",
+        "freq": [1250, 1188],
+        "q": 3
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import type { CollisionWorld, RayHit } from '../world/collision-world';
 import type { EntityId, SimState } from './state';
-import { hypot3 } from '../math';
+import { dcos, dsin, hypot3 } from '../math';
 
 /*
  * Glass (design.md → Glass). A pane fills a window: solid to walk, vault and throw against,
@@ -79,8 +79,8 @@ export function breakGlassNear(
     if (state.glass[i]) continue;
     const g = world.glass[i]!;
     // The nearest point on the pane, in its plane.
-    const c = Math.cos(g.yaw);
-    const s = Math.sin(g.yaw);
+    const c = dcos(g.yaw);
+    const s = dsin(g.yaw);
     const along = Math.max(-g.width / 2, Math.min(g.width / 2, (x - g.x) * c - (z - g.z) * s));
     const px = g.x + along * c;
     const pz = g.z - along * s;

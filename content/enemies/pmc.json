@@ -34,6 +34,7 @@
     "holdChance": 0.5,
     "coverTime": [0.6, 1.4],
     "sprintToCover": true,
+    "contact": true,
     "burst": [5, 6],
     "burstPause": [0.25, 0.45],
     "spray": {
@@ -85,7 +86,13 @@
   ],
   "voice": {
     "callout": "pmc-callout",
-    "grenade": "pmc-grenade"
+    "grenade": "pmc-grenade",
+    "heard": "pmc-heard",
+    "reloading": "pmc-reloading",
+    "mateDown": "pmc-mate-down",
+    "pushing": "pmc-pushing",
+    "fallingBack": "pmc-falling-back",
+    "lostSight": "pmc-lost-sight"
   },
   "loot": {
     "rolls": [1, 3],

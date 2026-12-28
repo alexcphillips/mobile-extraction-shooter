@@ -19,6 +19,7 @@ import type { WavesState } from './waves';
 import type { WireEvent } from './wire';
 import type { Poi, SquadState } from './routes';
 import type { ShotEvent } from './weapons';
+import { dcos, dsin } from '../math';
 
 export type EntityId = number;
 
@@ -320,6 +321,11 @@ export interface SimState {
    */
   pois?: Poi[] | null;
   squads?: SquadState[] | null;
+  /**
+   * Bodies a scav has been through (AI-36), by entity id: no scav searches one again, so a
+   * body isn't picked clean a visit at a time. Missing, none.
+   */
+  picked?: EntityId[];
   /** What happened during the last tick; cleared at the start of each. */
   events: SimEvent[];
 }
@@ -557,21 +563,21 @@ export function eyeHeight(c: Character): number {
 }
 
 export function eyeX(c: Character): number {
-  return c.x + leanedSide(c, c.height - MOVEMENT.eyeBelowTop) * Math.cos(c.yaw);
+  return c.x + leanedSide(c, c.height - MOVEMENT.eyeBelowTop) * dcos(c.yaw);
 }
 
 export function eyeZ(c: Character): number {
-  return c.z - leanedSide(c, c.height - MOVEMENT.eyeBelowTop) * Math.sin(c.yaw);
+  return c.z - leanedSide(c, c.height - MOVEMENT.eyeBelowTop) * dsin(c.yaw);
 }
 
 /** How far a point h above the feet on the center line is moved to the right by the lean. */
 function leanedSide(c: Character, h: number): number {
   const up = h - c.height * MOVEMENT.leanPivot;
-  return c.lean && up > 0 ? up * Math.sin(c.lean * MOVEMENT.leanAngle) : 0;
+  return c.lean && up > 0 ? up * dsin(c.lean * MOVEMENT.leanAngle) : 0;
 }
 
 /** Height above the feet of a point h up the center line, once leaned. */
 function leanedHeight(c: Character, h: number): number {
   const pivot = c.height * MOVEMENT.leanPivot;
-  return c.lean && h > pivot ? pivot + (h - pivot) * Math.cos(c.lean * MOVEMENT.leanAngle) : h;
+  return c.lean && h > pivot ? pivot + (h - pivot) * dcos(c.lean * MOVEMENT.leanAngle) : h;
 }

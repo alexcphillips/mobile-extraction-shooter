@@ -245,7 +245,11 @@ describe('CollisionWorld standing queries', () => {
     expect(w.pushOut(pos, 0.5, -0.5, 1)).toBe(true);
     // Pushed out until the circle just touches the box.
     expect(w.raycast(pos.x, 0, pos.z, -1, 0, 0, 10)).toBeGreaterThanOrEqual(0.5 - 1e-9);
-    expect(w.pushOut(pos, 0.5, -0.5, 1)).toBe(false);
+    // And it stays there: touching to the last bit, a second push may still round a hair
+    // further out, never more.
+    const at = { ...pos };
+    w.pushOut(pos, 0.5, -0.5, 1);
+    expect(Math.hypot(pos.x - at.x, pos.z - at.z)).toBeLessThan(1e-12);
   });
 
   it('pushes a center that is inside out through the nearest side', () => {

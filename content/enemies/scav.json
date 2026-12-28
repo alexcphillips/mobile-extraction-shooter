@@ -15,7 +15,9 @@
     "erratic": 1,
     "sprints": true,
     "walksAbout": true,
-    "sprintToCover": true
+    "sprintToCover": true,
+    "nerve": true,
+    "scavenges": true
   },
   "outfits": [
     {
@@ -1363,6 +1365,14 @@
       ]
     }
   ],
+  "voice": {
+    "heard": "scav-heard",
+    "reloading": "scav-reloading",
+    "mateDown": "scav-mate-down",
+    "pushing": "scav-pushing",
+    "fallingBack": "scav-falling-back",
+    "lostSight": "scav-lost-sight"
+  },
   "loot": {
     "rolls": [1, 3],
     "tables": {

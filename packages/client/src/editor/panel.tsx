@@ -2608,6 +2608,24 @@ function MarkerFields(props: { editor: MapEditor; node: MapNode; num: NumField; 
           </p>
         </>
       );
+    case 'aiSpot':
+      return (
+        <>
+          <span title="forbid: no enemy takes cover or holds here. cover: tried first as cover. hold: tried first as a place to hold and watch from. overwatch: a perch a lookout moves to between shots">
+            <Pick
+              label="kind"
+              value={n.kind}
+              options={['forbid', 'cover', 'hold', 'overwatch']}
+              onChange={(v) => set('kind', v ?? 'forbid')}
+            />
+          </span>
+          <div className="ed-row">
+            <span title="Meters round it that it covers; 0 is the one spot">
+              {num('radius', 'radius', 0)}
+            </span>
+          </div>
+        </>
+      );
     case 'mapLabel':
       return (
         <>
@@ -2953,7 +2971,10 @@ function SwitchFields(props: {
                 unset="pick a door"
                 onChange={(v) => v && editor.linkSwitch(i, v)}
               />
-              <div className="ed-row" title="Seconds until it opens (empty: at once), how long its noise repeats, and how long until it shuts and locks again (empty: it stays open)">
+              <div
+                className="ed-row"
+                title="Seconds until it opens (empty: at once), how long its noise repeats, and how long until it shuts and locks again (empty: it stays open)"
+              >
                 <Num
                   label="timer (s)"
                   value={row.timer}

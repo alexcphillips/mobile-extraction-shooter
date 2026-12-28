@@ -128,12 +128,22 @@ describe('loadouts', () => {
     const bad = (parts: Partial<LoadoutDef>): (() => void) => {
       return () => checkEnemies(new Map(), new Map([['kit', loadout(parts)]]), TEST_ITEMS);
     };
-    expect(bad({ weapons: [{ weight: 1, item: 'helmet', ammo: [{ weight: 1, item: 'round' }] }], spares: spares(0, 0) })).toThrow(
-      /not weapon/,
-    );
     expect(
       bad({
-        weapons: [{ weight: 1, item: 'pistol', ammo: [{ weight: 1, item: 'round' }], attachments: [{ item: 'big-mag' }] }],
+        weapons: [{ weight: 1, item: 'helmet', ammo: [{ weight: 1, item: 'round' }] }],
+        spares: spares(0, 0),
+      }),
+    ).toThrow(/not weapon/);
+    expect(
+      bad({
+        weapons: [
+          {
+            weight: 1,
+            item: 'pistol',
+            ammo: [{ weight: 1, item: 'round' }],
+            attachments: [{ item: 'big-mag' }],
+          },
+        ],
       }),
     ).toThrow(/doesn't fit/);
     expect(

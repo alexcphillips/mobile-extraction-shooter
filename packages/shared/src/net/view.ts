@@ -301,7 +301,10 @@ function clear(
  */
 export function noiseCell(d: number): number {
   const g = Math.min(VIEW.noiseMax, Math.max(1, d * VIEW.noiseError));
-  return 2 ** Math.floor(Math.log2(g));
+  // The largest power of two no greater than g, by doubling: exact on every engine.
+  let cell = 1;
+  while (cell * 2 <= g) cell *= 2;
+  return cell;
 }
 
 function coarse(v: number, d: number): number {

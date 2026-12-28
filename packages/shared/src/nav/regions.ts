@@ -390,8 +390,10 @@ function buildRegions(
   const best = new Float64Array(count).fill(Infinity);
   for (let k = 0; k < n; k++) {
     const r = region[k]!;
-    const d =
-      (nav.nodeX(k) - sx[r]!) ** 2 + (nav.nodeY(k) - sy[r]!) ** 2 + (nav.nodeZ(k) - sz[r]!) ** 2;
+    const dx = nav.nodeX(k) - sx[r]!;
+    const dy = nav.nodeY(k) - sy[r]!;
+    const dz = nav.nodeZ(k) - sz[r]!;
+    const d = dx * dx + dy * dy + dz * dz;
     if (d < best[r]!) {
       best[r] = d;
       p.rep[r] = k;

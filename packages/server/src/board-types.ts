@@ -475,3 +475,83 @@ export interface Economy {
   /** False when this database hasn't the events yet (a deploy brings them). */
   ready: boolean;
 }
+
+/** A raid the raid server recorded (docs/features/replays.md), for the Recordings page. */
+export interface RecordedRaid {
+  /** The raid's room (raids.room): what its recording is kept under. */
+  room: string;
+  /** When its last part came. */
+  at: number;
+  /** How many recordings it is: one more each time the raid was carried on after a reset. */
+  recordings: number;
+  bytes: number;
+  /** The raid played (content/raids), if a player's raid row still names the room. */
+  raid: string | null;
+  players: { name: string; outcome: string | null; detail: string | null; tester: boolean }[];
+}
+
+/** A room's recordings as stored: each one's parts in order, gzipped JSON in base64. */
+export interface StoredRecordings {
+  recordings: { seg: number; parts: string[] }[];
+}
+
+/** One side's character in a fight (RaidFight). */
+export interface RaidFightPart {
+  /** 'player', or an enemy's type. */
+  kind: string;
+  /** A player's account. */
+  account?: string;
+  shots: number;
+  hits: number;
+  /** HP they took off others in the fight. */
+  dealt: number;
+  died: boolean;
+}
+
+/** An exchange of fire in a raid, as its replay shows it (raid-facts.ts). */
+export interface RaidFight {
+  /** When it began, seconds into the raid, and how long it went on. */
+  t: number;
+  secs: number;
+  /** Where the one who shot first stood, and where the one they shot at did. */
+  x: number;
+  y: number;
+  z: number;
+  tx: number;
+  ty: number;
+  tz: number;
+  range: number;
+  /** Indexes into parts: who shot first, at whom, and who first hurt another (or null). */
+  first: number;
+  at: number;
+  firstHit: number | null;
+  /** The one shot at first was an AI that hadn't noticed the shooter; null for a player. */
+  unaware: boolean | null;
+  parts: RaidFightPart[];
+}
+
+/** What a raid's replay tells about its play (docs/features/replays.md → Analytics). */
+export interface RaidFacts {
+  v: number;
+  map: string;
+  seconds: number;
+  /** Movement: the side of a cell (m), and the seconds one look is worth. */
+  cell: number;
+  look: number;
+  players: { account: string; name: string }[];
+  /** By account: [cell x, cell z, height (m), looks that found them there]. */
+  heat: Record<string, number[][]>;
+  fights: RaidFight[];
+}
+
+/** The maps that have raids' facts, for the Play page. */
+export interface FactsMaps {
+  maps: { map: string; raids: number }[];
+}
+
+/** A map's raids' facts as stored: each gzipped JSON (RaidFacts) in base64, newest first. */
+export interface StoredFacts {
+  raids: { room: string; at: number; build: string; data: string }[];
+  /** The accounts among them that are testers: left out unless asked for. */
+  testers: string[];
+}

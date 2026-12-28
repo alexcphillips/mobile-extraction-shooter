@@ -142,6 +142,7 @@ export class RaidQueue extends DurableObject<Env> {
         seconds: setup.seconds,
         expected: count,
         members,
+        room,
       };
       await stub.prepare(raid);
       console.log(`queue ${setup.raid}: a raid of ${count} in ${match.length} groups`);

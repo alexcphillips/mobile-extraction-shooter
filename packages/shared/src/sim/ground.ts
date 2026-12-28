@@ -7,6 +7,7 @@ import type { CollisionWorld } from '../world/collision-world';
 import { MOVEMENT } from './movement';
 import { lootInSight } from './looting';
 import type { Character, SimState } from './state';
+import { datan2, dcos, dsin } from '../math';
 
 /*
  * Items on the ground (session 11b): rolled at lootSpawn markers when the raid starts,
@@ -142,12 +143,12 @@ function measure(def: ItemDef): Footprint {
 /** Each corner of a part's bounds (or its points), turned and moved into the model's frame. */
 function corners(s: ModelShape, out: (x: number, y: number, z: number) => void): void {
   // Turned in the part's order YXZ (models.ts): z first, then x, then y outermost.
-  const cy = Math.cos(s.yaw);
-  const sy = Math.sin(s.yaw);
-  const cp = Math.cos(s.pitch);
-  const sp = Math.sin(s.pitch);
-  const cr = Math.cos(s.roll);
-  const sr = Math.sin(s.roll);
+  const cy = dcos(s.yaw);
+  const sy = dsin(s.yaw);
+  const cp = dcos(s.pitch);
+  const sp = dsin(s.pitch);
+  const cr = dcos(s.roll);
+  const sr = dsin(s.roll);
   const put = (x: number, y: number, z: number): void => {
     const x1 = x * cr - y * sr;
     const y1 = x * sr + y * cr;
@@ -189,8 +190,8 @@ function circles(f: Footprint, x: number, z: number, yaw: number, out: number[])
   const half = long ? f.hx : f.hz;
   const r = long ? f.hz : f.hx;
   // Its long side in the world: local +x turns to (cos, −sin), local +z to (sin, cos).
-  const ax = long ? Math.cos(yaw) : Math.sin(yaw);
-  const az = long ? -Math.sin(yaw) : Math.cos(yaw);
+  const ax = long ? dcos(yaw) : dsin(yaw);
+  const az = long ? -dsin(yaw) : dcos(yaw);
   const n = Math.min(5, Math.max(1, Math.ceil(half / r)));
   out.length = 0;
   for (let i = 0; i < n; i++) {
@@ -251,7 +252,7 @@ export function dropItem(
   // The floor under them, not where they are (on a ladder, mid-jump).
   const floor = world.groundAt(c.x, c.z, MOVEMENT.radius, c.y + 0.1);
   // Ahead is (−sin yaw, −cos yaw); a spot at angle a is (cos a, sin a) from the feet.
-  const facing = Math.atan2(-Math.cos(c.yaw), -Math.sin(c.yaw));
+  const facing = datan2(-dcos(c.yaw), -dsin(c.yaw));
   const flip = nextFloat(state.rng) < 0.5 ? 1 : -1;
   let stacked: { x: number; y: number; z: number } | null = null;
   for (const ring of GROUND.rings) {
@@ -259,8 +260,8 @@ export function dropItem(
       const jt = (nextFloat(state.rng) * 2 - 1) * GROUND.turnJitter;
       const a = facing + ((turn * flip * GROUND.turnStep + jt) * Math.PI) / 180;
       const r = ring + (nextFloat(state.rng) * 2 - 1) * GROUND.jitter;
-      const x = c.x + Math.cos(a) * r;
-      const z = c.z + Math.sin(a) * r;
+      const x = c.x + dcos(a) * r;
+      const z = c.z + dsin(a) * r;
       const y = fits(world, c, floor, f, x, z, yaw);
       if (y === null) continue;
       if (!onAnother(state, items, y, mine.length / 3)) {
@@ -277,8 +278,8 @@ export function dropItem(
   for (let k = 0; k < GROUND.feetTries; k++) {
     const a = nextFloat(state.rng) * Math.PI * 2;
     const r = Math.sqrt(nextFloat(state.rng)) * GROUND.feetScatter;
-    const x = c.x + Math.cos(a) * r;
-    const z = c.z + Math.sin(a) * r;
+    const x = c.x + dcos(a) * r;
+    const z = c.z + dsin(a) * r;
     const turn = nextFloat(state.rng) * Math.PI * 2;
     const y = world.groundAt(x, z, 0, floor + 0.05);
     if (Math.abs(y - floor) > GROUND.sag || world.overlaps(x, z, POINT, y + 0.03, y + 0.15)) {

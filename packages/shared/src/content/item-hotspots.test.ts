@@ -14,7 +14,16 @@ const table = (id: string, rolls: [number, number], ...ids: string[]): LootTable
 });
 const desk = { formatVersion: 1, id: 'desk', name: 'Desk', grid: [2, 2] } as LootContainerDef;
 const box = (id: string, x: number, lootTable: string): CompiledMarker =>
-  ({ type: 'lootContainer', id, x, y: 0, z: 0, yaw: 0, container: 'desk', lootTable }) as CompiledMarker;
+  ({
+    type: 'lootContainer',
+    id,
+    x,
+    y: 0,
+    z: 0,
+    yaw: 0,
+    container: 'desk',
+    lootTable,
+  }) as CompiledMarker;
 const spot = (id: string, x: number, lootTable: string, chance?: number): CompiledMarker =>
   ({
     type: 'lootSpawn',

@@ -157,9 +157,24 @@ export {
 } from './sim/switches';
 export {
   AI,
+  AIM,
   DEFAULT_SKILL,
+  HOLD,
+  LEAN,
+  LOOKOUT,
+  OTHER_GUN,
+  NERVE,
+  DOORS,
+  NOWHERE,
+  CONTACT,
+  READ,
+  SCAVENGE,
+  PLACE,
+  SPOTS,
   SQUAD,
+  TALK,
   TACTICS,
+  TRAVEL,
   exposedSpawns,
   joinSquad,
   resetEnemy,
@@ -438,7 +453,8 @@ export {
 } from './inventory/grid';
 export { sortGrid, type SortKey } from './inventory/sort';
 export { SEARCH, isRevealed, revealed, searchKey } from './sim/search';
-export { DIR_Q, DIR_R, NAV, NavGrid } from './nav/nav-grid';
+export { DIR_Q, DIR_R, NAV, NavGrid, SPOT_COVER, SPOT_FORBID, SPOT_HOLD } from './nav/nav-grid';
+export { TEMPER, type Temper } from './sim/routes';
 export { NAV_BAKE_VERSION, bakeNav, readNavBake, worldFingerprint, type NavBake } from './nav/bake';
 export { EXPOSURE, Exposure, SPOT } from './nav/exposure';
 export { MAX_EXPAND, findPath, straight, type Avoid, type PathResult } from './nav/path';
@@ -1062,6 +1078,24 @@ export {
   type RaidResultOut,
 } from './net/raid-loop';
 export { NO_UI, RAID_TABS, cleanUi, type RaidTab, type RaidUi } from './net/raid-ui';
+export {
+  HASH_TICKS,
+  RECORDING_VERSION,
+  Recorder,
+  Replay,
+  applyDelta,
+  inputDelta,
+  joinRecording,
+  recordingFrom,
+  recordingTicks,
+  replay,
+  stateHash,
+  type InputDelta,
+  type RecOp,
+  type Recording,
+  type RecordingStart,
+  type ReplaySnapshot,
+} from './net/recording';
 export {
   maySwap,
   watchSeat,

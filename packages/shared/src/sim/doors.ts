@@ -6,6 +6,7 @@ import { CARRIED_GRIDS, carriedGrid, type Gear } from './gear';
 import { MOVEMENT } from './movement';
 import type { Character, EntityId, SimState } from './state';
 import { touchDoor } from './touched';
+import { dcos, dsin } from '../math';
 
 /*
  * Doors (design.md → AI → Doors). A door is open or closed with nothing in between, and
@@ -13,7 +14,8 @@ import { touchDoor } from './touched';
  * It swings away from whoever opens it: inwards from outside, outwards from inside.
  * Its collision snaps at once; the renderer animates the swing. A door with a key starts
  * locked, and unlocking it (which uses up one of the key's uses) is for the rest of the
- * raid. Enemies open closed, unlocked doors in their way, and never close or unlock one.
+ * raid. Enemies open closed, unlocked doors in their way and never unlock one; a PMC shuts
+ * the door of a place it works (closeDoor, AI-39).
  */
 
 /** Door tuning, in meters. */
@@ -130,7 +132,8 @@ export function findKey(gear: Gear, key: string): { grid: Grid; index: number } 
  * Opens, closes or unlocks door i for c, if it's in reach, and says what happened in an
  * event. A locked door with its key carried unlocks and opens in one go, using one of the
  * key's uses (gone at 0). A door won't close on anyone standing in the doorway;
- * opening one into someone just pushes them aside as they next move. Enemies only ever open.
+ * opening one into someone just pushes them aside as they next move. Enemies only ever open
+ * here; a PMC shuts one with closeDoor.
  */
 export function useDoor(
   state: SimState,
@@ -171,7 +174,39 @@ export function useDoor(
 
 /** Is c on the door's +z side? It then opens into −z, away from them. */
 function onPlusSide(d: DoorDef, c: Character): boolean {
-  return Math.sin(d.yaw) * (c.x - d.x) + Math.cos(d.yaw) * (c.z - d.z) > 0;
+  return doorSide(d, c.x, c.z);
+}
+
+/** Is (x, z) on the door's +z side? */
+export function doorSide(d: DoorDef, x: number, z: number): boolean {
+  return dsin(d.yaw) * (x - d.x) + dcos(d.yaw) * (z - d.z) > 0;
+}
+
+/** Whether an enemy may shut door i: open, in its doorway still, and no switch's door. */
+export function shuts(state: SimState, world: CollisionWorld, i: number): boolean {
+  const s = state.doors[i];
+  const d = world.doors[i];
+  return !!s && !!d && s.open && !s.gone && !d.switched && !d.vanishes && d.openFor === undefined;
+}
+
+/**
+ * An enemy shuts door i behind it (AI-39), if it's in reach and nobody stands in the
+ * doorway. True once it's shut.
+ */
+export function closeDoor(
+  state: SimState,
+  world: CollisionWorld,
+  c: Character,
+  i: number,
+): boolean {
+  if (c.health.dead || !shuts(state, world, i) || !doorInReach(world, c, i)) return false;
+  if (inDoorway(state, world, i)) return false;
+  const d = state.doors[i]!;
+  d.open = false;
+  touchDoor(state, i);
+  world.setDoorOpen(i, false, !!d.flipped);
+  state.events.push({ type: 'door', by: c.id, door: i, result: 'closed' });
+  return true;
 }
 
 /** Is anyone (alive) standing where door i would be closed? */
@@ -187,7 +222,7 @@ function inDoorway(state: SimState, world: CollisionWorld, i: number): boolean {
 /**
  * An enemy walking from where it is towards (x, z) opens the first closed, unlocked door
  * whose doorway that line crosses, once it's close (DOOR.aiReach). Given a kick reach
- * (Jug, AI-8), it kicks it open from that far instead.
+ * (Jug, AI-8), it kicks it open from that far instead. The door it used, or −1.
  */
 export function openDoorAhead(
   state: SimState,
@@ -197,8 +232,24 @@ export function openDoorAhead(
   x: number,
   z: number,
   kick?: number,
-): void {
-  const reach = kick ?? DOOR.aiReach;
+): number {
+  const i = doorAhead(state, world, c, x, z, kick ?? DOOR.aiReach);
+  if (i >= 0) useDoor(state, world, items, c, i, kick !== undefined);
+  return i;
+}
+
+/**
+ * The first closed, unlocked door within reach of c whose doorway the line from c towards
+ * (x, z) crosses, or −1.
+ */
+export function doorAhead(
+  state: SimState,
+  world: CollisionWorld,
+  c: Character,
+  x: number,
+  z: number,
+  reach: number,
+): number {
   // Only the doors close by (lowest index first, as before): every door on a big map, per
   // character per tick, was most of the AI's time and garbage.
   const near = world.doorsNear(c.x, c.z, reach);
@@ -210,8 +261,8 @@ export function openDoorAhead(
     if (Math.abs(c.y - d.y) > MOVEMENT.stepUp) continue;
     if (world.doorDistance(i, false, c.x, c.z) > reach) continue;
     // Both ends in the door's frame: does the line cross its plane within its width?
-    const cs = Math.cos(d.yaw);
-    const sn = Math.sin(d.yaw);
+    const cs = dcos(d.yaw);
+    const sn = dsin(d.yaw);
     const ax = cs * (c.x - d.x) - sn * (c.z - d.z);
     const az = sn * (c.x - d.x) + cs * (c.z - d.z);
     const bx = cs * (x - d.x) - sn * (z - d.z);
@@ -219,9 +270,9 @@ export function openDoorAhead(
     if (az > 0 === bz > 0) continue;
     const t = az / (az - bz);
     if (Math.abs(ax + (bx - ax) * t) > d.width / 2 + MOVEMENT.radius) continue;
-    useDoor(state, world, items, c, i, kick !== undefined);
-    return;
+    return i;
   }
+  return -1;
 }
 
 /** The name of the key a door needs, or null if it has none. */

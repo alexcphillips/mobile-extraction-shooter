@@ -29,7 +29,7 @@ export const sectorPois = (sectors, radius = 10) =>
     })),
   );
 
-/** The sectors' patrols and scavs; `groups` (sector ids) come in as `size` together. */
+/** The sectors' patrols and scavs; `groups` (sector ids) come in as `size` together, a sector's own `size` first ([fewest, most] rolls it). */
 export const sectorScavs = (map, sectors, { groups = new Set(), size = 2 } = {}) =>
   sectors.flatMap((s) => [
     { type: 'patrol', id: `pt-${s.id}`, points: s.stops.map((p) => stop(p)), loop: true },
@@ -43,7 +43,7 @@ export const sectorScavs = (map, sectors, { groups = new Set(), size = 2 } = {})
       oneOf: `${map}-${s.id}`,
       radius: 1.5,
       ...(s.chance < 1 ? { chance: s.chance } : {}),
-      ...(groups.has(s.id) ? { group: size } : {}),
+      ...(s.size || groups.has(s.id) ? { group: s.size ?? size } : {}),
     })),
   ]);
 

@@ -21,7 +21,7 @@ import {
   type PlayerInput,
   type SimState,
 } from './state';
-import { hypot3 } from '../math';
+import { dcos, dsin, hypot3 } from '../math';
 
 const DEG = Math.PI / 180;
 
@@ -302,10 +302,10 @@ function leaveHand(
   vz: number,
 ): void {
   const p = Math.min(Math.PI / 2, pitch + GRENADE.loft);
-  const cp = Math.cos(p);
-  const dx = -Math.sin(yaw) * cp;
-  const dy = Math.sin(p);
-  const dz = -Math.cos(yaw) * cp;
+  const cp = dcos(p);
+  const dx = -dsin(yaw) * cp;
+  const dy = dsin(p);
+  const dz = -dcos(yaw) * cp;
   const wall = world.raycast(ox, oy, oz, dx, dy, dz, GRENADE.hand + GRENADE.size);
   const out = Math.max(0, Math.min(GRENADE.hand, wall - GRENADE.size));
   g.x = ox + dx * out;

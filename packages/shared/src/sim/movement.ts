@@ -13,7 +13,7 @@ import { legSpeedScale } from './health';
 import { canSprint, loadSpeed } from './weight';
 import { STAMINA, spendStamina, staminaToSprint, updateStamina } from './stamina';
 import { ADMIN_FAST_SCALE, eyeHeight, eyeX, eyeZ, type Character, type PlayerInput } from './state';
-import { hypot, hypot3 } from '../math';
+import { datan2, dcos, dsin, hypot, hypot3 } from '../math';
 
 /** Movement tuning. Distances in meters, speeds in meters per second. */
 export const MOVEMENT = {
@@ -193,8 +193,8 @@ export function moveCharacter(
   }
 
   // The move stick turned into a world direction (length ≤ 1). Forward is −z turned by yaw.
-  const sy = Math.sin(c.yaw);
-  const cy = Math.cos(c.yaw);
+  const sy = dsin(c.yaw);
+  const cy = dcos(c.yaw);
   const wishX = -sy * my + cy * mx;
   const wishZ = -cy * my - sy * mx;
 
@@ -245,9 +245,9 @@ function slideVelocity(c: Character, wishX: number, wishZ: number, world: Collis
     // The signed angle from the heading to the stick, turned through at most slideSteer.
     const cross = s.dx * wishZ - s.dz * wishX;
     const dot = s.dx * wishX + s.dz * wishZ;
-    const turn = Math.max(-M.slideSteer * DT, Math.min(M.slideSteer * DT, Math.atan2(cross, dot)));
-    const cos = Math.cos(turn);
-    const sin = Math.sin(turn);
+    const turn = Math.max(-M.slideSteer * DT, Math.min(M.slideSteer * DT, datan2(cross, dot)));
+    const cos = dcos(turn);
+    const sin = dsin(turn);
     const dx = s.dx * cos - s.dz * sin;
     s.dz = s.dx * sin + s.dz * cos;
     s.dx = dx;
@@ -596,8 +596,8 @@ function limitSlope(c: Character, world: CollisionWorld): void {
  */
 function startVault(c: Character, world: CollisionWorld): boolean {
   const M = MOVEMENT;
-  const fx = -Math.sin(c.yaw);
-  const fz = -Math.cos(c.yaw);
+  const fx = -dsin(c.yaw);
+  const fz = -dcos(c.yaw);
   // Something solid in front at knee height, close enough.
   const face = world.raycast(
     c.x,
@@ -710,7 +710,7 @@ function moveVault(c: Character): void {
   }
   v.t += DT;
   const k = Math.min(1, v.t / M.vaultTime);
-  const arc = Math.sin(Math.PI * k);
+  const arc = dsin(Math.PI * k);
   const x = v.fromX + (v.toX - v.fromX) * k;
   const z = v.fromZ + (v.toZ - v.fromZ) * k;
   const y = v.fromY + (v.toY - v.fromY) * k + (v.top - (v.fromY + v.toY) / 2) * Math.max(0, arc);

@@ -15,7 +15,7 @@ import { punchAim } from './recoil';
 import { maxDurability } from './repair';
 import type { Character, EntityId, SimState } from './state';
 import { unset } from './unset';
-import { hypot } from '../math';
+import { dcos, dsin, hypot } from '../math';
 
 /** Hit zones, as indices into Health's arrays. */
 export const HEAD = 0;
@@ -317,7 +317,7 @@ export function shootCharacter(
 }
 
 /** How far either side of straight ahead a hit counts as from the front, as a cosine. */
-export const FRONT_COS = Math.cos((70 * Math.PI) / 180);
+export const FRONT_COS = dcos((70 * Math.PI) / 180);
 
 /**
  * Whether a hit came from in front of c (GZ-3's face; GZ-4 picks plates by it, at 90°):
@@ -329,7 +329,7 @@ export function fromFront(c: Character, fromX: number, fromZ: number, cos = FRON
   const dz = fromZ - c.z;
   const d = hypot(dx, dz);
   if (!(d > 1e-6)) return true;
-  return (-Math.sin(c.yaw) * dx - Math.cos(c.yaw) * dz) / d >= cos;
+  return (-dsin(c.yaw) * dx - dcos(c.yaw) * dz) / d >= cos;
 }
 
 /**

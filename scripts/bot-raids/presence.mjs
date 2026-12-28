@@ -48,7 +48,7 @@ for (const file of args) {
   console.log(`alive at once: ${alive('scav').toFixed(1)} scavs, ${alive('pmc').toFixed(1)} AI PMCs`);
   // by fifths of the raid, how many are alive
   for (const type of ['scav', 'pmc']) console.log(`  ${type} by fifths of the raid:`, [0, 1, 2, 3, 4].map((f) => mean(raids.map((r, k) => { const a = (ends[k] * f) / 5, b = (ends[k] * (f + 1)) / 5; return r.aiTrack.filter((q) => q[1] === type && q[0] >= a && q[0] < b).length / ((b - a) / 5); })).toFixed(1)).join('  '));
-  console.log('place               scav there  avg scavs  stops walked   PMC there   anyone  PMC first/raids  quiet: median longest');
+  console.log('place               scav there  avg scavs  stops walked   PMC there   anyone  raids with a PMC  quiet: median longest');
   const rows = places.map((pl) => {
     const per = raids.map((r, k) => {
       const ticks = Math.round(ends[k] / 5) + 1, s = new Map(), pm = new Map(), stops = new Set();

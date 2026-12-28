@@ -35,7 +35,7 @@ import type { WeaponState } from './weapons';
 import type { MedUse } from './meds';
 import type { Character, EntityId, SimState } from './state';
 import type { CollisionWorld } from '../world/collision-world';
-import { hypot3 } from '../math';
+import { dcos, dsin, hypot3 } from '../math';
 
 /**
  * Hit zones are capsules in a fixed layout around the character's position, turned by its
@@ -416,8 +416,8 @@ const END = [0, 0, 0];
 export function capsuleLocal(c: Character, cap: HitCapsule, a: number[], b: number[]): void {
   const tilt = (c.lean ?? 0) * MOVEMENT.leanAngle;
   const pivot = c.height * MOVEMENT.leanPivot;
-  const sinTilt = Math.sin(tilt);
-  const cosTilt = Math.cos(tilt);
+  const sinTilt = dsin(tilt);
+  const cosTilt = dcos(tilt);
   if (cap.zone === HEAD) {
     headOffset(c, OFF);
     leanEnd(offsetBy(cap.a), pivot, sinTilt, cosTilt, a);
@@ -484,8 +484,8 @@ function leanEnd(
 /** A point in the character's frame taken to the world, in place. */
 function toWorld(c: Character, p: number[]): void {
   // Right is (cos yaw, −sin yaw) and forward is (−sin yaw, −cos yaw).
-  const cy = Math.cos(c.yaw);
-  const sy = Math.sin(c.yaw);
+  const cy = dcos(c.yaw);
+  const sy = dsin(c.yaw);
   const side = p[0]!;
   const h = p[1]!;
   const forward = p[2]!;
@@ -517,7 +517,7 @@ export function bodyPoint(c: Character, h: number, out: { x: number; y: number; 
     END[k] = mid + (prone - mid) * proneW;
   }
   const tilt = (c.lean ?? 0) * MOVEMENT.leanAngle;
-  leanEnd(END, c.height * MOVEMENT.leanPivot, Math.sin(tilt), Math.cos(tilt), LINE);
+  leanEnd(END, c.height * MOVEMENT.leanPivot, dsin(tilt), dcos(tilt), LINE);
   toWorld(c, LINE);
   out.x = LINE[0]!;
   out.y = LINE[1]!;
@@ -649,14 +649,14 @@ function toLocal(
 ): void {
   const tilt = (c.lean ?? 0) * MOVEMENT.leanAngle;
   const pivot = point ? c.height * MOVEMENT.leanPivot : 0;
-  const cy = Math.cos(c.yaw);
-  const sy = Math.sin(c.yaw);
+  const cy = dcos(c.yaw);
+  const sy = dsin(c.yaw);
   const wx = point ? x - c.x : x;
   const wz = point ? z - c.z : z;
   const side = wx * cy - wz * sy;
   const up = (point ? y - c.y : y) - pivot;
-  const cos = Math.cos(tilt);
-  const sin = Math.sin(tilt);
+  const cos = dcos(tilt);
+  const sin = dsin(tilt);
   out[0] = side * cos - up * sin;
   out[1] = side * sin + up * cos + pivot;
   out[2] = -wx * sy - wz * cy;

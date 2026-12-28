@@ -10,7 +10,7 @@ import { MOVEMENT } from './movement';
 import { insidePolygon } from './raid';
 import { entityById, type Character, type EntityId, type SimState } from './state';
 import { touchLoot } from './touched';
-import { hypot, hypot3 } from '../math';
+import { datan2, dcos, dsin, hypot, hypot3 } from '../math';
 
 /*
  * PMC routes, looting and extracting (AI rework session 4; design.md → AI → PMCs).
@@ -183,6 +183,11 @@ export interface SquadState {
   /** Bodies of those its members killed, by entity id, not yet searched. */
   kills: EntityId[];
   /**
+   * Doors it shut behind it (AI-39), by index, the latest last: one found open again is a
+   * sign of someone. Missing with none.
+   */
+  shut?: number[];
+  /**
    * Its own part of the map for the first ROUTES.areaFor (2026-11-08): stops in other
    * areas count apartRate as much meanwhile. Missing or null with none.
    */
@@ -191,6 +196,51 @@ export interface SquadState {
   areaShare?: number;
   /** The share of the raid it starts pushing to the major places (ROUTES.majorFrom); missing, the middle. */
   majorAt?: number;
+  /** Its temperament (AI-33, TEMPER): how its PMCs lean when they decide. Missing, none. */
+  temper?: Temper;
+}
+
+/** A PMC squad's temperament (AI-33). */
+export type Temper = 'careful' | 'aggressive' | 'patient';
+
+/**
+ * PMC squads differ (AI-33; docs/features/ai.md → Temperaments): each is one of a few
+ * temperaments, which lean the decisions every PMC makes the same way otherwise. Each
+ * holds what it adds to the fight read's bars (AI-27: press, back), and what it multiplies:
+ * the weight of cover in that read, the time between halts to listen and the look at a
+ * place before going in (AI-23, AI-25), and the chance and length of holding a place
+ * after working it (AI-25).
+ */
+export const TEMPER = {
+  /** Off for a before and after: no squad has one. */
+  on: true as boolean,
+  /** The share of squads of each, in this order; the rest are the last. */
+  share: [
+    ['careful', 0.35],
+    ['aggressive', 0.35],
+    ['patient', 0.3],
+  ] as readonly (readonly [Temper, number])[],
+  /** Slow to commit: looks longer, listens more, wants the cover on its side. */
+  careful: { press: 0.5, back: 0.5, cover: 1.5, listen: 0.7, view: 1.5, hold: 1, holdTime: 1 },
+  /** Goes at it: presses on less, stays in longer, stops little. */
+  aggressive: {
+    press: -0.75,
+    back: -0.5,
+    cover: 0.5,
+    listen: 1.6,
+    view: 0.6,
+    hold: 0.3,
+    holdTime: 0.7,
+  },
+  /** Holds and waits: rarely presses, and sits on a place it has worked. */
+  patient: { press: 0.75, back: 0, cover: 1, listen: 1, view: 1.2, hold: 2, holdTime: 1.6 },
+};
+/** No temperament: nothing leaned. */
+const EVEN = { press: 0, back: 0, cover: 1, listen: 1, view: 1, hold: 1, holdTime: 1 };
+
+/** What a squad's temperament leans, or nothing for none (and with TEMPER off). */
+export function temperOf(sq: SquadState | undefined): typeof EVEN {
+  return TEMPER.on && sq?.temper ? TEMPER[sq.temper] : EVEN;
 }
 
 /** Copies the map's points of interest into the state, for routes. */
@@ -239,6 +289,17 @@ export function newSquad(state: SimState, world: CollisionWorld, id: number): Sq
   const push = nextRange(state.rng, ROUTES.majorFrom[0], ROUTES.majorFrom[1]);
   sq.areaShare = push;
   sq.majorAt = push;
+  // Its temperament from the same roll's far digits: no draw of its own, so adding it
+  // moved no other roll.
+  let roll = (push * 7919) % 1;
+  sq.temper = TEMPER.share[TEMPER.share.length - 1]![0];
+  for (const [kind, share] of TEMPER.share) {
+    if (roll < share) {
+      sq.temper = kind;
+      break;
+    }
+    roll -= share;
+  }
   if (ex) {
     const spot = spotInside(world, ex.points, ex.x, ex.y, ex.z);
     sq.exX = spot[0];
@@ -361,7 +422,7 @@ export function inExtraction(state: SimState, c: Character, sq: SquadState): boo
 }
 
 /** Whether a nav spot near (x, y, z) is linked to where c stands. */
-function reachable(nav: NavGrid, c: Character, x: number, y: number, z: number): boolean {
+export function reachable(nav: NavGrid, c: Character, x: number, y: number, z: number): boolean {
   const here = nav.nearest(c.x, c.y, c.z);
   const there = nav.nearest(x, y, z, 1.5);
   return here >= 0 && there >= 0 && nav.component[here] === nav.component[there];
@@ -409,7 +470,7 @@ export function pickStop(state: SimState, sq: SquadState, c: Character, nav: Nav
         s *= ROUTES.hopNearRate + (1 - ROUTES.hopNearRate) * (d / ROUTES.hopNear);
       else {
         const f = p.major ? Math.max(far, majorFar) : far;
-        if (d > f) s *= (f / d) ** 2;
+        if (d > f) s *= (f / d) * (f / d);
       }
       if (!reachable(nav, c, p.x, p.y, p.z)) s = 0;
     }
@@ -548,7 +609,7 @@ export function stopToward(
   nav: NavGrid,
 ): number {
   const pois = state.pois ?? [];
-  const toward = Math.atan2(x - c.x, z - c.z);
+  const toward = datan2(x - c.x, z - c.z);
   const far = hypot(x - c.x, z - c.z);
   const arc = (ROUTES.towardArc * Math.PI) / 180;
   let best = -1;
@@ -557,8 +618,8 @@ export function stopToward(
     const p = pois[i]!;
     const d = hypot(p.x - c.x, p.z - c.z);
     if (d < 3 || d >= bestD || hypot(p.x - x, p.z - z) >= far) continue;
-    let off = Math.atan2(p.x - c.x, p.z - c.z) - toward;
-    off = Math.atan2(Math.sin(off), Math.cos(off));
+    let off = datan2(p.x - c.x, p.z - c.z) - toward;
+    off = datan2(dsin(off), dcos(off));
     if (Math.abs(off) > arc || !reachable(nav, c, p.x, p.y, p.z)) continue;
     bestD = d;
     best = i;
@@ -674,11 +735,23 @@ export function searchTime(state: SimState, key: string): number {
  * Never its gear (it doesn't change its own). Returns how many items
  * (stacks) it took.
  */
-export function takeLoot(state: SimState, items: ItemDb, c: Character, key: string): number {
-  const bags = [c.gear.rig?.grid, c.gear.backpack?.grid].filter((x): x is Grid => !!x);
+export function takeLoot(
+  state: SimState,
+  items: ItemDb,
+  c: Character,
+  key: string,
+  /** A scav's take from a body (AI-36): this many, into its pockets too, off no raid's count. */
+  some?: number,
+): number {
+  const bags = [
+    some === undefined ? undefined : c.gear.pockets,
+    c.gear.rig?.grid,
+    c.gear.backpack?.grid,
+  ].filter((x): x is Grid => !!x);
   if (!bags.length || !c.ai) return 0;
-  c.ai.lootLeft ??= nextIntIn(state.rng, ROUTES.lootTake[0], ROUTES.lootTake[1]);
-  const most = Math.min(c.ai.lootLeft, ROUTES.lootPerSearch);
+  if (some === undefined)
+    c.ai.lootLeft ??= nextIntIn(state.rng, ROUTES.lootTake[0], ROUTES.lootTake[1]);
+  const most = some ?? Math.min(c.ai.lootLeft!, ROUTES.lootPerSearch);
   if (most <= 0) return 0;
   const found: { grid: Grid; i: number; worth: number }[] = [];
   for (const grid of lootGrids(state, key)) {
@@ -713,6 +786,6 @@ export function takeLoot(state: SimState, items: ItemDb, c: Character, key: stri
       n++;
     }
   }
-  c.ai.lootLeft -= n;
+  if (some === undefined) c.ai.lootLeft! -= n;
   return n;
 }

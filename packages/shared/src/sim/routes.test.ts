@@ -3,21 +3,32 @@ import type { CompiledMap } from '../content/compile';
 import { addItem, createGrid } from '../inventory/grid';
 import { NavGrid } from '../nav/nav-grid';
 import { TICK_RATE } from '../tick';
-import { CollisionWorld, type BoxDef } from '../world/collision-world';
-import { DEFAULT_SKILL, joinSquad, spawnEnemy, squadLeader, updateAi } from './ai';
+import { CollisionWorld, type BoxDef, type DoorDef } from '../world/collision-world';
+import { useDoor } from './doors';
+import {
+  DEFAULT_SKILL,
+  DOORS,
+  PLACE,
+  SQUAD,
+  TRAVEL,
+  joinSquad,
+  spawnEnemy,
+  squadLeader,
+  updateAi,
+} from './ai';
 import { createItem } from './create-item';
 import { equip } from './gear';
 import { CHEST, shootCharacter } from './health';
 import { ammoDef } from '../content/items';
 import type { LootContainer } from './looting';
 import { startRaid } from './raid';
-import { ROUTES, newSquad, pickStop, squadState, startPois } from './routes';
+import { ROUTES, TEMPER, newSquad, pickStop, squadState, startPois, type Temper } from './routes';
 import type { WavesState } from './waves';
 import { createState, spawnCharacter, type Character, type SimState } from './state';
 import { step } from './step';
 import { TEST_ITEMS as items } from './test-items';
 
-function makeWorld(half = 80, boxes: BoxDef[] = []): CollisionWorld {
+function makeWorld(half = 80, boxes: BoxDef[] = [], doors: DoorDef[] = []): CollisionWorld {
   const n = Math.ceil(half / 4) * 2;
   return new CollisionWorld({
     terrain: {
@@ -31,6 +42,7 @@ function makeWorld(half = 80, boxes: BoxDef[] = []): CollisionWorld {
     boxes,
     ramps: [],
     ladders: [],
+    doors,
   });
 }
 
@@ -117,7 +129,8 @@ describe('PMC routes', () => {
     // Several stops, never the same one twice running.
     expect(sq.visited.length).toBeGreaterThanOrEqual(3);
     for (let i = 1; i < sq.visited.length; i++) expect(sq.visited[i]).not.toBe(sq.visited[i - 1]);
-    expect(worst).toBeLessThan(12);
+    // Loose (AI-24): the third trails two ranks back, and drifts before closing up.
+    expect(worst).toBeLessThan(2 * SQUAD.looseBack[1] + SQUAD.looseSlack + 4);
     expect(sq.leaving).toBe(false);
   });
 
@@ -125,7 +138,8 @@ describe('PMC routes', () => {
     const state = createState(2);
     const world = makeWorld();
     const nav = new NavGrid(world);
-    const team = squadAt(state, world, 2);
+    // Three: the leader and the next search, the last keeps watch (AI-25).
+    const team = squadAt(state, world, 3);
     state.loot.push(
       crate('left', 18, -3, [
         ['bandage', 1],
@@ -143,9 +157,11 @@ describe('PMC routes', () => {
     for (const l of state.loot) expect(l.searched).toBe(true);
     // One item from each container (ROUTES.lootPerSearch): the left crate keeps one.
     expect(state.loot.map((l) => l.grid.items.length).sort()).toEqual([0, 1]);
-    // One each: the follower helped.
+    // One each: the first follower helped, and the watch searched nothing.
     expect(new Set(searched.values()).size).toBe(2);
+    expect([...searched.values()]).not.toContain(team[2]!.id);
     expect(carried(team[0]!) + carried(team[1]!)).toBe(2);
+    expect(carried(team[2]!)).toBe(0);
   });
 
   it('takes nothing more once its raid’s share is taken', () => {
@@ -558,5 +574,456 @@ describe('PMC routes', () => {
     startPois(state, mapOf([]));
     expect(state.pois).toEqual([]);
     expect(squadState(state, team[0]!.id)).toBeUndefined();
+  });
+});
+
+/*
+ * How a squad's leader travels its route (AI-23): open ground run after a look over it,
+ * a walk under a roof and near its stop, and looks off its path.
+ */
+describe('PMC travel (AI-23)', () => {
+  /** One PMC that can sprint, leading its own squad from (0, z). */
+  function runner(state: SimState, world: CollisionWorld, z: number): Character {
+    const c = spawnEnemy(state, world, 0, 0, z, 0, {
+      faction: 'pmc',
+      skill: { ...DEFAULT_SKILL, sprints: true },
+    });
+    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    joinSquad(c, c.id, 0);
+    return c;
+  }
+
+  /** A wall across x at z, 3 m tall. */
+  const wall = (z: number): BoxDef => ({ x: 0, y: 1.5, z, hx: 6, hy: 1.5, hz: 0.2, yaw: 0 });
+  /** A roof 4 m up over the whole way from z = 10 to z = −75. */
+  const roof: BoxDef = { x: 0, y: 4, z: -32.5, hx: 12, hy: 0.2, hz: 42.5, yaw: 0 };
+
+  it('looks over open ground from its edge, runs it, and walks the last of the way', () => {
+    const state = createState(3);
+    const world = makeWorld(80, [wall(2)]);
+    const nav = new NavGrid(world);
+    const c = runner(state, world, 1);
+    startPois(state, mapOf([poi('far', 'choke', 0, -60)]));
+    const sq = newSquad(state, world, c.id);
+    let stoodFirst = 0;
+    let ran = 0;
+    let ranNear = 0;
+    for (let t = 0; t < 60 * TICK_RATE && sq.visited.length === 0; t++) {
+      run(state, world, 1 / TICK_RATE, nav);
+      if (c.sprinting) {
+        ran++;
+        if (Math.hypot(c.x, c.z + 60) < TRAVEL.nearStop - 3) ranNear++;
+      } else if (!ran && Math.hypot(c.vx, c.vz) < 0.2) stoodFirst++;
+    }
+    expect(sq.visited.length).toBe(1);
+    // At the wall's end of the open: a look first, at least the shortest halt.
+    expect(stoodFirst / TICK_RATE).toBeGreaterThanOrEqual(TRAVEL.edgeHalt[0] - 0.2);
+    expect(ran / TICK_RATE).toBeGreaterThan(3);
+    expect(ranNear).toBe(0);
+  });
+
+  it('walks under a roof, and looks off its path now and then', () => {
+    const state = createState(3);
+    const world = makeWorld(80, [roof]);
+    const nav = new NavGrid(world);
+    const c = runner(state, world, 0);
+    startPois(state, mapOf([poi('far', 'choke', 0, -60)]));
+    const sq = newSquad(state, world, c.id);
+    let ran = 0;
+    let lookedOff = 0;
+    for (let t = 0; t < 90 * TICK_RATE && sq.visited.length === 0; t++) {
+      run(state, world, 1 / TICK_RATE, nav);
+      if (c.sprinting) ran++;
+      const speed = Math.hypot(c.vx, c.vz);
+      if (speed < 1) continue;
+      // Its way is −z: yaw 0. Walking, how far off that it looks.
+      const off = Math.abs(Math.atan2(Math.sin(c.yaw), Math.cos(c.yaw)));
+      if (off > 20 * (Math.PI / 180)) lookedOff++;
+    }
+    expect(sq.visited.length).toBe(1);
+    expect(ran).toBe(0);
+    expect(lookedOff / TICK_RATE).toBeGreaterThan(1);
+  });
+
+  it('a raid saved mid-crossing carries on the same', () => {
+    const state = createState(3);
+    const world = makeWorld(80, [wall(2)]);
+    const nav = new NavGrid(world);
+    const c = runner(state, world, 1);
+    startPois(state, mapOf([poi('far', 'choke', 0, -60)]));
+    newSquad(state, world, c.id);
+    run(state, world, 6, nav);
+    expect(c.sprinting).toBe(true);
+    const saved = JSON.parse(JSON.stringify(state)) as SimState;
+    run(state, world, 12, nav);
+    run(saved, world, 12, nav);
+    const twin = saved.entities.find((e) => e.id === c.id)!;
+    expect([twin.x, twin.z, twin.yaw]).toEqual([c.x, c.z, c.yaw]);
+  });
+
+  /** A second PMC behind the first, in its squad. */
+  function mate(state: SimState, world: CollisionWorld, lead: Character, x: number): Character {
+    const c = spawnEnemy(state, world, x, 0, lead.z, 0, {
+      faction: 'pmc',
+      skill: { ...DEFAULT_SKILL, sprints: true },
+    });
+    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    joinSquad(c, lead.id, 1);
+    return c;
+  }
+
+  it('a squad crosses by turns: one watches while the leader runs, then runs to it (AI-24)', () => {
+    const state = createState(3);
+    // Open ground between two walls, 22 m apart, the stop well past the second.
+    const world = makeWorld(80, [wall(2), wall(-20)]);
+    const nav = new NavGrid(world);
+    const lead = runner(state, world, 1);
+    const other = mate(state, world, lead, 3);
+    startPois(state, mapOf([poi('far', 'choke', 0, -60)]));
+    newSquad(state, world, lead.id);
+    let movedWhileRun = 0;
+    let crossed = false;
+    let otherRan = 0;
+    let gapOnResume = -1;
+    for (let t = 0; t < 40 * TICK_RATE && gapOnResume < 0; t++) {
+      run(state, world, 1 / TICK_RATE, nav);
+      const gap = Math.hypot(other.x - lead.x, other.z - lead.z);
+      if (!crossed) {
+        if (lead.sprinting && Math.hypot(other.vx, other.vz) > 1) movedWhileRun++;
+        // Across: its run over, standing by the far wall.
+        if (lead.z < -10 && !lead.ai!.dash) crossed = true;
+        continue;
+      }
+      if (other.sprinting) otherRan++;
+      if (Math.hypot(lead.vx, lead.vz) > 1) gapOnResume = gap;
+    }
+    expect(crossed).toBe(true);
+    expect(movedWhileRun / TICK_RATE).toBeLessThan(0.5);
+    expect(otherRan / TICK_RATE).toBeGreaterThan(1);
+    // The leader waited for it before going on.
+    expect(gapOnResume).toBeGreaterThanOrEqual(0);
+    expect(gapOnResume).toBeLessThan(SQUAD.regroup + 2);
+  });
+
+  it('a follower walks watching its side, not the leader’s back (AI-24)', () => {
+    const state = createState(3);
+    const world = makeWorld(80, [roof]);
+    const nav = new NavGrid(world);
+    const lead = runner(state, world, 0);
+    const other = mate(state, world, lead, 3);
+    startPois(state, mapOf([poi('far', 'choke', 0, -60)]));
+    const sq = newSquad(state, world, lead.id);
+    let lookedOff = 0;
+    for (let t = 0; t < 90 * TICK_RATE && sq.visited.length === 0; t++) {
+      run(state, world, 1 / TICK_RATE, nav);
+      if (Math.hypot(other.vx, other.vz) < 1) continue;
+      const way = Math.atan2(-other.vx, -other.vz);
+      const off = Math.abs(Math.atan2(Math.sin(other.yaw - way), Math.cos(other.yaw - way)));
+      if (off > 20 * (Math.PI / 180)) lookedOff++;
+    }
+    expect(sq.visited.length).toBe(1);
+    expect(lookedOff / TICK_RATE).toBeGreaterThan(1);
+  });
+});
+
+/*
+ * How a squad works a place (AI-25): a look at it from outside, one on watch while the
+ * rest search, a look up between containers alone, and a hold over the way in.
+ */
+describe('PMC places (AI-25)', () => {
+  const lone = (state: SimState, world: CollisionWorld, x: number, z: number): Character => {
+    const c = spawnEnemy(state, world, x, 0, z, 0, { faction: 'pmc', skill: DEFAULT_SKILL });
+    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'rig', createItem(items, 'rig'));
+    joinSquad(c, c.id, 0);
+    return c;
+  };
+  it('stops short of a loot stop to watch it, longer with a body lying there', () => {
+    const watched = (body: boolean): number => {
+      const state = createState(6);
+      // Under a roof all the way, so it walks: no runs or halts for open ground.
+      const world = makeWorld(80, [{ x: 0, y: 4, z: -30, hx: 12, hy: 0.2, hz: 45, yaw: 0 }]);
+      const nav = new NavGrid(world);
+      const c = lone(state, world, 0, 0);
+      state.loot.push(crate('box', 2, -50, [['bandage', 1]]));
+      if (body) {
+        const dead = spawnCharacter(state, world, -2, -50);
+        dead.health.dead = true;
+        // Under the roof, not up on it.
+        dead.y = 0;
+      }
+      startPois(state, mapOf([poi('shop', 'loot', 0, -50)]));
+      const sq = newSquad(state, world, c.id);
+      let stood = 0;
+      for (let t = 0; t < 80 * TICK_RATE && sq.visited.length === 0; t++) {
+        run(state, world, 1 / TICK_RATE, nav);
+        const d = Math.hypot(c.x, c.z + 50);
+        // Its distance is to its own spot at the stop, a little off the stop's middle.
+        if (d <= PLACE.viewRange + 3 && d >= PLACE.viewMin - 3 && Math.hypot(c.vx, c.vz) < 0.2) {
+          // Standing, it faces the place.
+          const to = Math.atan2(-(0 - c.x), -(-50 - c.z));
+          const off = Math.abs(Math.atan2(Math.sin(c.yaw - to), Math.cos(c.yaw - to)));
+          if (off < 0.6) stood++;
+        }
+      }
+      expect(sq.visited.length).toBe(1);
+      return stood / TICK_RATE;
+    };
+    const plain = watched(false);
+    const signs = watched(true);
+    expect(plain).toBeGreaterThanOrEqual(PLACE.viewHalt[0] - 0.5);
+    expect(signs).toBeGreaterThan(plain + 1);
+  });
+
+  it('alone, it looks up between containers', () => {
+    const state = createState(2);
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const c = lone(state, world, 0, 0);
+    state.loot.push(
+      crate('left', 18, -3, [['bandage', 1]]),
+      crate('right', 22, 3, [['bandage', 1]]),
+    );
+    startPois(state, mapOf([poi('shop', 'loot', 20, 0)]));
+    newSquad(state, world, c.id);
+    let first = -1;
+    let second = -1;
+    for (let t = 0; t < 60 * TICK_RATE && second < 0; t++) {
+      run(state, world, 1 / TICK_RATE, nav);
+      for (const e of state.events)
+        if (e.type === 'search') {
+          if (first < 0) first = t;
+          else second = t;
+        }
+    }
+    expect(second).toBeGreaterThan(first);
+    // The walk between them is a few meters; the rest of the gap is the look up.
+    expect((second - first) / TICK_RATE).toBeGreaterThan(PLACE.between[0] + 2);
+  });
+
+  it('done searching, it can hold a spot by cover that sees the way it came in', () => {
+    let held = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      const state = createState(seed);
+      // A waist-high crate beside the stop: something to hold behind and see over.
+      const world = makeWorld(80, [{ x: 5, y: 0.55, z: -22, hx: 1, hy: 0.55, hz: 0.5, yaw: 0 }]);
+      const nav = new NavGrid(world);
+      const c = lone(state, world, 0, 20);
+      state.loot.push(crate('box', 1, -24, [['bandage', 1]]));
+      startPois(state, mapOf([poi('shop', 'loot', 0, -24), poi('next', 'choke', 60, 60)]));
+      const sq = newSquad(state, world, c.id);
+      sq.stop = 0;
+      let saw = false;
+      for (let t = 0; t < 90 * TICK_RATE && sq.visited.length < 2 && !saw; t++) {
+        run(state, world, 1 / TICK_RATE, nav);
+        const a = c.ai!;
+        if (!a.overlook || Math.hypot(c.x - a.coverX, c.z - a.coverZ) > 1) continue;
+        // In place: behind the crate, with the way it came in in sight.
+        expect(Math.hypot(c.x - 5, c.z + 22)).toBeLessThan(4);
+        saw = true;
+      }
+      if (saw) held++;
+    }
+    // About PLACE.holdChance of the time: some, not all.
+    expect(held).toBeGreaterThan(0);
+    expect(held).toBeLessThan(12);
+  });
+});
+
+/* AI-33: a squad's temperament, rolled with it, leans how it works a place. */
+describe('squad temperaments (AI-33)', () => {
+  it('gives each new squad one of the few, with no draw of its own', () => {
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 40; seed++) {
+      const world = makeWorld(80);
+      const on = createState(seed);
+      const sq = newSquad(on, world, 1);
+      seen.add(sq.temper!);
+      // The dice left where they'd be without it.
+      TEMPER.share = [['careful', 1]];
+      try {
+        const same = createState(seed);
+        newSquad(same, world, 1);
+        expect(same.rng).toEqual(on.rng);
+      } finally {
+        TEMPER.share = SHARE;
+      }
+    }
+    expect([...seen].sort()).toEqual(['aggressive', 'careful', 'patient']);
+  });
+  const SHARE = TEMPER.share;
+
+  const lone = (state: SimState, world: CollisionWorld, x: number, z: number): Character => {
+    const c = spawnEnemy(state, world, x, 0, z, 0, { faction: 'pmc', skill: DEFAULT_SKILL });
+    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'rig', createItem(items, 'rig'));
+    joinSquad(c, c.id, 0);
+    return c;
+  };
+
+  it('the patient hold a place they worked more often than the aggressive', () => {
+    const holds = (temper: Temper) => {
+      let held = 0;
+      for (let seed = 1; seed <= 12; seed++) {
+        const state = createState(seed);
+        const world = makeWorld(80, [{ x: 5, y: 0.55, z: -22, hx: 1, hy: 0.55, hz: 0.5, yaw: 0 }]);
+        const nav = new NavGrid(world);
+        const c = lone(state, world, 0, 20);
+        state.loot.push(crate('box', 1, -24, [['bandage', 1]]));
+        startPois(state, mapOf([poi('shop', 'loot', 0, -24), poi('next', 'choke', 60, 60)]));
+        const sq = newSquad(state, world, c.id);
+        sq.temper = temper;
+        sq.stop = 0;
+        let saw = false;
+        for (let t = 0; t < 90 * TICK_RATE && sq.visited.length < 2 && !saw; t++) {
+          run(state, world, 1 / TICK_RATE, nav);
+          saw = !!c.ai!.overlook;
+        }
+        if (saw) held++;
+      }
+      return held;
+    };
+    expect(holds('patient')).toBeGreaterThan(holds('aggressive'));
+  });
+});
+
+/*
+ * AI-39: a PMC shuts the door of a place it works, reads one found open again, and comes
+ * through a door it expects someone behind from the side of the frame.
+ */
+describe('PMC doors (AI-39)', () => {
+  // A wall across the map at z = −10 with one door in it, at x = 0.
+  const room = (): CollisionWorld =>
+    makeWorld(
+      40,
+      [
+        { x: -20.3, y: 1.5, z: -10, hx: 19.7, hy: 1.5, hz: 0.2, yaw: 0 },
+        { x: 20.3, y: 1.5, z: -10, hx: 19.7, hy: 1.5, hz: 0.2, yaw: 0 },
+      ],
+      [
+        {
+          x: 0,
+          y: 0,
+          z: -10,
+          yaw: 0,
+          width: 1.2,
+          height: 2.1,
+          thickness: 0.05,
+          hinge: 'left',
+          key: undefined,
+          open: false,
+        },
+      ],
+    );
+  const pmc = (state: SimState, world: CollisionWorld, x: number, z: number): Character => {
+    const c = spawnEnemy(state, world, x, 0, z, 0, {
+      faction: 'pmc',
+      skill: { ...DEFAULT_SKILL, contact: true },
+    });
+    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'rig', createItem(items, 'rig'));
+    joinSquad(c, c.id, 0);
+    return c;
+  };
+  /** Runs until the squad has shut the door behind it, or the time is up. */
+  const untilShut = (on: boolean) => {
+    DOORS.on = on;
+    try {
+      const state = createState(3);
+      const world = room();
+      const nav = new NavGrid(world);
+      const c = pmc(state, world, 0, 2);
+      state.loot.push(
+        crate('box', 1, -18, [['bandage', 1]]),
+        crate('far', 14, -22, [['bandage', 1]]),
+      );
+      startPois(state, mapOf([poi('shop', 'loot', 0, -18), poi('back', 'loot', 14, -22)]));
+      const sq = newSquad(state, world, c.id);
+      sq.stop = 0;
+      let opened = false;
+      for (let t = 0; t < 70 * TICK_RATE && !sq.shut?.length; t++) {
+        run(state, world, 1 / TICK_RATE, nav);
+        opened ||= state.doors[0]!.open;
+        if (sq.visited.length > 1) break;
+      }
+      return { state, world, nav, c, sq, opened };
+    } finally {
+      DOORS.on = true;
+    }
+  };
+
+  it('alone, it shuts the door it came in by before it searches', () => {
+    const r = untilShut(true);
+    expect(r.opened).toBe(true);
+    expect(r.sq.shut).toEqual([0]);
+    expect(r.state.doors[0]!.open).toBe(false);
+    // From inside.
+    expect(r.c.z).toBeLessThan(-10);
+  });
+
+  it('without the door rules it leaves it open, as before', () => {
+    const r = untilShut(false);
+    expect(r.opened).toBe(true);
+    expect(r.state.doors[0]!.open).toBe(true);
+    expect(r.sq.shut).toBeUndefined();
+  });
+
+  it('hears a door it shut being opened by someone else', () => {
+    const r = untilShut(true);
+    expect(r.sq.shut).toEqual([0]);
+    const you = spawnCharacter(r.state, r.world, 0, -8.8);
+    useDoor(r.state, r.world, items, you, 0);
+    expect(r.state.doors[0]!.open).toBe(true);
+    updateAi(r.state, r.world, items, r.nav);
+    expect(r.c.ai!.awareness).not.toBe('unaware');
+  });
+
+  it('a door it shut, found open at its next stop, is a sign of someone', () => {
+    const r = untilShut(true);
+    expect(r.sq.shut).toEqual([0]);
+    let signs = false;
+    for (let t = 0; t < 90 * TICK_RATE && r.sq.visited.length < 2; t++) {
+      // Opened behind its back once it's on its way to the next stop.
+      if (r.sq.stop === 1) r.state.doors[0]!.open = true;
+      run(r.state, r.world, 1 / TICK_RATE, r.nav);
+      signs ||= r.c.ai!.signs === 1;
+    }
+    expect(r.sq.visited.length).toBe(2);
+    expect(signs).toBe(true);
+    expect(r.sq.shut).toEqual([]);
+  });
+
+  /** How far along the frame from the door's middle it stood as the door opened. */
+  const openedFrom = (wary: boolean): number => {
+    const state = createState(5);
+    const world = room();
+    const nav = new NavGrid(world);
+    const c = pmc(state, world, 0, 2);
+    state.loot.push(crate('box', 1, -18, [['bandage', 1]]));
+    startPois(state, mapOf([poi('shop', 'loot', 0, -18)]));
+    const sq = newSquad(state, world, c.id);
+    sq.stop = 0;
+    for (let t = 0; t < 40 * TICK_RATE; t++) {
+      if (wary) {
+        // Wary of something heard in the room.
+        const a = c.ai!;
+        a.waryTill = state.tick + 60 * TICK_RATE;
+        a.heardX = 0;
+        a.heardZ = -16;
+        a.heardTick = state.tick;
+      }
+      run(state, world, 1 / TICK_RATE, nav);
+      if (state.doors[0]!.open) return Math.abs(c.x);
+    }
+    return -1;
+  };
+
+  it('expecting someone, it opens a door from beside the frame, not the middle', () => {
+    const calm = openedFrom(false);
+    const wary = openedFrom(true);
+    expect(calm).toBeGreaterThanOrEqual(0);
+    expect(calm).toBeLessThan(0.6);
+    // Past the frame's edge: out of the line through the doorway.
+    expect(wary).toBeGreaterThan(0.6 + 0.2);
   });
 });

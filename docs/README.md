@@ -68,6 +68,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ◐ [admin-board](features/admin-board.md): the owner's board: player changes, what the game records for it, and its pages
 - ◐ [monitoring](features/monitoring.md): errors and crashes on devices, the raid server's health, costs and quotas, integrity, alerts (started: the rules; the work is roadmap MO-1–MO-6)
   - ◐ [morning-report](features/morning-report.md): the owner's daily report by email and phone (started: the rules; built in MO-4)
+- ◐ [replays](features/replays.md): the raid server's recording of a raid and running it again, for admins (started: recording, replay, the board's list and a player's-view viewer; what the viewer lacks is roadmap RP-3)
 - ☐ **hangar**: the base between raids
 - ◐ [profile-and-server](features/profile-and-server.md): accounts, saves, wipes, social, admin (started: stash saves, limits on abuse, dev powers)
 - ☐ **coop**: raid server, sync, party

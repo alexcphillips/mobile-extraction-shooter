@@ -102,7 +102,6 @@ describe('walking', () => {
     expect(LAYOUT_SPEEDS).toEqual({ walk: MOVEMENT.walkSpeed, sprint: MOVEMENT.sprintSpeed });
   });
 
-
   it('walks, sprints and crouch-walks at their speeds', () => {
     for (const [inp, speed] of [
       [FORWARD, MOVEMENT.walkSpeed],

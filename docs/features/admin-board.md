@@ -23,7 +23,8 @@ The owner's view of the game, live or on this machine (`npm run admin`): who pla
 - Deleted maps' raids stay in the database; the pages show only maps still in the game.
 - A page whose tables a deploy hasn't brought yet says so, rather than failing.
 - Money's figures count only from when recording began; time to each level counts only players who joined since.
-- **Tester accounts are left out of everything**: the player list, the overview's feed and deaths, and every figure on the insight pages. They're scripted players (load tests against the live server), not people, so counting them misstates the game.
+- **Tester accounts are left out of everything**: the player list, the overview's feed and deaths, and every figure on the insight pages. They're scripted players (load tests against the live server), not people, so counting them misstates the game. The Recordings page alone lists their raids, marked (features/replays.md).
+- **The Play page** shows where players went and how their fights ran, per map, from what raids' recordings were read for (features/replays.md → Analytics). It leaves testers out like the rest, with a switch to count them: scripted raids are the only ones to look at before people play a build.
 
 ## Decisions
 - **Triggers, not logging in each route**: complete by construction and atomic with the write, at the cost of each writer naming its `why`.

@@ -2,6 +2,7 @@ import type { CollisionWorld } from '../world/collision-world';
 import { headOffset, SKULL } from './head-offset';
 import { MOVEMENT } from './movement';
 import type { Character } from './state';
+import { dcos, dsin } from '../math';
 
 /*
  * The body past the column (CH-5d, the user's call). The sim moves everyone as one upright
@@ -131,8 +132,8 @@ function fitLaidOut(
 ): boolean {
   const M = MOVEMENT;
   // Right is (cos yaw, −sin yaw) and forward is (−sin yaw, −cos yaw).
-  const cy = Math.cos(yaw);
-  const sy = Math.sin(yaw);
+  const cy = dcos(yaw);
+  const sy = dsin(yaw);
   const startX = pos.x;
   const startZ = pos.z;
   for (let pass = 0; pass < 4; pass++) {
@@ -169,8 +170,8 @@ function bodyOverlaps(
   world: CollisionWorld,
 ): boolean {
   const M = MOVEMENT;
-  const cy = Math.cos(yaw);
-  const sy = Math.sin(yaw);
+  const cy = dcos(yaw);
+  const sy = dsin(yaw);
   // pushOut leaves a circle touching what it was pushed off: a hair smaller doesn't count that.
   const slack = 0.005;
   if (world.overlaps(x, z, M.radius - slack, c.y + M.stepUp, c.y + c.height)) return true;

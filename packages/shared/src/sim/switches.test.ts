@@ -239,7 +239,11 @@ describe('a door that shuts again (HB-6)', () => {
     raid([
       LIFT_AT,
       lever([
-        { opens: 'lift-1/gate', openNoise: 'gate-release', ...(openFor !== undefined && { openFor }) },
+        {
+          opens: 'lift-1/gate',
+          openNoise: 'gate-release',
+          ...(openFor !== undefined && { openFor }),
+        },
       ]),
     ]);
 

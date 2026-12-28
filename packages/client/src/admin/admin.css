@@ -1630,3 +1630,19 @@ progress::-webkit-progress-value {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A fight on the Play page's map (play.tsx): its first shot's line, brighter under the pointer. */
+.play-fight line {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.play-fight circle {
+  fill-opacity: 0.8;
+  stroke: rgb(0 0 0 / 0.6);
+  stroke-width: 0.3;
+}
+
+.play-fight:hover line {
+  opacity: 1;
+}

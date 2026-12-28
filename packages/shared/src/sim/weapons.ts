@@ -59,7 +59,7 @@ import {
   type SimState,
 } from './state';
 import { unset } from './unset';
-import { hypot } from '../math';
+import { datan2, dcos, dexp, dpow, dsin, hypot } from '../math';
 
 const DT = TICK_SECONDS;
 const DEG = Math.PI / 180;
@@ -629,7 +629,7 @@ export function magLevel(rounds: number, capacity: number): number {
 
 /** Spread and aim time are worse with broken arms. */
 function armScale(c: Character, perArm: number): number {
-  return perArm ** brokenArms(c.health);
+  return dpow(perArm, brokenArms(c.health));
 }
 
 /**
@@ -654,7 +654,7 @@ function updateSway(
   const tilt = c.pitch - (c.lookPitch ?? c.pitch);
   c.lookYaw = c.yaw;
   c.lookPitch = c.pitch;
-  const keep = Math.exp(-DT / (aimTime * LAG_PER_AIM_TIME));
+  const keep = dexp(-DT / (aimTime * LAG_PER_AIM_TIME));
   const lagYaw = ((c.lagYaw ?? 0) - turn) * keep;
   const lagPitch = ((c.lagPitch ?? 0) - tilt) * keep;
   c.lagYaw = Math.max(-MAX_LAG_YAW, Math.min(MAX_LAG_YAW, lagYaw));
@@ -673,12 +673,12 @@ function updateSway(
   let tremorYaw = 0;
   let tremorPitch = 0;
   if (badlyHurt(c.health)) {
-    tremorYaw = (Math.sin(t * TREMOR_FREQ_A) + Math.sin(t * TREMOR_FREQ_B)) * 0.5 * TREMOR_YAW;
+    tremorYaw = (dsin(t * TREMOR_FREQ_A) + dsin(t * TREMOR_FREQ_B)) * 0.5 * TREMOR_YAW;
     tremorPitch =
-      (Math.sin(t * TREMOR_FREQ_B + 1) + Math.sin(t * TREMOR_FREQ_A * 1.3)) * 0.5 * TREMOR_PITCH;
+      (dsin(t * TREMOR_FREQ_B + 1) + dsin(t * TREMOR_FREQ_A * 1.3)) * 0.5 * TREMOR_PITCH;
   }
-  c.swayYaw = c.aim * (c.lagYaw + Math.sin(t * 1.3) * SWAY_YAW * shake + tremorYaw);
-  c.swayPitch = c.aim * (c.lagPitch + Math.sin(t * 2.1) * SWAY_PITCH * shake + tremorPitch);
+  c.swayYaw = c.aim * (c.lagYaw + dsin(t * 1.3) * SWAY_YAW * shake + tremorYaw);
+  c.swayPitch = c.aim * (c.lagPitch + dsin(t * 2.1) * SWAY_PITCH * shake + tremorPitch);
 }
 
 /**
@@ -718,7 +718,7 @@ function updateBreath(c: Character, aiming: boolean, breathe: boolean): number {
   c.exhale = exhale;
   c.steady = steady;
   const ease = steady * steady * (3 - 2 * steady);
-  const wobble = BREATH.exhaleWobble * Math.sin((Math.PI * exhale) / BREATH.exhale);
+  const wobble = BREATH.exhaleWobble * dsin((Math.PI * exhale) / BREATH.exhale);
   return (1 - (1 - BREATH.steady) * ease) * (1 + wobble);
 }
 
@@ -963,8 +963,8 @@ function fire(
     (s.hipSpread + (s.aimSpread - s.hipSpread) * c.aim) * DEG * armScale(c, HEALTH.brokenArmSpread);
   const off = spread * Math.sqrt(nextFloat(rolls.rng));
   const around = nextFloat(rolls.rng) * Math.PI * 2;
-  const yaw = c.yaw + c.recoilYaw + (c.swayYaw ?? 0) + off * Math.cos(around);
-  const pitch = c.pitch + c.recoilPitch + (c.swayPitch ?? 0) + off * Math.sin(around);
+  const yaw = c.yaw + c.recoilYaw + (c.swayYaw ?? 0) + off * dcos(around);
+  const pitch = c.pitch + c.recoilPitch + (c.swayPitch ?? 0) + off * dsin(around);
   // A gun with rounds in it names them (createWeapon, finishReload).
   const ammo = roundOf(items, w.loaded!)!;
   if (!ammo.pellets) {
@@ -975,12 +975,12 @@ function fire(
       // Each pellet strays from the shot's line in a cone of its own.
       const stray = pelletSpread * Math.sqrt(nextFloat(rolls.rng));
       const dir = nextFloat(rolls.rng) * Math.PI * 2;
-      const py = yaw + stray * Math.cos(dir);
+      const py = yaw + stray * dcos(dir);
       castShot(
         state,
         c,
         py,
-        pitch + stray * Math.sin(dir),
+        pitch + stray * dsin(dir),
         def,
         s,
         ammo,
@@ -1022,10 +1022,10 @@ function castShot(
   seed: number | undefined,
   predict: boolean,
 ): void {
-  const cp = Math.cos(pitch);
-  const dx = -Math.sin(yaw) * cp;
-  const dy = Math.sin(pitch);
-  const dz = -Math.cos(yaw) * cp;
+  const cp = dcos(pitch);
+  const dx = -dsin(yaw) * cp;
+  const dy = dsin(pitch);
+  const dz = -dcos(yaw) * cp;
   const ox = eyeX(c);
   const oy = eyeHeight(c);
   const oz = eyeZ(c);
@@ -1086,7 +1086,7 @@ function castShot(
       x: ox + dx * back,
       y: oy + dy * back,
       z: oz + dz * back,
-      yaw: Math.atan2(dx, dz),
+      yaw: datan2(dx, dz),
     });
   }
   state.events.push({
