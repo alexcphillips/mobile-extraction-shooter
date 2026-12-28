@@ -30,7 +30,7 @@ import { propColors, propColorsChanged } from './prop-cull';
  */
 
 /** Bumped when the bake's rules change, so every old file reads as stale. */
-export const BAKE_VERSION = 23;
+export const BAKE_VERSION = 24;
 const MAGIC = 0x3142544c; // 'LTB1'
 const HEAD = 20;
 
@@ -217,11 +217,13 @@ const SEAL_ROWS = 8;
 const SEAL_AIM = 60;
 const AIM_CELL = 16;
 /**
- * Then lines to where an eye could be: on a grid this far apart, this far out, at standing
- * height over the ground and over the highest surface (a roof, a crane) and above that. What
- * a ray sphere misses is a gap seen from a few places; those places are tried directly.
+ * Then lines to where an eye could be: on a grid this far apart, this far out, on the map,
+ * over every surface with room for someone (the ground, a floor, a roof, a crate), crouched,
+ * standing and at the top of a jump. What a ray sphere misses is a gap seen from a few
+ * places; those places are tried directly. A coarser grid, or standing eyes alone, left
+ * holes seen through windows from between its points (scripts/sealed-leaks.mjs).
  */
-const VIEW_GRID = 3;
+const VIEW_GRID = 1.5;
 /**
  * How far past a chunk its bake looks, the sun's line and its sealed groups' boxes aside: the
  * sky's rays, the eyes and the aimed rays. A chunk's own key (BakeKeys) covers this much
@@ -229,7 +231,10 @@ const VIEW_GRID = 3;
  */
 export const KEY_REACH = 60;
 const VIEW_REACH = 40;
-const VIEW_EYES = [1.6, 5];
+/** MOVEMENT's eye: crouched, standing, and standing at the top of a jump. */
+const VIEW_EYES = [1, 1.6, 2.2];
+/** No more surfaces than this are tried under one grid point. */
+const VIEW_FLOORS = 16;
 /** Where in a doorway or window rays are aimed: across, then up, as shares of its size. */
 const AIM_AT = [0, 0.5, -0.3, 0.3, 0.3, 0.3, -0.3, 0.75, 0.3, 0.75];
 
@@ -287,15 +292,20 @@ export class Sealer {
     if (e) return e;
     const x = gx * VIEW_GRID;
     const z = gz * VIEW_GRID;
-    const ground = this.world.terrain.heightAt(x, z);
-    const top = this.world.groundAt(x, z, 0, Infinity);
+    const t = this.world.terrain;
     const ys: number[] = [];
-    // Only eyes in open air: one inside a wall or a floor can't see anything.
-    for (const base of top > ground + 0.5 ? [ground, top] : [top])
-      for (const h of VIEW_EYES) {
-        const y = base + h;
-        if (this.world.raycast(x, y, z, 0, 1, 0, 0.01, sealHit, true) !== 0) ys.push(y);
+    if (x >= t.minX && x <= t.maxX && z >= t.minZ && z <= t.maxZ) {
+      const ground = t.heightAt(x, z);
+      const tallest = VIEW_EYES[VIEW_EYES.length - 1]!;
+      // Each surface under the point, from the top down; an eye only where there's air for it.
+      for (let max = Infinity, n = 0; n < VIEW_FLOORS; n++) {
+        const s = this.world.groundAt(x, z, 0, max);
+        const clear = this.world.raycast(x, s + 0.05, z, 0, 1, 0, tallest, sealHit, true);
+        for (const h of VIEW_EYES) if (clear >= h) ys.push(s + h);
+        if (s <= ground + 1e-6) break;
+        max = s - 0.3;
       }
+    }
     e = Float64Array.from(ys);
     this.eyes.set(key, e);
     return e;
