@@ -20,12 +20,13 @@ import {
   type InventoryAction,
   type PlayerInput,
 } from '@mes/shared';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import {
+  ensureMaps,
   loadEnemies,
   loadItems,
-  loadLootTables,
   loadLootBlends,
+  loadLootTables,
   loadMap,
   loadRaid,
   loadStartingKit,
@@ -33,6 +34,9 @@ import {
   raidIds,
   tutorialIds,
 } from './content';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 /*
  * The tutorial (TU-2) played through in the sim, the way TU-3's client will run it: its

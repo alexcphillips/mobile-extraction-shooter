@@ -35,7 +35,7 @@ import {
   marketLocked,
   mailWaiting,
 } from '@mes/shared';
-import { warmItemHotspots } from '../content';
+import { warmMapIndex } from '../content';
 import {
   useCallback,
   useEffect,
@@ -84,7 +84,8 @@ import {
   type StageFigure,
   type NavItem,
 } from './lobby';
-import { overviewMap } from './map-overview';
+import { mapPending, overviewMap } from './map-overview';
+import { useFetched } from './use-fetched';
 import { InventoryController } from './inventory-controller';
 import { favorites } from './favorites';
 import { sounds } from '../audio/sounds';
@@ -215,6 +216,8 @@ function loadoutLine(items: ItemDb, me: ProfileResponse): string {
 }
 
 function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => void }) {
+  // The deploy screen's map is fetched when it's first shown, and drawn when it's in.
+  useFetched();
   const [page, setPage] = useState<Page>('menu');
   /** The player whose profile is open, from the rankings (back goes there); null, your own. */
   const [profileOf, setProfileOf] = useState<string | null>(null);
@@ -1055,6 +1058,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         }}
         locked={partyRaid ? `${leaderName} picks the map` : null}
         map={map}
+        mapLoading={mapPending(raid.map)}
         info={
           <>
             <h3 className="lobby-intel-title">{raid.name}</h3>
@@ -1505,8 +1509,8 @@ export function showMainMenu(container: HTMLElement, opts: MenuOptions): Promise
   return new Promise((resolve) => {
     const root = createRoot(container);
     container.hidden = false;
-    // The item details' Source compiles every raid's map: do it now, between frames.
-    warmItemHotspots();
+    // The item details' Source and the deploy screen's loot read the map index: ask for it now.
+    warmMapIndex();
     root.render(
       <Menu
         opts={opts}

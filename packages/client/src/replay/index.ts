@@ -1,5 +1,12 @@
 import { TICK_RATE, newProfile } from '@mes/shared';
-import { loadItems, loadRaid, loadStartingKit, loadTutorial, raidIds } from '../content';
+import {
+  ensureTutorial,
+  loadItems,
+  loadRaid,
+  loadStartingKit,
+  loadTutorial,
+  raidIds,
+} from '../content';
 import { startPlay, type PlayElements, type PlayOptions } from '../play';
 import { loadReplay } from './load';
 import { ReplayBar } from './replay-bar';
@@ -22,6 +29,8 @@ export async function startReplay(
   const place = q.get('place') === 'live' ? 'live' : 'local';
   status('Loading the recording…');
   const data = await loadReplay(place, room);
+  // for the tutorial's kit below
+  await ensureTutorial('tutorial');
   const raid = raidIds().find((id) => loadRaid(id).map === data.map.id);
   if (!raid) throw new Error(`no raid here is played on ${data.map.id}`);
   status('Running the raid to its start…');

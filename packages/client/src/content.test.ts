@@ -26,17 +26,21 @@ import {
   spawnCharacter,
   armorOf,
   repairKindOf,
+  mapItemRates,
 } from '@mes/shared';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import {
   checkDoorKeys,
-  checkQuestMarkers,
   checkEnemySpawns,
   checkLootContainers,
+  checkQuestMarkers,
+  ensureMaps,
   itemHotspots,
   loadEnemies,
   loadHangar,
   loadItems,
+  loadLootBlends,
+  loadLootContainers,
   loadLootTables,
   loadMap,
   loadQuests,
@@ -47,6 +51,9 @@ import {
   raidIds,
 } from './content';
 import { loadTestMap } from './test/test-map';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 // Validates every file in content/ the way the game loads it.
 describe('content', () => {
@@ -320,6 +327,27 @@ describe('content', () => {
     const found = keys.filter((k) => (itemHotspots().get(k.id) ?? []).length > 0);
     expect(found.length).toBeGreaterThan(0);
   });
+
+  it('the map index made at build time holds what the maps themselves give', async () => {
+    // The menu reads the index (map-index.mjs) so it needn't fetch a map: the same hotspots
+    // and loot rates as the client works out here, with every map fetched.
+    const index = (await import('virtual:map-index')).default;
+    expect(new Map(index.hotspots)).toEqual(itemHotspots());
+    const online = raidIds().filter((id) => !loadRaid(id).dev);
+    expect(index.rates.map(([map]) => map).sort()).toEqual(
+      [...new Set(online.map((id) => loadRaid(id).map))].sort(),
+    );
+    for (const [map, rates] of index.rates)
+      expect(new Map(rates)).toEqual(
+        mapItemRates(
+          loadMap(map),
+          loadItems(),
+          loadLootContainers(),
+          loadLootBlends(),
+          loadLootTables(),
+        ),
+      );
+  }, 60_000);
 
   it.each(raidIds())('raid %s loads and names a map', (id) => {
     expect(() => loadRaid(id)).not.toThrow();

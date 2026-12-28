@@ -1,13 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { OBJECTIVE_KINDS } from '@mes/shared';
 import {
+  ensureMaps,
+  loadEnemies,
   loadItems,
   loadVendors,
   mapIds,
+  mapZones,
   questDocs,
   questMarkerIds,
-  loadEnemies,
-  mapZones,
 } from '../content';
 import {
   ancestors,
@@ -20,6 +21,9 @@ import {
   type ChainQuest,
 } from './chain';
 import { QuestEditor } from './editor';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 const chain = (...qs: [string, string, string[]?][]): Map<string, ChainQuest> =>
   new Map(qs.map(([id, vendor, requires = []]) => [id, { id, vendor, requires }]));

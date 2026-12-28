@@ -120,6 +120,7 @@ import {
   loadLootContainers,
   loadLootBlends,
   loadLootTables,
+  ensureMap,
   loadMap,
   loadQuests,
   loadRaid,
@@ -415,6 +416,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const raid = options.test?.raid ?? loadRaid(options.raid);
   // The map's nav bake (PT-17) downloads while the map compiles; a test map has none.
   const navBake = options.test?.map ? Promise.resolve(null) : fetchNavBake(raid.map);
+  // The map's own file is fetched here unless the deploy screen showed it already.
+  if (!options.test?.map) await ensureMap(raid.map);
   const map = options.test?.map ?? loadMap(raid.map);
   const items = loadItems();
   const lootTables = loadLootTables();

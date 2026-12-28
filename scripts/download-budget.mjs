@@ -1,9 +1,9 @@
 // The client's download against the phone budgets (PF-3): a production build (vite build,
 // into node_modules/.cache, so packages/client/dist is left alone) gzipped file by file, and
 // each map's JSON gzipped, against scripts/perf-budgets.json. The download is what a player
-// fetches before a raid on the heaviest map: the app (every file but the maps' bakes) and that
-// one map's light and nav bakes, which a raid fetches as it starts (no service worker
-// precaches them). check.mjs runs it when the client, the shared code, content or
+// fetches before a raid on the heaviest map: the app (every file but the maps' own) and that
+// one map's JSON script and light and nav bakes, which are fetched when the map is first
+// needed (no service worker precaches them). check.mjs runs it when the client, the shared code, content or
 // the dependencies change; exits 1 when over, listing the largest files.
 //
 //   node scripts/download-budget.mjs
@@ -55,7 +55,11 @@ walk(OUT);
 rmSync(OUT, { recursive: true, force: true });
 files.sort((a, b) => b.gz - a.gz);
 /** A map's own files: fetched by its raid, not with the app. */
-const mapOf = (f) => f.file.match(/^(?:light|nav)\/([^/]+)\.bin$/)?.[1] ?? null;
+const mapOf = (f) =>
+  f.file.match(/^(?:light|nav)\/([^/]+)\.bin$/)?.[1] ??
+  // the map's JSON, a script named for it (packages/client/vite.config.ts)
+  f.file.match(/^assets\/map-(.+)-[\w-]{8}\.js$/)?.[1] ??
+  null;
 const app = files.filter((f) => !mapOf(f)).reduce((n, f) => n + f.gz, 0) / MB;
 const byMap = new Map();
 for (const f of files) if (mapOf(f)) byMap.set(mapOf(f), (byMap.get(mapOf(f)) ?? 0) + f.gz / MB);
@@ -75,7 +79,7 @@ const rows = [
     'download, MB gz',
     total,
     budgets.downloadGzMB,
-    `${total.toFixed(2)} (app ${app.toFixed(2)}, ${heavy}'s bakes ${raid.toFixed(2)})`,
+    `${total.toFixed(2)} (app ${app.toFixed(2)}, ${heavy}'s map and bakes ${raid.toFixed(2)})`,
   ],
   [
     'largest script, MB gz',

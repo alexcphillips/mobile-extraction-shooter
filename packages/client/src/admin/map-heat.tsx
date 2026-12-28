@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import type { MapPoint, MapStat } from '../../../server/src/board-types';
 import { overviewMap } from '../ui/map-overview';
+import { useFetched } from '../ui/use-fetched';
 import { floorAt, groundFloor, MapGround, mapLayers } from '../ui/map-tab';
 
 /*
@@ -27,7 +28,10 @@ function pointTitle(p: MapPoint): string {
 export const EARLY_SECONDS = 120;
 
 export function MapHeat({ m }: { m: MapStat }): ReactNode {
-  const map = useMemo(() => overviewMap(m.map), [m.map]);
+  // fetched the first time it's shown
+  const fetched = useFetched();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const map = useMemo(() => overviewMap(m.map), [m.map, fetched]);
   const [show, setShow] = useState<Set<string>>(() => new Set(['killed']));
   const [early, setEarly] = useState(false);
   const [floor, setFloor] = useState<number | null>(null);

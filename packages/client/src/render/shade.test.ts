@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { mapSources } from '../content';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { ensureMaps, mapSources } from '../content';
 import { DEFAULT_LIGHT, lightOf, shadeOf, type Light } from './shade';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 /**
  * Two walls of a box seen together at a corner must differ this much in brightness, or the

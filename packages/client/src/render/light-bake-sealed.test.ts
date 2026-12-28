@@ -1,7 +1,7 @@
 import { CollisionWorld, type BoxDef, type DoorDef } from '@mes/shared';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
-import { loadMap } from '../content';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { ensureMaps, loadMap } from '../content';
 import {
   Baker,
   applyBake,
@@ -18,6 +18,9 @@ import {
 } from './light-bake';
 import { buildMap, showDetail, showSealed } from './map';
 import { PropCuller, propColors } from './prop-cull';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 /** A flat 40 m square of ground with the given boxes and doors on it. */
 function world(boxes: BoxDef[], doors: DoorDef[] = []): CollisionWorld {

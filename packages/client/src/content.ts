@@ -74,13 +74,68 @@ import {
 import { GAME_SOUNDS } from './audio/sound-ids';
 import { CONTROLS } from './hud/layout';
 
-// Every content file is bundled, and in dev, Vite reloads the page when one changes. Draft
-// maps come through a production build as null (draft-maps.mjs) and are left out.
-const mapFiles = Object.fromEntries(
-  Object.entries(
-    import.meta.glob<unknown>('../../../content/maps/*.json', { eager: true, import: 'default' }),
-  ).filter(([, map]) => map != null),
-);
+// Every content file but the maps is bundled, and in dev, Vite reloads the page when one
+// changes. A map is fetched when it's first needed (ensureMap): the deploy screen showing
+// it, or its raid starting; a phone that never goes to a map never downloads it. Draft maps
+// are left out of a production build (draft-maps.mjs names them in __DRAFT_MAPS__).
+const mapLoaders = import.meta.glob<unknown>('../../../content/maps/*.json', { import: 'default' });
+/** The maps fetched so far, by their file. */
+const mapFiles: Record<string, unknown> = {};
+declare const __DRAFT_MAPS__: string[] | undefined;
+const DRAFT_MAPS = new Set(typeof __DRAFT_MAPS__ === 'undefined' ? [] : __DRAFT_MAPS__);
+const mapFile = (id: string): string => `../../../content/maps/${id}.json`;
+const MAP_IDS = Object.keys(mapLoaders)
+  .map((path) => /([a-z0-9-]+)\.json$/.exec(path)![1]!)
+  .filter((id) => !DRAFT_MAPS.has(id));
+const mapsLoading = new Map<string, Promise<void>>();
+// What's fetched after the app's start (a map, the map index), for the screens that show it.
+const fetchWatchers = new Set<() => void>();
+let fetched = 0;
+function arrived(): void {
+  fetched++;
+  for (const fn of fetchWatchers) fn();
+}
+
+/** Whether a map has been fetched, so loadMap and the rest can read it. */
+export function mapLoaded(id: string): boolean {
+  return mapFile(id) in mapFiles;
+}
+
+/** Fetches a map's file if it hasn't been; loadMap(id) works once this resolves. */
+export function ensureMap(id: string): Promise<void> {
+  if (mapLoaded(id)) return Promise.resolve();
+  const load = MAP_IDS.includes(id) ? mapLoaders[mapFile(id)] : undefined;
+  if (!load) return Promise.reject(new Error(`no map "${id}" in content/maps`));
+  let job = mapsLoading.get(id);
+  if (!job) {
+    job = load().then((doc) => {
+      mapFiles[mapFile(id)] = doc;
+      // read again with this one among them
+      maps = undefined;
+      mapsLoading.delete(id);
+      arrived();
+    });
+    job.catch(() => mapsLoading.delete(id));
+    mapsLoading.set(id, job);
+  }
+  return job;
+}
+
+/** Fetches these maps (every map, if none are named): what an editor or a test needs. */
+export async function ensureMaps(ids: readonly string[] = MAP_IDS): Promise<void> {
+  await Promise.all(ids.map((id) => ensureMap(id)));
+}
+
+/** Calls fn whenever a map or the map index has been fetched; returns how to stop. */
+export function onFetched(fn: () => void): () => void {
+  fetchWatchers.add(fn);
+  return () => fetchWatchers.delete(fn);
+}
+
+/** How many of those have come in: changes whenever one does (ui/use-fetched.ts). */
+export function fetchedCount(): number {
+  return fetched;
+}
 const prefabFiles = import.meta.glob<unknown>('../../../content/prefabs/*.json', {
   eager: true,
   import: 'default',
@@ -215,16 +270,22 @@ let quests: ReadonlyMap<string, QuestDef> | undefined;
 let hangar: ReadonlyMap<string, HangarModuleDef> | undefined;
 let sounds: SoundDb | undefined;
 
+/** Every map's id, fetched or not. */
 export function mapIds(): string[] {
-  maps ??= loadById(MAP_FORMAT, mapFiles);
-  return [...maps.keys()];
+  return [...MAP_IDS];
 }
 
+/** A map compiled. It must have been fetched (ensureMap). */
 export function loadMap(id: string): CompiledMap {
   maps ??= loadById(MAP_FORMAT, mapFiles);
   prefabs ??= loadById(PREFAB_FORMAT, prefabFiles);
   const map = maps.get(id);
-  if (!map) throw new Error(`no map "${id}" in content/maps`);
+  if (!map)
+    throw new Error(
+      MAP_IDS.includes(id)
+        ? `map "${id}" isn't fetched yet: await ensureMap("${id}") first`
+        : `no map "${id}" in content/maps`,
+    );
   const compiled = compileMap(map, prefabs);
   compiledMarkers.set(id, { markers: compiled.markers, lootGroups: compiled.lootGroups });
   return compiled;
@@ -246,6 +307,12 @@ function raidMaps(): HotspotMap[] {
  * finds a raid on each map holds, most first, and the area holding the most.
  */
 export function itemHotspots(): ReadonlyMap<string, Hotspot[]> {
+  if (hotspots) return hotspots;
+  // Not worked out from the maps unless they're all here already (an editor, a test): the
+  // game reads the index made at build time (warmItemHotspots), and shows none until it's in.
+  raids ??= loadById(RAID_FORMAT, raidFiles);
+  const online = [...raids.values()].filter((r) => !r.offline && !r.dev);
+  if (!online.every((r) => mapLoaded(r.map))) return NO_HOTSPOTS;
   hotspots ??= hotspotIndex({
     items: loadItems(),
     lootTables: loadLootTables(),
@@ -256,26 +323,34 @@ export function itemHotspots(): ReadonlyMap<string, Hotspot[]> {
   return hotspots;
 }
 
+const NO_HOTSPOTS: ReadonlyMap<string, Hotspot[]> = new Map();
+let indexLoading: Promise<void> | undefined;
+let indexedRates: ReadonlyMap<string, ReadonlyMap<string, number>> | undefined;
+
 /**
- * Compiles the raids' maps for itemHotspots one at a time, between frames, then builds it,
- * so opening an item's Source panel doesn't wait on them (compiling a map takes a moment).
+ * Fetches the map index made at build time (map-index.mjs): the item hotspots (the same
+ * hotspotIndex, over every raid's map) and each raid map's loot rates, so an item's Source
+ * panel and the deploy screen's loot need no map fetched. A small script of its own, asked
+ * for once the menu is up.
  */
-export function warmItemHotspots(): void {
-  if (hotspots) return;
-  raids ??= loadById(RAID_FORMAT, raidFiles);
-  const online = [...raids.values()].filter((r) => !r.offline && !r.dev);
-  const left = [...new Set(online.map((r) => r.map))].filter((m) => !compiledMarkers.has(m));
-  const step = (): void => {
-    if (hotspots) return;
-    const next = left.shift();
-    if (next === undefined) {
-      itemHotspots();
-      return;
-    }
-    if (!compiledMarkers.has(next)) loadMap(next);
-    setTimeout(step, 50);
-  };
-  setTimeout(step, 50);
+export function warmMapIndex(): void {
+  if (indexedRates || indexLoading) return;
+  indexLoading = import('virtual:map-index').then(
+    (index) => {
+      hotspots = new Map(index.default.hotspots);
+      indexedRates = new Map(index.default.rates.map(([map, r]) => [map, new Map(r)]));
+      arrived();
+    },
+    (err: unknown) => {
+      indexLoading = undefined;
+      console.error('map index', err);
+    },
+  );
+}
+
+/** A raid map's loot rates from the map index (items a raid, by item id), once it's in. */
+export function indexedMapRates(map: string): ReadonlyMap<string, number> | undefined {
+  return indexedRates?.get(map);
 }
 
 /**
@@ -691,6 +766,13 @@ export function loadTutorial(id: string): CompiledTutorial {
       if (!buttons.has(b)) throw new Error(`${source}: step "${s.id}": no HUD button "${b}"`);
   }
   return compileTutorial(def, loadMap(raid.map));
+}
+
+/** Fetches a tutorial's map, for loadTutorial. */
+export function ensureTutorial(id: string): Promise<void> {
+  const def = loadById(TUTORIAL_FORMAT, tutorialFiles).get(id);
+  if (!def) return Promise.reject(new Error(`no tutorial "${id}" in content/tutorials`));
+  return ensureMap(loadRaid(def.raid).map);
 }
 
 /**

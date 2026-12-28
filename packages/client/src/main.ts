@@ -37,6 +37,8 @@ import {
   loadHangar,
   loadRaid,
   loadStartingKit,
+  ensureMaps,
+  ensureTutorial,
   loadTutorial,
   loadVendors,
   raidIds,
@@ -47,6 +49,10 @@ import { lastRaid } from './ui/last-raid';
 import { padCursor } from './input/pad-cursor';
 import { padLog } from './input/pad-diagnostics';
 import { openPadTest } from './input/pad-test';
+
+/** A tool page that reads every map: they're all fetched before it starts. */
+const withMaps = <T>(page: Promise<T>): Promise<T> =>
+  Promise.all([page, ensureMaps()]).then(([p]) => p);
 
 const byId = (id: string): HTMLElement => {
   const el = document.getElementById(id);
@@ -139,19 +145,19 @@ if (location.pathname === '/bodies') {
     status.textContent = `bodies failed: ${message(err)}`;
   });
 } else if (location.pathname === '/editor' && import.meta.env.DEV) {
-  import('./editor')
+  withMaps(import('./editor'))
     .then((editor) => editor.startEditor(byId('scene') as HTMLCanvasElement, byId('editor')))
     .catch((err: unknown) => (status.textContent = `editor failed: ${message(err)}`));
 } else if (location.pathname === '/item-editor' && import.meta.env.DEV) {
-  import('./item-editor')
+  withMaps(import('./item-editor'))
     .then((editor) => editor.startItemEditor(byId('editor')))
     .catch((err: unknown) => (status.textContent = `item editor failed: ${message(err)}`));
 } else if (location.pathname === '/loot-editor' && import.meta.env.DEV) {
-  import('./loot-editor')
+  withMaps(import('./loot-editor'))
     .then((editor) => editor.startLootEditor(byId('editor')))
     .catch((err: unknown) => (status.textContent = `loot editor failed: ${message(err)}`));
 } else if (location.pathname === '/quest-editor' && import.meta.env.DEV) {
-  import('./quest-editor')
+  withMaps(import('./quest-editor'))
     .then((editor) => editor.startQuestEditor(byId('editor')))
     .catch((err: unknown) => (status.textContent = `quest editor failed: ${message(err)}`));
 } else if (location.pathname === '/layout' && import.meta.env.DEV) {
@@ -160,7 +166,7 @@ if (location.pathname === '/bodies') {
     .catch((err: unknown) => (status.textContent = `layout board failed: ${message(err)}`));
 } else if (location.pathname === '/prefab-sheet' && import.meta.env.DEV) {
   for (const id of ['controls', 'settings-button']) byId(id).hidden = true;
-  import('./editor/prefab-sheet')
+  withMaps(import('./editor/prefab-sheet'))
     .then((sheet) => sheet.startPrefabSheet(byId('editor')))
     .catch((err: unknown) => (status.textContent = `prefab sheet failed: ${message(err)}`));
 } else if (location.pathname === '/sounds' && import.meta.env.DEV) {
@@ -169,7 +175,7 @@ if (location.pathname === '/bodies') {
     .catch((err: unknown) => (status.textContent = `sound editor failed: ${message(err)}`));
 } else if (location.pathname === '/map-view' && import.meta.env.DEV) {
   for (const id of ['controls', 'settings-button']) byId(id).hidden = true;
-  import('./dev/map-view')
+  withMaps(import('./dev/map-view'))
     .then((view) => view.startMapView(byId('scene') as HTMLCanvasElement))
     .catch((err: unknown) => (status.textContent = `map view failed: ${message(err)}`));
 } else if (location.pathname === '/play-test' && DEV_OR_PERF) {
@@ -239,6 +245,7 @@ if (location.pathname === '/bodies') {
  * account screen, on creating an account (or, signed in, to the menu).
  */
 async function playTutorial(q: URLSearchParams): Promise<void> {
+  await ensureTutorial('tutorial');
   const def = loadTutorial('tutorial');
   await startPlay(playElements(), {
     ...debugOptions(q),

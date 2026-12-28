@@ -446,6 +446,7 @@ export function DeployScreen({
   onSelect,
   locked,
   map,
+  mapLoading = false,
   info,
   action,
   onClose,
@@ -457,6 +458,8 @@ export function DeployScreen({
   /** Why the pick can't change (in someone else's party), or null. */
   locked: string | null;
   map: CompiledMap | null;
+  /** The map is still being fetched (it's fetched the first time it's picked). */
+  mapLoading?: boolean;
   info: ReactNode;
   action: DeployAction;
   onClose: () => void;
@@ -478,7 +481,7 @@ export function DeployScreen({
   const overview = map ? (
     <MapOverview map={map} />
   ) : (
-    <p className="lobby-no-map">No overview yet</p>
+    <p className="lobby-no-map">{mapLoading ? 'Loading the map…' : 'No overview yet'}</p>
   );
   return (
     <div className="lobby-deploy" role="dialog" aria-label={title}>

@@ -20,11 +20,12 @@ import {
   syncDoors,
   TICK_RATE,
 } from '@mes/shared';
-import { describe, it, vi } from 'vitest';
+import { beforeAll, describe, it, vi } from 'vitest';
 import * as pathModule from '../../shared/src/nav/path';
 import { NavRegions, REGIONS } from '../../shared/src/nav/regions';
 import { ROUTES } from '../../shared/src/sim/routes';
 import {
+  ensureMaps,
   loadEnemies,
   loadItems,
   loadLootBlends,
@@ -33,6 +34,9 @@ import {
   loadMap,
   loadRaid,
 } from './content';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 // Every findPath the AI makes is timed.
 const timing = {

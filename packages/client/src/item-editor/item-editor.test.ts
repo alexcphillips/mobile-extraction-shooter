@@ -1,6 +1,6 @@
 import { ITEM_FORMAT, loadContent, modelShapes, type ItemDef, type ModelPart } from '@mes/shared';
-import { describe, expect, it } from 'vitest';
-import { itemContentProblem, itemUses, loadItems } from '../content';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { ensureMaps, itemContentProblem, itemUses, loadItems } from '../content';
 import { reticleMarkup } from '../hud/optic';
 import { TriangleBuilder } from '../render/geometry';
 import { budgetOf, triangleCount } from './budget';
@@ -19,6 +19,9 @@ import { colorsOf } from './palette';
 import { dragged, mirrored, repeated } from './reticle-edit';
 import { storageRisks } from './risk';
 import { ITEM_KINDS, blankItem, kindOf, retype } from './templates';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 /** The content items with one changed, as a fresh database. */
 function edited(id: string, change: (d: Record<string, unknown>) => void): Map<string, ItemDef> {

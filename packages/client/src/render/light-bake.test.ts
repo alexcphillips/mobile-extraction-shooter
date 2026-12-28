@@ -1,7 +1,7 @@
 import { CollisionWorld, type BoxDef, type GlassDef } from '@mes/shared';
 import type * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
-import { loadMap } from '../content';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { ensureMaps, loadMap } from '../content';
 import {
   Baker,
   applyBake,
@@ -19,6 +19,9 @@ import {
 } from './light-bake';
 import { buildMap } from './map';
 import { DEFAULT_LIGHT } from './shade';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 /** A flat 40 m square of ground with the given boxes on it. */
 function world(boxes: BoxDef[], glass: GlassDef[] = []): CollisionWorld {

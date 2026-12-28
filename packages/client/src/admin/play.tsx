@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { FactsMaps, RaidFacts, StoredFacts } from '../../../server/src/board-types';
-import { overviewMap } from '../ui/map-overview';
+import { mapIds } from '../content';
+import { mapPending, overviewMap } from '../ui/map-overview';
+import { useFetched } from '../ui/use-fetched';
 import { floorAt, groundFloor, MapGround, mapLayers } from '../ui/map-tab';
 import { ask, hours, percent, plural, useBoard } from './api';
 import { Stat } from './bits';
@@ -43,7 +45,7 @@ export function PlayPage(): ReactNode {
       .then((got) => {
         if (!live) return;
         // Only maps still in the game can be drawn.
-        const drawn = got.maps.filter((m) => overviewMap(m.map));
+        const drawn = got.maps.filter((m) => mapIds().includes(m.map));
         setMaps(drawn);
         setPicked((p) => (p && drawn.some((m) => m.map === p) ? p : (drawn[0]?.map ?? null)));
       })
@@ -96,7 +98,7 @@ export function PlayPage(): ReactNode {
             className={m.map === picked ? 'on' : ''}
             onClick={() => setPicked(m.map)}
           >
-            {overviewMap(m.map)?.name ?? m.map} <small>{m.raids}</small>
+            {m.map} <small>{m.raids}</small>
           </button>
         ))}
         <button className={withTesters ? 'on' : ''} onClick={() => setWithTesters(!withTesters)}>
@@ -127,10 +129,18 @@ function PlayMap({
   name: (account: string) => string;
 }): ReactNode {
   const { place } = useBoard();
-  const map = useMemo(() => overviewMap(id), [id]);
+  // fetched the first time it's shown
+  const fetched = useFetched();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const map = useMemo(() => overviewMap(id), [id, fetched]);
   const [floor, setFloor] = useState<number | null>(null);
   const [show, setShow] = useState({ heat: true, pvp: true, pve: true });
-  if (!map) return <p className="muted">This map can’t be drawn here.</p>;
+  if (!map)
+    return (
+      <p className="muted">
+        {mapPending(id) ? 'Loading the map…' : 'This map can’t be drawn here.'}
+      </p>
+    );
   const on = floor ?? groundFloor(map);
   const layers = mapLayers(map, on);
   const pad = Math.max(layers.w, layers.h) * 0.03;

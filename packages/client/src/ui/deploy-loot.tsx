@@ -2,6 +2,7 @@ import type { HangarModuleDef, ItemDb, Profile } from '@mes/shared';
 import { useMemo, type ReactNode } from 'react';
 import { ProgressBar } from './kit';
 import { categoryShares, hangarNeeds, mapRates, ODDS_TEXT } from './map-loot';
+import { useFetched } from './use-fetched';
 
 /*
  * The deploy screen's "what's here" (2026-12-16, the user's call): a map is picked for its
@@ -29,10 +30,12 @@ export function DeployLoot({
 }): ReactNode {
   // maps comes new each render; the rates themselves are cached per map in map-loot.ts
   const key = maps.map((m) => m.id).join();
+  // the rates come with the map index, which may arrive after the screen opens
+  const fetched = useFetched();
   const all = useMemo(
     () => maps.map((m) => ({ id: m.id, name: m.name, rates: mapRates(m.map, items) })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [key, items],
+    [key, items, fetched],
   );
   const here = all.find((m) => m.id === mapId)?.rates ?? null;
   const shares = useMemo(

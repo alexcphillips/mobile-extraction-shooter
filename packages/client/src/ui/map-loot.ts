@@ -5,7 +5,13 @@ import {
   type ItemDb,
   type Profile,
 } from '@mes/shared';
-import { loadLootBlends, loadLootContainers, loadLootTables } from '../content';
+import {
+  indexedMapRates,
+  loadLootBlends,
+  loadLootContainers,
+  loadLootTables,
+  mapLoaded,
+} from '../content';
 import { overviewMap } from './map-overview';
 
 /*
@@ -19,6 +25,12 @@ const rates = new Map<string, ReadonlyMap<string, number> | null>();
 
 /** Items picked per raid on a map, by item id, on average; null if the map can't compile. */
 export function mapRates(mapId: string, items: ItemDb): ReadonlyMap<string, number> | null {
+  // The game reads the map index made at build time (content.ts → warmMapIndex), so the
+  // panel needs no map fetched; null until it's in.
+  const indexed = indexedMapRates(mapId);
+  if (indexed) return indexed;
+  // No index (a test, a tool page): from the map itself, if it's here.
+  if (!mapLoaded(mapId)) return null;
   if (!rates.has(mapId)) {
     const map = overviewMap(mapId);
     rates.set(

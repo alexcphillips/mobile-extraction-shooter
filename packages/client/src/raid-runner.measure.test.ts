@@ -61,9 +61,10 @@ import {
   TICK_RATE,
   TRAVEL,
 } from '@mes/shared';
-import { describe, it } from 'vitest';
+import { beforeAll, describe, it } from 'vitest';
 import { DISTANT_SHOT } from './audio/spatial';
 import {
+  ensureMaps,
   loadEnemies,
   loadItems,
   loadLootBlends,
@@ -72,6 +73,9 @@ import {
   loadMap,
   loadRaid,
 } from './content';
+
+// Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
+beforeAll(() => ensureMaps());
 
 const RUN = !!import.meta.env.RAID_RUN;
 const MAPS = ((import.meta.env.RAID_MAPS as string | undefined) ?? 'calder').split(',');

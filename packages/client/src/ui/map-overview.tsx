@@ -1,6 +1,6 @@
 import type { CompiledMap } from '@mes/shared';
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { loadMap } from '../content';
+import { ensureMap, loadMap, mapIds, mapLoaded } from '../content';
 import { groundFloor, MapGround, mapLayers, northOf, zoneLabels } from './map-tab';
 import { Segmented } from './kit';
 
@@ -14,10 +14,30 @@ import { Segmented } from './kit';
 /** Maps compiled for the overview, kept for the page's life (a few, compiled once each). */
 const compiled = new Map<string, CompiledMap>();
 
-/** A map, compiled the first time it's asked for (Northpoint takes about 40 ms on a Mac). */
+/** The maps whose fetch failed: not asked for again on every draw. */
+const failed = new Set<string>();
+
+/** Whether a map is still on its way: overviewMap has none yet, but will. */
+export function mapPending(id: string): boolean {
+  return mapIds().includes(id) && !mapLoaded(id) && !failed.has(id);
+}
+
+/**
+ * A map for drawing, or null: one not fetched yet is asked for and comes later (mapPending);
+ * one that can't be fetched or compiled never does. Compiled once, the first time it's here.
+ */
 export function overviewMap(id: string): CompiledMap | null {
   let map = compiled.get(id);
   if (!map) {
+    if (!mapLoaded(id)) {
+      // Fetched on the first ask; useFetched (use-fetched.ts) draws the asker again with it.
+      if (mapPending(id))
+        ensureMap(id).catch((err: unknown) => {
+          failed.add(id);
+          console.error(`map overview: ${id}`, err);
+        });
+      return null;
+    }
     try {
       map = loadMap(id);
     } catch (err) {
