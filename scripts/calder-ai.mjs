@@ -37,7 +37,7 @@ export const SECTORS = [
       [168, F, 98],
       [168, F, 112],
       [203.4, F, 107],
-      [186, U, 94.5],
+      [189, U, 94], // east of the stair's well, on the hall floor
       [178, U, 98],
     ],
   },
