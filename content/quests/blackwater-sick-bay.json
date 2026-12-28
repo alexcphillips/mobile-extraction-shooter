@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "blackwater-sick-bay",
+  "name": "Sick bay",
+  "vendor": "medic",
+  "requires": ["blackwater-down-the-line"],
+  "minLevel": 8,
+  "description": "The coast guard's sick bay took in people when the hospitals stopped. They kept a list: who came, what with, and who walked out. I need the names. It's by the cabinet or the beds.",
+  "objectives": [
+    {
+      "id": "list",
+      "type": "extract",
+      "item": "patient-list",
+      "map": "blackwater",
+      "spots": [
+        "blackwater-quest-patient-list-cabinet",
+        "blackwater-quest-patient-list-bed"
+      ],
+      "find": "Find the patient list in the coast guard station's sick bay",
+      "text": "Get out of Blackwater with the patient list"
+    }
+  ],
+  "rewards": {
+    "money": 32000,
+    "items": [
+      {
+        "item": "surgery-kit"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 6000
+  }
+}

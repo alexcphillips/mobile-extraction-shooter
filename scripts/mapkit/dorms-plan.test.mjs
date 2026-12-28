@@ -1,14 +1,14 @@
-// The Harbor Dorms' plan (scripts/harbor-dorms-plan.mjs): what each room holds has to fit. The interior
+// The Blackwater Dorms' plan (scripts/blackwater-dorms-plan.mjs): what each room holds has to fit. The interior
 // builder eases small touches apart, so a plan that runs two pieces into each other (a toilet stall into
 // a shower) would otherwise come out as odd slots and nooks instead of failing anywhere.
 import { describe, expect, it } from 'vitest';
-import { BLOCKS, layoutFloor } from '../harbor-dorms-plan.mjs';
+import { BLOCKS, layoutFloor } from '../blackwater-dorms-plan.mjs';
 
 const T = 0.1; // half a wall
 const rooms = BLOCKS.flatMap((b) => b.floors.flatMap((f) => layoutFloor(b, f).map((r) => ({ ...r, where: `${b.id} ${f.name} ${r.num || r.name}` }))));
 const wallPiece = (t) => /\(wall\)/.test(t.name);
 
-describe('Harbor Dorms plan', () => {
+describe('Blackwater Dorms plan', () => {
   it('no two pieces in a room overlap', () => {
     const bad = [];
     for (const r of rooms) {
@@ -40,7 +40,7 @@ describe('Harbor Dorms plan', () => {
   });
 });
 
-describe('Harbor Dorms doors', () => {
+describe('Blackwater Dorms doors', () => {
   // a room's door swings in over a square its own width, and the way in runs past the open leaf:
   // nothing may stand there (the user's note: the pantry's shelving left no way past its open door)
   it("nothing stands in a door's swing or the way past it", () => {
@@ -69,7 +69,7 @@ describe('Harbor Dorms doors', () => {
   });
 });
 
-describe('Harbor Dorms washrooms', () => {
+describe('Blackwater Dorms washrooms', () => {
   // a stall's or shower's door opens onto the floor in front of it: nothing may stand there
   it("nothing stands across a stall's or a shower's door", () => {
     const bad = [];
@@ -99,7 +99,7 @@ describe('Harbor Dorms washrooms', () => {
   });
 });
 
-describe('Harbor Dorms upstairs halls', () => {
+describe('Blackwater Dorms upstairs halls', () => {
   it("what's been dragged into a hall leaves a way past, clear of every door that opens and the stair", () => {
     const bad = [];
     for (const b of BLOCKS)

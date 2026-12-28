@@ -147,7 +147,7 @@ export interface VendorStanding {
 }
 
 export interface Profile {
-  formatVersion: 33;
+  formatVersion: 34;
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
@@ -278,7 +278,7 @@ const questStateShape = z.discriminatedUnion('status', [
 ]);
 
 const profileShape = z.strictObject({
-  formatVersion: z.literal(33),
+  formatVersion: z.literal(34),
   money: count,
   xp: count,
   stash: z.array(gridShape).min(1),
@@ -310,7 +310,7 @@ const profileShape = z.strictObject({
     .optional(),
 });
 
-export const PROFILE_FORMAT_VERSION = 33;
+export const PROFILE_FORMAT_VERSION = 34;
 
 export const PROFILE_FORMAT: ContentFormat<Profile> = {
   kind: 'profile',
@@ -438,6 +438,8 @@ export const PROFILE_FORMAT: ContentFormat<Profile> = {
     31: (doc) => restartQuests(doc),
     // `ledx` took an id of our own, `vein-finder`.
     32: (doc) => nameVeinFinder(doc),
+    // The map `harbor` was renamed `blackwater`, and its quests and keys with it.
+    33: (doc) => nameBlackwater(doc),
   },
 };
 
@@ -450,6 +452,36 @@ export function nameVeinFinder<T>(o: T): T {
   eachObject(o, (x) => {
     if (x.item === 'ledx') x.item = 'vein-finder';
   });
+  return o;
+}
+
+/**
+ * Renames what was named for the map `harbor` (format 33 → 34): its quests and keys took the
+ * map's new id, `blackwater`. Every key and every text that is `harbor` or starts `harbor-`,
+ * at any depth: a profile's quests, the keys it holds and its Mail. No raid had been played
+ * on the map when it was renamed, so no checkpoint, raid gear or market listing holds one.
+ * Returns the same object.
+ */
+export function nameBlackwater<T>(o: T): T {
+  const named = (s: string): string =>
+    s === 'harbor' || s.startsWith('harbor-') ? `blackwater${s.slice('harbor'.length)}` : s;
+  const walk = (x: unknown): unknown => {
+    if (typeof x === 'string') return named(x);
+    if (typeof x !== 'object' || x === null) return x;
+    if (Array.isArray(x)) {
+      for (let i = 0; i < x.length; i++) x[i] = walk(x[i]);
+      return x;
+    }
+    const rec = x as Record<string, unknown>;
+    for (const k of Object.keys(rec)) {
+      const v = walk(rec[k]);
+      const key = named(k);
+      if (key !== k) delete rec[k];
+      rec[key] = v;
+    }
+    return x;
+  };
+  walk(o);
   return o;
 }
 
@@ -933,7 +965,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
   }
   return {
-    formatVersion: 33,
+    formatVersion: 34,
     money: kit.money,
     xp: 0,
     stash: [stash],

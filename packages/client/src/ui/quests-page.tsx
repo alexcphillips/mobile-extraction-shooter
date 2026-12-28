@@ -138,6 +138,7 @@ export function vendorQuestCounts(
  */
 export function TraderQuests({
   vendor,
+  vendors,
   quests,
   items,
   me,
@@ -146,6 +147,8 @@ export function TraderQuests({
   onComplete,
 }: {
   vendor: VendorDef;
+  /** Every vendor, to name whose quest a locked one waits on. */
+  vendors: readonly VendorDef[];
   quests: readonly QuestDef[];
   items: ItemDb;
   me: ProfileResponse;
@@ -190,7 +193,13 @@ export function TraderQuests({
           const locked = status === 'locked';
           const before = q.requires
             .filter((r) => p.quests[r]?.status !== 'done')
-            .map((r) => quests.find((x) => x.id === r)?.name ?? r);
+            .map((r) => {
+              const need = quests.find((x) => x.id === r);
+              if (!need) return r;
+              const giver =
+                need.vendor !== vendor.id && vendors.find((v) => v.id === need.vendor)?.name;
+              return giver ? `${need.name} (${giver})` : need.name;
+            });
           const pitch = <p className="quests-text">{q.description}</p>;
           const under = status === 'active' || status === 'ready' || status === 'done';
           return (

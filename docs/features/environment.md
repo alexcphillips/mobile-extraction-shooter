@@ -31,5 +31,5 @@ The natural ground between places: woods, undergrowth, rocks, the ground's own c
 ## Where it lives
 
 - Tools: `scripts/env-kit.mjs` writes the kit's prefabs.
-- Docs: [maps/harbor.md](maps/harbor.md) (where the next port map's woods go), [props.md](../props.md) (prefab style), [lighting.md](lighting.md) (ground paint and relief), the roadmap's environment sessions.
+- Docs: [maps/blackwater.md](maps/blackwater.md) (where the next port map's woods go), [props.md](../props.md) (prefab style), [lighting.md](lighting.md) (ground paint and relief), the roadmap's environment sessions.
 - Code: the hull node in `packages/shared/src/content/schema.ts` and `compile.ts` (drawn by `packages/client/src/render/geometry.ts`); ground paint in the terrain build (`packages/shared/src/content/compile.ts`, `packages/client/src/render/geometry.ts`); foliage sight in `packages/shared/src/sim/ai.ts`; instanced props in `packages/client/src/render/prop-cull.ts`.

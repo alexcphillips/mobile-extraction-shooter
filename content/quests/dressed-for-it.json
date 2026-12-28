@@ -3,6 +3,7 @@
   "id": "dressed-for-it",
   "name": "Dressed for it",
   "vendor": "armorer",
+  "requires": ["contractors"],
   "minLevel": 2,
   "description": "Do some work in my kit. A bump helmet and a soft vest, and three scavs who'll wish you'd worn less.",
   "objectives": [

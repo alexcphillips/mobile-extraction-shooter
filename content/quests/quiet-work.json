@@ -3,7 +3,7 @@
   "id": "quiet-work",
   "name": "Quiet work",
   "vendor": "attachments-vendor",
-  "requires": ["glass-work"],
+  "requires": ["blackwater-boarding-party"],
   "minLevel": 9,
   "description": "A can on a rifle is easy. A can on a rifle that still shoots flat and comes up fast is work. Bring me an M416 like that: field suppressor, the recoil tamed, the handling kept.",
   "objectives": [

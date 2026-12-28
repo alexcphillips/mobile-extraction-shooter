@@ -3,7 +3,7 @@
   "id": "walk-it-off",
   "name": "Walk it off",
   "vendor": "medic",
-  "requires": ["field-dressing"],
+  "requires": ["blackwater-ledger"],
   "minLevel": 7,
   "description": "Splints run out before broken bones do. Get out of Calder on a broken leg or arm, and you'll know what you can push through.",
   "objectives": [

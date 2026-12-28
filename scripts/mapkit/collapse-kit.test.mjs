@@ -1,4 +1,4 @@
-// Harbor's fallen slab (scripts/harbor-collapse-kit.mjs) is a real way between floors: a character
+// Blackwater's fallen slab (scripts/blackwater-collapse-kit.mjs) is a real way between floors: a character
 // walks up it from the lower floor onto the upper floor and back down, and the AI's nav joins them.
 import { describe, expect, it } from 'vitest';
 import { box, prefab } from './nodes.mjs';

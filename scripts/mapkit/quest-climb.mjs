@@ -44,13 +44,17 @@ export const RAID = {
 /** Quests kept over their band on purpose, each with why. */
 export const LONG_ON_PURPOSE = {
   'walk-it-off': "the user's call: a broken limb at the exit is guessed, not measured",
+  'shiny-stock': "the user's call: one smartphone, found while doing other quests",
 };
 
 /**
  * The vendor levels the quests in the game must open with one to spare: IV is opened by
- * Harbor's quests (the user's call).
+ * Blackwater's quests (the user's call).
  */
 export const LEVELS_OPEN = 4;
+
+/** The most quests ever open at once, over every vendor (the user's call). */
+export const MOST_OPEN = 4;
 
 /** The bands: up to which PMC level, and the fewest and most raids a quest there takes. */
 export const BANDS = [
@@ -221,16 +225,53 @@ export function bandFit(q, { raids }) {
 }
 
 /**
+ * The most quests that could be open at once, whatever order they're done in: the largest
+ * set where none needs another, which is the quests less a largest matching of each to one
+ * that comes after it (Dilworth). PMC levels are left out: they only ever shut more.
+ */
+export function mostOpen(quests) {
+  const byId = new Map(quests.map((q) => [q.id, q]));
+  const before = new Map();
+  const allBefore = (id) => {
+    if (before.has(id)) return before.get(id);
+    const out = new Set();
+    before.set(id, out);
+    for (const r of byId.get(id)?.requires ?? []) {
+      out.add(r);
+      for (const x of allBefore(r)) out.add(x);
+    }
+    return out;
+  };
+  const next = new Map(); // a quest -> the one matched as coming after it
+  const match = (id, seen) => {
+    for (const r of allBefore(id)) {
+      if (seen.has(r) || !byId.has(r)) continue;
+      seen.add(r);
+      if (!next.has(r) || match(next.get(r), seen)) {
+        next.set(r, id);
+        return true;
+      }
+    }
+    return false;
+  };
+  for (const q of quests) match(q.id, new Set());
+  return quests.length - next.size;
+}
+
+/**
  * What breaks the plan's shape, one line each: strands (a quest follows at most one of its
  * vendor's, and is followed by at most one), levels that never fall along one, the same
  * reputation for each quest, and one to spare at each vendor level: the quests open by a
  * band's end outnumber those the level after it takes. Waiting for a PMC level with nothing
- * open is allowed (the user's call), so it's not looked for here (see climb). `levels`: the
+ * open is allowed (the user's call), so it's not looked for here (see climb). No more than
+ * MOST_OPEN can be open at once. `levels`: the
  * highest vendor level they must open.
  */
 export function shapeProblems(quests, vendors, levels = 4) {
   const out = [];
   const byId = new Map(quests.map((q) => [q.id, q]));
+  const most = mostOpen(quests);
+  if (most > MOST_OPEN) out.push(`${most} quests can be open at once, over ${MOST_OPEN}`);
   for (const v of vendors) {
     const mine = quests.filter((q) => q.vendor === v.id);
     if (!mine.length) continue;

@@ -2,7 +2,7 @@
 // scavs and AI PMCs are at each place, how much of a place its scavs walk, and how long the quiet
 // between gunfire lasts, on the whole map and as heard at each place.
 //
-//   node scripts/bot-raids/run.mjs --maps harbor --raids 8 --players 0 --raw raw.json
+//   node scripts/bot-raids/run.mjs --maps blackwater --raids 8 --players 0 --raw raw.json
 //   node scripts/bot-raids/presence.mjs <raw.json> [<raw.json> ...] [--hear 150]
 //
 // A place is a patrol of the map's AI (`pt-<id>`) with the stops around it: someone is there within

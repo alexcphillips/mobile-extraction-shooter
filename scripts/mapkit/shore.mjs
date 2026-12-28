@@ -84,7 +84,7 @@ export function shoreFaces({ fall, heights, origin, cell, bed, color, id = 'shor
     return top;
   };
   // cut where the land's height changes along a run: one high end would raise the whole face over
-  // the quay beyond it (it walled 230 m of Harbor's east quay off from the sea)
+  // the quay beyond it (it walled 230 m of Blackwater's east quay off from the sea)
   const cut = (rect) => {
     const [i0, i1, j0, j1] = rect, down = j1 - j0 >= i1 - i0, n = down ? j1 - j0 : i1 - i0;
     const strips = Array.from({ length: n }, (_, k) => { const strip = down ? [i0, i1, j0 + k, j0 + k + 1] : [i0 + k, i0 + k + 1, j0, j1], top = topOf(strip); return { lo: top, hi: top, rect: strip }; });

@@ -382,6 +382,25 @@ describe('PROFILE_FORMAT', () => {
     expect(p.mail![0]!.items[0]!.item).toBe('vein-finder');
   });
 
+  it('renames the quests and keys of the map that was harbor (format 33 → 34)', () => {
+    const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+    old.formatVersion = 33;
+    const key = { item: 'harbor-armory-key', count: 1 };
+    old.stash[0].items = [{ x: 0, y: 0, rotated: false, item: key }];
+    old.mail = [{ id: 'm', at: 1, title: 't', text: '', items: [{ ...key }], money: 0 }];
+    old.quests = {
+      'harbor-lights-out': { status: 'active', progress: { 'harbor-charge': 1 } },
+      'case-notes': { status: 'done' },
+    };
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    expect(p.stash[0]!.items[0]!.item.item).toBe('blackwater-armory-key');
+    expect(p.mail![0]!.items[0]!.item).toBe('blackwater-armory-key');
+    expect(p.quests).toEqual({
+      'blackwater-lights-out': { status: 'active', progress: { 'blackwater-charge': 1 } },
+      'case-notes': { status: 'done' },
+    });
+  });
+
   it('sells stored magazines and gives their rounds back through Mail (format 26 → 27)', () => {
     const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
     old.formatVersion = 26;

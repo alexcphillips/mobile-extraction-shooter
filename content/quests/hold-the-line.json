@@ -3,7 +3,7 @@
   "id": "hold-the-line",
   "name": "Hold the line",
   "vendor": "guns-ammo-vendor",
-  "requires": ["contractors"],
+  "requires": ["pay-your-way"],
   "minLevel": 5,
   "description": "The army's checkpoint at the plaza is still standing, and scavs have moved in behind its sandbags. Go see it, then fight from it: three scavs, from inside the line.",
   "objectives": [

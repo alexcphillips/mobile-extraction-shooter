@@ -313,6 +313,7 @@ export function VendorsPage({
             ) : (
               <TraderQuests
                 vendor={vendor}
+                vendors={vendors}
                 quests={quests}
                 items={items}
                 me={me}

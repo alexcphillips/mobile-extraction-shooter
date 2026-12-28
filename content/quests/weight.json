@@ -3,7 +3,7 @@
   "id": "weight",
   "name": "Weight",
   "vendor": "armorer",
-  "requires": ["pay-your-way"],
+  "requires": ["hold-the-line"],
   "minLevel": 6,
   "description": "People buy plates and then fight like they've none. Put on something heavy, class three or better, and take down two of the other crews in it.",
   "objectives": [

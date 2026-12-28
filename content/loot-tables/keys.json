@@ -4,18 +4,18 @@
   "name": "Keys (any map)",
   "rolls": [1, 1],
   "items": [
-    { "item": "harbor-spares-key", "weight": 4 },
-    { "item": "harbor-dorms-1-210-key", "weight": 2 },
-    { "item": "harbor-dorms-2-203-key", "weight": 2 },
-    { "item": "harbor-dorms-2-307-key", "weight": 2 },
+    { "item": "blackwater-spares-key", "weight": 4 },
+    { "item": "blackwater-dorms-1-210-key", "weight": 2 },
+    { "item": "blackwater-dorms-2-203-key", "weight": 2 },
+    { "item": "blackwater-dorms-2-307-key", "weight": 2 },
     { "item": "decon-booth-key", "weight": 1.88 },
-    { "item": "harbor-substation-key", "weight": 1.67 },
-    { "item": "harbor-antiquities-key", "weight": 1.33 },
+    { "item": "blackwater-substation-key", "weight": 1.67 },
+    { "item": "blackwater-antiquities-key", "weight": 1.33 },
     { "item": "bank-deposit-key", "weight": 1 },
-    { "item": "harbor-armory-key", "weight": 0.97 },
-    { "item": "harbor-strongroom-key", "weight": 0.95 },
+    { "item": "blackwater-armory-key", "weight": 0.97 },
+    { "item": "blackwater-strongroom-key", "weight": 0.95 },
     { "item": "voltex-server-key", "weight": 0.94 },
     { "item": "hotel-command-key", "weight": 0.93 },
-    { "item": "harbor-ship-strongroom-key", "weight": 0.9 }
+    { "item": "blackwater-ship-strongroom-key", "weight": 0.9 }
   ]
 }

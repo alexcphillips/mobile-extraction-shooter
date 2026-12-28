@@ -2,15 +2,15 @@
 // docs/features/maps/calder.md → Minor places): each shop's street floor as data in map
 // meters (x east, z south, north up on the sheet), every piece by its prefab, middle and yaw,
 // drawn as a sheet for the user's review before anything is rebuilt. A shop's floor that its
-// job can't fill is closed off, not padded. Rooms are held to the room rule as Harbor's are
-// (harbor-customs-plan.mjs), and each plan is judged by level-design/reviewing-a-poi.md →
+// job can't fill is closed off, not padded. Rooms are held to the room rule as Blackwater's are
+// (blackwater-customs-plan.mjs), and each plan is judged by level-design/reviewing-a-poi.md →
 // Judging the play before it is shown.
 //
 //   node scripts/calder-shop-plans.mjs <shop> [out.png]   (default node_modules/.cache/calder-<shop>-plan.png)
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { RULE, rooms } from './harbor-customs-plan.mjs';
-import { pen, sight } from './harbor-depot-plan.mjs';
+import { RULE, rooms } from './blackwater-customs-plan.mjs';
+import { pen, sight } from './blackwater-depot-plan.mjs';
 import { D, placer, row, space, W, walls } from './calder-office-plan.mjs';
 
 const T = placer({

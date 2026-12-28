@@ -3,7 +3,7 @@
   "id": "the-operating-list",
   "name": "The operating list",
   "vendor": "medic",
-  "requires": ["walk-it-off"],
+  "requires": ["room-service"],
   "minLevel": 9,
   "description": "I have a list of people who need surgery and nothing to do it with. Bring me a supply crate, found out there: what the traders sell is picked over.",
   "objectives": [

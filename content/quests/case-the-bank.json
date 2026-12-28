@@ -3,7 +3,7 @@
   "id": "case-the-bank",
   "name": "Case the bank",
   "vendor": "fence",
-  "requires": ["smokes"],
+  "requires": ["smokes", "know-the-ground"],
   "minLevel": 2,
   "description": "There's a deposit room under Calder's bank that nobody's opened. Go down and look at the door for me. Don't touch it. Just tell me it's there.",
   "objectives": [

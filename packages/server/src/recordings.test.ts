@@ -111,7 +111,7 @@ describe("raids' recordings", () => {
         .run();
     await put('match:a', 'calder', 10, bytes(1, 2));
     await put('match:b', 'calder', 20, bytes(3));
-    await put('match:c', 'harbor', 30, bytes(4));
+    await put('match:c', 'blackwater', 30, bytes(4));
     const app = makeBoard({
       db: env.DB,
       place: 'local',
@@ -121,7 +121,7 @@ describe("raids' recordings", () => {
     const maps = (await (await app.request('/facts')).json()) as FactsMaps;
     expect(maps.maps).toEqual([
       { map: 'calder', raids: 2 },
-      { map: 'harbor', raids: 1 },
+      { map: 'blackwater', raids: 1 },
     ]);
     const got = (await (await app.request('/facts/calder')).json()) as StoredFacts;
     // Newest first, as stored.

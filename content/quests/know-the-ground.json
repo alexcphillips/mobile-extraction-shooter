@@ -3,7 +3,7 @@
   "id": "know-the-ground",
   "name": "Know the ground",
   "vendor": "armorer",
-  "requires": ["way-out"],
+  "requires": ["shelter-stores"],
   "minLevel": 2,
   "description": "Learn Calder before it learns you. Walk the hotel and the bank, then get out, any way that's open to you.",
   "objectives": [

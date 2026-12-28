@@ -22,7 +22,7 @@ import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 /**
- * Maps baked only when named: one whose buildings don't all stand yet. Harbor came off it on
+ * Maps baked only when named: one whose buildings don't all stand yet. Blackwater came off it on
  * the user's word that its buildings are finished.
  */
 const SKIPPED = new Set([]);

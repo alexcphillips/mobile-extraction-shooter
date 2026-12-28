@@ -10,7 +10,7 @@
     "roll": "#a59d8a",
     "roll-end": "#8b8372",
     "strap": "#5c5a52",
-    "grey": "#7c8280"
+    "gray": "#7c8280"
   },
   "nodes": [
     {
@@ -143,7 +143,7 @@
       "pos": [0, 0.45, 0],
       "radius": 0.21,
       "height": 1.02,
-      "color": "grey",
+      "color": "gray",
       "sides": 12,
       "collide": false,
       "roll": 90

@@ -4,7 +4,7 @@ How to lay out a building's floors before any geometry is built. The rules are t
 
 ### The plan sheet
 
-- **A furnished sheet at scale comes first** *(the user's rule)*: every room, door, stair, window and piece of furniture at its true size, each room measured, shown to the user and reshaped with them before a wall is built. Reference sheets: `scripts/harbor-dorms-plan.mjs`, `scripts/harbor-customs-plan.mjs` (the header lists what the sheet can draw).
+- **A furnished sheet at scale comes first** *(the user's rule)*: every room, door, stair, window and piece of furniture at its true size, each room measured, shown to the user and reshaped with them before a wall is built. Reference sheets: `scripts/blackwater-dorms-plan.mjs`, `scripts/blackwater-customs-plan.mjs` (the header lists what the sheet can draw).
 - **Borrowing from a proven classic level is fine:** take its ideas (how its buildings sit, how its floors flow), never its plan as drawn.
 
 ### Laid out as the real place works
@@ -13,12 +13,12 @@ How to lay out a building's floors before any geometry is built. The rules are t
 - **Find the place's order first, then furnish it:** what comes in, where it goes, what stands in rows. Racks and containers stand in parallel rows with one aisle width, docks line up with the aisles, desks and benches share a line. Repeated pieces keep one spacing.
 - **Break long views with that order, not against it:** a wall between two halls, a gap in each row staggered from the next row's, a tunnel through a rack, a vehicle at work in a lane.
 - **A big floor is split into halls you can tell apart,** each with its own job, not one hall filled with cover.
-- Reference: `scripts/harbor-depot-plan.mjs`, where rows, docks and chutes come from shared spacings rather than coordinates typed one at a time.
+- Reference: `scripts/blackwater-depot-plan.mjs`, where rows, docks and chutes come from shared spacings rather than coordinates typed one at a time.
 
 ### Rooms
 
 - **No room smaller than the room rule** *(the user's call)*: at least 4 m wide and 19 m², and at least 55% of its floor walkable round its furniture; no tiny bathrooms. The numbers live in the plan script (`RULE`), and the sheet marks any room that breaks them. The built map is measured against the same numbers by `scripts/map-rooms.mjs`.
-- **Doors don't face each other across a hall, or stand within a leaf's swing of a hall's end door** *(found on the Harbor Dorms)*: the AI's nav grid keeps clear of every open leaf, and leaves that meet close the hall and the rooms past them to every enemy. Stagger the doors along the hall; `scripts/map-rooms.mjs` lists what the AI can't reach on the built map.
+- **Doors don't face each other across a hall, or stand within a leaf's swing of a hall's end door** *(found on the Blackwater Dorms)*: the AI's nav grid keeps clear of every open leaf, and leaves that meet close the hall and the rooms past them to every enemy. Stagger the doors along the hall; `scripts/map-rooms.mjs` lists what the AI can't reach on the built map.
 - **Every room has a reason** for the building's job; a floor that can't be filled with reasons is shrunk or split, never padded. Each one's loot follows its job, and its value follows its exposure: a room by a side door stays plain.
 
 ### Halls and doors
@@ -47,4 +47,4 @@ How to lay out a building's floors before any geometry is built. The rules are t
 
 ### Wrecked rooms
 
-- **A collapse is a route on purpose:** a fallen floor is a walkable way between floors and a second way into the room below, built from walkable collapse prefabs (`scripts/harbor-collapse-kit.mjs`) and proved with a walk test (`scripts/mapkit/collapse-kit.test.mjs`). It changes who reaches the room below, so weigh that room's loot again. The outside walls stay whole.
+- **A collapse is a route on purpose:** a fallen floor is a walkable way between floors and a second way into the room below, built from walkable collapse prefabs (`scripts/blackwater-collapse-kit.mjs`) and proved with a walk test (`scripts/mapkit/collapse-kit.test.mjs`). It changes who reaches the room below, so weigh that room's loot again. The outside walls stay whole.

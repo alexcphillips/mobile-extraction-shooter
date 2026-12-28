@@ -3,6 +3,7 @@
   "id": "smokes",
   "name": "Smokes",
   "vendor": "fence",
+  "requires": ["shelter-stores"],
   "minLevel": 1,
   "description": "Money's paper. Cigarettes are money. Bring me a pack and I'll know you can find things.",
   "objectives": [

@@ -1,7 +1,7 @@
 // The room rule on a built map: every room measured from the map's own walls and collision
 // world, so a building is judged as it stands, not only on its plan sheet
 // (docs/level-design/planning-a-building.md → Rooms; the rule's numbers are the plan
-// sheets' `RULE` in scripts/harbor-customs-plan.mjs).
+// sheets' `RULE` in scripts/blackwater-customs-plan.mjs).
 //
 //   node scripts/map-rooms.mjs <map> [--all] [--building <name>] [--gate]
 //
@@ -13,7 +13,7 @@
 // with no floor (an atrium's upper levels) and sealed cores with no way in.
 // Also listed, for any space with a way in (a hall too): floor the AI can't walk to. The nav
 // grid keeps clear of every door's open leaf, both ways, so two doors facing across a hall
-// close it between them, and the rooms past them with it (the Harbor Dorms' halls).
+// close it between them, and the rooms past them with it (the Blackwater Dorms' halls).
 // --all       every room, not only the breaks: size, walkable share, ways in, pieces
 // --building  one building, by the name of the group its walls sit in
 // --gate      exit 1 on a break that isn't kept (a report otherwise, as check.mjs runs it)
@@ -22,7 +22,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { RULE } from './harbor-customs-plan.mjs';
+import { RULE } from './blackwater-customs-plan.mjs';
 import { readContent } from './mapkit/import-ts.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -281,7 +281,7 @@ export function scanRooms(raw, world, keep = [], nav = null) {
         let walkable = null;
         let floorN = 0;
         if (kind === 'room' || kind === 'restroom') {
-          // as the plan sheets measure it (harbor-dorms-plan.mjs `measure`): of the floor a body
+          // as the plan sheets measure it (blackwater-dorms-plan.mjs `measure`): of the floor a body
           // could stand on in the empty room (a cell clear of the walls), the share it still can
           const NEAR = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
           const inner = new Uint8Array(W * H);

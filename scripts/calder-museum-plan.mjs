@@ -12,13 +12,13 @@
 //   stair's head. The north range, the east wing and the lab are closed off.
 // - Floor 3: the director's office with the city's archive in it, behind one door. The rest
 //   is closed off down to the bay at the fire escape.
-// Rooms are held to the room rule as Harbor's are (harbor-customs-plan.mjs).
+// Rooms are held to the room rule as Blackwater's are (blackwater-customs-plan.mjs).
 //
 //   node scripts/calder-museum-plan.mjs [out.png]   (default node_modules/.cache/calder-museum-plan.png)
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { RULE, rooms } from './harbor-customs-plan.mjs';
-import { pen, sight } from './harbor-depot-plan.mjs';
+import { RULE, rooms } from './blackwater-customs-plan.mjs';
+import { pen, sight } from './blackwater-depot-plan.mjs';
 import { chair, D, P, row, space, W, walls } from './calder-office-plan.mjs';
 
 export const FOOT = [282, 212, 312, 258];

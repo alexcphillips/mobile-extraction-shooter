@@ -113,7 +113,7 @@ describe('the overlap check', () => {
     expect(kinds([stairwell(false)])).toContain('bare');
   });
 
-  // An inspection pit in an engine shed (Harbor's rail depot): its own floor below the shed's.
+  // An inspection pit in an engine shed (Blackwater's rail depot): its own floor below the shed's.
   const pit = (holes) => {
     const map = mapOf([
       group('A', [

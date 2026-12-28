@@ -36,21 +36,22 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 
 **Quests**
 - Each quest is given by a vendor and lives on that vendor's page (a Quests tab beside the Shop). There's no separate quests page.
-- A quest opens once the quests it requires are done, which makes a chain per vendor. A quest can need a PMC level. Until both the level and the required quests are met, it shows locked and says what it's waiting for, so you can see what's coming, as with vendor offers.
+- A quest opens once the quests it requires are done, which makes a chain per vendor, tied together across vendors early on (A vendor's quests, below). A quest can need a PMC level. Until both the level and the required quests are met, it shows locked and says what it's waiting for, so you can see what's coming, as with vendor offers.
 - What a quest asks is its objectives: see **Objectives** below.
 - Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room. A reward can also take reputation from other vendors. A key can be given with fewer uses than a new one: a quest into a locked room usually follows one that gives its key with a single use, so the key isn't a way in for good. Some may make the player find the key instead *(user's call)*.
 - The server does all buying, selling, standing and quest progress; the client only shows it. A stash edit that changes standing is refused.
 
 **A vendor's quests** *(planned with the user)*
-- **Two strands a vendor, nine quests in all once Harbor opens**, each giving the same reputation. The story strand goes to places and tells what the vendor is after; the trade strand can mostly be done on any map. A hard quest stops only its own strand.
-- **One to spare at each vendor level:** a level never needs every quest open by then. Level IV is opened by Harbor's quests *(user's call)*.
-- **Harbor's quests begin once a player is past the level the vendors' third story quests ask for** *(the user's call, over the plan's later band)*: each vendor's first Harbor quest follows its third story quest, so Harbor is where a player goes after Calder's places, not a late reward. Their spots are `scripts/harbor-quests.mjs`'s, each on open floor: none sits behind a key.
+- **Two strands a vendor, nine quests in all once Blackwater opens** (`guns-ammo-vendor` has eight), each giving the same reputation. The story strand goes to places and tells what the vendor is after; the trade strand can mostly be done on any map. A hard quest stops only its own chain.
+- **One to four quests are open at any time, over all vendors** *(user's call)*: the vendors' strands are woven into four chains, so a quest often waits on another vendor's. The set is drawn out over more raids rather than cut. `scripts/quest-climb.mjs` fails a set where more could be open in any order of play. A new player starts with two. Two quests that ask for nearly the same thing don't sit side by side.
+- **One to spare at each vendor level:** a level never needs every quest open by then. A vendor with fewer quests asks for less reputation. Level IV is opened by Blackwater's quests *(user's call)*.
+- **Blackwater's quests begin once a player is past the level the vendors' third story quests ask for** *(the user's call, over the plan's later band)*: each vendor's first Blackwater quest follows its third story quest, so Blackwater is where a player goes after Calder's places, not a late reward. Their spots are `scripts/blackwater-quests.mjs`'s, each on open floor: none sits behind a key.
 - **Each vendor has its own theme**, so they don't all read as fetch quests: `guns-ammo-vendor` kills with conditions, `attachments-vendor` gun builds and tech, `armorer` getting out alive and scouting, `medic` the evacuation, `fence` contraband and the locked rooms.
 - **How long a quest takes is worked out, not guessed**, in raids for its PMC levels, from the maps' loot and what real raids get done. `scripts/quest-climb.mjs` holds the quests to it and to the shape above, with the ones kept long on purpose. Waiting on a PMC level with nothing else open is allowed *(user's call)*.
 - **A build never asks for a part its vendor level can't sell yet**, or the quest that would raise the level waits on itself.
 - **A locked room's quest spot is out of reach from outside:** spots are used by distance alone, so one near the door could be done through it without the key.
 - **No quest takes reputation from another vendor** for now. If losses come, add a quest to win it back.
-- **Map quests need only the quest before them**, not a vendor level: spending, not quests, paces levels III and IV.
+- **Map quests need only the quests before them**, not a vendor level: spending, not quests, paces levels III and IV.
 
 **Locked vendors** *(user's call)*
 - A vendor can need quests done before it's known (`requires` in its file; `attachments-vendor` needs `guns-ammo-vendor`'s first two, both on Calder). Until then it shows as an unknown "?" vendor that says which quests it waits on, as locked quests do; it can't be opened, and the server refuses buying from it. Selling isn't affected: it's one price from the stash.

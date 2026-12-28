@@ -3,7 +3,7 @@
   "id": "aid-depot",
   "name": "Aid depot",
   "vendor": "medic",
-  "requires": ["the-register"],
+  "requires": ["long-way-round"],
   "minLevel": 5,
   "description": "They fed them from the supermarket and washed them down at the laundromat. Leave bandages at the depot for whoever's still out there, then go and see what became of the showers.",
   "objectives": [

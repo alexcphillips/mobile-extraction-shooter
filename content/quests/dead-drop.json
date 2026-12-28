@@ -3,7 +3,7 @@
   "id": "dead-drop",
   "name": "Dead drop",
   "vendor": "fence",
-  "requires": ["buy-in"],
+  "requires": ["deposit-boxes"],
   "minLevel": 6,
   "description": "Some of the scavs carry for me now. Leave a pack of cigarettes in the museum's back store, and don't shoot my carriers on the way: kill one and the drop's off for that run.",
   "objectives": [

@@ -3,7 +3,7 @@
   "id": "voltex-racks",
   "name": "Voltex racks",
   "vendor": "attachments-vendor",
-  "requires": ["third-floor"],
+  "requires": ["room-by-room"],
   "minLevel": 5,
   "description": "Their sights ran on the firmware in that room. The key I gave you is worn: it has one turn left in it, so leave it in your vault till you're at the door. Get in and look at the racks.",
   "objectives": [

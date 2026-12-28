@@ -7,7 +7,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | Question | The user's answer |
 |---|---|
 | Are nine quests a vendor right? | Yes |
-| Should level IV wait until Harbor opens? | Yes: every vendor reaches level III on Calder alone |
+| Should level IV wait until Blackwater opens? | Yes: every vendor reaches level III on Calder alone |
 | Should killing a real player count? | Yes, for both quests and XP |
 
 ## What is wrong with the set in the game
@@ -21,10 +21,10 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 
 ## The shape
 
-- **45 quests, nine a vendor**, in three bands of three. Up to three a vendor are open at once, usually two.
-- **Two strands a vendor.** The story strand (S1 to S5) goes to places and tells what the vendor is after. The trade strand (T1 to T4) can mostly be done on any map. A hard quest stops only its own strand.
-- **There is always one to spare.** Each quest gives the same reputation. Level II takes two of the first three, level III five of the first six, level IV eight of the nine. Spending stays as it is.
-- **Before Harbor opens, every vendor can reach level III** with one to spare. Level IV opens with Harbor.
+- **44 quests, nine a vendor** (eight for guns and ammo), in three bands.
+- **Two strands a vendor.** The story strand (S1 to S5) goes to places and tells what the vendor is after. The trade strand (T1 to T4) can mostly be done on any map. The strands are woven into four chains across the vendors, so one to four quests are open at any time *(user's call)*; a hard quest stops only its own chain.
+- **There is always one to spare.** Each quest gives the same reputation. Level II takes two of the first three, level III five of the first six, level IV eight of the nine; guns and ammo, a quest short, takes one fewer at each. Spending stays as it is.
+- **Before Blackwater opens, every vendor can reach level III** with one to spare. Level IV opens with Blackwater.
 
 ## How hard: a budget in raids
 
@@ -32,18 +32,18 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 |---|---|---|---|
 | 1, learn | 1–3 | 1–2 | A place, common finds, a few scavs, one PMC. The cheapest kit is enough. No lock, no named exit |
 | 2, prove it | 4–7 | 2–4 | One condition on a fight, a gun build, a locked room, usually with its key given |
-| 3, risk it | 8–11 | 4–8 | Harbor's far places, two things in one raid, a boss, a strong build |
+| 3, risk it | 8–11 | 4–8 | Blackwater's far places, two things in one raid, a boss, a strong build |
 
 - **Every quest's raids are worked out, not guessed** (`scripts/quest-climb.mjs`): finds from the map's loot, for a player who goes where the item is; kills, searches, survival and income from real raids. Over its band fails; under it is only a note, since raids can't show how fought over a room is.
 - **What real raids showed** (few so far, from a handful of players: measure again with `--measure` before trusting a close call): a player searches far fewer containers than was guessed, and nearly every kill is at close range. So hand-overs ask for fewer, and long shots are shorter.
 - **A quest may wait on a PMC level with nothing else open** *(user's call)*. The script shows such waits; it doesn't fail them.
 - **A quest into a locked room usually comes with its key** from the quest before, with one use left, in place of cash. **Some may ask the player to find the key** *(user's call)*: the script shows how many raids that is likely to take, apart from the quest's own.
-- **Harbor's first quest at each vendor sits in band 2** *(user's call, over all eleven in band 3)*: it follows the vendor's third story quest, so Harbor opens to a player as soon as Calder's places are done. Each is one place and no fight asked for; the second ones and the ship's are band 3.
+- **Blackwater's first quest at each vendor sits in band 2** *(user's call, over all eleven in band 3)*: it follows the vendor's third story quest, so Blackwater opens to a player as soon as Calder's places are done. Each is one place and no fight asked for; the second ones and the ship's are band 3.
 - **One change at a time:** a quest is made harder by a place, a condition or a risk, never by a bigger count alone.
 
 ## The quests
 
-"Keep" is as it is, "change" is an old quest reworked, "new" is new. Map: C Calder, H Harbor, – any.
+"Keep" is as it is, "change" is an old quest reworked, "new" is new. Map: C Calder, H Blackwater, – any.
 
 ### Guns and ammo: fights with a condition
 
@@ -54,7 +54,6 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | S3 | Hold the line | Find the checkpoint, then kill three scavs from inside it | C | 2 | keep |
 | S4 | Lights out | Set charges on the Substation's transformers and get out | H | 2 | change |
 | S5 | The Captain | Kill the Captain | H | 3 | change |
-| T1 | Sidearm | Kill three scavs with a pistol | – | 1 | new |
 | T2 | Room by room | Kill three of anyone inside the hotel | C | 2 | new |
 | T3 | Long shot | Kill two of anyone from 40 m or more with a bolt gun (was three PMCs from 80 m) | – | 2 | change |
 | T4 | Clean sheet | Kill two PMCs in one raid and get out | – | 3 | new |
@@ -110,7 +109,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | S3 | Deposit boxes | Get into the deposit room | C | 2 | change |
 | S4 | The ledger | Find Customs' seizure room, then copy the books in the transit shed's tally office | H | 2 | change |
 | S5 | The log | Get the ship's log out, then hide it in Calder's bank | H, C | 3 | change |
-| T1 | Shiny stock | Hand over two smartphones | – | 1 | keep |
+| T1 | Shiny stock | Hand over one smartphone | – | 1 | change |
 | T2 | Buy-in | Pay money | – | 2 | keep |
 | T3 | Dead drop | Hide cigarettes in the museum without killing a scav. Gives the command room's key | C | 2 | change |
 | T4 | Room service | Copy the list in the hotel's command room | C | 3 | new |
@@ -119,9 +118,11 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 
 - **Walk it off:** getting out with a broken limb is guessed, not measured, and comes out too long. It stays as it is *(user's call)*.
 
+- **Shiny stock:** a smartphone is a rare find for its level. One is asked for, long as that is *(user's call)*.
+
 ## Risks
 
 - **Friends can feed each other player kills.** Kills in your own party won't count, as in the rankings, but two friends queueing apart could still trade them. Only three quests need PMCs, and the ones that take anyone can be done on scavs, so the prize is small.
 - **Quests draw players to the same rooms.** Good for fights, bad if every new player is sent to the hotel at once: it has four quests. If raids show it too crowded, Room by room moves to the office building first.
-- **Harbor's spots can still move** until the user has walked the map, so its eleven quests are written last.
+- **Blackwater's spots can still move** until the user has walked the map, so its eleven quests are written last.
 - **Everyone starts over** *(user's call)*: the new set goes live with every account's quests and vendor standing reset. Money, items, PMC level and the Hangar stay.

@@ -3,7 +3,7 @@
   "id": "pay-your-way",
   "name": "Pay your way",
   "vendor": "armorer",
-  "requires": ["dressed-for-it"],
+  "requires": ["close-work"],
   "minLevel": 4,
   "description": "Armor costs, and so does everything else. Come out of Calder with a haul worth the trip: found in there, not carried in.",
   "objectives": [

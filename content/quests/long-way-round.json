@@ -3,7 +3,7 @@
   "id": "long-way-round",
   "name": "The long way round",
   "vendor": "armorer",
-  "requires": ["know-the-ground"],
+  "requires": ["the-register"],
   "minLevel": 5,
   "description": "The middle's where everyone looks. Walk the edges for me: the museum, the hunting store, the laundromat. A place only counts if you come back to tell me about it.",
   "objectives": [

@@ -3,7 +3,7 @@
   "id": "long-shot",
   "name": "Long shot",
   "vendor": "guns-ammo-vendor",
-  "requires": ["room-by-room"],
+  "requires": ["blackwater-panel-readings"],
   "minLevel": 6,
   "description": "Anyone can spray a room. Take a bolt gun, find your range, and drop two of them from far enough out that they never knew where it came from.",
   "objectives": [

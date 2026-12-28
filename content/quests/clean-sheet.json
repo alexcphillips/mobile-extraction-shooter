@@ -3,7 +3,7 @@
   "id": "clean-sheet",
   "name": "Clean sheet",
   "vendor": "guns-ammo-vendor",
-  "requires": ["long-shot"],
+  "requires": ["blackwater-watch-log"],
   "minLevel": 9,
   "description": "Two of the other crews, in one trip, and you walk out after. Do that and I'll stop asking if you can shoot.",
   "objectives": [

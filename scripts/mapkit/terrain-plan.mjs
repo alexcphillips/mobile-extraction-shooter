@@ -1,6 +1,6 @@
 // A terrain plan's ground: a map's outline, water, levels, banks, ramps and roads as data in,
 // heightAt() and the rest out, so a plan sheet and a generator build the same ground. Used by
-// the next port map's drafts (scripts/harbor-plans/), one data file each.
+// the next port map's drafts (scripts/blackwater-plans/), one data file each.
 //
 // Map meters: x east, z south (north is z = 0). Water lies at y = 0.
 //
@@ -33,7 +33,7 @@
 //   there, so a plateau's top isn't a table; a site's pad still flattens its own rect.
 // - spacing: { major, minor }: the site rules siteSpacing() checks (default 120 and 40).
 // - rails: [{ id, pts }]: a ballast bed in the generator, a track on the sheet.
-// - tracks: [{ id, at, heading, y, run, buffers }]: laid track, a buffer stop at each end (or 'start' only) (generator only), see gen-harbor.
+// - tracks: [{ id, at, heading, y, run, buffers }]: laid track, a buffer stop at each end (or 'start' only) (generator only), see gen-blackwater.
 // - roads [{ id, w, pts }], bridges [{ id, a, b, w, jam }], locks [{ id, a, b, w }], boxes,
 //   spawn, extract, labels, paveArea, and the sheet's tags and notes: used by the generator and
 //   the sheet, not here.

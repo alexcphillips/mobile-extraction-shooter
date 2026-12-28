@@ -1,12 +1,12 @@
 # The Marshal's men
 
-Harbor's roaming boss squad: three with unlike jobs (`marshal`, `anvil`, `wren`) who walk the woods between the inland places and come to the sound of a fight. They should feel like a trained team that turns up where the shooting is: you hear them before you see them, each one is a different problem, and a loud raid is what brings them to you.
+Blackwater's roaming boss squad: three with unlike jobs (`marshal`, `anvil`, `wren`) who walk the woods between the inland places and come to the sound of a fight. They should feel like a trained team that turns up where the shooting is: you hear them before you see them, each one is a different problem, and a loud raid is what brings them to you.
 
 ## Rules
 
 - **Three with unlike jobs, and each is a different fight** *(the user's call: a squad of named roles, over one boss with a crew of the same kind)*. The Marshal leads and presses; Anvil carries the machine gun and fires long bursts from where he stands; Wren has the long rifle and fights as a lookout does (features/ai.md → Lookouts). An enemy type's `guards` can be a list for this, one entry a kind.
 - **They are their own characters, not anyone else's.** The squad shape is a familiar one in the genre; the names, looks and kits are this game's.
-- **They walk one known circuit** through the pines between the Substation, the container depot and Customs (`MARSHAL` in `scripts/harbor-ai.mjs`), halting at each stop. A player who has met them once knows where they walk.
+- **They walk one known circuit** through the pines between the Substation, the container depot and Customs (`MARSHAL` in `scripts/blackwater-ai.mjs`), halting at each stop. A player who has met them once knows where they walk.
 - **Not every raid, off the spawns and off the top spots:** the spawn's `chance` leaves them out of most raids. No stop on the circuit sees a player spawn, they start at the stop furthest from all of them, and no stop stands against a place's fence.
 - **They come to loud fights, never to a player they haven't found** *(the user's call)*. `skill.drawn`: they go to any gunfire they can hear, the AI's fights among themselves too, with the care of anyone checking gunfire: stopping short to watch, then creeping in. They are sent to where the noise was, never to where a player is. Not in a raid's first minutes (`DRAWN.after`): the first shots are fired near the spawns. A quiet player crossing the woods off their circuit is never hunted.
 - **Heard before seen:** Anvil's steps carry like Jug's, and the three call to each other (features/ai.md → Talk you can act on).
@@ -24,5 +24,5 @@ Harbor's roaming boss squad: three with unlike jobs (`marshal`, `anvil`, `wren`)
 ## Where it lives
 
 - Code: `skill.drawn` where shots are heard, and the squad lookout's spots in `keepWatch`, in `packages/shared/src/sim/ai.ts`; guards of several kinds (`guardsOf`) in `packages/shared/src/content/enemies.ts` and `packages/shared/src/sim/waves.ts`.
-- Content: `content/enemies/marshal.json`, `anvil.json` and `wren.json`, their loadouts `marshal-kit`, `anvil-kit` and `wren-kit`; the circuit and spawn on Harbor in `scripts/harbor-ai.mjs` (`MARSHAL`).
+- Content: `content/enemies/marshal.json`, `anvil.json` and `wren.json`, their loadouts `marshal-kit`, `anvil-kit` and `wren-kit`; the circuit and spawn on Blackwater in `scripts/blackwater-ai.mjs` (`MARSHAL`).
 - Tests: `packages/shared/src/sim/marshal.test.ts`. The raid runner takes `MARSHAL=on` or `off` to put them in every raid or none, and counts their kills and deaths apart from the other bosses'.

@@ -1,6 +1,6 @@
 # Building exteriors
 
-How to make a building's outside read as a building, not a box, without changing how it plays. The reference builds are Harbor's Dorms (`scripts/harbor-dorms-exterior.mjs`), whose outsides the user loved and carried over from Port, and its Substation's control house (`scripts/harbor-substation-exterior.mjs`). Read this before dressing or restyling any building's outside or the grounds round it.
+How to make a building's outside read as a building, not a box, without changing how it plays. The reference builds are Blackwater's Dorms (`scripts/blackwater-dorms-exterior.mjs`), whose outsides the user loved and carried over from Port, and its Substation's control house (`scripts/blackwater-substation-exterior.mjs`). Read this before dressing or restyling any building's outside or the grounds round it.
 
 ## Rules
 
@@ -30,7 +30,7 @@ What has worked, roughly in order of how much it does:
 
 ## Grounds round a building
 
-The courtyard, aprons and verges round a building, once its outside is done. The reference is Harbor's Dorms (`scripts/harbor-dorms-grounds.mjs`). Unlike the outside, the grounds are meant to change how the place plays.
+The courtyard, aprons and verges round a building, once its outside is done. The reference is Blackwater's Dorms (`scripts/blackwater-dorms-grounds.mjs`). Unlike the outside, the grounds are meant to change how the place plays.
 
 - **Dress the grounds by what the building is, not as a bare lot.** Housing gets bin stores, washing, raised beds and residents' cars; another kind of building gets what belongs to it. Clear out filler that doesn't fit rather than dressing round it.
 - **Eye-height pieces alternate from each side** of a courtyard or strip (stores, sheds, cars), so no line runs its length. Measure each part with its own `poi-review --box … --lines`, because a box over the whole area hides which strip is the problem.

@@ -11,8 +11,8 @@
       "Craftwork": [0.02, 0.09],
       "Military": [0, 0.01]
     },
-    "harbor": {
-      "reason": "Harbor is a working port: industrial goods lead, household comes from the Dorms, the ship's cabins and seized goods, and papers are many because Customs, the ship and the offices run on them. Medical is one sick bay, craftwork is antique and rare here too: Customs' antiquities and the ship's safes, and little anywhere else. Military is only the mythic finds: a trace.",
+    "blackwater": {
+      "reason": "Blackwater is a working port: industrial goods lead, household comes from the Dorms, the ship's cabins and seized goods, and papers are many because Customs, the ship and the offices run on them. Medical is one sick bay, craftwork is antique and rare here too: Customs' antiquities and the ship's safes, and little anywhere else. Military is only the mythic finds: a trace.",
       "Industrial": [0.22, 0.38],
       "Household": [0.18, 0.3],
       "Electronics": [0.13, 0.24],
@@ -29,8 +29,8 @@
       "legendary": [8, 14],
       "storage-shuttle-robot": [0.03, 0.08]
     },
-    "harbor": {
-      "reason": "Harbor is larger than Calder, with seven big places against its four and five of the seven behind an epic or rare key: its targets are its own, set for that ground and those locks (no map is marked down for another, the user's call).",
+    "blackwater": {
+      "reason": "Blackwater is larger than Calder, with seven big places against its four and five of the seven behind an epic or rare key: its targets are its own, set for that ground and those locks (no map is marked down for another, the user's call).",
       "mythic": [0.3, 0.6],
       "legendary": [10, 16],
       "storage-shuttle-robot": [0.03, 0.08]
@@ -84,11 +84,11 @@
       "dark-rum": "Bar stock: it belongs behind the bar and in the wine store, not in homes, so it stays rarer than the household finds of its rarity.",
       "vhf-radio": "Marine gear for the next port map; on Calder only a guard carries one. Out of the keep file when that map is live."
     },
-    "harbor": {
+    "blackwater": {
       "gold-bar": "A safe's and a case's find (red-valuables), as on Calder: the most common mythic valuables on purpose (the user's call), beside paintings that only two racks roll.",
       "jade-dragon": "A safe's and a case's find (red-valuables), as on Calder: the most common mythic valuables on purpose (the user's call), beside paintings that only two racks roll.",
-      "malachite-money-frog": "The cheapest of its tier in the fine craftwork table, so its most common roll; Harbor's other epics of the kind are paintings, which only the antiquities racks roll.",
-      "ruby-ring": "The cheapest of its tier in the fine craftwork table, so its most common roll; Harbor's other epics of the kind are paintings, which only the antiquities racks roll.",
+      "malachite-money-frog": "The cheapest of its tier in the fine craftwork table, so its most common roll; Blackwater's other epics of the kind are paintings, which only the antiquities racks roll.",
+      "ruby-ring": "The cheapest of its tier in the fine craftwork table, so its most common roll; Blackwater's other epics of the kind are paintings, which only the antiquities racks roll.",
       "the-tempest": "A painting: only the antiquities racks roll it, beside jewelry that every fine case does.",
       "marine-compass": "A port rolls more of it on purpose: it is what the boats, the chandler and the seized goods hold.",
       "cigarette-carton": "A port rolls more of it on purpose: it is what the boats, the chandler and the seized goods hold.",
@@ -98,22 +98,22 @@
       "encrypted-usb-drive": "Working secrets are kept at Customs and in the Captain's and the commander's rooms alone; ordinary papers fill the rest of the tier.",
       "intelligence-report": "Working secrets are kept at Customs and in the Captain's and the commander's rooms alone; ordinary papers fill the rest of the tier.",
       "surveillance-report": "Working secrets are kept at Customs and in the Captain's and the commander's rooms alone; ordinary papers fill the rest of the tier.",
-      "bag-of-rice": "Rolls only from the few places that would keep it: Harbor's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
-      "bottle-of-vodka": "Rolls only from the few places that would keep it: Harbor's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
-      "jar-of-raw-honey": "Rolls only from the few places that would keep it: Harbor's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
-      "military-mre": "Rolls only from the few places that would keep it: Harbor's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
+      "bag-of-rice": "Rolls only from the few places that would keep it: Blackwater's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
+      "bottle-of-vodka": "Rolls only from the few places that would keep it: Blackwater's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
+      "jar-of-raw-honey": "Rolls only from the few places that would keep it: Blackwater's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
+      "military-mre": "Rolls only from the few places that would keep it: Blackwater's kitchens and stores are the canteen, the galley and the Dorms' pantry.",
       "dehumidifier": "Building services stock: a wagon's or a shed's find, where the other common industrial goods are in every toolbox.",
       "fuel-jerrycan": "Fuel and oil come from the three oil stores alone (looting/containers.md: not a common find).",
       "hydraulic-fluid": "Fuel and oil come from the three oil stores alone (looting/containers.md: not a common find).",
       "storage-shuttle-robot": "Loose only, in freight (the user's call); its rate is held by rarity-targets.",
-      "benchtop-centrifuge": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
-      "blood-pressure-monitor": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
-      "pcr-thermocycler": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
-      "biohazard-sample-case": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
-      "military-defibrillator": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
-      "oximeter": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
-      "bone-saw": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
-      "glass-petri-dish-set": "Harbor's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little."
+      "benchtop-centrifuge": "Blackwater's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "blood-pressure-monitor": "Blackwater's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "pcr-thermocycler": "Blackwater's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "biohazard-sample-case": "Blackwater's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "military-defibrillator": "Blackwater's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "oximeter": "Blackwater's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "bone-saw": "Blackwater's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little.",
+      "glass-petri-dish-set": "Blackwater's medical loot is one sick bay, a divers' kit and the drug lab, so each tier holds a few hundredths of a find a raid and its median means little."
     }
   },
   "kind-share": {

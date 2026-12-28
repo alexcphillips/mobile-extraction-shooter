@@ -1,0 +1,8 @@
+{
+  "formatVersion": 1,
+  "id": "blackwater",
+  "name": "Blackwater",
+  "map": "blackwater",
+  "duration": 1500,
+  "order": 3
+}

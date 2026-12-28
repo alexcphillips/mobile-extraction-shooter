@@ -5,8 +5,8 @@ For any work on a map, a building, a yard or its grounds. It holds the steps, th
 ## The steps
 
 1. **Before a plan:** the principles in [level-design.md](level-design.md) and [planning-a-building.md](level-design/planning-a-building.md); the map's own doc in [features/maps/](features/maps/) for its places and the user's calls; [port-lessons.md](features/maps/port-lessons.md) → Rules for what went wrong before.
-2. **Plan first:** a furnished sheet at scale goes to the user, and nothing is built until they approve it. References: `scripts/harbor-customs-plan.mjs` (rooms), `scripts/harbor-depot-plan.mjs` (halls and yards).
-3. **Building it:** [props.md](props.md) for props and prefabs, [exteriors.md](exteriors.md) for outsides and grounds (reference: `scripts/harbor-dorms-grounds.mjs`), [features/environment.md](features/environment.md) for woods and ground cover. Sizes of steps, vaults, drops and doorways: [reach-numbers.md](level-design/reach-numbers.md).
+2. **Plan first:** a furnished sheet at scale goes to the user, and nothing is built until they approve it. References: `scripts/blackwater-customs-plan.mjs` (rooms), `scripts/blackwater-depot-plan.mjs` (halls and yards).
+3. **Building it:** [props.md](props.md) for props and prefabs, [exteriors.md](exteriors.md) for outsides and grounds (reference: `scripts/blackwater-dorms-grounds.mjs`), [features/environment.md](features/environment.md) for woods and ground cover. Sizes of steps, vaults, drops and doorways: [reach-numbers.md](level-design/reach-numbers.md).
 4. **Its loot:** [features/looting/map-loot.md](features/looting/map-loot.md) (the order, and links to the rest of looting); where a loot room sits: planning-a-building.md → Loot rooms.
 5. **Checking it:** [review-checklist.md](level-design/review-checklist.md), then [checking.md](level-design/checking.md) for what needs proving, [map-report.md](level-design/map-report.md) to read the report, and for one place the steps in [reviewing-a-poi.md](level-design/reviewing-a-poi.md) (`scripts/poi-review.mjs`).
 

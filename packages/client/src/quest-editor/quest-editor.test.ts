@@ -116,8 +116,9 @@ describe('quest editor', () => {
   const chained = () => {
     const docs = new Map(questDocs()) as Map<string, Record<string, unknown>>;
     const second = docs.get(SECOND)!;
+    docs.set(FIRST, { ...docs.get(FIRST)!, requires: undefined });
     docs.set(SECOND, { ...second, requires: [FIRST] });
-    docs.set(LOOSE, { ...second, id: LOOSE, name: 'Loose end' });
+    docs.set(LOOSE, { ...second, id: LOOSE, name: 'Loose end', requires: undefined });
     return make(docs);
   };
 

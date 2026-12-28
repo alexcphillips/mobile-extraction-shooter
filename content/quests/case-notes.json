@@ -3,6 +3,7 @@
   "id": "case-notes",
   "name": "Case notes",
   "vendor": "medic",
+  "requires": ["case-the-bank"],
   "minLevel": 2,
   "description": "Somebody in Calder was writing it all down: who fell ill, and when. Bring me a laboratory notebook. I'll take anybody's.",
   "objectives": [

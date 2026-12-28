@@ -3,7 +3,7 @@
   "id": "the-register",
   "name": "The register",
   "vendor": "medic",
-  "requires": ["shelter-stores"],
+  "requires": ["know-the-ground"],
   "minLevel": 2,
   "description": "The army registered the evacuees in the hotel ballroom. Find their desks for me. I need to know how many went through.",
   "objectives": [

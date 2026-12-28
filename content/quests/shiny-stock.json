@@ -3,14 +3,15 @@
   "id": "shiny-stock",
   "name": "Shiny stock",
   "vendor": "fence",
-  "minLevel": 1,
-  "description": "Phones sell. Bring me a couple and we can be friends.",
+  "requires": ["case-notes"],
+  "minLevel": 3,
+  "description": "Phones sell. Bring me one and we can be friends.",
   "objectives": [
     {
       "id": "hand-over",
       "type": "handOver",
       "item": "smartphone",
-      "count": 2
+      "count": 1
     }
   ],
   "rewards": {

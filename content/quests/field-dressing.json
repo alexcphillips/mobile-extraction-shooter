@@ -3,7 +3,7 @@
   "id": "field-dressing",
   "name": "Field dressing",
   "vendor": "medic",
-  "requires": ["case-notes"],
+  "requires": ["buy-in"],
   "minLevel": 4,
   "description": "I've people bleeding here and belts for tourniquets. Bring me a real one, found out there. What's in the shops was stripped from someone.",
   "objectives": [

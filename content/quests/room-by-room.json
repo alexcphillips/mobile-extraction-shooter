@@ -3,7 +3,7 @@
   "id": "room-by-room",
   "name": "Room by room",
   "vendor": "guns-ammo-vendor",
-  "requires": ["sidearm"],
+  "requires": ["third-floor"],
   "minLevel": 4,
   "description": "The hotel's changed hands more times than its towels. Go in and clear three of whoever's holding it now. I don't care which side they're on.",
   "objectives": [

@@ -6,6 +6,7 @@ import {
   climb,
   huntFinds,
   LEVELS_OPEN,
+  mostOpen,
   questRaids,
   RAID,
   shapeProblems,
@@ -115,6 +116,21 @@ describe("a vendor's set", () => {
     expect(says((qs) => (qs[7].requires = ['s2']))).toMatch(/s2: 2 of its vendor's/);
     expect(says((qs) => (qs[2].minLevel = 1))).toMatch(/s3: opens at a lower PMC level/);
     expect(says((qs) => (qs[3].rewards.rep = 0.3))).toMatch(/s4: gives other reputation/);
+  });
+
+  it('counts the most quests open at once, in any order they could be done', () => {
+    expect(mostOpen(nine())).toBe(2);
+    // One opens three, and a fourth waits on two of them.
+    const fan = [
+      quest('a', 1),
+      quest('b', 1, ['a']),
+      quest('c', 1, ['a']),
+      quest('d', 1, ['a']),
+      quest('e', 1, ['b', 'c']),
+    ];
+    expect(mostOpen(fan)).toBe(3);
+    const loose = ['a', 'b', 'c', 'd', 'e'].map((id) => quest(id, 1));
+    expect(shapeProblems(loose, [])).toEqual(['5 quests can be open at once, over 4']);
   });
 
   it("shows a wait for a PMC level, and doesn't fail it", () => {

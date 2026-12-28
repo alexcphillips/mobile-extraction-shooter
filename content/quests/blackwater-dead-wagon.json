@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "id": "blackwater-dead-wagon",
+  "name": "Dead wagon",
+  "vendor": "armorer",
+  "requires": ["aid-depot"],
+  "minLevel": 6,
+  "description": "A train stalled in Blackwater's rail tunnel and nobody has moved it. One wagon is still standing in the middle, in the dark. Mark it for my people, and don't linger: everyone uses that tunnel.",
+  "objectives": [
+    {
+      "id": "mark",
+      "type": "use",
+      "action": "mark",
+      "map": "blackwater",
+      "marker": "blackwater-quest-dead-wagon",
+      "seconds": 3,
+      "text": "Mark the stalled wagon in the middle of the rail tunnel"
+    }
+  ],
+  "rewards": {
+    "money": 18000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 4000
+  }
+}

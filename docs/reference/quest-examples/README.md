@@ -1,12 +1,12 @@
 # Quest examples
 
-The quests that ran on the deleted map Port, kept as examples for the redesign. They are out of the game, and nothing here is agreed for Harbor. Each quest's own file beside this one has its full text, objectives and rewards.
+The quests that ran on the deleted map Port, kept as examples for the redesign. They are out of the game, and nothing here is agreed for Blackwater. Each quest's own file beside this one has its full text, objectives and rewards.
 
 The user's view of the old quests *(the user's call)*: there are too few and their difficulty climbs wrong, but some are good. So the redesign writes more of them with a better climb, and doesn't move these over one for one. A new quest takes a new id, because players who finished one of these have it saved as done.
 
-## On Port, and how each could work on Harbor
+## On Port, and how each could work on Blackwater
 
-| Quest | Vendor | On Port | On Harbor | What the place adds |
+| Quest | Vendor | On Port | On Blackwater | What the place adds |
 |---|---|---|---|---|
 | [Car 7193](car-7193.json) | Armorer | Mark a boxcar in the rail yard | Mark the stalled wagon in the middle of the rail tunnel | A reason to go into the dark, on a route others use |
 | [Down the line](down-the-line.json) | Armorer | Leave by the rail tunnel with loot found in the raid | Leave by the west portal with loot found in the raid | The lever in the rail depot, then a run against the gate |
@@ -20,4 +20,4 @@ The user's view of the old quests *(the user's call)*: there are too few and the
 | [Next run](next-run.json) | Medic | Stock a rescue boat's trauma kit early in the raid | Stock the trauma kit in the pilots' office, against the clock | A race across the map from any spawn |
 | [Walk it off](walk-it-off.json) | Medic | Leave the map with a broken limb | The same, by any way out | No spot: the injury is the challenge |
 
-The spots are drawn on the map by `node scripts/harbor-loot-plan.mjs`.
+The spots are drawn on the map by `node scripts/blackwater-loot-plan.mjs`.

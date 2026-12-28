@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "id": "blackwater-boarding-party",
+  "name": "Boarding party",
+  "vendor": "armorer",
+  "requires": ["blackwater-captain"],
+  "minLevel": 8,
+  "description": "Everyone goes for the ship sooner or later. On those decks you will be shot at from above and from behind. Go aboard, put three of them down from her decks, and walk off alive each time.",
+  "objectives": [
+    {
+      "id": "aboard",
+      "type": "eliminate",
+      "count": 3,
+      "conditions": {
+        "map": "blackwater",
+        "zone": {
+          "zone": "blackwater-ship"
+        }
+      },
+      "survive": true,
+      "text": "Kill three of anyone while aboard the ship, in raids you get out of alive"
+    }
+  ],
+  "rewards": {
+    "money": 35000,
+    "items": [
+      {
+        "item": "vanguard-carrier"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 6000
+  }
+}

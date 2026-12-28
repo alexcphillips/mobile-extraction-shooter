@@ -3,7 +3,7 @@
   "id": "bench-test",
   "name": "Bench test",
   "vendor": "attachments-vendor",
-  "requires": ["contractors"],
+  "requires": ["dressed-for-it"],
   "minLevel": 2,
   "description": "Show me you can set up a rifle. An ADAR with a red dot and a compensator on it. I keep the gun; you keep the lesson.",
   "objectives": [

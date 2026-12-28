@@ -29,7 +29,7 @@ A hidden biotech research lab, and the map medical loot comes from: one enclosed
 
 - **Seven to nine keyed rooms on the whole map** *(user's call)*: more is too many keys. Good loot also sits in ordinary rooms.
 - **The map leans medical first, then lab electronics and research intel.** Military is a guard's seam only; [calder.md](calder.md) leaves it for a military map. The living quarters' household loot stays thin, since Calder covers it.
-- **Loot is set last, for the whole map**, as on Harbor ([harbor.md](harbor.md) → Rules).
+- **Loot is set last, for the whole map**, as on Blackwater ([blackwater.md](blackwater.md) → Rules).
 
 ### The company
 
@@ -42,7 +42,7 @@ A hidden biotech research lab, and the map medical loot comes from: one enclosed
 
 - **A lab, not a hospital**: a hospital is mostly repeated ward rooms on long corridors, and its loot is one kind.
 - **Not an open campus** *(user's call)*: separate buildings on a hillside read as boxes on a lawn, not as a research facility.
-- **No medical buildings added to Calder or Harbor** *(user's call)*: the gap is filled by a map of its own.
+- **No medical buildings added to Calder or Blackwater** *(user's call)*: the gap is filled by a map of its own.
 
 ### The levels
 
@@ -71,7 +71,7 @@ The sketch ([serova-lab-sketch.svg](../../reference/serova-lab-sketch.svg)) draw
 
 - **The map's name and id.** "Serova lab" is a working name; maps are named for the place.
 - **Its tier.** The genre's lab map is the end-game map. Where this one sits in progression, and whether entering costs something, is undecided.
-- **Which of Port's lessons bend here.** The prizes sit close together by design, against "draws apart", and a way out that tells the whole map would go against the Harbor call on map-wide alarms. Neither is confirmed by the user.
+- **Which of Port's lessons bend here.** The prizes sit close together by design, against "draws apart", and a way out that tells the whole map would go against the Blackwater call on map-wide alarms. Neither is confirmed by the user.
 - **Fog in the deep freeze, water in the storm drain, machine noise that covers steps.** Ideas from the sketch; none is checked against the sim or the renderer.
 - **What an all-indoor map of three stacked levels costs** on the phone, in the light bake and in the nav bake. Not measured.
 - **Faults the sketch still has**: everything meets at the freight hall and the halls round the test chamber; the sealed chamber is a block the west half routes round; three halls run the building's full depth.

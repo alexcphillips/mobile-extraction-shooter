@@ -46,7 +46,7 @@ Loot goes on after the buildings stand, as a script of its own (a loot pass: `sc
 
 ## Where it lives
 
-- The loot pass: `scripts/mapkit/loot-pass.mjs`; one script per map (`scripts/calder-loot.mjs`, `scripts/harbor-loot.mjs`).
+- The loot pass: `scripts/mapkit/loot-pass.mjs`; one script per map (`scripts/calder-loot.mjs`, `scripts/blackwater-loot.mjs`).
 - Judging: `scripts/loot-check.mjs` (the judged maps, the limits), `scripts/loot-check-keep.json` (`category-bands`, `rarity-targets`, `median`, each under its map).
 - Reading: `node scripts/loot-report.mjs <map>` (`--places`, `--place <name>`, `--items <rarity>`); `node scripts/loot-heatmap.mjs <map>` draws where the value sits on the ground (level-design/review-checklist.md); `node scripts/loot-reach.mjs <map>` lists what nobody on walkable ground can reach and see.
 - Tests: `scripts/mapkit/loot-check.test.mjs`, `scripts/mapkit/loot-rules.test.mjs` (findable keys, the `keys` table).

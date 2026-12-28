@@ -3,7 +3,7 @@
   "id": "deposit-boxes",
   "name": "Deposit boxes",
   "vendor": "fence",
-  "requires": ["case-the-bank"],
+  "requires": ["field-dressing"],
   "minLevel": 5,
   "description": "Somebody drilled at that room and gave up. The wall held. You've a key now, good for one turn: keep it in your vault till you're down there. Get inside, and tell me what's left.",
   "objectives": [

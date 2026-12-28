@@ -3,7 +3,7 @@
   "id": "room-service",
   "name": "Room service",
   "vendor": "fence",
-  "requires": ["dead-drop"],
+  "requires": ["blackwater-log"],
   "minLevel": 8,
   "description": "What my carriers brought back is a key to the hotel's command room, and it's nearly worn through: one turn. There's a list in there of who was let through the gates and who paid. Read it for me.",
   "objectives": [

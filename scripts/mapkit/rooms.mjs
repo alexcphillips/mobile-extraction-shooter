@@ -47,7 +47,7 @@ const minus = (spans, [a, b]) =>
 const overlapsY = (p, q) => Math.min(p.yt, q.yt) - Math.max(p.yb, q.yb) > EPS;
 
 /**
- * Wall segments for one floor of a plan whose halls are open floor (Harbor's Customs): every
+ * Wall segments for one floor of a plan whose halls are open floor (Blackwater's Customs): every
  * edge where `spaceAt(x, z)` changes, so halls sharing a space have no wall between them. `xs`
  * and `zs` are the plan's grid lines. Pass the result to `roomWalls` as `segs`. A wall along x
  * is split where one along z crosses it, so the two never cut into each other.

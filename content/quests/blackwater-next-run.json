@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "blackwater-next-run",
+  "name": "Next run",
+  "vendor": "medic",
+  "requires": ["blackwater-dead-wagon"],
+  "minLevel": 6,
+  "description": "The pilots still take their launch out for whoever is left on the water. She came back with her trauma kit empty, and she goes out again early. Stock it at their office before she does.",
+  "objectives": [
+    {
+      "id": "kit",
+      "type": "use",
+      "action": "stash",
+      "map": "blackwater",
+      "marker": "blackwater-quest-trauma-kit",
+      "item": "field-first-aid-kit",
+      "count": 1,
+      "seconds": 5,
+      "within": 900,
+      "text": "Stock the trauma kit in the pilots' office within 15 minutes of the raid's start"
+    }
+  ],
+  "rewards": {
+    "money": 18000,
+    "items": [
+      {
+        "item": "field-first-aid-kit"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 4000
+  }
+}

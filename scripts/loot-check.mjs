@@ -48,7 +48,7 @@ const LIMITS = {
   kindMin: 1,
   barterFound: { 2: 0.25, 3: 0.1 },
 };
-const LIVE = ['calder', 'harbor'];
+const LIVE = ['calder', 'blackwater'];
 // Counts for what can roll, but its shares, medians and targets are not judged.
 const PRESENCE_ONLY = ['tutorial'];
 

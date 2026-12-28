@@ -1,6 +1,6 @@
 // Finds the lips a player can stand on outside a railing or wall: a rail set back from its deck's edge,
 // or a wall flush with it, leaves a few centimeters of floor beyond, and a body keeps its feet on it and
-// slides along the outside over the drop (the user's notes on Harbor's jetty, lock and coast guard stair).
+// slides along the outside over the drop (the user's notes on Blackwater's jetty, lock and coast guard stair).
 // The overlap check can't see it: nothing overlaps. Every solid's top edges are tried from outside:
 // held up by the lip alone, a wall or rail just inside, and a drop below. Exits 1 when it lists any.
 // The fix is the rail's or wall's outer face a hand past the deck's edge (mapkit/railing.mjs, WELL_LIP).

@@ -3,6 +3,7 @@
   "id": "shelter-stores",
   "name": "Shelter stores",
   "vendor": "medic",
+  "requires": ["way-out"],
   "minLevel": 1,
   "description": "The shelter is running dry. Water and a bandage, found out there: I can't pay what the shops ask.",
   "objectives": [

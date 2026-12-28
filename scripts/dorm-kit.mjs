@@ -1,4 +1,4 @@
-// The Harbor Dorms' furniture kit (HB-2): beds, a wardrobe, bookcases, tables, chairs, a desk,
+// The Blackwater Dorms' furniture kit (HB-2): beds, a wardrobe, bookcases, tables, chairs, a desk,
 // a nightstand, counters and the front desk, new for the next port map. One worn finish for the
 // whole kit (pale veneer and gray-green painted steel), so the rooms read as one tired dormitory;
 // variety comes from form and wear, not color (docs/props.md → Style). Open shelving under the

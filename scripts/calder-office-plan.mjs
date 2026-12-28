@@ -15,13 +15,13 @@
 // - Floor with no reason is closed off: the link south of the core on both floors, the print
 //   shop's south half, the south suite on floor 3.
 // Every piece names its prefab, middle and yaw: scripts/calder-office.mjs builds from this.
-// Rooms are held to the room rule as Harbor's are (harbor-customs-plan.mjs).
+// Rooms are held to the room rule as Blackwater's are (blackwater-customs-plan.mjs).
 //
 //   node scripts/calder-office-plan.mjs [out.png]   (default node_modules/.cache/calder-office-plan.png)
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { RULE, rooms } from './harbor-customs-plan.mjs';
-import { pen, sight } from './harbor-depot-plan.mjs';
+import { RULE, rooms } from './blackwater-customs-plan.mjs';
+import { pen, sight } from './blackwater-depot-plan.mjs';
 
 export const FOOT = [140, 196, 180, 228];
 export const CORE = [155, 208, 167, 218];

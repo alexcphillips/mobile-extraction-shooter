@@ -3,7 +3,7 @@
   "id": "glass-work",
   "name": "Glass work",
   "vendor": "attachments-vendor",
-  "requires": ["close-work"],
+  "requires": ["weight"],
   "minLevel": 6,
   "description": "Good glass is wasted on a body shot. Put a real scope on something and take two of them through the head with it.",
   "objectives": [
