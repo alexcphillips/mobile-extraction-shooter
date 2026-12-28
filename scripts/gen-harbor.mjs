@@ -985,8 +985,8 @@ const raid = {
   map: P.id,
   duration: 1500,
   order: 3,
-  tags: ['test', 'draft'],
-  dev: true,
+  // Harbor itself is open; a draft beside it is a dev raid
+  ...(P.id !== 'harbor' && { tags: ['test', 'draft'], dev: true }),
 };
 
 await writeGenerated({ file: MAP_FILE, map, by: fileURLToPath(import.meta.url), root: ROOT, argv });

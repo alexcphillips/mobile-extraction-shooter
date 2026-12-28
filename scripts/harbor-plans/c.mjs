@@ -20,7 +20,7 @@ const BLUFF = [
 ];
 export default terrainPlan({
   id: 'harbor',
-  name: 'Harbor C: dock basin (draft)',
+  name: 'Harbor',
   title: 'Site plan C: the dock basin, sites picked by the ground',
   size: { w: 600, d: 470 },
   levels: { sea: -3, quay: 2, shelf: 8, bluff: 16 },

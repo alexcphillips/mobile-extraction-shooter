@@ -1,7 +1,7 @@
 {
   "formatVersion": 4,
   "id": "harbor",
-  "name": "Harbor C: dock basin (draft)",
+  "name": "Harbor",
   "environment": {
     "sky": "#9fb0b8",
     "fogNear": 60,
@@ -272517,7 +272517,7 @@
   "generated": {
     "by": "scripts/gen-harbor.mjs",
     "fields": {
-      "name": "4770c1d512bd",
+      "name": "ba1854612f79",
       "environment": "a397460dde7e",
       "terrain": "1b1d80612f8d",
       "water": "106625b924a1",
