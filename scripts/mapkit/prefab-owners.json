@@ -264,6 +264,7 @@
   "tree-seedling-pine": "scripts/env-kit.mjs",
   "tree-spruce-1": "scripts/env-kit.mjs",
   "tree-spruce-2": "scripts/env-kit.mjs",
+  "truck-steps": "scripts/harbor-substation-kit.mjs",
   "tunnel-fan": "scripts/harbor-tunnel-kit.mjs",
   "van-panels": "scripts/harbor-customs-kit.mjs",
   "van-stripped": "scripts/harbor-customs-kit.mjs",

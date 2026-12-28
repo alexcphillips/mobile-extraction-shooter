@@ -202,7 +202,7 @@ describe('leaderboards', () => {
     await raids(env, p.get('bob')!.id, [{ how: 'extracted', killed: ['jug'] }], now);
     const c = p.get('ana')!.client;
     const all = await board(c, 'bosses');
-    expect(all.tabs?.map((t) => t.id)).toEqual(['all', 'captain', 'jug']);
+    expect(all.tabs?.map((t) => t.id)).toEqual(['all', 'captain', 'jug', 'marshal']);
     expect(all.tab).toBe('all');
     expect(all.rows.map((r) => [r.username, r.value])).toEqual([
       ['bob', 2],

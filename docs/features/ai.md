@@ -201,6 +201,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 ### Lookouts
 
 - **A lookout is a role that fights its own way, which is what lets it carry a long gun** *(the user's go-ahead on the plan: no enemy held a roof or a window; see PMC kits for the rule it lifts)*. `skill.lookout`, on the `scav-lookout` type: posted by an enemy spawn at its perch, it fights a target a long way off from where it stands with slow aimed shots.
+- **A lookout in a squad has no post:** it follows its leader while calm and, in a fight, moves between `overwatch` spots near where it stands, not round a perch ([the Marshal's men](bosses/marshal.md)).
 - **A long shot is never the first you know of it:** its first shot at a new target lands wide on purpose. That miss is the tell, in place of a glint.
 - **It moves after a few shots,** to another of the map's `overwatch` spots (an `aiSpot` kind only lookouts use) near where it's posted, or ducks down for a while where there's none. Where a perch is worth holding is the map's call, so the grid marks none.
 - **It never comes after you:** a target out of sight is watched for a while and then left, and noise turns its head without drawing it off its perch (give the type `anchored`). A target that gets close is fought as its type fights, so reaching a lookout is the answer to one.
@@ -209,7 +210,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 
 ### Bosses
 
-- **Each boss with behavior of his own has his own doc** under [bosses/](bosses/): [the Captain](bosses/captain.md).
+- **Each boss with behavior of his own has his own doc** under [bosses/](bosses/): [the Captain](bosses/captain.md), [the Marshal's men](bosses/marshal.md).
 
 ### Bulletproof glass
 

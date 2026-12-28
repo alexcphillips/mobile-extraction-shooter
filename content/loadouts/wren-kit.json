@@ -1,0 +1,136 @@
+{
+  "formatVersion": 2,
+  "id": "wren-kit",
+  "weapons": [
+    {
+      "weight": 2,
+      "item": "sv-98",
+      "attachments": [
+        {
+          "item": "harrow-6x-scope",
+          "chance": 0.7
+        },
+        {
+          "item": "longwatch-10x-scope",
+          "chance": 0.3
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 2,
+          "item": "ammo-762x54r-7n1"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-762x54r"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "svt-40",
+      "attachments": [
+        {
+          "item": "scope-4x",
+          "chance": 0.8
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 1,
+          "item": "ammo-762x54r"
+        }
+      ]
+    }
+  ],
+  "spares": {
+    "auto": [
+      150,
+      240
+    ],
+    "sniper": [
+      30,
+      50
+    ],
+    "semi": [
+      40,
+      80
+    ],
+    "autoPistol": [
+      60,
+      120
+    ],
+    "byLevel": [
+      1,
+      1,
+      0.8,
+      0.6,
+      0.4,
+      0.25
+    ]
+  },
+  "helmets": [
+    {
+      "weight": 1,
+      "item": null
+    },
+    {
+      "weight": 1,
+      "item": "bump-helmet",
+      "condition": [
+        0.7,
+        1
+      ]
+    }
+  ],
+  "bodyArmor": [
+    {
+      "weight": 2,
+      "item": "tactical-vest",
+      "condition": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "plate-carrier",
+      "condition": [
+        0.7,
+        1
+      ]
+    }
+  ],
+  "rigs": [
+    {
+      "weight": 1,
+      "item": "scout-utility-rig"
+    },
+    {
+      "weight": 1,
+      "item": "pathfinder-chest-rig"
+    }
+  ],
+  "meds": [
+    [
+      {
+        "weight": 1,
+        "item": "field-first-aid-kit",
+        "count": [
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "weight": 1,
+        "item": "bandage",
+        "count": [
+          1,
+          2
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "formatVersion": 14,
+  "id": "patient-list",
+  "name": "Sick bay patient list",
+  "shortName": "Patient list",
+  "type": "quest",
+  "size": [
+    1,
+    2
+  ],
+  "value": 0,
+  "weight": 0.2,
+  "rarity": "common",
+  "view": "top",
+  "model": {
+    "parts": [
+      {
+        "name": "board",
+        "group": "board",
+        "type": "box",
+        "pos": [
+          0,
+          0.003,
+          0
+        ],
+        "size": [
+          0.16,
+          0.006,
+          0.22
+        ],
+        "color": "#6b5a44"
+      },
+      {
+        "name": "sheet",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          0,
+          0.009,
+          0.008
+        ],
+        "size": [
+          0.145,
+          0.006,
+          0.19
+        ],
+        "color": "#e6e0d3"
+      },
+      {
+        "name": "clip base",
+        "group": "clip",
+        "type": "box",
+        "pos": [
+          0,
+          0.014,
+          -0.096
+        ],
+        "size": [
+          0.08,
+          0.008,
+          0.022
+        ],
+        "color": "#9aa0a6"
+      },
+      {
+        "name": "clip lever",
+        "group": "clip",
+        "type": "box",
+        "pos": [
+          0,
+          0.021,
+          -0.09
+        ],
+        "size": [
+          0.05,
+          0.006,
+          0.03
+        ],
+        "color": "#6a6e72"
+      },
+      {
+        "name": "red cross bar",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          -0.048,
+          0.0125,
+          -0.062
+        ],
+        "size": [
+          0.022,
+          0.001,
+          0.007
+        ],
+        "color": "#c23b22"
+      },
+      {
+        "name": "red cross post",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          -0.048,
+          0.0125,
+          -0.062
+        ],
+        "size": [
+          0.007,
+          0.001,
+          0.022
+        ],
+        "color": "#c23b22"
+      },
+      {
+        "name": "heading",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          0.015,
+          0.0125,
+          -0.062
+        ],
+        "size": [
+          0.07,
+          0.001,
+          0.005
+        ],
+        "color": "#3a3d40"
+      },
+      {
+        "name": "name line 1",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          0,
+          0.0125,
+          -0.032
+        ],
+        "size": [
+          0.11,
+          0.001,
+          0.005
+        ],
+        "color": "#3a3d40"
+      },
+      {
+        "name": "name line 2",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          -0.007,
+          0.0125,
+          -0.014
+        ],
+        "size": [
+          0.095,
+          0.001,
+          0.005
+        ],
+        "color": "#3a3d40"
+      },
+      {
+        "name": "name line 3",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          0,
+          0.0125,
+          0.004
+        ],
+        "size": [
+          0.11,
+          0.001,
+          0.005
+        ],
+        "color": "#3a3d40"
+      },
+      {
+        "name": "name line 4",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          -0.015,
+          0.0125,
+          0.022
+        ],
+        "size": [
+          0.08,
+          0.001,
+          0.005
+        ],
+        "color": "#3a3d40"
+      },
+      {
+        "name": "name line 5",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          -0.002,
+          0.0125,
+          0.04
+        ],
+        "size": [
+          0.105,
+          0.001,
+          0.005
+        ],
+        "color": "#3a3d40"
+      },
+      {
+        "name": "name line 6",
+        "group": "sheet",
+        "type": "box",
+        "pos": [
+          -0.01,
+          0.0125,
+          0.058
+        ],
+        "size": [
+          0.09,
+          0.001,
+          0.005
+        ],
+        "color": "#3a3d40"
+      }
+    ]
+  }
+}

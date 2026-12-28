@@ -1,0 +1,54 @@
+{
+  "formatVersion": 3,
+  "id": "wren",
+  "name": "Wren",
+  "faction": "boss",
+  "xp": 250,
+  "loadout": "wren-kit",
+  "skill": {
+    "reaction": 0.45,
+    "aimError": 2.5,
+    "aimSettled": 0.25,
+    "aimSettle": 1.4,
+    "holdChance": 1,
+    "fov": 110,
+    "sprintToCover": true,
+    "listen": 12,
+    "heals": true,
+    "lookout": true,
+    "drawn": true
+  },
+  "voice": {
+    "callout": "pmc-callout",
+    "grenade": "pmc-grenade",
+    "heard": "pmc-heard",
+    "reloading": "pmc-reloading",
+    "mateDown": "pmc-mate-down",
+    "pushing": "pmc-pushing",
+    "fallingBack": "pmc-falling-back",
+    "lostSight": "pmc-lost-sight"
+  },
+  "outfits": [
+    {
+      "skin": "#c99a78",
+      "top": "#55583f",
+      "bottom": "#3a3d33",
+      "hands": "#1c1c1c",
+      "feet": "#231f1a"
+    },
+    {
+      "skin": "#8d5a3b",
+      "top": "#55583f",
+      "bottom": "#3a3d33",
+      "hands": "#1c1c1c",
+      "feet": "#231f1a"
+    },
+    {
+      "skin": "#e0b896",
+      "top": "#55583f",
+      "bottom": "#3a3d33",
+      "hands": "#1c1c1c",
+      "feet": "#231f1a"
+    }
+  ]
+}

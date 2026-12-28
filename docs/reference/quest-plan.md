@@ -38,6 +38,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 - **What real raids showed** (few so far, from a handful of players: measure again with `--measure` before trusting a close call): a player searches far fewer containers than was guessed, and nearly every kill is at close range. So hand-overs ask for fewer, and long shots are shorter.
 - **A quest may wait on a PMC level with nothing else open** *(user's call)*. The script shows such waits; it doesn't fail them.
 - **A quest into a locked room usually comes with its key** from the quest before, with one use left, in place of cash. **Some may ask the player to find the key** *(user's call)*: the script shows how many raids that is likely to take, apart from the quest's own.
+- **Harbor's first quest at each vendor sits in band 2** *(user's call, over all eleven in band 3)*: it follows the vendor's third story quest, so Harbor opens to a player as soon as Calder's places are done. Each is one place and no fight asked for; the second ones and the ship's are band 3.
 - **One change at a time:** a quest is made harder by a place, a condition or a risk, never by a bigger count alone.
 
 ## The quests
@@ -51,7 +52,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | S1 | Street sweep | Kill four scavs (was five) | C | 1 | change |
 | S2 | Contractors | Kill one PMC, AI or player (was two) | C | 1 | change |
 | S3 | Hold the line | Find the checkpoint, then kill three scavs from inside it | C | 2 | keep |
-| S4 | Lights out | Set charges on the Substation's transformers and get out | H | 3 | change |
+| S4 | Lights out | Set charges on the Substation's transformers and get out | H | 2 | change |
 | S5 | The Captain | Kill the Captain | H | 3 | change |
 | T1 | Sidearm | Kill three scavs with a pistol | – | 1 | new |
 | T2 | Room by room | Kill three of anyone inside the hotel | C | 2 | new |
@@ -65,7 +66,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | S1 | Spare relays | Hand over one power relay found in raid (was three) | – | 1 | change |
 | S2 | Third floor | Find the locked server room's door in the office building. Gives its key | C | 1 | new |
 | S3 | Voltex racks | Get into the server room and check the racks | C | 2 | change |
-| S4 | Panel readings | Read the panels in the cable landing station | H | 3 | change |
+| S4 | Panel readings | Read the panels in the cable landing station | H | 2 | change |
 | S5 | Watch log | Take the radio log from the coast guard station and get out with it | H | 3 | new |
 | T1 | Bench test | Build an ADAR with a red dot and a compensator | – | 1 | keep |
 | T2 | Close work | Build an MP5 with a laser and quick handling (no suppressor: none is sold before level III) | – | 2 | new |
@@ -79,7 +80,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | S1 | Way out | Get out alive | C | 1 | keep |
 | S2 | Know the ground | Go into the hotel and the bank, then get out by any exit (was four places and one exit) | C | 1 | change |
 | S3 | The long way round | Go into the museum, the hunting store and the laundromat in one raid, and get out | C | 2 | new |
-| S4 | Dead wagon | Mark the stalled wagon in the middle of the rail tunnel | H | 3 | change |
+| S4 | Dead wagon | Mark the stalled wagon in the middle of the rail tunnel | H | 2 | change |
 | S5 | Down the line | Leave by the west portal with a set value of found loot | H | 3 | change |
 | T1 | Dressed for it | Kill three scavs in a bump helmet and soft vest | – | 1 | keep |
 | T2 | Pay your way | Get out with a set value of found loot | – | 2 | new |
@@ -93,7 +94,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | S1 | Shelter stores | Hand over one water and one bandage found in raid (was two and three) | – | 1 | change, now first |
 | S2 | The register | Find the hotel's registration desks | C | 1 | change |
 | S3 | Aid depot | Leave bandages at the supermarket's depot, then check the laundromat's decontamination line | C | 2 | new, half of The register |
-| S4 | Next run | Stock the pilots' office trauma kit early in the raid | H | 3 | change |
+| S4 | Next run | Stock the pilots' office trauma kit early in the raid | H | 2 | change |
 | S5 | Sick bay | Bring the patient list out of the coast guard station | H | 3 | new |
 | T1 | Case notes | Hand over one laboratory notebook | – | 1 | new |
 | T2 | Field dressing | Hand over one tourniquet found in raid (was a sterile dressing pack) | – | 2 | change, later |
@@ -107,7 +108,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | S1 | Smokes | Hand over one pack of cigarettes | – | 1 | new |
 | S2 | Case the bank | Find the deposit room's door. Gives its key | C | 1 | new |
 | S3 | Deposit boxes | Get into the deposit room | C | 2 | change |
-| S4 | The ledger | Find Customs' seizure room, then copy the books in the transit shed's tally office | H | 3 | change |
+| S4 | The ledger | Find Customs' seizure room, then copy the books in the transit shed's tally office | H | 2 | change |
 | S5 | The log | Get the ship's log out, then hide it in Calder's bank | H, C | 3 | change |
 | T1 | Shiny stock | Hand over two smartphones | – | 1 | keep |
 | T2 | Buy-in | Pay money | – | 2 | keep |

@@ -3,7 +3,7 @@
 // by harbor-ai-plan.mjs, which holds every scav's stop to a limit on how open it is.
 //
 // Map meters: x east, z south, y up (each spot's floor). The spawns come first in a sector's stops.
-import { roamer, sectorPois, sectorScavs } from './mapkit/ai.mjs';
+import { roamer, sectorPois, sectorScavs, stop, yawTo } from './mapkit/ai.mjs';
 import { group } from './mapkit/nodes.mjs';
 
 /**
@@ -109,6 +109,22 @@ export const ROAMS = [
   { id: 'tunnel-wood', chance: 0.5, line: [[473.75, 4.38, 143.25], [456.25, 3.88, 155.75], [473.75, 3.25, 149.75], [497.75, 3, 161.75], [503.75, 3.31, 131.75]] },
 ];
 
+/**
+ * The Marshal's men (HB-4, docs/features/bosses/marshal.md): one circuit through the pines
+ * between the Substation, the container depot and Customs, walked with a halt at each stop.
+ * No stop sees a player spawn or has long views round it (scripts/mapkit/harbor-ai.test.mjs
+ * holds every patrol stop to both), and the first is the one furthest from the spawns; none
+ * stands against a place's fence. `chance` is how many raids they're in.
+ */
+export const MARSHAL = {
+  chance: 0.4,
+  circuit: [[305.75, 2, 249.75], [291.75, 2, 327.75], [239.75, 8, 304.75], [269.75, 6.43, 275.75], [267.75, 7.48, 204.75], [259.75, 8, 169.75], [271.75, 7.59, 116.75], [301.75, 8, 157.75], [317.75, 2, 199.75]],
+};
+const marshal = () => [
+  { type: 'patrol', id: 'pt-marshal', points: MARSHAL.circuit.map((p) => stop(p, 8, 3)), loop: true },
+  { type: 'enemySpawn', id: 'boss-marshal', pos: MARSHAL.circuit[0], yaw: yawTo(MARSHAL.circuit[0], [MARSHAL.circuit[1][0], MARSHAL.circuit[1][2]]), enemy: 'marshal', patrol: 'pt-marshal', chance: MARSHAL.chance },
+];
+
 /** PMC squads: one to each unused player spawn, all in from the start. */
 export const HARBOR_PMCS = { count: [5, 7], squads: 5 };
 /** Each scav slot fills at most this many times a raid. */
@@ -120,6 +136,7 @@ export const harborAi = () =>
   group('AI', [
     group('Scavs at the places', sectorScavs('harbor', SECTORS, { groups: new Set(SECTORS.filter((s) => s.group).map((s) => s.id)) })),
     group('Roaming scavs', ROAMS.flatMap((r) => roamer(r.id, r.line, r.chance))),
+    group('The Marshal', marshal()),
     group('Points of interest', [
       ...sectorPois(PMC_PLACES),
       ...CHOKES.map((c) => ({ type: 'poi', id: `poi-${c.id}`, pos: c.at, kind: 'choke', radius: 3, area: c.area })),

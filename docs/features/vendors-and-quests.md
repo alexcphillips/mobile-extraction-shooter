@@ -43,7 +43,8 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 
 **A vendor's quests** *(planned with the user)*
 - **Two strands a vendor, nine quests in all once Harbor opens**, each giving the same reputation. The story strand goes to places and tells what the vendor is after; the trade strand can mostly be done on any map. A hard quest stops only its own strand.
-- **One to spare at each vendor level:** a level never needs every quest open by then. Until Harbor opens, the quests reach level III; level IV waits for Harbor's *(user's call)*.
+- **One to spare at each vendor level:** a level never needs every quest open by then. Level IV is opened by Harbor's quests *(user's call)*.
+- **Harbor's quests begin once a player is past the level the vendors' third story quests ask for** *(the user's call, over the plan's later band)*: each vendor's first Harbor quest follows its third story quest, so Harbor is where a player goes after Calder's places, not a late reward. Their spots are `scripts/harbor-quests.mjs`'s, each on open floor: none sits behind a key.
 - **Each vendor has its own theme**, so they don't all read as fetch quests: `guns-ammo-vendor` kills with conditions, `attachments-vendor` gun builds and tech, `armorer` getting out alive and scouting, `medic` the evacuation, `fence` contraband and the locked rooms.
 - **How long a quest takes is worked out, not guessed**, in raids for its PMC levels, from the maps' loot and what real raids get done. `scripts/quest-climb.mjs` holds the quests to it and to the shape above, with the ones kept long on purpose. Waiting on a PMC level with nothing else open is allowed *(user's call)*.
 - **A build never asks for a part its vendor level can't sell yet**, or the quest that would raise the level waits on itself.

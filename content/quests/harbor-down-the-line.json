@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "id": "harbor-down-the-line",
+  "name": "Down the line",
+  "vendor": "armorer",
+  "requires": [
+    "harbor-dead-wagon"
+  ],
+  "minLevel": 8,
+  "description": "The west portal is the far way out of Harbor, along the rails. Prove the long walk is worth it: go out that way with a good haul you found in there.",
+  "objectives": [
+    {
+      "id": "out",
+      "type": "survive",
+      "map": "harbor",
+      "exits": [
+        "west-portal"
+      ],
+      "foundValue": 40000,
+      "text": "Get out of Harbor by the West portal with loot found in the raid worth 40,000"
+    }
+  ],
+  "rewards": {
+    "money": 32000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 6000
+  }
+}

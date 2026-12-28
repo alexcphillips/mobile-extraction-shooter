@@ -14,6 +14,7 @@
 // AIM=off has every enemy aim as before AI-28 (a swing on a sine). NERVE=off has scavs
 // never break contact nor hurry to cover under a gun (before AI-30).
 // LEAN=off has no enemy lean out to peek or hold a corner, nor crouch holding a spot (before AI-31).
+// MARSHAL=on has the Marshal's men (HB-4) in every raid, off in none.
 // SPOTS=off has holds search all cover and hand-marked spots ignored (before AI-32b).
 // TEMPER=off has no squad lean its decisions by a temperament (before AI-33; the read's
 // cover term stays).
@@ -161,6 +162,13 @@ function runMap(id: string): void {
   const tables = loadLootTables();
   const { types, loadouts } = loadEnemies();
   const kinds = loadLootContainers();
+  // MARSHAL=on puts the Marshal's men (HB-4) in every raid, MARSHAL=off in none, for a
+  // before and after; left out, the map's own chance.
+  const marshal = import.meta.env.MARSHAL as string | undefined;
+  if (marshal !== undefined)
+    for (const m of map.markers)
+      if (m.type === 'enemySpawn' && m.enemy === 'marshal')
+        (m as { chance?: number }).chance = marshal === 'off' ? 0 : 1;
   const world = new CollisionWorld(map.world);
   const nav = new NavGrid(world);
   const patrols = new Map(map.patrols.map((p) => [p.id, p]));
@@ -333,6 +341,11 @@ function runMap(id: string): void {
           const killer = sim.entities.find((c) => c.id === e.by);
           const kf = killer?.ai ? (killer.ai.faction ?? 'scav') : killer ? 'player' : 'other';
           kills[`${f}<-${kf}`] = (kills[`${f}<-${kf}`] ?? 0) + 1;
+          // the Marshal's men, apart from the other bosses: who killed them, who they killed
+          const men = (c: typeof dead): boolean =>
+            ['marshal', 'anvil', 'wren'].includes(c?.look?.type ?? '');
+          if (men(dead)) kills[`marshal-men<-${kf}`] = (kills[`marshal-men<-${kf}`] ?? 0) + 1;
+          if (men(killer)) kills[`${f}<-marshal-men`] = (kills[`${f}<-marshal-men`] ?? 0) + 1;
           if (f === 'pmc' && kf === 'pmc') pmcPmcMin.push(+(t / TICK_RATE / 60).toFixed(1));
           const fight = fights.get(e.by)?.get(e.target);
           if (dead?.ai && fight) {
@@ -361,7 +374,9 @@ function runMap(id: string): void {
         if (grounds.length) {
           let off = false;
           for (const c of sim.entities) {
-            if (!c.ai || c.health.dead || (c.ai.faction ?? 'scav') !== 'boss') continue;
+            // only bosses held to a ground: the Marshal's men have none
+            if (!c.ai || c.health.dead || (c.ai.faction ?? 'scav') !== 'boss' || !c.ai.ground)
+              continue;
             let best = Infinity;
             for (const z of grounds) best = Math.min(best, outside(z.points, c.x, c.z));
             if (best > 0) off = true;

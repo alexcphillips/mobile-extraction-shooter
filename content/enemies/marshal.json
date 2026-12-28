@@ -1,0 +1,101 @@
+{
+  "formatVersion": 3,
+  "id": "marshal",
+  "name": "The Marshal",
+  "faction": "boss",
+  "xp": 450,
+  "loadout": "marshal-kit",
+  "limbHealth": 1.5,
+  "guards": [
+    {
+      "enemy": "anvil",
+      "count": 1
+    },
+    {
+      "enemy": "wren",
+      "count": 1
+    }
+  ],
+  "skill": {
+    "reaction": 0.35,
+    "aimError": 3.5,
+    "aimSettled": 0.3,
+    "aimSettle": 1,
+    "holdChance": 0.2,
+    "coverTime": [
+      0.5,
+      1.2
+    ],
+    "sprintToCover": true,
+    "burst": [
+      4,
+      6
+    ],
+    "burstPause": [
+      0.2,
+      0.4
+    ],
+    "spray": {
+      "range": 10,
+      "burst": [
+        8,
+        14
+      ],
+      "pause": [
+        0.05,
+        0.12
+      ]
+    },
+    "listen": 12,
+    "heals": true,
+    "sprints": true,
+    "pushChance": 0.7,
+    "drawn": true
+  },
+  "voice": {
+    "callout": "pmc-callout",
+    "grenade": "pmc-grenade",
+    "heard": "pmc-heard",
+    "reloading": "pmc-reloading",
+    "mateDown": "pmc-mate-down",
+    "pushing": "pmc-pushing",
+    "fallingBack": "pmc-falling-back",
+    "lostSight": "pmc-lost-sight"
+  },
+  "outfits": [
+    {
+      "skin": "#c99a78",
+      "top": "#3d4a38",
+      "bottom": "#4a4436",
+      "hands": "#1c1c1c",
+      "feet": "#231f1a"
+    },
+    {
+      "skin": "#8d5a3b",
+      "top": "#3d4a38",
+      "bottom": "#4a4436",
+      "hands": "#1c1c1c",
+      "feet": "#231f1a"
+    },
+    {
+      "skin": "#e0b896",
+      "top": "#3d4a38",
+      "bottom": "#4a4436",
+      "hands": "#1c1c1c",
+      "feet": "#231f1a"
+    }
+  ],
+  "loot": {
+    "rolls": [
+      1,
+      2
+    ],
+    "tables": {
+      "ammo-fine": 0.4,
+      "meds": 0.6,
+      "classified-files": 0.25,
+      "intel": 0.3,
+      "gadgets": 0.3
+    }
+  }
+}

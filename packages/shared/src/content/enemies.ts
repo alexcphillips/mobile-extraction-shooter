@@ -30,6 +30,24 @@ const fraction = finite.refine((n) => n >= 0 && n <= 1, 'must be from 0 to 1');
 export const ENEMY_FORMAT_VERSION = 3;
 export const LOADOUT_FORMAT_VERSION = 2;
 
+/** One kind of a boss's guards: `count` of enemy type `enemy`. */
+const guardsSchema = z.strictObject({
+  enemy: idSchema,
+  /** How many; as [min, max], a number between rolled each raid (PT-16). */
+  count: z.union([
+    z.int().min(1),
+    z
+      .tuple([z.int().min(1), z.int().min(1)])
+      .refine(([a, b]) => a <= b, 'min must not be over max'),
+  ]),
+});
+export type GuardsDef = z.infer<typeof guardsSchema>;
+
+/** An enemy type's guards, as a list whichever way it's written. */
+export function guardsOf(e: { guards?: GuardsDef | GuardsDef[] | undefined }): GuardsDef[] {
+  return e.guards === undefined ? [] : Array.isArray(e.guards) ? e.guards : [e.guards];
+}
+
 /** How well it fights. Bosses are better at all of it. */
 const skillSchema = z.strictObject({
   /** Seconds from seeing you to its first shot. */
@@ -225,6 +243,12 @@ const skillSchema = z.strictObject({
    */
   lookout: z.boolean().optional(),
   /**
+   * Drawn to gunfire (HB-4, the Marshal's men): it goes to check any fight it hears, the
+   * AI's among themselves too, with the care of anyone checking gunfire (stopping short to
+   * watch). Others leave the AI's fights alone. Not with `territory`, which keeps it home.
+   */
+  drawn: z.boolean().optional(),
+  /**
    * Drives its target onto its leader's ambush (PT-16, the Captain's crew): knowing where
    * the target is without seeing it, it pushes there at a sprint, keeping out of the line
    * its leader is watching, so it comes at the target from the far side.
@@ -387,20 +411,10 @@ export const enemySchema = z.strictObject({
   /**
    * Its guards (MT-12, the foreman's crew): `count` of enemy type `enemy`, put in round it
    * where it spawns as its squad (it leads), following it on its patrol and sharing it.
-   * None if left out; an optional field, so still format 2.
+   * None if left out; an optional field, so still format 2. A list of them (HB-4, the
+   * Marshal's men) is a squad of unlike guards, each kind with its own type.
    */
-  guards: z
-    .strictObject({
-      enemy: idSchema,
-      /** How many; as [min, max], a number between rolled each raid (PT-16). */
-      count: z.union([
-        z.int().min(1),
-        z
-          .tuple([z.int().min(1), z.int().min(1)])
-          .refine(([a, b]) => a <= b, 'min must not be over max'),
-      ]),
-    })
-    .optional(),
+  guards: z.union([guardsSchema, z.array(guardsSchema).min(1)]).optional(),
   /**
    * What it says (AI rework session 5): sound ids in content/sounds. `callout` is shouted
    * when a squad member spots someone, `grenade` as it throws one (AI-6), and `breathe` and
@@ -669,12 +683,13 @@ export function checkEnemies(
       if (!loadouts.has(id))
         throw new ContentError(`content/enemies/${e.id}.json`, `no loadout "${id}"`);
     }
-    const g = e.guards?.enemy;
-    if (g !== undefined && (!enemies.has(g) || enemies.get(g)!.guards)) {
-      throw new ContentError(
-        `content/enemies/${e.id}.json`,
-        enemies.has(g) ? `its guards "${g}" have guards of their own` : `no enemy type "${g}"`,
-      );
+    for (const { enemy: g } of guardsOf(e)) {
+      if (!enemies.has(g) || enemies.get(g)!.guards) {
+        throw new ContentError(
+          `content/enemies/${e.id}.json`,
+          enemies.has(g) ? `its guards "${g}" have guards of their own` : `no enemy type "${g}"`,
+        );
+      }
     }
   }
   // Admin spawner guns name the enemy they spawn.

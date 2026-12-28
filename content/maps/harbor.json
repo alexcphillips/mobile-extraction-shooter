@@ -19375,7 +19375,7 @@
           "color": "#b7b2a6",
           "openings": [
             { "along": 1.05, "width": 0.9, "bottom": 0, "top": 2.1 },
-            { "along": -6.05, "width": 0.9, "bottom": 0, "top": 2.1 }
+            { "along": -4.95, "width": 0.9, "bottom": 0, "top": 2.1 }
           ]
         },
         {
@@ -19672,7 +19672,7 @@
         },
         {
           "type": "door",
-          "pos": [18.2, 0, 20.35],
+          "pos": [18.2, 0, 19.25],
           "yaw": 90,
           "size": [0.86, 2.08],
           "name": "Dorms Boiler room",
@@ -19692,6 +19692,7 @@
           "yaw": 90,
           "size": [1.16, 2.18],
           "name": "Dorms 2 hall end",
+          "hinge": "right",
           "color": "#5a5d60"
         },
         {
@@ -19775,6 +19776,7 @@
           "yaw": 90,
           "size": [1.16, 2.18],
           "name": "Dorms 2 hall end",
+          "hinge": "right",
           "color": "#5a5d60"
         },
         {
@@ -19874,6 +19876,7 @@
           "yaw": 90,
           "size": [1.16, 2.18],
           "name": "Dorms 2 hall end",
+          "hinge": "right",
           "color": "#5a5d60"
         },
         {
@@ -24888,7 +24891,7 @@
         {
           "id": "dorms-1-1-1-103-plate",
           "type": "box",
-          "pos": [10.25, 1.5, 4.912],
+          "pos": [9.75, 1.5, 4.912],
           "size": [0.596, 0.2, 0.02],
           "color": "#3f6b6a",
           "collide": false
@@ -24896,7 +24899,7 @@
         {
           "id": "dorms-1-1-1-103-plate-1",
           "type": "box",
-          "pos": [10.058, 1.636, 4.928],
+          "pos": [9.558, 1.636, 4.928],
           "size": [0.024, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24904,7 +24907,7 @@
         {
           "id": "dorms-1-1-1-103-plate-2",
           "type": "box",
-          "pos": [10.046, 1.612, 4.928],
+          "pos": [9.546, 1.612, 4.928],
           "size": [0.048, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24912,7 +24915,7 @@
         {
           "id": "dorms-1-1-1-103-plate-3",
           "type": "box",
-          "pos": [10.058, 1.564, 4.928],
+          "pos": [9.558, 1.564, 4.928],
           "size": [0.024, 0.048, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24920,7 +24923,7 @@
         {
           "id": "dorms-1-1-1-103-plate-4",
           "type": "box",
-          "pos": [10.058, 1.54, 4.928],
+          "pos": [9.558, 1.54, 4.928],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24928,7 +24931,7 @@
         {
           "id": "dorms-1-1-1-103-plate-5",
           "type": "box",
-          "pos": [10.154, 1.588, 4.928],
+          "pos": [9.654, 1.588, 4.928],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24936,7 +24939,7 @@
         {
           "id": "dorms-1-1-1-103-plate-6",
           "type": "box",
-          "pos": [10.25, 1.636, 4.928],
+          "pos": [9.75, 1.636, 4.928],
           "size": [0.024, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24944,7 +24947,7 @@
         {
           "id": "dorms-1-1-1-103-plate-7",
           "type": "box",
-          "pos": [10.238, 1.612, 4.928],
+          "pos": [9.738, 1.612, 4.928],
           "size": [0.048, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24952,7 +24955,7 @@
         {
           "id": "dorms-1-1-1-103-plate-8",
           "type": "box",
-          "pos": [10.25, 1.564, 4.928],
+          "pos": [9.75, 1.564, 4.928],
           "size": [0.024, 0.048, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24960,7 +24963,7 @@
         {
           "id": "dorms-1-1-1-103-plate-9",
           "type": "box",
-          "pos": [10.25, 1.54, 4.928],
+          "pos": [9.75, 1.54, 4.928],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24968,7 +24971,7 @@
         {
           "id": "dorms-1-1-1-103-plate-10",
           "type": "box",
-          "pos": [10.346, 1.636, 4.928],
+          "pos": [9.846, 1.636, 4.928],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24976,7 +24979,7 @@
         {
           "id": "dorms-1-1-1-103-plate-11",
           "type": "box",
-          "pos": [10.322, 1.564, 4.928],
+          "pos": [9.822, 1.564, 4.928],
           "size": [0.024, 0.072, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24984,7 +24987,7 @@
         {
           "id": "dorms-1-1-1-103-plate-12",
           "type": "box",
-          "pos": [10.37, 1.564, 4.928],
+          "pos": [9.87, 1.564, 4.928],
           "size": [0.024, 0.072, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -24992,7 +24995,7 @@
         {
           "id": "dorms-1-1-1-103-plate-13",
           "type": "box",
-          "pos": [10.346, 1.54, 4.928],
+          "pos": [9.846, 1.54, 4.928],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25000,7 +25003,7 @@
         {
           "id": "dorms-1-1-1-103-plate-14",
           "type": "box",
-          "pos": [10.442, 1.636, 4.928],
+          "pos": [9.942, 1.636, 4.928],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25008,7 +25011,7 @@
         {
           "id": "dorms-1-1-1-103-plate-15",
           "type": "box",
-          "pos": [10.466, 1.612, 4.928],
+          "pos": [9.966, 1.612, 4.928],
           "size": [0.024, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25016,7 +25019,7 @@
         {
           "id": "dorms-1-1-1-103-plate-16",
           "type": "box",
-          "pos": [10.454, 1.588, 4.928],
+          "pos": [9.954, 1.588, 4.928],
           "size": [0.048, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25024,7 +25027,7 @@
         {
           "id": "dorms-1-1-1-103-plate-17",
           "type": "box",
-          "pos": [10.466, 1.564, 4.928],
+          "pos": [9.966, 1.564, 4.928],
           "size": [0.024, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25032,7 +25035,7 @@
         {
           "id": "dorms-1-1-1-103-plate-18",
           "type": "box",
-          "pos": [10.442, 1.54, 4.928],
+          "pos": [9.942, 1.54, 4.928],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25184,7 +25187,7 @@
         {
           "id": "dorms-1-1-1-105-plate",
           "type": "box",
-          "pos": [4.15, 1.5, 7.088],
+          "pos": [5.35, 1.5, 7.088],
           "size": [0.596, 0.2, 0.02],
           "color": "#3f6b6a",
           "collide": false
@@ -25192,7 +25195,7 @@
         {
           "id": "dorms-1-1-1-105-plate-1",
           "type": "box",
-          "pos": [4.342, 1.636, 7.072],
+          "pos": [5.542, 1.636, 7.072],
           "size": [0.024, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25200,7 +25203,7 @@
         {
           "id": "dorms-1-1-1-105-plate-2",
           "type": "box",
-          "pos": [4.354, 1.612, 7.072],
+          "pos": [5.554, 1.612, 7.072],
           "size": [0.048, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25208,7 +25211,7 @@
         {
           "id": "dorms-1-1-1-105-plate-3",
           "type": "box",
-          "pos": [4.342, 1.564, 7.072],
+          "pos": [5.542, 1.564, 7.072],
           "size": [0.024, 0.048, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25216,7 +25219,7 @@
         {
           "id": "dorms-1-1-1-105-plate-4",
           "type": "box",
-          "pos": [4.342, 1.54, 7.072],
+          "pos": [5.542, 1.54, 7.072],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25224,7 +25227,7 @@
         {
           "id": "dorms-1-1-1-105-plate-5",
           "type": "box",
-          "pos": [4.246, 1.588, 7.072],
+          "pos": [5.446, 1.588, 7.072],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25232,7 +25235,7 @@
         {
           "id": "dorms-1-1-1-105-plate-6",
           "type": "box",
-          "pos": [4.15, 1.636, 7.072],
+          "pos": [5.35, 1.636, 7.072],
           "size": [0.024, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25240,7 +25243,7 @@
         {
           "id": "dorms-1-1-1-105-plate-7",
           "type": "box",
-          "pos": [4.162, 1.612, 7.072],
+          "pos": [5.362, 1.612, 7.072],
           "size": [0.048, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25248,7 +25251,7 @@
         {
           "id": "dorms-1-1-1-105-plate-8",
           "type": "box",
-          "pos": [4.15, 1.564, 7.072],
+          "pos": [5.35, 1.564, 7.072],
           "size": [0.024, 0.048, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25256,7 +25259,7 @@
         {
           "id": "dorms-1-1-1-105-plate-9",
           "type": "box",
-          "pos": [4.15, 1.54, 7.072],
+          "pos": [5.35, 1.54, 7.072],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25264,7 +25267,7 @@
         {
           "id": "dorms-1-1-1-105-plate-10",
           "type": "box",
-          "pos": [4.054, 1.636, 7.072],
+          "pos": [5.254, 1.636, 7.072],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25272,7 +25275,7 @@
         {
           "id": "dorms-1-1-1-105-plate-11",
           "type": "box",
-          "pos": [4.078, 1.564, 7.072],
+          "pos": [5.278, 1.564, 7.072],
           "size": [0.024, 0.072, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25280,7 +25283,7 @@
         {
           "id": "dorms-1-1-1-105-plate-12",
           "type": "box",
-          "pos": [4.03, 1.564, 7.072],
+          "pos": [5.23, 1.564, 7.072],
           "size": [0.024, 0.072, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25288,7 +25291,7 @@
         {
           "id": "dorms-1-1-1-105-plate-13",
           "type": "box",
-          "pos": [4.054, 1.54, 7.072],
+          "pos": [5.254, 1.54, 7.072],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25296,7 +25299,7 @@
         {
           "id": "dorms-1-1-1-105-plate-14",
           "type": "box",
-          "pos": [3.958, 1.636, 7.072],
+          "pos": [5.158, 1.636, 7.072],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25304,7 +25307,7 @@
         {
           "id": "dorms-1-1-1-105-plate-15",
           "type": "box",
-          "pos": [3.982, 1.612, 7.072],
+          "pos": [5.182, 1.612, 7.072],
           "size": [0.024, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25312,7 +25315,7 @@
         {
           "id": "dorms-1-1-1-105-plate-16",
           "type": "box",
-          "pos": [3.958, 1.588, 7.072],
+          "pos": [5.158, 1.588, 7.072],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25320,7 +25323,7 @@
         {
           "id": "dorms-1-1-1-105-plate-17",
           "type": "box",
-          "pos": [3.934, 1.564, 7.072],
+          "pos": [5.134, 1.564, 7.072],
           "size": [0.024, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -25328,7 +25331,7 @@
         {
           "id": "dorms-1-1-1-105-plate-18",
           "type": "box",
-          "pos": [3.958, 1.54, 7.072],
+          "pos": [5.158, 1.54, 7.072],
           "size": [0.072, 0.024, 0.008],
           "color": "#e8e2d2",
           "collide": false
@@ -27994,7 +27997,7 @@
           "openings": [
             { "along": -11.35, "width": 0.9, "bottom": 0, "top": 2.1 },
             { "along": -9.65, "width": 0.9, "bottom": 0, "top": 2.1 },
-            { "along": -3.35, "width": 0.9, "bottom": 0, "top": 2.1 },
+            { "along": -5.65, "width": 0.9, "bottom": 0, "top": 2.1 },
             { "along": -1.65, "width": 1, "bottom": 0, "top": 2.1 },
             { "along": 2.8, "width": 2, "bottom": 0, "top": 2.4 },
             { "along": 7.15, "width": 0.9, "bottom": 0, "top": 2.1 }
@@ -28007,7 +28010,7 @@
           "color": "#b7b2a6",
           "openings": [
             { "along": -13.3, "width": 0.9, "bottom": 0, "top": 2.1 },
-            { "along": -11.25, "width": 0.9, "bottom": 0, "top": 2.1 },
+            { "along": -8.25, "width": 0.9, "bottom": 0, "top": 2.1 },
             { "along": -3.95, "width": 0.9, "bottom": 0, "top": 2.1 },
             { "along": -1.2, "width": 3.58, "bottom": 0, "top": 3.4 },
             { "along": 1.55, "width": 0.9, "bottom": 0, "top": 2.1 },
@@ -28313,7 +28316,7 @@
         },
         {
           "type": "door",
-          "pos": [11.15, 0, 4.8],
+          "pos": [8.85, 0, 4.8],
           "size": [0.86, 2.08],
           "name": "Dorms 1-103",
           "color": "#7a6048"
@@ -28337,11 +28340,12 @@
           "pos": [1.2, 0, 7.2],
           "size": [0.86, 2.08],
           "name": "Dorms Bathroom",
+          "hinge": "right",
           "color": "#7a6048"
         },
         {
           "type": "door",
-          "pos": [3.25, 0, 7.2],
+          "pos": [6.25, 0, 7.2],
           "size": [0.86, 2.08],
           "name": "Dorms 1-105",
           "color": "#7a6048"
@@ -28373,6 +28377,7 @@
           "yaw": 90,
           "size": [1.16, 2.18],
           "name": "Dorms 1 hall end",
+          "hinge": "right",
           "color": "#5a5d60"
         },
         {
@@ -28440,6 +28445,7 @@
           "yaw": 90,
           "size": [1.16, 2.18],
           "name": "Dorms 1 hall end",
+          "hinge": "right",
           "color": "#5a5d60"
         },
         {
@@ -30188,34 +30194,34 @@
         {
           "type": "prefab",
           "prefab": "dorm-bed-single",
-          "pos": [11.33, 0.04, 1.11],
+          "pos": [8.56, 0.04, 1.11],
           "id": "dorms-1-1-1-103-3-in-1"
         },
         {
           "type": "prefab",
           "prefab": "dorm-desk",
-          "pos": [8.41, 0.04, 1.15],
+          "pos": [11.59, 0.04, 1.15],
           "id": "dorms-1-1-1-103-3-in-2",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "dorm-chair",
-          "pos": [8.93, 0.04, 1.15],
-          "id": "dorms-1-1-1-103-3-in-3",
           "yaw": 270
         },
         {
           "type": "prefab",
-          "prefab": "dorm-bookcase",
-          "pos": [8.27, 0.04, 3.45],
-          "id": "dorms-1-1-1-103-3-in-4",
+          "prefab": "dorm-chair",
+          "pos": [11.07, 0.04, 1.15],
+          "id": "dorms-1-1-1-103-3-in-3",
           "yaw": 90
         },
         {
           "type": "prefab",
+          "prefab": "dorm-bookcase",
+          "pos": [11.73, 0.04, 3.45],
+          "id": "dorms-1-1-1-103-3-in-4",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
           "prefab": "dorm-nightstand",
-          "pos": [10.65, 0.04, 0.31],
+          "pos": [9.25, 0.04, 0.31],
           "id": "dorms-1-1-1-103-3-in-5"
         },
         {
@@ -30397,14 +30403,14 @@
         {
           "type": "prefab",
           "prefab": "dorm-bed-single",
-          "pos": [3.07, 0.04, 10.89],
+          "pos": [6.64, 0.04, 10.89],
           "id": "dorms-1-1-1-105-8-in-1",
           "yaw": 180
         },
         {
           "type": "prefab",
           "prefab": "dorm-bed-single",
-          "pos": [6.64, 0.04, 10.89],
+          "pos": [3.07, 0.04, 10.89],
           "id": "dorms-1-1-1-105-8-in-2",
           "yaw": 180
         },
@@ -30418,13 +30424,13 @@
         {
           "type": "prefab",
           "prefab": "dorm-locker",
-          "pos": [6.33, 0.04, 7.56],
+          "pos": [3.27, 0.04, 7.56],
           "id": "dorms-1-1-1-105-8-in-4"
         },
         {
           "type": "prefab",
           "prefab": "dorm-locker",
-          "pos": [6.84, 0.04, 7.56],
+          "pos": [2.76, 0.04, 7.56],
           "id": "dorms-1-1-1-105-8-in-5"
         },
         {
@@ -30976,7 +30982,7 @@
         {
           "type": "lootSpawn",
           "id": "dorms-1-1-1-103-3-in-2-loot",
-          "pos": [8.41, 0.81, 1.15],
+          "pos": [11.59, 0.81, 1.15],
           "mix": {
             "blend": "bedside"
           },
@@ -69419,6 +69425,13 @@
               "pos": [-39.028, 0.5, -24.05],
               "yaw": 90,
               "id": "sub-openable-truck-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "truck-steps",
+              "pos": [-32.668, 0.05, -24.05],
+              "yaw": 270,
+              "id": "sub-truck-steps-1"
             }
           ]
         },
@@ -102691,6 +102704,39 @@
         },
         {
           "type": "group",
+          "name": "The Marshal",
+          "gen": "ai/the-marshal",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "patrol",
+              "id": "pt-marshal",
+              "points": [
+                { "pos": [305.75, 2, 249.75], "wait": 8, "radius": 3 },
+                { "pos": [291.75, 2, 327.75], "wait": 8, "radius": 3 },
+                { "pos": [239.75, 8, 304.75], "wait": 8, "radius": 3 },
+                { "pos": [269.75, 6.43, 275.75], "wait": 8, "radius": 3 },
+                { "pos": [267.75, 7.48, 204.75], "wait": 8, "radius": 3 },
+                { "pos": [259.75, 8, 169.75], "wait": 8, "radius": 3 },
+                { "pos": [271.75, 7.59, 116.75], "wait": 8, "radius": 3 },
+                { "pos": [301.75, 8, 157.75], "wait": 8, "radius": 3 },
+                { "pos": [317.75, 2, 199.75], "wait": 8, "radius": 3 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "boss-marshal",
+              "pos": [305.75, 2, 249.75],
+              "yaw": 169.82,
+              "enemy": "marshal",
+              "patrol": "pt-marshal",
+              "chance": 0.4
+            }
+          ]
+        },
+        {
+          "type": "group",
           "name": "Points of interest",
           "gen": "ai/points-of-interest",
           "pos": [0, 0, 0],
@@ -103115,6 +103161,94 @@
               "area": "customs"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Quests",
+      "gen": "quests",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-charge-yard-north",
+          "pos": [341.75, 8.39, 47.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-charge-yard-south",
+          "pos": [341.75, 8.39, 56.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-charge-low-loader",
+          "pos": [347.25, 8.05, 76.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-charge-control-house",
+          "pos": [380.75, 8.2, 37.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-cable-console",
+          "pos": [38.75, 4, 300.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-cable-switchgear",
+          "pos": [44.25, 4, 305.25]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-radio-log-desk",
+          "pos": [89.25, 19.94, 55.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-radio-log-watch",
+          "pos": [70.75, 19.94, 55.25]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-patient-list-cabinet",
+          "pos": [133.75, 16.14, 55.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-patient-list-bed",
+          "pos": [137.25, 16.14, 56.25]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-dead-wagon",
+          "pos": [423.75, 3, 147.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-trauma-kit",
+          "pos": [328.25, 2.14, 302.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-seizure-room",
+          "pos": [328.75, 2, 408.75]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-tally-books",
+          "pos": [452.25, 2.12, 351.25]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-ship-log-desk",
+          "pos": [592.25, 10.5, 384.25]
+        },
+        {
+          "type": "questMarker",
+          "id": "harbor-quest-ship-log-bridge",
+          "pos": [589.25, 10.5, 374.75]
         }
       ]
     },
@@ -272398,8 +272532,8 @@
       "shore": "6c1aa81ff575",
       "paving": "937a1b8f6064",
       "buildings": "4d6b9dcd4743",
-      "dorms-block-2": "e1aeb30076d8",
-      "dorms-block-1": "579519bfb9f3",
+      "dorms-block-2": "df67e282c61a",
+      "dorms-block-1": "1ae7a442016d",
       "dorms-halls-2": "72094d1a3078",
       "dorms-halls-1": "9ab628d0bd01",
       "customs": "77df5cb651e1",
@@ -272423,7 +272557,7 @@
       "substation/control-house": "19a0c6ae681a",
       "substation/house-outside": "320e18eab8c9",
       "substation/substation-parts-shed": "902a15efbadb",
-      "substation/substation-truck-2": "5c90dbde26bc",
+      "substation/substation-truck-2": "cb0f8218a22b",
       "substation/substation-skip-3": "a2124f32e94b",
       "substation/substation-low-loader-a-transformer-on-it/low-loader-parts": "dc174c2c1780",
       "substation/substation-low-loader-a-transformer-on-it": "f492f2817e52",
@@ -272466,8 +272600,10 @@
       "rail-end": "1917adc1465c",
       "ai/scavs-at-the-places": "d1fc3893c5de",
       "ai/roaming-scavs": "ff28b7d0a910",
+      "ai/the-marshal": "3dc0ecf5b4af",
       "ai/points-of-interest": "ab418762107a",
-      "ai": "b9ae3b4b3576",
+      "ai": "bda28d0ca998",
+      "quests": "f502fc8f768c",
       "props": "a1b30788409a",
       "woods/trees": "fae8b004df9a",
       "woods/undergrowth": "02ffd8e7ea4b",

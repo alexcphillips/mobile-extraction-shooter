@@ -151,8 +151,7 @@ export function bodyLoot(ctx, map) {
     } else {
       const p = m.chance ?? 1;
       put(m.enemy, p);
-      const g = defs.get(m.enemy)?.guards;
-      if (g) put(g.enemy, p * mean(g.count));
+      for (const g of [defs.get(m.enemy)?.guards ?? []].flat()) put(g.enemy, p * mean(g.count));
     }
   }
   const perSlot = map.scavPerSlot ?? lib.SCAV_WAVES?.perSlot ?? 2;

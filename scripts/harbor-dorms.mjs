@@ -343,7 +343,7 @@ export function dormBlock(b, { pave = 0 } = {}) {
     // a run the plan asks for that the flip turned round: the stair is built mirrored along the wall
     const zw = [Math.sin((yaw * Math.PI) / 180), Math.cos((yaw * Math.PI) / 180)];
     const mirror = b.endToward?.[i] !== undefined && Math.round(zw[0] * along[0] + zw[1] * along[1]) < 0;
-    return { o, origin, yaw: r2(yaw), mirror };
+    return { o, origin, yaw: r2(yaw), mirror, hinge: b.endHinge?.[i] };
   });
 
   b.floors.forEach((f, k) => {
@@ -379,7 +379,7 @@ export function dormBlock(b, { pave = 0 } = {}) {
             w: r2(Math.max(o.w, 0.9)),
             y: yb,
             h: 2.1,
-            door: { color: LOOK.wood, name: `Dorms ${r.num || r.name}`, ...(KEYS[r.num] && { key: KEYS[r.num] }) },
+            door: { color: LOOK.wood, name: `Dorms ${r.num || r.name}`, ...(KEYS[r.num] && { key: KEYS[r.num] }), ...(d.hinge && { hinge: d.hinge }) },
           });
       }
       if (r.kind === 'stairwell' && k === 0) stair = r;
@@ -392,7 +392,7 @@ export function dormBlock(b, { pave = 0 } = {}) {
         if (z1 - z0 > 0.5 && Math.abs(x1 - x0) < 1e-6) add({ axis: 'z', c: x0, at: r2((z0 + z1) / 2), w: r2(z1 - z0 - 0.24), y: yb, h: CEIL });
       }
     // the halls' end doors, onto the timber stairs (on the ground, out under their landings)
-    for (const e of ends) add({ ...e.o, w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} hall end` } });
+    for (const e of ends) add({ ...e.o, w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} hall end`, ...(e.hinge && { hinge: e.hinge }) } });
     // a hall end with no stair: a door on the ground floor only
     if (k === 0) for (const r of b.groundDoors ?? []) add({ ...lineOf(r), w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} side door` } });
     // each numbered room's plate by its door, on the hall side

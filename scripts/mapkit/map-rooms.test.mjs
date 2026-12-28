@@ -17,8 +17,8 @@ const openings = [door('x', 6, 3), door('z', 6, 2), door('z', 0, 7), door('z', 1
 const building = (extra = [], turn = {}) =>
   group('shop', [...roomWalls({ rooms, openings, inside: '#555555', outside: '#333333' }), ...extra], turn);
 const scan = (nodes, keep) => {
-  const { world } = build(nodes);
-  return scanRooms({ nodes }, world, keep);
+  const { world, nav } = build(nodes);
+  return scanRooms({ nodes }, world, keep, nav);
 };
 const at = (found, x, z) => found.rooms.find((r) => Math.hypot(r.at[0] - x, r.at[1] - z) < 0.6);
 
@@ -75,5 +75,24 @@ describe('map-rooms', () => {
     const found = scan([group('tower', [...roomWalls({ rooms: tall, openings: ways, inside: '#555555', outside: '#333333' }), slab])]);
     const off = found.rooms.filter((r) => Math.hypot(r.at[0] - 9, r.at[1] - 3) < 0.6).sort((p, q) => p.y - q.y);
     expect(off.map((r) => r.kind)).toEqual(['room', 'sealed']);
+  });
+
+  it('flags floor the AI cannot walk to: two doors facing across a hall close it', () => {
+    // two rooms either side of a dead-end hall 2.4 m wide, its one way out at the west end
+    const facing = [
+      { r: [0, 0, 6, 6], yb: 0, yt: 3 },
+      { r: [0, 8.4, 6, 14.4], yb: 0, yt: 3 },
+      { r: [-8, 6, 10, 8.4], yb: 0, yt: 3 },
+    ];
+    const leaf = (c, at) => ({ axis: 'x', c, at, w: 1, y: 0, h: 2.1, door: {} });
+    const made = (southAt) =>
+      group('block', roomWalls({ rooms: facing, openings: [leaf(6, 3.1), leaf(8.4, southAt), { axis: 'z', c: -8, at: 7.2, w: 1.2, y: 0, h: 2.1 }], inside: '#555555', outside: '#333333' }));
+    // (whether a pair meets depends on where the leaves fall on the nav grid's cells: this one does)
+    const cut = scan([made(3.2)]).rooms.filter((r) => r.breaks.some((b) => b.startsWith("AI can't reach")));
+    // the hall past the pair, and both rooms behind it
+    expect(cut.map((r) => r.kind).sort()).toEqual(['hall', 'room', 'room']);
+    // one door moved along the hall: the leaves no longer meet
+    const apart = scan([made(5)]).rooms.filter((r) => r.breaks.length);
+    expect(apart).toEqual([]);
   });
 });

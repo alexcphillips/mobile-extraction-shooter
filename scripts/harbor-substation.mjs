@@ -10,8 +10,8 @@
 //   (FRAME). substationLine(): the pylon and wires, in map coordinates. y 0 is the ground.
 import { readFileSync } from 'node:fs';
 import { BUNDS, HUB_GAP, PLANT, PLATFORM, PYLON } from './harbor-substation-plan.mjs';
-import { PYLON_TIPS } from './harbor-substation-kit.mjs';
-import { along, box, drawn, group, prefab } from './mapkit/nodes.mjs';
+import { PYLON_TIPS, STEPS } from './harbor-substation-kit.mjs';
+import { along, box, drawn, group, prefab, r2 } from './mapkit/nodes.mjs';
 import { lib, loadPrefabs } from './mapkit/sim.mjs';
 import { withHouseOutside } from './harbor-substation-exterior.mjs';
 
@@ -72,8 +72,17 @@ function plant() {
     if (i === undefined) return { ...shift(whole, move([whole], rect)), name: `substation ${name}` };
     const src = raw.find((q) => q.name === g).nodes[i], n = lie(bare(src)[0]), by = move([n], rect);
     const bund = name === 'transformer' ? raw.find((q) => q.name === g).nodes.slice(i + 1, i + 5) : [];
-    return group(`substation ${name} ${k + 1}`, [n, ...bund].map((q) => shift(q, by)));
+    // the box truck is being unloaded: loading steps at its open end, up to its floor (TRUCK_FLOOR above
+    // its origin, its doors TRUCK_REAR behind it), since nothing climbs that high and the AI's nav grid less
+    const steps = n.prefab === 'openable-truck' ? [truckSteps(n)] : [];
+    return group(`substation ${name} ${k + 1}`, [n, ...bund, ...steps].map((q) => shift(q, by)));
   });
+}
+
+const [TRUCK_FLOOR, TRUCK_REAR] = [0.7, 6.36];
+function truckSteps(truck) {
+  const a = ((truck.yaw ?? 0) * Math.PI) / 180, [x, y, z] = truck.pos;
+  return { type: 'prefab', prefab: 'truck-steps', pos: [r2(x + TRUCK_REAR * Math.sin(a)), r2(y + TRUCK_FLOOR - STEPS.rise), r2(z + TRUCK_REAR * Math.cos(a))], yaw: ((truck.yaw ?? 0) + 180) % 360 };
 }
 
 const run = (from, count) => Array.from({ length: count }, (_, k) => from + 1.5 + 3 * k);

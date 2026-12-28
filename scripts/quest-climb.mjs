@@ -29,7 +29,7 @@ import {
   shapeProblems,
 } from './mapkit/quest-climb.mjs';
 
-const LIVE = ['calder'];
+const LIVE = ['calder', 'harbor'];
 const root = resolve(import.meta.dirname, '..');
 const { values: flags } = parseArgs({
   options: {

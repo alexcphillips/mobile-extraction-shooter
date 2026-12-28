@@ -63,6 +63,7 @@ import { shipInterior } from './harbor-ship-interior.mjs';
 import { portalCells, portalZone, railEnd, westPortal } from './harbor-railend.mjs';
 import { LINE as RAIL_LINE, PORTAL } from './harbor-railend-plan.mjs';
 import { FRAME as SUB, SUB_RECT, substation, substationLine } from './harbor-substation.mjs';
+import { questMarkers } from './harbor-quests.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -962,6 +963,8 @@ const map = {
     // the rail end and the west portal, in the map's own coordinates: y 0 is the rails' bed
     ...(P.railEnd ? [group('West portal', westPortal(), { pos: [0, r2(groundAt(...P.railEnd.at)), 0] }), group('Rail end', railEnd(), { pos: [0, r2(groundAt(...P.railEnd.at)), 0] })] : []),
     ...(P.id === 'harbor' ? [harborAi()] : []),
+    // the quests' spots (harbor-quests.mjs)
+    ...(P.id === 'harbor' ? [group('Quests', questMarkers())] : []),
     group('Map labels', [
       ...P.labels.map(([text, x, z, y]) => (y == null ? label(text, x, z) : label(text, x, z, 'area', y))),
       ...P.sites.map(({ n, name, rect: [x0, z0, x1, z1] }) => label(`${n} ${name}`, (x0 + x1) / 2, (z0 + z1) / 2)),

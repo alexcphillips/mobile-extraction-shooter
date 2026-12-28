@@ -18,6 +18,7 @@ How to lay out a building's floors before any geometry is built. The rules are t
 ### Rooms
 
 - **No room smaller than the room rule** *(the user's call)*: at least 4 m wide and 19 m², and at least 55% of its floor walkable round its furniture; no tiny bathrooms. The numbers live in the plan script (`RULE`), and the sheet marks any room that breaks them. The built map is measured against the same numbers by `scripts/map-rooms.mjs`.
+- **Doors don't face each other across a hall, or stand within a leaf's swing of a hall's end door** *(found on the Harbor Dorms)*: the AI's nav grid keeps clear of every open leaf, and leaves that meet close the hall and the rooms past them to every enemy. Stagger the doors along the hall; `scripts/map-rooms.mjs` lists what the AI can't reach on the built map.
 - **Every room has a reason** for the building's job; a floor that can't be filled with reasons is shrunk or split, never padded. Each one's loot follows its job, and its value follows its exposure: a room by a side door stays plain.
 
 ### Halls and doors

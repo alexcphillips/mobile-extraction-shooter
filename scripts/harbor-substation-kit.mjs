@@ -6,6 +6,10 @@
 // - transmission-pylon: the landmark, a lattice steel tower 26 m tall on four feet 5 m apart, with
 //   three crossarms along x, an insulator under each end. Its legs stop you; the bracing is drawn.
 //   Origin the ground under its middle. The wires hang from PYLON_TIPS.
+// - truck-steps: mobile loading steps stood at the box truck's open end, so its cargo box is walked
+//   into (by the AI too, which climbs no more than a step): four steps up to STEPS.rise, the box's
+//   floor. Origin the ground under the top step's edge, which meets the truck's sill; the steps
+//   climb toward +z. Nothing on it stands above the top step: the truck's doors swing over it.
 // Writes through mapkit/prefab-writer.mjs.
 import { along, box, drawn } from './mapkit/nodes.mjs';
 import { writePrefabs } from './mapkit/prefab-writer.mjs';
@@ -36,4 +40,18 @@ function pylon() {
   }
   return { formatVersion: 3, id: 'transmission-pylon', name: 'Transmission pylon', tags: ['industrial', 'electrical', 'landmark'], colors: { steel: '#7d868b', brace: '#8b9499', foot: '#a8a49b', insulator: '#5a3a2e' }, nodes: n };
 }
-if (import.meta.filename === process.argv[1]) await writePrefabs([pylon()], { by: 'scripts/harbor-substation-kit.mjs', dryRun: process.argv.includes('--dry') });
+/** The loading steps: how wide, how high (the box truck's floor above the ground) and how long. */
+export const STEPS = { width: 1.2, rise: 1.15, run: 1.6 };
+function truckSteps() {
+  const { width: w, rise, run } = STEPS, side = w / 2 + 0.03;
+  const n = [{ type: 'stairs', pos: [0, 0, -run / 2], size: [w, rise, run], steps: 4, color: 'tread' }];
+  for (const s of [-1, 1]) {
+    // a stringer down each side, a foot under its low end, and the push handle's post
+    n.push(along([s * side, 0.16, -run], [s * side, rise - 0.02, -0.04], 0.05, 0.16, 'frame'));
+    n.push(drawn(s * side - 0.06, -run - 0.1, s * side + 0.06, -run + 0.06, 0, 0.1, 'foot'));
+    n.push(drawn(s * side - 0.025, -run - 0.06, s * side + 0.025, -run - 0.01, 0.1, 0.95, 'frame'));
+  }
+  n.push(drawn(-side - 0.025, -run - 0.06, side + 0.025, -run - 0.01, 0.95, 1.0, 'frame'));
+  return { formatVersion: 3, id: 'truck-steps', name: 'Truck loading steps', tags: ['industrial', 'vehicle'], colors: { tread: '#7b8186', frame: '#5c6165', foot: '#2f3235' }, nodes: n };
+}
+if (import.meta.filename === process.argv[1]) await writePrefabs([pylon(), truckSteps()], { by: 'scripts/harbor-substation-kit.mjs', dryRun: process.argv.includes('--dry') });

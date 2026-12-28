@@ -1,7 +1,9 @@
 import type { CompiledMap, CompiledMarker } from '../content/compile';
 import {
+  guardsOf,
   pickLoadout,
   type EnemyDef,
+  type GuardsDef,
   type EnemyLoot,
   type EnemySkill,
   type Faction,
@@ -220,7 +222,7 @@ export function startEnemies(
       const crew = [c];
       if (type.guards) {
         const own = (m.guardPatrols ?? []).map((id) => content.patrols.get(id) ?? null);
-        crew.push(...spawnGuards(state, world, items, content, spot, c, type.guards, own));
+        crew.push(...spawnGuards(state, world, items, content, spot, c, guardsOf(type), own));
       }
       // Its ground to sense (PT-16), the zone's outline, for it and its guards.
       const zone = m.ground === undefined ? null : map.zones.find((z) => z.id === m.ground);
@@ -401,39 +403,44 @@ function spawnGuards(
   content: EnemyContent,
   spot: WaveSpot,
   boss: Character,
-  guards: NonNullable<EnemyDef['guards']>,
+  /** Each kind of them, in the order they take their places. */
+  guards: GuardsDef[],
   /** Guards' own patrols, by guard (the spawn's guardPatrols); null walks the boss's. */
   own: (PatrolDef | null)[] = [],
 ): Character[] {
-  const type = content.types.get(guards.enemy)!;
   const ground = { x: boss.x, y: boss.y, z: boss.z, yaw: spot.yaw };
   joinSquad(boss, boss.id, 0);
   const out: Character[] = [];
-  const count =
-    typeof guards.count === 'number'
-      ? guards.count
-      : nextIntIn(state.rng, guards.count[0], guards.count[1]);
-  for (let slot = 1; slot <= count; slot++) {
-    const post = own[slot - 1] ?? null;
-    const first = post?.points[0];
-    // a guard with a post of his own starts at its first stop; the rest in formation
-    const [x, z, radius] = first ? [first.x, first.z, 0] : place(world, ground, slot);
-    const c = spawnSpot(state, world, items, content, {
-      ...spot,
-      id: `${spot.id}:guard-${slot}`,
-      x,
-      z,
-      ...(first ? { y: first.y } : {}),
-      radius,
-      patrol: post ? copy(post) : spot.patrol ? copy(spot.patrol) : null,
-      type: guards.enemy,
-      loadout: pickLoadout(type.loadout, state.rng),
-      lootWeights: null,
-    });
-    // A guard on a post of his own holds it: not in the squad (a squad member follows its
-    // leader), so he walks his own patrol, on his own ground; same side as the boss.
-    if (!post) joinSquad(c, boss.id, slot);
-    out.push(c);
+  let slot = 0;
+  for (const kind of guards) {
+    const type = content.types.get(kind.enemy)!;
+    const count =
+      typeof kind.count === 'number'
+        ? kind.count
+        : nextIntIn(state.rng, kind.count[0], kind.count[1]);
+    for (let k = 0; k < count; k++) {
+      slot++;
+      const post = own[slot - 1] ?? null;
+      const first = post?.points[0];
+      // a guard with a post of his own starts at its first stop; the rest in formation
+      const [x, z, radius] = first ? [first.x, first.z, 0] : place(world, ground, slot);
+      const c = spawnSpot(state, world, items, content, {
+        ...spot,
+        id: `${spot.id}:guard-${slot}`,
+        x,
+        z,
+        ...(first ? { y: first.y } : {}),
+        radius,
+        patrol: post ? copy(post) : spot.patrol ? copy(spot.patrol) : null,
+        type: kind.enemy,
+        loadout: pickLoadout(type.loadout, state.rng),
+        lootWeights: null,
+      });
+      // A guard on a post of his own holds it: not in the squad (a squad member follows its
+      // leader), so he walks his own patrol, on his own ground; same side as the boss.
+      if (!post) joinSquad(c, boss.id, slot);
+      out.push(c);
+    }
   }
   return out;
 }

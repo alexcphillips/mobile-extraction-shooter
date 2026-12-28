@@ -187,6 +187,9 @@ const B1 = {
   bbox: [0, 0, 29, 12],
   outside: [[-1.6, 2.2, -0.2, 9.8], [29.2, 2.2, 30.6, 9.8]],
   endDoors: [[-0.1, 5.6, 0.1, 6.4], [28.9, 5.6, 29.1, 6.4]],
+  // the east end door swings to the north wall: open the other way, its leaf lay across the bathroom's door
+  // (and the washroom's upstairs), and the AI's nav grid, which keeps clear of every open leaf, lost both rooms
+  endHinge: ['right', undefined],
   fire: [],
   floors: [
     {
@@ -196,14 +199,15 @@ const B1 = {
         ...alongX('n', B1D, 4.8, [
           ['1-101', 'single', 'bedside, wardrobe', 0, 4, 'bed:single', 2.7],
           ['1-102', 'double', 'worker-locker ×2', 4, 8, 'bed:double', 0.4],
-          ['1-103', 'single, desk', 'bedside', 8, 12, 'bed:desk', 2.7],
+          ['1-103', 'single, desk', 'bedside', 8, 12, 'bed:desk', 0.4],
           ['1-104', 'squatted', 'personal-bag', 12, 16, 'bed:messy', 0.4],
           ['', 'Lobby, front desk', 'the key board (keys), office-desk', 16, 20, 'reception', 0.3, { ...OPEN(2.0), front: 17.4 }],
           ['', 'Common kitchen', 'kitchen, fridge', 20, 29, 'common', 1.2],
         ]),
         ...alongX('s', B1D, 4.8, [
-          ['', 'Bathroom', 'unisex, one person', 0, 2.4, 'bath', 0.75],
-          ['1-105', 'double', 'worker-locker ×2', 2.4, 7.2, 'bed:double', 0.4],
+          // hinged on its far side: the leaf then opens against the shower's side, not across the way past it
+          ['', 'Bathroom', 'unisex, one person', 0, 2.4, 'bath', 0.75, { door: { hinge: 'right' } }],
+          ['1-105', 'double', 'worker-locker ×2', 2.4, 7.2, 'bed:double', 3.4],
           ['', 'Laundry', 'coat-pockets in the baskets', 7.2, 11.4, 'laundry', 2.9],
           ['', 'Stair', '', 11.4, 15.2, 'stairwell', 0.1, { ...OPEN(3.6), stair: [11.5, 7.8, 15.1, 11.8] }],
           ['1-106', 'single', 'bedside', 15.2, 19.4, 'bed:single', 0.4],
@@ -255,6 +259,8 @@ const B2 = {
   shape: [[0, 0], [25.6, 0], [25.6, 21.2], [13.2, 21.2], [13.2, 12.4], [0, 12.4]],
   outside: [[-1.6, 2.4, -0.2, 10], [25.8, 0.8, 27.2, 7.4]],
   endDoors: [[-0.1, 5.8, 0.1, 6.6], [25.5, 5.8, 25.7, 6.6]],
+  // the east end door swings to the north wall, clear of the women's washroom's door beside it (as block 1's)
+  endHinge: ['right', undefined],
   // the corner's steel stair runs north along its wall, away from the south wing
   endToward: [undefined, -1],
   // the south wing's end: a door on the ground floor only, no stair
@@ -284,7 +290,7 @@ const B2 = {
         ...wingS(
           [
             ['2-102', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 0.4],
-            ['', 'Boiler room', 'toolbox, hand tools', 16.8, 21.2, 'utility', 3.1, { add: [['toolbox', [14.64, 20.82, 15.2, 21.08]]] }],
+            ['', 'Boiler room', 'toolbox, hand tools', 16.8, 21.2, 'utility', 2.0, { add: [['toolbox', [14.64, 20.82, 15.2, 21.08]]] }],
           ],
           [
             ['2-103', 'single', 'bedside', 12.4, 16.8, 'bed:single', 3.1, { place: { desk: [20.7, 13.2, 21.3, 14.4], chair: [21.36, 13.58, 21.81, 14.03] } }],
@@ -399,7 +405,7 @@ export function layoutFloor(b, f) {
     const entry = !r.closed && style !== 'boarded';
     // where a body steps in: along the whole of a wide opening, the middle of a door
     const seeds = entry ? (dw >= 2 ? Array.from({ length: Math.floor(dw / 0.5) + 1 }, (_, k) => pt(at + Math.min(dw, k * 0.5), 0.5)) : [pt(at + dw / 2, 0.5)]) : [];
-    const doors = [{ rect: rect(at, -0.1, dw, 0.2), open: r.door.open, style, closed: !entry, inward: seeds[0], seeds }];
+    const doors = [{ rect: rect(at, -0.1, dw, 0.2), open: r.door.open, style, closed: !entry, inward: seeds[0], seeds, hinge: r.door.hinge }];
     for (const [a, c, d, e, ix, iz] of r.links ?? []) doors.push({ rect: [a, c, d, e], style: 'broken', inward: [ix, iz] });
     // a second wall opened onto a hall (the corner lounge, open on both its hall sides)
     for (const [a, c, d, e, ix, iz] of r.opens ?? []) doors.push({ rect: [a, c, d, e], open: true, style: 'open', inward: [ix, iz] });

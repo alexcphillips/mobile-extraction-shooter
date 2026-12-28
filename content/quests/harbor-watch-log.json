@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "harbor-watch-log",
+  "name": "Watch log",
+  "vendor": "attachments-vendor",
+  "requires": [
+    "harbor-panel-readings"
+  ],
+  "minLevel": 8,
+  "description": "The coast guard wrote down every call that came over their sets, and what they answered. Their radio log is still up on the bluff, in the radio room or left out in the watch room. Bring it to me.",
+  "objectives": [
+    {
+      "id": "log",
+      "type": "extract",
+      "item": "radio-log",
+      "map": "harbor",
+      "spots": [
+        "harbor-quest-radio-log-desk",
+        "harbor-quest-radio-log-watch"
+      ],
+      "find": "Find the radio log upstairs in the coast guard station",
+      "text": "Get out of Harbor with the radio log"
+    }
+  ],
+  "rewards": {
+    "money": 32000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 6000
+  }
+}

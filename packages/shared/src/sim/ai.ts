@@ -825,6 +825,25 @@ export const OTHER_GUN = {
 };
 
 /**
+ * Drawn to gunfire (HB-4, skill.drawn; features/bosses/marshal.md). First guesses to tune
+ * in play.
+ */
+export const DRAWN = {
+  /** Off for a before and after: it hears gunfire as its kind otherwise would. */
+  on: true as boolean,
+  /**
+   * Not in a raid's first this many seconds: the first shots are fired near the spawns, and
+   * it is kept off those early on.
+   */
+  after: 240,
+};
+
+/** Whether it goes to any gunfire it hears just now (skill.drawn, once DRAWN.after is up). */
+function isDrawn(state: SimState, ai: AiState): boolean {
+  return DRAWN.on && !!ai.skill.drawn && state.tick * DT >= DRAWN.after;
+}
+
+/**
  * A lookout (AI-34, skill.lookout; features/ai.md → Lookouts). Meters and seconds; first
  * guesses to tune in play.
  */
@@ -3155,7 +3174,8 @@ function hearEvents(
     // A PMC squad fights AI it runs into or sees, but doesn't go looking for their fights
     // (2026-11-08, the user's call: squads walked into scav fights and died there); nor does
     // a boss off its ground (skill.territory).
-    if (by.ai && ai.squad !== undefined) continue;
+    // One drawn to gunfire (skill.drawn; HB-4, the Marshal's men) goes to theirs as well.
+    if (by.ai && ai.squad !== undefined && !isDrawn(state, ai)) continue;
     if (by.ai && !onGround(ai, ev.fromX, ev.fromZ)) continue;
     if (d > ev.loudness * scale) continue;
     const loud = heardLoudness(world, c, ev.fromX, ev.fromY, ev.fromZ, ev.loudness * scale);
@@ -3173,7 +3193,8 @@ function hearEvents(
         ai,
         by,
         d,
-        d <= loud * (routed ? ROUTES.advanceShot : AI.investigateShot),
+        // one drawn to gunfire goes to any it hears, however faint
+        d <= loud * (routed ? ROUTES.advanceShot : isDrawn(state, ai) ? 1 : AI.investigateShot),
         true,
       );
     }
@@ -3230,7 +3251,9 @@ function heardExplosion(
   if (ai.awareness === 'alert' || source?.admin?.peaceful) return;
   // A squad doesn't go looking for AI's fights (as for their gunfire), nor a boss off its
   // ground.
-  if (source?.ai && (ai.squad !== undefined || !onGround(ai, x, z))) return;
+  // One drawn to gunfire (skill.drawn) goes to theirs too, unless it's its own side's.
+  const drawn = isDrawn(state, ai) && !!source?.ai && source.ai.faction !== ai.faction;
+  if (source?.ai && !drawn && (ai.squad !== undefined || !onGround(ai, x, z))) return;
   const d = hypot3(x - c.x, y - eyeHeight(c), z - c.z);
   if (d > loudness) return;
   const loud = heardLoudness(world, c, x, y, z, loudness);
@@ -8124,7 +8147,9 @@ function keepWatch(
   ai.shots = ai.shotsFor = undefined;
   let picked = 0;
   for (const s of world.spots) {
-    if (s.kind !== 'overwatch' || hypot(s.x - ai.homeX, s.z - ai.homeZ) > LOOKOUT.move) continue;
+    // one posted moves round its post; one in a squad (HB-4), round where the fight found it
+    const [px, pz] = ai.squad !== undefined ? [c.x, c.z] : [ai.homeX, ai.homeZ];
+    if (s.kind !== 'overwatch' || hypot(s.x - px, s.z - pz) > LOOKOUT.move) continue;
     if (hypot(s.x - c.x, s.z - c.z) < LOOKOUT.apart || taken(state, c, s.x, s.z)) continue;
     // One of them, each as likely as the next.
     if (nextFloat(state.rng) * ++picked >= 1) continue;

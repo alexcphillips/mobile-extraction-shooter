@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "harbor-ledger",
+  "name": "The ledger",
+  "vendor": "fence",
+  "requires": [
+    "deposit-boxes"
+  ],
+  "minLevel": 6,
+  "description": "Customs wrote down what they seized. The dockers' tally office wrote down what really came off the ships. See what's left in the seizure room, then copy the second set of books across the water.",
+  "objectives": [
+    {
+      "id": "room",
+      "type": "investigate",
+      "map": "harbor",
+      "marker": "harbor-quest-seizure-room",
+      "text": "Find the seizure room in Customs"
+    },
+    {
+      "id": "books",
+      "type": "use",
+      "action": "interact",
+      "map": "harbor",
+      "marker": "harbor-quest-tally-books",
+      "seconds": 6,
+      "text": "Copy the books in the transit shed's tally office"
+    }
+  ],
+  "rewards": {
+    "money": 20000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 4000
+  }
+}

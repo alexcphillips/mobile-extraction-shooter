@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "harbor-captain",
+  "name": "The Captain",
+  "vendor": "guns-ammo-vendor",
+  "requires": [
+    "harbor-lights-out"
+  ],
+  "minLevel": 8,
+  "description": "The Captain runs that ship like his own country, and his crew shoots anyone who walks up the ramp. He's the last thing between us and her cargo. End him.",
+  "objectives": [
+    {
+      "id": "captain",
+      "type": "eliminate",
+      "count": 1,
+      "targets": [
+        "captain"
+      ],
+      "conditions": {
+        "map": "harbor"
+      },
+      "text": "Kill the Captain aboard the ship at Harbor"
+    }
+  ],
+  "rewards": {
+    "money": 40000,
+    "items": [
+      {
+        "item": "scar-h"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 7000
+  }
+}

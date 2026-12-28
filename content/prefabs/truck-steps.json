@@ -1,0 +1,73 @@
+{
+  "formatVersion": 3,
+  "id": "truck-steps",
+  "name": "Truck loading steps",
+  "tags": ["industrial", "vehicle"],
+  "colors": {
+    "tread": "#7b8186",
+    "frame": "#5c6165",
+    "foot": "#2f3235"
+  },
+  "nodes": [
+    {
+      "type": "stairs",
+      "pos": [0, 0, -0.8],
+      "size": [1.2, 1.15, 1.6],
+      "steps": 4,
+      "color": "tread"
+    },
+    {
+      "type": "box",
+      "pos": [-0.63, 0.56, -0.82],
+      "size": [0.05, 0.16, 1.84],
+      "yaw": 0,
+      "pitch": -31.87,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.63, 0, -1.62],
+      "size": [0.12, 0.1, 0.16],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.63, 0.1, -1.635],
+      "size": [0.05, 0.85, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.63, 0.56, -0.82],
+      "size": [0.05, 0.16, 1.84],
+      "yaw": 0,
+      "pitch": -31.87,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.63, 0, -1.62],
+      "size": [0.12, 0.1, 0.16],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.63, 0.1, -1.635],
+      "size": [0.05, 0.85, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -1.635],
+      "size": [1.31, 0.05, 0.05],
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

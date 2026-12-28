@@ -11,6 +11,9 @@
 // reached from its ways in), and a door at an inside stair's foot or head. Left out of the rule:
 // halls (long, with two ways in or more), stairwells, restrooms (by size only), spaces
 // with no floor (an atrium's upper levels) and sealed cores with no way in.
+// Also listed, for any space with a way in (a hall too): floor the AI can't walk to. The nav
+// grid keeps clear of every door's open leaf, both ways, so two doors facing across a hall
+// close it between them, and the rooms past them with it (the Harbor Dorms' halls).
 // --all       every room, not only the breaks: size, walkable share, ways in, pieces
 // --building  one building, by the name of the group its walls sit in
 // --gate      exit 1 on a break that isn't kept (a report otherwise, as check.mjs runs it)
@@ -75,7 +78,15 @@ const segDist = (a, b) => {
  * @param world the map's CollisionWorld
  * @returns {{ rooms: object[], doors: object[], tilted: number }}
  */
-export function scanRooms(raw, world, keep = []) {
+/**
+ * Floor the AI can't walk to is a break from this much (m²) and this share of the room's
+ * floor: less is a gap behind furniture. A hall is held to the area alone, since a cut
+ * across one closes everything past it.
+ */
+const AI_CUT = { area: 3, share: 0.35 };
+
+export function scanRooms(raw, world, keep = [], nav = null) {
+  const navMain = nav ? nav.componentSizes.indexOf(Math.max(...nav.componentSizes)) : -1;
   const flat = flatten(raw.nodes);
   const walls = flat
     .filter((f) => f.n.type === 'wall')
@@ -324,7 +335,29 @@ export function scanRooms(raw, world, keep = []) {
           walkable = floorN ? Math.round((100 * reached) / floorN) : 0;
         }
 
+        // floor the AI's nav grid holds but can't walk to from the rest of the map
+        let cutOff = 0;
+        let navFloor = 0;
+        // (not a stairwell's: the floor under its flight is nobody's)
+        if (nav && kind !== 'void' && kind !== 'sealed' && kind !== 'stairwell') {
+          const nodes = new Set();
+          for (const k of r.cells) {
+            const i = k % W;
+            const [wx, wz] = toWorld(...mid(i, (k - i) / W));
+            const n = nav.nearest(wx, fy + 0.3, wz, 0.6, true);
+            if (n < 0 || Math.abs(nav.nodeY(n) - fy) > 0.6) continue;
+            if (Math.hypot(nav.nodeX(n) - wx, nav.nodeZ(n) - wz) > nav.cellSize * 0.75) continue;
+            nodes.add(n);
+          }
+          let off = 0;
+          for (const n of nodes) if (nav.component[n] !== navMain) off++;
+          cutOff = off * nav.cellSize * nav.cellSize;
+          navFloor = nodes.size * nav.cellSize * nav.cellSize;
+        }
+
         const breaks = [];
+        if (cutOff >= AI_CUT.area && (kind === 'hall' || cutOff >= navFloor * AI_CUT.share))
+          breaks.push(`AI can't reach ${cutOff.toFixed(0)} m²`);
         if (kind === 'room' || kind === 'restroom') {
           if (narrowest < RULE.narrowest - 0.05) breaks.push(`narrow ${narrowest.toFixed(1)} m`);
           if (area < RULE.area - 0.5) breaks.push(`small ${area.toFixed(0)} m²`);
@@ -413,7 +446,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const raw = readContent(`maps/${id}.json`);
   const map = lib.loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: raw }).get(id);
   const world = new lib.CollisionWorld(lib.compileMap(map, loadPrefabs()).world);
-  const { text, open } = formatRooms(id, scanRooms(raw, world, keptFor(id)), { all: flags.has('--all'), building });
+  const { text, open } = formatRooms(id, scanRooms(raw, world, keptFor(id), new lib.NavGrid(world)), { all: flags.has('--all'), building });
   console.log(text);
   if (flags.has('--gate') && open) process.exit(1);
 }

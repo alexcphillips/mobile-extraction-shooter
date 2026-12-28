@@ -43,6 +43,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ◐ [movement-and-controls](features/movement-and-controls.md): movement, stamina, touch/keyboard/pad input (started: the body's room by walls)
 - ◐ [ai](features/ai.md): enemy types, squads, tactics, bosses, hearing (started: long-range pathfinding and the nav bake so far)
   - ☑ [bosses/captain](features/bosses/captain.md): the ship's boss, his crew, ambushes and pushing
+  - ☑ [bosses/marshal](features/bosses/marshal.md): Harbor's roaming squad of three, drawn to gunfire
 - ☐ **inventory-and-gear**: grids, worn gear and rigs, weight, packing
   - ◐ [item-details](features/item-details.md): the item panel, its Sell, Source and Usage, and pooled market buying (started: the shell and material items; the work is roadmap ID-)
     - ◐ [item-details/usage-and-source](features/item-details/usage-and-source.md): the Usage and Source attached panels

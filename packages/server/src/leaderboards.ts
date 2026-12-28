@@ -10,6 +10,7 @@ import {
   type BoardScope,
   type BoardTab,
   type BoardYou,
+  guardsOf,
   type MyRanksResponse,
   type Profile,
 } from '@mes/shared';
@@ -67,7 +68,7 @@ const SCORING: Record<string, Scoring> = {
  */
 export function bossTabs(): BoardTab[] {
   const enemies = [...loadEnemies().values()];
-  const guards = new Set(enemies.flatMap((e) => (e.guards ? [e.guards.enemy] : [])));
+  const guards = new Set(enemies.flatMap((e) => guardsOf(e).map((g) => g.enemy)));
   const bosses = enemies.filter((e) => e.faction === 'boss' && !guards.has(e.id));
   return [
     { id: BOARD_TAB_ALL, title: 'All bosses' },

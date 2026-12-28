@@ -47,10 +47,10 @@ export const LONG_ON_PURPOSE = {
 };
 
 /**
- * The vendor levels the quests in the game must open with one to spare: IV waits for
- * Harbor's quests (the user's call), so it joins when Harbor opens.
+ * The vendor levels the quests in the game must open with one to spare: IV is opened by
+ * Harbor's quests (the user's call).
  */
-export const LEVELS_OPEN = 3;
+export const LEVELS_OPEN = 4;
 
 /** The bands: up to which PMC level, and the fewest and most raids a quest there takes. */
 export const BANDS = [
