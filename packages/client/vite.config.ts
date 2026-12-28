@@ -21,4 +21,25 @@ export default defineConfig({
     proxy: { '/api': { target: process.env.MES_API ?? 'http://127.0.0.1:8787', ws: true } },
   },
   preview: { host: true, port: 5180, strictPort: true },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Each map's JSON and the prefabs get scripts of their own (PF-3's largest-script
+        // budget): content.ts imports every content file eagerly, which put them all in the
+        // app's one script. They're still fetched at startup; apart, a change to the code or
+        // to one map no longer makes a phone fetch the rest again.
+        codeSplitting: {
+          groups: [
+            {
+              name(id: string) {
+                const map = /[/\\]content[/\\]maps[/\\]([a-z0-9-]+)\.json$/.exec(id);
+                if (map) return `map-${map[1]}`;
+                return /[/\\]content[/\\]prefabs[/\\]/.test(id) ? 'prefabs' : null;
+              },
+            },
+          ],
+        },
+      },
+    },
+  },
 });
