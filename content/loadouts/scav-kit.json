@@ -107,14 +107,14 @@
     { "weight": 0.5, "item": "police-vest", "condition": [0.3, 0.7] }
   ],
   "rigs": [
-    { "weight": 4, "item": null },
+    { "weight": 1.35, "item": null },
     { "weight": 0.8, "item": "trail-4-chest-rig" },
     { "weight": 0.6, "item": "scout-utility-rig" },
     { "weight": 0.4, "item": "m12-patrol-rig" },
     { "weight": 0.2, "item": "pathfinder-chest-rig" }
   ],
   "backpacks": [
-    { "weight": 6, "item": null },
+    { "weight": 1.5, "item": null },
     { "weight": 1, "item": "small-backpack" },
     { "weight": 0.2, "item": "wayfarer-pack" }
   ],

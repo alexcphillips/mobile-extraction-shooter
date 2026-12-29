@@ -1368,13 +1368,15 @@
     "heard": "scav-heard"
   },
   "loot": {
-    "rolls": [1, 3],
+    "rolls": [2, 5],
     "tables": {
       "ammo": 0.15,
       "household": 4,
-      "meds": 0.4,
+      "meds": 0.8,
       "hand-tools": 0.6,
-      "gadgets": 2
+      "gadgets": 2,
+      "contraband": 1.3,
+      "attachments": 0.9
     }
   }
 }
