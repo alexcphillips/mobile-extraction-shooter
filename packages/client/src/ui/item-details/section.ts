@@ -1,5 +1,5 @@
 import type { AttachmentSlot, Item, ItemDb, ItemDef, QuestDef } from '@mes/shared';
-import type { ReactNode } from 'react';
+import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import type { IconName } from '../kit';
 import type { PlayerView } from './sources';
 
@@ -53,6 +53,8 @@ export interface GunActions {
   fold: { folded: boolean; run: () => void } | null;
   /** Takes a part off: into your own inventory, or into the open stash. */
   detach: (slot: AttachmentSlot, part: string, toStash: boolean) => void;
+  /** A press on a fitted part's tile: held (or moved, with a mouse) it drags the part off. */
+  press: (slot: AttachmentSlot, part: string, e: ReactPointerEvent<HTMLElement>) => void;
   /** Whether a part taken off can go into an open stash (a double-tap's target). */
   stashOpen: boolean;
   /** The loose parts within reach that fit a slot. */

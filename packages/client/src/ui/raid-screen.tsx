@@ -12,6 +12,7 @@ import {
   caliberOf,
   cantSell,
   createWeaponStats,
+  createItem,
   itemDef,
   itemSize,
   stockFolds,
@@ -743,6 +744,21 @@ function gunActions(inv: InventoryController, at: ItemRef, item: Item): GunActio
       : null,
     detach: (slot, part, toStash) =>
       toStash ? inv.detachToStash({ gun: at, slot, part }) : inv.detach({ gun: at, slot, part }),
+    press: (slot, part, e) => {
+      const def = itemDef(ctx.items, part);
+      const [w, h] = itemSize(ctx.items, createItem(ctx.items, part));
+      inv.drag.down(e.nativeEvent, {
+        ref: { gun: at, slot, part },
+        w,
+        h,
+        rotated: false,
+        grabX: 0,
+        grabY: 0,
+        color: colorOf(def),
+        label: tileName(def),
+        el: e.currentTarget,
+      });
+    },
     stashOpen: !!ctx.stash,
     choices: (slot) =>
       inv.partChoices(item, slot).map((c) => ({

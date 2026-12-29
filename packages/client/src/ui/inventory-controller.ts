@@ -453,12 +453,6 @@ export class InventoryController implements DragHost {
     }
   }
 
-  /** Opens or closes the picker for one of the selected gun's attachment slots. */
-  togglePicker(slot: AttachmentSlot): void {
-    this.picking = this.picking === slot ? null : slot;
-    this.redraw();
-  }
-
   /** Puts a loose attachment on the selected gun. */
   attach(from: ItemRef): void {
     if (!this.selected) return;
@@ -886,7 +880,16 @@ export class InventoryController implements DragHost {
     if (isPart(src.ref)) {
       // An attachment comes off a gun into a grid, or onto another gun (see gunZone).
       if (!this.partOn(src.ref)) return false;
-      if (zone.kind === 'part') return refKey(zone.gun) !== refKey(src.ref.gun);
+      if (zone.kind === 'part') {
+        const gun = this.find(zone.gun);
+        const part = itemDef(items, src.ref.part);
+        return (
+          !!gun &&
+          part.type === 'attachment' &&
+          refKey(zone.gun) !== refKey(src.ref.gun) &&
+          fitsOn(items, gun.item, part, zone.slot)
+        );
+      }
       // Not straight to the ground: off into a grid first, then drop it from there.
       if (zone.kind !== 'grid') return false;
       const loose = { item: src.ref.part, count: 1 };
@@ -1028,19 +1031,17 @@ export class InventoryController implements DragHost {
 
   tap(src: DragSource): void {
     const ref = src.ref;
-    const key = isPart(ref) ? `part:${ref.slot}` : refKey(ref);
+    // A part's tile on the gun's panel handles its own taps (gun-parts.tsx).
+    if (isPart(ref)) return;
+    const key = refKey(ref);
     const now = performance.now();
     const double = this.lastTap.key === key && now - this.lastTap.at < DOUBLE_TAP_MS;
     this.lastTap = double ? { key: '', at: 0 } : { key, at: now };
     if (this.selling) {
-      if (!isPart(ref)) this.togglePick(ref);
+      this.togglePick(ref);
       return;
     }
-    if (isPart(ref)) {
-      // On a gun: a tap opens its slot's picker, a double-tap takes it off.
-      if (double) this.detach(ref);
-      else this.togglePicker(ref.slot);
-    } else if (double) {
+    if (double) {
       this.cancelOpen();
       this.quick(ref);
     } else {

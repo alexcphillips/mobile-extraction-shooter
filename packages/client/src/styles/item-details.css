@@ -808,7 +808,8 @@ body.inv-dragging .item-details.docked {
   color: var(--text);
   font: inherit;
   cursor: pointer;
-  touch-action: manipulation;
+  /* A finger scrolls the panel until the part lifts (ui/drag.ts). */
+  touch-action: pan-y;
 }
 
 .item-details .idp-part.is-empty {

@@ -132,6 +132,7 @@ export function gunSection(ctx: PanelContext): Section {
           tiles={tiles}
           onOpen={(s) => ctx.open(`part:${s}`)}
           onTakeOff={takeOff}
+          onPress={actions?.press}
         />
       </>
     ),

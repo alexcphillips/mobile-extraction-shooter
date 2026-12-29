@@ -289,12 +289,12 @@ export class DragController {
     const hover = this.hover;
     // A lifted item let go where it was picked up is a tap, not a drop on itself.
     const dragging = this.dragging && this.moved;
-    const lifted = this.dragging;
     const rotated = this.rotated;
     this.end();
     // The click a drag ends with (a mouse's, in the same task) isn't a tap on whatever it
-    // was dropped on. A touch drag ends with none, so don't wait for one.
-    if (lifted) {
+    // was dropped on. A touch drag ends with none, so don't wait for one. A lift that never
+    // moved is a tap, so its click goes through (a part's tile opens on it).
+    if (dragging) {
       window.addEventListener('click', swallowClick, true);
       setTimeout(() => window.removeEventListener('click', swallowClick, true));
     }

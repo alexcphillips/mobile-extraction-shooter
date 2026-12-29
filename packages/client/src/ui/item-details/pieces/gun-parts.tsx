@@ -9,7 +9,7 @@ import {
   type ItemDb,
   type WeaponState,
 } from '@mes/shared';
-import { useRef, type ReactNode } from 'react';
+import { useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Button, Empty, Icon, ListRow } from '../../kit';
 import { modChips } from '../../stat-bars';
 import { PartPicture } from './part-picture';
@@ -19,7 +19,8 @@ import { PartPicture } from './part-picture';
  * Attachments) and a helmet's mounts (armor.md → Helmet mounts). A labeled grid of tiles,
  * one a slot, and the attached panel a tile opens. A tile is labeled with its slot, never
  * the part's name; tapping it opens its panel, double-tapping a fitted one takes the part
- * off. A gun's slot panel follows.
+ * off, and holding a gun's fitted one drags it (attachments.md → Fitting by dragging). A
+ * gun's slot panel follows.
  */
 
 export const SLOT_NAMES: Record<AttachmentSlot, string> = {
@@ -55,6 +56,7 @@ export function PartTiles<K extends string>({
   tiles,
   onOpen,
   onTakeOff,
+  onPress,
 }: {
   /** The grid's heading: "Attachments", "Mounts". */
   title: string;
@@ -62,6 +64,8 @@ export function PartTiles<K extends string>({
   onOpen: (key: K) => void;
   /** A double-tap on a fitted tile; left out where parts can't come off. */
   onTakeOff?: ((key: K, part: string) => void) | undefined;
+  /** A press on a fitted tile, to drag the part; left out where parts can't be dragged. */
+  onPress?: ((key: K, part: string, e: ReactPointerEvent<HTMLElement>) => void) | undefined;
 }): ReactNode {
   const last = useRef<{ key: K; at: number } | null>(null);
   if (!tiles.length) return null;
@@ -78,6 +82,7 @@ export function PartTiles<K extends string>({
               t.part ? { background: `${t.part.color}33`, borderColor: t.part.color } : undefined
             }
             aria-label={`${t.label}: ${t.part ? t.part.name : t.blocked ? 'built into the stock' : 'empty'}`}
+            onPointerDown={t.part && onPress ? (e) => onPress(t.key, t.part!.id, e) : undefined}
             onClick={(e) => {
               const now = e.timeStamp;
               const was = last.current;

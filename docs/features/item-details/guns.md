@@ -25,6 +25,7 @@ A gun's panel in the shared item panel ([item-details.md](../item-details.md)): 
 - A fitted part shows its picture on its rarity color; an empty slot shows a placeholder drawing. Each tile is labeled with its slot ("Optic"), never the part's name.
 - Tapping a tile opens an attached panel: the fitted part's short details with an **Unequip** button that takes it off into your own inventory, the parts in the stash that fit that slot, and a market link like the Ammo button's.
 - Double-tapping a fitted tile takes the part off at once: into the stash when the stash is open, else into your own inventory *(user's call)*. With no room in the stash it goes into your inventory. There's no Strip button.
+- Holding a fitted tile lifts the part, to drag it onto another gun or into a grid ([attachments.md](attachments.md), Fitting by dragging).
 - The slot panel lists each fitting part within reach with what it would change, and tapping one puts it on; its market link opens the market on every part that fits the slot.
 
 ## Decisions

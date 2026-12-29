@@ -1145,6 +1145,42 @@ describe('looting', () => {
     expect(countOf(enemy.gear.pockets, 'brake')).toBe(1);
   });
 
+  it('bags the part a moved one replaces when it does not fit the first gun, or drops it', () => {
+    const { state, c } = setup();
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
+    equip(c, items, 'sidearm', createItem(items, 'pistol'));
+    const rifle = c.gear.primary1 as WeaponState;
+    const pistol = c.gear.sidearm as WeaponState;
+    const more = new Map<string, ItemDef>(items);
+    // Fits the rifle only, so it can't trade places with the pistol's suppressor.
+    more.set('brake', { ...items.get('suppressor')!, id: 'brake', weapons: ['rifle'] } as ItemDef);
+    const move = () => {
+      rifle.attachments.muzzle = 'brake';
+      pistol.attachments.muzzle = 'suppressor';
+      return applyInventory(state, c, more, {
+        type: 'attach',
+        gun: { owner: self, slot: 'primary1', item: 'rifle' },
+        from: {
+          gun: { owner: self, slot: 'sidearm', item: 'pistol' },
+          slot: 'muzzle',
+          part: 'suppressor',
+        },
+      });
+    };
+    const carried = [c.gear.pockets, c.gear.backpack!.grid];
+    const brakes = () => carried.reduce((n, g) => n + countOf(g, 'brake'), 0);
+    expect(move()).toBe(true);
+    expect([rifle.attachments.muzzle, pistol.attachments.muzzle]).toEqual(['suppressor', null]);
+    expect(brakes()).toBe(1);
+    expect(state.ground).toEqual([]);
+    // Everything carried is full: the next one is dropped at your feet.
+    for (const g of carried) while (addItem(more, g, { item: 'watch', count: 1 }) === 0);
+    expect(move()).toBe(true);
+    expect(rifle.attachments.muzzle).toBe('suppressor');
+    expect(brakes()).toBe(1);
+    expect(state.ground.map((g) => g.item.item)).toEqual(['brake']);
+  });
+
   it('moves a magazine between guns, stowing what the old one held or dropping it', () => {
     const { state, c, enemy, body, act } = setup();
     equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));

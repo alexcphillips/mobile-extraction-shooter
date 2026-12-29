@@ -22,8 +22,15 @@ export const CHUNK = 32;
 /** How long a door's swing takes to draw, in seconds. The sim snaps it at once. */
 const SWING = 0.2;
 
-/** How much glass shows of what's behind it: drawn this opaque. */
-export const GLASS_OPACITY = 0.3;
+/**
+ * How opaque glass is drawn. Low, as the tint is pale and unlit: any more reads as fog over
+ * what's behind it, worst looking out of a dim room or through two panes in a row.
+ */
+export const GLASS_OPACITY = 0.12;
+/** How much more opaque a pane's border is, so a glazed window never passes for an open one. */
+const GLASS_EDGE = 0.4;
+/** How much more opaque the glare streaks across a pane are. */
+const GLASS_GLARE = 0.13;
 
 /** How long a shutter takes to roll up, in seconds. */
 const ROLL = 2.5;
@@ -805,18 +812,76 @@ function buildLamp(door: CompiledDoor, root: THREE.Object3D): THREE.MeshBasicMat
   return material;
 }
 
-/** See-through and flat, drawn after what's solid and leaving the depth buffer alone. */
-export function glassMaterial(): THREE.MeshBasicMaterial {
+/**
+ * See-through and flat, drawn after what's solid and leaving the depth buffer alone. One-sided:
+ * a pane is a box, so the face toward the camera is there from either side, and drawing the
+ * far face too would tint what's behind it twice.
+ */
+function clearMaterial(): THREE.MeshBasicMaterial {
   return new THREE.MeshBasicMaterial({
     transparent: true,
     opacity: GLASS_OPACITY,
     depthWrite: false,
-    side: THREE.DoubleSide,
-    // three draws a transparent two-sided material as two passes, back then front, flagging
-    // it for a new program each time: every frame. Thin panes that don't write depth look
-    // the same in one.
-    forceSinglePass: true,
   });
+}
+
+/**
+ * Ordinary glass: clear in the middle, with a bright border and slanting glare to show it's
+ * there. For UNIT_PANE only, as the shader reads a pane's size from its matrix's scale: the
+ * border is as wide on every pane, and the glare keeps its slant.
+ */
+export function glassMaterial(): THREE.MeshBasicMaterial {
+  const material = clearMaterial();
+  material.onBeforeCompile = paneShader;
+  return material;
+}
+
+function paneShader(shader: { vertexShader: string; fragmentShader: string }): void {
+  shader.vertexShader = shader.vertexShader
+    .replace(
+      '#include <common>',
+      `#include <common>
+      varying vec2 vPane;
+      varying vec2 vPaneSize;
+      varying float vPaneFace;`,
+    )
+    .replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+      mat4 paneMatrix = modelMatrix;
+      #ifdef USE_INSTANCING
+        paneMatrix = modelMatrix * instanceMatrix;
+      #endif
+      vPaneSize = vec2(length(paneMatrix[0].xyz), length(paneMatrix[1].xyz));
+      vPane = vec2(position.x, position.y - 0.5) * vPaneSize;
+      vPaneFace = abs(normal.z);`,
+    );
+  shader.fragmentShader = shader.fragmentShader
+    .replace(
+      '#include <common>',
+      `#include <common>
+      varying vec2 vPane;
+      varying vec2 vPaneSize;
+      varying float vPaneFace;`,
+    )
+    .replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+      vec2 inset = vPaneSize * 0.5 - abs(vPane);
+      float border = min(0.035, min(vPaneSize.x, vPaneSize.y) * 0.06);
+      vec2 blur = fwidth(vPane) + 1e-5;
+      vec2 rim = 1.0 - smoothstep(vec2(border), border + blur, inset);
+      float edge = max(rim.x, rim.y);
+      // two streaks through the middle of the pane, again along a long one
+      float slant = (vPane.x + vPane.y * 0.7) / (max(vPaneSize.y, 0.01) * 1.6);
+      float soft = fwidth(slant) + 1e-5;
+      float across = fract(slant + 0.5) - 0.5;
+      float glare = 1.0 - smoothstep(0.06, 0.06 + soft, abs(across + 0.03));
+      glare = max(glare, 1.0 - smoothstep(0.015, 0.015 + soft, abs(across - 0.075)));
+      float cue = max(edge * ${GLASS_EDGE.toFixed(2)}, glare * ${GLASS_GLARE.toFixed(2)}) * vPaneFace;
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), cue);
+      diffuseColor.a += cue;`,
+    );
 }
 
 /** A pane's place and size, for a unit cube with its bottom at 0. */
@@ -842,7 +907,7 @@ function wireTexture(): THREE.DataTexture {
     for (let x = 0; x < n; x++) {
       const on = x < wire || y < wire;
       const shade = on ? 95 : 255;
-      data.set([shade, shade, shade, on ? 225 : 105], (y * n + x) * 4);
+      data.set([shade, shade, shade, on ? 225 : 45], (y * n + x) * 4);
     }
   const t = new THREE.DataTexture(data, n, n, THREE.RGBAFormat, THREE.UnsignedByteType);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -882,7 +947,7 @@ function wiredPane(g: CompiledGlass): THREE.BufferGeometry {
 }
 
 function wiredMaterial(): THREE.MeshBasicMaterial {
-  const material = glassMaterial();
+  const material = clearMaterial();
   material.opacity = 1;
   material.map = wireTexture();
   material.vertexColors = true;
@@ -1148,7 +1213,8 @@ export function buildWater(water: readonly CompiledWater[]): THREE.Mesh | null {
       transparent: true,
       depthWrite: false,
       side: THREE.DoubleSide,
-      // one pass, not three's two (as glass): a flat surface looks the same
+      // one pass, not three's two, which flag the material for a new program each time, every
+      // frame: a flat surface looks the same
       forceSinglePass: true,
     }),
   );

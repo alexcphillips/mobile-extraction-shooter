@@ -17,6 +17,8 @@ A gun part's panel in the shared item panel ([item-details.md](../item-details.m
 
 ### Fitting by dragging
 - While a part is dragged, every gun in view that would take it (it fits, and that slot is free) is lit green over the whole gun and its background, before the finger reaches one. A magazine slot holding the gun's own magazine counts as free.
+- A part fitted to a gun is dragged from its tile on that gun's panel (hold it, or drag with a mouse): onto another gun, or into a grid. The panel hides while it's dragged, so the guns behind it can be reached.
+- Moved onto a gun whose slot is taken, the two parts trade places. If the one replaced doesn't fit the first gun, it goes into what you carry, else it's dropped at your feet (between raids, into the stash); off a body's or container's gun it stays theirs ([in-raid.md](../looting/in-raid.md)).
 - Double-tapping a part moves it as any other item; it never fits it to a gun.
 - A part let go on a gun that can't take it says why on the gun's tile (`whyNoFit`): the gun has no slot of that kind, the part isn't made for that gun, or a fitted stock kit holds the slot. A gun without a slot is otherwise silent, and the player can't tell a missing slot from a bug.
 
