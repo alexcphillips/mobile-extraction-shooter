@@ -1,5 +1,5 @@
 import {
-  Replay,
+  NO_UI,
   StateSync,
   TICK_RATE,
   createState,
@@ -11,13 +11,16 @@ import {
   type EntityId,
   type FromWatcher,
   type RaidTick,
+  type RaidUiNews,
   type RaidWatching,
   type RaidWelcome,
+  type Replay,
   type ReplaySnapshot,
   type SimState,
 } from '@mes/shared';
 import type { GuestLink } from '../play/coop';
 import type { ReplayData } from './load';
+import { screenAt, screensOf, type Screens } from './screens';
 
 /*
  * A recorded raid as a watcher's connection (docs/features/replays.md): the raid screen
@@ -95,6 +98,9 @@ export class ReplayLink implements GuestLink {
   drift: number | null = null;
   private listener: ((data: string) => void) | null = null;
   private readonly stretches: Stretch[];
+  /** The screens players had open, for each recording; and what was last said of them. */
+  private readonly screens: Screens[];
+  private toldUi = JSON.stringify(NO_UI);
   private at = 0;
   private replay: Replay;
   private watched: string | null = null;
@@ -127,6 +133,7 @@ export class ReplayLink implements GuestLink {
       const from = recordingFrom(r);
       return { from, to: from + recordingTicks(r) };
     });
+    this.screens = data.recordings.map(screensOf);
     this.replay = this.open(0);
     // Up to the first tick that gives someone a view: the raid's beginning, for the welcome.
     while (!this.pick() && this.step());
@@ -136,8 +143,13 @@ export class ReplayLink implements GuestLink {
 
   private open(at: number, from?: ReplaySnapshot): Replay {
     this.at = at;
-    const { content, map, nav, recordings } = this.data;
-    return new Replay(content, map, nav, recordings[at]!, from);
+    return this.replayOf(at, from);
+  }
+
+  /** A recording's replay, on the build it runs on. */
+  private replayOf(at: number, from?: ReplaySnapshot): Replay {
+    const b = this.data.builds[at]!;
+    return new b.Replay(b.content, b.map, b.nav, this.data.recordings[at]!, from);
   }
 
   /** How many snapshots are kept to jump from. */
@@ -171,9 +183,8 @@ export class ReplayLink implements GuestLink {
         this.drift ??= s.replay.drift;
         this.keep(s.at, s.replay);
       } else if (s.at + 1 < this.data.recordings.length) {
-        const { content, map, nav, recordings } = this.data;
         s.at++;
-        s.replay = new Replay(content, map, nav, recordings[s.at]!);
+        s.replay = this.replayOf(s.at);
       } else {
         this.scout = null;
         return;
@@ -212,7 +223,12 @@ export class ReplayLink implements GuestLink {
   /** Another build's recording, which may not run here as it ran. */
   get otherBuild(): string | null {
     const theirs = this.data.recordings[this.at]!.build;
-    return theirs && theirs !== this.data.build ? theirs : null;
+    return theirs && theirs !== this.data.builds[this.at]!.build ? theirs : null;
+  }
+
+  /** No drawing of its map was kept, so what's drawn is today's (loadBuild). */
+  get drawnToday(): boolean {
+    return !this.data.builds[0]!.drawn;
   }
 
   /** The raid as the replay holds it now, every character in it: read, never changed. */
@@ -296,6 +312,7 @@ export class ReplayLink implements GuestLink {
       players,
       mates: [],
     } satisfies RaidWelcome);
+    this.sayScreens();
   }
 
   /** What changed in the whole raid, and where the camera went, since the last sent. */
@@ -390,6 +407,16 @@ export class ReplayLink implements GuestLink {
     this.camMoved = true;
   }
 
+  /** The screens the watched player has open, when that's news; the free camera has none. */
+  private sayScreens(again = false): void {
+    const seat = this.replay.players.findIndex((p) => p.account === this.watched);
+    const ui = seat < 0 ? NO_UI : screenAt(this.screens[this.at]!, seat, this.tick);
+    const text = JSON.stringify(ui);
+    if (!again && text === this.toldUi) return;
+    this.toldUi = text;
+    this.say({ t: 'ui', ui } satisfies RaidUiNews);
+  }
+
   private say(m: object): void {
     this.listener?.(JSON.stringify(m));
   }
@@ -403,6 +430,7 @@ export class ReplayLink implements GuestLink {
     if (!welcome) return;
     this.watching(welcome.you);
     this.say(welcome);
+    this.sayScreens();
   }
 
   private watching(who: EntityId): void {
@@ -413,7 +441,8 @@ export class ReplayLink implements GuestLink {
   listen(fn: (data: string) => void): void {
     const first = !this.listener;
     this.listener = fn;
-    if (!first) return;
+    // The raid screen's own listener, once it's set up: it missed what came before it.
+    if (!first) return this.sayScreens(true);
     // After the caller has its listener in hand.
     queueMicrotask(() => {
       this.show();
@@ -471,6 +500,7 @@ export class ReplayLink implements GuestLink {
     }
     const tick = this.replay.sent.get(who);
     if (tick) this.say(tick);
+    this.sayScreens();
   }
 
   /** The watcher's own message: another player to watch. */

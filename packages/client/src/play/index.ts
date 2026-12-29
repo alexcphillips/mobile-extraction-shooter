@@ -421,10 +421,16 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const tutorialMode = options.tutorial ?? null;
   const raid = options.test?.raid ?? loadRaid(options.raid);
   // The map's nav bake (PT-17) downloads while the map compiles; a test map has none.
-  const navBake = options.test?.map ? Promise.resolve(null) : fetchNavBake(raid.map);
+  const recorded = watching?.replay;
+  const navBake = options.test?.map
+    ? Promise.resolve(null)
+    : recorded
+      ? Promise.resolve(recorded.nav)
+      : fetchNavBake(raid.map);
   // The map's own file is fetched here unless the deploy screen showed it already.
-  if (!options.test?.map) await ensureMap(raid.map);
-  const map = options.test?.map ?? loadMap(raid.map);
+  const given = options.test?.map ?? recorded?.map;
+  if (!given) await ensureMap(raid.map);
+  const map = given ?? loadMap(raid.map);
   const items = loadItems();
   const lootTables = loadLootTables();
   const { types, loadouts } = loadEnemies();

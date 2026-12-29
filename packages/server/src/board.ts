@@ -727,7 +727,7 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
     const out: StoredRecordings = { recordings: [] };
     for (const p of parts) {
       let rec = out.recordings.at(-1);
-      if (rec?.seg !== p.seg) out.recordings.push((rec = { seg: p.seg, parts: [] }));
+      if (rec?.seg !== p.seg) out.recordings.push((rec = { seg: p.seg, at: p.at, parts: [] }));
       // A part missing would put every later one out of place: the viewer is told by a gap.
       while (rec.parts.length < p.seq) rec.parts.push('');
       rec.parts.push(base64(p.data));

@@ -1,20 +1,20 @@
 // Runs a recorded raid again (docs/features/replays.md): reads a room's recording from the
-// database, replays each of its recordings on the raid server's own assets
-// (packages/raid/assets) and says whether the replay matched what ran, by the state hash
+// database, replays each of its recordings on the kit of the build that made it
+// (replay-kit.mjs; without one, on the tree's packages/raid/assets) and says whether the replay matched what ran, by the state hash
 // kept each second.
 //
 //   node scripts/recording.mjs [room] [--remote] [--persist-to <dir>]
 //
 // Without a room, lists the rooms that have a recording, newest first. --remote reads the
 // deployed database, else the local one (--persist-to: a wrangler dev started with it).
-// A recording replays exactly only on the build that made it: a warning says when the
-// assets here are another build's.
+// A recording replays exactly only on the build that made it: a warning says when there's
+// no kit of it and the tree is another build.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
-import { importTs, SHARED } from './mapkit/import-ts.mjs';
+import { kitFor } from './replay-kit.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const ASSETS = resolve(ROOT, 'packages/raid/assets');
@@ -57,20 +57,11 @@ if (!room) {
 if (!/^[\w:.-]+$/.test(room)) throw new Error(`not a room: ${room}`);
 
 const rows = query(
-  `SELECT seg, seq, hex(data) AS data FROM raid_recordings WHERE room = '${room}' ORDER BY seg, seq`,
+  `SELECT seg, seq, at, hex(data) AS data FROM raid_recordings WHERE room = '${room}' ORDER BY seg, seq`,
 );
 if (!rows.length) throw new Error(`no recording of ${room}`);
 const read = (r) => JSON.parse(gunzipSync(Buffer.from(r.data, 'hex')).toString('utf8'));
-const asset = (name) => gunzipSync(readFileSync(resolve(ASSETS, name)));
-
-const lib = await importTs([SHARED]);
-const build = readFileSync(resolve(ASSETS, 'build.txt'), 'utf8').trim();
-const content = Object.fromEntries(
-  Object.entries(JSON.parse(asset('content.dat').toString('utf8'))).map(([k, v]) => [
-    k,
-    new Map(v),
-  ]),
-);
+const treeBuild = readFileSync(resolve(ASSETS, 'build.txt'), 'utf8').trim();
 
 let drifted = false;
 for (const seg of new Set(rows.map((r) => r.seg))) {
@@ -80,16 +71,18 @@ for (const seg of new Set(rows.map((r) => r.seg))) {
     drifted = true;
     continue;
   }
-  const rec = lib.joinRecording(read(parts[0]), parts.slice(1).map(read));
-  const gaps = parts.some((p, i) => p.seq !== i);
-  if (rec.build !== build)
+  const head = read(parts[0]);
+  let kit = await kitFor(head.build, parts[0].at);
+  if (!kit) {
     console.warn(
-      `recording ${seg} was made by build ${rec.build || '(none)'}, the assets here are ${build}: it may drift`,
+      `recording ${seg} was made by build ${head.build || '(none)'}, which has no kit here; run on the tree, ${treeBuild}: it may drift`,
     );
-  const map = JSON.parse(asset(`${rec.map}-map.dat`).toString('utf8'));
-  const nav = new Uint8Array(asset(`${rec.map}-nav.dat`));
+    kit = await kitFor(treeBuild, Date.now());
+  }
+  const rec = kit.lib.joinRecording(head, parts.slice(1).map(read));
+  const gaps = parts.some((p, i) => p.seq !== i);
   const from = rec.start.how === 'begin' ? 'the beginning' : 'a checkpoint';
-  const again = lib.replay(content, map, nav, rec);
+  const again = kit.lib.replay(kit.content, kit.map(rec.map), kit.nav(rec.map), rec);
   if (again.drift !== null || gaps) drifted = true;
   console.log(
     `recording ${seg} (${rec.map}, from ${from}): ` +

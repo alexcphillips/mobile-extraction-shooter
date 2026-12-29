@@ -84,6 +84,7 @@ const NOT_NEW_PREFABS = {
   'scripts/map-report.mjs': 'reads prefabs, writes pictures',
   'scripts/raid-assets.mjs': 'reads prefabs, writes the raid server assets',
   'scripts/light-bake.mjs': 'reads prefabs, writes the baked light files',
+  'scripts/replay-kit.mjs': 'reads prefabs to draw the maps, writes them into replay kits',
   'scripts/bot-raids/run.mjs': 'reads prefabs, writes its cache and heat maps',
   'scripts/raid-bench/bench.mjs': 'reads prefabs, writes its cache',
   'scripts/raid-spike/prep.mjs': 'reads prefabs, writes its assets',

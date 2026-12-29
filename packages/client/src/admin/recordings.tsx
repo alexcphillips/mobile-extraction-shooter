@@ -48,8 +48,8 @@ export function RecordingsPage(): ReactNode {
         ))}
       </ul>
       <p className="muted">
-        A raid replays exactly only on the build that recorded it: the viewer says when this
-        machine’s is another.
+        A raid replays exactly only on the build that recorded it, kept on this machine at each
+        deploy: the viewer says when it has to run on another.
       </p>
     </section>
   );

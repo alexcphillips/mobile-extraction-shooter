@@ -562,6 +562,7 @@ export class RaidRoom extends DurableObject<Env> {
     const text = JSON.stringify({ t: 'ui', ui } satisfies ToWatcher);
     if (this.ui.get(account) === text) return;
     this.ui.set(account, text);
+    this.rec?.ui(account, ui);
     for (const w of this.watchers) if (w.target === account) this.sendText(w, text);
   }
 

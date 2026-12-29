@@ -1,6 +1,7 @@
 import type { CompiledMap } from '../content/compile';
 import type { PlayerInput, SimState } from '../sim/state';
 import { TICK_RATE } from '../tick';
+import type { RaidUi } from './raid-ui';
 import {
   RaidLoop,
   loadCheckpoint,
@@ -56,7 +57,9 @@ export type RecOp =
   /** A seat's result was already made (RaidLoop.settled). */
   | ['s', number]
   /** The raid was ended as our fault. */
-  | ['f', string];
+  | ['f', string]
+  /** The screens a seat has open changed: for the viewer, the raid runs the same without. */
+  | ['u', number, RaidUi];
 
 export interface Recording {
   v: typeof RECORDING_VERSION;
@@ -227,6 +230,13 @@ export class Recorder {
     this.ops.push(['f', detail]);
   }
 
+  /** A player's screens as they last said (raid-ui.ts), checked. It never reaches the loop. */
+  ui(account: string, ui: RaidUi): void {
+    const n = this.seats.get(account);
+    // Seats are numbered as players join: a word before that must not take one.
+    if (n !== undefined) this.ops.push(['u', n, ui]);
+  }
+
   tick(sim: SimState): void {
     this.ops.push(0);
     if (sim.tick % HASH_TICKS === 0) this.ops.push(['h', stateHash(sim)]);
@@ -366,6 +376,7 @@ export class Replay {
           loop.fail(op[1]);
           break;
         case 'h':
+        case 'u':
           break;
       }
     }

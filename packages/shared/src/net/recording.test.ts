@@ -8,6 +8,7 @@ import {
   scenarioRaid,
 } from './checkpoint-scenario';
 import { RaidLoop, type RaidTick } from './raid-loop';
+import { NO_UI } from './raid-ui';
 import {
   RECORDING_VERSION,
   Recorder,
@@ -160,6 +161,22 @@ describe('a recording', () => {
     expect(again.loop.world).toBe(r.loop.world);
     expect(again.loop.nav).toBe(r.loop.nav);
     expect(again.loop.sim).not.toBe(r.loop.sim);
+  });
+
+  it('holds the screens players say they have open, and replays the same with them', () => {
+    const rec = new Recorder({ how: 'begin', seed: 7, seconds: 600 });
+    // Before they join it's no seat's, and must not take one.
+    rec.ui(A, NO_UI);
+    const ran = messyRaid(rec, []);
+    rec.ui(B, { screen: { tab: 'map', target: null }, picker: null });
+    ran.tick();
+    const r = stored(rec);
+    expect(r.ops.filter((op) => op !== 0 && op[0] === 'u')).toEqual([
+      ['u', 1, { screen: { tab: 'map', target: null }, picker: null }],
+    ]);
+    const again = replay(SCENARIO_CONTENT, SCENARIO_MAP, SCENARIO_NAV, r);
+    expect(again.drift).toBeNull();
+    expect(state(again.loop)).toBe(state(ran));
   });
 
   it('gives a welcome where a view starts over', () => {

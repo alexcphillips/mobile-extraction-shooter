@@ -213,7 +213,9 @@ export class ReplayBar {
               ? link.following !== null
                 ? 'Drag to circle; W S nearer and farther'
                 : 'W A S D, E Q, Shift; drag to look'
-              : '';
+              : link.drawnToday
+                ? 'Drawn with today’s scenery'
+                : '';
     const shown = [link.playing, link.speed, Math.floor(at / TICK_RATE), note].join('|');
     if (shown !== this.shown) {
       this.shown = shown;

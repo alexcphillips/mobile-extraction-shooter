@@ -492,7 +492,8 @@ export interface RecordedRaid {
 
 /** A room's recordings as stored: each one's parts in order, gzipped JSON in base64. */
 export interface StoredRecordings {
-  recordings: { seg: number; parts: string[] }[];
+  /** `at`: when its first part was stored, to tell which deploy of its build ran it. */
+  recordings: { seg: number; at: number; parts: string[] }[];
 }
 
 /** One side's character in a fight (RaidFight). */

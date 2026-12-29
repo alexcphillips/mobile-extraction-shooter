@@ -1,7 +1,9 @@
-import { TICK_RATE, newProfile } from '@mes/shared';
+import { TICK_RATE, newProfile, readNavBake } from '@mes/shared';
 import {
+  ensureMap,
   ensureTutorial,
   loadItems,
+  loadMap,
   loadRaid,
   loadStartingKit,
   loadTutorial,
@@ -31,8 +33,12 @@ export async function startReplay(
   const data = await loadReplay(place, room);
   // for the tutorial's kit below
   await ensureTutorial('tutorial');
-  const raid = raidIds().find((id) => loadRaid(id).map === data.map.id);
-  if (!raid) throw new Error(`no raid here is played on ${data.map.id}`);
+  const { map: played, nav, drawn } = data.builds[0]!;
+  const raid = raidIds().find((id) => loadRaid(id).map === played.id);
+  if (!raid) throw new Error(`no raid here is played on ${played.id}`);
+  if (!drawn) await ensureMap(played.id);
+  // No drawing kept: today's scenery, with the walls and doors the raid had.
+  const map = drawn ?? { ...loadMap(played.id), ...played };
   status('Running the raid to its start…');
   const replay = new ReplayLink(data);
   // Opened at a time in the raid (the board's Play page, at a fight): there before it shows.
@@ -53,6 +59,8 @@ export async function startReplay(
       replay: {
         link: replay,
         omit: NOT_SHOWN,
+        map,
+        nav: readNavBake(nav),
         bar: (parent, leave, scene) => new ReplayBar(parent, replay, leave, scene),
       },
     },

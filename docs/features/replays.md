@@ -5,13 +5,13 @@ A raid can be run again exactly, from a recording the raid server makes, so the 
 ## Rules
 
 ### What a recording holds
-- **A recording is how the raid started and everything that reached its loop from outside**, in order: who joined, the inputs the loop took, connections coming and going, giving up. Nothing the sim works out is stored, the AI's doings included: the same code and content work it out again.
+- **A recording is how the raid started and everything that reached its loop from outside**, in order: who joined, the inputs the loop took, connections coming and going, giving up. The screens each player has open are kept beside them, for the viewer: they reach the room, never the loop, so the raid runs the same without them. Nothing the sim works out is stored, the AI's doings included: the same code and content work it out again.
 - **Everything that changes what the sim does goes through the recorder** (`RaidLoop.recordTo`). A new way into the loop that isn't recorded makes every replay drift.
 - **Nothing in the sim may be random but the raid's own RNG**, nor read a clock. The spread's secret is drawn outside it and recorded.
 - **The sim does its own math** (`packages/shared/src/math.ts`: `dsin`, `dcos`, `datan2`, `dexp`, `dlog`, `dpow`): the raid server's runtime, Node and a browser disagree in the last bit of every trig, exponential and log function and of non-whole powers, and agree only on arithmetic and square roots, which these are built from. A lint rule refuses the engine's in `sim`, `net`, `nav`, `world` and `inventory`. The map compiler is outside it: a replay uses the raid server's own compiled maps.
 - **A hash of the state is kept each second** (`HASH_TICKS`), so a replay that drifts says at which second. It covers what goes wrong first (the RNG, who is where, how hurt), not the whole state: a whole-state hash would cost the raid server a serialization a second.
 - **A recording starts from the raid's beginning or from a checkpoint.** A raid carried on after a reset is a new recording from the checkpoint it resumed, and the recording before it ends at that checkpoint: what ran between the checkpoint and the reset never happened.
-- **Only the build that made a recording replays it exactly.** It names the shared code's build and the map; a replay runs on that build and that content, never on today's.
+- **Only the build that made a recording replays it exactly.** It names the shared code's build and the map; a replay runs on that build and that content, never on today's: a drifted raid looks real and shows deaths that never happened.
 
 ### Keeping it
 - **The raid server stores the recording in parts with each checkpoint, in one write**, so a recording never runs past what a reset keeps. The last part is written when the raid stops.
@@ -25,7 +25,8 @@ A raid can be run again exactly, from a recording the raid server makes, so the 
 
 ### The viewer
 - **The viewer is the watch screen** (docs/coop.md Phase 7) with a replay in the room's place (`ReplayLink`): it is sent one player's view, the welcomes and ticks the raid sent them, so it shows what they saw and nothing they didn't.
-- **It runs the raid again in the page**, on the raid server's own compiled map, nav bake and content as built on this machine (the board serves `packages/raid/assets`), never the page's own compile of the map.
+- **It runs the raid again in the page, on the build that made each recording**: its replay kit's game code, content, compiled map and nav bake (the board serves them, `/replay-kit`), and it draws that map. The raid server's copy of a map leaves out what only the drawing needs, so a kit keeps the drawn map beside it, only if the two are the very same map; without one, today's scenery is drawn round the walls and doors the raid had, and the strip says so. A raid carried on by a deploy changes build with it. Without a kit it runs on this machine's build, and says so.
+- **The watched player's screens open as they had them** (`screensOf`): what they searched, their inventory, map and quests, and the pickers. They're read off the recording, not the replay, so they work on any build. A recording from before screens were kept shows only what was being searched, which is an input.
 - **It lives on the admin board's server only** (`/replay`, opened from the board's Recordings page): the game's build has none of it, and the game's API hands out no recording.
 - **A player with no view has none to watch**: out of the raid, or their sockets gone. The strip says so and offers the others.
 - **The free camera shows the whole raid** (`FREE_CAMERA`): every character, AI and players without a view included, with what the AI is doing. It is a character of the viewer's own, in the viewer's copy only, so the screen draws through it as through a player; the raid being replayed never holds it, and it flies while the replay is paused.
@@ -39,7 +40,7 @@ A raid can be run again exactly, from a recording the raid server makes, so the 
 - **The viewer keeps snapshots as the replay passes** (`Replay.snapshot`), and a second replay reads ahead to the raid's end in the background keeping them too, so a jump anywhere is quick soon after the viewer opens. The strip says how far it has read.
 - **A snapshot is the whole loop copied, in memory only** (`RaidLoop.snapshot`): it carries on exactly as the raid ran, which a checkpoint can't, and it is never stored. It points at the map's world and nav without copying them, which holds because every tick sets them to its own doors and glass.
 - **None of the loop's state may live in a closure**, or in the world or nav beyond what a tick sets from the sim: a snapshot would share it between two times of the raid. Tests hold the first; `scripts/bot-raids/run.mjs --replay` carries a real raid on from its snapshots and fails if it ends elsewhere.
-- **It says when it can't be trusted**: a hash that differs, or a recording made by another build than this machine's assets.
+- **It says when it can't be trusted**: a hash that differs, or a recording whose build has no kit here.
 - **The Recordings page lists testers' raids too**, marked: unlike the board's figures, a recording is for finding a bug, and a scripted raid's serves.
 
 ### Analytics
@@ -68,8 +69,8 @@ A raid can be run again exactly, from a recording the raid server makes, so the 
 ## Where it lives
 
 - Code: `packages/shared/src/net/recording.ts` (`Recorder`, `Replay`, `stateHash`), `packages/shared/src/net/clone.ts` (a snapshot's copy), hooks in `packages/shared/src/net/raid-loop.ts`; the room's part in `packages/raid/src/index.ts` (`record`, `recParts`, `deliverRecording`); the API's in `packages/server/src/recordings.ts`
-- Tests: `packages/shared/src/net/recording.test.ts`, `packages/server/src/recordings.test.ts`, `packages/client/src/replay/replay-link.test.ts`, `packages/client/src/replay/overlay.test.ts`
-- Viewer: `packages/client/src/replay/` (`loadReplay`, `ReplayLink`, `ReplayBar`, `ReplayOverlay`), entered from `packages/client/src/main.ts` at `/replay`; the board's page `packages/client/src/admin/recordings.tsx`, its routes in `packages/server/src/board.ts` (`/recordings`) and the assets route in `scripts/admin.mjs`
+- Tests: `packages/shared/src/net/recording.test.ts`, `packages/server/src/recordings.test.ts`, `packages/client/src/replay/replay-link.test.ts`, `packages/client/src/replay/overlay.test.ts`, `packages/client/src/replay/screens.test.ts`
+- Viewer: `packages/client/src/replay/` (`loadReplay`, `ReplayLink`, `ReplayBar`, `ReplayOverlay`, `screensOf`), entered from `packages/client/src/main.ts` at `/replay`; the board's page `packages/client/src/admin/recordings.tsx`, its routes in `packages/server/src/board.ts` (`/recordings`) and the kits' route in `scripts/admin.mjs`
 - Analytics: `packages/server/src/raid-facts.ts` (the reader) and its test, `scripts/raid-facts.mjs`, `scripts/replay-kit.mjs`; the board's routes in `packages/server/src/board.ts` (`/facts`), its page `packages/client/src/admin/play.tsx` with `play-facts.ts`
 - Tools: `scripts/bot-raids/run.mjs --replay` records bot raids on the real maps, replays them and fails on drift; `scripts/recording.mjs` lists the stored recordings and replays a room's from the database
 
@@ -77,10 +78,8 @@ A raid can be run again exactly, from a recording the raid server makes, so the 
 
 - **Which raids are recorded** (all of them now) once there are many.
 - **A recording carried on from a checkpoint holds that checkpoint**, which must fit one database value (`RECORDINGS.mostBytes`); a bigger one is refused and that recording lost. Far under it on today's maps.
-- **A build of another engine version**: the sim's own math makes runtimes agree today; a stored raid from the deployed raid server hasn't been replayed yet.
 - **The overlay's boxes are plain boxes**, not the body's outline, and a mark past the camera's far distance has its label but no box or lines.
-- **The watched player's menus** aren't recorded (they never reach the loop), so the viewer shows none.
-- **Old builds in the viewer**: a recording from a build other than this machine's is run anyway, with a warning. The replay kits hold what it takes to run it on its own build; the viewer doesn't load them yet.
-- **Kits live on one machine**: a deploy from another, or a lost folder, leaves that build's raids unread.
+- **Items are drawn from today's content**, in the viewer, though the raid runs on its own: one since deleted can't be drawn.
+- **Kits live on one machine**: a deploy from another, or a lost folder, leaves that build's raids unread, and the viewer running them on another build.
 - **Friendly fire and parties** aren't told apart in fights: two players in one fight count as a fight between players.
 - **What the privacy policy says** once strangers play: recordings are inputs, never the screen, but they are tied to accounts.

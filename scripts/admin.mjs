@@ -24,7 +24,9 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import { createServer } from 'vite';
 import { getPlatformProxy, unstable_readConfig } from 'wrangler';
+import { mapIndex } from '../packages/client/map-index.mjs';
 import bundleContent from './bundle-content.mjs';
+import { keptKit } from './replay-kit.mjs';
 
 const { values: flags } = parseArgs({
   options: {
@@ -256,11 +258,21 @@ async function answer(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const [name, ...rest] = url.pathname.slice(1).split('/');
   if (name === 'deploy') return json(res, 200, await deployInfo(url.searchParams.has('fresh')));
-  // The raid server's own maps, nav bakes and content, as built on this machine: what a
-  // recording is replayed on (docs/features/replays.md).
-  if (name === 'raid-assets') {
-    const file = rest.join('/');
-    const path = join(root, 'packages/raid/assets', file);
+  // What a recording is replayed on (docs/features/replays.md): /replay-kit/<build>/<when
+  // it was recorded> says which build there is for it, and with /<file> gives a file of it:
+  // the kit kept of that build (its sim.mjs too), else the raid server's assets as they are
+  // on this machine now.
+  if (name === 'replay-kit') {
+    const [build, at, ...names] = rest;
+    const kit = keptKit(build, Number(at));
+    const assets = kit ? join(kit.dir, 'assets') : join(root, 'packages/raid/assets');
+    if (!names.length)
+      return json(res, 200, {
+        kit: kit?.dir ?? null,
+        build: readFileSync(join(assets, 'build.txt'), 'utf8').trim(),
+      });
+    const file = names.join('/');
+    const path = kit && file === 'sim.mjs' ? join(kit.dir, file) : join(assets, file);
     if (!/^[\w.-]+$/.test(file) || !existsSync(path))
       return json(res, 404, { message: `no raid asset ${file}: run node scripts/raid-assets.mjs` });
     res.statusCode = 200;
@@ -299,6 +311,8 @@ const vite = await createServer({
     watch: { ignored: ['**/.wrangler/**', '**/.admin/**', '**/generated/**'] },
   },
   plugins: [
+    // The client's content.ts, which the board's page uses, imports virtual:map-index.
+    mapIndex(),
     {
       name: 'board',
       configureServer(s) {

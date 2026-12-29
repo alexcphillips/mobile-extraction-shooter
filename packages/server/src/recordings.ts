@@ -48,11 +48,11 @@ export async function keepRecordingPart(
 export async function recordingParts(
   db: D1Database,
   room: string,
-): Promise<{ seg: number; seq: number; data: Uint8Array }[]> {
+): Promise<{ seg: number; seq: number; at: number; data: Uint8Array }[]> {
   const { results } = await db.prepare(
-    'SELECT seg, seq, data FROM raid_recordings WHERE room = ? ORDER BY seg, seq',
+    'SELECT seg, seq, at, data FROM raid_recordings WHERE room = ? ORDER BY seg, seq',
   )
     .bind(room)
-    .all<{ seg: number; seq: number; data: ArrayBuffer | number[] | Uint8Array }>();
-  return results.map((r) => ({ seg: r.seg, seq: r.seq, data: new Uint8Array(r.data) }));
+    .all<{ seg: number; seq: number; at: number; data: ArrayBuffer | number[] | Uint8Array }>();
+  return results.map((r) => ({ seg: r.seg, seq: r.seq, at: r.at, data: new Uint8Array(r.data) }));
 }

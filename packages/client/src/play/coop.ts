@@ -8,12 +8,14 @@ import {
   saveOwn,
   type Character,
   type CollisionWorld,
+  type CompiledMap,
   type EntityId,
   type ItemDb,
   type OwnState,
   type PlayerInput,
   type RaidPerf,
   type RaidNetDevice,
+  type NavBake,
   type NetMark,
   type NetMarkKind,
   NET_MARKS_KEPT,
@@ -60,6 +62,9 @@ export type CoopOptions =
         link: GuestLink;
         /** What none of its views hold (CoopGuest's omit). */
         omit: ReadonlySet<string>;
+        /** The map it was played on and its nav bake, as they were then: drawn in place of today's. */
+        map: CompiledMap;
+        nav: NavBake | null;
         bar(parent: HTMLElement, leave: () => void, scene: Scene): WatchStrip;
       };
     };

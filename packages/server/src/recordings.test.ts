@@ -88,8 +88,8 @@ describe("raids' recordings", () => {
     expect(list[1]).toMatchObject({ raid: null, players: [] });
     const got = (await (await app.request('/recordings/match:a')).json()) as StoredRecordings;
     expect(got.recordings).toEqual([
-      { seg: 0, parts: [btoa('\x01\x02'), '', btoa('\x03')] },
-      { seg: 1, parts: [btoa('\x04')] },
+      { seg: 0, at: 5_000, parts: [btoa('\x01\x02'), '', btoa('\x03')] },
+      { seg: 1, at: 7_000, parts: [btoa('\x04')] },
     ]);
     expect((await app.request('/recordings/match:none')).ok).toBe(false);
   });
@@ -120,8 +120,8 @@ describe("raids' recordings", () => {
     });
     const maps = (await (await app.request('/facts')).json()) as FactsMaps;
     expect(maps.maps).toEqual([
-      { map: 'calder', raids: 2 },
       { map: 'blackwater', raids: 1 },
+      { map: 'calder', raids: 2 },
     ]);
     const got = (await (await app.request('/facts/calder')).json()) as StoredFacts;
     // Newest first, as stored.

@@ -4,8 +4,11 @@ import {
   RaidLoop,
   apply,
   Recorder,
+  Replay,
   type RaidJoiner,
   type RaidTick,
+  type RaidUi,
+  type RaidUiNews,
   type RaidWatching,
   type RaidWelcome,
   type Recording,
@@ -26,7 +29,7 @@ import { FREE_CAMERA, ReplayLink } from './replay-link';
  * players, recorded in two stretches as a raid carried on after a reset is.
  */
 
-type Said = RaidWatching | RaidWelcome | RaidTick;
+type Said = RaidWatching | RaidWelcome | RaidTick | RaidUiNews;
 
 const stored = (r: Recorder): Recording =>
   JSON.parse(
@@ -70,14 +73,18 @@ function twoStretches(): Recording[] {
   return [stored(first), stored(second)];
 }
 
-function link(snapEvery?: number): { link: ReplayLink; said: Said[] } {
+function link(snapEvery?: number, recordings = twoStretches()): { link: ReplayLink; said: Said[] } {
   const l = new ReplayLink(
     {
-      recordings: twoStretches(),
-      content: SCENARIO_CONTENT,
-      map: SCENARIO_MAP,
-      nav: SCENARIO_NAV,
-      build: 'b',
+      recordings,
+      builds: recordings.map(() => ({
+        Replay,
+        content: SCENARIO_CONTENT,
+        map: SCENARIO_MAP,
+        nav: SCENARIO_NAV,
+        drawn: null,
+        build: 'b',
+      })),
     },
     snapEvery,
   );
@@ -334,6 +341,73 @@ describe('a replay as a watcher’s connection', () => {
     await there;
     expect(l.tick).toBe(145);
     expect(said.some((m) => m.t === 'welcome')).toBe(true);
+    l.close();
+  });
+
+  it('opens the screens the watched player had open, after a jump too, and none for the free camera', async () => {
+    const bag: RaidUi = {
+      screen: { tab: 'inventory', target: { kind: 'container', id: 'crate' } },
+      picker: null,
+    };
+    const recordings = twoStretches();
+    const { ops } = recordings[0]!;
+    // Seat 0 opens a crate before tick 41 and shuts it before tick 61.
+    const before = (tick: number): number => {
+      let n = 0;
+      return ops.findIndex((op) => op === 0 && ++n === tick);
+    };
+    ops.splice(before(61), 0, ['u', 0, { screen: null, picker: null }]);
+    ops.splice(before(41), 0, ['u', 0, bag]);
+    const { link: l, said } = link(undefined, recordings);
+    await vi.advanceTimersByTimeAsync(0);
+    l.playing = false;
+    l.watch(l.players[0]!.account);
+    const open = (): RaidUi | undefined =>
+      said.filter((m): m is RaidUiNews => m.t === 'ui').at(-1)?.ui;
+    const jump = async (tick: number): Promise<void> => {
+      const there = l.seek(tick);
+      await vi.advanceTimersByTimeAsync(50);
+      await there;
+    };
+    await jump(40);
+    expect(open()).toBeUndefined();
+    await jump(41);
+    expect(open()).toEqual(bag);
+    l.watch(FREE_CAMERA);
+    expect(open()?.screen).toBeNull();
+    l.watch(l.players[0]!.account);
+    expect(open()).toEqual(bag);
+    await jump(61);
+    expect(open()?.screen).toBeNull();
+    // The raid ran the same with them in the recording.
+    await jump(90);
+    expect(l.drift).toBeNull();
+    l.close();
+  });
+
+  it('runs each recording on its own build', () => {
+    const ran: string[] = [];
+    const recordings = twoStretches();
+    const on = (build: string) => ({
+      Replay: class extends Replay {
+        constructor(...a: ConstructorParameters<typeof Replay>) {
+          super(...a);
+          ran.push(build);
+        }
+      },
+      content: SCENARIO_CONTENT,
+      map: SCENARIO_MAP,
+      nav: SCENARIO_NAV,
+      drawn: null,
+      build,
+    });
+    recordings[1]!.build = 'c';
+    const l = new ReplayLink({ recordings, builds: [on('b'), on('c')] });
+    expect(new Set(ran)).toEqual(new Set(['b']));
+    expect(l.otherBuild).toBeNull();
+    void l.seek(120);
+    expect(ran.at(-1)).toBe('c');
+    expect(l.otherBuild).toBeNull();
     l.close();
   });
 });

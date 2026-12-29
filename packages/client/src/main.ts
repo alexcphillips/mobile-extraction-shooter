@@ -74,7 +74,9 @@ async function checkServer(el: HTMLElement): Promise<void> {
   }
 }
 
-void checkServer(byId('server'));
+// Not on a replay: the admin board's server has no game API.
+if (location.pathname === '/replay') byId('server').textContent = '';
+else void checkServer(byId('server'));
 const message = (err: unknown): string => (err instanceof Error ? err.message : String(err));
 
 watchPauseTriggers();
