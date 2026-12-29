@@ -664,7 +664,7 @@ async function inRaid(db: Db, accounts: string[]): Promise<string[]> {
   return results.map((r) => r.account_id);
 }
 
-/** The leader picks the raid; everyone's ready is cleared, so they agree to the new one. */
+/** The leader picks the raid. Everyone's ready stands through a change of pick (the user's call). */
 party.post('/raid', async (c) => {
   const raw = await body(c);
   if (!isObject(raw) || typeof raw.raid !== 'string')
@@ -675,10 +675,7 @@ party.post('/raid', async (c) => {
   const row = await partyOf(db, me);
   if (!row || row.leader !== me) return fail(c, 'invalid', 'only the leader picks the raid');
   if (row.raid !== raw.raid) {
-    await db.batch([
-      db.prepare('UPDATE parties SET raid = ? WHERE id = ?').bind(raw.raid, row.id),
-      db.prepare('UPDATE party_members SET ready = 0 WHERE party_id = ?').bind(row.id),
-    ]);
+    await db.prepare('UPDATE parties SET raid = ? WHERE id = ?').bind(raw.raid, row.id).run();
   }
   return reply(c);
 });

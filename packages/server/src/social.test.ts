@@ -278,7 +278,7 @@ describe('the party', () => {
     });
   });
 
-  it('lets only the leader kick and pick the raid; a new raid clears ready', async () => {
+  it('lets only the leader kick and pick the raid; a new raid keeps ready', async () => {
     const [ana, bob] = await players('ana', 'bob');
     const { code } = (await json<PartyResponse>(ana!, 'POST', '/party')).party!;
     const joined = (await json<PartyResponse>(bob!, 'POST', '/party/join', { code })).party!;
@@ -289,7 +289,7 @@ describe('the party', () => {
     expect((await ana!.fails('POST', '/party/raid', { raid: 'nope' })).error).toBe('not-found');
     const picked = await json<PartyResponse>(ana!, 'POST', '/party/raid', { raid: 'calder' });
     expect(picked.party!.raid).toBe('calder');
-    expect(picked.party!.members[1]!.ready).toBe(false);
+    expect(picked.party!.members[1]!.ready).toBe(true);
     expect((await bob!.fails('POST', '/party/kick', { account: bobId })).error).toBe('invalid');
     const kicked = await json<PartyResponse>(ana!, 'POST', '/party/kick', { account: bobId });
     expect(kicked.party!.members).toHaveLength(1);
