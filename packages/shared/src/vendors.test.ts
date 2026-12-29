@@ -130,6 +130,13 @@ describe('vendors', () => {
     const bareHelmet = sellPrice(items, helmet);
     helmet.fitted = visor;
     expect(sellPrice(items, helmet)).toBe(bareHelmet + sellPrice(items, visor));
+    // Worn to nothing, armor and visors still sell, for next to nothing.
+    for (const id of ['vest', 'full-helmet', 'visor']) {
+      const spent = createItem(items, id);
+      spent.durability = 0;
+      expect(sellPrice(items, spent)).toBe(VENDOR.wornOutPrice);
+      expect(cantSell(items, spent)).toBeNull();
+    }
     // Money is worth its full value.
     expect(sellPrice(items, createItem(items, 'cash', 250))).toBe(250);
     // A backpack with something in it isn't bought.

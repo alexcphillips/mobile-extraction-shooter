@@ -5,7 +5,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 ## Rules
 
 **Money and selling**
-- Every item has a value, in its item file. Buying costs the value (times a vendor's markup); selling pays a fixed share of it, scaled down by condition (armor durability, med uses, kit points, key uses). A gun sells with its attachments and loaded rounds.
+- Every item has a value, in its item file. Buying costs the value (times a vendor's markup); selling pays a fixed share of it, scaled down by condition (armor durability, med uses, kit points, key uses). Armor and visors worn to nothing still sell, for a token price (`VENDOR.wornOutPrice`), so they never sit in the stash for good. A gun sells with its attachments and loaded rounds.
 - **Nothing can be bought and sold back at a profit.** A bought gun, or one given as a reward, comes empty: its own magazine, no rounds, no attachments. Selling always pays less than buying.
 - Selling is done from the stash, at one price whichever vendor buys. A rig or backpack with anything in it that isn't being sold too can't be sold.
 - Cash from a raid goes straight into the balance at full value.

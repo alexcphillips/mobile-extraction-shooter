@@ -33,6 +33,8 @@ export const VENDOR = {
    * as well, and wearing all of its price would make repairing one pay (repair-kits.md).
    */
   rigArmorShare: 0.5,
+  /** The least paid for armor or a visor with a value: worn to nothing, it can still be sold off. */
+  wornOutPrice: 1,
 } as const;
 
 /** How used an item is, from 0 (spent) to 1 (new): armor's durability, a med's uses. */
@@ -94,12 +96,11 @@ function ownParts(items: ItemDb, item: Item): SellPart[] {
   const share = (id: string): number => Math.floor(itemDef(items, id).value * VENDOR.sellShare);
   if (isMoney(items, def.id))
     return [{ id: def.id, count: item.count, price: def.value * item.count }];
+  const least =
+    (def.type === 'armor' || def.type === 'visor') && def.value > 0 ? VENDOR.wornOutPrice : 0;
+  const each = Math.floor(def.value * VENDOR.sellShare * condition(items, item));
   const parts: SellPart[] = [
-    {
-      id: def.id,
-      count: item.count,
-      price: Math.floor(def.value * VENDOR.sellShare * condition(items, item)) * item.count,
-    },
+    { id: def.id, count: item.count, price: Math.max(least, each) * item.count },
   ];
   // Its parts; a gun's own magazine is part of it (ID-10), paid for in its own price.
   for (const a of Object.values(item.attachments ?? {})) {
