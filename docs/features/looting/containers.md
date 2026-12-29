@@ -37,6 +37,7 @@ What can be searched, how full it is and what each kind holds, so a player learn
 - **A vehicle's parts are where vehicles are worked on** *(user's call)*: `vehicle-parts` (`ev-battery`) rolls from the `fuel-store` and `mechanic` blends, a garage bay's chest and bench, never a toolbox: every toolbox names the `toolbox` blend or a bench trade's, so it holds what a hand carries.
 - **Fuel lies loose around industrial places** *(user's call)*: `fuel-and-oil` rolls from fuel stores and from the loose-only industrial blends (`freight-floor`, `rail-freight`), never a car trunk or a toolbox, and isn't a common find.
 - **Weapon crates go only in key high-risk places** *(user's call)*: places that are contested or held by the AI, never on a spawn's doorstep. Ammo crates can be spread more widely, at places where someone would keep rounds (a hunter's cabin, a scav post, a sniper's perch).
+- **An ammo crate rolls a table of its own, `ammo-crate`** *(user's call)*: the same rounds as `ammo` in bigger stacks, so a crate is worth the stop. `ammo` stays small because bodies, lockers and gun counters roll it; a round added to one goes in the other.
 
 ### Safes, records and filing cabinets
 

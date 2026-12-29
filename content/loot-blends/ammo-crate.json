@@ -5,7 +5,7 @@
   "about": "A crate of ammunition.",
   "mix": {
     "tables": {
-      "ammo": 1
+      "ammo-crate": 1
     }
   }
 }
