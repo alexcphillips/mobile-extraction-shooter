@@ -82,7 +82,7 @@ describe('finding one item', () => {
 });
 
 describe("a vendor's set", () => {
-  const vendor = { id: 'v', levels: [{ rep: 0.2 }, { rep: 0.5 }, { rep: 0.8 }] };
+  const vendor = { id: 'v', levels: [{ rep: 0.5 }, { rep: 1.2 }, { rep: 2.4 }] };
   const quest = (id, minLevel, requires = [], rep = 0.1) => ({
     id,
     vendor: 'v',
@@ -102,17 +102,18 @@ describe("a vendor's set", () => {
     quest('t4', 9, ['t3']),
   ];
 
-  it('is fine as two strands of nine with one to spare at each level', () => {
-    expect(shapeProblems(nine(), [vendor])).toEqual([]);
+  it('is fine as two strands of nine, enough for level II with one to spare', () => {
+    expect(shapeProblems(nine(), [vendor], 2)).toEqual([]);
+    expect(shapeProblems(nine(), [vendor]).join('\n')).toMatch(/level 3 takes 12 quests, and 9/);
   });
 
-  it('is out of shape with none to spare, a fork, a lower level or odd reputation', () => {
+  it('is out of shape with too few to spare, a fork, a lower level or odd reputation', () => {
     const says = (change) => {
       const qs = nine();
       change(qs);
-      return shapeProblems(qs, [vendor]).join('\n');
+      return shapeProblems(qs, [vendor], 2).join('\n');
     };
-    expect(says((qs) => qs.pop())).toMatch(/level 4 takes 8 quests, and 8/);
+    expect(says((qs) => (qs[7].minLevel = 9))).toMatch(/level 2 takes 5 quests, and 5/);
     expect(says((qs) => (qs[7].requires = ['s2']))).toMatch(/s2: 2 of its vendor's/);
     expect(says((qs) => (qs[2].minLevel = 1))).toMatch(/s3: opens at a lower PMC level/);
     expect(says((qs) => (qs[3].rewards.rep = 0.3))).toMatch(/s4: gives other reputation/);
@@ -156,7 +157,7 @@ describe("a vendor's set", () => {
 });
 
 describe("the game's own quests", () => {
-  it('are in shape, with one to spare at every vendor level open now', () => {
+  it('are in shape, with quests to spare at every vendor level open now', () => {
     expect(shapeProblems(contentDir('quests'), contentDir('vendors'), LEVELS_OPEN)).toEqual([]);
   });
 

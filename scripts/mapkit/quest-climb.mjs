@@ -48,10 +48,14 @@ export const LONG_ON_PURPOSE = {
 };
 
 /**
- * The vendor levels the quests in the game must open with one to spare: IV is opened by
- * Blackwater's quests (the user's call).
+ * The highest vendor level the quests in the game must open with quests to spare. The rep is
+ * set for four maps (the user's call), so the later levels open as maps bring their quests:
+ * raise this as they do (docs/roadmap.md, Quests).
  */
-export const LEVELS_OPEN = 4;
+export const LEVELS_OPEN = 2;
+
+/** How many quests a player can leave undone and still reach vendor levels II, III and IV. */
+export const SPARE = [1, 2, 3];
 
 /** The most quests ever open at once, over every vendor (the user's call). */
 export const MOST_OPEN = 4;
@@ -261,8 +265,9 @@ export function mostOpen(quests) {
 /**
  * What breaks the plan's shape, one line each: strands (a quest follows at most one of its
  * vendor's, and is followed by at most one), levels that never fall along one, the same
- * reputation for each quest, and one to spare at each vendor level: the quests open by a
- * band's end outnumber those the level after it takes. Waiting for a PMC level with nothing
+ * reputation for each quest, and SPARE quests to spare at each vendor level: level II's
+ * are open by the end of the second band and the later levels' by the third, and outnumber
+ * those the level takes by that many. Waiting for a PMC level with nothing
  * open is allowed (the user's call), so it's not looked for here (see climb). No more than
  * MOST_OPEN can be open at once. `levels`: the
  * highest vendor level they must open.
@@ -291,9 +296,11 @@ export function shapeProblems(quests, vendors, levels = 4) {
     if (rep <= 0) continue;
     v.levels.slice(0, levels - 1).forEach((l, i) => {
       const takes = Math.ceil(l.rep / rep - 1e-9);
-      const open = mine.filter((q) => bandOf(q.minLevel ?? 1) <= i).length;
-      if (open <= takes)
-        out.push(`${v.id}: level ${i + 2} takes ${takes} quests, and ${open} are open by then`);
+      const open = mine.filter((q) => bandOf(q.minLevel ?? 1) <= i + 1).length;
+      if (open < takes + SPARE[i])
+        out.push(
+          `${v.id}: level ${i + 2} takes ${takes} quests, and ${open} are open by then (${SPARE[i]} to spare)`,
+        );
     });
   }
   return out;

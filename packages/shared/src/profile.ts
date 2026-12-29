@@ -147,7 +147,7 @@ export interface VendorStanding {
 }
 
 export interface Profile {
-  formatVersion: 34;
+  formatVersion: 35;
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
@@ -278,7 +278,7 @@ const questStateShape = z.discriminatedUnion('status', [
 ]);
 
 const profileShape = z.strictObject({
-  formatVersion: z.literal(34),
+  formatVersion: z.literal(35),
   money: count,
   xp: count,
   stash: z.array(gridShape).min(1),
@@ -310,7 +310,7 @@ const profileShape = z.strictObject({
     .optional(),
 });
 
-export const PROFILE_FORMAT_VERSION = 34;
+export const PROFILE_FORMAT_VERSION = 35;
 
 export const PROFILE_FORMAT: ContentFormat<Profile> = {
   kind: 'profile',
@@ -440,8 +440,47 @@ export const PROFILE_FORMAT: ContentFormat<Profile> = {
     32: (doc) => nameVeinFinder(doc),
     // The map `harbor` was renamed `blackwater`, and its quests and keys with it.
     33: (doc) => nameBlackwater(doc),
+    // Vendors' reputation needs were raised: saved levels are held to them.
+    34: (doc, at) => holdVendorLevels(doc, at),
   },
 };
+
+/** The reputation levels II, III and IV took of every vendor at format 35. */
+const REP_IN_35 = [0.5, 1.2, 2.4];
+
+/**
+ * Lowers each saved vendor level to what its reputation reaches (format 34 → 35, the user's
+ * call): the needs were raised for a bigger set of quests, and a level once reached would
+ * otherwise stay. Reputation and spending are kept, so a level comes back as quests are done.
+ * One Mail message says so to a player who lost a level.
+ */
+function holdVendorLevels(doc: Record<string, unknown>, at: number): Record<string, unknown> {
+  let fell = false;
+  for (const v of Object.values((doc.vendors ?? {}) as Profile['vendors'])) {
+    if (v.level === undefined) continue;
+    let level = 1;
+    for (const rep of REP_IN_35) {
+      if (v.rep + 1e-9 < rep) break;
+      level++;
+    }
+    if (level >= v.level) continue;
+    v.level = level;
+    fell = true;
+  }
+  if (fell) {
+    const mail = (doc.mail ??= []) as MailMessage[];
+    const n = Math.max(0, ...mail.map((m) => Number(m.id.slice(2)) || 0));
+    mail.push({
+      id: `m-${n + 1}`,
+      at,
+      title: 'Vendor levels changed',
+      text: 'Vendor levels now take more reputation, for the many quests to come, and yours were worked out again. You keep all your reputation, the money you have spent and everything you own.',
+      items: [],
+      money: 0,
+    });
+  }
+  return doc;
+}
 
 /**
  * Renames `ledx` to `vein-finder` (format 32 → 33) in anything holding items at any depth:
@@ -965,7 +1004,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
   }
   return {
-    formatVersion: 34,
+    formatVersion: 35,
     money: kit.money,
     xp: 0,
     stash: [stash],

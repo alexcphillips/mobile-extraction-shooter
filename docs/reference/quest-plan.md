@@ -7,7 +7,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | Question | The user's answer |
 |---|---|
 | Are nine quests a vendor right? | Yes |
-| Should level IV wait until Blackwater opens? | Yes: every vendor reaches level III on Calder alone |
+| Should level IV wait until Blackwater opens? | It waits on later maps: Calder and Blackwater reach III, the Serova lab and a fourth map IV |
 | Should killing a real player count? | Yes, for both quests and XP |
 
 ## What is wrong with the set in the game
@@ -23,8 +23,16 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 
 - **44 quests, nine a vendor** (eight for guns and ammo), in three bands.
 - **Two strands a vendor.** The story strand (S1 to S5) goes to places and tells what the vendor is after. The trade strand (T1 to T4) can mostly be done on any map. The strands are woven into four chains across the vendors, so one to four quests are open at any time *(user's call)*; a hard quest stops only its own chain.
-- **There is always one to spare.** Each quest gives the same reputation. Level II takes two of the first three, level III five of the first six, level IV eight of the nine; guns and ammo, a quest short, takes one fewer at each. Spending stays as it is.
-- **Before Blackwater opens, every vendor can reach level III** with one to spare. Level IV opens with Blackwater.
+- **The reputation is set for four maps** *(user's call)*. Level II takes 5 of a vendor's quests, level III 12, level IV 24. The set below reaches II; it's to grow to about this many a vendor, in quests that can be done by then:
+
+| Maps open | Quests a vendor | Reaches |
+|---|---|---|
+| Calder and Blackwater, the set below | 9 (guns and ammo 8) | II, and about half of III |
+| Calder and Blackwater, filled out | 14 | III |
+| and the Serova lab | 21 | most of the way to IV |
+| and a fourth map, not chosen | 27 | IV, with some left over |
+
+- **There are always quests to spare**, one at II, two at III, three at IV. Each quest gives the same reputation. Spending stays as it is.
 
 ## How hard: a budget in raids
 

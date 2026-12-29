@@ -382,6 +382,29 @@ describe('PROFILE_FORMAT', () => {
     expect(p.mail![0]!.items[0]!.item).toBe('vein-finder');
   });
 
+  it('holds saved vendor levels to the reputation they now take (format 34 → 35)', () => {
+    const from34 = (vendors: Profile['vendors']) => {
+      const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+      return loadContent(PROFILE_FORMAT, { ...old, formatVersion: 34, vendors }, 'p');
+    };
+    const p = from34({
+      medic: { rep: 0.9, spent: 300000, level: 4 },
+      armorer: { rep: 0.2, spent: 60000, level: 2 },
+      fence: { rep: 1.2, spent: 100000, level: 2 },
+      'guns-ammo-vendor': { rep: 0.1, spent: 0 },
+    });
+    expect(p.vendors).toEqual({
+      medic: { rep: 0.9, spent: 300000, level: 2 },
+      armorer: { rep: 0.2, spent: 60000, level: 1 },
+      // Spending holds it at II; the migration never raises one.
+      fence: { rep: 1.2, spent: 100000, level: 2 },
+      'guns-ammo-vendor': { rep: 0.1, spent: 0 },
+    });
+    expect(p.mail).toHaveLength(1);
+    // Nothing lost, nothing said.
+    expect(from34({ medic: { rep: 0.5, spent: 20000, level: 2 } }).mail ?? []).toEqual([]);
+  });
+
   it('renames the quests and keys of the map that was harbor (format 33 → 34)', () => {
     const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
     old.formatVersion = 33;

@@ -42,9 +42,10 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - The server does all buying, selling, standing and quest progress; the client only shows it. A stash edit that changes standing is refused.
 
 **A vendor's quests** *(planned with the user)*
-- **Two strands a vendor, nine quests in all once Blackwater opens** (`guns-ammo-vendor` has eight), each giving the same reputation. The story strand goes to places and tells what the vendor is after; the trade strand can mostly be done on any map. A hard quest stops only its own chain.
+- **Two strands a vendor.** The story strand goes to places and tells what the vendor is after; the trade strand can mostly be done on any map. A hard quest stops only its own chain.
 - **One to four quests are open at any time, over all vendors** *(user's call)*: the vendors' strands are woven into four chains, so a quest often waits on another vendor's. The set is drawn out over more raids rather than cut. `scripts/quest-climb.mjs` fails a set where more could be open in any order of play. A new player starts with two. Two quests that ask for nearly the same thing don't sit side by side.
-- **One to spare at each vendor level:** a level never needs every quest open by then. A vendor with fewer quests asks for less reputation. Level IV is opened by Blackwater's quests *(user's call)*.
+- **Reputation is set for four maps** *(user's call)*: Calder and Blackwater are to take a vendor to level III, the Serova lab most of the way to IV, and a fourth map to IV with quests left over. Until a map and its quests are in, the levels past them can't be reached. Each quest gives the same reputation, and every vendor asks for the same.
+- **Quests to spare at each vendor level** *(user's call)*: one at level II and more at each level after, so a disliked or stuck quest doesn't block a vendor.
 - **Blackwater's quests begin once a player is past the level the vendors' third story quests ask for** *(the user's call, over the plan's later band)*: each vendor's first Blackwater quest follows its third story quest, so Blackwater is where a player goes after Calder's places, not a late reward. Their spots are `scripts/blackwater-quests.mjs`'s, each on open floor: none sits behind a key.
 - **Each vendor has its own theme**, so they don't all read as fetch quests: `guns-ammo-vendor` kills with conditions, `attachments-vendor` gun builds and tech, `armorer` getting out alive and scouting, `medic` the evacuation, `fence` contraband and the locked rooms.
 - **How long a quest takes is worked out, not guessed**, in raids for its PMC levels, from the maps' loot and what real raids get done. `scripts/quest-climb.mjs` holds the quests to it and to the shape above, with the ones kept long on purpose. Waiting on a PMC level with nothing else open is allowed *(user's call)*.
@@ -93,7 +94,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - Without the *get out alive* modifier, a raid's progress counts even if the player dies.
 
 ### Reputation and levels
-- A quest reward can take reputation from other vendors. Reputation can fall, to no lower than none, but **a level once reached stays**: the loss slows the next level *(user's call)*. The level reached is stored in the profile's standing and noted whenever standing changes.
+- A quest reward can take reputation from other vendors. Reputation can fall, to no lower than none, but **a level once reached stays**: the loss slows the next level *(user's call)*. Raising what levels need is the exception: a profile migration works everyone's level out again and says so in Mail *(user's call)*. The level reached is stored in the profile's standing and noted whenever standing changes.
 
 ### Quest items
 - **Quest items live in the quest pouch**, apart from every grid: picked up, they go straight in, and they can't be moved out, dropped, sold or vaulted. It shows under the vault in the inventory (raid and stash), and on the raid's Quests tab with the quest each is for. A grid never holds one; the server refuses gear that has one in a grid.
