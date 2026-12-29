@@ -106,6 +106,8 @@ import {
   keyBindings,
   hypot,
   hypot3,
+  type DeathEvent,
+  ZONE_NAMES,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { startLoop, tickWhileHidden } from '../app/loop';
@@ -148,6 +150,10 @@ import {
   logHit,
   logKiller,
   logKillingHit,
+  logOwnDeath,
+  ownDeathName,
+  ownHit,
+  type FightHit,
   type DamageLog,
   type FightInfo,
   type FightLog,
@@ -1172,6 +1178,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const fight: FightLog = [];
   /** The enemy that killed you, if one did. */
   let killerId = 0;
+  /** Where the killing damage spilled over from and to, if it did. */
+  let killSpill: DeathEvent['spill'];
+  /** HP lost since you last weren't bleeding, and where you bled as the tick began. */
+  let bled = 0;
+  const bleedingFrom: boolean[] = [];
   let ended: RaidResult | null = null;
   let resultsAt = 0;
   // Giving up from the settings screen kills you on the next tick.
@@ -1185,7 +1196,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     });
   /** The latest fight, everyone in it, newest hit first, each with the other's name. */
   const combatOf = (): NonNullable<RaidResult['combat']> =>
-    lastCombat(fight).map((h) => ({ ...h, name: names.get(h.other) ?? 'Someone' }));
+    lastCombat(fight).map((h) => ({
+      ...h,
+      name: h.other === 0 ? ownDeathName(h) : (names.get(h.other) ?? 'Someone'),
+    }));
   /** How far apart, and the shooter's gun and round (or knife), as a hit lands. */
   const fightInfo = (e: { by: number; target: number; cause: string }): FightInfo => {
     const from = sim.entities.find((c) => c.id === e.by);
@@ -1566,6 +1580,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // HP lost this tick that no hit explains is bleeding (healing the same tick hides some).
     const bleeding = isBleeding(player.health);
     const hpBefore = bleeding ? totalHp(player.health) : -1;
+    if (!bleeding) bled = 0;
+    // Death clears the wounds, so what bled is read before the tick.
+    for (let z = 0; z < ZONE_NAMES.length; z++) bleedingFrom[z] = player.health.bleeding[z]!;
     if (guest) {
       // The raid runs on the raid server: send this tick's input, take what came back, and
       // run your own character ahead of it.
@@ -1605,6 +1622,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     grenades.tickSmokes(sim.smokes);
     let hitLost = 0;
     let lastHit = 'bleeding';
+    let own: FightHit | null = null;
     let died = false;
     // The last blast this tick, for where its hits came from (its event comes first).
     let blastX = viewer.x;
@@ -1702,6 +1720,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
           hitLost += e.amount;
           const by = e.by === player.id ? 'Your own grenade' : names.get(e.by);
           lastHit = logHit(taken, e, by ?? 'Someone');
+          if (e.by === 0 || e.by === player.id) own = ownHit(own, e, sim.tick);
         }
         // Only yours, either way: the lookups are for those (logFight checks the rest).
         if ((e.by === player.id) !== (e.target === player.id) && e.by !== 0)
@@ -1723,6 +1742,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         if (e.name) names.set(e.by, e.name);
         killedBy = names.get(e.by) ?? null;
         if (e.by !== 0 && e.by !== player.id) killerId = e.by;
+        killSpill = e.spill;
         died = true;
       } else if (e.type === 'leave' && e.by === player.id) {
         const at = sim.raid?.extractions.find((p) => p.id === e.at);
@@ -1746,12 +1766,30 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
 
     if (hpBefore >= 0) {
       const lost = hpBefore - totalHp(player.health) - hitLost;
-      if (bleeding) logBleed(taken, lost);
+      if (bleeding) {
+        logBleed(taken, lost);
+        bled += Math.max(0, lost);
+      }
     }
     // The death event comes before the hit that caused it, so this waits for the loop.
     if (died) logKiller(taken, lastHit);
     // A hit, not your bleeding, finished you.
-    if (died && killerId && lastHit.startsWith(`${killerId}:`)) logKillingHit(fight, killerId);
+    if (died && killerId && lastHit.startsWith(`${killerId}:`))
+      logKillingHit(fight, killerId, killSpill);
+    if (died && !killerId && !gaveUp) {
+      if (!own && bleeding)
+        own = {
+          tick: sim.tick,
+          other: 0,
+          dealt: false,
+          cause: 'bleed',
+          zones: ZONE_NAMES.filter((_, z) => bleedingFrom[z]),
+          hits: 1,
+          damage: bled,
+          absorbed: 0,
+        };
+      if (own) logOwnDeath(fight, own, killSpill);
+    }
 
     // Gone from the raid: PMC squads that extracted (AI rework session 4).
     for (let i = enemies.length - 1; i >= 0; i--) {

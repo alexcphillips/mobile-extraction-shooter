@@ -219,6 +219,12 @@ export interface DeathEvent {
   /** The killing hit was to the head (for PMC XP's headshot bonus, 2026-11-11). */
   head?: true;
   /**
+   * The killing damage was to a part that can be at 0 (a limb, the stomach) and spilled over
+   * to the head or chest: from where, to which. For the results' last fight. Missing when
+   * the head or chest was hit itself.
+   */
+  spill?: { from: Zone; to: Zone };
+  /**
    * Set by the raid server for the killer and the killed only (C21): the other one's name,
    * if they're a player, for the results. No one else learns who a stranger is.
    */
@@ -258,7 +264,13 @@ export function dealDamage(
   if (h.hp[HEAD]! <= 0 || h.hp[CHEST]! <= 0) {
     h.dead = true;
     h.bleeding.fill(false);
-    state.events.push({ type: 'death', target: c.id, by, ...(head && { head: true as const }) });
+    state.events.push({
+      type: 'death',
+      target: c.id,
+      by,
+      ...(head && { head: true as const }),
+      ...(!vital && { spill: { from: zone, to: h.hp[HEAD]! <= 0 ? HEAD : CHEST } }),
+    });
   }
   return lost;
 }

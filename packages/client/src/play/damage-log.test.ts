@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHEST, HEAD, LEFT_LEG, TICK_RATE, type DamageEvent } from '@mes/shared';
+import { CHEST, HEAD, LEFT_LEG, STOMACH, TICK_RATE, type DamageEvent } from '@mes/shared';
 import {
   lastCombat,
   logBleed,
@@ -7,6 +7,9 @@ import {
   logHit,
   logKiller,
   logKillingHit,
+  logOwnDeath,
+  ownDeathName,
+  ownHit,
   type DamageLog,
   type FightLog,
 } from './damage-log';
@@ -69,6 +72,50 @@ describe('the fight log', () => {
       [true, ['chest'], 1, 30],
     ]);
     expect(rows.map((h) => !!h.killing)).toEqual([true, false, false]);
+  });
+
+  it('names where the killing hit landed and spilled to, on that row alone', () => {
+    const log: FightLog = [];
+    logFight(log, { ...hit(5, STOMACH, 10) }, 1, 10);
+    logFight(log, { ...hit(5, STOMACH, 69) }, 1, 20);
+    logKillingHit(log, 5, { from: STOMACH, to: HEAD });
+    expect(log.map((h) => h.spill)).toEqual([undefined, { from: 'stomach', to: 'head' }]);
+  });
+
+  it('ends with a fall or your own grenade when that killed you, its hits as one row', () => {
+    const log: FightLog = [];
+    logFight(log, hit(5, CHEST, 10), 1, 10);
+    const fall = (zone: DamageEvent['zone'], amount: number) =>
+      ({ ...hit(0, zone, amount), cause: 'fall' }) as const;
+    let own = ownHit(null, fall(LEFT_LEG, 40), 20);
+    own = ownHit(own, fall(CHEST, 0), 20);
+    own = ownHit(own, fall(STOMACH, 5), 20);
+    logOwnDeath(log, own!, { from: LEFT_LEG, to: HEAD });
+    const [top, next] = lastCombat(log);
+    expect(top).toMatchObject({
+      other: 0,
+      killing: true,
+      damage: 45,
+      zones: ['left leg', 'stomach'],
+      spill: { from: 'left leg', to: 'head' },
+    });
+    expect(ownDeathName(top!)).toBe('Fall');
+    expect(next!.other).toBe(5);
+  });
+
+  it('keeps the fight you bled out from, however long after it', () => {
+    const log: FightLog = [];
+    logFight(log, hit(5, CHEST, 10), 1, 10);
+    logFight(log, hit(5, LEFT_LEG, 10), 1, 100 * TICK_RATE);
+    const bleed = {
+      ...ownHit(null, hit(0, LEFT_LEG, 8), 300 * TICK_RATE)!,
+      cause: 'bleed' as const,
+    };
+    logOwnDeath(log, bleed);
+    const rows = lastCombat(log);
+    expect(rows.map((h) => h.zones)).toEqual([['left leg'], ['left leg']]);
+    expect(rows[0]!.spill).toBeUndefined();
+    expect(ownDeathName(rows[0]!)).toBe('Bleeding');
   });
 
   it("adds up what the armor lost, a fully stopped round's too, kept from before it was", () => {

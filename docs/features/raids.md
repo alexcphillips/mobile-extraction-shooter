@@ -38,6 +38,8 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 
 ### The last fight
 - **A hit's armor figure is the durability it cost, not the HP the armor stopped** *(user's call)*: the HP figure read as wear anyway. It's what the hit took off, never what the armor has left: a party member could pass an enemy's armor state on, and that stays hidden.
+- **Bleeding out, a fall or your own grenade gets a fatal row too**, on top of the latest fight however long ago that was: you usually bleed out from its wounds. They have no row when they didn't kill you, and giving up has none.
+- **The fatal row says when a hit to a limb or the stomach killed by spilling over** to the head or chest: a gut shot that empties the head reads as unfair unless the screen says why.
 - **Only the two in a hit get its numbers** (HP lost, HP stopped, wear); anyone else who sees it gets the hit with the numbers zeroed (`eventsFor` in `net/view.ts`).
 
 ## Where it lives

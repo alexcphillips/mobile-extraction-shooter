@@ -507,7 +507,9 @@ function Ghost({ zones }: { zones: readonly string[] }) {
 /**
  * One hit of the last fight (2026-11-11). Taken (red): the body you were hit on, the HP and
  * the armor's durability lost on the left; who, from how far (and, the fatal one, with what) on the
- * right. Dealt (gray): mirrored, with who you hit and from how far on the left.
+ * right, with a line for a fatal hit to a limb or the stomach that killed by spilling over.
+ * Bleeding, a fall or your own grenade is a row only when it killed you, with no distance.
+ * Dealt (gray): mirrored, with who you hit and from how far on the left.
  */
 function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: ItemDb }) {
   const meters = hit.distance === undefined ? '—' : `${Math.round(hit.distance)}m`;
@@ -551,9 +553,16 @@ function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: It
             {round && ` | ${round}`}
           </span>
         )}
-        <span className="combat-from">
-          {hit.dealt ? 'Hits' : 'From'}: {meters}
-        </span>
+        {hit.spill && (
+          <span className="combat-spill">
+            {hit.spill.from} {hit.cause === 'bleed' ? 'bleed' : 'hit'}, spilled to {hit.spill.to}
+          </span>
+        )}
+        {hit.other !== 0 && (
+          <span className="combat-from">
+            {hit.dealt ? 'Hits' : 'From'}: {meters}
+          </span>
+        )}
       </div>
     </li>
   );

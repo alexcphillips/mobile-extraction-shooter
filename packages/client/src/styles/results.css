@@ -378,6 +378,16 @@
   text-transform: uppercase;
 }
 
+/* Why a hit to a limb or the stomach killed. */
+.combat-spill {
+  color: var(--text);
+  font-size: var(--fs-meta);
+}
+
+.combat-spill::first-letter {
+  text-transform: uppercase;
+}
+
 .combat-with,
 .combat-from {
   color: var(--text-soft);

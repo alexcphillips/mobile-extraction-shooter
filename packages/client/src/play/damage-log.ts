@@ -1,4 +1,4 @@
-import { TICK_RATE, ZONE_NAMES, type DamageEvent } from '@mes/shared';
+import { TICK_RATE, ZONE_NAMES, type DamageEvent, type DeathEvent } from '@mes/shared';
 
 /**
  * What hurt you in a raid, for the results screen after a death: one row per enemy and
@@ -68,11 +68,11 @@ export function logKiller(log: DamageLog, key: string): void {
  */
 export interface FightHit {
   tick: number;
-  /** The enemy's entity. */
+  /** The enemy's entity; 0 for what killed you with no enemy in it (logOwnDeath). */
   other: number;
   /** You hit them (else they hit you). */
   dealt: boolean;
-  cause: DamageEvent['cause'];
+  cause: DamageSource['cause'];
   /** Zones hit, by name, in order. */
   zones: string[];
   hits: number;
@@ -85,6 +85,8 @@ export interface FightHit {
   wear?: number;
   /** Their hit that killed you. */
   killing?: true;
+  /** The killing hit's zone and the one its damage spilled over to, by name (DeathEvent.spill). */
+  spill?: { from: string; to: string };
   /** Meters between shooter and target, when it landed (2026-11-11). */
   distance?: number;
   /** The shooter's gun (or KNIFE_ID) and the round, item ids, when known (2026-11-11). */
@@ -148,15 +150,57 @@ export function logFight(
   if (log.length > FIGHT_CAP) log.shift();
 }
 
-/** Marks their latest hit on you as the one that killed you. */
-export function logKillingHit(log: FightLog, other: number): void {
+/** Marks their latest hit on you as the one that killed you, by spillover if it was. */
+export function logKillingHit(log: FightLog, other: number, spill?: DeathEvent['spill']): void {
   for (let i = log.length - 1; i >= 0; i--) {
     const h = log[i]!;
     if (h.other === other && !h.dealt) {
       h.killing = true;
+      if (spill) nameSpill(h, spill);
       return;
     }
   }
+}
+
+/**
+ * Adds a tick's hit on you from a fall or your own grenade (`into`: the tick's so far). Kept
+ * out of the fight unless it kills you: see logOwnDeath.
+ */
+export function ownHit(into: FightHit | null, e: DamageEvent, tick: number): FightHit | null {
+  if (e.amount <= 0) return into;
+  const zone = zoneName(e);
+  if (!into)
+    return {
+      tick,
+      other: 0,
+      dealt: false,
+      cause: e.cause,
+      zones: [zone],
+      hits: 1,
+      damage: e.amount,
+      absorbed: e.absorbed,
+      wear: e.wear,
+    };
+  into.damage += e.amount;
+  into.absorbed += e.absorbed;
+  into.wear = (into.wear ?? 0) + e.wear;
+  if (!into.zones.includes(zone)) into.zones.push(zone);
+  return into;
+}
+
+/** Ends the fight with a death no enemy's hit made: a fall, your own grenade or bleeding. */
+export function logOwnDeath(log: FightLog, death: FightHit, spill?: DeathEvent['spill']): void {
+  log.push({ ...death, killing: true });
+  if (spill) nameSpill(log[log.length - 1]!, spill);
+}
+
+function nameSpill(h: FightHit, spill: NonNullable<DeathEvent['spill']>): void {
+  h.spill = { from: ZONE_NAMES[spill.from]!, to: ZONE_NAMES[spill.to]! };
+}
+
+/** What a row with no enemy in it is called. */
+export function ownDeathName(h: FightHit): string {
+  return h.cause === 'bleed' ? 'Bleeding' : h.cause === 'fall' ? 'Fall' : 'Your own grenade';
 }
 
 /** Hits more than 30 s apart are separate fights. */
@@ -164,14 +208,15 @@ export const COMBAT_GAP_TICKS = 30 * TICK_RATE;
 
 /**
  * The latest fight, with everyone in it, newest hit first (2026-11-11): back from the last
- * hit while each is within COMBAT_GAP_TICKS of the one after it.
+ * hit while each is within COMBAT_GAP_TICKS of the one after it. A death with no enemy in it
+ * is on top of the latest fight however long after: you bleed out from that fight's wounds.
  */
 export function lastCombat(log: FightLog, gap = COMBAT_GAP_TICKS): FightHit[] {
   const out: FightHit[] = [];
   for (let i = log.length - 1; i >= 0; i--) {
     const h = log[i]!;
     const next = out[out.length - 1];
-    if (next && next.tick - h.tick > gap) break;
+    if (next && next.other !== 0 && next.tick - h.tick > gap) break;
     out.push(h);
   }
   return out;

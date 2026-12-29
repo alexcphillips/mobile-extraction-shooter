@@ -11,6 +11,7 @@ import {
   LEFT_LEG,
   RIGHT_ARM,
   RIGHT_LEG,
+  STOMACH,
   TOTAL_HP,
   bleed,
   applyFall,
@@ -25,6 +26,7 @@ import {
   throughArmor,
   totalHp,
   wearArmor,
+  type Zone,
 } from './health';
 import { PUNCH, settleRecoil } from './recoil';
 import { createState, spawnCharacter, type Character, type SimState } from './state';
@@ -109,6 +111,21 @@ describe('damage', () => {
     expect(other.state.events.filter((e) => e.type === 'death')).toEqual([
       { type: 'death', target: other.c.id, by: 7 },
     ]);
+  });
+
+  it('says what a death by spillover came from and went to', () => {
+    const deaths = (zone: Zone, low: Zone) => {
+      const { state, c } = setup();
+      c.health.hp[zone] = 0;
+      c.health.hp[low] = 5;
+      dealDamage(state, c, zone, 60, 7);
+      return state.events.filter((e) => e.type === 'death');
+    };
+    expect(deaths(STOMACH, HEAD)).toMatchObject([{ by: 7, spill: { from: STOMACH, to: HEAD } }]);
+    expect(deaths(LEFT_LEG, CHEST)).toMatchObject([
+      { by: 7, spill: { from: LEFT_LEG, to: CHEST } },
+    ]);
+    expect(deaths(STOMACH, HEAD)[0]).not.toHaveProperty('head');
   });
 
   it('kills outright past armor and infinite health, once', () => {

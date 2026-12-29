@@ -1,6 +1,6 @@
 import { createItem, gearItems, newProfile, TICK_RATE } from '@mes/shared';
 import { loadItems, loadRaid, loadStartingKit } from '../content';
-import { showResults } from './results';
+import { showResults, type RaidResult } from './results';
 
 /**
  * Dev only (`?victory`): the victory screen with made-up results, to check its layout without
@@ -54,7 +54,8 @@ export function previewVictory(container: HTMLElement): void {
 
 /**
  * Dev only (`?defeat`): the defeat screen with a made-up last fight against two enemies
- * (npm run look -- --base "http://localhost:5180/?defeat").
+ * (npm run look -- --path "/?defeat"); `?defeat=bleed` and `?defeat=fall` for a death with no
+ * enemy's hit in it.
  */
 export function previewDefeat(container: HTMLElement): void {
   container.style.zIndex = '50';
@@ -85,9 +86,10 @@ export function previewDefeat(container: HTMLElement): void {
     distance,
     ...more,
   });
-  const combat = [
-    hit(611, 'PMC', false, ['head'], 74, 2.4, 38, {
+  const combat: NonNullable<RaidResult['combat']> = [
+    hit(611, 'PMC', false, ['stomach'], 69, 0, 38, {
       killing: true,
+      spill: { from: 'stomach', to: 'head' },
       weapon: 'm416',
       ammo: 'ammo-556x45',
     }),
@@ -97,12 +99,25 @@ export function previewDefeat(container: HTMLElement): void {
     hit(604, 'Scav', false, ['left leg'], 22, 0, 12),
     hit(603, 'Scav', true, ['head'], 40, 12.6, 12),
   ];
+  const own = new URLSearchParams(location.search).get('defeat');
+  if (own === 'bleed' || own === 'fall') {
+    const bled = own === 'bleed';
+    const from = bled ? 'left leg' : 'right leg';
+    combat[0] = {
+      ...hit(611, bled ? 'Bleeding' : 'Fall', false, [from], bled ? 14 : 52, 0, 0),
+      other: 0,
+      cause: own,
+      killing: true,
+      spill: { from, to: 'head' },
+    };
+  }
+  const killedBy = own === 'bleed' ? 'Bled out' : own === 'fall' ? 'From a fall' : 'PMC';
   showResults(
     container,
     {
       how: 'killed',
-      detail: 'by a PMC',
-      killedBy: 'PMC',
+      detail: killedBy,
+      killedBy,
       seconds: 611,
       kills: 2,
       killList: [
