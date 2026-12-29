@@ -235,6 +235,7 @@ export {
   markBrought,
   settleFound,
   limitFoundTo,
+  foundParts,
   investigateInReach,
   investigatedBy,
   keptGear,

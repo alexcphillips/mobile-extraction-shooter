@@ -5,24 +5,22 @@
   "vendor": "attachments-vendor",
   "requires": ["spare-relays"],
   "minLevel": 3,
-  "description": "Voltex kept a server room in the office tower, third floor. Find me the door and see that it's still shut. If it is, I know somebody with a key.",
+  "description": "Voltex kept a server room in the office tower, third floor. The lock on its door still logs every card that opened it. Copy the log. It's slow, and there are only two stairs down, so mind who hears you.",
   "objectives": [
     {
-      "id": "door",
-      "type": "investigate",
+      "id": "door-log",
+      "type": "use",
+      "action": "interact",
       "map": "calder",
       "marker": "calder-quest-server-door",
-      "text": "Find the Voltex server room's door in the office building"
+      "seconds": 10,
+      "survive": true,
+      "text": "Copy the log on the Voltex server room's door and get out alive"
     }
   ],
   "rewards": {
-    "money": 2000,
-    "items": [
-      {
-        "item": "voltex-server-key",
-        "left": 1
-      }
-    ],
+    "money": 10000,
+    "items": [],
     "rep": 0.1,
     "xp": 1500
   }

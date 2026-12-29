@@ -1,41 +1,20 @@
 {
   "formatVersion": 1,
   "id": "long-way-round",
-  "name": "The long way round",
+  "name": "Hard hats",
   "vendor": "armorer",
   "requires": ["the-register"],
   "minLevel": 5,
-  "description": "The middle's where everyone looks. Walk the edges for me: the museum, the hunting store, the laundromat. A place only counts if you come back to tell me about it.",
+  "description": "People swear by the helmets I sell them. I'd like to know what happens to everyone who didn't buy one. Four of them, one clean shot to the head each. Any gun, anywhere.",
   "objectives": [
     {
-      "id": "museum",
-      "type": "discover",
-      "map": "calder",
-      "where": {
-        "zone": "museum"
+      "id": "heads",
+      "type": "eliminate",
+      "count": 4,
+      "conditions": {
+        "hit": ["head"]
       },
-      "text": "Go into the museum and get out alive",
-      "survive": true
-    },
-    {
-      "id": "hunting",
-      "type": "discover",
-      "map": "calder",
-      "where": {
-        "zone": "hunting"
-      },
-      "text": "Go into the hunting store and get out alive",
-      "survive": true
-    },
-    {
-      "id": "laundromat",
-      "type": "discover",
-      "map": "calder",
-      "where": {
-        "zone": "laundromat"
-      },
-      "text": "Go into the laundromat and get out alive",
-      "survive": true
+      "text": "Kill anyone with a headshot"
     }
   ],
   "rewards": {

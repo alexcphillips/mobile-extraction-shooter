@@ -84,8 +84,14 @@ export function matchQueue(
   return { matches, next };
 }
 
-/** What the queue sends a player: how many are waiting, then the room their raid is in. */
-export type FromQueue = { t: 'waiting'; players: number } | { t: 'match'; room: string };
+/**
+ * What the queue sends a player: how many are waiting, then the room their raid is in, or
+ * that someone in their party left the queue, which takes the whole party out.
+ */
+export type FromQueue =
+  | { t: 'waiting'; players: number }
+  | { t: 'match'; room: string }
+  | { t: 'called-off' };
 
-/** What a player sends the queue: leaving it (before a match), to call the raid off. */
+/** What a player sends the queue: leaving it (before a match), which calls the raid off for their whole group. */
 export type ToQueue = { t: 'leave' };

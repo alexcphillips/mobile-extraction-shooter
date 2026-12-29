@@ -14,6 +14,7 @@ import {
 } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
 import { call } from '../account';
+import { fittedParts } from './fitted-parts';
 import { Button, Money, NumberField, Panel, QuantitySlider, Notice } from './kit';
 import { formatMoney } from './money';
 
@@ -55,6 +56,7 @@ export function ListingForm({
 }): ReactNode {
   const def = itemDef(items, item.item);
   const floor = marketFloor(items, item);
+  const parts = fittedParts(items, item);
   const [price, setPrice] = useState(floor);
   const [count, setCount] = useState(start ?? item.count);
   const [cheapest, setCheapest] = useState<MarketListing[] | null>(null);
@@ -126,6 +128,9 @@ export function ListingForm({
         </>
       }
     >
+      {parts.length > 0 && (
+        <Notice kind="warn">Sells with what's fitted to it: {parts.join(', ')}.</Notice>
+      )}
       {sellNow > 0 && (
         <div className="listing-row listing-now">
           <span className="listing-label">Sell now</span>

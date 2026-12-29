@@ -53,24 +53,20 @@ export function questZones(checkpointNodes) {
 export function questMarkers(street) {
   const marker = (id, x, y, z) => ({ type: 'questMarker', id, pos: [x, y, z] });
   return [
-    // the Voltex server room (floor 3, behind its key): among the racks, out of reach
-    // through the shut door (scripts/quest-climb.mjs checks it)
-    marker('calder-quest-servers', 177.8, street + 2 * DECK, 201.3),
-    // its door from the corridor
+    // the locked Voltex server room's door, from the corridor (floor 3)
     marker('calder-quest-server-door', 171.8, street + 2 * DECK, 202),
     // the hotel ballroom's registration desks
     marker('calder-quest-registration', 168, street, 110.2),
     // the supermarket's aid depot: among the pallets off the trucks
     marker('calder-quest-aid-depot', 239.6, street, 98.6),
-    // the bank's safe deposit room (the vault level, behind its key): well inside, likewise
-    marker('calder-quest-deposit', 117.2, street - RISE, 156.3),
-    // its door from the vault lobby
+    // the bank's locked safe deposit room's door, from the vault lobby
     marker('calder-quest-deposit-door', 117, street - RISE, 150.8),
     // the laundromat's decontamination showers
     marker('calder-quest-showers', 134, street, 39.8),
     // the museum's back store upstairs: by the metal shelving
     marker('calder-quest-dead-drop', 298, street + 4.3, 247.6),
-    // the hotel's command room (upstairs, behind its key): by the operations table
+    // the hotel's command room (upstairs, behind its key): by the operations table, out of
+    // reach through the shut door (scripts/quest-climb.mjs checks it)
     marker('calder-quest-command-list', 167.3, street + 3.6, 89.3),
   ];
 }

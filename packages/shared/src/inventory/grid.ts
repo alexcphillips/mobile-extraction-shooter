@@ -49,7 +49,15 @@ export interface Item {
    * new: the raid's gains leave it out (2026-11-11).
    */
   refound?: true;
+  /**
+   * Guns: the same marks for what's fitted, by slot, kept for when a part comes off.
+   * Stored: found, or none. In a raid: brought or refound; unmarked, it's from the raid.
+   */
+  partMarks?: Partial<Record<AttachmentSlot, PartMark>>;
 }
+
+/** A fitted part's mark (Item.partMarks), named as the item's own are. */
+export type PartMark = 'found' | 'brought' | 'refound';
 
 /**
  * Whether two items can share a stack: the same item, both found or both not. Stored items

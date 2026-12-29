@@ -8,36 +8,37 @@ import {
   objectiveProgress,
   objectiveText,
   questStatus,
-  questUnderLevel,
   type ItemDb,
   type ProfileResponse,
   type QuestDef,
-  type QuestStatus,
+  type QuestObjective,
   type VendorDef,
 } from '@mes/shared';
 import { useState, type ReactNode } from 'react';
 import { ItemTile } from './item-tile';
-import { Button, ChipRow, ConfirmButton, Empty, Icon, Money, ProgressBar, Tag } from './kit';
+import {
+  Button,
+  ConfirmButton,
+  Empty,
+  Icon,
+  ListRow,
+  Money,
+  Page,
+  ProgressBar,
+  Tag,
+  type PageBar,
+} from './kit';
 import { formatMoney } from './money';
+import { nextQuestLevel, objectiveDone, openQuests, type QuestEntry } from './quest-groups';
+import { Emblem, vendorColor } from './vendor-emblem';
 
 /*
- * Quests between raids (session 14): each vendor's quests, in a chain. Accept
- * one, hand items over from the stash (a second tap confirms, as they're gone), and claim
- * the rewards into the stash once every objective is done. Progress in raids comes with
- * the raid's result (14b). Reworked 2026-11-06 after Tarkov's tasks: the vendors who give
- * quests down the side with a count ready to hand in, tabs for active, available, done or
- * all, and each quest a card with its objectives' progress bars and its rewards as tiles.
- * Since 2026-11-10 there's no page of its own: it's the Quests tab of a vendor's page.
+ * Quests between raids: the Quests page has every vendor's, and a vendor's Quests tab only
+ * its own, both drawn by QuestBoard. Each open quest says where its next step is and they're
+ * in that order; quests not open yet aren't shown, and finished ones are folded at the end. Hand-overs come from the stash (a second tap confirms,
+ * as they're gone) and rewards are claimed into it. Progress in raids comes with the raid's
+ * result.
  */
-
-/** The order quests are listed in: what needs doing first, done ones last. */
-const ORDER: Record<QuestStatus, number> = {
-  ready: 0,
-  active: 1,
-  available: 2,
-  locked: 3,
-  done: 4,
-};
 
 /** How many quests are ready to claim, active, and new (taken from the menu's Quests button). */
 export function questCounts(
@@ -95,21 +96,6 @@ function Rewards({ items, q }: { items: ItemDb; q: QuestDef }): ReactNode {
   );
 }
 
-/** Which quests the page shows (2026-11-06, as Tarkov's task tabs). */
-type Show = 'open' | 'available' | 'done' | 'all';
-const SHOWS: readonly [Show, string][] = [
-  ['open', 'Active'],
-  ['available', 'Available'],
-  ['done', 'Done'],
-  ['all', 'All'],
-];
-const SHOWN: Record<Show, (s: QuestStatus) => boolean> = {
-  open: (s) => s === 'active' || s === 'ready',
-  available: (s) => s === 'available' || s === 'locked',
-  done: (s) => s === 'done',
-  all: () => true,
-};
-
 /** A vendor's quests by how they stand: ready to hand in, new, active, done, all. */
 export function vendorQuestCounts(
   quests: readonly QuestDef[],
@@ -129,257 +115,328 @@ export function vendorQuestCounts(
   return out;
 }
 
-/**
- * A vendor's quests, as the Quests tab of its page (2026-11-10, the user's call: quests
- * live inside the vendors, as Tarkov's trader screen has them). A chip row for active,
- * available, done or all; each quest a card. A quest under way leads with its objectives
- * and what each still needs (how many you have, what to hand over); a new one leads with
- * its pitch; a locked one shows dimmed with a lock tag naming what opens it.
- */
-export function TraderQuests({
-  vendor,
-  vendors,
-  quests,
-  items,
-  me,
-  onAccept,
-  onHandOver,
-  onComplete,
-}: {
-  vendor: VendorDef;
-  /** Every vendor, to name whose quest a locked one waits on. */
+/** What can be done with a quest. Each resolves when done or refused. */
+export interface QuestActions {
+  accept: (q: QuestDef) => Promise<void>;
+  handOver: (q: QuestDef, objective: string) => Promise<void>;
+  complete: (q: QuestDef) => Promise<void>;
+}
+
+interface BoardProps {
   vendors: readonly VendorDef[];
   quests: readonly QuestDef[];
   items: ItemDb;
   me: ProfileResponse;
-  /** Each resolves when done or refused. */
-  onAccept: (q: QuestDef) => Promise<void>;
-  onHandOver: (q: QuestDef, objective: string) => Promise<void>;
-  onComplete: (q: QuestDef) => Promise<void>;
-}): ReactNode {
-  const p = me.profile;
-  const all = quests
-    .filter((q) => q.vendor === vendor.id)
-    .map((q) => ({ q, status: questStatus(p, q) }))
-    .sort((a, b) => ORDER[a.status] - ORDER[b.status]);
-  // Opens on what's under way when there is some, else on everything.
-  const [show, setShow] = useState<Show>(() =>
-    all.some((x) => SHOWN.open(x.status)) ? 'open' : 'all',
+  /** The maps by id and name, in their order. */
+  maps: ReadonlyMap<string, string>;
+  actions: QuestActions;
+}
+
+/** The Quests page: every vendor's quests in one place. */
+export function QuestsPage({
+  notice,
+  onBack,
+  bar,
+  ...board
+}: BoardProps & { notice: string | null; onBack: () => void; bar: PageBar }): ReactNode {
+  return (
+    <Page title="Quests" onBack={onBack} current="quests" bar={bar} notice={notice}>
+      <div className="quests-body">
+        <QuestBoard {...board} />
+      </div>
+    </Page>
   );
-  // One action at a time: `${quest}/${objective}` of the one running.
+}
+
+/**
+ * The open quests as cards, then the finished ones folded behind a line: every vendor's, or
+ * one vendor's on its Quests tab.
+ */
+export function QuestBoard({
+  vendor,
+  vendors,
+  quests: all,
+  items,
+  me,
+  maps,
+  actions,
+}: BoardProps & { vendor?: VendorDef }): ReactNode {
+  const p = me.profile;
+  const quests = vendor ? all.filter((q) => q.vendor === vendor.id) : all;
+  const [showDone, setShowDone] = useState(false);
+  // One action at a time, by the key of the one running.
   const [busy, setBusy] = useState<string | null>(null);
   const run = (key: string, fn: () => Promise<void>): Promise<void> => {
     if (busy) return Promise.resolve();
     setBusy(key);
     return fn().finally(() => setBusy(null));
   };
-  const list = all.filter((x) => SHOWN[show](x.status));
-  if (!all.length) return <Empty>{vendor.name} has no work for you yet.</Empty>;
+  const open = openQuests(quests, p, maps);
+  const done: QuestEntry[] = quests
+    .filter((q) => questStatus(p, q) === 'done')
+    .map((q) => ({ q, status: 'done' }));
+  const cards = (list: readonly QuestEntry[]): ReactNode => (
+    <ul className="quests-list">
+      {list.map((e) => (
+        <QuestCard
+          key={e.q.id}
+          entry={e}
+          giver={vendor ? undefined : vendors.find((v) => v.id === e.q.vendor)}
+          items={items}
+          me={me}
+          busy={busy}
+          run={run}
+          actions={actions}
+        />
+      ))}
+    </ul>
+  );
+  const nextLevel = nextQuestLevel(quests, p);
   return (
     <>
-      <div className="ui-tools">
-        <ChipRow
-          label="Show"
-          chips={SHOWS.map(([id, label]) => ({
-            id,
-            label: `${label} ${all.filter((x) => SHOWN[id](x.status)).length}`,
-          }))}
-          on={show}
-          onPick={(id) => setShow(id as Show)}
-        />
-      </div>
-      <ul className="quests-list">
-        {list.map(({ q, status }) => {
-          const locked = status === 'locked';
-          const before = q.requires
-            .filter((r) => p.quests[r]?.status !== 'done')
-            .map((r) => {
-              const need = quests.find((x) => x.id === r);
-              if (!need) return r;
-              const giver =
-                need.vendor !== vendor.id && vendors.find((v) => v.id === need.vendor)?.name;
-              return giver ? `${need.name} (${giver})` : need.name;
-            });
-          const pitch = <p className="quests-text">{q.description}</p>;
-          const under = status === 'active' || status === 'ready' || status === 'done';
-          return (
-            <li key={q.id} className={`quests-quest ${status}`}>
-              <div className="quests-head">
-                <span className="quests-name">{q.name}</span>
-                <QuestState
-                  status={status}
-                  requirement={[
-                    questUnderLevel(p, q) && `Level ${q.minLevel}`,
-                    before.length > 0 && `after ${before.join(' and ')}`,
-                  ]
-                    .filter(Boolean)
-                    .join(', ')}
-                />
-              </div>
-              {!locked && (
-                <>
-                  {!under && pitch}
-                  {q.gives && (
-                    <p className="quests-gives">
-                      {status === 'available' ? 'Hands you' : 'Handed you'}:{' '}
-                      {q.gives
-                        .map(
-                          (g) =>
-                            `${items.get(g.item)?.name ?? g.item}${(g.count ?? 1) > 1 ? ` ×${g.count}` : ''}`,
-                        )
-                        .join(', ')}{' '}
-                      (kept in your quest items till used)
-                    </p>
-                  )}
-                  <ul className="quests-objectives">
-                    {q.objectives.map((o) => {
-                      const goal = objectiveGoal(o);
-                      const got = Math.min(goal, objectiveProgress(p, q, o));
-                      const key = `${q.id}/${o.id}`;
-                      const have =
-                        o.type === 'handOver'
-                          ? handOverCount(p, o)
-                          : o.type === 'pay'
-                            ? p.money >= o.amount
-                              ? 1
-                              : 0
-                            : o.type === 'build'
-                              ? buildCount(p, items, o)
-                              : 0;
-                      const give = Math.min(have, goal - got);
-                      const giving =
-                        (o.type === 'handOver' || o.type === 'pay' || o.type === 'build') &&
-                        status === 'active' &&
-                        got < goal &&
-                        stepOpen(p, q, o);
-                      const later = status === 'active' && got < goal && !stepOpen(p, q, o);
-                      return [
-                        o.type === 'extract' && o.find && (
-                          <li key={`${o.id}/find`} className={got >= goal ? 'done' : ''}>
-                            <span className="quests-tick">{got >= goal ? '✓' : '○'}</span>
-                            <span className="quests-objective">{o.find}</span>
-                          </li>
-                        ),
-                        <li key={o.id} className={got >= goal ? 'done' : ''}>
-                          <span className="quests-tick">{got >= goal ? '✓' : '○'}</span>
-                          <span className="quests-objective">
-                            {objectiveText(items, o)}
-                            {status !== 'available' && (
-                              <span className="quests-progress">
-                                <ProgressBar
-                                  className="vendors-bar-track"
-                                  value={got}
-                                  max={goal}
-                                  tone={got >= goal ? 'gain' : 'vendor'}
-                                />
-                                {got} / {goal}
-                                {giving && o.type === 'handOver' && (
-                                  <span className="quests-have">
-                                    {have ? `${have} in stash` : 'None in stash'}
-                                  </span>
-                                )}
-                                {giving && o.type === 'build' && (
-                                  <span className="quests-have">
-                                    {have ? `${have} built in stash` : 'None built like that'}
-                                  </span>
-                                )}
-                                {giving && o.type === 'pay' && !have && (
-                                  <span className="quests-have">Not enough money</span>
-                                )}
-                                {later && <span className="quests-have">Later step</span>}
-                                {(o.type === 'extract' || o.type === 'use') &&
-                                  o.item &&
-                                  got < goal &&
-                                  pouchCount(p.gear, o.item) > 0 && (
-                                    <span className="quests-have">In your quest items</span>
-                                  )}
-                              </span>
-                            )}
-                          </span>
-                          {giving && give > 0 && (
-                            <ConfirmButton
-                              disabled={busy !== null}
-                              label={
-                                o.type === 'pay'
-                                  ? 'Pay'
-                                  : o.type === 'build'
-                                    ? 'Hand over'
-                                    : `Hand over ${give}`
-                              }
-                              confirm={
-                                o.type === 'pay'
-                                  ? `Pay ${formatMoney(o.amount)}?`
-                                  : o.type === 'build'
-                                    ? 'Hand over the gun?'
-                                    : `Hand over ${give}?`
-                              }
-                              onConfirm={() => run(key, () => onHandOver(q, o.id))}
-                            />
-                          )}
-                        </li>,
-                      ];
-                    })}
-                  </ul>
-                  {under && pitch}
-                </>
-              )}
-              <div className="quests-foot">
-                <Rewards items={items} q={q} />
-                {status === 'available' && (
-                  <Button
-                    busy={busy === q.id}
-                    disabled={busy !== null}
-                    onClick={() => run(q.id, () => onAccept(q))}
-                  >
-                    Accept
-                  </Button>
-                )}
-                {status === 'ready' && (
-                  <Button
-                    busy={busy === q.id}
-                    disabled={busy !== null}
-                    onClick={() => run(q.id, () => onComplete(q))}
-                  >
-                    Hand in
-                  </Button>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {!list.length && <Empty>{EMPTY[show]}</Empty>}
+      {open.length ? (
+        cards(open)
+      ) : (
+        <Empty>
+          {nextLevel !== null
+            ? `Nothing right now. The next quest opens at PMC level ${nextLevel}.`
+            : vendor
+              ? `${vendor.name} has nothing for you right now. Quests for other vendors may open more.`
+              : 'No quests right now.'}
+        </Empty>
+      )}
+      {done.length > 0 && (
+        <>
+          <ListRow
+            name="Finished"
+            value={done.length}
+            open={showDone}
+            onClick={() => setShowDone(!showDone)}
+          />
+          {showDone && <div className="quests-finished">{cards(done)}</div>}
+        </>
+      )}
     </>
   );
 }
 
-/** What an empty filter says will fill it. */
-const EMPTY: Record<Show, string> = {
-  open: 'Nothing under way: accept a quest from Available.',
-  available: 'Nothing new to take.',
-  done: 'Quests you hand in show here.',
-  all: 'Nothing here.',
-};
-
 /**
- * Where a quest stands, by its name: ready to hand in (gain), NEW (the new tag), done, or
- * a lock tag naming what opens it. Under way says nothing: its objectives say it.
+ * A quest: its name, where to go and what's left to do, always in view. A tap on its head opens what it's
+ * about and its rewards; a new one starts open, as that's what taking it is decided on.
  */
-function QuestState({
-  status,
-  requirement,
+function QuestCard({
+  entry: { q, status, place },
+  giver,
+  items,
+  me,
+  busy,
+  run,
+  actions,
 }: {
-  status: QuestStatus;
-  requirement: string;
+  entry: QuestEntry;
+  /** The vendor who gives it, where the page isn't that vendor's own. */
+  giver: VendorDef | undefined;
+  items: ItemDb;
+  me: ProfileResponse;
+  busy: string | null;
+  run: (key: string, fn: () => Promise<void>) => Promise<void>;
+  actions: QuestActions;
 }): ReactNode {
-  if (status === 'ready') return <span className="quests-state ready">Ready to hand in</span>;
-  if (status === 'available') return <Tag kind="new">New</Tag>;
-  if (status === 'done') return <span className="quests-state">Done</span>;
-  if (status === 'locked')
-    return (
-      <Tag kind="lock">
-        <Icon name="lock" size={10} /> {requirement || 'Locked'}
-      </Tag>
-    );
-  return null;
+  // Till tapped, a card is open or not by how the quest stands.
+  const [picked, setPicked] = useState<boolean | null>(null);
+  const open = picked ?? status === 'available';
+  const doneSteps = q.objectives.filter((o) => objectiveDone(me.profile, q, o)).length;
+  return (
+    <li
+      className={`quests-quest ${status}`}
+      style={giver && { ['--vendor' as string]: vendorColor(giver) }}
+    >
+      <button
+        type="button"
+        className="quests-head"
+        aria-expanded={open}
+        onClick={() => setPicked(!open)}
+      >
+        {giver && <Emblem vendor={giver} small />}
+        <span className="quests-title">
+          <span className="quests-name">{q.name}</span>
+          <span className="quests-meta">
+            {giver?.name}
+            {giver && status !== 'done' && ' · '}
+            {status === 'ready' ? (
+              <span className="quests-ready">Ready to hand in</span>
+            ) : (
+              status !== 'done' && <span className="quests-place">{place}</span>
+            )}
+          </span>
+        </span>
+        {status === 'available' && <Tag kind="new">New</Tag>}
+        {status === 'active' && q.objectives.length > 1 && (
+          <span className="quests-state">
+            {doneSteps} of {q.objectives.length} done
+          </span>
+        )}
+        <Icon name="chevron" size={14} />
+      </button>
+      {(open || (status !== 'done' && status !== 'ready')) && (
+        <ul className="quests-objectives">
+          {q.objectives.map((o) => (
+            <Objective
+              key={o.id}
+              q={q}
+              o={o}
+              // A finished quest's progress isn't kept: all of it is done.
+              status={status}
+              items={items}
+              me={me}
+              busy={busy !== null}
+              onGive={() => run(`${q.id}/${o.id}`, () => actions.handOver(q, o.id))}
+            />
+          ))}
+        </ul>
+      )}
+      {open && (
+        <>
+          <p className="quests-text">{q.description}</p>
+          {q.gives && (
+            <p className="quests-gives">
+              {status === 'available' ? 'Hands you' : 'Handed you'}:{' '}
+              {q.gives
+                .map(
+                  (g) =>
+                    `${items.get(g.item)?.name ?? g.item}${(g.count ?? 1) > 1 ? ` ×${g.count}` : ''}`,
+                )
+                .join(', ')}{' '}
+              (kept in your quest items till used)
+            </p>
+          )}
+        </>
+      )}
+      {(open || status === 'ready') && (
+        <div className="quests-foot">
+          <Rewards items={items} q={q} />
+          {status === 'available' && (
+            <Button
+              busy={busy === q.id}
+              disabled={busy !== null}
+              onClick={() => run(q.id, () => actions.accept(q))}
+            >
+              Accept
+            </Button>
+          )}
+          {status === 'ready' && (
+            <Button
+              busy={busy === q.id}
+              disabled={busy !== null}
+              onClick={() => run(q.id, () => actions.complete(q))}
+            >
+              Hand in
+            </Button>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+/** One thing a quest asks: a tick, what it is, how far along, and the button to give it. */
+function Objective({
+  q,
+  o,
+  status,
+  items,
+  me,
+  busy,
+  onGive,
+}: {
+  q: QuestDef;
+  o: QuestObjective;
+  status: QuestEntry['status'];
+  items: ItemDb;
+  me: ProfileResponse;
+  busy: boolean;
+  onGive: () => Promise<void>;
+}): ReactNode {
+  const p = me.profile;
+  const goal = objectiveGoal(o);
+  const got = status === 'done' ? goal : Math.min(goal, objectiveProgress(p, q, o));
+  const done = got >= goal;
+  const now = status === 'active' && !done && stepOpen(p, q, o);
+  const later = status === 'active' && !done && !now;
+  const have = !now
+    ? 0
+    : o.type === 'handOver'
+      ? handOverCount(p, o)
+      : o.type === 'pay'
+        ? Number(p.money >= o.amount)
+        : o.type === 'build'
+          ? buildCount(p, items, o)
+          : 0;
+  const give = Math.min(have, goal - got);
+  const note = later
+    ? 'After the steps above'
+    : !now
+      ? null
+      : o.type === 'handOver'
+        ? have
+          ? `${have} in stash`
+          : 'None in stash'
+        : o.type === 'build'
+          ? have
+            ? `${have} built in stash`
+            : 'None built like that'
+          : o.type === 'pay'
+            ? have
+              ? null
+              : 'Not enough money'
+            : (o.type === 'extract' || o.type === 'use') && o.item && pouchCount(p.gear, o.item) > 0
+              ? 'In your quest items'
+              : null;
+  // A count is worth a bar; a single thing to do is said by its tick.
+  const counted = goal > 1 && now;
+  const tick = <span className="quests-tick">{done ? '✓' : '○'}</span>;
+  const cls = done ? 'done' : later ? 'later' : '';
+  return (
+    <>
+      {o.type === 'extract' && o.find && (
+        <li className={cls}>
+          {tick}
+          <span className="quests-objective">{o.find}</span>
+        </li>
+      )}
+      <li className={cls}>
+        {tick}
+        <span className="quests-objective">
+          {objectiveText(items, o)}
+          {(counted || note) && (
+            <span className="quests-progress">
+              {counted && (
+                <>
+                  <ProgressBar className="vendors-bar-track" value={got} max={goal} tone="vendor" />
+                  {got} / {goal}
+                </>
+              )}
+              {note && <span className="quests-have">{note}</span>}
+            </span>
+          )}
+        </span>
+        {give > 0 && (
+          <ConfirmButton
+            disabled={busy}
+            label={
+              o.type === 'pay' ? 'Pay' : o.type === 'build' ? 'Hand over' : `Hand over ${give}`
+            }
+            confirm={
+              o.type === 'pay'
+                ? `Pay ${formatMoney(o.amount)}?`
+                : o.type === 'build'
+                  ? 'Hand over the gun?'
+                  : `Hand over ${give}?`
+            }
+            onConfirm={onGive}
+          />
+        )}
+      </li>
+    </>
+  );
 }

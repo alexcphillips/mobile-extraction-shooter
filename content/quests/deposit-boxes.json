@@ -5,14 +5,14 @@
   "vendor": "fence",
   "requires": ["field-dressing"],
   "minLevel": 5,
-  "description": "Somebody drilled at that room and gave up. The wall held. You've a key now, good for one turn: keep it in your vault till you're down there. Get inside, and tell me what's left.",
+  "description": "Some of the bank's box holders emptied them before they ran, and not all of them got far. Their gold is turning up all over the city. Bring me a coin you found yourself, not one off a counter.",
   "objectives": [
     {
-      "id": "room",
-      "type": "investigate",
-      "map": "calder",
-      "marker": "calder-quest-deposit",
-      "text": "Get into the bank's safe deposit room"
+      "id": "coin",
+      "type": "handOver",
+      "item": "gold-coin",
+      "count": 1,
+      "foundInRaid": true
     }
   ],
   "rewards": {

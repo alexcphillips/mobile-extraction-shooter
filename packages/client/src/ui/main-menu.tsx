@@ -101,7 +101,7 @@ import {
 } from './raid-screen';
 import { CATEGORIES, countHits, searcher, type Category } from './stash-search';
 import { CategoryIcon } from './category-icons';
-import { questCounts, questsLine } from './quests-page';
+import { questCounts, QuestsPage, questsLine, type QuestActions } from './quests-page';
 import { VendorsPage } from './vendors-page';
 import { MarketPage, type MarketStart } from './market-page';
 import { DeployLoot } from './deploy-loot';
@@ -168,6 +168,7 @@ type Page =
   | 'menu'
   | 'stash'
   | 'vendors'
+  | 'quests'
   | 'market'
   | 'mail'
   | 'hangar'
@@ -509,11 +510,38 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         : navigate('market', { marketStart: { ids, label } }),
   };
 
+  const progress = (r: ProfileResponse, q: QuestDef, o: string): number => {
+    const s = r.profile.quests[q.id];
+    return s?.status === 'active' ? (s.progress[o] ?? 0) : 0;
+  };
+  /** Quest actions, from the Quests page or a vendor's Quests tab. */
+  const questActions: QuestActions = {
+    accept: (q) =>
+      saver
+        .acceptQuest(q.id)
+        .then(
+          (r) => reopen(r, startPage, `Accepted ${q.name}.`),
+          refused(`${q.name} wasn't accepted`),
+        ),
+    handOver: (q, o) => {
+      const before = progress(me, q, o);
+      return saver.handOver(q.id, o).then((r) => {
+        const def = q.objectives.find((x) => x.id === o);
+        const name = def && def.type === 'handOver' ? itemDef(opts.items, def.item).name : 'items';
+        reopen(r, startPage, `Handed over ${progress(r, q, o) - before} × ${name}.`);
+      }, refused('Nothing was handed over'));
+    },
+    complete: (q) =>
+      saver
+        .completeQuest(q.id, startPage)
+        .then(
+          (r) => reopen(r, startPage, `${q.name} is done. The rewards are in your stash.`),
+          refused(`${q.name} wasn't handed in`),
+        ),
+  };
+  const mapNames = new Map(opts.raids.map((r) => [r.map, r.name]));
+
   if (page === 'vendors') {
-    const progress = (r: ProfileResponse, q: QuestDef, o: string): number => {
-      const s = r.profile.quests[q.id];
-      return s?.status === 'active' ? (s.progress[o] ?? 0) : 0;
-    };
     return (
       <VendorsPage
         key={jump}
@@ -543,31 +571,24 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
               refused(`${name} wasn't bought`),
             );
         }}
-        onAccept={(q) =>
-          saver
-            .acceptQuest(q.id)
-            .then(
-              (r) => reopen(r, startPage, `Accepted ${q.name}.`),
-              refused(`${q.name} wasn't accepted`),
-            )
-        }
-        onHandOver={(q, o) => {
-          const before = progress(me, q, o);
-          return saver.handOver(q.id, o).then((r) => {
-            const def = q.objectives.find((x) => x.id === o);
-            const name =
-              def && def.type === 'handOver' ? itemDef(opts.items, def.item).name : 'items';
-            reopen(r, startPage, `Handed over ${progress(r, q, o) - before} × ${name}.`);
-          }, refused('Nothing was handed over'));
-        }}
-        onComplete={(q) =>
-          saver
-            .completeQuest(q.id, startPage)
-            .then(
-              (r) => reopen(r, startPage, `${q.name} is done. The rewards are in your stash.`),
-              refused(`${q.name} wasn't handed in`),
-            )
-        }
+        questActions={questActions}
+        maps={mapNames}
+      />
+    );
+  }
+  if (page === 'quests') {
+    return (
+      <QuestsPage
+        key={jump}
+        vendors={opts.vendors}
+        quests={opts.quests}
+        items={opts.items}
+        me={me}
+        maps={mapNames}
+        actions={questActions}
+        notice={notice}
+        onBack={goBack}
+        bar={bar}
       />
     );
   }
@@ -867,14 +888,18 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       label: 'Vendors',
       icon: 'vendors',
       disabled: !opts.vendors.length,
-      // Quests live inside the vendors (2026-11-10), so their badges and line are here:
-      // green for ready to hand in, red for new.
+      title: opts.vendors.map((v) => v.name).join(' · ') || 'None yet',
+      onClick: () => navigate('vendors'),
+    },
+    {
+      id: 'quests',
+      label: 'Quests',
+      icon: 'quests',
+      disabled: !opts.quests.length,
       ready: questCounts(opts.quests, me).ready,
       badge: questCounts(opts.quests, me).fresh,
-      title: opts.quests.length
-        ? questsLine(opts.quests, me)
-        : opts.vendors.map((v) => v.name).join(' · ') || 'None yet',
-      onClick: () => navigate('vendors'),
+      title: questsLine(opts.quests, me),
+      onClick: () => navigate('quests'),
     },
     {
       id: 'market',

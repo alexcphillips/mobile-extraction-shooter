@@ -28,7 +28,7 @@ import {
   type ItemDb,
   type WeaponDef,
 } from '../content/items';
-import type { Item } from '../inventory/grid';
+import type { Item, PartMark } from '../inventory/grid';
 import { createRng, keyedHash, nextFloat, type Rng } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
@@ -445,6 +445,7 @@ export function attach(w: WeaponState, items: ItemDb, id: string, slot?: Attachm
   if (isSightSlot(at) && w.attachments[at] !== id) delete w.sight;
   const was = w.attachments[at];
   w.attachments[at] = id;
+  setPartMark(w, at, undefined);
   // A stock going on unfolds the gun: the factory one may have been folded (AT-1b).
   if (at === 'stock') delete w.folded;
   return changesRounds(items, at, was, id) ? magazineChanged(w, items) : 0;
@@ -461,6 +462,7 @@ export function detach(w: WeaponState, items: ItemDb, slot: AttachmentSlot): num
   const was = w.attachments[slot];
   // A magazine part off leaves the gun's own, which is part of it (ID-10).
   w.attachments[slot] = null;
+  setPartMark(w, slot, undefined);
   if (slot === 'stock') delete w.folded;
   if (!hasLaser(w, items)) delete w.laserOff;
   if (isSightSlot(slot)) delete w.sight;
@@ -532,6 +534,23 @@ function magazineChanged(w: WeaponState, items: ItemDb): number {
   return out;
 }
 
+/** Sets or clears a fitted part's mark (Item.partMarks), leaving no empty record behind. */
+export function setPartMark(gun: Item, slot: AttachmentSlot, mark: PartMark | undefined): void {
+  if (mark) (gun.partMarks ??= {})[slot] = mark;
+  else if (gun.partMarks) {
+    delete gun.partMarks[slot];
+    if (!Object.keys(gun.partMarks).length) delete gun.partMarks;
+  }
+}
+
+/** The part in a gun's slot as the loose item it comes off as, its mark with it. */
+export function loosePart(w: WeaponState, slot: AttachmentSlot): Item {
+  const id = w.attachments[slot] ?? null;
+  if (id === null) throw new Error(`nothing in the ${slot} slot`);
+  const mark = w.partMarks?.[slot];
+  return { item: id, count: 1, ...(mark && { [mark]: true }) };
+}
+
 /**
  * Takes the part out of a gun's slot, as a loose item, with the rounds the gun hands back
  * (a smaller magazine, or a tube extension off). A magazine part off puts the gun's own
@@ -542,14 +561,26 @@ export function partOut(
   items: ItemDb,
   slot: AttachmentSlot,
 ): { part: Item; rounds: number } {
-  const id = w.attachments[slot] ?? null;
-  if (id === null) throw new Error(`nothing in the ${slot} slot`);
-  return { part: { item: id, count: 1 }, rounds: detach(w, items, slot) };
+  const part = loosePart(w, slot);
+  return { part, rounds: detach(w, items, slot) };
 }
 
-/** Puts a loose part on a gun, as attach does. Returns the rounds that no longer fit. */
-export function partIn(w: WeaponState, items: ItemDb, part: Item): number {
-  return attach(w, items, part.item);
+/**
+ * Puts a loose part on a gun, as attach does, the gun keeping its mark (Item.partMarks).
+ * Returns the rounds that no longer fit.
+ */
+export function partIn(w: WeaponState, items: ItemDb, part: Item, slot?: AttachmentSlot): number {
+  const at = slotFor(w, items, part.item, slot);
+  const rounds = attach(w, items, part.item, slot);
+  const mark = part.found
+    ? 'found'
+    : part.brought
+      ? 'brought'
+      : part.refound
+        ? 'refound'
+        : undefined;
+  if (at) setPartMark(w, at, mark);
+  return rounds;
 }
 
 /**

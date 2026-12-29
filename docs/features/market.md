@@ -28,6 +28,7 @@ A player market after Tarkov's flea market: players list items for money and buy
 - Part of a stack can be listed; the rest stays in the stash, and the fee is on what's listed.
 - Every item's market price comes from one server summary, worked out for all items at once and cached for minutes: the rules are in [item-details.md](item-details.md) → Market price.
 - One listing screen serves every place that lists (the Sell tab, the item panel's Sell modal): the cheapest few listings by others as a small chart with the seller's price among them, how many, the price against the cheapest and the vendor's, and what the seller gets after the fee next to what a vendor would pay.
+- Wherever one copy is picked, listed, canceled or bought, what's fitted to it is named: two copies of a gun share a name, and a seller must not lose a sight they didn't mean to sell.
 
 ### Buy orders
 - A buy order asks for a count of one item at a bid each. It's the mirror of a listing: the whole cost leaves the buyer's profile into escrow when the order is placed, with the same fee a listing pays, not refunded. Orders are capped per player and run as long as a listing.

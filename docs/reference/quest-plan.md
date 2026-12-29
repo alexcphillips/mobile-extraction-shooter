@@ -39,13 +39,13 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | Band | PMC levels | Raids it should take | What it may ask |
 |---|---|---|---|
 | 1, learn | 1–3 | 1–2 | A place, common finds, a few scavs, one PMC. The cheapest kit is enough. No lock, no named exit |
-| 2, prove it | 4–7 | 2–4 | One condition on a fight, a gun build, a locked room, usually with its key given |
+| 2, prove it | 4–7 | 2–4 | One condition on a fight, a gun build, a rarer find |
 | 3, risk it | 8–11 | 4–8 | Blackwater's far places, two things in one raid, a boss, a strong build |
 
 - **Every quest's raids are worked out, not guessed** (`scripts/quest-climb.mjs`): finds from the map's loot, for a player who goes where the item is; kills, searches, survival and income from real raids. Over its band fails; under it is only a note, since raids can't show how fought over a room is.
 - **What real raids showed** (few so far, from a handful of players: measure again with `--measure` before trusting a close call): a player searches far fewer containers than was guessed, and nearly every kill is at close range. So hand-overs ask for fewer, and long shots are shorter.
 - **A quest may wait on a PMC level with nothing else open** *(user's call)*. The script shows such waits; it doesn't fail them.
-- **A quest into a locked room usually comes with its key** from the quest before, with one use left, in place of cash. **Some may ask the player to find the key** *(user's call)*: the script shows how many raids that is likely to take, apart from the quest's own.
+- **Only Dead drop gives a key** *(user's call)*, with one use left, for the hotel's command room. **Another quest into a locked room asks the player to find the key** *(user's call)*: the script shows how many raids that is likely to take, apart from the quest's own.
 - **Blackwater's first quest at each vendor sits in band 2** *(user's call, over all eleven in band 3)*: it follows the vendor's third story quest, so Blackwater opens to a player as soon as Calder's places are done. Each is one place and no fight asked for; the second ones and the ship's are band 3.
 - **One change at a time:** a quest is made harder by a place, a condition or a risk, never by a bigger count alone.
 
@@ -71,8 +71,8 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | | Quest | Asks | Map | Band | From |
 |---|---|---|---|---|---|
 | S1 | Spare relays | Hand over one power relay found in raid (was three) | – | 1 | change |
-| S2 | Third floor | Find the locked server room's door in the office building. Gives its key | C | 1 | new |
-| S3 | Voltex racks | Get into the server room and check the racks | C | 2 | change |
+| S2 | Third floor | Copy the log on the locked server room's door in the office building, and get out | C | 1 | new |
+| S3 | Voltex racks | Hand over an encrypted USB drive found in raid | – | 2 | change |
 | S4 | Panel readings | Read the panels in the cable landing station | H | 2 | change |
 | S5 | Watch log | Take the radio log from the coast guard station and get out with it | H | 3 | new |
 | T1 | Bench test | Build an ADAR with a red dot and a compensator | – | 1 | keep |
@@ -86,7 +86,7 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 |---|---|---|---|---|---|
 | S1 | Way out | Get out alive | C | 1 | keep |
 | S2 | Know the ground | Go into the hotel and the bank, then get out by any exit (was four places and one exit) | C | 1 | change |
-| S3 | The long way round | Go into the museum, the hunting store and the laundromat in one raid, and get out | C | 2 | new |
+| S3 | Hard hats (`long-way-round`) | Kill four of anyone with headshots, any gun | – | 2 | new |
 | S4 | Dead wagon | Mark the stalled wagon in the middle of the rail tunnel | H | 2 | change |
 | S5 | Down the line | Leave by the west portal with a set value of found loot | H | 3 | change |
 | T1 | Dressed for it | Kill three scavs in a bump helmet and soft vest | – | 1 | keep |
@@ -113,10 +113,10 @@ The plan for redoing every quest: how many, in what order, how hard, and what ea
 | | Quest | Asks | Map | Band | From |
 |---|---|---|---|---|---|
 | S1 | Smokes | Hand over one pack of cigarettes | – | 1 | new |
-| S2 | Case the bank | Find the deposit room's door. Gives its key | C | 1 | new |
-| S3 | Deposit boxes | Get into the deposit room | C | 2 | change |
+| S2 | Case the bank | Kill two of anyone inside the bank | C | 1 | new |
+| S3 | Deposit boxes | Hand over a gold coin found in raid | – | 2 | change |
 | S4 | The ledger | Find Customs' seizure room, then copy the books in the transit shed's tally office | H | 2 | change |
-| S5 | The log | Get the ship's log out, then hide it in Calder's bank | H, C | 3 | change |
+| S5 | The log | Get the ship's log out, then hide it by the deposit room's door in Calder's bank | H, C | 3 | change |
 | T1 | Shiny stock | Hand over one smartphone | – | 1 | change |
 | T2 | Buy-in | Pay money | – | 2 | keep |
 | T3 | Dead drop | Hide cigarettes in the museum without killing a scav. Gives the command room's key | C | 2 | change |

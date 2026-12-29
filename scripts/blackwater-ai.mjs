@@ -117,7 +117,7 @@ export const ROAMS = [
  * stands against a place's fence. `chance` is how many raids they're in.
  */
 export const MARSHAL = {
-  chance: 0.4,
+  chance: 0.3,
   circuit: [[305.75, 2, 249.75], [291.75, 2, 327.75], [239.75, 8, 304.75], [269.75, 6.43, 275.75], [267.75, 7.48, 204.75], [259.75, 8, 169.75], [271.75, 7.59, 116.75], [301.75, 8, 157.75], [317.75, 2, 199.75]],
 };
 const marshal = () => [

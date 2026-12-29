@@ -1,10 +1,12 @@
 import type { Search } from './search';
 import type { CompiledMap } from '../content/compile';
 import type { ItemDb } from '../content/items';
+import { ATTACHMENT_SLOTS } from '../content/items';
 import type { Item } from '../inventory/grid';
 import { createRng, nextFloat, nextInt } from '../rng';
 import { TICK_RATE, TICK_SECONDS } from '../tick';
 import { createItem } from './create-item';
+import { setPartMark } from './weapons';
 import { CARRIED_GRIDS, GEAR_SLOTS, carriedGrid, createGear, type Gear } from './gear';
 import type { QuestZoneRef, UseAction } from '../content/quests';
 import { bankedOnly } from './quest-pouch';
@@ -490,6 +492,9 @@ export function markBrought(c: Character): void {
       delete item.found;
       item.refound = true;
     } else item.brought = true;
+    for (const slot of ATTACHMENT_SLOTS)
+      if (item.attachments?.[slot])
+        setPartMark(item, slot, item.partMarks?.[slot] === 'found' ? 'refound' : 'brought');
     mark(item.fitted);
     for (const g of item.grid?.items ?? []) mark(g.item);
   };
@@ -497,9 +502,10 @@ export function markBrought(c: Character): void {
 }
 
 /**
- * What comes off a gun, an attachment or rounds, counts as brought for a marked player: a
- * gun doesn't record what was fitted or loaded, and found mustn't be had by passing a
- * bought item through a found gun. Between raids it's plain, for the same reason.
+ * Rounds out of a gun count as brought for a marked player: a gun doesn't record where its
+ * rounds came from, and found mustn't be had by passing bought ones through a found gun.
+ * Between raids they're plain, for the same reason. Its parts keep their own marks
+ * (Item.partMarks).
  */
 export function cameOffGun(c: Character, item: Item): Item {
   if (c.marked) item.brought = true;
@@ -519,6 +525,12 @@ export function settleFound(gear: Gear, runThrough = false, survived = true): vo
     delete item.refound;
     if (item.brought) delete item.brought;
     else if ((!runThrough && survived) || refound) item.found = true;
+    for (const slot of ATTACHMENT_SLOTS) {
+      if (!item.attachments?.[slot]) continue;
+      const mark = item.partMarks?.[slot];
+      const found = mark === 'refound' || (!mark && !runThrough && survived);
+      setPartMark(item, slot, found ? 'found' : undefined);
+    }
   }
   // After them all: a worn rig's items are in the list too, and need their own marks first.
   for (const item of all) settleInside(item);
@@ -531,10 +543,22 @@ function settleInside(item: Item): void {
     if (x.refound) x.found = true;
     delete x.refound;
     delete x.brought;
+    for (const slot of ATTACHMENT_SLOTS) {
+      const mark = x.partMarks?.[slot];
+      if (mark) setPartMark(x, slot, mark === 'brought' ? undefined : 'found');
+    }
     settleInside(x);
   };
   settle(item.fitted);
   for (const g of item.grid?.items ?? []) settle(g.item);
+}
+
+/** The ids of the parts fitted to a stored gun that were found in raid (Item.partMarks). */
+export function foundParts(item: Item): string[] {
+  return ATTACHMENT_SLOTS.flatMap((slot) => {
+    const id = item.attachments?.[slot];
+    return id && item.partMarks?.[slot] === 'found' ? [id] : [];
+  });
 }
 
 /**
@@ -544,9 +568,18 @@ function settleInside(item: Item): void {
  */
 export function limitFoundTo(kept: Gear, before: Gear): void {
   const budget = new Map<string, number>();
-  for (const item of gearItems(before))
+  for (const item of gearItems(before)) {
     if (item.found) budget.set(item.item, (budget.get(item.item) ?? 0) + item.count);
+    for (const id of foundParts(item)) budget.set(id, (budget.get(id) ?? 0) + 1);
+  }
   for (const item of gearItems(kept)) {
+    for (const slot of ATTACHMENT_SLOTS) {
+      const id = item.attachments?.[slot];
+      if (!id || !item.partMarks?.[slot]) continue;
+      const left = budget.get(id) ?? 0;
+      if (left > 0) budget.set(id, left - 1);
+      else setPartMark(item, slot, undefined);
+    }
     if (!item.found) continue;
     const left = budget.get(item.item) ?? 0;
     if (left >= item.count) budget.set(item.item, left - item.count);

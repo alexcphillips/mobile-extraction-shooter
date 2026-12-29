@@ -114,6 +114,14 @@
   padding: 6px;
 }
 
+/* The parts on a listed gun, on a line of their own so a long list cuts only itself off. */
+.market-fitted {
+  display: block;
+  overflow: hidden;
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+
 .market-listed {
   display: block;
   color: var(--muted);

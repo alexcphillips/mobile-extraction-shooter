@@ -59,6 +59,7 @@ import {
   ShowMore,
   Page,
 } from './kit';
+import { fittedParts } from './fitted-parts';
 import { ListingForm } from './listing-form';
 import { formatMoney } from './money';
 import { colorOf } from './raid-screen';
@@ -127,6 +128,12 @@ function ItemName({ items, item }: { items: ItemDb; item: Item }): ReactNode {
       {c < 1 && <span className="market-cond"> {Math.round(c * 100)}%</span>}
     </>
   );
+}
+
+/** What's fitted to an item, on its own line in a row's meta: two copies of a gun share a name. */
+function Fitted({ items, item }: { items: ItemDb; item: Item }): ReactNode {
+  const parts = fittedParts(items, item);
+  return parts.length > 0 && <span className="market-fitted">With {parts.join(', ')}</span>;
 }
 
 /** A price, with "each" under it when it's per item of a stack. */
@@ -832,6 +839,7 @@ function ListingRow({
         name={<ItemName items={items} item={listing.item} />}
         meta={
           <>
+            <Fitted items={items} item={listing.item} />
             {listing.mine ? 'Yours' : listing.seller} · {timeLeft(listing.expiresAt - now)} · vendor
             pays <Money amount={vendor} />
           </>
@@ -936,7 +944,11 @@ function Sell({
     return out;
   }, [items, profile]);
   const [show, setShow] = useState<'can' | 'all'>('can');
-  const [picked, setPicked] = useState<Listable | null>(null);
+  const [chosen, setPicked] = useState<Listable | null>(null);
+  // Only while that very copy is still there: the profile can be replaced under the form,
+  // and another gun of the same name can be in its place.
+  const picked =
+    chosen && all.some((l) => JSON.stringify(l) === JSON.stringify(chosen)) ? chosen : null;
   const listable = all.filter((l) => !l.why);
   const shown = show === 'all' ? all : listable;
   const full = slotsLeft <= 0;
@@ -978,6 +990,7 @@ function Sell({
             meta={
               l.why ?? (
                 <>
+                  <Fitted items={items} item={l.item} />
                   Vendor pays <Money amount={marketFloor(items, l.item)} /> each
                 </>
               )
@@ -1091,6 +1104,7 @@ function Mine({
                   name={<ItemName items={items} item={l.item} />}
                   meta={
                     <>
+                      <Fitted items={items} item={l.item} />
                       {STATUS[l.status]}
                       {l.status === 'open' && ` · ${timeLeft(l.expiresAt - mine.now)}`} · sold{' '}
                       {l.sold} of {l.count}

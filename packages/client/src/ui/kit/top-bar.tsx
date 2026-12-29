@@ -3,10 +3,11 @@ import type { ReactNode } from 'react';
 import { IconButton } from './button';
 import { Money } from './money';
 
-export type QuickLink = 'stash' | 'vendors' | 'market' | 'mail';
+export type QuickLink = 'stash' | 'vendors' | 'quests' | 'market' | 'mail';
 const LINKS: readonly { id: QuickLink; label: string }[] = [
   { id: 'stash', label: 'Stash' },
   { id: 'vendors', label: 'Vendors' },
+  { id: 'quests', label: 'Quests' },
   { id: 'market', label: 'Market' },
   { id: 'mail', label: 'Mail' },
 ];

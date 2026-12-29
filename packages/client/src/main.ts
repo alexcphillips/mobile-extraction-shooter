@@ -30,7 +30,7 @@ import { PartyWatch, joinCodeIn } from './social';
 import { watchTarget } from './net/watch-link';
 import { startPlay, type PlayElements, type PlayOptions } from './play';
 import { abandonRaid, cancelRaid, forgetBrowserRaids, startServerRaid } from './raids';
-import { joinQueue } from './net/raid-queue';
+import { joinQueue, type QueueEnd } from './net/raid-queue';
 import {
   loadItems,
   loadQuests,
@@ -499,8 +499,8 @@ async function runGame(
     }
     // Matchmaking (C18): the queue finds the raid, your party with you if it started this.
     const open = started.raid!;
-    const room = await findRaid(loadRaid(choice.raid).name);
-    if (!room) {
+    const found = await findRaid(loadRaid(choice.raid).name);
+    if (found.room === null) {
       // Left the queue: called off, as if never started (unless a match beat the leaving).
       try {
         me = await cancelRaid(open.id);
@@ -509,11 +509,19 @@ async function runGame(
         location.reload();
         return;
       }
+      if (found.byParty)
+        await (
+          await accountUi()
+        ).showMessage(byId('account'), {
+          title: 'Raid called off',
+          text: ['Someone in your party left the queue, so the whole party is out of it.'],
+          button: 'Back to the menu',
+        });
       continue;
     }
     await play(choice.raid, open.id, started.profile, {
       role: 'server',
-      room,
+      room: found.room,
       name: started.username,
     });
     return;
@@ -522,16 +530,16 @@ async function runGame(
 
 const accountUi = (): Promise<typeof import('./ui/account')> => import('./ui/account');
 
-/** Waits in the queue for the open raid: the room it's matched to, or null if left. */
-async function findRaid(raidName: string): Promise<string | null> {
+/** Waits in the queue for the open raid: the room it's matched to, or none if left. */
+async function findRaid(raidName: string): Promise<QueueEnd> {
   const { showQueue } = await import('./ui/queue-screen');
   let leave = (): void => {};
   const screen = showQueue(byId('account'), raidName, () => leave());
   const queue = joinQueue((n) => screen.waiting(n));
   leave = queue.leave;
-  const room = await queue.room;
+  const end = await queue.end;
   screen.close();
-  return room;
+  return end;
 }
 
 /**

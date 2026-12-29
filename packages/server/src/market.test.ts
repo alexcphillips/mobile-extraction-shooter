@@ -3,6 +3,7 @@ import {
   MARKET,
   bidBounds,
   addItem,
+  canFillOrder,
   countOf,
   createItem,
   marketFee,
@@ -843,6 +844,14 @@ describe('buy orders', () => {
     })) as MarketCollectResponse;
     const mine = got.profile.stash[0]!.items.find((g) => g.item.item === armor)!.item;
     expect(mine).toEqual(createItem(items, armor));
+  });
+
+  it('never counts a gun with parts on it as a copy that fills an order', () => {
+    const gun = { ...createItem(items, 'm416'), found: true as const };
+    const optic = [...items.values()].find((d) => d.type === 'attachment' && d.slot === 'optic')!;
+    expect(canFillOrder(items, gun)).toBe(true);
+    const fitted = { ...gun, attachments: { ...gun.attachments!, optic: optic.id } };
+    expect(canFillOrder(items, fitted)).toBe(false);
   });
 
   it('rolls a fill back whole if an order changed under it', async () => {

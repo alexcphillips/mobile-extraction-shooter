@@ -78,7 +78,7 @@ A screen that asks the player for things (a Hangar level's costs, a quest's obje
 ## Page anatomy
 
 ### Top bar
-Every page except the main menu and the raid: back icon button on the left; the title (uppercase, with an optional small overline such as VENDOR); then on the right the money, the player's level badge (neutral, not accent), and the quick links (Stash, Vendors, Market) as icon buttons, the current page's in accent. A hairline under it. One bar per page: nothing below it repeats the title, and a page's own tabs go in a tab bar under it, never in it.
+Every page except the main menu and the raid: back icon button on the left; the title (uppercase, with an optional small overline such as VENDOR); then on the right the money, the player's level badge (neutral, not accent), and the quick links (Stash, Vendors, Quests, Market, Mail) as icon buttons, the current page's in accent. A hairline under it. One bar per page: nothing below it repeats the title, and a page's own tabs go in a tab bar under it, never in it.
 - **One shell.** A page is a `Page`: it owns the root, the top bar, the page's notice under the bar, and Escape, which does what back does. A page never writes its own root or its own Escape handler. Escape is left alone while the player types in a field or anything is open over the page, which closes first.
 - **Built once.** `TopBar` takes the page's title, overline, back and current link; the menu hands every page the rest (money, level, where the links go) as one `PageBar`, so no page wires its own.
 - **Leaving by a quick link is leaving the page.** It does whatever back does on the way out (the stash sorts and saves first).
@@ -192,4 +192,4 @@ A panel centered over a dark scrim: title as a section head, the body, actions i
 - **A box with its own layout** (the Sell modal's picture beside its choices) keeps it, on `Overlay` directly.
 
 ### Empty and locked states
-Empty: one muted line in the panel body saying what will fill it. Locked: the thing shown dimmed and grayscale with a lock tag naming the requirement ("Opens at level 3"), never hidden. A locked list or panel puts its lock tag in the panel head and dims the list, so the tag never covers a row; a locked card carries its own.
+Empty: one muted line in the panel body saying what will fill it. Locked: the thing shown dimmed and grayscale with a lock tag naming the requirement ("Opens at level 3"), never hidden; quests are the exception (*user's call*), left out until they open. A locked list or panel puts its lock tag in the panel head and dims the list, so the tag never covers a row; a locked card carries its own.

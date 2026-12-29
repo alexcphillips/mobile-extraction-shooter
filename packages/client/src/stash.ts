@@ -46,6 +46,8 @@ export class StashSaver {
   private timer = 0;
   private running: Promise<void> | null = null;
   private dirty = false;
+  /** How many times the server's copy replaced the one being edited. */
+  private reloads = 0;
 
   /**
    * @param me the profile as last read; its profile object is the one being edited.
@@ -240,9 +242,13 @@ export class StashSaver {
     body: T,
   ): Promise<ProfileResponse> {
     try {
+      const reloads = this.reloads;
       const status = await this.flush();
       if (status.kind === 'failed')
         throw new AccountError(status.code ?? 'offline', status.message);
+      // The request may name an item by its place, and another copy can be there now.
+      if (this.reloads !== reloads)
+        throw new AccountError('stale', 'Your stash was reloaded. Check it and try again.');
       body.version = this.me.version;
       this.me = (await (await call('POST', path, body)).json()) as ProfileResponse;
     } catch (err) {
@@ -287,6 +293,7 @@ export class StashSaver {
         }
         this.dirty = false;
         this.set({ kind: 'saved' });
+        this.reloads++;
         this.onReload(this.me, why);
         return;
       }

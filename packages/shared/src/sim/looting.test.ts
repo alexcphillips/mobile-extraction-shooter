@@ -8,7 +8,7 @@ import { spawnEnemy } from './ai';
 import { createItem } from './create-item';
 import { addGround } from './ground';
 import { createGear, equip, heldWeapon, unequip, type ContainerState } from './gear';
-import { createWeapon, type WeaponState } from './weapons';
+import { createWeapon, partOut, type WeaponState } from './weapons';
 import { dealDamage, HEAD } from './health';
 import {
   applyInventory,
@@ -323,7 +323,7 @@ describe('found in raid', () => {
     ]);
   });
 
-  it('rounds and parts off a gun are not found, in a raid', () => {
+  it('rounds off a gun are not found, in a raid', () => {
     const { c, enemy, body, act } = setup();
     markBrought(c);
     const mag = enemy.gear.primary1!.mag!;
@@ -331,6 +331,93 @@ describe('found in raid', () => {
     const rounds = gearItems(enemy.gear).find((i) => i.item === 'round')!;
     expect(rounds.count).toBe(mag);
     expect(rounds.brought).toBe(true);
+  });
+
+  describe('parts on guns keep where they came from', () => {
+    const mine = { owner: self, slot: 'primary1', item: 'rifle' } as const;
+    const partOf = (gear: ReturnType<typeof setup>['c']['gear'], id: string) =>
+      gearItems(gear).find((i) => i.item === id)!;
+    const settled = (c: ReturnType<typeof setup>['c'], runThrough = false, survived = true) => {
+      const gear = JSON.parse(JSON.stringify(c.gear)) as typeof c.gear;
+      settleFound(gear, runThrough, survived);
+      return gear;
+    };
+
+    it('a part off a looted gun is found, in the raid or in the stash after it', () => {
+      const { c, act } = setup();
+      markBrought(c);
+      equip(c, items, 'primary1', createWeapon(items, 'rifle', ['scope', 'suppressor']));
+      expect(act({ type: 'detach', gun: mine, slot: 'optic', part: 'scope', to: null })).toBe(true);
+      const gear = settled(c);
+      expect(partOf(gear, 'scope').found).toBe(true);
+      expect(gear.primary1!.partMarks).toEqual({ muzzle: 'found' });
+      expect(partOut(gear.primary1!, items, 'muzzle').part.found).toBe(true);
+      expect(gear.primary1!.partMarks).toBeUndefined();
+    });
+
+    it('a found part fitted and taken off again is still found', () => {
+      const { c, act } = setup();
+      equip(c, items, 'primary1', createWeapon(items, 'rifle'));
+      markBrought(c);
+      const pack = c.gear.backpack!.grid!;
+      pack.items.length = 0;
+      addItem(items, pack, createItem(items, 'scope'));
+      const from = { owner: self, grid: 'backpack', index: 0, item: 'scope' } as const;
+      expect(act({ type: 'attach', gun: mine, from })).toBe(true);
+      expect(act({ type: 'detach', gun: mine, slot: 'optic', part: 'scope', to: null })).toBe(true);
+      expect(partOf(settled(c), 'scope').found).toBe(true);
+    });
+
+    it('a part brought in plain never comes out found: taken off, stripped or swapped', () => {
+      for (const how of ['detach', 'strip', 'swap'] as const) {
+        const { c, act } = setup();
+        equip(c, items, 'primary1', createWeapon(items, 'rifle', ['scope']));
+        markBrought(c);
+        const pack = c.gear.backpack!.grid!;
+        pack.items.length = 0;
+        if (how === 'detach')
+          act({ type: 'detach', gun: mine, slot: 'optic', part: 'scope', to: null });
+        else if (how === 'strip') act({ type: 'strip', gun: mine });
+        else {
+          addItem(items, pack, createItem(items, 'scope'));
+          const from = { owner: self, grid: 'backpack', index: 0, item: 'scope' } as const;
+          expect(act({ type: 'attach', gun: mine, from })).toBe(true);
+        }
+        const gear = settled(c);
+        expect(partOf(gear, 'scope').found).toBeUndefined();
+        // The looted one swapped on is found.
+        expect(gear.primary1!.partMarks).toEqual(how === 'swap' ? { optic: 'found' } : undefined);
+      }
+    });
+
+    it('a run-through or a lost raid finds no new parts, and keeps the ones found before', () => {
+      for (const [runThrough, survived] of [
+        [true, true],
+        [false, false],
+      ] as const) {
+        const { c } = setup();
+        const gun = createWeapon(items, 'rifle', ['scope', 'suppressor']);
+        gun.partMarks = { optic: 'found' };
+        equip(c, items, 'primary1', gun);
+        markBrought(c);
+        equip(c, items, 'primary2', createWeapon(items, 'rifle', ['scope']));
+        const gear = settled(c, runThrough, survived);
+        expect(gear.primary1!.partMarks).toEqual({ optic: 'found' });
+        expect(gear.primary2!.partMarks).toBeUndefined();
+      }
+    });
+
+    it('the server takes the mark off parts beyond those that went in found', () => {
+      const { c } = setup();
+      const gun = createWeapon(items, 'rifle', ['scope']);
+      gun.partMarks = { optic: 'found' };
+      equip(c, items, 'primary1', gun);
+      const before = JSON.parse(JSON.stringify(c.gear)) as typeof c.gear;
+      equip(c, items, 'primary2', JSON.parse(JSON.stringify(gun)) as WeaponState);
+      limitFoundTo(c.gear, before);
+      expect(c.gear.primary1!.partMarks).toEqual({ optic: 'found' });
+      expect(c.gear.primary2!.partMarks).toBeUndefined();
+    });
   });
 });
 

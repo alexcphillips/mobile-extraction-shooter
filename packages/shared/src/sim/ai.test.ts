@@ -3,7 +3,15 @@ import { NavGrid } from '../nav/nav-grid';
 import { TICK_RATE } from '../tick';
 import { CollisionWorld, type BoxDef, type WorldDef } from '../world/collision-world';
 import type { EnemySkill } from '../content/enemies';
-import { AI, DEFAULT_SKILL, exposedSpawns, resetEnemy, spawnEnemy, type PatrolDef } from './ai';
+import {
+  AI,
+  DEFAULT_SKILL,
+  exposedSpawns,
+  resetEnemy,
+  spawnEnemy,
+  updateAi,
+  type PatrolDef,
+} from './ai';
 import { MOVEMENT } from './movement';
 import {
   createState,
@@ -13,9 +21,10 @@ import {
   type SimState,
 } from './state';
 import { step } from './step';
+import { ammoDef } from '../content/items';
 import { carriedAmmo, heldWeapon, stow } from './gear';
 import { createItem } from './create-item';
-import { CHEST, HEAD, LEFT_LEG, PAIN, RIGHT_LEG, STOMACH } from './health';
+import { CHEST, HEAD, LEFT_LEG, PAIN, RIGHT_LEG, shootCharacter, STOMACH } from './health';
 import { giveWeapon } from './weapons';
 import { TEST_ITEMS, carryLoad } from './test-items';
 import { WEIGHT } from './weight';
@@ -757,6 +766,60 @@ describe('enemy combat', () => {
     expect(s.enemy.ai!.awareness).toBe('alert');
     expect(s.enemy.ai!.target).toBe(s.player.id);
     expect(s.enemy.ai!.aimError).toBeGreaterThan(aimError);
+  });
+
+  /** The player hits it with a round, as from a gun: it knows straight away. */
+  function hitEnemy({ state, world, nav, enemy, player }: Setup): void {
+    state.events.length = 0;
+    shootCharacter(state, TEST_ITEMS, enemy, STOMACH, ammoDef(TEST_ITEMS, 'round'), player.id);
+    updateAi(state, world, TEST_ITEMS, nav);
+  }
+
+  /** Fighting the player at 15 m, its aim held low and to one side; then hit, or not. */
+  function hitWhileAimingLow(hit: boolean) {
+    const s = setup(0, -15);
+    arm(s);
+    s.enemy.health.hp.fill(1e6);
+    s.player.health.hp.fill(1e6);
+    for (let t = 0; t < 10 * TICK_RATE && !s.enemy.ai!.seesTarget; t++) s.run(1 / TICK_RATE);
+    s.run(DEFAULT_SKILL.reaction - 0.1);
+    const ai = s.enemy.ai!;
+    ai.aimOx = ai.aimGx = -0.75;
+    ai.aimOy = ai.aimGy = -1;
+    ai.aimNext = s.state.tick + TICK_RATE;
+    ai.reaction = 0;
+    ai.burst = ai.pause = 0;
+    s.run(1 / TICK_RATE);
+    const before = { pitch: s.enemy.pitch, error: ai.aimError };
+    if (hit) hitEnemy(s);
+    return { s, ai, before };
+  }
+
+  it('hit, its aim stays where it was until its next correction, never jumping up you', () => {
+    const { s, ai, before } = hitWhileAimingLow(true);
+    expect(ai.aimError).toBeGreaterThan(before.error + 2 * DEG);
+    let most = -Infinity;
+    for (let t = 0; t < 5; t++) {
+      s.run(1 / TICK_RATE);
+      most = Math.max(most, s.enemy.pitch - before.pitch);
+    }
+    expect(most).toBeLessThan(0.5 * DEG);
+  });
+
+  it('hit, it holds its fire a moment, but hits one after another never keep it from firing', () => {
+    const firstShot = (every: number) => {
+      const { s } = hitWhileAimingLow(true);
+      for (let t = 1; t < 3 * TICK_RATE; t++) {
+        s.run(1 / TICK_RATE);
+        if (s.state.events.some((e) => e.type === 'shot' && e.by === s.enemy.id)) return t;
+        if (t % every === 0) hitEnemy(s);
+      }
+      return Infinity;
+    };
+    const delay = AI.flinchDelay * TICK_RATE;
+    expect(firstShot(Infinity)).toBeGreaterThanOrEqual(delay);
+    // Every 0.1 s, as from an automatic.
+    expect(firstShot(3)).toBeLessThan(delay + TICK_RATE);
   });
 
   it('never runs dry, and its reloads leave what it carries for its loot (ID-10)', () => {

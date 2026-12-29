@@ -702,6 +702,23 @@ describe('stateGained (T1)', () => {
     expect(stateGained(items, before, after)).toMatch(/more "watch" found/);
   });
 
+  it("lets a found part go on and off a gun, but refuses a bought one's mark", () => {
+    const before = profile();
+    const gun = createWeapon(items, 'rifle');
+    addItem(items, before.stash[0]!, gun);
+    add(before, 'scope', { found: true });
+    const after = copy(before);
+    const page = after.stash[0]!;
+    page.items = page.items.filter((g) => g.item.item !== 'scope');
+    const theirs = page.items.find((g) => g.item.item === 'rifle')!.item;
+    theirs.attachments!.optic = 'scope';
+    theirs.partMarks = { optic: 'found' };
+    expect(stateGained(items, before, after)).toBeNull();
+    expect(stateGained(items, after, before)).toBeNull();
+    delete before.stash[0]!.items.find((g) => g.item.item === 'scope')!.item.found;
+    expect(stateGained(items, before, after)).toMatch(/more "scope" found/);
+  });
+
   it('refuses found on a fitted visor or a plate', () => {
     const before = profile();
     const helmet = add(before, 'full-helmet');

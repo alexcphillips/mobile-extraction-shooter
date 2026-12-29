@@ -5,14 +5,14 @@
   "vendor": "attachments-vendor",
   "requires": ["room-by-room"],
   "minLevel": 5,
-  "description": "Their sights ran on the firmware in that room. The key I gave you is worn: it has one turn left in it, so leave it in your vault till you're at the door. Get in and look at the racks.",
+  "description": "Their sights ran on firmware from those racks, and the door's log says staff were copying it before the city shut. They carried it out on encrypted drives. Find me one.",
   "objectives": [
     {
-      "id": "racks",
-      "type": "investigate",
-      "map": "calder",
-      "marker": "calder-quest-servers",
-      "text": "Check the Voltex server room on Calder"
+      "id": "drive",
+      "type": "handOver",
+      "item": "encrypted-usb-drive",
+      "count": 1,
+      "foundInRaid": true
     }
   ],
   "rewards": {

@@ -35,10 +35,11 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - **What a barter asks for** *(user's call)*: prefer multiples of one item over a mix (two RAM sticks rather than a RAM stick and a telescope). Prefer two kinds of item; three or four is fine; never more than four. **No filler:** every input should matter to the trade. Don't top up a valuable barter with a few cheap bits (duct tape, gear sets, screws) to get near the value; use more of a real input instead. Rare inputs can be asked for more than once. A barter's items are worth a bit less than the item, up to about its price; when loot is repriced, barters are re-fitted to match. The content test enforces the kind limit, the filler rule and the value range (`FILLER` and `BARTER_VALUE` in `packages/client/src/content.test.ts`).
 
 **Quests**
-- Each quest is given by a vendor and lives on that vendor's page (a Quests tab beside the Shop). There's no separate quests page.
-- A quest opens once the quests it requires are done, which makes a chain per vendor, tied together across vendors early on (A vendor's quests, below). A quest can need a PMC level. Until both the level and the required quests are met, it shows locked and says what it's waiting for, so you can see what's coming, as with vendor offers.
+- Each quest is given by a vendor. **The Quests page has every vendor's quests in one place** *(user's call)*, so what's under way is seen without opening each vendor; a vendor's own Quests tab shows only theirs. Both are the same cards and do the same things (accept, hand over, hand in).
+- **Open quests are in the order to look at them**: ready to hand in, then under way by where the next step is (between raids, each map, any map), then new. Each card says that place and shows what's left without a tap; finished quests are folded at the end.
+- A quest opens once the quests it requires are done, which makes a chain per vendor, tied together across vendors early on (A vendor's quests, below). A quest can need a PMC level. Until both the level and the required quests are met, it isn't shown.
 - What a quest asks is its objectives: see **Objectives** below.
-- Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room. A reward can also take reputation from other vendors. A key can be given with fewer uses than a new one: a quest into a locked room usually follows one that gives its key with a single use, so the key isn't a way in for good. Some may make the player find the key instead *(user's call)*.
+- Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room. A reward can also take reputation from other vendors. A key can be given with fewer uses than a new one, so it isn't a way in for good. **Only `dead-drop` gives a key** *(user's call)*, the hotel command room's, for `room-service`: a key is never the pay for just going to a place. Other quests stay out of locked rooms, or make the player find the key.
 - The server does all buying, selling, standing and quest progress; the client only shows it. A stash edit that changes standing is refused.
 
 **A vendor's quests** *(planned with the user)*
@@ -55,7 +56,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - **Map quests need only the quests before them**, not a vendor level: spending, not quests, paces levels III and IV.
 
 **Locked vendors** *(user's call)*
-- A vendor can need quests done before it's known (`requires` in its file; `attachments-vendor` needs `guns-ammo-vendor`'s first two, both on Calder). Until then it shows as an unknown "?" vendor that says which quests it waits on, as locked quests do; it can't be opened, and the server refuses buying from it. Selling isn't affected: it's one price from the stash.
+- A vendor can need quests done before it's known (`requires` in its file; `attachments-vendor` needs `guns-ammo-vendor`'s first two, both on Calder). Until then it shows as an unknown "?" vendor that says which quests it waits on; it can't be opened, and the server refuses buying from it. Selling isn't affected: it's one price from the stash.
 - **Its quests stay shut by content, not code**: the content check makes every quest of a locked vendor require its locks, so quest status needs no vendor.
 - So a new player's first spare magazines and sights wait on those two quests. That's accepted: the lock is short.
 
@@ -79,7 +80,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
   - **Use** a quest marker: place, mark, interact or stash. The use button is held for the objective's time, optionally within a time from the raid's start; an item it names is used up from the quest pouch first (a quest item), then from what the player carries (a regular item, for stashing). The overlay is the hold bar and a prompt per kind, not a minigame *(user's call)*.
   - **Extract** with a quest item: it spawns only while the quest is active, only for its holder, at one of its spots, picked each raid, and not while one is already banked. It counts only when they get out with it. The optional "find" step isn't saved.
   - **Survive**: get out of a map, optionally by given exits, optionally bringing out a found-in-raid value.
-- **Between raids**, from the vendor's Quests tab:
+- **Between raids**, from the Quests page or the vendor's Quests tab:
   - **Hand over** items from the stash, optionally found-in-raid only.
   - **Pay** money from the balance.
   - **Gun build:** a turn-in. A gun in the stash with every named part fitted and its shown stat points within bounds is taken whole, parts and all *(user's call)*. The points are the same 0–100 the details panel shows.
@@ -115,15 +116,16 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - **Barters replace crafting** *(user's call)*. They take any mix of items, not only loot for loot, and inputs needn't match what the barter gives. The sets are themed by hand anyway: armor takes framing and fiber, electronics go to optics and headsets, guns mostly take two of one valuable item.
 - **Barter inputs can be any category, for any vendor** *(user's call)*. **A barter is a trade, not a recipe:** you're paying the vendor in goods, not building the item at the counter. So inputs don't have to match what's being sold: a gun can take craftwork or electronics rather than gun parts, and `medic` takes electronics on purpose because they're high value.
 - **Hand-overs come from the stash**, not from extracting with the item *(user's call)*, so loot you already own counts.
-- **Locked quests show**, with the level or quests they wait on *(user's call)*: seeing what's ahead is a reason to keep going.
+- **Quests to come are hidden** *(user's call)*: listing them buried the ones under way. With nothing open, the page names only the PMC level that opens the next quest, when a level is all it waits on, so a player isn't left at a dead end.
 - **Vendor cards lead with the next level** *(user's call)*: each card on the hub shows what the vendor's next level still needs, rep and spending as bars with their numbers (the same bars its level opens in the shop), so progress reads without opening the vendor. Offers above the vendor's level are folded under the shop, a line a level; unfolded, each shows locked and still opens, to show what it needs. The shop's layout is in [ui.md](../ui.md) (Vendor shop).
 - **Run-throughs are punished** as in Tarkov: getting out very early with little done halves XP and nothing comes out found-in-raid.
 - **A lost raid brings nothing new out found-in-raid** *(user's call)*: dying or going missing strips it from everything the raid gained, the vault included, so the vault can't launder loot for found-in-raid hand-overs. An item that went in already found-in-raid keeps it. The phone settles it, and the server enforces it: after a lost raid, no more found items of a kind come out than went in.
+- **A gun remembers which of its parts were found** *(user's call)*: a part off a gun looted in the raid is found, and one found, fitted and taken off again still is. A bought part never becomes found by going on a gun. Rounds out of a gun never are.
 
 ## Where it lives
 
 - Code: `packages/shared/src/vendors.ts` (prices, levels, stock, barters, selling), `packages/shared/src/quests.ts` (quest status, steps, hand-overs, rewards, the raid judge), `packages/shared/src/sim/quest-record.ts` (the sim's quest record and hold-to-use spots), `packages/shared/src/sim/quest-pouch.ts` (the quest pouch), `packages/shared/src/xp.ts` (PMC level), `packages/shared/src/content/vendors.ts` and `packages/shared/src/content/quests.ts` (formats and content checks), `packages/server/src/vendors.ts`, `packages/server/src/quests.ts`.
-- UI: `packages/client/src/ui/vendors-page.tsx`, `packages/client/src/ui/shop-shelves.ts` (offers as goods, on shelves by kind), `packages/client/src/ui/quests-page.tsx`, `packages/client/src/ui/raid-quests.tsx`.
+- UI: `packages/client/src/ui/vendors-page.tsx`, `packages/client/src/ui/shop-shelves.ts` (offers as goods, on shelves by kind), `packages/client/src/ui/quests-page.tsx` (the page and the vendor's tab), `packages/client/src/ui/quest-groups.ts` (their order and places), `packages/client/src/ui/raid-quests.tsx`.
 - Content: `content/vendors/`, `content/quests/`. Item values and rarities are in `content/items/`; the scav's kit is `content/loadouts/scav-kit.json`.
 - Tools: `scripts/economy-report.mjs` (income against kit cost, bodies, barters).
 - Tests: `packages/shared/src/vendors.test.ts`, `packages/shared/src/quests.test.ts`, `packages/shared/src/quest-objectives.test.ts`, `packages/client/src/content.test.ts` (barter inputs, kinds, filler and value, level I is cash).

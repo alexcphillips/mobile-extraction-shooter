@@ -266,8 +266,14 @@ export const AI = {
   targetMoveError: 2.5,
   /** ...while it moves itself... */
   selfMoveError: 0.5,
-  /** ...and in one go when it's hit. */
+  /** ...and in one go when it's hit (flinch). */
   hitFlinch: 3,
+  /**
+   * Hit, it can't fire for at least this long (s): landing the first hit earns a moment.
+   * Not again until flinchGap after, or automatic fire would keep it from ever shooting.
+   */
+  flinchDelay: 0.2,
+  flinchGap: 1,
   /**
    * Degrees added to its settled aim error against another AI, not a player (the user's
    * call: scavs and PMCs fighting each other last longer, so their fights are heard across
@@ -697,6 +703,12 @@ export const AIM = {
   ease: 0.04,
   /** Its error up by this many degrees at once is a fresh sight: a flick. */
   flick: 0.5,
+  /**
+   * A hit from a target in its sight widens its error without moving its aim, which only its
+   * next correction does. Off (each hit a flick, and no flinchDelay) for a before and after:
+   * the flick swung an aim that was missing onto the face in the tick it fired.
+   */
+  steadyFlinch: true as boolean,
   /** It reads a target's change of pace over about this long, */
   read: 0.25,
   /** and until it has, its aim trails by this many seconds of the change. */
@@ -1529,6 +1541,8 @@ export interface AiState {
   /** the tick of its next correction, its error when it last aimed (a jump is a flick), */
   aimNext?: number | undefined;
   aimWas?: number | undefined;
+  /** the tick from which a hit can hold its fire again (AI.flinchGap), */
+  flinchTill?: number | undefined;
   /** how fast it thinks its target is going (m/s), */
   estVx?: number | undefined;
   estVz?: number | undefined;
@@ -1775,6 +1789,7 @@ const AI_OPTIONAL = [
   'aimGy',
   'aimNext',
   'aimWas',
+  'flinchTill',
   'estVx',
   'estVz',
   'fireFor',
@@ -3070,7 +3085,7 @@ function hearEvents(
         alarm(ai, by, by.x, by.y, by.z);
         if (blind) fromNowhere(state, c, ai, world, nav, by);
         ai.hurt = true;
-        ai.aimError += AI.hitFlinch * DEG;
+        flinch(state, ai, by, blind);
         if (ai.skill.stagger && ev.cause === 'shot')
           staggered(ai, ev.zone, ev.amount + ev.absorbed);
         // The hunt is for players (2026-11-08): an AI that shoots it is fought where it is.
@@ -5101,6 +5116,36 @@ function staggered(ai: AiState, zone: number, hit: number): void {
   ai.aimError += JUG.staggerAim * DEG;
   ai.stagger = JUG.staggerTime;
   ai.burst = 0;
+}
+
+/** The share of its aim error (radians) that's from its target moving: side to side only (aimAt). */
+function sidewaysError(target: Character): number {
+  return AI.targetMoveError * DEG * Math.min(1, hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed);
+}
+
+/**
+ * Hit by `by`: its aim error jumps, and it can't fire for a moment (AI.flinchDelay). Its aim
+ * stays where it was (AIM.steadyFlinch), its place in the wider error shrunk to match,
+ * unless it's only now turning to them (`blind`): that's a fresh sight.
+ */
+function flinch(state: SimState, ai: AiState, by: Character, blind: boolean): void {
+  const was = ai.aimError;
+  ai.aimError += AI.hitFlinch * DEG;
+  if (!AIM.steadyFlinch) return;
+  if (ai.reaction < AI.flinchDelay && state.tick >= (ai.flinchTill ?? 0)) {
+    ai.reaction = AI.flinchDelay;
+    ai.flinchTill = state.tick + Math.round((AI.flinchDelay + AI.flinchGap) / DT);
+  }
+  if (blind || ai.aimWas === undefined) return;
+  // Not a jump to aimAt, so no flick.
+  ai.aimWas += AI.hitFlinch * DEG;
+  const side = sidewaysError(by);
+  const across = was / ai.aimError;
+  const up = Math.max(0, was - side) / Math.max(1e-9, ai.aimError - side);
+  ai.aimOx = (ai.aimOx ?? 0) * across;
+  ai.aimGx = (ai.aimGx ?? 0) * across;
+  ai.aimOy = (ai.aimOy ?? 0) * up;
+  ai.aimGy = (ai.aimGy ?? 0) * up;
 }
 
 /**
@@ -7596,9 +7641,7 @@ function fight(
   let tz = ai.focusZ;
   let headOnly = false;
   // The share of its aim error that's from its target moving: side to side only (aimAt).
-  const sideways = sees
-    ? AI.targetMoveError * DEG * Math.min(1, hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed)
-    : 0;
+  const sideways = sees ? sidewaysError(target) : 0;
   if (sees) {
     const p = chestPoint;
     bodyPoint(target, aimHeightOn(c, ai, def, target, sideways), p);

@@ -4,7 +4,7 @@ import { PROFILE, nameOwnRounds, nameVeinFinder, unfitOwnMagazines, type Profile
 import type { ProfileResponse } from './protocol';
 import { settleHand } from './sim/knife';
 import type { ItemRef } from './sim/looting';
-import { addToStash, stashCount, takeFromStash } from './stash';
+import { addToStash, plainItem, stashCount, takeFromStash } from './stash';
 import { condition, findToSell, isMoney, sellPrice } from './vendors';
 import { levelOf } from './xp';
 
@@ -175,6 +175,7 @@ export function fromEscrow(item: Item, count: number, found: boolean): Item {
   out.count = count;
   if (found && item.found) out.found = true;
   else delete out.found;
+  if (!found) delete out.partMarks;
   return out;
 }
 
@@ -359,10 +360,12 @@ export function placeOrder(
 /**
  * Whether an item can fill a buy order for its kind: listable (found in raid, empty,
  * unloaded) and as good as new, so every copy an order buys is alike: nothing worn or used
- * up, nothing fitted to it. The stash's own take adds nothing in it and no parts on it.
+ * up, nothing fitted to it (a gun's parts included).
  */
 export function canFillOrder(items: ItemDb, item: Item): boolean {
-  return cantList(items, item) === null && !item.fitted && condition(items, item) >= 1;
+  return (
+    cantList(items, item) === null && plainItem(item) && !item.fitted && condition(items, item) >= 1
+  );
 }
 
 const fillsOrder = (items: ItemDb, id: string) => (item: Item) =>

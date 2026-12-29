@@ -103110,7 +103110,7 @@
               "yaw": 169.82,
               "enemy": "marshal",
               "patrol": "pt-marshal",
-              "chance": 0.4
+              "chance": 0.3
             }
           ]
         },
@@ -273043,7 +273043,7 @@
       "rail-end": "1917adc1465c",
       "ai/scavs-at-the-places": "d1fc3893c5de",
       "ai/roaming-scavs": "ff28b7d0a910",
-      "ai/the-marshal": "3dc0ecf5b4af",
+      "ai/the-marshal": "f10c729d49ae",
       "ai/points-of-interest": "ab418762107a",
       "ai": "bda28d0ca998",
       "quests": "f502fc8f768c",

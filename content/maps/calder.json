@@ -2112,11 +2112,6 @@
       "nodes": [
         {
           "type": "questMarker",
-          "id": "calder-quest-servers",
-          "pos": [177.8, 7.3500000000000005, 201.3]
-        },
-        {
-          "type": "questMarker",
           "id": "calder-quest-server-door",
           "pos": [171.8, 7.3500000000000005, 202]
         },
@@ -2129,11 +2124,6 @@
           "type": "questMarker",
           "id": "calder-quest-aid-depot",
           "pos": [239.6, 0.15, 98.6]
-        },
-        {
-          "type": "questMarker",
-          "id": "calder-quest-deposit",
-          "pos": [117.2, -3.85, 156.3]
         },
         {
           "type": "questMarker",

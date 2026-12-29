@@ -1,5 +1,6 @@
 import {
   AIM,
+  ammoDef,
   CollisionWorld,
   createArmor,
   createItem,
@@ -11,8 +12,11 @@ import {
   spawnEnemy,
   step,
   stow,
+  updateAi,
   TICK_RATE,
   ZONE_NAMES,
+  shootCharacter,
+  STOMACH,
   type PlayerInput,
 } from '@mes/shared';
 import { describe, it } from 'vitest';
@@ -29,8 +33,12 @@ import { loadEnemies, loadItems } from './content';
 // AIM=off runs the aim from before AI-28 (a swing on a sine), for a before and after. Each
 // trial gives the PMC its own aim phase: an enemy's aim follows one path from its id, so
 // without that all forty trials would share it.
+// HIT=<seconds> has the player hit the PMC that often once it's fighting, never killing it,
+// so its flinch is in the numbers; FLINCH=off runs the flinch from before it kept its aim.
 
 if (import.meta.env.AIM === 'off') AIM.on = false;
+if (import.meta.env.FLINCH === 'off') AIM.steadyFlinch = false;
+const HIT = Number(import.meta.env.HIT ?? 0);
 
 const items = loadItems();
 const pmc = loadEnemies().types.get('pmc')!;
@@ -111,6 +119,13 @@ function trial(
   for (let t = 0; t < 60 * TICK_RATE && !player.health.dead; t++) {
     state.events.length = 0;
     const input = !MOVE ? still : Math.floor(t / TICK_RATE) % 2 ? left : right;
+    if (HIT && enemy.ai!.seesTarget && t % Math.round(HIT * TICK_RATE) === 0) {
+      enemy.health.hp.fill(1e6);
+      state.events.length = 0;
+      shootCharacter(state, items, enemy, STOMACH, ammoDef(items, 'ammo-45acp'), player.id);
+      // It hears of a hit in the tick it lands; step clears the events first.
+      updateAi(state, world, items, nav);
+    }
     step(state, world, items, { [player.id]: input }, nav);
     end = t;
     for (const e of state.events) {

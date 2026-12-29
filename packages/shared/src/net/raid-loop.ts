@@ -42,7 +42,9 @@ import {
   type SimState,
 } from '../sim/state';
 import { moveOnce, step } from '../sim/step';
-import type { ShotEvent } from '../sim/weapons';
+import { setPartMark, type ShotEvent } from '../sim/weapons';
+import { ATTACHMENT_SLOTS } from '../content/items';
+import type { Item } from '../inventory/grid';
 import { spawnRequested, startEnemies } from '../sim/waves';
 import { TICK_RATE } from '../tick';
 import { cloneGraph, markShared } from './clone';
@@ -306,7 +308,7 @@ export interface RaidCheckpoint {
  * kept (checkpoint-fixtures.ts, written by scripts/checkpoint-fixture.mjs) and the test
  * resumes every one of them: a version without its fixture fails it.
  */
-export const CHECKPOINT_VERSION = 5;
+export const CHECKPOINT_VERSION = 6;
 
 /** Each version's step to the next, changing the checkpoint in place. */
 const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
@@ -324,7 +326,20 @@ const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
   },
   // Saved while the vein finder's id was `ledx`: one in the raid has no item under that id.
   4: (c) => void nameVeinFinder(c),
+  // Saved before guns kept their parts' marks: where a part came from isn't known, and
+  // unmarked would make a bought one found, so all of them count as brought.
+  5: (c) => markPartsBrought(c.sim),
 };
+
+/** Marks every part on every gun anywhere in `at` as brought (Item.partMarks). */
+function markPartsBrought(at: unknown): void {
+  if (typeof at !== 'object' || at === null) return;
+  const gun = at as Item;
+  if (typeof gun.item === 'string' && gun.attachments)
+    for (const slot of ATTACHMENT_SLOTS)
+      if (gun.attachments[slot]) setPartMark(gun, slot, 'brought');
+  for (const x of Object.values(at)) markPartsBrought(x);
+}
 
 /**
  * A checkpoint parsed back from JSON, brought up to this code's version. Throws for one

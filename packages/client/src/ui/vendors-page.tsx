@@ -39,7 +39,8 @@ import {
   Page,
 } from './kit';
 import { formatMoney } from './money';
-import { TraderQuests, vendorQuestCounts } from './quests-page';
+import { QuestBoard, vendorQuestCounts, type QuestActions } from './quests-page';
+import { Emblem, vendorColor } from './vendor-emblem';
 import { colorOf } from './raid-screen';
 import {
   clusterOf,
@@ -84,9 +85,8 @@ export function VendorsPage({
   onBack,
   bar,
   onBuy,
-  onAccept,
-  onHandOver,
-  onComplete,
+  questActions,
+  maps,
   start,
   filter,
   player,
@@ -100,10 +100,9 @@ export function VendorsPage({
   bar: PageBar;
   /** Buys `times` of an offer by its index; resolves when bought or refused. */
   onBuy: (vendor: VendorDef, offer: number, times: number) => Promise<void>;
-  /** Each resolves when done or refused. */
-  onAccept: (q: QuestDef) => Promise<void>;
-  onHandOver: (q: QuestDef, objective: string) => Promise<void>;
-  onComplete: (q: QuestDef) => Promise<void>;
+  questActions: QuestActions;
+  /** The maps by id and name, in their order, for where a quest is done. */
+  maps: ReadonlyMap<string, string>;
   /** Opens on a vendor's offer with its details (an item's Usage or Source barter). */
   start?: { vendor: string; offer: number } | null | undefined;
   /**
@@ -236,7 +235,7 @@ export function VendorsPage({
       notice={notice}
       escape={!about}
     >
-      <div className="trader-layout" style={{ ['--vendor' as string]: colorOf2(vendor) }}>
+      <div className="trader-layout" style={{ ['--vendor' as string]: vendorColor(vendor) }}>
         <nav className="trader-rail" aria-label="Vendors">
           {vendors.map((v) => {
             if (!known(v))
@@ -259,7 +258,7 @@ export function VendorsPage({
               <button
                 key={v.id}
                 className={v.id === vendor.id ? 'on' : undefined}
-                style={{ ['--vendor' as string]: colorOf2(v) }}
+                style={{ ['--vendor' as string]: vendorColor(v) }}
                 aria-current={v.id === vendor.id}
                 aria-label={`${v.name}${c.ready ? `, ${c.ready} quests ready` : ''}${c.fresh ? `, ${c.fresh} new quests` : ''}`}
                 title={v.name}
@@ -311,15 +310,14 @@ export function VendorsPage({
                 onBuy={(offer, times) => onBuy(vendor, offer, times)}
               />
             ) : (
-              <TraderQuests
+              <QuestBoard
                 vendor={vendor}
                 vendors={vendors}
                 quests={quests}
                 items={items}
                 me={me}
-                onAccept={onAccept}
-                onHandOver={onHandOver}
-                onComplete={onComplete}
+                maps={maps}
+                actions={questActions}
               />
             )}
           </div>
@@ -331,7 +329,7 @@ export function VendorsPage({
           onCancel={() => setAbout(false)}
           actions={<Button onClick={() => setAbout(false)}>Close</Button>}
         >
-          <div className="trader-about" style={{ ['--vendor' as string]: colorOf2(vendor) }}>
+          <div className="trader-about" style={{ ['--vendor' as string]: vendorColor(vendor) }}>
             {vendor.blurb && <p>{vendor.blurb}</p>}
             <Standing vendor={vendor} standing={standing} level={level} />
             {level < VENDOR_LEVELS && (
@@ -357,24 +355,6 @@ function nextLevelLine(vendor: VendorDef, standing: VendorStanding, level: numbe
     spend > 0 && `${formatMoney(spend, { compact: true })} spent`,
   ].filter(Boolean);
   return `Level ${ROMAN[level + 1]} needs ${left.join(' and ')}`;
-}
-
-/** A vendor's color, or the amber the screens use. */
-function colorOf2(vendor: VendorDef): string {
-  return vendor.color ?? 'var(--accent)';
-}
-
-/** A vendor's mark: its initial on a hexagon in its color. */
-function Emblem({ vendor, small }: { vendor: VendorDef; small?: boolean }): ReactNode {
-  return (
-    <span
-      className={`trader-emblem${small ? ' small' : ''}`}
-      style={{ ['--vendor' as string]: colorOf2(vendor) }}
-      aria-hidden
-    >
-      <span>{vendor.name[0]}</span>
-    </span>
-  );
 }
 
 /** Quests ready to hand in (green) and new (red), as pills. */
@@ -460,7 +440,7 @@ function TraderTile({
     <li style={{ ['--i' as string]: index }}>
       <button
         className="trader-tile"
-        style={{ ['--vendor' as string]: colorOf2(vendor) }}
+        style={{ ['--vendor' as string]: vendorColor(vendor) }}
         aria-label={`${vendor.name}, level ${level}${counts.ready ? `, ${counts.ready} quests ready` : ''}${counts.fresh ? `, ${counts.fresh} new quests` : ''}`}
         onClick={onClick}
       >

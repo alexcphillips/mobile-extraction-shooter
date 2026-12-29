@@ -1,5 +1,6 @@
 import {
   GEAR_SLOTS,
+  foundParts,
   sellPrice,
   type Gear,
   type Grid,
@@ -101,8 +102,11 @@ const gearAll = (g: Gear): Item[] =>
  */
 export function gainedWorth(items: ItemDb, out: Gear, before: Gear): number {
   const budget = new Map<string, number>();
-  for (const item of gearAll(before))
+  for (const item of gearAll(before)) {
     if (item.found) budget.set(item.item, (budget.get(item.item) ?? 0) + item.count);
+    // A found part that went in on a gun may come out loose.
+    for (const id of foundParts(item)) budget.set(id, (budget.get(id) ?? 0) + 1);
+  }
   let n = 0;
   for (const item of gearAll(out)) {
     if (!item.found || !items.has(item.item)) continue;

@@ -57,11 +57,11 @@ import { repairPiece, repairable } from './repair';
 import { eyeHeight, eyeX, eyeZ, type Character, type EntityId, type SimState } from './state';
 import { touchGround, touchLoot } from './touched';
 import {
-  attach,
   slotFor,
   createWeaponStats,
   detach,
   loadedAmmo,
+  loosePart,
   partIn,
   partOut,
   setFolded,
@@ -1457,6 +1457,7 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
   if (!slot) return false;
   if (!roomAs(ctx, at, { slot, part: def.id }, from.item)) return false;
   const old = gun.attachments[slot];
+  const oldPart = old === null ? null : loosePart(gun, slot);
   const { grid, index, g } = from;
   removeAt(grid, index);
   // A magazine into the gun in your hands in a raid: out of action for as long as a reload.
@@ -1471,15 +1472,14 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
   // A stock kit takes the foregrip's slot: that foregrip comes off (keepWith).
   clearTaken(ctx, gun, def, gunRef);
   // What was on the gun goes where the new part was, else anywhere in that grid or carried.
-  if (old !== null) {
-    const oldPart = createItem(items, old);
+  if (oldPart) {
     const placed =
       placeAt(items, grid, oldPart, g.x, g.y, g.rotated) ||
       placeAt(items, grid, oldPart, g.x, g.y, !g.rotated) ||
       addItem(items, grid, oldPart) === 0;
     if (!placed) keepWith(ctx, oldPart, gunRef);
   }
-  stowRounds(ctx, loadedAmmo(gun), attach(gun, items, def.id, slot), gunRef);
+  stowRounds(ctx, loadedAmmo(gun), partIn(gun, items, from.item, slot), gunRef);
   return true;
 }
 
@@ -1496,13 +1496,11 @@ function detachPart(
   const ammo = loadedAmmo(gun);
   // Off first; back on if it can't go there.
   const { part: loose, rounds } = partOut(gun, items, slot);
-  cameOffGun(c, loose);
   if (to) {
     // To a spot: refused if it doesn't fit there.
     const grid = gridOf(state, c, to, world);
     if (!grid || !placeAt(items, grid, loose, to.x, to.y, to.rotated)) {
-      partIn(gun, items, loose);
-      delete loose.brought;
+      partIn(gun, items, loose, slot);
       if (rounds > 0) gun.mag += rounds;
       return false;
     }
@@ -1521,7 +1519,7 @@ function clearTaken(ctx: Ctx, gun: WeaponState, def: AttachmentDef, gunRef: Item
   for (const slot of slotsTakenBy(def)) {
     if (!gun.attachments[slot]) continue;
     const { part, rounds } = partOut(gun, ctx.items, slot);
-    keepWith(ctx, cameOffGun(ctx.c, part), gunRef);
+    keepWith(ctx, part, gunRef);
     stowRounds(ctx, loadedAmmo(gun), rounds, gunRef);
   }
 }
@@ -1545,11 +1543,13 @@ function movePart(ctx: Ctx, from: PartRef, toRef: ItemRef, toSlot?: AttachmentSl
   if (swap && !roomAs(ctx, fa, { slot: from.slot, part: old })) return false;
   // A stock kit swapping onto the first gun takes its foregrip off (AT-7b).
   if (swap) clearTaken(ctx, a, attachmentDef(items, old), from.gun);
-  const outA = swap ? attach(a, items, old, from.slot) : detach(a, items, from.slot);
+  const part = loosePart(a, from.slot);
+  const oldPart = old === null ? null : loosePart(b, slot);
+  const outA = swap && oldPart ? partIn(a, items, oldPart, from.slot) : detach(a, items, from.slot);
   clearTaken(ctx, b, def, toRef);
-  const outB = attach(b, items, def.id, slot);
+  const outB = partIn(b, items, part, slot);
   // What was on the second gun stays with its owner if it can't go on the first.
-  if (old !== null && !swap) keepWith(ctx, cameOffGun(ctx.c, createItem(items, old)), toRef);
+  if (oldPart && !swap) keepWith(ctx, oldPart, toRef);
   stowRounds(ctx, loadedAmmo(a), outA, from.gun);
   stowRounds(ctx, loadedAmmo(b), outB, toRef);
   return true;
@@ -1578,8 +1578,7 @@ function strip(ctx: Ctx, gunRef: ItemRef): boolean {
     keepWith(ctx, cameOffGun(c, createItem(items, ammo, gun.mag)), gunRef, bagOrDrop);
   gun.mag = 0;
   gun.reloading = 0;
-  for (const slot of slots)
-    keepWith(ctx, cameOffGun(c, partOut(gun, items, slot).part), gunRef, bagOrDrop);
+  for (const slot of slots) keepWith(ctx, partOut(gun, items, slot).part, gunRef, bagOrDrop);
   return true;
 }
 

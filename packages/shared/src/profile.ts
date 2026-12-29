@@ -55,6 +55,7 @@ import {
   type Cell,
 } from './inventory/grid';
 import { createItem } from './sim/create-item';
+import { foundParts } from './sim/raid';
 import {
   CARRIED_GRIDS,
   GEAR,
@@ -224,6 +225,8 @@ const itemFields = (): Record<SavedItemField, z.ZodType> => ({
   seed: z.int().optional(),
   grid: gridShape.optional(),
   found: z.literal(true).optional(),
+  // Optional, so still format 35: a gun saved before it has no part known to be found.
+  partMarks: z.partialRecord(z.enum(ATTACHMENT_SLOTS), z.literal('found')).optional(),
   // A gun's state in the sim; restGear resets it before it's stored.
   cooldown: z.number().optional(),
   reloading: z.number().optional(),
@@ -1422,6 +1425,7 @@ export function stateGained(items: ItemDb, before: Profile, after: Profile): str
     const uses = new Map<string, number[]>();
     const add = (item: Item) => {
       if (item.found) found.set(item.item, (found.get(item.item) ?? 0) + item.count);
+      for (const id of foundParts(item)) found.set(id, (found.get(id) ?? 0) + 1);
       const left = usesLeft(items, item);
       if (left !== null) {
         const list = uses.get(item.item) ?? [];
