@@ -9,6 +9,7 @@ import type { Hud } from '../hud/hud';
 import type { ControlId } from '../hud/layout';
 import { settings } from '../settings';
 import { CursorLock } from './cursor-lock';
+import { lookTouch, moveLookTouch, type LookTouch } from './look-touch';
 import { PadDriver, type PadPicker } from './pad-driver';
 
 const STICK_RADIUS = 60;
@@ -56,7 +57,8 @@ interface MoveTouch {
 
 /**
  * Twin-stick touch input. A move stick floats where the left thumb lands; dragging on the
- * right half or on the fire button looks. Pushing the stick to its rim sprints, and
+ * right half or on the fire button looks (with a gun that fires once per press, only once
+ * the thumb slides past a tap's roll). Pushing the stick to its rim sprints, and
  * dragging it on up into the sprint zone locks sprinting, so the thumb can let go. Pulling
  * the stick back, tapping the left half, aiming, firing or crouching unlocks it. The lean
  * buttons, and Q and E, follow the lean setting: toggled (the default; a held button
@@ -143,6 +145,11 @@ export class Controls {
   followPitch = 0;
   /** Look speed is divided by this, set by the game while looking through a scope. */
   zoom = 1;
+  /**
+   * Set by the game each tick: the gun in hand fires once per press, so a tap on the touch
+   * fire button holds the view still, and only a longer slide turns it (input/look-touch.ts).
+   */
+  tapFire = false;
   /** Desktop mouse capture; the game frees the cursor while a screen needs it. */
   readonly cursor: CursorLock;
   /** The controller (CP-1). */
@@ -167,8 +174,8 @@ export class Controls {
 
   private sprintLocked = false;
   private move: MoveTouch | null = null;
-  /** Pointers that turn the view (right-half drags and the fire button), by id: last x and y. */
-  private readonly look = new Map<number, { x: number; y: number }>();
+  /** Pointers that turn the view (right-half drags and the fire button), by id. */
+  private readonly look = new Map<number, LookTouch>();
   /** What to do when a pointer holding a button lifts. */
   private readonly releases = new Map<number, () => void>();
   private stickX = 0;
@@ -407,7 +414,7 @@ export class Controls {
     e.preventDefault();
     button.setPointerCapture(e.pointerId);
     // The fire button also looks, so the thumb can track a target while shooting.
-    if (id === 'fire') this.look.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (id === 'fire') this.look.set(e.pointerId, lookTouch(e.clientX, e.clientY, this.tapFire));
     const release = this.press(id);
     // Fire aims too (a setting) is the touch button's alone: a pad aims with L2.
     if (id !== 'fire' || !settings.current.fireAim) {
@@ -823,7 +830,7 @@ export class Controls {
       this.hud.stick.hidden = false;
       this.hud.sprintLock.hidden = true;
     } else if (e.clientX >= window.innerWidth / 2) {
-      this.look.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      this.look.set(e.pointerId, lookTouch(e.clientX, e.clientY));
     } else return;
     (e.target as Element).setPointerCapture(e.pointerId);
   };
@@ -846,15 +853,10 @@ export class Controls {
       }
       return;
     }
-    const last = this.look.get(e.pointerId);
-    if (!last) return;
-    this.turn(
-      e.clientX - last.x,
-      e.clientY - last.y,
-      LOOK_SPEED * settings.current.lookSensitivity,
-    );
-    last.x = e.clientX;
-    last.y = e.clientY;
+    const look = this.look.get(e.pointerId);
+    if (!look) return;
+    moveLookTouch(look, e.clientX, e.clientY);
+    this.turn(look.dx, look.dy, LOOK_SPEED * settings.current.lookSensitivity);
   };
 
   /** Turns the view with the target for `dt` seconds (rotational aim assist). */

@@ -1417,6 +1417,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     if (lastHand !== null && player.gear.hand !== lastHand) controls.dropAim();
     lastHand = player.gear.hand;
     controls.canAim = !!held && !noting;
+    controls.tapFire = !!held && weaponDef(items, held.item).fireMode === 'semi';
     input.aim = controls.aim && !!held && !noting;
     input.reload = controls.reload;
     input.magCheck = controls.magCheck;

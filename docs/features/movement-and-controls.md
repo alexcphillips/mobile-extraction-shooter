@@ -20,6 +20,10 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 - The trigger waits until the gun is fully aimed (*user's call*): no hip-spread first shots, at the cost of the gun's aim time on the first press. Aim stays up a moment after the button lifts, so follow-up taps fire at once and the view doesn't zoom in and out.
 - Anything that drops aim (a magazine check, a weapon switch, packing) drops this aim too, until fire is pressed again.
 
+### Looking with the fire button
+- The touch fire button also turns the view, so with an automatic one thumb shoots and tracks the target (*user's call*).
+- With a gun that fires once per press, a tap must not move the aim: the thumb turns the view only once it slides past a tap's roll, and then from there, without a jump.
+
 ### Hands at a sprint
 - In first person a sprint shows in the hands: a long gun carried across the chest, a pistol drawn in close, a knife in a pumping fist with the empty left one swinging opposite. The hands move with the footfalls you hear, not on a clock.
 - In first person an arm comes from the body, however what it holds is turned: each sleeve is its own piece, run from the wrist toward an elbow placed relative to the camera, never fixed to the gun. Check a hold, a swing or a carry on the hands sheet (`node scripts/hands-shot.mjs`) before showing it.
