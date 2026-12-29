@@ -10,6 +10,7 @@ import {
   type Smoke,
 } from '@mes/shared';
 import * as THREE from 'three';
+import { FireShape, WaveShape } from './blast-shape';
 import { TriangleBuilder } from './geometry';
 import { itemMaterial } from './material';
 
@@ -22,6 +23,8 @@ const FIREBALLS = 4;
 const FIREBALL_MS = 380;
 /** The fireball's size at its biggest, in meters. */
 const FIREBALL_SIZE = 2.2;
+/** Its middle is this far above the blast's, room allowing. */
+const FIREBALL_LIFT = 0.3;
 const FIRE_HOT = new THREE.Color(0xfff0b0);
 const FIRE_COOL = new THREE.Color(0x8a3a12);
 
@@ -91,7 +94,8 @@ const SMOKE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 
  * Thrown grenades and their explosions (2026-10-30). Grenades are drawn with their item's
  * model from a fixed pool, between the last two ticks' positions, tumbling in flight. An
  * explosion is a fireball and a shockwave ring on the ground (an SVG texture) that grows
- * to the blast's radius and fades, so you can see how far it reached. A flash is a quick
+ * to the blast's radius and fades, so you can see how far it reached; walls cut both off
+ * (blast-shape.ts), as they do the damage. A flash is a quick
  * white burst, and a smoke grenade's cloud (2026-10-31) a few camera-facing sprites of an
  * SVG puff, growing and thinning with the sim's cloud. All pooled, so nothing is allocated
  * as they come and go.
@@ -107,10 +111,12 @@ export class GrenadeViews {
   private readonly resting = new Uint8Array(GRENADES);
 
   private readonly fireballs: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = [];
+  private readonly fireShapes: FireShape[] = [];
   private readonly fireEnds = new Float64Array(FIREBALLS);
   /** Whether each fireball is a flash's burst. */
   private nextFire = 0;
   private readonly waves: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = [];
+  private readonly waveShapes: WaveShape[] = [];
   private readonly waveEnds = new Float64Array(WAVES);
   private readonly waveRadius = new Float64Array(WAVES);
   private nextWave = 0;
@@ -129,10 +135,11 @@ export class GrenadeViews {
       this.root.add(m);
     }
 
-    const ball = new THREE.IcosahedronGeometry(0.5, 1);
     for (let i = 0; i < FIREBALLS; i++) {
+      const shape = new FireShape();
+      this.fireShapes.push(shape);
       const m = new THREE.Mesh(
-        ball,
+        shape.geometry,
         new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }),
       );
       m.visible = false;
@@ -144,11 +151,11 @@ export class GrenadeViews {
       `data:image/svg+xml;charset=utf-8,${encodeURIComponent(SHOCKWAVE_SVG)}`,
     );
     texture.colorSpace = THREE.SRGBColorSpace;
-    // A unit square lying flat, so scaling it by the radius times 2 fits the blast.
-    const square = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
     for (let i = 0; i < WAVES; i++) {
+      const shape = new WaveShape();
+      this.waveShapes.push(shape);
       const m = new THREE.Mesh(
-        square,
+        shape.geometry,
         new THREE.MeshBasicMaterial({
           map: texture,
           transparent: true,
@@ -256,17 +263,21 @@ export class GrenadeViews {
   ): void {
     if (effect === 'smoke') return;
     const f = this.fireballs[this.nextFire]!;
+    const fire = this.fireShapes[this.nextFire]!;
     this.fireEnds[this.nextFire] = now + FIREBALL_MS;
     this.nextFire = (this.nextFire + 1) % FIREBALLS;
-    f.position.set(x, y + 0.3, z);
+    f.position.set(x, fire.cast(this.world, x, y, z, FIREBALL_LIFT, FIREBALL_SIZE / 2), z);
     f.visible = true;
 
     const w = this.waves[this.nextWave]!;
+    const wave = this.waveShapes[this.nextWave]!;
     this.waveEnds[this.nextWave] = now + WAVE_MS;
     this.waveRadius[this.nextWave] = radius;
     this.nextWave = (this.nextWave + 1) % WAVES;
     // On the floor under it: the ground, or what it lies on.
-    w.position.set(x, this.world.groundAt(x, z, 0, y + 0.5) + WAVE_LIFT, z);
+    const floor = this.world.groundAt(x, z, 0, y + 0.5);
+    wave.cast(this.world, x, floor, z, radius);
+    w.position.set(x, floor + WAVE_LIFT, z);
     w.visible = true;
   }
 
@@ -298,7 +309,7 @@ export class GrenadeViews {
         continue;
       }
       // Fast out, then holding while it cools and fades.
-      f.scale.setScalar(FIREBALL_SIZE * (0.25 + 0.75 * (1 - (1 - t) ** 3)));
+      this.fireShapes[i]!.grow((FIREBALL_SIZE / 2) * (0.25 + 0.75 * (1 - (1 - t) ** 3)));
       f.material.color.lerpColors(FIRE_HOT, FIRE_COOL, t);
       f.material.opacity = 1 - t * t;
     }
@@ -314,7 +325,7 @@ export class GrenadeViews {
         continue;
       }
       const out = Math.min(1, age / WAVE_OUT_MS);
-      w.scale.setScalar(this.waveRadius[i]! * (0.1 + 0.9 * (1 - (1 - out) ** 2)));
+      this.waveShapes[i]!.grow(this.waveRadius[i]! * (0.1 + 0.9 * (1 - (1 - out) ** 2)));
       // Full until it reaches the radius, then fading where it stands.
       w.material.opacity =
         age < WAVE_OUT_MS ? 1 : 1 - (age - WAVE_OUT_MS) / (WAVE_MS - WAVE_OUT_MS);

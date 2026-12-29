@@ -215,6 +215,22 @@ describe('going off', () => {
     expect(totalHp(hidden.health)).toBe(TOTAL_HP);
   });
 
+  it('goes off under a low shelf without coming out on top of it, or fizzling inside it', () => {
+    // A board just over the grenade (its top under the blast's usual height), then a slab
+    // thick enough to hold it: someone beside is hurt, someone standing on top is not.
+    for (const hy of [0.01, 0.3]) {
+      const y = GRENADE.size * 2 + 0.01 + hy;
+      const { world, state, c } = setup(0, [{ x: 20, y, z: 0, hx: 0.4, hy, hz: 0.4, yaw: 0 }]);
+      const beside = spawnCharacter(state, world, 20, 2);
+      const above = spawnCharacter(state, world, 20, 0);
+      above.y = y + hy;
+      place(state, c, 20, 0);
+      step(state, world, TEST_ITEMS, {});
+      expect(totalHp(beside.health)).toBeLessThan(TOTAL_HP);
+      expect(totalHp(above.health)).toBe(TOTAL_HP);
+    }
+  });
+
   it('falls off from full near the middle to nothing at the radius', () => {
     const { world, state } = setup(0);
     const def = grenadeDef(TEST_ITEMS, 'grenade');

@@ -162,11 +162,14 @@ export function addFlash(shader: THREE.WebGLProgramParametersWithUniforms, studi
           float high = texture2D( uFlashRing, vec2( ringU, ( float( i ) * 2.0 + 1.5 ) / ${FLASH_SLOTS * 2}.0 ) ).r;
           // the ring nearer the pixel's height: a shelf shades the floor, not the ceiling
           float up = clamp( ( vFlashPos.y - uFlashSpan[ i ].z ) / max( uFlashSpan[ i ].w - uFlashSpan[ i ].z, 0.01 ), 0.0, 1.0 );
-          float wall = mix( low, high, up ) * uFlash[ i ].w + 0.2;
+          // a little past it, so the wall itself is lit, but not a face turned away from the
+          // flash: that's the wall's far side, in the next room
+          float toward = dot( flashN, d );
+          float wall = mix( low, high, up ) * uFlash[ i ].w + ( toward > 0.0 ? 0.2 : 0.0 );
           if ( flat2 > wall * wall ) continue;
           float fall = max( 0.0, 1.0 - r2 / ( uFlash[ i ].w * uFlash[ i ].w ) );
           // wrapped a little, so a face side-on to the flash still catches some
-          float facing = 0.25 + 0.75 * max( 0.0, dot( flashN, d * inversesqrt( r2 + 1e-4 ) ) );
+          float facing = 0.25 + 0.75 * max( 0.0, toward * inversesqrt( r2 + 1e-4 ) );
           flashLit += uFlashColor[ i ] * fall * fall * facing;
         }
         // Lifted toward the face's own color in daylight (the bake and darkness undone), and

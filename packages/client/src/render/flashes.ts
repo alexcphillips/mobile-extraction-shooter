@@ -140,7 +140,8 @@ export class Flashes {
     for (let k = 0; k < FLASH_RING; k++) {
       const a = (k / FLASH_RING) * Math.PI * 2;
       const d = w.raycast(x, y, z, Math.cos(a), 0, Math.sin(a), reach, undefined, true);
-      this.rings[o + k] = Math.round((Math.min(d, reach) / reach) * 255);
+      // down, never up: rounded up, it would reach through a thin wall
+      this.rings[o + k] = Math.floor((Math.min(d, reach) / reach) * 255);
     }
   }
 

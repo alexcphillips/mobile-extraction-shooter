@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { CollisionWorld } from '@mes/shared';
-import { loadMap } from '../content';
+import { loadItems, loadMap } from '../content';
 import { characterMaterial, cloneCharacter, loadCharacter } from '../render/character';
 import { FLASH, Flashes } from '../render/flashes';
+import { GrenadeViews } from '../render/grenades';
 import { StandingLight } from '../render/light-bake';
 import { buildMap, showDetail, type MapView } from '../render/map';
 
@@ -13,7 +14,8 @@ import { buildMap, showDetail, type MapView } from '../render/map';
  * ?free drops the chunks' JS arrays once uploaded, as a build's raid does (PF-5).
  * ?bodies=x,y,z;x,y,z stands the mannequin at each point (its feet), as dark as a raid
  * draws a character standing there (LT-2b). ?flashes=x,y,z;… holds a shot's flash at its
- * brightest at each point (LT-4); ?flashes=boom:x,y,z an explosion's. Far chunks are drawn
+ * brightest at each point (LT-4); ?flashes=boom:x,y,z an explosion's, with a frag's
+ * fireball and shockwave nearly full grown. Far chunks are drawn
  * without their small detail, as the raid draws them (PF-6, showDetail); ?detail=all keeps it.
  * window.mapView.look(cx, cy, cz, tx, ty, tz) puts the camera there and draws a frame.
  */
@@ -67,14 +69,19 @@ export async function startMapView(canvas: HTMLCanvasElement): Promise<void> {
       scene.add(root);
     }
   }
-  const flashes = new Flashes(new CollisionWorld(map.world));
+  const world = new CollisionWorld(map.world);
+  const flashes = new Flashes(world);
+  const blasts = new GrenadeViews(loadItems(), world);
+  scene.add(blasts.root);
   for (const f of (q.get('flashes') ?? '').split(';').filter(Boolean)) {
     const boom = f.startsWith('boom:');
     const [x, y, z] = (boom ? f.slice(5) : f).split(',').map(Number) as [number, number, number];
     // started a hair from now, so it's at its brightest when drawn
     flashes.add(1e12, x, y, z, boom ? FLASH.explosion : FLASH.shot);
+    if (boom) blasts.explode(1e12, x, y, z, 8, 'frag');
   }
   flashes.update(1e12, camera.position);
+  blasts.update(1e12 + 250, 1);
   window.mapView = {
     baked,
     scene,

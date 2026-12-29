@@ -21,7 +21,7 @@
 // --bodies x,y,z;x,y,z  with --game: the mannequin standing at each point (its feet), as dark
 //                 as a raid draws a character there.
 // --flashes x,y,z;boom:x,y,z  with --game: a shot's flash (or with boom:, an explosion's) at
-//                 its brightest at each point.
+//                 its brightest at each point; boom: draws its fireball and shockwave too.
 /* global window, document -- page.evaluate runs these in the browser */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync } from 'node:fs';
@@ -109,7 +109,7 @@ if (ref) {
 }
 
 mkdirSync(out, { recursive: true });
-await (await import("./heavy-slot.mjs")).heavySlot("map-shot");
+await (await import('./heavy-slot.mjs')).heavySlot('map-shot');
 const browser = await chromium.launch({
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
@@ -150,7 +150,10 @@ async function openEditor(fromRef) {
     if (!baked && !(bakePair && fromRef))
       console.warn(`map-shot: no current bake for ${map}: node scripts/light-bake.mjs ${map}`);
   } else {
-    await page.goto(`${base}/editor?map=${map}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await page.goto(`${base}/editor?map=${map}`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 120000,
+    });
     await page.waitForFunction(() => window.editor?.view, null, { timeout: 120000 });
   }
   await page.waitForTimeout(4000);

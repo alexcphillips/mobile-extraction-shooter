@@ -52,7 +52,10 @@ export const GRENADE = {
   inner: 0.25,
   /** Each zone's share of the damage at the chest, by zone (the blast hits them all). */
   zones: [0.6, 1, 0.8, 0.8, 0.9, 0.9, 1],
-  /** The blast comes from this far above where it lies, so the floor doesn't hide it. */
+  /**
+   * The blast comes from this far above where it lies, so the floor doesn't hide it; less
+   * under something lower, or it would start inside that or come out on top of it.
+   */
   lift: 0.15,
   /** A smoke cloud grows to its radius over this many seconds... */
   smokeGrow: 2,
@@ -453,7 +456,8 @@ function explode(state: SimState, world: CollisionWorld, items: ItemDb, g: Grena
   const def = grenadeDef(items, g.item);
   const effect = grenadeEffect(def);
   const x = g.x;
-  const y = g.y + GRENADE.lift;
+  const over = world.raycast(g.x, g.y, g.z, 0, 1, 0, GRENADE.lift);
+  const y = g.y + (over === Infinity ? GRENADE.lift : over / 2);
   const z = g.z;
   state.events.push({
     type: 'explosion',
