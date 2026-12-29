@@ -150,11 +150,14 @@ interface Need {
   name: string;
   /** Under the name, in muted: where it stands. */
   meta: string;
-  /** How many you have towards it (stash and turned in), capped at `need`. */
+  /** How much of it is in: for an item, only what's turned in (the stash's are in `meta`). */
   got: ReactNode;
   need: ReactNode;
+  /** You have enough, turned in or still in the stash: it doesn't hold the level up. */
   met: boolean;
-  /** How many short, for the note; 0 when met or not countable. */
+  /** Nothing left to do for it (an item: all turned in), so it gets the tick. */
+  done: boolean;
+  /** How many still to find beyond the stash, for the note; 0 when met or not countable. */
   short: number;
   /** Items in the stash it can turn in now. */
   give: number;
@@ -165,7 +168,7 @@ interface Need {
 
 /**
  * The module picked: its name, level and blurb; then what the next level still needs, the
- * missing first, with how many you have of each; whether it can go ahead and Build or
+ * missing first, with how many of each are turned in; whether it can go ahead and Build or
  * Upgrade (a second tap); and its levels and what each unlocks last.
  */
 function ModuleHead({
@@ -216,7 +219,7 @@ function ModuleHead({
                 meta={n.meta}
                 {...(n.open ? { onClick: n.open } : {})}
                 value={
-                  <span className={`hangar-count${n.met ? ' met' : ''}`}>
+                  <span className={`hangar-count${n.done ? ' met' : ''}`}>
                     {n.give > 0 && n.item && (
                       <Button
                         disabled={busy}
@@ -232,12 +235,14 @@ function ModuleHead({
                       {n.got}
                       <span className="hangar-of"> / {n.need}</span>
                     </span>
-                    {n.met ? (
+                    {n.done ? (
                       <span className="hangar-tick" aria-label="ready">
                         ✓
                       </span>
                     ) : (
-                      <span className="hangar-short">{n.short ? `${n.short} short` : 'short'}</span>
+                      <span className="hangar-short">
+                        {n.met ? 'in stash' : n.short ? `${n.short} to find` : 'short'}
+                      </span>
                     )}
                   </span>
                 }
@@ -311,6 +316,7 @@ function nextNeeds(
       got: grid ? ROMAN[Math.min(grid, power)] : '0',
       need: ROMAN[power],
       met: grid >= power,
+      done: grid >= power,
       short: 0,
       give: 0,
       open: grid >= power ? undefined : () => onOpen(POWER_GRID),
@@ -318,7 +324,7 @@ function nextNeeds(
   }
   for (const c of cost) {
     const left = c.need - c.turned;
-    const got = Math.min(c.need, c.turned + c.have);
+    const have = Math.min(c.need, c.turned + c.have);
     const parts =
       c.turned >= c.need
         ? ['All turned in']
@@ -331,10 +337,11 @@ function nextNeeds(
       item: c.item,
       name: itemDef(items, c.item).name,
       meta: parts.join(' · '),
-      got,
+      got: c.turned,
       need: c.need,
-      met: got >= c.need,
-      short: c.need - got,
+      met: have >= c.need,
+      done: left <= 0,
+      short: c.need - have,
       give: Math.min(left, c.have),
     });
   }
@@ -348,6 +355,7 @@ function nextNeeds(
       got: <Money amount={Math.min(profile.money, money)} />,
       need: <Money amount={money} />,
       met: enough,
+      done: enough,
       short: 0,
       give: 0,
     });
