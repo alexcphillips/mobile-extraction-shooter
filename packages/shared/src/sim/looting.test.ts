@@ -306,6 +306,36 @@ describe('found in raid', () => {
     expect(gearItems(gear).some((i) => i.brought || i.refound)).toBe(false);
   });
 
+  it('a stack mixed in the raid comes out with what was found in it counted', () => {
+    const raid = (survived: boolean, runThrough = false): Item => {
+      const { c } = setup();
+      const gear = (c.gear = createGear(true));
+      const stack: Item = { item: 'round', count: 50, marks: { found: 20 } };
+      addItem(items, gear.pockets, stack);
+      markBrought(c);
+      expect(stack.marks).toEqual({ brought: 30, refound: 20 });
+      // 10 looted go on the same stack.
+      addItem(items, gear.pockets, { item: 'round', count: 10 });
+      expect(gear.pockets.items).toHaveLength(1);
+      settleFound(gear, runThrough, survived);
+      return gear.pockets.items[0]!.item;
+    };
+    expect(raid(true)).toEqual({ item: 'round', count: 60, marks: { found: 30 } });
+    expect(raid(false)).toEqual({ item: 'round', count: 60, marks: { found: 20 } });
+    expect(raid(true, true)).toEqual({ item: 'round', count: 60, marks: { found: 20 } });
+  });
+
+  it('the server cuts a mixed stack to what went in found', () => {
+    const gear = (item: Item) => {
+      const g = createGear(true);
+      addItem(items, g.vault!, item);
+      return g;
+    };
+    const kept = gear({ item: 'round', count: 60, marks: { found: 45 } });
+    limitFoundTo(kept, gear({ item: 'round', count: 20, found: true }));
+    expect(kept.vault!.items[0]!.item).toEqual({ item: 'round', count: 60, marks: { found: 20 } });
+  });
+
   it('the server keeps no more found items of a kind than went in, after a lost raid', () => {
     const { c } = setup();
     c.gear.backpack!.grid!.items.length = 0;

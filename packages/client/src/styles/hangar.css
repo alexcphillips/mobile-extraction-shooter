@@ -51,7 +51,7 @@
   padding-inline: 4px;
 }
 
-/* A need's count: have / need, then short (muted) or a tick (gain); Turn in before it. */
+/* A need's count: have / need, then short (muted) or a tick (gain). */
 .hangar-count {
   display: flex;
   align-items: center;

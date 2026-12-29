@@ -5,8 +5,8 @@ import { sourceOf, usageOf } from '../sources';
 
 /**
  * Material items (features/item-details.md → Material items): loot with a category, the
- * hangar's and barters' inputs. Sell, Source, Usage, then Split when it stacks (else an
- * empty cell) and Drop in a raid; no rows of their own.
+ * hangar's and barters' inputs. Sell, Source, Usage, then Split when it stacks
+ * and Drop in a raid; no rows of their own.
  */
 export function materialSection(ctx: PanelContext): Section {
   return {

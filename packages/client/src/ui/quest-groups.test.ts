@@ -1,6 +1,6 @@
 import type { Profile, QuestDef } from '@mes/shared';
 import { describe, expect, it } from 'vitest';
-import { nextQuestLevel, openQuests } from './quest-groups';
+import { nextQuestLevel, openQuests, raidQuests } from './quest-groups';
 
 const quest = (id: string, objectives: unknown[], more: object = {}): QuestDef =>
   ({ id, name: id, vendor: 'v', requires: [], objectives, ...more }) as unknown as QuestDef;
@@ -46,6 +46,29 @@ describe('the quest screens', () => {
       'anywhere: Any map',
       'fresh: Any map',
     ]);
+  });
+
+  it("puts a raid's own quests first and sets the ones for elsewhere apart", () => {
+    const quests = [
+      quest('anywhere', [kill()]),
+      quest('water', [kill('blackwater')]),
+      quest('pay', [{ id: 'o', type: 'pay', amount: 5 }]),
+      quest('town', [kill('calder')]),
+      quest('both', [kill('blackwater'), { ...kill('calder'), id: 'p' }]),
+      quest('ready', [kill('calder')]),
+      quest('fresh', [kill('calder')]),
+    ];
+    const p = profile({
+      anywhere: active,
+      water: active,
+      pay: active,
+      town: active,
+      both: active,
+      ready: { status: 'active', progress: { o: 1 } },
+    });
+    const { here, elsewhere } = raidQuests(quests, p, 'calder');
+    expect(here.map((q) => q.id)).toEqual(['town', 'both', 'anywhere']);
+    expect(elsewhere.map((q) => q.id)).toEqual(['water', 'pay', 'ready']);
   });
 
   it('leaves out quests not open yet and finished ones', () => {

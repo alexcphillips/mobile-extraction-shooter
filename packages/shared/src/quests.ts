@@ -11,7 +11,7 @@ import {
   type RaidObjective,
 } from './content/quests';
 import type { VendorDef } from './content/vendors';
-import type { Item } from './inventory/grid';
+import { foundCount, type Item } from './inventory/grid';
 import { PROFILE, type Profile } from './profile';
 import type { Gear } from './sim/gear';
 import { zoneKey, type KillFact, type QuestRecord, type Snapshot } from './sim/quest-record';
@@ -86,6 +86,9 @@ export function questStatus(profile: Profile, quest: QuestDef): QuestStatus {
 
 /** An id as words: "mill-guard" is "mill guard". */
 const words = (id: string): string => id.replace(/-/g, ' ');
+/** A map's id as its name: "serova-lab" is "Serova Lab". */
+export const mapWords = (id: string): string =>
+  words(id).replace(/(^| )[a-z]/g, (c) => c.toUpperCase());
 const plural = (n: number, one: string): string => (n === 1 ? one : `${one}s`);
 const money = (n: number): string => `$${n.toLocaleString('en-US')}`;
 
@@ -100,7 +103,7 @@ export function conditionsText(items: ItemDb, c: QuestConditions | undefined): s
   if (!c) return '';
   const name = (id: string): string => items.get(id)?.name ?? id;
   const out: string[] = [];
-  if (c.map) out.push(`on ${words(c.map)}`);
+  if (c.map) out.push(`on ${mapWords(c.map)}`);
   if (c.zone) out.push(`from ${words(c.zone.zone)}`);
   if (c.weapons) out.push(`with ${c.weapons.map(name).join(' or ')}`);
   if (c.attachments) out.push(`fitted with ${c.attachments.map(name).join(' and ')}`);
@@ -151,7 +154,7 @@ export function objectiveText(items: ItemDb, o: QuestObjective): string {
     case 'eliminate':
       return `Eliminate ${o.count} ${targetText(o.targets, o.count)}` + raid;
     case 'discover':
-      return `Find ${words(o.where.zone)} on ${words(o.map)}` + raid;
+      return `Find ${words(o.where.zone)} on ${mapWords(o.map)}` + raid;
     case 'use': {
       const what = o.item
         ? `${o.count && o.count > 1 ? `${o.count} × ` : 'the '}${name(o.item).toLowerCase()}`
@@ -165,12 +168,12 @@ export function objectiveText(items: ItemDb, o: QuestObjective): string {
               ? `Mark the spot${what ? ` with ${what}` : ''}`
               : `Interact with the spot${what ? ` using ${what}` : ''}`;
       const time = o.within ? `, in the first ${Math.ceil(o.within / 60)} min` : '';
-      return `${verb} on ${words(o.map)}${time}` + raid;
+      return `${verb} on ${mapWords(o.map)}${time}` + raid;
     }
     case 'survive': {
       const by = o.exits ? ` by ${o.exits.map(words).join(' or ')}` : '';
       const value = o.foundValue ? ` with ${money(o.foundValue)} found in raid` : '';
-      return `Get out of ${words(o.map)}${by}${value}` + raid;
+      return `Get out of ${mapWords(o.map)}${by}${value}` + raid;
     }
     case 'build': {
       const parts = o.attachments?.length ? ` with ${o.attachments.map(name).join(', ')}` : '';
@@ -245,14 +248,9 @@ export function settlePouch(profile: Profile, quests: Iterable<QuestDef>, gear: 
   else delete gear.quest;
 }
 
-/** Whether a stored item is one a hand-over takes (plain ones only: stashCount). */
-function handsOver(o: HandOverObjective, item: Item): boolean {
-  return item.item === o.item && (!o.foundInRaid || !!item.found);
-}
-
 /** How many of an objective's items the stash has that could be handed over. */
 export function handOverCount(profile: Profile, o: HandOverObjective): number {
-  return stashCount(profile, (item) => handsOver(o, item));
+  return stashCount(profile, (item) => item.item === o.item, !!o.foundInRaid);
 }
 
 /** Whether a gun is built as an objective wants: its parts fitted, its points in bounds. */
@@ -307,7 +305,7 @@ export function handOver(
     s.progress[o.id] = 1;
     return null;
   }
-  const given = takeFromStash(profile, (item) => handsOver(o, item), need);
+  const given = takeFromStash(profile, (item) => item.item === o.item, need, !!o.foundInRaid);
   if (!given) return 'there are none in your stash';
   s.progress[o.id] = (s.progress[o.id] ?? 0) + given;
   return null;
@@ -514,7 +512,7 @@ export function foundValue(items: ItemDb, gear: Gear): number {
   let n = 0;
   for (const i of gearItems(gear)) {
     const visit = (item: Item): void => {
-      if (item.found) n += (items.get(item.item)?.value ?? 0) * item.count;
+      n += (items.get(item.item)?.value ?? 0) * foundCount(item);
       for (const g of item.grid?.items ?? []) visit(g.item);
     };
     visit(i);

@@ -1,5 +1,5 @@
 import type { HitPart, QuestStatusCondition, QuestZoneRef, UseAction } from '../content/quests';
-import { removeAt, type Grid } from '../inventory/grid';
+import { takeStacks, type Grid } from '../inventory/grid';
 import { TICK_SECONDS } from '../tick';
 import { CARRIED_GRIDS, GEAR_SLOTS, carriedGrid, heldWeapon, type Gear } from './gear';
 import { CHEST, HEAD, STOMACH, type DamageEvent, type Zone } from './health';
@@ -200,17 +200,7 @@ export function carriedCount(gear: Gear, item: string): number {
 }
 
 function takeCarried(gear: Gear, item: string, count: number): void {
-  let need = count;
-  for (const g of carried(gear)) {
-    for (let i = g.items.length - 1; i >= 0 && need > 0; i--) {
-      const x = g.items[i]!.item;
-      if (x.item !== item) continue;
-      const n = Math.min(need, x.count);
-      x.count -= n;
-      if (x.count === 0) removeAt(g, i);
-      need -= n;
-    }
-  }
+  takeStacks(carried(gear), (x) => x.item === item, count);
 }
 
 /** Why a spot can't be used now (the item missing, out of time), or null. */

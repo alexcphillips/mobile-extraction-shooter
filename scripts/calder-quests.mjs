@@ -57,8 +57,8 @@ export function questMarkers(street) {
     marker('calder-quest-server-door', 171.8, street + 2 * DECK, 202),
     // the hotel ballroom's registration desks
     marker('calder-quest-registration', 168, street, 110.2),
-    // the supermarket's aid depot: among the pallets off the trucks
-    marker('calder-quest-aid-depot', 239.6, street, 98.6),
+    // the supermarket's aid depot: at the aid drop (calder-market.mjs), beside the way in from the dock
+    marker('calder-quest-aid-depot', 240.4, street, 98.2),
     // the bank's locked safe deposit room's door, from the vault lobby
     marker('calder-quest-deposit-door', 117, street - RISE, 150.8),
     // the laundromat's decontamination showers

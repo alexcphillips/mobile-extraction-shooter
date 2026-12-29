@@ -468,7 +468,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     setNotice(`${what}: ${err.message}`);
   };
 
-  /** Sells into an item's buy orders (the market's Wanted tab, and the listing screen). */
+  /** Sells into an item's buy orders (an item's market page, and the listing screen). */
   const fillOrders = (item: string, count: number, total: number, on: number): Promise<void> => {
     const name = itemDef(opts.items, item).name;
     return saver
@@ -597,6 +597,9 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       <MarketPage
         key={jump}
         start={marketStart}
+        onShow={setMarketStart}
+        quests={opts.quests}
+        player={{ profile: me.profile, ...links }}
         items={opts.items}
         me={me}
         notice={notice}
@@ -679,7 +682,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
                 ? ` ${c.toMail} listing${c.toMail === 1 ? "'s" : "s'"} items had no room and went to Mail.`
                 : '') +
               (c.waiting
-                ? ` Your stash has no room for ${c.waiting.toLocaleString()} item${c.waiting === 1 ? '' : 's'} your buy orders bought: make room and collect them from My listings.`
+                ? ` Your stash has no room for ${c.waiting.toLocaleString()} item${c.waiting === 1 ? '' : 's'} your buy orders bought: make room and collect them from My trades.`
                 : '');
             if (said.length) reopen(r, startPage, `Collected ${said.join(' and ')}.${waiting}`);
             else if (waiting) setNotice(waiting.trim());
@@ -722,8 +725,10 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       <HangarPage
         modules={opts.hangar}
         start={hangarStart}
+        onShow={setHangarStart}
         items={opts.items}
-        profile={me.profile}
+        quests={opts.quests}
+        player={{ profile: me.profile, ...links }}
         notice={notice}
         onBack={goBack}
         bar={bar}

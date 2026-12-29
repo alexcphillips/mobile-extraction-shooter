@@ -6,7 +6,7 @@ A player market after Tarkov's flea market: players list items for money and buy
 
 ### Who and what
 - The market opens at its level (the user's call): below it, its menu tile and quick link show a lock naming the level and don't open. The server refuses listing and buying below it; browsing isn't a server check, as it gives nothing away.
-- Only items found in raid can be listed, empty and unloaded: a whole stack or part of one. Quest items and money never.
+- Only items found in raid can be listed, empty and unloaded: a whole stack or part of one, and of a mixed stack only the found ones. Quest items and money never.
 - A bought item is never found in raid, so it can't be relisted. An item that comes back to its seller keeps its mark.
 - The asking price is never under what a vendor pays for the item. The fee is paid when listing and isn't refunded.
 - A player has a capped number of listings up at once, and each runs for a set time.
@@ -20,14 +20,22 @@ A player market after Tarkov's flea market: players list items for money and buy
 - A buyer never pays more than they saw: a single listing's buy is refused if its price changed, and a pooled buy (below) if its total rose.
 - A wipe deletes the player's listings and uncollected sales along with the stash they came from.
 
+### The page
+- **Three tabs: Buy, Sell and My trades** *(user's call)*. Buy is what's for sale, Sell is what the player can list and what buyers want, My trades is their listings and buy orders with what's waiting to be collected.
+- **One page per item** *(user's call)*: any item in the market, from any tab, opens the same page. The item panel is on its left, for the very copy picked on its right (its wear, its fitted parts); on the right are its listings, its buy orders and listing the player's own copies. Nothing the market does with an item happens anywhere else, so an item's two sides are never on separate screens.
+- On it the item's stats come right under the picture, before the market price and weight: what a part does is what the buyer is choosing by.
+- Closing an item goes back to the list as it was left, search and scroll included.
+- Buying and selling ask on the button first, as every spend does.
+
 ### Browsing by item
-- The market shows one tile per item, with its cheapest price and how many are listed, never a row per listing. Filters (a gun's rounds, a category, a search) narrow the tiles. The server groups the open listings by item, so a page of tiles is a page of items, however many listings each has. Your own listings are left out of the tiles and the pools: browsing shows what you can buy, and yours are in My listings.
-- Opening a tile shows the item's page. For a stackable item, its listings are one pool: the buyer picks a count with a slider, and the total updates as it fills cheapest first, then oldest. Items whose copies differ (wear, fitted parts, contents) list their listings one by one there.
+- The market shows one tile per item, with its cheapest price and how many are listed, never a row per listing. Filters (a gun's rounds, a category, a search) narrow the tiles. The server groups the open listings by item, so a page of tiles is a page of items, however many listings each has. Your own listings are left out of the tiles and the pools: browsing shows what you can buy, and yours are in My trades.
+- For a stackable item, its page shows its listings as one pool: the buyer picks a count with a slider, and the total updates as it fills cheapest first, then oldest. Items whose copies differ (wear, fitted parts, contents) list their listings one by one there.
 - A buyer never pays more than the total they saw. The server fills from the cheapest listings at that moment and refuses, with the new total, if it has gone up; if it has gone down, the buyer pays the lower one.
 - A pooled buy is one batch across every listing it touches, each guarded by its count left. If any changed under it, nothing happens.
 - Part of a stack can be listed; the rest stays in the stash, and the fee is on what's listed.
 - Every item's market price comes from one server summary, worked out for all items at once and cached for minutes: the rules are in [item-details.md](item-details.md) → Market price.
-- One listing screen serves every place that lists (the Sell tab, the item panel's Sell modal): the cheapest few listings by others as a small chart with the seller's price among them, how many, the price against the cheapest and the vendor's, and what the seller gets after the fee next to what a vendor would pay.
+- Items nobody lists can be shown after the ones for sale, so any item can be looked up, and ordered, from Buy.
+- One listing screen serves every place that lists (an item's page, the item panel's Sell modal): the cheapest few listings by others as a small chart with the seller's price among them, how many, the price against the cheapest and the vendor's, and what the seller gets after the fee next to what a vendor would pay.
 - Wherever one copy is picked, listed, canceled or bought, what's fitted to it is named: two copies of a gun share a name, and a seller must not lose a sight they didn't mean to sell.
 
 ### Buy orders
@@ -39,7 +47,7 @@ A player market after Tarkov's flea market: players list items for money and buy
 - A seller never gets less than the total they saw: the server fills from the best bids at that moment and refuses, with the new total, if it has gone down.
 - A fill writes only the seller's profile (items out, money in at once, no fee) and the orders, never the buyer's. It is one batch across every order it touches, each guarded by its count left; if any changed under it, nothing happens.
 - What an order bought waits on its fills until the buyer collects, and is never found in raid. Canceling or expiry closes the order, and the money for what wasn't filled comes back through the same collect, each order only at the count read. Bought items the stash has no room for stay in the market, each fill whole, and the buyer collects them from their orders once there's room; they never go to Mail. Money over the profile's limit waits.
-- The Wanted tab shows one tile per item with its best bid and how many are wanted. It opens on what the player's stash can fill; a search over everything also finds items nobody has ordered yet, to place the first.
+- What buyers want shows in Sell: beside each of the player's own items, its best bid, and under its own filter every ordered item, one tile each, with how many are wanted and how many the player has. An order is placed from an item's page.
 - Wherever an item is listed (the listing screen), the best bid is offered beside it as a sale at once.
 - A wipe deletes the player's orders and what they bought and hadn't collected.
 
@@ -61,7 +69,7 @@ A player market after Tarkov's flea market: players list items for money and buy
 - **No barter listings** (asking items instead of money) yet.
 
 ## Where it lives
-- Code: `packages/shared/src/market.ts` (rules, limits, API types), `packages/server/src/market.ts` (routes and transactions), `packages/client/src/ui/market-page.tsx`, `packages/client/src/ui/listing-form.tsx` (the listing screen)
+- Code: `packages/shared/src/market.ts` (rules, limits, API types), `packages/server/src/market.ts` (routes and transactions), `packages/client/src/ui/market-page.tsx` (the shell) and `packages/client/src/ui/market/` (its tabs and the item's page), `packages/client/src/ui/listing-form.tsx` (the listing screen)
 - Database: `packages/server/migrations/0007_market.sql`, `0022_market_orders.sql` (buy orders and their fills)
 - Tests: `packages/server/src/market.test.ts`, including races forced inside the batch
 

@@ -18,6 +18,7 @@ import {
   lootContainerById,
   revealed,
   sellPrice,
+  foundCount,
   sellTotal,
   stackSize,
   stashPageOf,
@@ -648,6 +649,13 @@ export function worth(items: ItemDb, list: readonly Item[]): number {
   return n;
 }
 
+/** " · found in raid" for the hover card, with how many when only some of the stack are. */
+function foundText(item: Item): string {
+  const n = foundCount(item);
+  if (!n) return '';
+  return n < item.count ? ` · ${n} of ${item.count} found in raid` : ' · found in raid';
+}
+
 /** The small card beside the mouse over an item (2026-11-06): name, kind, condition, price. */
 function HoverCard({ inv, hover }: { inv: InventoryController; hover: Hover }): ReactNode {
   const ref = JSON.parse(hover.ref) as ItemRef;
@@ -664,7 +672,7 @@ function HoverCard({ inv, hover }: { inv: InventoryController; hover: Hover }): 
       <b style={{ color: colorOf(def) }}>{def.name}</b>
       <span className="inv-hover-kind">
         {RARITY_NAMES[def.rarity]} {KIND_NAMES[def.type]}
-        {item.found ? ' · found in raid' : ''}
+        {foundText(item)}
         {favorites().has(item.item) ? ' · ★ favorite' : ''}
       </span>
       {state && <span>{hoverState(def, state)}</span>}
@@ -1667,11 +1675,11 @@ function tileProps(items: ItemDb, item: Item, def: ItemDef, w: number, h: number
       sub: caliberOf(items, def).replaceAll('.', ''),
       count: `${item.mag ?? 0}/${capacity}`,
       big: true,
-      found: item.found,
+      found: foundCount(item) > 0,
     };
   }
   // No level tag on ammo and armor tiles (2026-11-09): the tile's rarity color says it.
-  return { ...base, count: badge(item, def), found: item.found };
+  return { ...base, count: badge(item, def), found: foundCount(item) > 0 };
 }
 
 /**

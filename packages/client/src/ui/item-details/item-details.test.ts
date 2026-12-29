@@ -102,12 +102,8 @@ describe('gridButtons', () => {
   const usage: PanelButton = { id: 'usage', label: 'Usage', icon: 'usage' };
   const drop: PanelButton = { id: 'drop', label: 'Drop', icon: 'drop', inRaid: true };
 
-  it('keeps an empty cell inside the grid, so the layout holds', () => {
-    expect(gridButtons([usage, null, drop], true)).toEqual([usage, null, drop]);
-  });
-
-  it('trims empty cells left at the end', () => {
-    expect(gridButtons([sell, usage, null, drop], false)).toEqual([sell, usage]);
+  it("closes up over buttons that don't apply, wherever they fall", () => {
+    expect(gridButtons([null, usage, null, drop, null], true)).toEqual([usage, drop]);
   });
 
   it('drops hidden buttons', () => {

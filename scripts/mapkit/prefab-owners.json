@@ -1,4 +1,5 @@
 {
+  "aid-drop": "scripts/calder-aid-drop.mjs",
   "antique-cannon": "scripts/calder-south-props.mjs",
   "archery-target": "scripts/calder-south-props.mjs",
   "archive-reading-table": "scripts/calder-south-props.mjs",

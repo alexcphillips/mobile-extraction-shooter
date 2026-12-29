@@ -171,6 +171,9 @@ export function market(street) {
   put('prep-table', 231.6, 121, 90);
   put('steel-sink', 230, 129.5, 180);
   put('metal-shelving', 233.5, 119, 90);
+  // the aid drop (the aid-depot quest), next in the row of aid tables and clear of the dock's
+  // way in; last, so the pieces before it keep their numbered ids
+  put('aid-drop', 241.6, 97.6);
 
   // ------------------------------------------------------------ outside
   const look = [];

@@ -140,7 +140,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 ### Quest spots
 
 - **A zone or marker is placed only for a quest that uses it** (`scripts/calder-quests.mjs`). Quest zones aren't extracts, so they're hidden: the four major places' outlines (every floor counts) and the inner checkpoint over its line and search lane, without its wings.
-- **Markers stand where the room's story is**: the Voltex server racks and the deposit room each just inside their locked doors, so the key is the whole puzzle; the ballroom's registration desks; the aid depot's pallets. A moved room moves its marker, and every marker must stay on ground the nav joins to the spawns.
+- **Markers stand where the room's story is**: the Voltex server racks and the deposit room each just inside their locked doors, so the key is the whole puzzle; the ballroom's registration desks; the aid depot's drop bin (`aid-drop`), whose red cross board shows over the pallets. A moved room moves its marker, and every marker must stay on ground the nav joins to the spawns.
 
 ## Decisions
 

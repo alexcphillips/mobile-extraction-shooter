@@ -68,6 +68,18 @@
   box-shadow: 0 4px 18px rgb(0 0 0 / 0.5);
 }
 
+/* The market's: a column of the item's page, as tall as the page leaves it. */
+.item-details.is-inline {
+  width: auto;
+  min-height: 0;
+  box-shadow: none;
+}
+
+/* The type's rows bring their own side padding; the top block's would double it. */
+.item-details .idp-top-first {
+  margin: 0 -6px 0 -12px;
+}
+
 body.inv-dragging .item-details.docked {
   visibility: hidden;
 }
@@ -164,15 +176,18 @@ body.inv-dragging .item-details.docked {
  * Selectors start at .item-details so they outrank the screens' blanket button rules.
  */
 
-/* The top block: name, star and close; the size grid beside the facts. */
-.item-details .idp-top {
-  padding: 6px 6px 0 12px;
-}
-
+/* The title row: name, star and close, above what scrolls. */
 .item-details .idp-top-head {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 4px;
+  padding: 2px 6px 2px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.item-details .idp-top {
+  padding: 6px 6px 0 12px;
 }
 
 .item-details .idp-top-head h2 {
@@ -227,6 +242,30 @@ body.inv-dragging .item-details.docked {
   max-width: calc(100% - 8px);
   max-height: calc(100% - 4px);
   object-fit: contain;
+}
+
+/* What vendors pay, in the picture's top left corner: backed like the size grid, so it reads over a
+ * picture, and one line, so on a phone it stays above a long gun's muzzle. */
+.item-details .idp-vendor {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 1px 6px;
+  background: var(--well);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.item-details .idp-vendor-label,
+.item-details .idp-vendor-each {
+  color: var(--muted);
+  font-size: var(--fs-tag);
 }
 
 /* The size grid (pieces/size-grid.tsx): dark gray cells, the item's in light gray. */

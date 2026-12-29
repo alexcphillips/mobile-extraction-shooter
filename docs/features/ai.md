@@ -16,6 +16,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 ### Scav slots and groups
 
 - **Scavs come in slots, and a slot is one scav or a group** *(the user's call: groups, not singles, at a map's main places)*. A slot is a `oneOf` sector of enemy spawns or one spawn alone. A spawn's `group` makes its slot a squad that arrives together and walks the patrol behind its leader; each member walks the same patrol, so the rest carry on if the leader dies. A slot fills again only once all of its group is dead, and a fill counts once against the map's `scavPerSlot`, however many came.
+- **Cleared ground stays clear while a player is on it** *(the user's call)*. A slot whose scavs were killed fills again only at a spot well away from every living player (`SCAV_WAVES.refillDistance`), farther than a slot filling for the first time keeps. Clearing a place has to buy time there: scavs refilling a street away, then drawn in by the fight, made winning fights bring on more of them.
 - **Places hold groups; the ground between them holds singles.** A map's main places get groups. Roamers walk out and back along its roads and the land inside its edge, so a player crossing between places can still meet someone late in a raid.
 
 ### PMCs over a raid

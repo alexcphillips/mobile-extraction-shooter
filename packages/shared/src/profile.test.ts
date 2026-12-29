@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadContent } from './content/format';
 import { STARTING_KIT_FORMAT } from './content/starting-kits';
 import { noAttachments } from './content/items';
-import { addItem, createGrid, isFree, placeAt, type Item } from './inventory/grid';
+import { addItem, createGrid, isFree, joinStack, placeAt, type Item } from './inventory/grid';
 import {
   PROFILE_FORMAT,
   PROFILE,
@@ -700,6 +700,23 @@ describe('stateGained (T1)', () => {
     expect(stateGained(items, before, after)).toBeNull();
     for (const gi of watches) gi.item.found = true;
     expect(stateGained(items, before, after)).toMatch(/more "watch" found/);
+  });
+
+  it('lets found and plain stacks join, but refuses more found in one', () => {
+    const before = profile();
+    const page = before.stash[0]!;
+    page.items.push(
+      { x: 0, y: page.h - 1, rotated: false, item: { item: 'round', count: 30, found: true } },
+      { x: 1, y: page.h - 1, rotated: false, item: { item: 'round', count: 20 } },
+    );
+    const after = copy(before);
+    const [found, plain] = after.stash[0]!.items.slice(-2);
+    joinStack(plain!.item, found!.item, 30);
+    after.stash[0]!.items.splice(-2, 1);
+    expect(plain!.item.marks).toEqual({ found: 30 });
+    expect(stateGained(items, before, after)).toBeNull();
+    plain!.item.marks = { found: 31 };
+    expect(stateGained(items, before, after)).toMatch(/more "round" found/);
   });
 
   it("lets a found part go on and off a gun, but refuses a bought one's mark", () => {

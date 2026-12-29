@@ -133,7 +133,7 @@ export interface PanelContext {
   show: (item: string) => void;
 }
 
-/** A type's part of the panel. A null button leaves its grid cell empty. */
+/** A type's part of the panel. A null button doesn't apply: the rest close up over it. */
 export interface Section {
   buttons: readonly (PanelButton | null)[];
   rows?: ReactNode;

@@ -1917,7 +1917,7 @@
   },
   "hearingScale": 0.6,
   "scavStartShare": 0.7,
-  "scavPerSlot": 3,
+  "scavPerSlot": 2,
   "pmcs": {
     "count": [4, 6],
     "squads": 4
@@ -2123,7 +2123,7 @@
         {
           "type": "questMarker",
           "id": "calder-quest-aid-depot",
-          "pos": [239.6, 0.15, 98.6]
+          "pos": [240.4, 0.15, 98.2]
         },
         {
           "type": "questMarker",
@@ -32632,6 +32632,12 @@
                   "pos": [233.5, 0.15, 119],
                   "id": "market-f77-metal-shelving",
                   "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "aid-drop",
+                  "pos": [241.6, 0.15, 97.6],
+                  "id": "market-f78-aid-drop"
                 },
                 {
                   "type": "lootSpawn",
@@ -118038,7 +118044,7 @@
       "terrain": "a16dc2891f32",
       "hearingScale": "fbccebab4a05",
       "scavStartShare": "7177575ab526",
-      "scavPerSlot": "77de68daecd8",
+      "scavPerSlot": "da4b9237bacc",
       "pmcs": "c8f6fe8ef9a8",
       "zones": "292547669b4d"
     },
@@ -118067,7 +118073,7 @@
       "places/bank/bank-outside": "a3b2c7713f09",
       "places/bank": "efb0ead9b093",
       "places/supermarket/market-structure": "ffae3cc325e3",
-      "places/supermarket/market-furniture": "c11db333c60e",
+      "places/supermarket/market-furniture": "c29d29521e71",
       "places/supermarket/market-outside": "83bfd8548fa1",
       "places/supermarket": "029d46bd2e2a",
       "places/depot/depot-inside": "6561148a53a4",

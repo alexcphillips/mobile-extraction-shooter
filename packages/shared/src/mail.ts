@@ -1,5 +1,5 @@
 import { itemDef, stackSize, type ItemDb } from './content/items';
-import type { Item } from './inventory/grid';
+import { splitOff, takeOff, type Item } from './inventory/grid';
 import { addItemToStash } from './market';
 import { PROFILE, type MailMessage, type Profile } from './profile';
 import type { ProfileResponse } from './protocol';
@@ -113,8 +113,10 @@ export function takeMail(
       const stack = stackSize(itemDef(items, item.item));
       while (item.count > 0) {
         const n = Math.min(stack, item.count);
-        if (!addItemToStash(profile, items, { ...item, count: n }, start)) break;
-        item.count -= n;
+        const rest = { ...item };
+        const piece = n < item.count ? splitOff(rest, n) : rest;
+        if (!addItemToStash(profile, items, piece, start)) break;
+        takeOff(item, n);
         moved = true;
       }
     }

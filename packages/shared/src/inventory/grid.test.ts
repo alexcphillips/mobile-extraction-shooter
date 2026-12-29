@@ -13,8 +13,12 @@ import {
   itemAt,
   placeAt,
   rotateAt,
+  setMarks,
+  splitOff,
   takeFrom,
+  takeOff,
   transfer,
+  type Grid,
   type Item,
 } from './grid';
 
@@ -207,5 +211,55 @@ describe('grids', () => {
     placeAt(items, bag, one('watch'), 3, 1, false);
     expect(dropAt(items, bag, 0, bag, 2, 1, false)).toBe(false);
     expect(dropAt(items, bag, 0, bag, 1, 1, false)).toBe(true);
+  });
+});
+
+describe('stacks mixing found and not', () => {
+  const grid = (...stacks: Item[]): Grid => {
+    const g = createGrid(6, 6);
+    stacks.forEach((item, i) => g.items.push({ x: i, y: 0, rotated: false, item }));
+    return g;
+  };
+
+  it('joins on auto-place, keeping how many were found', () => {
+    const g = grid({ item: 'round', count: 20 });
+    expect(addItem(items, g, { item: 'round', count: 15, found: true })).toBe(0);
+    expect(g.items.map((i) => i.item)).toEqual([
+      { item: 'round', count: 35, marks: { found: 15 } },
+    ]);
+  });
+
+  it('joins on a drop, and a stack all alike is written with the flag', () => {
+    const g = grid({ item: 'round', count: 5, brought: true }, { item: 'round', count: 7 });
+    expect(dropAt(items, g, 1, g, 0, 0, false)).toBe(true);
+    expect(g.items[0]!.item).toEqual({ item: 'round', count: 12, marks: { brought: 5 } });
+    takeOff(g.items[0]!.item, 5);
+    expect(g.items[0]!.item).toEqual({ item: 'round', count: 7 });
+    setMarks(g.items[0]!.item, { found: 7 });
+    expect(g.items[0]!.item).toEqual({ item: 'round', count: 7, found: true });
+  });
+
+  it('splits off what was not found first, or found first when asked', () => {
+    const a: Item = { item: 'round', count: 30, marks: { found: 10 } };
+    expect(splitOff(a, 25)).toEqual({ item: 'round', count: 25, marks: { found: 5 } });
+    expect(a).toEqual({ item: 'round', count: 5, found: true });
+    const b: Item = { item: 'round', count: 30, marks: { found: 10 } };
+    expect(splitOff(b, 10, true)).toEqual({ item: 'round', count: 10, found: true });
+    expect(b).toEqual({ item: 'round', count: 20 });
+  });
+
+  it('uses up what was not found across every stack before any found', () => {
+    const g = grid(
+      { item: 'round', count: 10 },
+      { item: 'round', count: 30, marks: { found: 20 } },
+    );
+    expect(takeFrom(g, 'round', 25)).toBe(25);
+    expect(g.items.map((i) => i.item)).toEqual([{ item: 'round', count: 15, found: true }]);
+  });
+
+  it('in a raid uses brought rounds before new ones', () => {
+    const g = grid({ item: 'round', count: 30, marks: { brought: 10, refound: 5 } });
+    takeFrom(g, 'round', 12);
+    expect(g.items[0]!.item).toEqual({ item: 'round', count: 18, marks: { refound: 3 } });
   });
 });

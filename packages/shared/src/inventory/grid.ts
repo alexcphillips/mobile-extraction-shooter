@@ -50,6 +50,12 @@ export interface Item {
    */
   refound?: true;
   /**
+   * Stacks where only some carry a mark: how many of the count carry each (found when
+   * stored; brought and refound in a raid). The flags above are for a stack all alike, and
+   * the two are never on one item. Read them with marked, change them with setMarks.
+   */
+  marks?: StackMarks;
+  /**
    * Guns: the same marks for what's fitted, by slot, kept for when a part comes off.
    * Stored: found, or none. In a raid: brought or refound; unmarked, it's from the raid.
    */
@@ -59,28 +65,103 @@ export interface Item {
 /** A fitted part's mark (Item.partMarks), named as the item's own are. */
 export type PartMark = 'found' | 'brought' | 'refound';
 
+/** How many of a stack carry each mark (Item.marks); the rest carry none. */
+export type StackMarks = Partial<Record<PartMark, number>>;
+
+/** A part of a stack by its mark; plain is unmarked. */
+type StackPart = PartMark | 'plain';
+
 /**
- * Whether two items can share a stack: the same item, both found or both not. Stored items
- * differ by found, and a raid's by brought: neither mark outlives where it applies.
+ * What goes first when some of a stack is used, split off or sold: what's worth least to
+ * keep. Unmarked is a bought item in the stash but a new find in a raid; the marks tell
+ * which, as found is only ever on stored items and the other two only in a raid.
  */
-export function sameStack(a: Item, b: Item): boolean {
-  return (
-    a.item === b.item &&
-    !a.found === !b.found &&
-    !a.brought === !b.brought &&
-    !a.refound === !b.refound
-  );
+const TAKE_ORDER: readonly StackPart[] = ['brought', 'refound', 'plain', 'found'];
+const FOUND_FIRST: readonly StackPart[] = ['found', 'brought', 'refound', 'plain'];
+
+/** How many of an item carry a mark, or none (plain): all, some or 0 of its count. */
+export function marked(item: Item, part: StackPart): number {
+  if (part !== 'plain') return item[part] ? item.count : (item.marks?.[part] ?? 0);
+  return item.count - marked(item, 'found') - marked(item, 'brought') - marked(item, 'refound');
 }
 
-/** Part of a stack, as a new stack: count n, with the found marks of the one it's from. */
-export function stackOf(item: Item, n: number): Item {
+/** How many of a stored item were found in raid. */
+export function foundCount(item: Item): number {
+  return marked(item, 'found');
+}
+
+/** How many of an item in a raid are new from it: neither brought in nor found before. */
+export function newCount(item: Item): number {
+  return marked(item, 'plain') + marked(item, 'found');
+}
+
+/**
+ * Sets an item's marks from how many carry each: the item's own flag when all do, counts
+ * (Item.marks) when only some do, so a stack has one way to be written.
+ */
+export function setMarks(item: Item, marks: StackMarks): void {
+  delete item.found;
+  delete item.brought;
+  delete item.refound;
+  delete item.marks;
+  const some: StackMarks = {};
+  for (const mark of ['found', 'brought', 'refound'] as const) {
+    const n = marks[mark] ?? 0;
+    if (n <= 0) continue;
+    if (n >= item.count) {
+      item[mark] = true;
+      return;
+    }
+    some[mark] = n;
+    item.marks = some;
+  }
+}
+
+/** Every mark's count on an item. */
+export function marksOf(item: Item): Record<PartMark, number> {
   return {
-    item: item.item,
-    count: n,
-    ...(item.found && { found: true }),
-    ...(item.brought && { brought: true }),
-    ...(item.refound && { refound: true }),
+    found: marked(item, 'found'),
+    brought: marked(item, 'brought'),
+    refound: marked(item, 'refound'),
   };
+}
+
+/**
+ * Takes n off a stack in place, in TAKE_ORDER (or what's found first), and returns the
+ * marks that went. The caller removes a stack left with none. Every change to a stack's
+ * count goes through here, splitOff or joinStack, or its marks stop adding up.
+ */
+export function takeOff(item: Item, n: number, foundFirst = false): StackMarks {
+  const left = marksOf(item);
+  const gone: StackMarks = {};
+  let need = n;
+  for (const part of foundFirst ? FOUND_FIRST : TAKE_ORDER) {
+    const k = Math.min(need, part === 'plain' ? marked(item, 'plain') : left[part]);
+    if (k <= 0) continue;
+    need -= k;
+    if (part === 'plain') continue;
+    left[part] -= k;
+    gone[part] = k;
+  }
+  item.count -= n;
+  setMarks(item, left);
+  return gone;
+}
+
+/** Takes n off a stack as a new stack, with the marks they carry (see takeOff). */
+export function splitOff(item: Item, n: number, foundFirst = false): Item {
+  const out: Item = { item: item.item, count: n };
+  setMarks(out, takeOff(item, n, foundFirst));
+  return out;
+}
+
+/** Moves n of one stack onto another of the same item, with the marks they carry. */
+export function joinStack(to: Item, from: Item, n: number): void {
+  const had = marksOf(to);
+  const gone = takeOff(from, n);
+  to.count += n;
+  for (const mark of ['found', 'brought', 'refound'] as const) had[mark] += gone[mark] ?? 0;
+  setMarks(to, had);
 }
 
 /** An item in a grid, at its top-left cell. Rotated swaps its width and height. */
@@ -326,10 +407,9 @@ export function addItem(items: ItemDb, grid: Grid, item: Item): number {
   const max = stackSize(itemDef(items, item.item));
   if (max > 1) {
     for (const g of grid.items) {
-      if (!sameStack(g.item, item) || g.item.count >= max) continue;
+      if (g.item.item !== item.item || g.item.count >= max) continue;
       const n = Math.min(max - g.item.count, item.count);
-      g.item.count += n;
-      item.count -= n;
+      joinStack(g.item, item, n);
       if (item.count === 0) return 0;
     }
   }
@@ -340,8 +420,7 @@ export function addItem(items: ItemDb, grid: Grid, item: Item): number {
       grid.items.push({ ...spot, item });
       return 0;
     }
-    grid.items.push({ ...spot, item: stackOf(item, max) });
-    item.count -= max;
+    grid.items.push({ ...spot, item: splitOff(item, max) });
   }
   return item.count;
 }
@@ -481,12 +560,11 @@ export function dropAt(
   if (!g || !canHold(items, to, g.item)) return false;
   const under = itemAt(items, to, x, y);
   const target = to.items[under];
-  if (target && target !== g && sameStack(target.item, g.item)) {
-    const max = stackSize(itemDef(items, g.item.item));
+  const max = stackSize(itemDef(items, g.item.item));
+  if (target && target !== g && max > 1 && target.item.item === g.item.item) {
     const n = Math.min(max - target.item.count, g.item.count);
     if (n <= 0) return false;
-    target.item.count += n;
-    g.item.count -= n;
+    joinStack(target.item, g.item, n);
     if (g.item.count === 0) removeAt(from, fromIndex);
     return true;
   }
@@ -545,16 +623,36 @@ export function countOf(grid: Grid, id: string): number {
   return n;
 }
 
-/** Takes up to n of an item from a grid's stacks, last first. Returns how many it took. */
-export function takeFrom(grid: Grid, id: string, n: number): number {
-  let taken = 0;
-  for (let i = grid.items.length - 1; i >= 0 && taken < n; i--) {
-    const it = grid.items[i]!.item;
-    if (it.item !== id) continue;
-    const k = Math.min(it.count, n - taken);
-    it.count -= k;
-    taken += k;
-    if (it.count === 0) grid.items.splice(i, 1);
+/**
+ * Takes up to n of the items matching `take` out of some grids, the last placed first, and
+ * returns how many it took. In TAKE_ORDER over all of them, so a found one goes only once
+ * nothing else is left; with onlyFound, found ones alone.
+ */
+export function takeStacks(
+  grids: readonly Grid[],
+  take: (item: Item) => boolean,
+  n: number,
+  onlyFound = false,
+): number {
+  let need = n;
+  for (const part of onlyFound ? (['found'] as const) : TAKE_ORDER) {
+    for (const grid of grids) {
+      for (let i = grid.items.length - 1; i >= 0 && need > 0; i--) {
+        const { item } = grid.items[i]!;
+        if (!take(item)) continue;
+        const k = Math.min(need, marked(item, part));
+        if (k <= 0) continue;
+        // Everything before this part in the order is gone from it already.
+        takeOff(item, k, onlyFound);
+        if (item.count === 0) grid.items.splice(i, 1);
+        need -= k;
+      }
+    }
   }
-  return taken;
+  return n - need;
+}
+
+/** Takes up to n of an item from a grid's stacks (see takeStacks). Returns how many it took. */
+export function takeFrom(grid: Grid, id: string, n: number): number {
+  return takeStacks([grid], (item) => item.item === id, n);
 }

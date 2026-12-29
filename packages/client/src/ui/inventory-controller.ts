@@ -24,7 +24,6 @@ import {
   repairable,
   repairPiece,
   maxDurability,
-  sameStack,
   sellPrice,
   stackSize,
   medHelps,
@@ -911,7 +910,7 @@ export class InventoryController implements DragHost {
       const stack = stackSize(found.def);
       return (
         !!findSpot(items, grid, stored) ||
-        grid.items.some((g) => sameStack(g.item, found.item) && g.item.count < stack)
+        grid.items.some((g) => g.item.item === found.item.item && g.item.count < stack)
       );
     }
     if (zone.kind === 'part') {
@@ -935,9 +934,9 @@ export class InventoryController implements DragHost {
     if (zone.ref.grid === 'vault' && found.def.type === 'container') return false;
     // On a stack of the same item, it tops it up.
     const under = grid.items[itemAt(items, grid, x, y)];
-    if (under && under.item !== found.item && sameStack(under.item, found.item)) {
-      return under.item.count < stackSize(found.def);
-    }
+    const stack = stackSize(found.def);
+    if (stack > 1 && under && under.item !== found.item && under.item.item === found.item.item)
+      return under.item.count < stack;
     const fromGrid = 'index' in src.ref ? gridOf(sim, player, src.ref, this.sight) : null;
     const ignore = fromGrid === grid && 'index' in src.ref ? src.ref.index : -1;
     const w = rotated ? src.h : src.w;

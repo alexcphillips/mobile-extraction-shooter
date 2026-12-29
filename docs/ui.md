@@ -70,6 +70,7 @@ At least 40px tall on touch for every button, tab, chip row and icon button, inc
 ### What's still needed
 A screen that asks the player for things (a Hangar level's costs, a quest's objectives) leads with what's missing, not with help text.
 - **One row per need, the missing first**, each with how many you have of how many it takes (`have / need`, tabular), then a muted "N short" or a tick in gain. Never danger red: being short isn't a loss.
+- **An item needed shows its picture, and a tap opens its details** *(user's call)*, so the player can see what it is and where to find it.
 - **Say what the stash holds** where it can be given now ("2 in stash", "None in stash") as text; a button appears only when there's something to give, never as a disabled label.
 - **One plain line by the main action** says whether it can go ahead ("1 of 4 still missing"), and the action is disabled until it can.
 - **Rules the player needs** (where items are taken from) go in one short muted line under the list, not a paragraph above it.
@@ -105,7 +106,7 @@ The one screen with no top bar: a bar with how the raid ended (in gain or danger
 - **No 3D character** (*user's call*): it showed nothing the player needs and costs a second scene right after a raid.
 
 ### Item details
-An item's card: a modal over a scrim on the vendor pages, or in the inventory a narrow window with no scrim, moved by its title row as a bag's window is, so the grids stay in view and usable *(the user's call)*. It opens across the middle of the screen at the inventory's top *(the user's call)*, as near center as leaves room on its right for what opens beside it, and stays where it was last put; past the screen's middle, what it opens beside it goes on its left. Prices are `Money`; gun score bars are neutral, green or red only for a part's change. On a phone held sideways the picture band is shorter so the buttons start on the first screen. Its layout and pieces are in [features/item-details.md](features/item-details.md).
+An item's card: a modal over a scrim on the vendor pages, a column of an item's market page, or in the inventory a narrow window with no scrim, moved by its title row as a bag's window is, so the grids stay in view and usable *(the user's call)*. It opens across the middle of the screen at the inventory's top *(the user's call)*, as near center as leaves room on its right for what opens beside it, and stays where it was last put; past the screen's middle, what it opens beside it goes on its left. Prices are `Money`; gun score bars are neutral, green or red only for a part's change. On a phone held sideways the picture band is shorter so the buttons start on the first screen. Its layout and pieces are in [features/item-details.md](features/item-details.md).
 
 ### Raid HUD
 The rule *(user's call)*: Tarkov's harshness, no arcade-shooter UI. The player reads a fight from the world and learns what happened afterwards (the death log, the results).
@@ -120,7 +121,7 @@ The rule *(user's call)*: Tarkov's harshness, no arcade-shooter UI. The player r
 Each piece is a component in [ui/kit/](../packages/client/src/ui/kit/) with its CSS in `styles/kit.css`; build a screen from them rather than restyling its own copies. `kit.css` loads last and each of its selectors is at least as specific as the screens' blanket rules (`.raid button`, `.menu button`), so a piece looks the same on any page; keep it that way when adding one. The proving page shows every piece on real items: `npm run look -- --path /uikit.html` (add `--phone`), dev only and not in the game's build.
 
 ### Panel
-Panel fill, hairline border. A head (section label left, meta right in muted with values in text), a body that scrolls, an optional foot holding its actions, the main one on the right.
+Panel fill, hairline border. A head (section label left, meta right in muted with values in text), a body that scrolls, an optional foot holding its actions, the main one on the right. A tab bar (`bar`) may take the head's place.
 
 ### Tab bar
 Uppercase labels; the active tab in text color with an accent underline, the rest muted. A count of new things rides on a tab as a new badge; a page with more to say there (quests ready to hand in) gives the tab its own.
@@ -136,13 +137,15 @@ A button that opens a short list over the page, such as a sort: the list on a da
 - It opens below its button, or above from a bar along a panel's bottom (`up`).
 
 ### List row
-For market, quest and result lists: an optional picture first, the name, meta in muted under or beside it, the value right-aligned in tabular figures. The whole row is the tap target: no buttons inside a row.
+For market, quest and result lists: an optional picture first, the name, meta in muted under or beside it, the value right-aligned in tabular figures. The whole row is the tap target: no buttons inside a row, but for the one below.
+- **The picture is `RowArt`**: the item on its rarity's color with its count. A row among them that isn't an item (money, a module) gets a sign on a plain cell, so the names line up.
+- **One quick action** (`action`, a Hangar need's Turn in) may sit before the value when the row's tap is only for looking, such as opening an item's details. It takes its own taps; the rest of the row stays the row's.
 - **A tapped row opens under it** what can be done with it (buy, list, cancel, invite), one row at a time, marked open with an accent edge; that's where its main action goes. `RowOpen` is that strip: actions on the right, a note or a lesser action on the left.
 - **A closed or unusable row is dimmed**, not hidden.
 
 ### Item tile
 The inventory tile (`InventoryTile`, every grid, slot and the ground use it): rarity fill and edge; the name top-left and the count bottom-right in fixed corners that never overlap; one-cell-wide tiles show the item's short name. A favorite gets a strip in the favorite color down its left edge; found in raid, a white check on a dark square in the bottom-right corner, the count moving left of it.
-- **Found in raid is a check, in no color** (*user's call*): a colored corner notch was lost on rarity fills of the same hue and didn't say what it meant. The check reads on every rarity and doesn't borrow `--gain`.
+- **Found in raid is a check, in no color** (*user's call*): a colored corner notch was lost on rarity fills of the same hue and didn't say what it meant. The check reads on every rarity and doesn't borrow `--gain`. A stack only partly found has the check too; its item page says how many.
 - **Corners never collide.** `tileText` in [kit/parts.ts](../packages/client/src/ui/kit/parts.ts) gives each tile as many whole lines of name as fit above its count and found check, and when not even one fits, stops the name short beside them; its test runs every tile size at every cell size. CSS and that function share the sizes, so change them together.
 - **Names wrap, then end in …** Between words where possible; a word too long for a wide tile hyphenates or breaks.
 - **One-wide tiles on a phone** (*user's call*): most short names are wider than a phone's one-cell tile, so there the labels drop to `--fs-tag-tight` and the name breaks anywhere across its two lines before the …, rather than renaming content to fit; the full name is a tap away. On a PC the tile is wide enough for the tag size.

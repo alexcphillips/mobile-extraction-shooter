@@ -6,6 +6,7 @@ import {
   levelProgress,
   raidGains,
   sellPrice,
+  newCount,
   TICK_RATE,
   type Item,
   type ItemDb,
@@ -338,7 +339,11 @@ function Results({
   const close = (): void => setSheet(null);
   // Only what the raid gave you is shown, as the value counts it (raidGains): not what you
   // took in, found in an earlier raid or not (the user's call, 2026-12-23).
-  const earned = result.kept.filter((i) => !i.brought && !i.refound);
+  // Of a stack mixed in the raid, only the new ones.
+  const earned = result.kept.flatMap((i) => {
+    const count = newCount(i);
+    return count ? [{ ...i, count }] : [];
+  });
   // Cash you found goes into your money when the server has the result (session 13b).
   const cash = earned.reduce((n, i) => n + (isMoney(items, i.item) ? sellPrice(items, i) : 0), 0);
   const lostWorth = result.lost.reduce((n, i) => n + sellPrice(items, i), 0);

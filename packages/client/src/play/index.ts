@@ -196,6 +196,7 @@ import { giveUp, skipTutorial } from './give-up';
 import { fetchNavBake, navFromBake } from '../nav-load';
 import { TutorialCard } from '../hud/tutorial-card';
 import { lootableInReach } from './loot';
+import { SpotHold } from './spot-hold';
 import { CRACK_STEPS, showNightVision, showVision } from '../render/vision';
 import type { NOTE_GUN, NoteGun } from '../dev-notes';
 import { nightVisionOn, resetNightVision, toggleNightVision } from './night-vision';
@@ -1063,6 +1064,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   let noRoomShown = false;
   const useButton = el.hud.button('interact');
   let useLabel = '';
+  const spotHold = new SpotHold();
   const nameOf = (o: Owner): string => {
     if (o.kind === 'container') {
       const l = lootContainerById(sim, o.id);
@@ -1503,6 +1505,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     controls.screenOpen = screenOpen;
     controls.uiOpen = screenOpen || !!ended || devScreen;
 
+    const onSpot = spotHold.update(
+      !dead && spot ? spot.marker : null,
+      controls.interact,
+      controls.interactHeld,
+    );
     let taking: string | null = null;
     input.door = null;
     input.search = null;
@@ -1513,7 +1520,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         : null;
     if (!dead && controls.interact && screenOpen) {
       closeScreen();
-    } else if (!dead && spot && (controls.interact || (controls.interactHeld && player.questing))) {
+    } else if (onSpot) {
       input.investigate = true;
     } else if (!dead && controls.interact && lootable?.kind === 'door') {
       input.door = lootable.index;

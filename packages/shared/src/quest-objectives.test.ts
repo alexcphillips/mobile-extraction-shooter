@@ -442,6 +442,19 @@ describe('content checks', () => {
       'Eliminate 2 scavs, from under 30 m, to the head (in one raid)',
     );
   });
+
+  it('name maps with capitals', () => {
+    const q = quest({
+      objectives: [
+        { id: 'a', type: 'eliminate', count: 2, targets: ['scav'], conditions: { map: 'calder' } },
+        { id: 'b', type: 'survive', map: 'serova-lab' },
+      ],
+    });
+    expect(q.objectives.map((o) => objectiveText(items, o))).toEqual([
+      'Eliminate 2 scavs, on Calder',
+      'Get out of Serova Lab',
+    ]);
+  });
 });
 
 // The sim's side: holding the use button at a spot, and the record it fills.

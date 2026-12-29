@@ -248,6 +248,24 @@ describe('raid', () => {
     expect(investigateInReach(state, c)).toBeNull();
   });
 
+  it('a held spot is used from further off than an investigated one', () => {
+    const { state, c } = setup();
+    startQuests(state, map, items, c.id, {
+      investigate: ['radio'],
+      extract: [],
+      use: [{ marker: 'desk', action: 'stash', seconds: 1 }],
+    });
+    const { x, z } = state.raid!.investigate.find((s) => s.marker === 'desk')!;
+    c.z = z;
+    c.x = x + RAID.useSpotReach - 0.1;
+    expect(investigateInReach(state, c)?.marker).toBe('desk');
+    c.x = x + RAID.useSpotReach + 0.1;
+    expect(investigateInReach(state, c)).toBeNull();
+    c.z = 0;
+    c.x = -10 + RAID.investigateReach + 0.1;
+    expect(investigateInReach(state, c)).toBeNull();
+  });
+
   it('keeps only banked quest items after a death, and every one after getting out', () => {
     const { c } = setup();
     pouchAdd(c.gear, 'notes', 1, true);

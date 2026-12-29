@@ -1,17 +1,34 @@
 import {
   POWER_GRID,
   cantUpgrade,
+  createItem,
   itemDef,
+  itemSize,
   moduleLevel,
   powerNeeded,
   turnInReady,
   upgradeCost,
   type HangarModuleDef,
+  type Item,
   type ItemDb,
   type Profile,
+  type QuestDef,
 } from '@mes/shared';
 import { useState, type ReactNode } from 'react';
-import { Button, ConfirmButton, CountBadge, ListRow, Money, type PageBar, Page } from './kit';
+import { itemPortrait } from '../render/item-portrait';
+import { ItemDetails, type PlayerView } from './item-details';
+import {
+  Button,
+  ConfirmButton,
+  CountBadge,
+  Icon,
+  ListRow,
+  Money,
+  type PageBar,
+  Page,
+  RowArt,
+} from './kit';
+import { colorOf } from './levels';
 import { formatMoney } from './money';
 import { ROMAN } from './kit/parts';
 
@@ -19,7 +36,7 @@ import { ROMAN } from './kit/parts';
  * The Hangar page between raids (session H3; design in docs/hangar.md): the modules down
  * the side with their levels, as the vendors page lists vendors, and the one picked beside
  * them. The picked one leads with what its next level still needs, the missing first, and
- * how many you have of each (with Turn in), then whether it can go ahead, then its levels.
+ * how many you have of each (with Turn in; a tap on an item opens its details), then whether it can go ahead, then its levels.
  * Only the next level's costs show (the user's call, 2026-12-12). Upgrading takes what
  * isn't turned in from the stash and asks for a second tap.
  */
@@ -30,8 +47,10 @@ const COLORS = ['#e3a33a', '#c96a5a', '#6a9fc9', '#6cc98a', '#b08ad0', '#c9b25a'
 export function HangarPage({
   modules,
   start,
+  onShow,
   items,
-  profile,
+  quests,
+  player,
   notice,
   onBack,
   bar,
@@ -41,8 +60,12 @@ export function HangarPage({
   modules: readonly HangarModuleDef[];
   /** The module to show first (its id), or null for the first one. */
   start?: string | null;
+  /** The module picked, so coming back from another page opens on it. */
+  onShow: (id: string) => void;
   items: ItemDb;
-  profile: Profile;
+  quests: readonly QuestDef[];
+  /** The profile, and where an item's details can lead (a vendor, the market). */
+  player: PlayerView;
   notice: string | null;
   onBack: () => void;
   bar: PageBar;
@@ -57,8 +80,15 @@ export function HangarPage({
       modules.findIndex((m) => m.id === start),
     ),
   );
+  // The needed item whose details are open.
+  const [looked, setLooked] = useState<Item | null>(null);
+  const { profile } = player;
   const module = modules[shown];
   if (!module) return null;
+  const show = (i: number): void => {
+    setShown(i);
+    onShow(modules[i]!.id);
+  };
   const color = COLORS[shown % COLORS.length]!;
   return (
     <Page title="Hangar" className="vendors hangar" onBack={onBack} bar={bar} notice={notice}>
@@ -73,7 +103,7 @@ export function HangarPage({
               ready={!cantUpgrade(profile, items, m)}
               toTurnIn={turnInReady(profile, [m]).length}
               active={i === shown}
-              onClick={() => setShown(i)}
+              onClick={() => show(i)}
             />
           ))}
         </nav>
@@ -85,8 +115,9 @@ export function HangarPage({
             profile={profile}
             onUpgrade={() => onUpgrade(module)}
             onTurnIn={(item) => onTurnIn(module, item)}
+            onLook={(id) => setLooked(createItem(items, id))}
             onOpen={(id) =>
-              setShown(
+              show(
                 Math.max(
                   0,
                   modules.findIndex((m) => m.id === id),
@@ -96,6 +127,15 @@ export function HangarPage({
           />
         </section>
       </div>
+      {looked && (
+        <ItemDetails
+          items={items}
+          item={looked}
+          quests={quests}
+          player={player}
+          onClose={() => setLooked(null)}
+        />
+      )}
     </Page>
   );
 }
@@ -147,6 +187,8 @@ function ModuleCard({
 /** One thing the next level takes: an item, the money or the Power grid's level. */
 interface Need {
   key: string;
+  /** Its picture, or a sign for the money and the Power grid. */
+  lead: ReactNode;
   name: string;
   /** Under the name, in muted: where it stands. */
   meta: string;
@@ -162,7 +204,7 @@ interface Need {
   /** Items in the stash it can turn in now. */
   give: number;
   item?: string;
-  /** Tapping the row goes there (the Power grid's row). */
+  /** Tapping the row: an item's details, or the Power grid while it's short. */
   open?: (() => void) | undefined;
 }
 
@@ -177,6 +219,7 @@ function ModuleHead({
   profile,
   onUpgrade,
   onTurnIn,
+  onLook,
   onOpen,
 }: {
   module: HangarModuleDef;
@@ -184,6 +227,8 @@ function ModuleHead({
   profile: Profile;
   onUpgrade: () => Promise<void>;
   onTurnIn: (item: string) => Promise<void>;
+  /** Opens a needed item's details. */
+  onLook: (item: string) => void;
   /** Shows another module (the Power grid, from its row). */
   onOpen: (id: string) => void;
 }): ReactNode {
@@ -192,7 +237,7 @@ function ModuleHead({
   const level = moduleLevel(profile, module.id);
   const cost = upgradeCost(profile, module);
   const bad = cantUpgrade(profile, items, module);
-  const needs = cost ? nextNeeds(module, items, profile, cost, level, onOpen) : [];
+  const needs = cost ? nextNeeds(module, items, profile, cost, level, onLook, onOpen) : [];
   const missing = needs.filter((n) => !n.met).length;
   return (
     <>
@@ -215,22 +260,26 @@ function ModuleHead({
             {needs.map((n) => (
               <ListRow
                 key={n.key}
+                lead={n.lead}
                 name={n.name}
                 meta={n.meta}
                 {...(n.open ? { onClick: n.open } : {})}
+                action={
+                  n.give > 0 &&
+                  n.item && (
+                    <Button
+                      disabled={busy}
+                      onClick={() => {
+                        setBusy(true);
+                        void onTurnIn(n.item!).finally(() => setBusy(false));
+                      }}
+                    >
+                      Turn in {n.give}
+                    </Button>
+                  )
+                }
                 value={
                   <span className={`hangar-count${n.done ? ' met' : ''}`}>
-                    {n.give > 0 && n.item && (
-                      <Button
-                        disabled={busy}
-                        onClick={() => {
-                          setBusy(true);
-                          void onTurnIn(n.item!).finally(() => setBusy(false));
-                        }}
-                      >
-                        Turn in {n.give}
-                      </Button>
-                    )}
                     <span>
                       {n.got}
                       <span className="hangar-of"> / {n.need}</span>
@@ -303,6 +352,7 @@ function nextNeeds(
   profile: Profile,
   cost: { item: string; have: number; turned: number; need: number }[],
   level: number,
+  onLook: (item: string) => void,
   onOpen: (id: string) => void,
 ): Need[] {
   const out: Need[] = [];
@@ -311,6 +361,11 @@ function nextNeeds(
     const grid = moduleLevel(profile, POWER_GRID);
     out.push({
       key: 'power',
+      lead: (
+        <RowArt>
+          <Icon name="power" size={22} />
+        </RowArt>
+      ),
       name: 'Power grid',
       meta: grid >= power ? 'Powered' : 'Build up the Power grid first',
       got: grid ? ROMAN[Math.min(grid, power)] : '0',
@@ -332,10 +387,13 @@ function nextNeeds(
             c.have ? `${Math.min(c.have, 9999)} in stash` : 'None in stash',
             c.turned && `${c.turned} turned in`,
           ].filter(Boolean);
+    const def = itemDef(items, c.item);
+    const item = createItem(items, c.item);
     out.push({
       key: c.item,
       item: c.item,
-      name: itemDef(items, c.item).name,
+      lead: <RowArt art={itemPortrait(items, item, itemSize(items, item))} rarity={colorOf(def)} />,
+      name: def.name,
       meta: parts.join(' · '),
       got: c.turned,
       need: c.need,
@@ -343,6 +401,7 @@ function nextNeeds(
       done: left <= 0,
       short: c.need - have,
       give: Math.min(left, c.have),
+      open: () => onLook(c.item),
     });
   }
   const money = module.levels[level]?.money ?? 0;
@@ -350,6 +409,7 @@ function nextNeeds(
     const enough = profile.money >= money;
     out.push({
       key: 'money',
+      lead: <RowArt>$</RowArt>,
       name: 'Money',
       meta: `You have ${formatMoney(profile.money)}`,
       got: <Money amount={Math.min(profile.money, money)} />,

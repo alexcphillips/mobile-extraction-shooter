@@ -29,23 +29,51 @@ export interface QuestEntry {
 export const objectiveDone = (p: Profile, q: QuestDef, o: QuestObjective): boolean =>
   objectiveProgress(p, q, o) >= objectiveGoal(o);
 
+/** The objectives that can be worked on now. */
+const nextSteps = (p: Profile, q: QuestDef): QuestObjective[] =>
+  q.objectives.filter((o) => !objectiveDone(p, q, o) && stepOpen(p, q, o));
+
+/** Whether an objective is worked on in a raid: done there, or needing items the stash lacks. */
+const inRaid = (p: Profile, q: QuestDef, o: QuestObjective): boolean =>
+  isRaidObjective(o) ||
+  (o.type === 'handOver' && handOverCount(p, o) < objectiveGoal(o) - objectiveProgress(p, q, o));
+
 /**
  * Where a quest's next steps are: a map's id, "any" for any map, or "base" when all that's
  * left now is done between raids (paying, building, or handing over what's in the stash).
+ * In a raid on `here`, a step that can be done there comes before one on another map.
  */
-export function questPlace(p: Profile, q: QuestDef): string {
-  const next = q.objectives.filter((o) => !objectiveDone(p, q, o) && stepOpen(p, q, o));
+export function questPlace(p: Profile, q: QuestDef, here?: string): string {
+  const next = nextSteps(p, q);
+  if (here !== undefined) {
+    if (next.some((o) => objectiveMap(o) === here)) return here;
+    if (next.some((o) => objectiveMap(o) === undefined && inRaid(p, q, o))) return 'any';
+  }
   for (const o of next) {
     const map = objectiveMap(o);
     if (map !== undefined) return map;
   }
-  const inRaid = next.some(
-    (o) =>
-      isRaidObjective(o) ||
-      (o.type === 'handOver' &&
-        handOverCount(p, o) < objectiveGoal(o) - objectiveProgress(p, q, o)),
-  );
-  return inRaid ? 'any' : 'base';
+  return next.some((o) => inRaid(p, q, o)) ? 'any' : 'base';
+}
+
+/** The open quests sorted for a raid: those with a step to do on its map, and the rest. */
+export function raidQuests(
+  quests: readonly QuestDef[],
+  p: Profile,
+  map: string,
+): { here: QuestDef[]; elsewhere: QuestDef[] } {
+  const thisMap: QuestDef[] = [];
+  const anyMap: QuestDef[] = [];
+  const elsewhere: QuestDef[] = [];
+  for (const q of quests) {
+    const status = questStatus(p, q);
+    if (status !== 'active' && status !== 'ready') continue;
+    const place = questPlace(p, q, map);
+    if (place === map) thisMap.push(q);
+    else if (place === 'any') anyMap.push(q);
+    else elsewhere.push(q);
+  }
+  return { here: [...thisMap, ...anyMap], elsewhere };
 }
 
 /** The open quests in the order to look at them: ready, under way by place, then new. */

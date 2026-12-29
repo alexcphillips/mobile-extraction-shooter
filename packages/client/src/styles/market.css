@@ -1,7 +1,97 @@
 /*
- * The player market (ui/market-page.tsx): the shared toolbar, then one panel of list rows
- * per tab, Tarkov's flea market laid flat. A tapped row opens its actions under it.
+ * The player market (ui/market-page.tsx, ui/market/): three tabs of tiles and rows, and an
+ * item's page, its details beside what the market can do with it.
  */
+.market-tabs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.market-tabs[hidden] {
+  display: none;
+}
+
+/* An item's page: its details, then its trades filling the rest; each scrolls by itself. */
+.market-item {
+  --details: clamp(280px, 36vw, 460px);
+
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: var(--details) minmax(0, 1fr);
+  gap: 8px;
+  min-height: 0;
+  padding: 8px 10px;
+}
+
+.market-item > .ui-panel .ui-panel-body {
+  padding: 0;
+  overflow-y: auto;
+}
+
+/* What the details open beside them (Source, a gun's slot) covers the trades while it's open. */
+.market-item .item-details .idp-attached {
+  inset: 8px 10px 8px calc(var(--details) + 18px);
+  width: auto;
+  max-width: 460px;
+}
+
+.market-item > .ui-panel .market-line {
+  margin: 0;
+  padding: 8px 12px;
+}
+
+.market-item > .listing-form .ui-panel-body {
+  padding: 8px 12px;
+}
+
+/* The forms in the page's narrower column: a shorter field, and its reference read from the left. */
+.market-item .listing-row {
+  grid-template-columns: 80px 1fr auto;
+}
+
+.market-item label.listing-row {
+  grid-template-columns: 80px auto 1fr;
+}
+
+.market-item label.listing-row .listing-price {
+  width: 104px;
+}
+
+.market-item .listing-now {
+  grid-template-columns: 1fr auto;
+}
+
+/* Its button says it. */
+.market-item .listing-now .listing-label {
+  display: none;
+}
+
+.market-item .listing-ref {
+  text-align: left;
+}
+
+.market-item > .ui-panel .ui-panel-foot {
+  flex-wrap: wrap;
+}
+
+/* How many are behind a tab, muted: a count badge would say they're new. */
+.market-tab-count {
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+
+.market-short {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
 .market-main {
   display: flex;
   flex: 1;
@@ -20,6 +110,47 @@
 
 .market-sub {
   margin: 0 0 8px;
+}
+
+.market-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The stash's items: rows in as many columns as fit, not one stretched across a PC. */
+.market-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.market-rows > li {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.market-rows .ui-row,
+.market-rows button.ui-row {
+  height: 100%;
+  border-bottom: 0;
+}
+
+/* Listings beside buy orders. */
+.market-trades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.market-waiting {
+  margin-top: 8px;
 }
 
 /* A chip row with the tab's main action at its end. */
@@ -62,40 +193,8 @@
   list-style: none;
 }
 
-/* Locked (ui.md): shown dimmed and gray, never hidden; the lock tag is in the panel head. */
-.market-list.is-locked {
-  filter: grayscale(1);
-  opacity: 0.45;
-}
-
 .market-list > li:last-child .ui-row {
   border-bottom: 0;
-}
-
-.market-art {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--rarity) 30%, var(--cell-bg));
-}
-
-.market-art img {
-  max-width: 44px;
-  max-height: 44px;
-}
-
-.market-art-count {
-  position: absolute;
-  right: 2px;
-  bottom: 1px;
-  font-size: var(--fs-tag);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 1px 2px #000;
 }
 
 .market-cond,
@@ -137,21 +236,9 @@
   font-size: var(--fs-meta);
 }
 
-.market-count {
-  display: flex;
-  gap: 4px;
-}
-
 /* A price or a count (the kit's NumberField), at its width here. */
-.market-count input,
 .listing-price {
   width: 72px;
-}
-
-.raid .market-count button {
-  min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
 }
 
 /*
@@ -276,26 +363,10 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* Touch: a smaller picture and 40px controls. */
+/* Touch: 40px controls. */
 @media not ((hover: hover) and (pointer: fine)) {
-  .market-art {
-    width: 40px;
+  .listing-price {
     height: 40px;
-  }
-
-  .market-art img {
-    max-width: 36px;
-    max-height: 36px;
-  }
-
-  .market-count input,
-  .listing-price,
-  .raid .market-count button {
-    height: 40px;
-  }
-
-  .raid .market-count button {
-    min-width: 40px;
   }
 }
 

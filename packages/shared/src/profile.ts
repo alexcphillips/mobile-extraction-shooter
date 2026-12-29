@@ -43,6 +43,7 @@ import {
   addItem,
   canHold,
   createGrid,
+  foundCount,
   isFree,
   itemHeight,
   itemWidth,
@@ -225,6 +226,8 @@ const itemFields = (): Record<SavedItemField, z.ZodType> => ({
   seed: z.int().optional(),
   grid: gridShape.optional(),
   found: z.literal(true).optional(),
+  // Optional, so still format 35: a stack saved before it is found whole or not at all.
+  marks: z.object({ found: z.int().min(1).optional() }).optional(),
   // Optional, so still format 35: a gun saved before it has no part known to be found.
   partMarks: z.partialRecord(z.enum(ATTACHMENT_SLOTS), z.literal('found')).optional(),
   // A gun's state in the sim; restGear resets it before it's stored.
@@ -1415,7 +1418,7 @@ function usesLeft(items: ItemDb, item: Item): number | null {
 /**
  * The first way an item got better between two profiles that moving things around can't
  * explain (T1), as a message, or null. Found in raid: no item has more of it found than
- * before (stacks only join with the same mark). Uses left: matched item by item, best to
+ * before (a mixed stack counts those found in it). Uses left: matched item by item, best to
  * best, none has more than one before it, so a save can't refill meds, kits or keys, or
  * pour one into another. Armor durability is overRepaired's, as kits mend it.
  */
@@ -1424,7 +1427,8 @@ export function stateGained(items: ItemDb, before: Profile, after: Profile): str
     const found = new Map<string, number>();
     const uses = new Map<string, number[]>();
     const add = (item: Item) => {
-      if (item.found) found.set(item.item, (found.get(item.item) ?? 0) + item.count);
+      const n = foundCount(item);
+      if (n) found.set(item.item, (found.get(item.item) ?? 0) + n);
       for (const id of foundParts(item)) found.set(id, (found.get(id) ?? 0) + 1);
       const left = usesLeft(items, item);
       if (left !== null) {
@@ -1623,6 +1627,8 @@ function checkItem(items: ItemDb, item: Item, where: string, stacks = false): st
   const at = `${where}: ${def.id}`;
   if (stacks ? stackSize(def) === 1 && item.count !== 1 : item.count > stackSize(def))
     return `${at}: ${item.count} is more than a stack`;
+  if (item.marks && (item.found || (item.marks.found ?? 0) >= item.count))
+    return `${at}: found marks must be fewer than its count`;
   if (item.grid && def.type !== 'container') return `${at}: only rigs and backpacks have a grid`;
   if (item.attachments && def.type !== 'weapon') return `${at}: only guns have attachments`;
   if (item.fitted && def.type !== 'armor') return `${at}: only helmets have a visor or goggles`;

@@ -10,7 +10,7 @@ import {
   addItem,
   countOf,
   createGrid,
-  takeFrom,
+  takeStacks,
   type Grid,
   type Item,
   type Section,
@@ -355,16 +355,17 @@ export function carriedAmmo(c: Character, ammo: string): number {
 }
 
 /**
- * Takes up to n rounds from pockets, then rig (then backpack, with grids CARRIED_GRIDS).
+ * Takes up to n rounds from pockets, then rig (then backpack, with grids CARRIED_GRIDS);
+ * those brought in go before any found (takeStacks).
  * Returns how many.
  */
 export function takeAmmo(c: Character, ammo: string, n: number, grids = QUICK_GRIDS): number {
-  let taken = 0;
-  for (let i = 0; i < grids && taken < n; i++) {
+  const from: Grid[] = [];
+  for (let i = 0; i < grids; i++) {
     const grid = carriedGrid(c.gear, i);
-    if (grid) taken += takeFrom(grid, ammo, n - taken);
+    if (grid) from.push(grid);
   }
-  return taken;
+  return takeStacks(from, (item) => item.item === ammo, n);
 }
 
 /**

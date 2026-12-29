@@ -10,6 +10,7 @@ import {
   isMoney,
   isQuestItem,
   itemDef,
+  takeOff,
   removeAt,
   stackSize,
   standingOf,
@@ -328,7 +329,7 @@ export function applyEdit(p: Profile, edit: Edit, raidOpen: boolean): string {
       if (!whole(n) || n < 1 || n > found.item.count)
         throw new Refused(`there are ${found.item.count}`);
       if (n === found.item.count) found.remove();
-      else found.item.count -= n;
+      else takeOff(found.item, n);
       return `Took ${n} × ${name}`;
     }
     case 'rep': {

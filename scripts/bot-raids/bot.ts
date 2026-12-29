@@ -24,6 +24,8 @@ import {
   eyeHeight,
   findPath,
   foundValue,
+  marked,
+  newCount,
   gearItems,
   heldWeapon,
   itemHeight,
@@ -1089,7 +1091,7 @@ function cheapestCarried(
   let best: { grid: 'rig' | 'backpack'; index: number; id: string; perCell: number } | null = null;
   for (const grid of ['rig', 'backpack'] as const) {
     c.gear[grid]?.grid?.items.forEach((g, index) => {
-      if (g.item.brought) return;
+      if (!marked(g.item, 'plain') && !marked(g.item, 'refound')) return;
       const perCell = itemValue(items, g.item) / cells(items, g.item);
       if (!best || perCell < best.perCell) best = { grid, index, id: g.item.item, perCell };
     });
@@ -1114,8 +1116,7 @@ function bagFill(items: ItemDb, gear: Gear): number {
 function carried(items: ItemDb, gear: Gear): number {
   let n = 0;
   // Worn items and what lies in the pockets, rig and backpack (gearItems lists both).
-  for (const i of gearItems(gear))
-    if (!i.brought && !i.refound) n += (items.get(i.item)?.value ?? 0) * i.count;
+  for (const i of gearItems(gear)) n += (items.get(i.item)?.value ?? 0) * newCount(i);
   return n;
 }
 

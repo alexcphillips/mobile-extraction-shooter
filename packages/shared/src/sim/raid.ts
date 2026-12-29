@@ -2,7 +2,7 @@ import type { Search } from './search';
 import type { CompiledMap } from '../content/compile';
 import type { ItemDb } from '../content/items';
 import { ATTACHMENT_SLOTS } from '../content/items';
-import type { Item } from '../inventory/grid';
+import { foundCount, marked, setMarks, type Item } from '../inventory/grid';
 import { createRng, nextFloat, nextInt } from '../rng';
 import { TICK_RATE, TICK_SECONDS } from '../tick';
 import { createItem } from './create-item';
@@ -30,6 +30,8 @@ export const RAID = {
   extractBelow: 0.5,
   /** How close to a quest marker a player must be to investigate it, in meters (14b). */
   investigateReach: 2.5,
+  /** The same for a spot that's held (a use objective), wider: it's a place, not one thing. */
+  useSpotReach: 3.5,
 };
 
 /**
@@ -343,14 +345,18 @@ export function startQuests(
   }
 }
 
+/** How close a quest spot is used from, in meters: held ones (use objectives) from further. */
+export const spotReach = (held: boolean): number =>
+  held ? RAID.useSpotReach : RAID.investigateReach;
+
 /** The nearest quest marker in reach that a character still has to investigate, or null. */
 export function investigateInReach(state: SimState, c: Character): InvestigateSpot | null {
   let best: InvestigateSpot | null = null;
-  let bestD = RAID.investigateReach;
+  let bestD = Infinity;
   for (const s of state.raid?.investigate ?? []) {
     if (s.holder !== c.id || s.done || Math.abs(c.y - s.y) > RAID.extractHeight) continue;
     const d = hypot(c.x - s.x, c.z - s.z);
-    if (d <= bestD) {
+    if (d <= spotReach(!!s.action) && d <= bestD) {
       bestD = d;
       best = s;
     }
@@ -488,10 +494,8 @@ export function markBrought(c: Character): void {
     // A worn rig's or backpack's contents are in gearItems as well as in its grid.
     if (!item || seen.has(item)) return;
     seen.add(item);
-    if (item.found) {
-      delete item.found;
-      item.refound = true;
-    } else item.brought = true;
+    const found = foundCount(item);
+    setMarks(item, { refound: found, brought: item.count - found });
     for (const slot of ATTACHMENT_SLOTS)
       if (item.attachments?.[slot])
         setPartMark(item, slot, item.partMarks?.[slot] === 'found' ? 'refound' : 'brought');
@@ -521,10 +525,8 @@ export function cameOffGun(c: Character, item: Item): Item {
 export function settleFound(gear: Gear, runThrough = false, survived = true): void {
   const all = gearItems(gear);
   for (const item of all) {
-    const refound = item.refound;
-    delete item.refound;
-    if (item.brought) delete item.brought;
-    else if ((!runThrough && survived) || refound) item.found = true;
+    const fresh = !runThrough && survived ? marked(item, 'plain') : 0;
+    setMarks(item, { found: fresh + marked(item, 'refound') + foundCount(item) });
     for (const slot of ATTACHMENT_SLOTS) {
       if (!item.attachments?.[slot]) continue;
       const mark = item.partMarks?.[slot];
@@ -540,9 +542,7 @@ export function settleFound(gear: Gear, runThrough = false, survived = true): vo
 function settleInside(item: Item): void {
   const settle = (x: Item | undefined): void => {
     if (!x) return;
-    if (x.refound) x.found = true;
-    delete x.refound;
-    delete x.brought;
+    setMarks(x, { found: marked(x, 'refound') + foundCount(x) });
     for (const slot of ATTACHMENT_SLOTS) {
       const mark = x.partMarks?.[slot];
       if (mark) setPartMark(x, slot, mark === 'brought' ? undefined : 'found');
@@ -569,7 +569,8 @@ export function foundParts(item: Item): string[] {
 export function limitFoundTo(kept: Gear, before: Gear): void {
   const budget = new Map<string, number>();
   for (const item of gearItems(before)) {
-    if (item.found) budget.set(item.item, (budget.get(item.item) ?? 0) + item.count);
+    const n = foundCount(item);
+    if (n) budget.set(item.item, (budget.get(item.item) ?? 0) + n);
     for (const id of foundParts(item)) budget.set(id, (budget.get(id) ?? 0) + 1);
   }
   for (const item of gearItems(kept)) {
@@ -580,10 +581,12 @@ export function limitFoundTo(kept: Gear, before: Gear): void {
       if (left > 0) budget.set(id, left - 1);
       else setPartMark(item, slot, undefined);
     }
-    if (!item.found) continue;
+    const n = foundCount(item);
+    if (!n) continue;
     const left = budget.get(item.item) ?? 0;
-    if (left >= item.count) budget.set(item.item, left - item.count);
-    else delete item.found;
+    const keeps = Math.min(n, left);
+    budget.set(item.item, left - keeps);
+    setMarks(item, { found: keeps });
   }
 }
 

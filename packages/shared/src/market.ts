@@ -1,5 +1,5 @@
 import { itemDef, stackSize, type ItemDb, type ItemDef } from './content/items';
-import { type Item } from './inventory/grid';
+import { foundCount, splitOff, type Item } from './inventory/grid';
 import { PROFILE, nameOwnRounds, nameVeinFinder, unfitOwnMagazines, type Profile } from './profile';
 import type { ProfileResponse } from './protocol';
 import { settleHand } from './sim/knife';
@@ -105,7 +105,7 @@ export function cantList(items: ItemDb, item: Item): string | null {
   const def = itemDef(items, item.item);
   if (def.type === 'quest') return "quest items can't be listed";
   if (isMoney(items, item.item)) return "money can't be listed";
-  if (!item.found) return 'only items found in raid can be listed';
+  if (!foundCount(item)) return 'only items found in raid can be listed';
   if (item.grid?.items.length) return `empty the ${def.name.toLowerCase()} first`;
   if ((item.mag ?? 0) > 0) return `unload the ${def.name.toLowerCase()} first`;
   return null;
@@ -143,9 +143,11 @@ export function listItem(
   const { item } = found;
   const bad = cantList(items, item);
   if (bad) return bad;
-  const n = count ?? item.count;
-  if (!Number.isInteger(n) || n < 1 || n > item.count)
-    return `list between 1 and ${item.count.toLocaleString('en')}`;
+  // Of a mixed stack, only the found ones.
+  const most = foundCount(item);
+  const n = count ?? most;
+  if (!Number.isInteger(n) || n < 1 || n > most)
+    return `list between 1 and ${most.toLocaleString('en')}`;
   if (!Number.isInteger(price) || price < 1) return 'the price must be a whole number';
   const floor = marketFloor(items, item);
   if (price < floor) return `ask at least ${floor.toLocaleString('en')} each: a vendor pays that`;
@@ -153,11 +155,10 @@ export function listItem(
   const fee = marketFee(price, n);
   if (profile.money < fee)
     return `the fee is ${fee.toLocaleString('en')}, and you have ${profile.money.toLocaleString('en')}`;
-  const listed = copy(item);
-  listed.count = n;
   // Part of a stack: the rest stays where it is.
-  if (n < item.count) item.count -= n;
-  else found.take();
+  const part = n < item.count;
+  const listed = part ? splitOff(item, n, true) : copy(item);
+  if (!part) found.take();
   settleHand(profile.gear);
   profile.money -= fee;
   return { item: listed, def: itemDef(items, item.item), fee };
@@ -373,7 +374,7 @@ const fillsOrder = (items: ItemDb, id: string) => (item: Item) =>
 
 /** How many of an item the stash holds that can fill a buy order. */
 export function orderStock(profile: Profile, items: ItemDb, id: string): number {
-  return stashCount(profile, fillsOrder(items, id));
+  return stashCount(profile, fillsOrder(items, id), true);
 }
 
 /**
@@ -398,7 +399,7 @@ export function sellToOrders(
       ? `you have ${have.toLocaleString('en')} found in raid and in full condition in your stash`
       : 'you have none found in raid and in full condition in your stash';
   if (profile.money + total > PROFILE.maxMoney) return 'you are at the money limit';
-  takeFromStash(profile, fillsOrder(items, id), count);
+  takeFromStash(profile, fillsOrder(items, id), count, true);
   profile.money += total;
   return null;
 }

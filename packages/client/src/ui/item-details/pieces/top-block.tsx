@@ -3,27 +3,61 @@ import { IconButton, Money } from '../../kit';
 import { SizeGrid } from './size-grid';
 
 /**
- * The top of every item's panel: its name with the favorite star and close, then its
- * picture whole across the panel at its own proportions on its rarity, with the small
- * size grid in its bottom right corner, then the market price, the category, the weight
- * and whether it was found in raid. With too few listings the market price says so; it never shows the vendor's.
+ * The panel's title row: the item's name with the favorite star and close. It sits above
+ * what scrolls, so the panel can be closed from anywhere in it.
+ */
+export function TitleRow({
+  name,
+  favorite,
+  onFavorite,
+  onClose,
+}: {
+  name: string;
+  favorite: boolean;
+  onFavorite: () => void;
+  onClose: () => void;
+}): ReactNode {
+  return (
+    <header className="idp-top-head">
+      <h2>{name}</h2>
+      <button
+        type="button"
+        className={`idp-fav${favorite ? ' on' : ''}`}
+        aria-pressed={favorite}
+        aria-label="Favorite"
+        title="Favorites are starred, and light up where they turn up in a body, a container or on the ground"
+        onClick={onFavorite}
+      >
+        {favorite ? '★' : '☆'}
+      </button>
+      <IconButton icon="close" label="Close" onClick={onClose} />
+    </header>
+  );
+}
+
+/**
+ * The top of every item's panel, under its title row: its picture whole across the panel at
+ * its own proportions on its rarity, with what vendors pay for it in the top left corner
+ * and the small size grid in the bottom right, then the market price, the category, the
+ * weight and whether it was found in raid. With too few listings the market price says so;
+ * it never shows the vendor's.
  */
 export function TopBlock({
-  name,
+  vendor,
   category,
   market,
   parts,
   buyFor,
   weight,
   found,
-  favorite,
-  onFavorite,
-  onClose,
+  count,
   size,
   color,
   picture,
+  first,
 }: {
-  name: string;
+  /** What a vendor pays for the copy shown, the whole stack; null when none buys it. */
+  vendor: number | null;
   category: string;
   /** The market's price; null with no market data. */
   market: number | null;
@@ -32,37 +66,36 @@ export function TopBlock({
   /** On a vendor's offer: what it costs there. */
   buyFor?: number | undefined;
   weight: string;
-  found: boolean;
-  favorite: boolean;
-  onFavorite: () => void;
-  onClose: () => void;
+  /** How many of it were found in raid, of `count`. */
+  found: number;
+  count: number;
   size: readonly [number, number];
   color: string;
   picture: string | null;
+  /** Shown between the picture and the facts: a type's stats, where they matter most. */
+  first?: ReactNode;
 }): ReactNode {
   return (
     <div className="idp-top">
-      <header className="idp-top-head">
-        <h2>{name}</h2>
-        <button
-          type="button"
-          className={`idp-fav${favorite ? ' on' : ''}`}
-          aria-pressed={favorite}
-          aria-label="Favorite"
-          title="Favorites are starred, and light up where they turn up in a body, a container or on the ground"
-          onClick={onFavorite}
-        >
-          {favorite ? '★' : '☆'}
-        </button>
-        <IconButton icon="close" label="Close" onClick={onClose} />
-      </header>
       <div
         className="idp-top-picture"
         style={{ background: `${color}22`, borderColor: `${color}88` }}
       >
         {picture && <img src={picture} alt="" draggable={false} />}
+        {vendor !== null && (
+          <span className="idp-vendor" title="What any vendor pays for it">
+            <span className="idp-vendor-label">Vendors pay</span>
+            <Money amount={vendor} />
+            {count > 1 && (
+              <span className="idp-vendor-each">
+                <Money amount={Math.floor(vendor / count)} /> each
+              </span>
+            )}
+          </span>
+        )}
         <SizeGrid size={size} />
       </div>
+      {first}
       <div className="idp-top-body">
         <dl className="idp-top-facts">
           {buyFor !== undefined && (
@@ -94,7 +127,13 @@ export function TopBlock({
             <dd>{weight}</dd>
           </div>
 
-          {found && <span className="idp-found">Found in raid</span>}
+          {found > 0 && (
+            <span className="idp-found">
+              {found < count
+                ? `${found.toLocaleString()} of ${count.toLocaleString()} found in raid`
+                : 'Found in raid'}
+            </span>
+          )}
         </dl>
       </div>
     </div>

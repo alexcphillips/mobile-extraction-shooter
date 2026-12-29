@@ -166,13 +166,17 @@ function lockedMarkers() {
     nav.updateComponents();
     const cut = (m) => nav.component[node(m)] !== nav.component[node(spawn)];
     const shut = markers.filter(cut);
+    const held = new Set(
+      quests.flatMap((q) => q.objectives.filter((o) => o.type === 'use').map((o) => o.marker)),
+    );
+    const reachOf = (id) => lib.RAID[held.has(id) ? 'useSpotReach' : 'investigateReach'];
     // A spot is used by distance alone, so a locked one must be out of reach from outside.
     const home = nav.component[node(spawn)];
     for (const m of shut)
       for (let n = 0; n < nav.nodeCount; n++) {
         if (nav.component[n] !== home || Math.abs(nav.nodeY(n) - m.y) > lib.RAID.extractHeight)
           continue;
-        if (Math.hypot(nav.nodeX(n) - m.x, nav.nodeZ(n) - m.z) > lib.RAID.investigateReach + 0.25)
+        if (Math.hypot(nav.nodeX(n) - m.x, nav.nodeZ(n) - m.z) > reachOf(m.id) + 0.25)
           continue;
         through.push(m.id);
         break;

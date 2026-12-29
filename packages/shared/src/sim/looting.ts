@@ -26,10 +26,14 @@ import {
   inGrid,
   itemHeight,
   itemWidth,
+  joinStack,
+  marksOf,
   placeAt,
   removeAt,
   rotateAt,
-  stackOf,
+  setMarks,
+  splitOff,
+  takeOff,
   type Grid,
   type GridItem,
   type Item,
@@ -791,7 +795,7 @@ export function loadGun(
   const out = round === old ? 0 : gun.mag;
   if (out > 0) gun.mag = 0;
   const n = Math.min(weaponStats(items, gun, loadStats).magazine - gun.mag, from.item.count);
-  from.item.count -= n;
+  takeOff(from.item, n);
   if (from.item.count === 0) takeOut(from);
   gun.mag += n;
   gun.reloading = 0;
@@ -991,16 +995,19 @@ function carriedGrids(gear: Gear): Grid[] {
 
 /**
  * Takes a note of grids and loose items, to put them back as they were: each grid's
- * items and every stack's count (addItem tops stacks up and pushes new ones).
+ * items and every stack's count and marks (addItem tops stacks up and pushes new ones).
  */
 function snapshot(grids: readonly Grid[], loose: readonly GridItem[]): () => void {
   const lists = grids.map((g) => [...g.items]);
   const counts = [...grids.flatMap((g) => g.items), ...loose].map(
-    (g) => [g.item, g.item.count] as const,
+    (g) => [g.item, g.item.count, marksOf(g.item)] as const,
   );
   return () => {
     grids.forEach((g, i) => (g.items = lists[i]!));
-    for (const [item, n] of counts) item.count = n;
+    for (const [item, n, marks] of counts) {
+      item.count = n;
+      setMarks(item, marks);
+    }
   };
 }
 
@@ -1159,8 +1166,7 @@ function splitStack(ctx: Ctx, at: InGrid, n: number): boolean {
   if (!grid || g?.item.item !== at.item || !validCount(n, g.item.count - 1)) return false;
   const spot = findSpot(items, grid, g.item);
   if (!spot) return false;
-  g.item.count -= n;
-  grid.items.push({ ...spot, item: stackOf(g.item, n) });
+  grid.items.push({ ...spot, item: splitOff(g.item, n) });
   return true;
 }
 
@@ -1187,8 +1193,7 @@ function quickMove(
   if (to.kind === 'ground') {
     if (whole) return toGround(ctx, from);
     if (from.at === 'ground') return false;
-    from.item.count -= n;
-    dropItem(state, c, stackOf(from.item, n), ctx.world, ctx.items);
+    dropItem(state, c, splitOff(from.item, n), ctx.world, ctx.items);
     return true;
   }
   if (!canReach(state, c, to, world)) return false;
@@ -1226,7 +1231,7 @@ function quickMove(
     );
   };
   if ((ctx.stash || own) && swap()) return true;
-  const moving = whole ? from.item : stackOf(from.item, n);
+  const moving = whole ? from.item : splitOff(from.item, n);
   const before = moving.count;
   let left = before;
   const targets: Grid[] = [];
@@ -1254,8 +1259,10 @@ function quickMove(
     return !ctx.stash && swap();
   }
   fill();
-  if (!whole) from.item.count -= before - left;
-  else if (left === 0) takeOut(from);
+  // What didn't fit goes back on the stack it came off.
+  if (!whole) {
+    if (left > 0) joinStack(from.item, moving, left);
+  } else if (left === 0) takeOut(from);
   if (left === before && !ctx.stash) return swap();
   return left < before;
 }
@@ -1601,7 +1608,7 @@ export function takeRounds(
 ): boolean {
   const f = find(state, c, ref, world);
   if (!f || f.item.count < n) return false;
-  f.item.count -= n;
+  takeOff(f.item, n);
   if (f.item.count === 0) takeOut(f);
   return true;
 }

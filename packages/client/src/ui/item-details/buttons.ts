@@ -14,16 +14,14 @@ export function buttonShows(b: PanelButton, inRaid: boolean): 'hidden' | 'shown'
 }
 
 /**
- * The buttons to draw: hidden ones gone, an empty cell (null) kept so a type's layout
- * holds, and a trailing empty cell trimmed.
+ * The buttons to draw, in the type's order: the ones that don't apply (null) or are hidden
+ * here are left out and the rest close up, so the grid never holds a place for one.
  */
 export function gridButtons(
   buttons: readonly (PanelButton | null)[],
   inRaid: boolean,
-): (PanelButton | null)[] {
-  const out = buttons.filter((b) => !b || buttonShows(b, inRaid) !== 'hidden');
-  while (out.length && out[out.length - 1] === null) out.pop();
-  return out;
+): PanelButton[] {
+  return buttons.filter((b): b is PanelButton => !!b && buttonShows(b, inRaid) !== 'hidden');
 }
 
 /** Sell (every type): out of raid, on your own copy; opens the Sell modal. */

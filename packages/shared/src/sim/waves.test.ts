@@ -277,6 +277,28 @@ describe('scav waves', () => {
     expect(slot.entities).toHaveLength(1);
   });
 
+  it('refills cleared ground only once every living player is well away from it', () => {
+    const { state, player } = raid([spawn('a', -120, 0)], 120, 0, 3600);
+    // A wall between, so only the distance keeps it out.
+    const walled = makeWorld(150, [{ x: -90, y: 5, z: 0, hx: 1, hy: 5, hz: 60, yaw: 0 }]);
+    const slot = state.waves!.slots[0]!;
+    const killed = scavs(state)[0]!;
+    killed.health.dead = true;
+    player.x = -120 + SCAV_WAVES.refillDistance - 10;
+    run(state, walled, 900);
+    expect(state.waves!.spawned).toBe(1);
+    // Saved while it waits, it still knows it's a refill.
+    const saved = JSON.parse(JSON.stringify(state)) as SimState;
+    run(saved, walled, 60);
+    expect(saved.waves!.spawned).toBe(1);
+    // You leave: it comes at the next try.
+    player.x = -120 + SCAV_WAVES.refillDistance + 10;
+    run(state, walled, SCAV_WAVES.retry + 1);
+    expect(state.waves!.spawned).toBe(2);
+    expect(slot.entities).not.toContain(killed.id);
+    expect(scavs(state)).toHaveLength(1);
+  });
+
   it('starts clear of where the players actually are, not of every spawn point (2026-11-17)', () => {
     // You at (120, 0). A lone start scav 40 m off waits for the first wave; one 100 m off
     // goes in. A boss and a once-only scav 40 m off aren't put in at all; one 100 m off is.
@@ -316,7 +338,6 @@ describe('scav waves', () => {
     expect(slot.due).toBe(-1);
     group[2]!.health.dead = true;
     run(state, world, 2);
-    expect(slot.entities).toEqual([]);
     expect(slot.due).toBeGreaterThan(state.tick);
     // a fill counts once against the cap, however many came
     expect(state.waves!.spawned).toBe(1);

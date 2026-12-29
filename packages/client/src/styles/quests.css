@@ -7,6 +7,20 @@
   padding: 8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
 }
 
+.raid-quests-head {
+  margin: 12px 0 6px;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Nothing to do for it on this map. */
+.quests-quest.away {
+  opacity: 0.55;
+}
+
 .raid-quests-note {
   color: var(--muted);
 }
@@ -115,6 +129,7 @@
 }
 
 .quests-place {
+  font-size: var(--fs-meta);
   color: var(--text-soft);
   font-weight: 600;
 }

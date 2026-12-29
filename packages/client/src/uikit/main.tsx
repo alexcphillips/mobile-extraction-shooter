@@ -25,6 +25,7 @@ import {
   ProgressBar,
   Segmented,
   ShowMore,
+  RowArt,
   RowOpen,
   TabBar,
   TextField,
@@ -128,7 +129,7 @@ function Proof(): ReactNode {
         tabs={[
           { id: 'browse', label: 'Browse' },
           { id: 'sell', label: 'Sell' },
-          { id: 'mine', label: 'My listings', count: 3 },
+          { id: 'mine', label: 'My trades', count: 3 },
         ]}
         value={tab}
         onChange={setTab}
@@ -260,14 +261,7 @@ function Proof(): ReactNode {
         </Panel>
         <Panel title="List rows" meta="Market">
           <ListRow
-            lead={
-              <img
-                className="proof-lead"
-                style={{ ['--rarity' as string]: colorOf(gun) }}
-                src={art(gun) ?? ''}
-                alt=""
-              />
-            }
+            lead={<RowArt art={art(gun, true)} rarity={colorOf(gun)} />}
             name={gun.name}
             meta="3 listed · cheapest; tap to open"
             value={<Money amount={48_250} />}
@@ -281,8 +275,10 @@ function Proof(): ReactNode {
             </RowOpen>
           )}
           <ListRow
+            lead={<RowArt art={art(ammo, true)} rarity={colorOf(ammo)} count={60} />}
             name={ammo.name}
-            meta="×60"
+            meta="With its own button"
+            action={<Button>Turn in 2</Button>}
             value={<Money amount={9_400} />}
             onClick={() => {}}
           />

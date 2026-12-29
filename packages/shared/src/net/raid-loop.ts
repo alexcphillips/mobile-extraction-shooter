@@ -308,7 +308,7 @@ export interface RaidCheckpoint {
  * kept (checkpoint-fixtures.ts, written by scripts/checkpoint-fixture.mjs) and the test
  * resumes every one of them: a version without its fixture fails it.
  */
-export const CHECKPOINT_VERSION = 6;
+export const CHECKPOINT_VERSION = 7;
 
 /** Each version's step to the next, changing the checkpoint in place. */
 const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
@@ -329,6 +329,9 @@ const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
   // Saved before guns kept their parts' marks: where a part came from isn't known, and
   // unmarked would make a bought one found, so all of them count as brought.
   5: (c) => markPartsBrought(c.sim),
+  // Saved while a stack was all one mark: those read the same. The version is for a deploy
+  // rolled back, as the older code would take a mixed stack for all found.
+  6: () => {},
 };
 
 /** Marks every part on every gun anywhere in `at` as brought (Item.partMarks). */

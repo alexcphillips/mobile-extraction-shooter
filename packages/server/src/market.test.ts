@@ -317,6 +317,22 @@ describe('market', () => {
     expect(again.profile.mail).toHaveLength(1);
   });
 
+  it('lists only the found ones of a mixed stack', async () => {
+    const env = testEnv();
+    const mixed: Item = { ...createItem(items, AMMO, 50), marks: { found: 20 } };
+    const ana = await player(env, 'ana', [mixed]);
+    const me = await ana.ok('GET', '/profile');
+    const from = { ...page0, index: 0, item: AMMO };
+    const ask = { version: me.version, from, price: 100 };
+    const bad = await ana.request('POST', '/market/list', { ...ask, count: 21 });
+    expect(bad.status).toBeGreaterThanOrEqual(400);
+    const listed = await ana.ok('POST', '/market/list', { ...ask, count: 15 });
+    const rest = listed.profile.stash[0]!.items[0]!.item;
+    expect(rest).toEqual({ item: AMMO, count: 35, marks: { found: 5 } });
+    const mine = await get<MyMarketResponse>(ana, '/market/mine');
+    expect(mine.listings[0]).toMatchObject({ count: 15 });
+  });
+
   it('lists part of a stack, leaving the rest in the stash, with the fee on what is listed', async () => {
     const env = testEnv();
     const ana = await player(env, 'ana', [found(AMMO, 50)]);

@@ -1,5 +1,6 @@
 import {
   GEAR_SLOTS,
+  foundCount,
   foundParts,
   sellPrice,
   type Gear,
@@ -23,7 +24,8 @@ export function itemsWorth(
   let n = 0;
   for (const item of list) {
     if (!item) continue;
-    if (items.has(item.item) && (!found || item.found)) n += sellPrice(items, item);
+    const count = found ? foundCount(item) : item.count;
+    if (items.has(item.item) && count) n += sellPrice(items, { ...item, count });
     n += itemsWorth(items, item.grid?.items.map((g) => g.item) ?? [], found);
   }
   return n;
@@ -103,18 +105,19 @@ const gearAll = (g: Gear): Item[] =>
 export function gainedWorth(items: ItemDb, out: Gear, before: Gear): number {
   const budget = new Map<string, number>();
   for (const item of gearAll(before)) {
-    if (item.found) budget.set(item.item, (budget.get(item.item) ?? 0) + item.count);
+    const n = foundCount(item);
+    if (n) budget.set(item.item, (budget.get(item.item) ?? 0) + n);
     // A found part that went in on a gun may come out loose.
     for (const id of foundParts(item)) budget.set(id, (budget.get(id) ?? 0) + 1);
   }
   let n = 0;
   for (const item of gearAll(out)) {
-    if (!item.found || !items.has(item.item)) continue;
+    const found = foundCount(item);
+    if (!found || !items.has(item.item)) continue;
     const left = budget.get(item.item) ?? 0;
-    const used = Math.min(left, item.count);
+    const used = Math.min(left, found);
     budget.set(item.item, left - used);
-    if (used < item.count)
-      n += Math.round((sellPrice(items, item) * (item.count - used)) / item.count);
+    if (used < found) n += Math.round((sellPrice(items, item) * (found - used)) / item.count);
   }
   return n;
 }

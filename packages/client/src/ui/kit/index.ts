@@ -20,6 +20,7 @@ export { Pager } from './pager';
 export { Panel } from './panel';
 export { ProgressBar } from './progress-bar';
 export { QuantitySlider } from './quantity-slider';
+export { RowArt } from './row-art';
 export { Segmented } from './segmented';
 export { ShowMore } from './show-more';
 export { Empty, Locked } from './states';

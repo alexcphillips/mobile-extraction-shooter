@@ -1,6 +1,7 @@
 import {
   MARKET,
   canFillOrder,
+  foundCount,
   cantOrder,
   itemDef,
   marketFee,
@@ -21,7 +22,7 @@ import { formatMoney } from './money';
 /*
  * The listing screen (features/market.md → Browsing by item; roadmap MR-3): how many of
  * the stack, at what price, against the cheapest few listings now, and what the seller gets
- * after the fee next to what a vendor pays. The market's Sell tab uses it, and the item
+ * after the fee next to what a vendor pays. An item's market page uses it, and the item
  * panel's Sell modal (item-details.md → Sell). Where buyers have orders up for the item
  * (market.md → Buy orders), it offers selling to them at once, above the listing's fields.
  */
@@ -36,6 +37,7 @@ export function ListingForm({
   money,
   full,
   title = 'List an item',
+  bar,
   onCancel,
   onList,
   onFill,
@@ -49,7 +51,10 @@ export function ListingForm({
   /** Every listing slot is in use. */
   full: boolean;
   title?: string;
-  onCancel: () => void;
+  /** Tabs in the title's place, on the item's market page. */
+  bar?: ReactNode;
+  /** Left out, there's no Back: the page around it has its own way out. */
+  onCancel?: (() => void) | undefined;
   onList: (price: number, count: number) => Promise<void>;
   /** Sells `count` into the item's buy orders for `total`; left out where that can't be. */
   onFill?: ((count: number, total: number) => Promise<void>) | undefined;
@@ -58,7 +63,9 @@ export function ListingForm({
   const floor = marketFloor(items, item);
   const parts = fittedParts(items, item);
   const [price, setPrice] = useState(floor);
-  const [count, setCount] = useState(start ?? item.count);
+  // Of a mixed stack, only the found ones can go.
+  const most = foundCount(item);
+  const [count, setCount] = useState(start ?? most);
   const [cheapest, setCheapest] = useState<MarketListing[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [bids, setBids] = useState<MarketBidsResponse | null>(null);
@@ -97,7 +104,7 @@ export function ListingForm({
       live = false;
     };
   }, [item.item, floor]);
-  const n = Math.min(count, item.count);
+  const n = Math.min(count, most);
   const fee = marketFee(price, n);
   const gets = price * n - fee;
   const vendor = floor * n;
@@ -109,11 +116,10 @@ export function ListingForm({
   return (
     <Panel
       className="market-panel listing-form"
-      title={title}
-      meta={def.name}
+      {...(bar ? { bar } : { title, meta: def.name })}
       foot={
         <>
-          <Button onClick={onCancel}>Back</Button>
+          {onCancel && <Button onClick={onCancel}>Back</Button>}
           <Button
             kind="main"
             busy={busy}
@@ -150,13 +156,18 @@ export function ListingForm({
         </div>
       )}
       <PriceChart listings={cheapest} price={price} />
-      {item.count > 1 && (
+      {item.count > 1 && most > 0 && (
         <div className="listing-row">
           <span className="listing-label">How many</span>
-          <QuantitySlider value={n} min={1} max={item.count} onChange={setCount} />
+          <QuantitySlider value={n} min={1} max={most} onChange={setCount} />
           <b className="listing-qty">
-            {n.toLocaleString()} / {item.count.toLocaleString()}
+            {n.toLocaleString()} / {most.toLocaleString()}
           </b>
+          {most < item.count && (
+            <span className="listing-ref">
+              {most.toLocaleString()} of {item.count.toLocaleString()} found in raid
+            </span>
+          )}
         </div>
       )}
       <label className="listing-row">

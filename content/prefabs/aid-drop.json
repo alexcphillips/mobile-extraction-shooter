@@ -1,0 +1,167 @@
+{
+  "formatVersion": 3,
+  "id": "aid-drop",
+  "name": "Aid drop bin",
+  "tags": ["medical", "military"],
+  "colors": {
+    "shell": "#66705c",
+    "rim": "#4f5848",
+    "post": "#8e9498",
+    "white": "#e3e2dc",
+    "red": "#a43232",
+    "blanket": "#8d8a7c",
+    "fold": "#77756a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.08, 0],
+      "size": [1.2, 0.78, 0.72],
+      "color": "shell"
+    },
+    {
+      "type": "box",
+      "pos": [-0.43, 0, 0],
+      "size": [0.14, 0.08, 0.68],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.43, 0, 0],
+      "size": [0.14, 0.08, 0.68],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0],
+      "size": [1.26, 0.08, 0.78],
+      "color": "rim"
+    },
+    {
+      "type": "box",
+      "pos": [-0.275, 0.94, 0],
+      "size": [0.49, 0.12, 0.56],
+      "color": "blanket",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.275, 1.06, 0],
+      "size": [0.45, 0.1, 0.52],
+      "color": "fold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.275, 0.94, 0],
+      "size": [0.49, 0.11, 0.56],
+      "color": "fold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.49, 0, -0.43],
+      "size": [0.06, 2.5, 0.06],
+      "color": "post"
+    },
+    {
+      "type": "box",
+      "pos": [0.49, 0, -0.43],
+      "size": [0.06, 2.5, 0.06],
+      "color": "post"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.7, -0.43],
+      "size": [0.92, 0.8, 0.04],
+      "color": "rim"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.74, -0.406],
+      "size": [0.72, 0.72, 0.008],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.819, -0.398],
+      "size": [0.216, 0.562, 0.008],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.194, 1.992, -0.398],
+      "size": [0.173, 0.216, 0.008],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.194, 1.992, -0.398],
+      "size": [0.173, 0.216, 0.008],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.74, -0.454],
+      "size": [0.72, 0.72, 0.008],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.819, -0.462],
+      "size": [0.216, 0.562, 0.008],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.194, 1.992, -0.462],
+      "size": [0.173, 0.216, 0.008],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.194, 1.992, -0.462],
+      "size": [0.173, 0.216, 0.008],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.364],
+      "size": [0.52, 0.52, 0.008],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.257, 0.372],
+      "size": [0.156, 0.406, 0.008],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0.382, 0.372],
+      "size": [0.125, 0.156, 0.008],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0.382, 0.372],
+      "size": [0.125, 0.156, 0.008],
+      "color": "red",
+      "collide": false
+    }
+  ]
+}

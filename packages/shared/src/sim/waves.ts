@@ -42,7 +42,8 @@ import { hypot3 } from '../math';
  * arrive in waves every few minutes. A slot whose scavs are all dead fills again in a later
  * wave, more slowly as the raid goes on, up to about twice the slots in all. Scavs never
  * arrive in sight of a player or close to one: they wait for a spot in the sector that's
- * clear.
+ * clear. A refill keeps farther off than a first fill, so ground a player has cleared stays
+ * clear while they're on it.
  *
  * Everything needed to spawn and arm them later (their types' skill, loadouts and loot
  * tables) is copied into the state at raid start, so
@@ -69,6 +70,8 @@ export const SCAV_WAVES = {
   perSlot: 2,
   /** A scav never arrives closer than this to a player, nor in a player's sight. */
   minDistance: 30,
+  /** The same for a slot whose scavs were killed: cleared ground stays clear while you're on it. */
+  refillDistance: 80,
   /** A spot this far from every player is picked over a nearer one. */
   preferDistance: 60,
   /** Seconds before a slot with no clear spot tries again. */
@@ -107,7 +110,10 @@ export interface WaveSpot {
 
 export interface WaveSlot {
   spots: WaveSpot[];
-  /** Its scavs, alive or dead (the first leads); empty while it's empty. */
+  /**
+   * Its scavs, alive or dead (the first leads). The dead stay until it fills again, which is
+   * how a refill is told from a first fill; empty before its first, or with no more to come.
+   */
   entities: EntityId[];
   /** How many come each time it fills, fewest and most (the spawn's `group`; 1 if none). */
   group: [number, number];
@@ -545,15 +551,22 @@ export function updateWaves(state: SimState, world: CollisionWorld, items: ItemD
       )
         continue;
       // Its scavs all died: the slot fills again in a later wave, while any are left to come.
-      slot.entities = [];
-      slot.due = refillTick(state, waves, raid.endTick);
+      if (slot.due < 0) slot.due = refillTick(state, waves, raid.endTick);
+      if (slot.due < 0) slot.entities = [];
     }
     if (slot.due < 0 || state.tick < slot.due || !players) continue;
     if (waves.spawned >= waves.cap) {
       slot.due = -1;
+      slot.entities = [];
       continue;
     }
-    const spot = clearSpot(state, world, slot);
+    const refill = slot.entities.length > 0;
+    const spot = clearSpot(
+      state,
+      world,
+      slot,
+      refill ? SCAV_WAVES.refillDistance : SCAV_WAVES.minDistance,
+    );
     if (!spot) {
       slot.due = state.tick + SCAV_WAVES.retry * TICK_RATE;
       continue;

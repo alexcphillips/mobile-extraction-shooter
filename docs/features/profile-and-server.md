@@ -6,9 +6,14 @@ The profile is a player's stash, gear, money and progress, kept on the server. B
 
 ### Stash saves
 `PUT /profile` takes the whole profile, edited on the phone, so it checks the edit against the stored one and refuses it whole if any check fails.
-- **Checks:** well-formed and within the stash pages the Stash level gives. Money, XP, quests, quest items, vendor standing and the Hangar are unchanged. No item there's more of, counting stacks, attachments and loaded rounds. No item found in raid that wasn't. No item with more uses left than one before it had, matched best to best, so meds, repair kits and keys can't be refilled or poured into each other. No armor mended by more than repair kits spent, and no max durability gained: both counted piece by piece, so neither can be poured from one piece of armor into another. Refused while the gear is in a raid, or from an old version.
+- **Checks:** well-formed and within the stash pages the Stash level gives. Money, XP, quests, quest items, vendor standing and the Hangar are unchanged. No item there's more of, counting stacks, attachments and loaded rounds. No item found in raid that wasn't, counting the found ones in a mixed stack. No item with more uses left than one before it had, matched best to best, so meds, repair kits and keys can't be refilled or poured into each other. No armor mended by more than repair kits spent, and no max durability gained: both counted piece by piece, so neither can be poured from one piece of armor into another. Refused while the gear is in a raid, or from an old version.
 - **Trusts:** where things are, how they're arranged and loaded, and settings on an item that change nothing it's worth: a folded stock, lasers off, the sight in use, a visor's cracks.
 - **Writes:** only the gear and the stash from what the phone sent; every other field is the stored profile's. The checks refuse a save that tried to change more, so the phone hears of it; the write is what makes sure it can't, whatever a check misses. A new profile field is the server's until `WRITTEN_BY` names it the stash's, and the typecheck fails until it's given a side.
+
+### Found and not found share a stack
+- Items that stack join whatever their marks *(user's call)*, in the stash and in a raid: two stacks that look the same and won't join read as a fault. A mixed stack keeps how many of it were found (`Item.marks`); one all alike keeps the plain flag.
+- **What's worth least goes first:** a reload, a split, a sale to a vendor or a hand-over that doesn't ask for found items takes the ones not found (in a raid, the ones brought in) before any found. Listing, filling a buy order and a found-only hand-over take the found ones.
+- Every change to a stack's count goes through `takeOff`, `splitOff` or `joinStack` (`packages/shared/src/inventory/grid.ts`), or its marks stop adding up.
 
 ### The knife and the vault aren't items
 Every player always has both, so neither is content or saved as an item *(user's call)*: a list of items (the stash, market, admin board, a raid's results) can't show one, and no screen has to hide one.

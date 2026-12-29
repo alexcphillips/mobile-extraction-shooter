@@ -13,7 +13,7 @@ import {
   type WeaponClass,
   type WeaponDef,
 } from './content/items';
-import { addItem, stackOf, type Grid, type Item } from './inventory/grid';
+import { addItem, splitOff, type Grid, type Item } from './inventory/grid';
 import type { Profile } from './profile';
 import { carriedGrid, CARRIED_GRIDS, fitsSlot, type Gear, type GearSlot } from './sim/gear';
 import { maxDurability } from './sim/repair';
@@ -103,10 +103,7 @@ function takeRounds(p: Pool, id: string, n: number): Item[] {
     const k = Math.min(it.count, n);
     n -= k;
     if (k === it.count) out.push(takeOut(p, it));
-    else {
-      it.count -= k;
-      out.push(stackOf(it, k));
-    }
+    else out.push(splitOff(it, k));
   }
   return out;
 }

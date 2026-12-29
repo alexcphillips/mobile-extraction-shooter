@@ -54,15 +54,6 @@
 }
 
 /* A list row's picture (the market's is its own Art). */
-.proof-lead {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--rarity) 30%, var(--cell-bg));
-  object-fit: contain;
-}
-
 /* The leaderboards mock (?page=leaderboards) is a page, not a gallery: it fills the window. */
 #uikit > .raid.boards {
   overflow: hidden;

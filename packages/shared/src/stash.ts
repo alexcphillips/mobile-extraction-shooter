@@ -1,5 +1,5 @@
 import { itemDef, stackSize, type ItemDb } from './content/items';
-import { addItem, removeAt, type Grid, type Item } from './inventory/grid';
+import { addItem, foundCount, removeAt, takeStacks, type Grid, type Item } from './inventory/grid';
 import type { Profile } from './profile';
 import type { GearSlot } from './sim/gear';
 import { settleHand } from './sim/knife';
@@ -304,35 +304,30 @@ function stashGrids(profile: Profile): Grid[] {
   return out;
 }
 
-/** How many plain items matching `take` the stash holds. */
-export function stashCount(profile: Profile, take: (item: Item) => boolean): number {
+/** How many plain items matching `take` the stash holds; with onlyFound, those found in raid. */
+export function stashCount(
+  profile: Profile,
+  take: (item: Item) => boolean,
+  onlyFound = false,
+): number {
   let n = 0;
   for (const grid of stashGrids(profile))
-    for (const g of grid.items) if (plainItem(g.item) && take(g.item)) n += g.item.count;
+    for (const g of grid.items)
+      if (plainItem(g.item) && take(g.item)) n += onlyFound ? foundCount(g.item) : g.item.count;
   return n;
 }
 
 /**
  * Takes up to `count` plain items matching `take` out of the stash, the last placed
- * first, and returns how many it took.
+ * first, and returns how many it took. Found ones go last, or alone with onlyFound.
  */
 export function takeFromStash(
   profile: Profile,
   take: (item: Item) => boolean,
   count: number,
+  onlyFound = false,
 ): number {
-  let need = count;
-  for (const grid of stashGrids(profile)) {
-    for (let i = grid.items.length - 1; i >= 0 && need > 0; i--) {
-      const item = grid.items[i]!.item;
-      if (!plainItem(item) || !take(item)) continue;
-      const n = Math.min(need, item.count);
-      item.count -= n;
-      if (item.count === 0) removeAt(grid, i);
-      need -= n;
-    }
-  }
-  return count - need;
+  return takeStacks(stashGrids(profile), (i) => plainItem(i) && take(i), count, onlyFound);
 }
 
 /**

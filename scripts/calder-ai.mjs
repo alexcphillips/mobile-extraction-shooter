@@ -281,7 +281,7 @@ export const CALDER_PMCS = {
   squads: 4,
 };
 /** Each scav slot fills at most this many times a raid. */
-export const CALDER_SCAV_PER_SLOT = 3;
+export const CALDER_SCAV_PER_SLOT = 2;
 /** The share of scav slots in at raid start; the rest come in waves. */
 export const CALDER_SCAV_START_SHARE = 0.7;
 

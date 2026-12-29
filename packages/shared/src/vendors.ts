@@ -7,7 +7,7 @@ import {
   type VendorDef,
   type VendorOffer,
 } from './content/vendors';
-import { removeAt, type Grid, type Item } from './inventory/grid';
+import { newCount, removeAt, takeOff, type Grid, type Item } from './inventory/grid';
 import { PROFILE, type Profile, type VendorStanding } from './profile';
 import { byWeight, createRng, nextInt } from './rng';
 import { type Gear, type GearSlot } from './sim/gear';
@@ -138,8 +138,9 @@ export interface RaidGain {
 export function raidGains(items: ItemDb, kept: readonly Item[]): RaidGain[] {
   const gains = new Map<string, RaidGain>();
   for (const item of kept) {
-    if (item.brought || item.refound) continue;
-    for (const p of sellParts(items, item)) {
+    const count = newCount(item);
+    if (count <= 0) continue;
+    for (const p of sellParts(items, { ...item, count })) {
       if (p.price <= 0) continue;
       const gain = gains.get(p.id) ?? { id: p.id, count: 0, price: 0 };
       gain.count += p.count;
@@ -403,7 +404,7 @@ function sellPart(
   const price = sellPrice(items, { ...f.item, count });
   if (price <= 0) return `no vendor wants the ${itemDef(items, f.item.item).name.toLowerCase()}`;
   if (profile.money + price > PROFILE.maxMoney) return 'you have as much money as there can be';
-  f.item.count -= count;
+  takeOff(f.item, count);
   profile.money += price;
   return null;
 }

@@ -6,6 +6,7 @@ import {
   itemSize,
   itemWidth,
   sellPrice,
+  foundCount,
   stackSize,
   type GearSlot,
   type Grid,
@@ -81,7 +82,7 @@ function Tile({
       </span>
       <span className="tile-name">{def ? tileName(def) : item.item}</span>
       {def && <span className="tile-corner">{corner(item, def)}</span>}
-      {item.found && <span className="tile-found" title="Found in raid" />}
+      {foundCount(item) > 0 && <span className="tile-found" title="Found in raid" />}
     </button>
   );
 }
@@ -343,10 +344,12 @@ export function PickedItem({
             </dd>
           </>
         )}
-        {item.found && (
+        {foundCount(item) > 0 && (
           <>
             <dt>Found in raid</dt>
-            <dd>yes</dd>
+            <dd>
+              {foundCount(item) < item.count ? `${foundCount(item)} of ${item.count}` : 'yes'}
+            </dd>
           </>
         )}
       </dl>

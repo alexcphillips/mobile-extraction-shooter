@@ -3,6 +3,7 @@ import {
   spotHas,
   isTarget,
   killMeets,
+  mapWords,
   objectiveGoal,
   objectiveMap,
   objectiveProgress,
@@ -19,9 +20,11 @@ import {
 } from '@mes/shared';
 import type { ReactNode } from 'react';
 import { loadEnemies } from '../content';
+import { questPlace, raidQuests } from './quest-groups';
 
 /*
- * The raid screen's Quests tab: your active quests and how each objective stands,
+ * The raid screen's Quests tab: your active quests, the ones to do on this map first and the
+ * rest dimmed under them, and how each objective stands,
  * counting what you've done in this raid (from the sim's quest record, judged as the
  * server will). Read only: quests are accepted and handed in from the menu between raids.
  */
@@ -75,7 +78,8 @@ function standing(
     }
     case 'eliminate': {
       const n = (rec?.kills ?? []).filter(
-        (k) => isTarget(k, o.targets, loadEnemies().types) && killMeets(items, k, o.conditions, map),
+        (k) =>
+          isTarget(k, o.targets, loadEnemies().types) && killMeets(items, k, o.conditions, map),
       ).length;
       const total = o.oneRaid ? n : Math.min(goal, got + n);
       return {
@@ -110,14 +114,48 @@ export function RaidQuests({
   /** The raid's map id. */
   map: string;
 }): ReactNode {
-  const active = quests.filter((q) => {
-    const s = questStatus(profile, q);
-    return s === 'active' || s === 'ready';
-  });
+  const { here, elsewhere } = raidQuests(quests, profile, map);
+  const active = [...here, ...elsewhere];
   const itemName = (id: string): string => items.get(id)?.name ?? id;
   const pouch = player.gear.quest ?? [];
   if (!active.length && !pouch.length)
     return <div className="raid-empty">No active quests. Accept them from the menu.</div>;
+  const placeText = (q: QuestDef): string => {
+    if (questStatus(profile, q) === 'ready') return 'Ready to hand in';
+    const at = questPlace(profile, q, map);
+    return at === 'base' ? 'Between raids' : at === 'any' ? 'Any map' : mapWords(at);
+  };
+  const card = (q: QuestDef, away = false): ReactNode => (
+    <li key={q.id} className={`quests-quest active${away ? ' away' : ''}`}>
+      <div className="quests-head">
+        <span className="quests-title">
+          <span className="quests-name">{q.name}</span>
+          <span className="quests-place">{placeText(q)}</span>
+        </span>
+      </div>
+      <ul className="quests-objectives">
+        {q.objectives.map((o) => {
+          const s = standing(items, profile, sim, player, map, q, o);
+          const found = o.type === 'extract' && (s.done || pouchCount(player.gear, o.item) > 0);
+          return [
+            o.type === 'extract' && o.find && (
+              <li key={`${o.id}/find`} className={found ? 'done' : ''}>
+                <span className="quests-tick">{found ? '✓' : '○'}</span>
+                <span className="quests-objective">{o.find}</span>
+              </li>
+            ),
+            <li key={o.id} className={s.done ? 'done' : ''}>
+              <span className="quests-tick">{s.done ? '✓' : '○'}</span>
+              <span className="quests-objective">
+                {objectiveText(items, o)}
+                {s.note && !away && <span className="raid-quests-note">{s.note}</span>}
+              </span>
+            </li>,
+          ];
+        })}
+      </ul>
+    </li>
+  );
   return (
     <div className="raid-quests">
       {pouch.length > 0 && (
@@ -148,37 +186,13 @@ export function RaidQuests({
           </ul>
         </div>
       )}
-      <ul className="quests-list">
-        {active.map((q) => (
-          <li key={q.id} className="quests-quest">
-            <div className="quests-head">
-              <span className="quests-name">{q.name}</span>
-            </div>
-            <ul className="quests-objectives">
-              {q.objectives.map((o) => {
-                const s = standing(items, profile, sim, player, map, q, o);
-                const found =
-                  o.type === 'extract' && (s.done || pouchCount(player.gear, o.item) > 0);
-                return [
-                  o.type === 'extract' && o.find && (
-                    <li key={`${o.id}/find`} className={found ? 'done' : ''}>
-                      <span className="quests-tick">{found ? '✓' : '○'}</span>
-                      <span className="quests-objective">{o.find}</span>
-                    </li>
-                  ),
-                  <li key={o.id} className={s.done ? 'done' : ''}>
-                    <span className="quests-tick">{s.done ? '✓' : '○'}</span>
-                    <span className="quests-objective">
-                      {objectiveText(items, o)}
-                      {s.note && <span className="raid-quests-note"> · {s.note}</span>}
-                    </span>
-                  </li>,
-                ];
-              })}
-            </ul>
-          </li>
-        ))}
-      </ul>
+      {here.length > 0 && <ul className="quests-list">{here.map((q) => card(q))}</ul>}
+      {elsewhere.length > 0 && (
+        <>
+          <h3 className="raid-quests-head">Not for this raid</h3>
+          <ul className="quests-list">{elsewhere.map((q) => card(q, true))}</ul>
+        </>
+      )}
       <p className="raid-note">
         Investigating, using spots, finds and kills count even if you die, unless the objective says
         to get out. A quest item counts once you get out with it; then it's banked until a later
