@@ -9,7 +9,7 @@ import type { Hud } from '../hud/hud';
 import type { ControlId } from '../hud/layout';
 import { settings } from '../settings';
 import { CursorLock } from './cursor-lock';
-import { lookTouch, moveLookTouch, type LookTouch } from './look-touch';
+import { AUTO_STEADY_MS, lookTouch, moveLookTouch, type LookTouch } from './look-touch';
 import { PadDriver, type PadPicker } from './pad-driver';
 
 const STICK_RADIUS = 60;
@@ -57,8 +57,8 @@ interface MoveTouch {
 
 /**
  * Twin-stick touch input. A move stick floats where the left thumb lands; dragging on the
- * right half or on the fire button looks (with a gun that fires once per press, only once
- * the thumb slides past a tap's roll). Pushing the stick to its rim sprints, and
+ * right half or on the fire button looks (the fire button only once the press is more than
+ * a tap). Pushing the stick to its rim sprints, and
  * dragging it on up into the sprint zone locks sprinting, so the thumb can let go. Pulling
  * the stick back, tapping the left half, aiming, firing or crouching unlocks it. The lean
  * buttons, and Q and E, follow the lean setting: toggled (the default; a held button
@@ -146,8 +146,9 @@ export class Controls {
   /** Look speed is divided by this, set by the game while looking through a scope. */
   zoom = 1;
   /**
-   * Set by the game each tick: the gun in hand fires once per press, so a tap on the touch
-   * fire button holds the view still, and only a longer slide turns it (input/look-touch.ts).
+   * Set by the game each tick: the gun in hand fires once per press, so the touch fire button
+   * holds the view still until the thumb slides, however long the press. Otherwise it does so
+   * only for a tap's length (input/look-touch.ts).
    */
   tapFire = false;
   /** Desktop mouse capture; the game frees the cursor while a screen needs it. */
@@ -414,7 +415,11 @@ export class Controls {
     e.preventDefault();
     button.setPointerCapture(e.pointerId);
     // The fire button also looks, so the thumb can track a target while shooting.
-    if (id === 'fire') this.look.set(e.pointerId, lookTouch(e.clientX, e.clientY, this.tapFire));
+    // A tap's roll mustn't move the aim, so it's steady at first.
+    if (id === 'fire') {
+      const steadyUntil = this.tapFire ? Infinity : e.timeStamp + AUTO_STEADY_MS;
+      this.look.set(e.pointerId, lookTouch(e.clientX, e.clientY, steadyUntil));
+    }
     const release = this.press(id);
     // Fire aims too (a setting) is the touch button's alone: a pad aims with L2.
     if (id !== 'fire' || !settings.current.fireAim) {
@@ -855,7 +860,7 @@ export class Controls {
     }
     const look = this.look.get(e.pointerId);
     if (!look) return;
-    moveLookTouch(look, e.clientX, e.clientY);
+    moveLookTouch(look, e.clientX, e.clientY, e.timeStamp);
     this.turn(look.dx, look.dy, LOOK_SPEED * settings.current.lookSensitivity);
   };
 

@@ -22,7 +22,8 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 
 ### Looking with the fire button
 - The touch fire button also turns the view, so with an automatic one thumb shoots and tracks the target (*user's call*).
-- With a gun that fires once per press, a tap must not move the aim: the thumb turns the view only once it slides past a tap's roll, and then from there, without a jump.
+- A tap must not move the aim, with any gun (*user's call*: automatics are tapped and burst too). The thumb turns the view only once it slides past a tap's roll, and then from there, without a jump.
+- With an automatic, holding past a tap's length also frees the view, so pulling against recoil in a spray isn't held up. A gun that fires once per press has no spray, so it stays steady until the thumb slides.
 
 ### Hands at a sprint
 - In first person a sprint shows in the hands: a long gun carried across the chest, a pistol drawn in close, a knife in a pumping fist with the empty left one swinging opposite. The hands move with the footfalls you hear, not on a clock.
