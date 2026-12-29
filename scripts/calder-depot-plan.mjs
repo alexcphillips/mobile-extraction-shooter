@@ -136,7 +136,7 @@ export const DEPOT = {
           why: 'glass onto the bus hall, a door to it and one to the stair',
           loot: 'the desk',
           label: [118, 211.6],
-          things: [T('metal-desk', 116.4, 212.6, 180), T('office-chair', 116.4, 213.4, 0), T('file-shelf', 119.6, 213.6, 180), T('file-shelf', 115.4, 210, 90)],
+          things: [T('metal-desk', 116.4, 212.6, 0), T('office-chair', 116.4, 213.4, 180), T('file-shelf', 119.6, 213.6, 180), T('file-shelf', 115.4, 210, 90)],
         }),
         space('Ramp', 'sealed', [115, 214, 121, 236], { label: [118, 225] }),
         space('Stair lobby', 'room', [121, 208, 126, 218], {

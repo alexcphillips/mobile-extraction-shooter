@@ -61,20 +61,22 @@ export const SECTORS = [
     ],
   },
   {
+    // the hall and the cash hall, the gallery, and the vault level from end to end
     id: 'bank',
-    area: 'west',
+    area: 'east',
     major: true,
     chance: 1,
     spawns: [
-      [109, F, 158],
-      [112, V, 147.5],
+      [248, F, 189.8],
+      [239, V, 155.6],
     ],
     stops: [
-      [109, F, 158],
-      [122, F, 158],
-      [112, F, 165],
-      [112, V, 147.5],
-      [125, V, 154.5],
+      [248, F, 189.8],
+      [241, F, 173],
+      [243, F, 157.4],
+      [252, U, 180.6],
+      [241, V, 179.6],
+      [239, V, 155.6],
     ],
   },
   {
@@ -113,7 +115,7 @@ export const SECTORS = [
   {
     // through both halls and the machine shop between them, and up on the deck
     id: 'depot',
-    area: 'south',
+    area: 'west',
     chance: 1,
     spawns: [
       [122, F, 198],

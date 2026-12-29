@@ -1,9 +1,9 @@
 // Calder's inner checkpoint (CA-5), built for scripts/gen-calder.mjs: the army's line
 // across Corwin Way at the plaza's mouth (docs/features/maps/calder.md → Inner checkpoint).
 // Three ways through: the guarded lane, and a gap torn in each wing. The wings run from the
-// line to the bank and to the shut building, so nobody just walks round it.
+// line to the shut buildings either side, so nobody just walks round it.
 //
-// Placed along Corwin Way: `a` along it toward the plaza, `b` across it toward the bank.
+// Placed along Corwin Way: `a` along it toward the plaza, `b` across it toward the shut `core-bank`.
 import { prefab, yawAlongX } from './mapkit/nodes.mjs';
 import { DIAGONAL } from './calder-plan.mjs';
 

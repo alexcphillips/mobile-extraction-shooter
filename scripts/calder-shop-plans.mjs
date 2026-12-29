@@ -183,7 +183,7 @@ export const SHOPS = {
               T('wardrobe', 183.3, 52.45, 0, 'wardrobe'),
               T('wardrobe', 182.45, 54.7, 90, 'wardrobe'),
               T('desk', 186.4, 52.5, 0, 'desk'),
-              T('office-chair', 186.4, 53.4),
+              T('office-chair', 186.4, 53.4, 180),
               T('mirror-stand', 183.2, 61.7, 180),
             ],
           }),
@@ -243,7 +243,7 @@ export const SHOPS = {
         things: [
           ...[100.4, 102.9, 105.4].flatMap((z) => row(4, 1.2, (o) => T('metal-shelving', 50 + o, z))),
           T('metal-desk', 48.6, 109.6, 90, 'desk'),
-          T('office-chair', 49.5, 109.6),
+          T('office-chair', 49.5, 109.6, -90),
         ],
       }),
       space('Consulting room', 'room', [48, 112, 56, 120], {
@@ -383,7 +383,7 @@ export const SHOPS = {
           T('workbench', 296, 182.55, 0, 'bench'),
           T('workbench', 301.45, 186, -90, 'bench'),
           T('metal-desk', 299.6, 182.5, 0, 'desk'),
-          T('office-chair', 299.6, 183.4),
+          T('office-chair', 299.6, 183.4, 180),
           ...row(3, 1.2, (o) => T('metal-shelving', 296 + o, 188)),
           ...row(2, 1.2, (o) => T('metal-shelving', 301.65, 189 + o, 90)),
           ...row(2, 1.2, (o) => T('metal-shelving', 292.35, 187.2 + o, -90)),
@@ -585,8 +585,8 @@ export async function sheet(shop, out) {
     if (floors.length > 1) s += `<text x="${M + fi * gap}" y="${head - 12}" font-size="17" font-weight="700">${shopFloor.name}</text>`;
     if (shop.lot) {
       s += R(shop.lot, 'fill="#ecebe6" stroke="#999" stroke-width="1"');
-      s += R(shop.extract, 'fill="#cfe9d2" stroke="#3a8f4c" stroke-width="2"') + Tx((shop.extract[0] + shop.extract[2]) / 2, shop.extract[1] + 1.6, 'Extract', 13, 'font-weight="700" fill="#2c6e3a"');
-      s += R(shop.canopy, 'fill="none" stroke="#2f6a4a" stroke-width="2" stroke-dasharray="6 4"') + Tx((shop.canopy[0] + shop.canopy[2]) / 2, shop.canopy[1] + 1.6, 'Canopy', 13, 'font-weight="700" fill="#2f6a4a"');
+      if (shop.extract) s += R(shop.extract, 'fill="#cfe9d2" stroke="#3a8f4c" stroke-width="2"') + Tx((shop.extract[0] + shop.extract[2]) / 2, shop.extract[1] + 1.6, 'Extract', 13, 'font-weight="700" fill="#2c6e3a"');
+      if (shop.canopy) s += R(shop.canopy, 'fill="none" stroke="#2f6a4a" stroke-width="2" stroke-dasharray="6 4"') + Tx((shop.canopy[0] + shop.canopy[2]) / 2, shop.canopy[1] + 1.6, 'Canopy', 13, 'font-weight="700" fill="#2f6a4a"');
       for (const t of shop.grounds) {
         s += R(t.rect, `fill="${t.prefab === 'hedge-run' ? '#5f8a55' : t.tall ? '#7f858c' : '#c3c8cd'}" stroke="#555" stroke-width="1"`);
         const [a, c, d, e] = t.rect;

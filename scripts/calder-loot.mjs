@@ -72,19 +72,22 @@ const PIECES = [
   ['depot', 'body-toolbox', 'toolbox', 'depot-body-car-on-stands-1', 126.5, 252.6, 15],
   ['depot', 'bus-toolbox', 'toolbox', 'depot-bus-bus-on-lifts-1', 119.2, 199.6, -10],
   ['depot', 'crew-locker', 'footlocker', 'depot-crew-folding-table-set-1', 131.4, 211.5, 0],
-  ['depot', 'foreman-pc', 'office-computer', 'depot-foreman-metal-desk-1', 116.1, 212.6, 180, DESK],
+  ['depot', 'foreman-pc', 'office-computer', 'depot-foreman-metal-desk-1', 116.75, 212.6, 180, DESK],
   // Bank
   // the bank's safe, in the locked deposit room (the user's call)
-  ['bank', 'manager-safe', 'office-safe', 'bank-deposit-deposit-boxes-1', 119.4, 161.5, 180],
-  ['bank', 'pc', 'office-computer', 'bank-accounts-metal-desk-1', 104.4, 144.4, 90, DESK],
-  ['bank', 'bay-toolbox', 'toolbox', 'bank-bay-armored-van-1', 123.55, 144.4, -90],
-  ['bank', 'staff-pack', 'loot-backpack', 'bank-staff-folding-table-set-1', 126.4, 166.5, 20],
-  ['bank', 'vault-bag', 'duffle-bag', 'bank-deposit-deposit-boxes-1', 122.4, 153.6, 60],
-  ['bank', 'manager-desk', 'executive-desk', 'bank-manager-metal-shelving-1', 116, 171.6, 180],
-  ['bank', 'manager-files', 'filing-cabinet', 'bank-manager-metal-shelving-1', 113.6, 173.5, 180],
-  // the accounts office's ledgers. One cabinet where a room has files (the user's call):
-  // a pair side by side is two searches for the same papers.
-  ['bank', 'accounts-files-1', 'filing-cabinet', 'bank-accounts-metal-shelving-1', 108.6, 142.35, 0],
+  ['bank', 'manager-safe', 'office-safe', 'bank-deposit-deposit-boxes-1', 248.55, 185.2, 90],
+  ['bank', 'pc', 'office-computer', 'bank-loans-metal-desk-1', 254.05, 171, 0, DESK],
+  ['bank', 'bay-toolbox', 'toolbox', 'bank-court-armored-van-1', 243.4, 161, -10],
+  ['bank', 'staff-pack', 'loot-backpack', 'bank-staff-folding-table-set-1', 235.6, 177.3, 20],
+  // beside the machines someone was emptying
+  ['bank', 'machines-bag', 'duffle-bag', 'bank-atms-atm-1', 234.2, 189.7, 15],
+  ['bank', 'vault-bag', 'duffle-bag', 'bank-drill-coin-pallet-1', 246.6, 157.4, 60],
+  ['bank', 'guards-locker', 'footlocker', 'bank-guards-console-bank-1', 256.9, 148.7, 0],
+  // the bank's papers. One cabinet where a room has files (the user's call): a pair side by side
+  // is two searches for the same papers.
+  ['bank', 'loans-files', 'filing-cabinet', 'bank-loans-metal-desk-1', 256.9, 168.5, 0],
+  ['bank', 'accounts-files-1', 'filing-cabinet', 'bank-accounts-desk-1', 228.5, 181.6, 90],
+  ['bank', 'ledger-files', 'filing-cabinet', 'bank-ledgers-metal-desk-1', 238.5, 172.6, 90],
   // Laundromat, the decon point: the crew's footlockers by their cots
   ['laundromat', 'crew-locker-1', 'footlocker', 'laundromat-f14-army-cot', 147.35, 55.9, 0],
   ['laundromat', 'crew-locker-2', 'footlocker', 'laundromat-f14-army-cot', 144.1, 55.9, 0],
@@ -289,8 +292,9 @@ export function calderLoot(nodes, lib, prefabs) {
   // the bank's own paperwork, not the command post's or the law firm's
   L.fill(
     [
-      'bank-loot-manager-files',
+      'bank-loot-loans-files',
       'bank-loot-accounts-files-1',
+      'bank-loot-ledger-files',
     ],
     blend('bank-records'),
   );
@@ -372,51 +376,35 @@ export function calderLoot(nodes, lib, prefabs) {
 
   // ---- Bank: customers' things and a little cash; the safe deposit room (key) the map's best
   // single room, sometimes a legendary, but the bank as a whole under the hotel and offices.
-  L.spots(
-    ['bank-hall-teller-counter-2', 'bank-hall-teller-counter-3', 'bank-hall-teller-counter-4'],
-    blend('bank-teller'),
-    { at: [0.2, -0.2], chance: 0.5, under: 1.3 }, // the staff's side, clear of the grille
-  );
-  L.spots(
-    ['bank-counting-cash-counting-table-1'],
-    blend('bank-cash'),
-    { at: [-0.06, 0.32], chance: 0.6, under: 0.9 }, // its front edge, clear of the machines
-  );
-  L.spots(['bank-counting-cash-shelf-1'], blend('bank-cash'), {
-    chance: 0.6,
-    under: 1.3,
-  });
-  L.fill('bank-loot-pc', pc);
-  L.fill('bank-loot-staff-pack', blend('personal-bag', 0.11));
-  L.fill('bank-loot-bay-toolbox', mix({ 'hand-tools': 1 }, { empty: 0.25 }));
-  L.spotLoot('bank-loot-manager-desk', clerk);
-  L.spot('bank-manager-metal-shelving-1', 'bank-manager-shelving-loot', clerk, { chance: 0.4, under: 1.3 });
-  L.spot('bank-bay-cash-pallet-1', 'bank-bay-pallet-loot', blend('bank-cash'), {
-    at: [0.3, -0.25],
-    chance: 0.5,
-  });
-  L.fill('bank-loot-manager-safe', blend('private-safe'), SAFE);
-  L.spots(['bank-cash-cash-shelf-1', 'bank-cash-cash-shelf-3'], blend('bank-cash'), {
-    chance: 0.6,
-    under: 1.3,
-  });
-  L.spot('bank-cash-cash-counting-table-1', 'bank-cash-table-loot', blend('bank-cash'), {
-    at: [-0.06, 0.32],
-    chance: 0.6,
-    under: 0.9,
-  });
-  L.fill('bank-loot-vault-bag', blend('bank-cash', 0.06));
-  L.fill(
-    [
-      'bank-deposit-deposit-boxes-1',
-      'bank-deposit-deposit-boxes-2',
-      'bank-deposit-deposit-boxes-3',
-      'bank-deposit-deposit-boxes-4',
-      'bank-deposit-deposit-boxes-5',
-    ],
-    blend('deposit-box', 0.55),
-    { kind: 'deposit-boxes', searched: 'deposit-boxes-open' },
-  );
+  const B = (t) => `bank-${t}`;
+  const cash = blend('bank-cash');
+  // the unlocked rooms at street level hold small sums; the big bundles are down in the vaults (the user's call)
+  const counts = blend('counted-cash');
+  // a counting table's front edge, clear of the machines
+  const counted = { at: [-0.06, 0.32], chance: 0.5, under: 0.9 };
+  L.spots([2, 3, 4].map((n) => B(`hall-teller-counter-${n}`)), blend('bank-teller'), { at: [0.2, -0.2], chance: 0.5, under: 1.3 }); // the staff's side, clear of the grille
+  L.spots([B('counting-cash-counting-table-1'), B('counting-cash-counting-table-2')], counts, counted);
+  L.spots([B('counting-cash-shelf-1'), B('counting-cash-shelf-3')], counts, { chance: 0.5, under: 1.3 });
+  L.fill(B('loot-pc'), pc);
+  L.fill(B('loot-staff-pack'), blend('personal-bag', 0.11));
+  L.fill(B('loot-bay-toolbox'), mix({ 'hand-tools': 1 }, { empty: 0.25 }));
+  L.fill(B('loot-guards-locker'), blend('footlocker'));
+  L.fill(B('loot-machines-bag'), blend('counted-cash', 0.2));
+  L.fill(B('staff-fridge-v2-1'), mix({ 'fridge-food': 1 }, { empty: 0.4 }));
+  L.spotLoot(B('staff-kitchen-run-1'), blend('kitchen'));
+  L.spotLoot(B('manager-executive-desk-1'), blend('executive-desk'));
+  L.spot(B('ledgers-metal-desk-1'), B('ledgers-desk-loot'), blend('bank-records'), { at: [-0.5, 0.1], chance: 0.6 });
+  // the cash hall: the busy unlocked room
+  L.spots([1, 2, 3].map((n) => B(`cash-cash-counting-table-${n}`)), counts, counted);
+  L.spot(B('cash-cash-pallet-1'), B('cash-pallet-loot'), counts, { at: [0.3, -0.25], chance: 0.5 });
+  L.spots([B('cash-cash-shelf-1')], counts, { chance: 0.5, under: 1.3 });
+  // the second vault's lobby: worth the trip down in every raid (raid-events.md)
+  L.spots([1, 2, 3, 4].map((n) => B(`drill-cash-pallet-${n}`)), cash, { at: [0.3, -0.25], chance: 0.5 });
+  L.spots([1, 2, 3].map((n) => B(`drill-cash-shelf-${n}`)), cash, { chance: 0.5, under: 1.3 });
+  L.fill(B('loot-vault-bag'), blend('bank-cash', 0.06));
+  // the key room
+  L.fill(B('loot-manager-safe'), blend('private-safe'), SAFE);
+  L.fill(L.ids(/^bank-deposit-deposit-boxes-\d$/), blend('deposit-box', 0.65), { kind: 'deposit-boxes', searched: 'deposit-boxes-open' });
 
   // ---- Supermarket: groceries and household; the aid depot's medical.
   L.spots(

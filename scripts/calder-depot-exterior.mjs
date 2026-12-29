@@ -157,7 +157,7 @@ export function depotExterior({ F, TOP, walls, spaces, brick }) {
     if (side !== 'n') face(from - 0.28, to + 0.28, TOP - 0.05, TOP + 0.3, 0.28, K.stone, 'band');
     face(from - 0.4, to + 0.4, ROOF - 0.4, ROOF + 0.35, 0.4, K.stone, 'cornice');
   }
-  // painted on the brick over the sawtooth, seen from the bank and the plaza
+  // painted on the brick over the sawtooth, seen from West Avenue and the plaza
   {
     const cell = 0.34;
     const y = G0 + (STOREYS - 1) * TALL + 0.75;

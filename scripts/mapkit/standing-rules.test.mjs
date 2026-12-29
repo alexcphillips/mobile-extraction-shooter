@@ -72,6 +72,59 @@ describe('no churches or schools', () => {
   });
 });
 
+// ---- A desk and its chair face each other (the user's notes on the bank, 2026-12-29).
+
+/** The side its user sits at, as a yaw from the desk's own +z: where its drawers and kneehole are. */
+const SITS = { desk: 0, 'metal-desk': 0, 'executive-desk': 180, 'console-bank': 0, 'reception-desk': 180 };
+const DESK_REACH = 2.2;
+
+/** Office chairs at a desk that stand on its wrong side, or turn their back or side on it. */
+export function backwardsChairs(nodes) {
+  const all = [];
+  const walk = (list, at, yaw) => {
+    const [c, s] = [Math.cos((yaw * Math.PI) / 180), Math.sin((yaw * Math.PI) / 180)];
+    for (const n of list) {
+      if (n.type !== 'group' && n.type !== 'prefab') continue;
+      const [x, y, z] = n.pos ?? [0, 0, 0];
+      const p = [at[0] + x * c + z * s, at[1] + y, at[2] - x * s + z * c];
+      const t = yaw + (n.yaw ?? 0);
+      if (n.type === 'group') walk(n.nodes, p, t);
+      else all.push({ id: n.id ?? n.prefab, prefab: n.prefab, p, yaw: t });
+    }
+  };
+  walk(nodes, [0, 0, 0], 0);
+  const desks = all.filter((n) => n.prefab in SITS);
+  const dir = (deg) => [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
+  const bad = [];
+  for (const chair of all.filter((n) => n.prefab === 'office-chair')) {
+    const far = (d) => Math.hypot(...chair.p.map((v, i) => v - d.p[i]));
+    const desk = desks
+      .filter((d) => Math.abs(d.p[1] - chair.p[1]) < 0.5 && far(d) < DESK_REACH)
+      .sort((a, b) => far(a) - far(b))[0];
+    if (!desk) continue;
+    const f = dir(desk.yaw + SITS[desk.prefab]);
+    const look = dir(chair.yaw);
+    const side = (chair.p[0] - desk.p[0]) * f[0] + (chair.p[2] - desk.p[2]) * f[1];
+    if (side < 0.2) bad.push(`${chair.id}: on the wrong side of ${desk.id}`);
+    else if (look[0] * f[0] + look[1] * f[1] > -0.3) bad.push(`${chair.id}: turned from ${desk.id}`);
+  }
+  return bad;
+}
+
+describe('a desk and its chair face each other', () => {
+  const at = (prefab, z, yaw) => ({ type: 'prefab', prefab, id: prefab, pos: [0, 0, z], yaw });
+  it('finds a chair turned away and a desk turned round', () => {
+    expect(backwardsChairs([at('metal-desk', 0, 0), at('office-chair', 0.9, 180)])).toEqual([]);
+    expect(backwardsChairs([at('metal-desk', 0, 0), at('office-chair', 0.9, 0)])).toHaveLength(1);
+    expect(backwardsChairs([at('metal-desk', 0, 180), at('office-chair', 0.9, 180)])).toHaveLength(1);
+    expect(backwardsChairs([at('executive-desk', 0, 0), at('office-chair', -1.3, 0)])).toEqual([]);
+  });
+  for (const f of files('content/maps', (n) => n.endsWith('.json')))
+    it(`${f} has none`, () => {
+      expect(backwardsChairs(JSON.parse(readFileSync(resolve(ROOT, f), 'utf8')).nodes)).toEqual([]);
+    });
+});
+
 // ---- No prefab written over an existing id (the user's rule): scripts write prefabs only
 // through mapkit/prefab-writer.mjs, which refuses an id that isn't theirs.
 

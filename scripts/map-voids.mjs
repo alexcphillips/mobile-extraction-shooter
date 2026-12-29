@@ -158,7 +158,8 @@ export function findVoids(compiled) {
     return i >= 0 && j >= 0 && i < t.cols && j < t.rows && !!t.holes?.[j * t.cols + i];
   };
   // A stairwell, wide open to the sky: a slit in a ceiling isn't.
-  const sky = (x, z) => world.raycast(x, 2, z, 0, -1, 0, DEEP) > 2.02;
+  // From just over the street too: a second flight may climb over the one down.
+  const sky = (x, z) => [2, 0.6, 0.32].some((y) => world.raycast(x, y, z, 0, -1, 0, DEEP) > y + 0.02);
   const open = (x, z) =>
     [
       [0.5, 0.5],

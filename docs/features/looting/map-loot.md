@@ -29,6 +29,7 @@ Loot goes on after the buildings stand, as a script of its own (a loot pass: `sc
 - **Every reception desk holds a kept spot that rolls `keys` now and then** *(user's call)*, on every map, whatever the placement re-themes.
 - **Keys in `keys` are weighted by rarity** *(user's call)*: each rarity up half as likely, and inside a rarity the pricier key less likely; `scripts/keys-table.mjs` writes the table from the key items, and `loot-rules.test.mjs` fails while it's stale.
 - **A key's rarity and value follow its room's take** *(user's call)*: what the room's containers and spots roll in a raid, mythics left out, so a richer room's key is the rarer, pricier find.
+- **A place's value leaves out its locked rooms** *(user's call)*: places, spawns and maps are compared on what anyone can walk to. The reports give what's behind a keyed door apart.
 - **A key room's value sits behind its lock.** Loot of the same kind in unlocked rooms nearby makes the key pointless; taking the reward out of a key room leaves a key that opens nothing. Move the reward and the lock together.
 - **A container meant to roll richer** (a key room's jewelry case) is given how full it is where it's placed, or a named blend of its own, never weights on the spot.
 

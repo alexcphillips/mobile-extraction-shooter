@@ -60,16 +60,17 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
   - **No roof to stand on**: the works over the deck are sealed.
   - **Floors 1 and 3 are enterable, 2 is sealed** *(user's call)*. The elevators are out of order, so the only way up is two emergency stairs past floor 2's blocked doors. They carry on up past floor 3, barricaded *(user's call)*, so the tower reads as going on. The bridge arrives at floor 2, so it leads only into the west stair.
   - **Floor 3's windows are slots too narrow to climb through**: a slice of the plaza each, shot both ways, and no jump out. Two stairs in different corners and a corridor loop keep one squad from holding it easily.
-- **Bank.** Safe deposit boxes behind a key: one rich room, not the map's richest place in total *(user's call)*. Ways in: the portico, the truck bay, the staff door toward the plaza, the accounts office's window.
-  - **Low classical granite under a copper dome**, so it stands out among towers.
-  - **The vault is downstairs** *(user's call)*, reached by the public stair and the staff one, so it isn't a dead end. The safe deposit room off it is the key room (`bank-deposit-key`), its one way in locked.
-  - **The looters' drill stands in the vault lobby only in a raid whose event is the bank job** *(user's call)*, at a second vault that nothing else opens ([raid-events.md](../raid-events.md)). The deposit room's walls hold: its key is the only way in, in every raid.
-  - **Nobody holds both ways down from one spot**: solid crated coin stands inside the vault door, so the lobby doesn't see the staff stair's foot. Cash shelving doesn't do this job: it's an open frame a line passes through.
-  - **The staff side is three rooms in a row, not a corridor** (truck bay, counting room, staff room), each with a second way out and their openings off one line. The loans office is closed off, its paperwork the manager's.
+- **Bank**, on East Avenue *(user's call: planned again from nothing, for the bank job)*. Safe deposit boxes behind a key: one rich room, not the map's richest place in total *(user's call)*. Two buildings with a truck court between them, joined only underground. Ways in: the front doors at the south end, where two squads' walks come out nearly even, the side doors, the cash machines and the staff door on the alley, the court's two gates, the guards' door.
+  - **Two looks on purpose**: the old hall is low classical stone under a copper dome, so it stands out among towers; the secure wing is a later concrete box.
+  - **The vault level runs under both** *(user's call: the vaults are downstairs)*, with a stair at each end and one in the middle, so it's never a dead end. The safe deposit room (`bank-deposit-key`) is by the marble stair, the second vault by the wing's, the ledger store between them. Each vault has one way in.
+  - **The looters' drill stands in the second vault's lobby only in a raid whose event is the bank job** *(user's call)*, and nothing else opens that vault ([raid-events.md](../raid-events.md)). The lobby holds cash in every raid. The deposit room's walls hold: its key is the only way in, in every raid.
+  - **Next to no spot holds both ways into a lobby**: the stacked coin, the booths' screens and the staggered ledger shelves are tall and solid for this, so none of them comes down or opens up. Cash shelving doesn't do the job: it's an open frame a line passes through.
+  - **The gallery watches the hall, but not the tellers' side under it**, and has two stairs up, so it isn't one squad's to keep.
+  - **No bigger than this** *(user's call: a first plan was cut for its size)*: a squad at one end should run into a squad at the other.
 - **Supermarket, the aid depot.** Food and household. Aid pallets and queue barriers break up the floor, so it's never an open hall. Ways in: front and side doors, loading bays, a staff door onto the Service Alley, the cut-through.
   - **The ground floor of an apartment block**, the aid depot by the dock, the aisles and checkouts by the street.
   - **A cut-through south of it** joins the Service Alley to East Avenue.
-- **Inner checkpoint** across the plaza's north-west mouth *(user's call)*: sandbags and barriers, entry-level weapons, rigs and ammo, kept small so it doesn't compete with a future military map. **Wings of barrier blocks run to the bank and the shut building** so nobody just walks round it: the guarded lane, or a gap in either wing.
+- **Inner checkpoint** across the plaza's north-west mouth *(user's call)*: sandbags and barriers, entry-level weapons, rigs and ammo, kept small so it doesn't compete with a future military map. **Wings of barrier blocks run to the shut buildings either side** so nobody just walks round it: the guarded lane, or a gap in either wing.
 
 ### Minor places
 
@@ -83,7 +84,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 ### The plaza
 
 - **A city square round a center fountain** *(user's call)*, laid out square to the buildings: walks to the fountain (dry: the city's shut off), lawns between them, food trucks, market stalls and tables with umbrellas at its sides.
-- **Nothing is scattered** *(user's call)*: every piece belongs to a place on the square (the fountain, a lawn, the food court, the market, the bank's back, the clock, the army's registration tents). **Trees grow only on lawns.**
+- **Nothing is scattered** *(user's call)*: every piece belongs to a place on the square (the fountain, a lawn, the food court, the market, the clock, the army's registration tents). **Trees grow only on lawns.**
 - **Cover comes from what a square has**: the fountain blocks the middle line, and lawn hedges, trucks, stalls and planters give waist cover on every crossing. Low enough that the hotel's windows and the offices' slots still look down into it. Tents and umbrellas hide you and stop no shots, but you can't walk through a tent's canvas *(user's call)*.
 
 ### Loot by place
@@ -102,7 +103,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 |---|---|
 | Hotel | evacuees' things (`personal-kit`, `household`), the bar's bottles; the command room `intel`, `classified-files`, `military-tech` |
 | Offices | desk electronics; the parcels room; Voltex's servers (`computer-parts`, `legendary-electronics`) |
-| Bank | `bank-records` in the drawers, `bank-cash` in the cash room and the vault, the deposit room's boxes `deposit-box` (keepsakes, papers and cash, a fine piece now and then) |
+| Bank | `bank-records` in the drawers, `counted-cash` in the unlocked cash rooms at street level (small sums: *user's call*), `bank-cash` down in the second vault's lobby, the deposit room's boxes `deposit-box` (keepsakes, papers and cash, a fine piece now and then) |
 | Supermarket | `groceries`, `household`; the aid depot `meds` |
 | Checkpoint | entry-level `weapons`, `ammo`, `rigs` |
 | Plaza | the army's aid, the stalls' food |
@@ -151,7 +152,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 
 - **The hotel's gallery doorways upstairs are centered in their walls** *(user's call)*, though it gives the gallery one long line: they were staggered to break it.
 - **The locked rooms' safes hold what the room is for** *(user's call)*: the hotel command room's, mostly rare and epic intel and military gear; the bank's stands in the locked deposit room. **A themed safe is a strongroom's safe with the place's own loot in it** *(user's call)*: the command room's and Voltex's blends roll their own themes most picks and a strongroom's valuables the rest, so each keeps its subject and can still surprise.
-- **No subway** *(user's call)*: the map is simpler without it. The bank's vault is the only place below the street.
+- **No subway** *(user's call)*: the map is simpler without it. The bank's vault level is the only place below the street.
 
 ## Where it lives
 
@@ -159,10 +160,10 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 - Plan: `scripts/calder-plan.mjs` holds the layout as data (streets, blocks, places and their ways in, gates, extracts, line breakers); `scripts/calder-plan-sheet.mjs` draws it for review. The generator builds from the same module, so a change to the plan is made there first.
 - Hotel: `scripts/calder-hotel.mjs` (its own module, called by the generator): its stairs, court and tower; its rooms, ways through, windows and pieces are its plan's, `scripts/calder-hotel-plan.mjs` (change the plan, not the builder).
 - Offices: `scripts/calder-office.mjs`. Mechanic depot: `scripts/calder-depot.mjs` from its plan `scripts/calder-depot-plan.mjs`, its outside `calder-depot-exterior.mjs`, its own props `calder-depot-props.mjs` (the bridge is the depot's; both read its `DECK` and `BRIDGE`).
-- Bank, supermarket, checkpoint: `scripts/calder-bank.mjs` (its vault cuts the terrain and the street slab; its rooms, ways through and pieces are its plan's, `scripts/calder-bank-plan.mjs`: change the plan, not the builder), `scripts/calder-market.mjs`, `scripts/calder-checkpoint.mjs`.
+- Bank, supermarket, checkpoint: `scripts/calder-bank.mjs` with its outside in `scripts/calder-bank-exterior.mjs` and its props in `scripts/calder-bank-props.mjs` (its vault level cuts the terrain and the street slab; its rooms, ways through and pieces are its plan's, `scripts/calder-bank-plan.mjs`: change the plan, not the builder), `scripts/calder-market.mjs`, `scripts/calder-checkpoint.mjs`.
 - Every other building's height and style: `scripts/calder-blocks.mjs` (one table, `BLOCKS`), with the shut buildings' street fronts.
 - Minor places: `scripts/calder-shops.mjs` (each shop's rooms, openings and furniture as data) and `scripts/calder-alley.mjs`. A shop re-planned from the review reads its rooms, ways through and pieces from `scripts/calder-shop-plans.mjs` (every shop, and the gas station's whole lot), with the floor its job doesn't need closed off: change the plan, not the builder. The hunting store and the museum have their own modules, `scripts/calder-hunting.mjs` and `scripts/calder-museum.mjs`, and their props in `scripts/calder-south-props.mjs`. Each is built from its own plan, `scripts/calder-hunting-plan.mjs` and `scripts/calder-museum-plan.mjs` (rooms, ways through and every piece): change the plan, not the builder.
-- Plaza, and the pocket square north of the bank: `scripts/calder-plaza.mjs`. Street traffic, motor pool and gaps: `scripts/calder-streets.mjs`.
+- Plaza, and the pocket square by the checkpoint: `scripts/calder-plaza.mjs`. Street traffic, motor pool and gaps: `scripts/calder-streets.mjs`.
 - Ball court: `scripts/calder-court.mjs`.
 - Scaffolding: `scripts/calder-scaffolds.mjs` (one table of jobs).
 - Quest zones and markers: `scripts/calder-quests.mjs`.

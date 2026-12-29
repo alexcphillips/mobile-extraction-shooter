@@ -53,6 +53,27 @@ describe('map-voids', () => {
   });
 });
 
+describe('leaks', () => {
+  /** A room below ground, its roof open over a stair; `over`: a second flight climbing above it. */
+  const seen = (over) =>
+    findVoids(
+      build(
+        [
+          ...shell.slice(0, 4),
+          box(-7.9, -3.9, 7.9, 3.9, -4.4, -4, '#888888'),
+          box(-8.2, -4.2, -2, 4.2, 0, 0.3, '#888888'),
+          box(4, -4.2, 8.2, 4.2, 0, 0.3, '#888888'),
+          box(-2, -4.2, 4, -1.4, 0, 0.3, '#888888'),
+          box(-2, 1.4, 4, 4.2, 0, 0.3, '#888888'),
+          ...(over ? [{ type: 'stairs', pos: [1, 0.3, 0], size: [2.8, 3.6, 6], yaw: 90, thickness: 0.35, color: '#888888' }] : []),
+        ],
+        holed(),
+      ).map,
+    ).filter((r) => r.kind === 'leak');
+  it('a stairwell open to the sky is none', () => expect(seen(false)).toEqual([]));
+  it('nor is one with a second flight climbing over it', () => expect(seen(true)).toEqual([]));
+});
+
 describe('the keep list', () => {
   const rows = [
     { kind: 'crack', pos: [5, 3, 5], text: '' },

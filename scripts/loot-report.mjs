@@ -7,14 +7,14 @@
 //
 // Always prints: per raid by rarity (containers, loose, value), the totals, the share the
 // top tables take, and the loot items and tables the map can never roll. --places lists
-// places (marker ids' first word) by value; --tables every table rolled; --items lists one
+// places (marker ids' first word) by value, what's behind a keyed door in a column of its own; --tables every table rolled; --items lists one
 // rarity's items by how often they roll; --place one place's containers and spots, richest first;
 // containers and spots are counted by the chance each is in the raid (a `oneOf` car's copies
 // add up to one car), with the share of containers there that open empty;
 // --gaps the ground too far to walk from anything to find, under a roof and in the open.
 import { writeFileSync } from 'node:fs';
 import { FAR, lootGaps } from './mapkit/loot-gaps.mjs';
-import { loadLoot, mapLoot } from './mapkit/loot-math.mjs';
+import { loadLoot, lockedMarkers, mapLoot } from './mapkit/loot-math.mjs';
 
 const args = process.argv.slice(2);
 const mapId = args.find(
@@ -32,7 +32,8 @@ const { lib, items, tables, picks } = ctx;
 const map = ctx.compile(mapId);
 const value = (i) => i.value ?? i.price ?? 0;
 const tier = (i) => (i.type === 'loot' ? i.rarity : i.type);
-const { containers, spots, byItem, byTable, byPlace, byMarker } = mapLoot(ctx, map);
+const shut = lockedMarkers(ctx, map);
+const { containers, spots, byItem, byTable, byPlace, byMarker } = mapLoot(ctx, map, { locked: shut });
 
 const f1 = (v) => v.toFixed(1);
 const k = (v) => `${Math.round(v / 1000)}k`;
@@ -80,6 +81,8 @@ const lootN = loot.reduce((s, [, v]) => s + v.cont + v.loose, 0);
 const common = loot
   .filter(([id]) => items.get(id).rarity === 'common')
   .reduce((s, [, v]) => s + v.cont + v.loose, 0);
+const behind = [...byPlace.values()].reduce((s, p) => s + p.locked, 0);
+console.log(`unlocked value: ${k(tv - behind)}, and ${k(behind)} behind keyed doors`);
 console.log(`commons: ${Math.round((100 * common) / lootN)}% of loot items`);
 const topTables = [...byTable].map(([t, v]) => [t, v.cont + v.loose]).sort((a, b) => b[1] - a[1]);
 const totalRolls = topTables.reduce((s, [, v]) => s + v, 0);
@@ -100,11 +103,11 @@ console.log(`tables not rolled here: ${unused.join(', ') || 'none'}`);
 
 if (flag('--places')) {
   console.log(
-    `\n${pad('place', 12)}${pad('cont', 6)}${pad('empty', 7)}${pad('spots', 7)}${pad('items', 7)}${pad('leg+myth', 10)}value`,
+    `\n${pad('place', 12)}${pad('cont', 6)}${pad('empty', 7)}${pad('spots', 7)}${pad('items', 7)}${pad('leg+myth', 10)}${pad('value', 8)}locked`,
   );
   for (const [p, v] of [...byPlace].sort((a, b) => b[1].value - a[1].value))
     console.log(
-      `${pad(p, 12)}${pad(f1(v.containers), 6)}${pad(pct(v.empty, v.containers), 7)}${pad(f1(v.spots), 7)}${pad(f1(v.n), 7)}${pad(v.top.toFixed(2), 10)}${k(v.value)}`,
+      `${pad(p, 12)}${pad(f1(v.containers), 6)}${pad(pct(v.empty, v.containers), 7)}${pad(f1(v.spots), 7)}${pad(f1(v.n), 7)}${pad(v.top.toFixed(2), 10)}${pad(k(v.value), 8)}${v.locked ? k(v.locked) : ''}`,
     );
 }
 if (flag('--tables')) {
@@ -121,7 +124,7 @@ if (place) {
     .filter((m) => m[1] === place)
     .sort((a, b) => b[3] - a[3] || b[4] - a[4]))
     console.log(
-      `${pad(id, 40)} ${pad(pct(there, 1), 7)}${pad(empty === undefined ? '-' : pct(empty, 1), 7)}${pad(f1(n), 7)}${pad(top.toFixed(2), 10)}${k(v)}`,
+      `${pad(id, 40)} ${pad(pct(there, 1), 7)}${pad(empty === undefined ? '-' : pct(empty, 1), 7)}${pad(f1(n), 7)}${pad(top.toFixed(2), 10)}${pad(k(v), 7)}${shut.has(id) ? 'locked' : ''}`,
     );
 }
 const which = opt('--items');

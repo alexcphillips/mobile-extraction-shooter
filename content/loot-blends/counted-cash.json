@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "counted-cash",
+  "name": "Counted cash",
+  "about": "A bank's unlocked cash rooms: a small bundle on the counting table, and what the staff left behind.",
+  "mix": {
+    "tables": {
+      "counted-cash": 1,
+      "personal-kit": 0.3
+    },
+    "each": true
+  }
+}

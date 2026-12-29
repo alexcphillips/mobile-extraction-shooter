@@ -1,6 +1,6 @@
 // Who can watch what on a plan sheet, before anything is built: each room's best watching spot, and what
 // one named spot sees. A plan is flat: it counts what blocks a standing eye, not heights. Used by the
-// Calder bank's plan (scripts/calder-bank-new-plan.mjs --watch).
+// Calder bank's plan (scripts/calder-bank-plan.mjs --watch).
 //
 //   watcher(tall)   `tall` the rects [x0, z0, x1, z1] that block a standing eye
 //     .sees(a, b)               whether nothing stands between two spots [x, z]

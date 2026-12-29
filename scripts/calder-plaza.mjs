@@ -113,7 +113,7 @@ const LAWNS = {
     ],
     bed: [2, 2, 4, 4],
   },
-  // by the bank: the flower garden
+  // in the west: the flower garden
   sw: {
     at: [-1, 1],
     trees: [
@@ -235,7 +235,7 @@ export function plaza(street) {
   put('street-lamp', 208.4, 157.6);
 
   // ------------------------------------------------------------ the market (SW)
-  // a row of stalls behind the bank, facing the square
+  // a row of stalls on the west side, facing the square
   put('food-stand', 140.4, 176, 90);
   put('food-stand', 140.4, 181, 90, { colors: { stripe: '#3f5f5a' } });
   put('food-stand', 140.4, 186, 90, { colors: { stripe: '#c9912f' } });
@@ -259,11 +259,11 @@ export function plaza(street) {
   put('flower-planter', 156.6, 193.4);
   put('flower-planter', 165.4, 193.4);
 
-  // ------------------------------------------------------------ the bank's back (W)
+  // ------------------------------------------------------------ the west side, before the shut building
   // the cash van at the staff door's kerb, the newsstand, a bench by it
   put('armored-van', 134.4, 159.6);
   put('kiosk-booth', 143, 147.6, 90);
-  // a strip of lawn behind the bank, its benches to the square
+  // a strip of lawn, its benches to the square
   nodes.push(
     ...lawn(id('strip'), [139, 152, 143.6, 168], y),
     tree(id('strip-tree-1'), 141.2, 154.6, y + GRASS),
@@ -303,8 +303,8 @@ export function plaza(street) {
 }
 
 /**
- * The pocket square north of the bank: two lawns with trees, the far one toward North Street
- * and one toward the bank, hedges to cross behind and benches along them.
+ * The pocket square north of the bank's old plot: two lawns with trees, the far one toward North Street
+ * and one toward the old plot, hedges to cross behind and benches along them.
  */
 export function pocketSquare(street) {
   const id = (s) => `pocket-${s}`;
@@ -324,7 +324,7 @@ export function pocketSquare(street) {
     at('park-bench', 117, 101, 90, 'bench-1'),
     at('park-bench', 106.4, 109, 0, 'bench-2'),
     at('park-bench', 102, 94, -90, 'bench-3'),
-    // the bank's side
+    // the old plot's side
     ...lawn(id('lawn-2'), [104, 113, 117, 130], street),
     tree(id('tree-4'), 106.8, 116.6, g),
     tree(id('tree-5'), 113.6, 121.2, g),

@@ -42,7 +42,7 @@ The first event built *(user's call)*. The bank has two vaults *(user's call)*: 
 ## Where it lives
 
 - Code: not built. It starts from `packages/shared/src/sim/switches.ts` (a switch, its timer, a panel that vanishes), `packages/shared/src/sim/spawn-roll.ts` (what's rolled at the start) and `packages/shared/src/sim/routes.ts` (squads' stops).
-- Content: `scripts/calder-bank-plan.mjs` and `scripts/calder-bank.mjs` (the bank as built, to be re-planned: roadmap EV-0).
+- Content: `scripts/calder-bank-plan.mjs` and `scripts/calder-bank.mjs` (the bank and its plan; the plan shows where the drill stands, the builder leaves it out until EV-1, and `vault-door-round` fills the second vault's doorway).
 
 ## Open questions
 

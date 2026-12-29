@@ -13,7 +13,7 @@ const COLOR = { new: '#c0392b', rework: '#e08a2c', keep: '#3f8f5a', closed: '#59
 /** Each open place's verdict, and what the sheet says under its name. */
 const VERDICT = {
   hotel: ['rework', 'inside only'], office: ['keep', ''], supermarket: ['rework', 'replan as aid depot'], museum: ['rework', 'fewer, fuller rooms'],
-  pharmacy: ['rework', 'shop template'], liquor: ['rework', 'shop template'], pawn: ['rework', 'gains guns, scopes'], restaurant: ['rework', 'shop template'],
+  pharmacy: ['rework', 'shop template'], liquor: ['rework', 'shop template'], pawn: ['rework', 'shop template'], restaurant: ['rework', 'shop template'],
   grocery: ['keep', ''], laundromat: ['keep', ''], gas: ['rework', 'repair bay closes'], 'phone-repair': ['closed', 'was phone repair'], bank: ['closed', 'was the bank'],
 };
 const GONE = new Set(['garage', 'garage-shops', 'hunting', 'sw-b', 'ce-a', 'market-annex', 'bus-lot']);

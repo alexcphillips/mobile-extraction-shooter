@@ -76,7 +76,7 @@ const BLOCKS = {
     [1, 33, 'concrete'],
     [1.1, 22, 'brick'],
   ],
-  'ce-a': [
+  'core-bank': [
     [1, 28, 'brick'],
     [1, 47, 'lime'],
   ],

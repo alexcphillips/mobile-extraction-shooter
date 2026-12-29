@@ -31,6 +31,14 @@
       ],
       "y": 0.15,
       "why": "The mechanic depot's ramp up to the parking deck, walled either side: a way, not a room (scripts/calder-depot-plan.mjs)"
+    },
+    {
+      "at": [
+        252,
+        152.9
+      ],
+      "y": -3.85,
+      "why": "The bank's second vault: shut in every raid until the bank job event opens it (roadmap EV-1), so nobody can walk in yet"
     }
   ]
 }

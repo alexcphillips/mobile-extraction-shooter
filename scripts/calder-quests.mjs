@@ -24,7 +24,7 @@ const place = (id) => P.PLACES.find((p) => p.id === id).r;
  * The zones: the places quests send you into (their outlines; height doesn't matter, every
  * floor counts)
  * and the inner checkpoint, over its line and search lane (its nodes' extent, without the
- * wings of blocks that run off to the bank and the shut building), padded a little.
+ * wings of blocks that run off to the shut buildings either side), padded a little.
  */
 export function questZones(checkpointNodes) {
   const line = checkpointNodes.filter((n) => n.pos && !String(n.id).includes('wing'));
@@ -60,7 +60,7 @@ export function questMarkers(street) {
     // the supermarket's aid depot: at the aid drop (calder-market.mjs), beside the way in from the dock
     marker('calder-quest-aid-depot', 240.4, street, 98.2),
     // the bank's locked safe deposit room's door, from the vault lobby
-    marker('calder-quest-deposit-door', 117, street - RISE, 150.8),
+    marker('calder-quest-deposit-door', 246, street - RISE, 181.4),
     // the laundromat's decontamination showers
     marker('calder-quest-showers', 134, street, 39.8),
     // the museum's back store upstairs: by the metal shelving

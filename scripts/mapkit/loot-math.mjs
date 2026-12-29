@@ -44,8 +44,36 @@ export async function loadLoot() {
 }
 
 /**
+ * The containers and loose spots behind a keyed door: ground the spawns can walk to only with
+ * the key. The value numbers leave them out (the user's call: most raids nobody has the key).
+ * @returns {Set<string>} marker ids. `nav` is left as it was found.
+ */
+export function lockedMarkers(ctx, map, { world, nav } = {}) {
+  const { lib } = ctx;
+  const out = new Set();
+  const doors = (map.world.doors ?? []).flatMap((d, i) => (d.key ? [i] : []));
+  if (!doors.length) return out;
+  world ??= new lib.CollisionWorld(map.world);
+  nav ??= new lib.NavGrid(world);
+  const mainOf = () => nav.componentSizes.indexOf(Math.max(...nav.componentSizes));
+  const loot = map.markers
+    .filter((m) => m.type === 'lootContainer' || m.type === 'lootSpawn')
+    .map((m) => ({ id: m.id, node: nav.nearest(m.x, m.y, m.z) }))
+    .filter((m) => m.node >= 0 && nav.component[m.node] === mainOf());
+  for (const i of doors) nav.setDoorLocked(i, true);
+  nav.updateComponents();
+  const main = mainOf();
+  for (const m of loot) if (nav.component[m.node] !== main) out.add(m.id);
+  for (const i of doors) nav.setDoorLocked(i, false);
+  nav.updateComponents();
+  return out;
+}
+
+/**
  * What a compiled map's containers and loose spots roll per raid, on average.
  * byItem / byTable: id -> { cont, loose } (items picked, rolls made);
+ * byPlace's value leaves out what's behind a keyed door, which is its `locked` (lockedMarkers;
+ * pass it as `locked`, or everything counts as open); byMarker's value is the marker's either way.
  * byKind: container kind -> Map(item -> items picked); byMarker: [id, place, items, leg+myth,
  * value, chance it's there, chance it opens empty (containers only)]. containers, spots and
  * byPlace's containers / spots are counted by the chance each is there (a `oneOf` car's copies
@@ -54,7 +82,7 @@ export async function loadLoot() {
  * bySource: what a place rolls (`blend x`, a `kind x` with a mix of its own, a `table x` named
  * alone, a written-out `mix a+b`) -> { tables, rolls }: the tables it draws on and its picks.
  */
-export function mapLoot(ctx, map) {
+export function mapLoot(ctx, map, { locked = new Set() } = {}) {
   const { lib, items, tables, kinds, blends, picks } = ctx;
   const value = (i) => i.value ?? i.price ?? 0;
   const byItem = new Map();
@@ -94,7 +122,7 @@ export function mapLoot(ctx, map) {
     else spots += present;
     const place = placeOf(m.id);
     if (!byPlace.has(place))
-      byPlace.set(place, { containers: 0, spots: 0, empty: 0, n: 0, value: 0, top: 0 });
+      byPlace.set(place, { containers: 0, spots: 0, empty: 0, n: 0, value: 0, locked: 0, top: 0 });
     const P = byPlace.get(place);
     P[where === 'cont' ? 'containers' : 'spots'] += present;
     if (where === 'cont') P.empty += present * empty;
@@ -126,7 +154,7 @@ export function mapLoot(ctx, map) {
     }
     P.n += M[2];
     P.top += M[3];
-    P.value += M[4];
+    P[locked.has(m.id) ? 'locked' : 'value'] += M[4];
     byMarker.push(M);
   }
   return { containers, spots, byItem, byTable, byPlace, byKind, byMarker, markersOf, bySource };

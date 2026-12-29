@@ -1,0 +1,155 @@
+{
+  "formatVersion": 3,
+  "id": "note-sorter",
+  "name": "Banknote sorter",
+  "tags": ["office", "industrial"],
+  "front": 0,
+  "colors": {
+    "body": "#c5c7c3",
+    "dark": "#3a4046",
+    "panel": "#8c9499",
+    "blue": "#46697d",
+    "note": "#6d9a68",
+    "band": "#efe6c8",
+    "screen": "#8fb3ad",
+    "slot": "#23272a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.89, 0.08, -0.06],
+      "size": [0.78, 1.67, 0.84],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0.11, 0.08, -0.12],
+      "size": [1.22, 1.64, 0.72],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.08, -0.09],
+      "size": [0.56, 1.62, 0.78],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.1],
+      "size": [2.48, 0.08, 0.64],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.11, 0.78, 0.36],
+      "size": [1.22, 0.08, 0.24],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 0.9, 0.4],
+      "size": [0.32, 0.3, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 1, 0.446],
+      "size": [0.24, 0.16, 0.012],
+      "color": "note",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 1.24, 0.368],
+      "size": [0.24, 0.26, 0.015],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.89, 0.4, 0.033],
+      "size": [0.782, 0.12, 0.665],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.96, 0.246],
+      "size": [0.24, 0.4, 0.012],
+      "color": "slot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.96, 0.256],
+      "size": [0.18, 0.12, 0.012],
+      "color": "note",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.04, 0.96, 0.246],
+      "size": [0.24, 0.4, 0.012],
+      "color": "slot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.04, 0.96, 0.256],
+      "size": [0.18, 0.17, 0.012],
+      "color": "note",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.96, 0.246],
+      "size": [0.24, 0.4, 0.012],
+      "color": "slot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 0.96, 0.246],
+      "size": [0.24, 0.4, 0.012],
+      "color": "slot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 0.96, 0.256],
+      "size": [0.18, 0.27, 0.012],
+      "color": "note",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.11, 1.46, 0.248],
+      "size": [1.18, 0.1, 0.016],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.88, 0.306],
+      "size": [0.32, 0.32, 0.012],
+      "color": "slot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.88, 0.318],
+      "size": [0.24, 0.18, 0.012],
+      "color": "note",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.88, 0.327],
+      "size": [0.06, 0.18, 0.006],
+      "color": "band",
+      "collide": false
+    }
+  ]
+}

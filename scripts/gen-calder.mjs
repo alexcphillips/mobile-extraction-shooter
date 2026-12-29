@@ -621,12 +621,12 @@ mixCars(map.nodes);
 // Which vans stand open (the user's call): a van is closed unless it's named here, so an open
 // one is a find worth crossing a street for and never a row of them. One at a place that has
 // a van (its dock, bay or court), with the place's others shut, and one on a street halfway
-// between two places, none near a spawn. The bank's bay van holds the bay's toolbox.
+// between two places, none near a spawn. The bank's court van holds the court's toolbox.
 {
   const OPEN_VANS = new Set([
     // at places
     'hotel-court-32-armored-van',
-    'bank-bay-armored-van-1',
+    'bank-court-armored-van-1',
     'market-f50-box-van',
     'gas-lot-box-van-1',
     'alley-8-box-van',
@@ -636,12 +636,12 @@ mixCars(map.nodes);
     'motorpool-3-armored-van',
     'depot-service-box-van-1',
     // between places
-    'street-queue-west-ave-134', // pharmacy and bank
+    'street-queue-west-ave-134', // pharmacy and the plaza
     'street-parked-north-st-155', // laundromat and hotel
     'street-parked-north-st-217', // liquor store and market
     'street-queue-east-ave-209', // phone repair and museum
     'street-parked-delmar-st-196', // office and restaurant
-    'street-parked-ashby-st-67', // pawn shop and bank
+    'street-parked-ashby-st-67', // pawn shop and the plaza
     'street-parked-haldane-st-307', // by the phone repair: the southeast spawn's side of town
   ]);
   const found = new Set();

@@ -1,7 +1,8 @@
 // Where a map's loot is, as a heat map, and warnings on how it's spread: the value a raid
 // rolls in each 10 m cell over the map's plan from above (the exact per-raid math the game
 // and loot-report use), with the ground too far from any loot in purple. A report, not
-// a gate: weigh the warnings, measured against Calder, the quality bar.
+// a gate: weigh the warnings, measured against Calder, the quality bar. Locked rooms count in
+// no value but their own line.
 //
 //   node scripts/loot-heatmap.mjs <map> [--compare <map>] [--radius <m>] [--out <png>]
 //
@@ -64,7 +65,8 @@ await planPng(here.plan, { cell: CELL, cells: here.cells }, out, {
 
 // the table
 const rows = [
-  ['Value a raid', (m) => k(m.total)],
+  ['Value a raid, unlocked', (m) => k(m.total)],
+  ['Behind a key (in no other number)', (m) => k(m.locked)],
   ['Value per 1,000 m² walkable', (m) => k((1000 * m.total) / m.walkable)],
   [`Top ${TOP_CELLS} cells' share`, (m) => pct(m.hot)],
   ['Dead ground indoors', (m) => pct(m.dead.in / m.walkable)],

@@ -1,0 +1,127 @@
+{
+  "formatVersion": 3,
+  "id": "coin-pallet",
+  "name": "Coin on a pallet",
+  "tags": ["store"],
+  "colors": {
+    "pallet": "#a07a4e",
+    "wood-dark": "#7d5c38",
+    "box": "#8d7656",
+    "box-light": "#a18a66",
+    "strap": "#3a4046",
+    "seal": "#b08d45",
+    "seam": "#6f5c42"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.2, 0.14, 1],
+      "color": "pallet"
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.03, 0],
+      "size": [0.28, 0.08, 1.012],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.03, 0],
+      "size": [0.28, 0.08, 1.012],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.03, 0],
+      "size": [0.28, 0.08, 1.012],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [1.12, 1.74, 0.92],
+      "color": "box"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0],
+      "size": [1.132, 0.42, 0.932],
+      "color": "box-light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.46, 0],
+      "size": [1.132, 0.44, 0.932],
+      "color": "box-light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.58, 0],
+      "size": [1.14, 0.02, 0.94],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, 0],
+      "size": [1.14, 0.02, 0.94],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.44, 0],
+      "size": [1.14, 0.02, 0.94],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [0.02, 1.767, 0.944],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.14, 0],
+      "size": [0.06, 1.775, 0.956],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.14, 0],
+      "size": [0.06, 1.775, 0.956],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [1.156, 1.77, 0.06],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 1.18, 0.483],
+      "size": [0.1, 0.08, 0.01],
+      "color": "seal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 1.18, 0.483],
+      "size": [0.1, 0.08, 0.01],
+      "color": "seal",
+      "collide": false
+    }
+  ]
+}

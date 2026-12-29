@@ -62,10 +62,10 @@ export function alley(street) {
   put('crate-pallet', 215.45, 165.4, 90);
   put('oil-tank-horizontal', 218.4, 163.6, 0);
   put('dumpster', 222.4, 163.8, 0);
-  put('dumpster', 226.8, 173.4);
-  put('dumpster', 222.6, 173.2, 3);
-  put('crate-pallet', 225, 173.6, 90);
-  put('steel-stock-rack', 226.8, 168, 90);
+  put('dumpster', 226.8, 171.6);
+  put('dumpster', 222.6, 171.4, 3);
+  put('crate-pallet', 225, 171.8, 90);
+  put('steel-stock-rack', 226.8, 179.6, 90);
   put('crate-pallet', 215.45, 184.4, 90);
   put('scaffold-bay', 217.75, 184.4);
   put('scaffold-bay', 220.8, 184.4);

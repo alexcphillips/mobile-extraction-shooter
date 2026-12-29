@@ -18,8 +18,10 @@
 //     (CLAIM of its value, its loot within COMPACT m: a street's cars aren't a place), so
 //     every party starts with somewhere it reaches before the others (calder.md: each south
 //     corner has a place of its own).
+// Every value leaves out what's behind a keyed door (the user's call), which is `locked`.
 // A place is a loot marker's first id word (hotel-…); its walk is to its nearest loot.
 import { lootGaps, walkFrom } from './loot-gaps.mjs';
+import { lockedMarkers } from './loot-math.mjs';
 import { cellOf, planOf } from './plan-map.mjs';
 
 export const CELL = 10;
@@ -65,10 +67,16 @@ export function measureSpread(ctx, id, { raw, radius: fixed } = {}) {
 
   // each container and spot: where it is and the value it rolls a raid
   const spots = [];
+  const shut = lockedMarkers(ctx, map, { world, nav });
+  let locked = 0;
   for (const { marker: m, rolls } of lib.markerRolls(map, kinds, blends, tables)) {
     let v = 0;
     for (const [t, r] of rolls)
       for (const [item, p, n] of picks.get(t)) v += r * p * n * value(item);
+    if (shut.has(m.id)) {
+      locked += v;
+      continue;
+    }
     spots.push({ m, v, node: nav.nearest(m.x, m.y, m.z) });
   }
   // the places a spawn can call its own: compact, and worth CLAIM of the map
@@ -122,7 +130,7 @@ export function measureSpread(ctx, id, { raw, radius: fixed } = {}) {
       return { id: String(m.id).split('/').pop(), first, near, to };
     });
   places.forEach((p) => delete p.nodes);
-  return { id, plan, total, cells, hot, gaps, dead, walkable, spawns, radius, places };
+  return { id, plan, total, locked, cells, hot, gaps, dead, walkable, spawns, radius, places };
 }
 
 export const kilo = (v) => `${Math.round(v / 1000)}k`;
