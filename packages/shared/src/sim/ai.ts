@@ -15,7 +15,7 @@ import { chance, nextFloat, nextIntIn, nextRange } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
 import { closeDoor, doorAhead, doorSide, openDoorAhead, shuts, useDoor } from './doors';
-import { hostile } from './factions';
+import { factionOf, hostile } from './factions';
 import { breakGlass, glassHit } from './glass';
 import {
   GRENADE,
@@ -185,6 +185,12 @@ export const AI = {
    */
   responders: 2,
   responderRadius: 20,
+  /**
+   * A blast is heard as far as its loudness, but only those within this of it (× the map's
+   * hearing scale, × muffled through walls) go to check it; further off they turn to look
+   * and stay (the user's call: a grenade brought the whole map).
+   */
+  blastReach: 250,
   /**
    * Going to check gunfire or a blast, it stops at the first spot within watchRange that
    * can see where it came from (watchHeight above it), watches it aimed for watchTime, then
@@ -3247,9 +3253,9 @@ function allyShot(
 
 /**
  * A grenade going off: suspicious of where it went off, not of who threw it (that may be
- * far away), and goes to look anywhere it's heard (the user's call, 2026-10-30: they're
- * loud enough to bring in enemies from across the map). Those it hurt are alarmed by the
- * damage instead. A peaceful admin's grenades go unheard.
+ * far away), and goes to look if it's within AI.blastReach; further off it only turns that
+ * way. Those it hurt are alarmed by the damage instead. A peaceful admin's grenades go
+ * unheard.
  */
 function heardExplosion(
   state: SimState,
@@ -3272,7 +3278,9 @@ function heardExplosion(
   const d = hypot3(x - c.x, y - eyeHeight(c), z - c.z);
   if (d > loudness) return;
   const loud = heardLoudness(world, c, x, y, z, loudness);
-  if (d <= loud) heardNoise(state, c, ai, x, y, z, d, true, true);
+  if (d > loud) return;
+  const reach = AI.blastReach * (state.hearingScale ?? 1) * (loud / loudness);
+  heardNoise(state, c, ai, x, y, z, d, d <= reach, true);
 }
 
 /** A shot's loudness as heard by c: muffled with walls or ground in the way. */
@@ -3327,12 +3335,15 @@ function heardNoise(
   // off, it turns to look and stays.
   if (investigate && ai.skill.roam !== undefined && !onGround(ai, x, z, ai.skill.roam))
     investigate = false;
-  // A squad decides as one and isn't held to the scavs' cap (AI rework session 4).
+  // Already going to check something, a noise not worth going to doesn't turn it that way.
+  if (!investigate && responding(ai)) return;
+  // A PMC's or boss's squad decides as one and isn't held to the scavs' cap (AI rework
+  // session 4); a scav group is, counted as one.
   const capped =
     loud &&
     investigate &&
     ai.awareness !== 'alert' &&
-    ai.squad === undefined &&
+    (ai.squad === undefined || factionOf(c) === 'scav') &&
     !ai.skill.bold &&
     !joinResponders(state, c, nx, nz);
   suspect(c, ai, nx, y, nz, investigate && !capped, loud);
@@ -3390,18 +3401,24 @@ export function checkGunfire(c: Character, x: number, y: number, z: number): voi
 
 /**
  * Whether c may go to check a loud noise at (x, z): at most AI.responders of its allies go
- * to the same one, the nearest first (another faction's don't count). A nearer enemy takes the place of the furthest one going, which
- * stays where it is and looks around.
+ * to the same one, the nearest first. A group counts as one, as far off as its nearest
+ * member going. A nearer enemy takes the place of the furthest going, which stays where it
+ * is and looks around, with all its group.
  */
 function joinResponders(state: SimState, c: Character, x: number, z: number): boolean {
+  const squad = c.ai!.squad;
   let count = 0;
   let furthest: Character | null = null;
   let furthestD = -1;
   for (const e of state.entities) {
-    if (e === c || !e.ai || e.health.dead || !responding(e.ai) || hostile(c, e)) continue;
-    if (hypot(e.ai.focusX - x, e.ai.focusZ - z) > AI.responderRadius) continue;
-    count++;
+    if (e === c || !respondsTo(c, e, x, z)) continue;
+    const mates = e.ai!.squad;
+    // Its own group is going already: it goes along.
+    if (mates !== undefined && mates === squad) return true;
     const d = hypot(e.x - x, e.z - z);
+    // Counted by the nearest of its group going (the first of two as near).
+    if (mates !== undefined && !nearestOfGroup(state, c, e, d, x, z)) continue;
+    count++;
     if (d > furthestD) {
       furthestD = d;
       furthest = e;
@@ -3409,15 +3426,56 @@ function joinResponders(state: SimState, c: Character, x: number, z: number): bo
   }
   if (count < AI.responders) return true;
   if (!furthest || hypot(c.x - x, c.z - z) >= furthestD) return false;
-  const ai = furthest.ai!;
+  const out = furthest.ai!.squad;
+  if (out === undefined) stayBack(furthest);
+  else
+    for (const e of state.entities)
+      if (e.ai?.squad === out && respondsTo(c, e, x, z)) stayBack(e);
+  return true;
+}
+
+/**
+ * Whether e, an ally of c's held to the cap (not a PMC's or boss's squad), is going to
+ * check a noise at about (x, z).
+ */
+function respondsTo(c: Character, e: Character, x: number, z: number): boolean {
+  return (
+    !!e.ai &&
+    !e.health.dead &&
+    responding(e.ai) &&
+    !hostile(c, e) &&
+    (e.ai.squad === undefined || factionOf(e) === 'scav') &&
+    hypot(e.ai.focusX - x, e.ai.focusZ - z) <= AI.responderRadius
+  );
+}
+
+/** Whether no one else of e's group going to (x, z) is nearer it than e, d meters off. */
+function nearestOfGroup(
+  state: SimState,
+  c: Character,
+  e: Character,
+  d: number,
+  x: number,
+  z: number,
+): boolean {
+  for (const m of state.entities) {
+    if (m === e || m.ai?.squad !== e.ai!.squad || !respondsTo(c, m, x, z)) continue;
+    const md = hypot(m.x - x, m.z - z);
+    if (md < d || (md === d && m.id < e.id)) return false;
+  }
+  return true;
+}
+
+/** Gives up going to check a noise: it stays where it is and looks around. */
+function stayBack(c: Character): void {
+  const ai = c.ai!;
   ai.investigate = false;
   if (ai.activity !== 'look') {
     ai.activity = 'scan';
     ai.timer = AI.scanTime;
-    ai.lookYaw = furthest.yaw;
+    ai.lookYaw = c.yaw;
     ai.hasGoal = false;
   }
-  return true;
 }
 
 function segmentDistance(

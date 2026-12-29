@@ -5292,6 +5292,7 @@
       }
     }
   ],
+  "hearingScale": 0.6,
   "scavStartShare": 0.7,
   "scavPerSlot": 3,
   "pmcs": {
@@ -272966,6 +272967,7 @@
       "water": "106625b924a1",
       "roads": "743e85efb92b",
       "zones": "8941c45032c5",
+      "hearingScale": "fbccebab4a05",
       "scavStartShare": "7177575ab526",
       "scavPerSlot": "77de68daecd8",
       "pmcs": "d5cc612f296c"

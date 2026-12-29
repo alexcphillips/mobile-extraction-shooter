@@ -284,7 +284,7 @@ describe('scav waves', () => {
     const slot = state.waves!.slots[0]!;
     const killed = scavs(state)[0]!;
     killed.health.dead = true;
-    player.x = -120 + SCAV_WAVES.refillDistance - 10;
+    player.x = -120 + SCAV_WAVES.minDistance - 10;
     run(state, walled, 900);
     expect(state.waves!.spawned).toBe(1);
     // Saved while it waits, it still knows it's a refill.
@@ -292,11 +292,27 @@ describe('scav waves', () => {
     run(saved, walled, 60);
     expect(saved.waves!.spawned).toBe(1);
     // You leave: it comes at the next try.
-    player.x = -120 + SCAV_WAVES.refillDistance + 10;
+    player.x = -120 + SCAV_WAVES.minDistance + 10;
     run(state, walled, SCAV_WAVES.retry + 1);
     expect(state.waves!.spawned).toBe(2);
     expect(slot.entities).not.toContain(killed.id);
     expect(scavs(state)).toHaveLength(1);
+  });
+
+  it('fills a slot for the first time as far from players as it refills one', () => {
+    const { state, player } = raid([spawn('a', -120, 0)], 120, 0, 3600);
+    const walled = makeWorld(150, [{ x: -90, y: 5, z: 0, hx: 1, hy: 5, hz: 60, yaw: 0 }]);
+    const slot = state.waves!.slots[0]!;
+    // Not filled yet, and due now.
+    state.entities = state.entities.filter((e) => !slot.entities.includes(e.id));
+    slot.entities = [];
+    slot.due = state.tick;
+    player.x = -120 + 70;
+    run(state, walled, 60);
+    expect(slot.entities).toEqual([]);
+    player.x = -120 + 90;
+    run(state, walled, SCAV_WAVES.retry + 1);
+    expect(slot.entities).toHaveLength(1);
   });
 
   it('starts clear of where the players actually are, not of every spawn point (2026-11-17)', () => {

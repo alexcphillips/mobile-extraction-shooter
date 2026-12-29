@@ -18,7 +18,6 @@ import {
   equipLoadout,
   pickLoadout,
   exposedSpawns,
-  SCAV_WAVES,
   heldWeapon,
   loadedAmmo,
   lootRounds,
@@ -75,10 +74,10 @@ describe('content', () => {
     // Since 2026-11-17 (the user's call) the sim keeps what starts clear of the spawns
     // players actually used (enemyClearance, out of sight; sim/waves.ts startEnemies), so a
     // map may have more spawn points than a raid uses. What's checked here: no enemy spawn
-    // so close to a player spawn that it could never start (SCAV_WAVES.minDistance).
+    // so close to a player spawn that it could never start (under 30 m).
     expect(
       exposedSpawns(map.markers, new CollisionWorld(map.world), map.enemyClearance).filter(
-        (e) => e.distance < SCAV_WAVES.minDistance,
+        (e) => e.distance < 30,
       ),
     ).toEqual([]);
   });

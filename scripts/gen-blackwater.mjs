@@ -898,7 +898,7 @@ const map = {
     ...(P.railEnd ? [portalZone(r2(groundAt(...P.railEnd.at)))] : []),
   ],
   // scavs and AI PMC squads: only draft C has the places they hold (blackwater-ai.mjs)
-  ...(P.id === 'blackwater' && { scavStartShare: BLACKWATER_SCAV_START_SHARE, scavPerSlot: BLACKWATER_SCAV_PER_SLOT, pmcs: BLACKWATER_PMCS }),
+  ...(P.id === 'blackwater' && { hearingScale: 0.6, scavStartShare: BLACKWATER_SCAV_START_SHARE, scavPerSlot: BLACKWATER_SCAV_PER_SLOT, pmcs: BLACKWATER_PMCS }),
   nodes: [
     group('Spawns', [
 ...spawns(),

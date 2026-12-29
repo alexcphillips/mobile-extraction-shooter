@@ -16,7 +16,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 ### Scav slots and groups
 
 - **Scavs come in slots, and a slot is one scav or a group** *(the user's call: groups, not singles, at a map's main places)*. A slot is a `oneOf` sector of enemy spawns or one spawn alone. A spawn's `group` makes its slot a squad that arrives together and walks the patrol behind its leader; each member walks the same patrol, so the rest carry on if the leader dies. A slot fills again only once all of its group is dead, and a fill counts once against the map's `scavPerSlot`, however many came.
-- **Cleared ground stays clear while a player is on it** *(the user's call)*. A slot whose scavs were killed fills again only at a spot well away from every living player (`SCAV_WAVES.refillDistance`), farther than a slot filling for the first time keeps. Clearing a place has to buy time there: scavs refilling a street away, then drawn in by the fight, made winning fights bring on more of them.
+- **Scavs never arrive near a player** *(the user's call)*. A slot fills only at a spot well away from every living player and out of their sight (`SCAV_WAVES.minDistance`), whether at the raid's start, for the first time in a wave, or again after its scavs were killed. Clearing a place has to buy time there: scavs arriving a street away, then drawn in by the fight, made winning fights bring on more of them.
 - **Places hold groups; the ground between them holds singles.** A map's main places get groups. Roamers walk out and back along its roads and the land inside its edge, so a player crossing between places can still meet someone late in a raid.
 
 ### PMCs over a raid
@@ -138,6 +138,12 @@ Enemies that move and fight through the same simulation as players, on any map, 
 
 - **Enemies get no headset hearing** *(the user's OK)*: the cough's range does that job.
 - **The AI's footsteps are heard coming, and running is loud** *(the user's call)*. Running has its own sound (`footstep-run`). A wall muffles a step less than other sounds (`STEP_WALL` in `packages/client/src/audio/spatial.ts`), and both sounds carry enough mid-range for a phone's speaker, which can't play a low thud. Your own steps stay quiet so they don't cover someone else's.
+
+### Drawn to a noise
+
+- **A noise brings those near it, never the whole map** *(the user's call: two grenades brought squads from every side of the map)*. A blast is heard far off, but only enemies within `AI.blastReach` go to check it, less through walls; the rest turn to look and stay, or carry on to what they were already checking.
+- **At most a couple of scavs or scav groups go to one noise, the nearest** (`AI.responders`). A group counts as one. PMC squads and a boss with his men decide for themselves and aren't counted.
+- **Each big map scales the AI's hearing down** (`hearingScale` in the map's file), so a shot at one place isn't heard at the next. Players hear as far as ever.
 
 ### Holding for footsteps
 

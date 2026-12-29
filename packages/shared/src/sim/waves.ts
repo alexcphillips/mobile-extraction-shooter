@@ -41,9 +41,9 @@ import { hypot3 } from '../math';
  * the patrol behind its leader). About a third of the slots fill at raid start; the rest
  * arrive in waves every few minutes. A slot whose scavs are all dead fills again in a later
  * wave, more slowly as the raid goes on, up to about twice the slots in all. Scavs never
- * arrive in sight of a player or close to one: they wait for a spot in the sector that's
- * clear. A refill keeps farther off than a first fill, so ground a player has cleared stays
- * clear while they're on it.
+ * arrive in sight of a player or close to one, at the start, in a wave or in a refill: they
+ * wait for a spot in the sector that's clear. So ground a player holds stays clear while
+ * they're on it.
  *
  * Everything needed to spawn and arm them later (their types' skill, loadouts and loot
  * tables) is copied into the state at raid start, so
@@ -68,12 +68,13 @@ export const SCAV_WAVES = {
   refillLate: 2,
   /** Spawns per slot in a raid, the start's included: the cap is slots × this. */
   perSlot: 2,
-  /** A scav never arrives closer than this to a player, nor in a player's sight. */
-  minDistance: 30,
-  /** The same for a slot whose scavs were killed: cleared ground stays clear while you're on it. */
-  refillDistance: 80,
+  /**
+   * A slot never fills closer than this to a player, nor in a player's sight, whether for
+   * the first time or again (the user's call).
+   */
+  minDistance: 80,
   /** A spot this far from every player is picked over a nearer one. */
-  preferDistance: 60,
+  preferDistance: 110,
   /** Seconds before a slot with no clear spot tries again. */
   retry: 10,
   /**
@@ -192,6 +193,8 @@ export function startEnemies(
 ): Character[] {
   const rng = state.rng;
   const clearance = map.enemyClearance ?? AI.spawnClearance;
+  // Scavs in slots keep a wave's distance from the start, unless the map sets its own.
+  const slotClearance = map.enemyClearance ?? SCAV_WAVES.minDistance;
   const picked = oneOfPicks(rng, map.markers, 'enemySpawn');
   const groups = new Map<string, EnemySpawn[]>();
   for (const m of map.markers) {
@@ -287,13 +290,13 @@ export function startEnemies(
     const i = order[k]!;
     const slot = waves.slots[i]!;
     if (k < first) {
-      // A spot in its sector clear of the players by the map's clearance, the one rolled if
+      // A spot in its sector clear of the players by slotClearance, the one rolled if
       // it is; with none, it comes in with the first wave instead.
       const own = slot.spots[rolled[i]!]!;
       const spot =
-        playerDistance(state, world, own.x, own.eye, own.z) >= clearance
+        playerDistance(state, world, own.x, own.eye, own.z) >= slotClearance
           ? own
-          : clearSpot(state, world, slot, clearance);
+          : clearSpot(state, world, slot, slotClearance);
       if (!spot) {
         slot.due = state.tick + Math.round(SCAV_WAVES.interval * TICK_RATE);
         continue;
@@ -560,13 +563,7 @@ export function updateWaves(state: SimState, world: CollisionWorld, items: ItemD
       slot.entities = [];
       continue;
     }
-    const refill = slot.entities.length > 0;
-    const spot = clearSpot(
-      state,
-      world,
-      slot,
-      refill ? SCAV_WAVES.refillDistance : SCAV_WAVES.minDistance,
-    );
+    const spot = clearSpot(state, world, slot);
     if (!spot) {
       slot.due = state.tick + SCAV_WAVES.retry * TICK_RATE;
       continue;

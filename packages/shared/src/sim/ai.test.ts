@@ -10,6 +10,7 @@ import {
   resetEnemy,
   spawnEnemy,
   updateAi,
+  joinSquad,
   type PatrolDef,
 } from './ai';
 import { MOVEMENT } from './movement';
@@ -465,12 +466,33 @@ describe('grenades', () => {
     expect(s.enemy.ai!.flee).toBeFalsy();
   });
 
-  it('goes to look at one going off from across the map', () => {
-    const s = setup(0, 200, { half: 220 });
-    drop(s, 0, 150, 0.01);
+  it('goes to look at one within reach; from across the map it only turns to look', () => {
+    // A hearing scale of 0.6 brings the reach down with it.
+    const reach = AI.blastReach * 0.6;
+    for (const [z, goes] of [
+      [reach - 10, true],
+      [reach + 10, false],
+    ] as const) {
+      const s = setup(0, reach + 25, { half: 180 });
+      s.state.hearingScale = 0.6;
+      drop(s, 0, z, 0.01);
+      s.run(1 / TICK_RATE);
+      expect(s.enemy.ai!.awareness).toBe('suspicious');
+      expect(s.enemy.ai!.investigate).toBe(goes);
+    }
+  });
+
+  it('already checking something, is not turned toward one out of reach', () => {
+    const s = setup(0, 170, { half: 180 });
+    s.state.hearingScale = 0.6;
+    drop(s, 60, 0, 0.01);
     s.run(1 / TICK_RATE);
-    expect(s.enemy.ai!.awareness).toBe('suspicious');
+    const { focusX, focusZ } = s.enemy.ai!;
     expect(s.enemy.ai!.investigate).toBe(true);
+    drop(s, 0, AI.blastReach * 0.6 + 10, 0.01);
+    s.run(1 / TICK_RATE);
+    expect(s.enemy.ai!.investigate).toBe(true);
+    expect([s.enemy.ai!.focusX, s.enemy.ai!.focusZ]).toEqual([focusX, focusZ]);
   });
 
   it('sends only the nearest two to look at one going off', () => {
@@ -480,6 +502,41 @@ describe('grenades', () => {
     s.run(1 / TICK_RATE);
     const going = [s.enemy, ...others].map((e) => e.ai!.investigate);
     expect(going).toEqual([true, true, false, false]);
+  });
+
+  it('counts a scav group as one of the two, and a further group stays with all its men', () => {
+    const s = setup(0, 200, { half: 220 });
+    // The furthest first, so nearer groups take its place.
+    const group = (z: number) => {
+      const men = [0, 2].map((x) => spawnEnemy(s.state, s.world, x, 0, z, 0));
+      men.forEach((m, k) => joinSquad(m, men[0]!.id, k));
+      return men;
+    };
+    const [far, mid, near] = [group(20), group(60), group(100)];
+    drop(s, 0, 150, 0.01);
+    s.run(1 / TICK_RATE);
+    const going = (men: Character[]) => men.map((e) => e.ai!.investigate);
+    expect(going([s.enemy])).toEqual([false]);
+    expect(going(far!)).toEqual([false, false]);
+    expect(going(mid!)).toEqual([true, true]);
+    expect(going(near!)).toEqual([true, true]);
+  });
+
+  it("a PMC squad isn't held to the scavs' two, nor counted among them", () => {
+    const s = setup(0, 200, { half: 220 });
+    const pmcs = [100, 102].map((x) =>
+      spawnEnemy(s.state, s.world, x, 0, 100, 0, { faction: 'pmc' }),
+    );
+    pmcs.forEach((m, k) => joinSquad(m, pmcs[0]!.id, k));
+    const other = spawnEnemy(s.state, s.world, 20, 0, 0, 0);
+    drop(s, 0, 150, 0.01);
+    s.run(1 / TICK_RATE);
+    expect([s.enemy, other, ...pmcs].map((e) => e.ai!.investigate)).toEqual([
+      true,
+      true,
+      true,
+      true,
+    ]);
   });
 });
 
