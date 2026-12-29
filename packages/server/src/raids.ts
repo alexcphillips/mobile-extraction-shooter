@@ -15,12 +15,16 @@ import {
   XP,
   restGear,
   settleBags,
+  levelOf,
   settleFits,
   mailSpill,
   type Item,
   settleGuns,
   settlePockets,
   type EndRaidRequest,
+  HEALTH,
+  ZONE_COUNT,
+  type RaidBody,
   type RaidDeath,
   type RaidPerf,
   type RaidNet,
@@ -281,6 +285,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
       : undefined;
   const death = parseDeath(raw.death);
   const shots = parseShots(raw.shots);
+  const hurt = parseBody(raw.body);
   return {
     how: how as EndRaidRequest['how'],
     gear,
@@ -300,7 +305,24 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(at ? { at } : {}),
     ...(death ? { death } : {}),
     ...(shots ? { shots } : {}),
+    ...(hurt ? { body: hurt } : {}),
   };
+}
+
+/** How hurt they were at the end (RaidBody): kept only if well-formed, never refused. */
+function parseBody(raw: unknown): RaidBody | undefined {
+  if (!isObject(raw)) return undefined;
+  const { hp, bleeding } = raw;
+  if (
+    !Array.isArray(hp) ||
+    hp.length !== ZONE_COUNT ||
+    !hp.every((n, zone) => typeof n === 'number' && n >= 0 && n <= HEALTH.maxHp[zone]!) ||
+    !Array.isArray(bleeding) ||
+    bleeding.length !== ZONE_COUNT ||
+    !bleeding.every((b) => typeof b === 'boolean')
+  )
+    return undefined;
+  return { hp: hp as number[], bleeding: bleeding as boolean[] };
 }
 
 /** A death's killing blow, for the board: kept only if well-formed, never refused. */
@@ -370,6 +392,10 @@ raids.post('/', async (c) => {
   const open = current.raid ? openRaidState(current.raid, now) : null;
   // A raid the raid server still runs is not ended by starting another (C26).
   if (open === 'on') return fail(c, 'in-raid', 'your raid is still on');
+  // The menu grays a locked map out, but the client isn't trusted to.
+  const minLevel = raidDef(raw.raid)!.minLevel ?? 1;
+  if (levelOf(profile.xp) < minLevel)
+    return fail(c, 'invalid', `that map opens at level ${minLevel}`);
   if (open === 'lost') stmts.push(endAsLost(db, account, current, now));
   if (open === 'phone') stmts.push(endAsMissing(db, account, current, now));
   stmts.push(

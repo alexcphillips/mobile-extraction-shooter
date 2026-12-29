@@ -1,5 +1,6 @@
 // Blackwater Customs' own furniture (HB-2): the pieces its plan (blackwater-customs-plan.mjs) needs that
-// no other kit has. No loot in any, nothing small lying on a surface, no closed doors to try.
+// no other kit has. No loot in any (the desk safe is made a container where it's placed), nothing small
+// lying on a surface, no closed doors to try.
 //
 //   node scripts/blackwater-customs-kit.mjs [--dry]
 //
@@ -175,4 +176,29 @@ const chartTable = () => make('chart-table', 'Chart table', ['office', 'port'], 
   b(-1.05, 0.3, -0.48, 1.05, 0.84, 0.48, 'wood-pale'), ...[0.48, 0.66].map((y) => d(-1.05, y, 0.48, 1.05, y + 0.015, 0.486, 'dark')), ...legs(2.1, 0.96, 0.3, 'dark', 0.08),
 ]);
 
-await writePrefabs([van(), panels(), roller(), xray(), examTable(), confTable(), paintingRack(), caseBoard(), monitorWall(), wallScreen(), coldShelf(), coolingUnit(), lightTable(), babyChange(), radioRack(), fileShelf(), chartTable()], { by: 'scripts/blackwater-customs-kit.mjs', dryRun: process.argv.includes('--dry') });
+/** A small safe for a desk or a shelf, wider than it is tall: `office-safe` in little (its colors and orange trim). `open` is its searched look. */
+const SAFE = { plinth: '#1d1f22', body: '#2c2f34', door: '#3a3f46', steel: '#b9bfc4', accent: '#e8731a', inside: '#141518', goods: '#c9a43a', 'goods-b': '#6fa06a' };
+const deskSafe = (open) => {
+  const F = 0.19, x = 0.21, y0 = 0.05, y1 = 0.31;
+  const nodes = [
+    b(-0.26, 0, -F, 0.26, 0.02, F, 'plinth', open ? NO : {}), b(-0.26, 0.02, -F, 0.26, 0.34, F, 'body', open ? NO : {}),
+    d(-x - 0.02, y1, F, x + 0.02, y1 + 0.014, F + 0.01, 'accent'), d(-x - 0.02, y0 - 0.014, F, x + 0.02, y0, F + 0.01, 'accent'),
+    d(-x - 0.02, y0, F, -x - 0.006, y1, F + 0.01, 'accent'), d(x + 0.006, y0, F, x + 0.02, y1, F + 0.01, 'accent'),
+    ...(open
+      ? [
+          d(-x, y0, F, x, y1, F + 0.005, 'inside'), d(-0.15, y0, F + 0.005, 0.02, y0 + 0.07, F + 0.02, 'goods-b'), d(0.06, y0, F + 0.005, 0.15, y0 + 0.05, F + 0.02, 'goods'),
+          // the door swung out on its right side
+          d(x + 0.006, y0, F + 0.012, x + 0.04, y1, F + 0.42, 'door'), d(x + 0.04, 0.17, F + 0.3, x + 0.055, 0.19, F + 0.38, 'steel'),
+        ]
+      : [
+          d(-x, y0, F, x, y1, F + 0.008, 'door'),
+          // the dial, and the lever beside it
+          { type: 'cylinder', pos: [-0.07, 0.18, F + 0.014], radius: 0.04, height: 0.016, sides: 10, pitch: 90, color: 'steel', ...NO },
+          d(0.07, 0.172, F + 0.008, 0.16, 0.19, F + 0.026, 'steel'),
+        ]),
+  ];
+  const used = new Set(nodes.map((n) => n.color));
+  return { formatVersion: 3, id: open ? 'desk-safe-open' : 'desk-safe', name: open ? 'Desk safe (open)' : 'Desk safe', tags: ['office'], colors: Object.fromEntries(Object.entries(SAFE).filter(([k]) => used.has(k))), front: 0, nodes };
+};
+
+await writePrefabs([deskSafe(false), deskSafe(true), van(), panels(), roller(), xray(), examTable(), confTable(), paintingRack(), caseBoard(), monitorWall(), wallScreen(), coldShelf(), coolingUnit(), lightTable(), babyChange(), radioRack(), fileShelf(), chartTable()], { by: 'scripts/blackwater-customs-kit.mjs', dryRun: process.argv.includes('--dry') });

@@ -1,0 +1,166 @@
+{
+  "formatVersion": 3,
+  "id": "engine-crate",
+  "name": "Crated engine",
+  "tags": ["industrial"],
+  "colors": {
+    "board": "#b08a58",
+    "board-dark": "#8b6b42",
+    "batten": "#c29c68",
+    "stencil": "#3a3027"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.5, 0, 0],
+      "size": [0.14, 0.13, 1],
+      "color": "board-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.14, 0.13, 1],
+      "color": "board-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0, 0],
+      "size": [0.14, 0.13, 1],
+      "color": "board-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.13, 0],
+      "size": [1.2, 1.63, 0.92],
+      "color": "board"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5, 0],
+      "size": [1.21, 0.025, 0.93],
+      "color": "board-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0],
+      "size": [1.21, 0.025, 0.93],
+      "color": "board-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.22, 0],
+      "size": [1.21, 0.025, 0.93],
+      "color": "board-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.54, 0.14, -0.47],
+      "size": [0.14, 1.6, 0.06],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.54, 0.14, -0.47],
+      "size": [0.14, 1.6, 0.06],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, -0.467],
+      "size": [0.94, 0.14, 0.055],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, -0.467],
+      "size": [0.94, 0.14, 0.055],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, -0.464],
+      "size": [0.11, 1.5, 0.048],
+      "color": "batten",
+      "collide": false,
+      "roll": 34
+    },
+    {
+      "type": "box",
+      "pos": [-0.54, 0.14, 0.47],
+      "size": [0.14, 1.6, 0.06],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.54, 0.14, 0.47],
+      "size": [0.14, 1.6, 0.06],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0.468],
+      "size": [0.94, 0.14, 0.055],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, 0.468],
+      "size": [0.94, 0.14, 0.055],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.464],
+      "size": [0.11, 1.5, 0.048],
+      "color": "batten",
+      "collide": false,
+      "roll": 34
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.76, 0],
+      "size": [1.28, 0.06, 1.04],
+      "color": "board-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 1.82, 0],
+      "size": [0.06, 0.015, 1.05],
+      "color": "stencil",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.82, 0],
+      "size": [0.06, 0.015, 1.05],
+      "color": "stencil",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.601, 0.92, 0],
+      "size": [0.022, 0.26, 0.4],
+      "color": "stencil",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.601, 0.92, 0],
+      "size": [0.022, 0.26, 0.4],
+      "color": "stencil",
+      "collide": false
+    }
+  ]
+}

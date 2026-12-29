@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "id": "desk-safe",
+  "name": "Desk safe",
+  "about": "A small safe on a desk: one thing worth locking away, most often papers or a keepsake, with a real chance at a fine piece. Worth the trip, well short of a locked room's safe.",
+  "mix": {
+    "tables": {
+      "safekeeping": 0.7,
+      "craftwork": 0.5,
+      "top-shelf": 0.25,
+      "craftwork-fine": 0.2,
+      "classified-files": 0.03,
+      "red-valuables": 0.005
+    },
+    "each": true
+  }
+}

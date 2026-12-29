@@ -61,7 +61,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 
 **PMC level**
 - One XP total per account. Quests give the most XP; raids give some for kills (a real player outside your party as an AI PMC) and first searches, more for getting out, much less for a run-through.
-- The PMC level only gates quests. Vendor levels go by reputation and spending alone.
+- The PMC level gates quests, the player market and maps (raids.md), never vendors. Vendor levels go by reputation and spending alone.
 
 ## Objectives
 

@@ -1,0 +1,227 @@
+{
+  "formatVersion": 3,
+  "id": "booth-filter-wall",
+  "name": "Paint booth extract wall",
+  "tags": ["industrial", "structure"],
+  "front": 0,
+  "colors": {
+    "steel": "#8d9296",
+    "dark": "#33373b",
+    "frame": "#565c61",
+    "panel": "#d9dad6",
+    "filter": "#a7ab9c",
+    "spray": "#7f8f98",
+    "light": "#f4f1df",
+    "stripe": "#d0a02a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0.15],
+      "size": [3, 3.2, 0.3],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0.303],
+      "size": [2.88, 0.26, 0.045],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 0.42, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 0.46, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 1.06, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 1.1, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "spray",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 1.7, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 1.74, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.42, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.46, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "spray",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 1.06, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 1.1, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 1.7, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 1.74, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0.42, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0.46, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.06, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.1, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.7, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.74, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.42, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.46, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 1.06, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 1.1, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "spray",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 1.7, 0.305],
+      "size": [0.62, 0.58, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 1.74, 0.313],
+      "size": [0.54, 0.5, 0.065],
+      "color": "filter",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.5, 0.32],
+      "size": [2.7, 0.22, 0.08],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.44, 0.34],
+      "size": [2.84, 0.06, 0.12],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.2, 0.3],
+      "size": [1, 0.6, 0.6],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.46, 0.315],
+      "size": [1.08, 0.08, 0.65],
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

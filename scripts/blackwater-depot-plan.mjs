@@ -63,8 +63,8 @@ export const FLOORS = [
       D(150, 213.5, 1.2, 'z', 'outside'), // the staff door, up its steps, by the stair
       D(152.5, 211, 4.8, 'x', 'open'), // the stairwell's foot, wall to wall
       D(152.5, 216, 4, 'x', 'open'), // into the hall
-      D(155, 213.5, 1.2, 'z'), // drivers' waiting, off the staff entrance
-      D(158.7, 216, 1.2, 'x'), // and into the hall
+      D(155, 213.5, 1.2, 'z', 'open'), // drivers' waiting, off the staff entrance: no leaf (the user's call)
+      D(158.7, 216, 1.2, 'x', 'open'), // and into the hall, the same
       D(162.5, 210.5, 2, 'z', 'hatch'), // the counter between the drivers and dispatch
       D(166.2, 216, 1.2, 'x'), // dispatch, off the hall
       D(166.2, 206, 1, 'x', 'outside'), // dispatch's own door, onto the north side
@@ -83,7 +83,7 @@ export const FLOORS = [
       { name: '', why: 'staff entrance', loot: '', rect: [150, 211, 155, 216], kind: 'hall', things: [] },
       {
         name: "Drivers' waiting", label: [158.9, 213.2], why: 'drivers wait here for their papers', loot: 'personal-bag; vending', rect: [155, 206, 162.5, 216], kind: 'room',
-        things: [T('vending', 155.2, 206.2, 156.1, 207.2, true), T('vending', 156.3, 206.2, 157.2, 207.2, true), T('bench', 158, 206.2, 160.8, 206.9), T('cooler', 161.4, 206.15, 161.8, 206.55), T('break table', 157.2, 209.6, 158.6, 211.5), T('break table', 159.4, 209.6, 160.8, 211.5), T('bench', 155.15, 209.2, 155.85, 211.8)],
+        things: [T('vending', 155.2, 206.2, 156.1, 207.2, true), T('vending', 156.3, 206.2, 157.2, 207.2, true), T('bench', 158, 206.2, 160.8, 206.9), T('cooler', 161.4, 206.15, 161.8, 206.55), T('break table', 157.2, 209.6, 158.6, 211.5), T('bench', 155.15, 209.2, 155.85, 211.8)],
       },
       {
         name: 'Dispatch', label: [166.4, 213.2], why: 'trailers booked in and out', loot: 'office-pc; harbor-office; records-cabinet', rect: [162.5, 206, 170, 216], kind: 'room',
@@ -130,7 +130,7 @@ export const FLOORS = [
       { name: '', why: 'gallery, railed, over the hall', loot: '', rect: [155, 213.5, 176, 216], kind: 'hall', things: [] },
       {
         name: 'Transport office', label: [158.4, 210.6], why: 'planners\' desks', loot: 'office-pc; records-cabinet', rect: [155, 206, 165.5, 213.5], kind: 'room', windows: [[159, 213.5, 164, 213.5]],
-        things: [T('desks', 157.4, 207.6, 160.4, 209.2), T('desk', 162, 208.4, 163.5, 209.2), T('filing', 155.05, 206.6, 155.65, 207.1), T('map table', 162.4, 210.9, 164.6, 212.1)],
+        things: [T('desks', 157.4, 207.6, 160.4, 209.2), T('filing', 155.05, 206.6, 155.65, 207.1), T('map table', 162.4, 210.9, 164.6, 212.1)],
       },
       {
         name: 'Sort control', label: [170.4, 209.2], why: 'runs the line below, and releases the cage\'s gates', loot: 'tech-desk; one server', rect: [165.5, 206, 176, 213.5], kind: 'room', windows: [[166.6, 213.5, 171.6, 213.5]],

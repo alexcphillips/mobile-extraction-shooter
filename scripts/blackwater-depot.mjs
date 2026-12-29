@@ -67,7 +67,7 @@ function ways() {
       const [c, at] = d.axis === 'x' ? [d.z, d.x] : [d.x, d.z];
       const o = { axis: d.axis, c, at, w: d.w, y };
       if (d.style === 'gate' || (c === 256 && at === 162.5)) continue; // the cage's own, and the open way to the ramp
-      if (d.style === 'open') openings.push({ ...o, h: c === 211 ? CEIL : c >= 236 || d.axis === 'z' ? 3.6 : 2.9 });
+      if (d.style === 'open') openings.push({ ...o, h: c === 211 ? CEIL : d.w < 2 ? 2.3 : c >= 236 || d.axis === 'z' ? 3.6 : 2.9 });
       else if (d.style === 'hatch') openings.push({ ...o, y: 1, h: 1.2 });
       else if (d.w > 3) openings.push({ ...o, h: 3.4 }); // the ramp's shutter, rolled up
       else {

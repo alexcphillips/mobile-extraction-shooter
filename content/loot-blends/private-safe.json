@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "private-safe",
   "name": "Private safe",
-  "about": "A personal safe: fine craftwork and jewelry, papers and cash, a good bottle, now and then a file worth hiding or a small red.",
+  "about": "A personal safe: fine craftwork and jewelry, papers, a good bottle, now and then a file worth hiding or a small red.",
   "mix": {
     "tables": {
       "craftwork-fine": 0.8,

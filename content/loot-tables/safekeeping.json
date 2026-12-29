@@ -5,17 +5,16 @@
   "rolls": [1, 1],
   "items": [
     {
-      "item": "cash",
-      "weight": 3,
-      "count": [1000, 4000]
-    },
-    {
       "item": "encrypted-usb-drive",
       "weight": 1.2
     },
     {
       "item": "passport",
       "weight": 2.5
+    },
+    {
+      "item": "sealed-government-decree",
+      "weight": 2.2
     },
     {
       "item": "property-deed",

@@ -15,7 +15,7 @@ import { FLOOR_TOP } from './mapkit/rooms.mjs';
 /** Left out: the Long Room holds nothing for now (the user's call). */
 const EMPTY = (name, r) => name === 'seized goods case' && r.name === 'Long Room';
 /** The rest the bones or the grounds build. */
-const ELSEWHERE = new Set(['(column)', 'wall stub']);
+const ELSEWHERE = new Set(['(column)', 'wall stub', 'grille']);
 const long = ([x0, z0, x1, z1]) => Math.max(x1 - x0, z1 - z0);
 const mid = ([x0, z0, x1, z1]) => [(x0 + x1) / 2, (z0 + z1) / 2];
 const at = (x, z, w, d = w) => [x - w / 2, z - d / 2, x + w / 2, z + d / 2];
@@ -29,14 +29,14 @@ const ONE = {
   workbench: 'workbench', 'tool chest': 'tool-chest', 'van panels': 'van-panels', 'haul table': 'folding-table', cabinet: 'metal-cabinet',
   toilet: 'dorm-toilet', basin: 'dorm-sink', 'counting table': 'cash-counting-table', 'cash pallet': 'cash-pallet', 'cash shelf': 'cash-shelf',
   'bag cage': 'cash-bag-cage', 'fume hood': 'fume-hood', 'map table': 'chart-table', 'equipment rack': 'radio-rack', server: 'loot-server', bookcase: 'bookcase-tall',
-  barricade: 'corridor-barricade', console: 'scanner-console', 'light table': 'light-table', 'ops table': 'ops-table',
+  barricade: 'corridor-barricade', console: 'scanner-console', 'queue rope': 'velvet-rope', plant: 'potted-plant', 'light table': 'light-table', 'ops table': 'ops-table', plotter: 'plotter', 'plan chest': 'plan-chest',
 };
 const ROW = {
   'forms shelf': ['file-shelf', 1.2], lockers: ['dorm-locker', 0.52], 'painting racks': ['painting-rack', 2.45], 'display case': ['museum-vitrine', 1.1],
   'lab bench': ['lab-bench', 2.45], 'chemical shelving': ['metal-shelving', 1.25], 'wire shelves': ['cold-shelf', 1.95], 'sample crates': ['sample-cooler', 0.65],
   'file shelves': ['file-shelf', 1.22], 'radio desk': ['field-radio-desk', 1.85],
 };
-const WALL = { 'baby-change shelf': 'baby-change-shelf', 'monitor wall': 'monitor-wall', 'case board': 'case-board', screen: 'wall-screen' };
+const WALL = { 'baby-change shelf': 'baby-change-shelf', 'monitor wall': 'monitor-wall', 'case board': 'case-board', notices: 'notice-board', poster: 'wall-poster', screen: 'wall-screen', 'berth board': 'berth-board' };
 
 /** A desk and the chair pulled up to its front, or (`back`) turned so the sitter faces that way. */
 export function desk(id, rect, room, yaw) {
@@ -62,6 +62,8 @@ function lay({ name, rect }, r) {
   const [cx, cz] = mid(rect);
   if (EMPTY(name, r) || ELSEWHERE.has(name)) return [];
   if (name === 'filing' && r.name === 'Case officer') return [piece('filing-cabinet', rect, room, { yaw: 180 })];
+  // the benches along the cold store: their backs to its wall, which isn't one of the lab's outer four
+  if (name === 'lab bench' && x0 > 282) return [[x0, z0, cx, z1], [cx, z0, x1, z1]].map((q) => piece('lab-bench', q, room, { yaw: 180 }));
   if (ONE[name]) return [piece(ONE[name], rect, room)];
   if (ROW[name]) return row(ROW[name][0], rect, room, Math.max(1, Math.floor(long(rect) / ROW[name][1] + 0.05)));
   if (WALL[name]) return [{ ...onWall(WALL[name], rect, room), wall: true }];
@@ -78,28 +80,26 @@ function lay({ name, rect }, r) {
       return desk('metal-desk', rect, room, r.name === 'Declarations' ? 180 : undefined);
     case 'security desk':
       return desk('monitor-desk', rect, room);
-    case 'armchair': // behind the director's desk, facing it
-      return [piece('armchair', rect, room, { yaw: 180 })];
     case 'desk block': // four desks, two and two back to back
       return [-1, 1].flatMap((s) => [-1, 1].flatMap((t) => {
         const q = at(cx + s * 0.76, cz + t * 0.39, 1.5, 0.76);
         return [piece('metal-desk', q, room, { yaw: t < 0 ? 180 : 0 }), piece('office-chair', at(cx + s * 0.76, cz + t * 1.05, 0.6), room, { face: [cx + s * 0.76, cz] })];
       }));
-    case 'meeting table':
-      return [piece('archive-reading-table', rect, room), ...seats(rect, room, 1, 0.2)];
     case 'conference table':
       return [piece('conference-table-long', rect, room), ...seats(rect, room, 4, 0.3)];
     case 'crates':
       return row('stock-crate', rect, room, r.name === 'Inspection' ? 2 : 1).filter((_, i) => i < 2);
     case 'pallet':
       return r.name === 'Bonded store'
-        ? [piece('crate-pallet', [x0, z0, cx, z1], room), piece('stock-cartons', [cx, z0, x1, z1], room)]
+        ? [piece('crate-pallet', [x0, z0, x1, cz], room), piece('stock-cartons', [x0, cz, x1, z1], room)]
         : row('contraband-pallet', rect, room, 2);
-    case 'evidence shelves': // against a wall a single row; out in the room two, back to back
+    case 'evidence shelves': { // against a wall a single row; out in the room two, back to back
       if (Math.min(x1 - x0, z1 - z0) < 0.9) return row('evidence-shelf', rect, room, Math.floor(long(rect) / 1.24));
+      const bays = Array.from({ length: Math.round((z1 - z0) / 1.2) }, (_, k) => k);
       return [[x0, z0, cx, z1, 90], [cx, z0, x1, z1, 270]].flatMap(([a, b, c, d, back]) =>
-        [0, 1, 2].map((k) => piece('evidence-shelf', [a, b + ((d - b) * k) / 3, c, b + ((d - b) * (k + 1)) / 3], room, { yaw: back === 90 ? 270 : 90 })),
+        bays.map((k) => piece('evidence-shelf', [a, b + ((d - b) * k) / bays.length, c, b + ((d - b) * (k + 1)) / bays.length], room, { yaw: back === 90 ? 270 : 90 })),
       );
+    }
     case 'shelving':
       return row({ Archive: 'file-shelf', 'Seizure room': 'evidence-shelf', Strongroom: 'dorm-shelving' }[r.name] ?? 'metal-shelving', rect, room, Math.floor(long(rect) / 1.25));
     case 'van, half stripped': // driven in from the yard, nose east, its stripped side to the cargo
@@ -130,6 +130,17 @@ function coldStore(r) {
   return n;
 }
 
+/** The strongroom's barred grille: fixed panels to the east wall, its gate slid open behind them on a track across the room. */
+function grille(r) {
+  const [x0, , x1] = r.things.find((t) => t.name === 'grille').rect;
+  const z = 408.7;
+  return [
+    ...[x0 + 0.5, x1 - 0.5].map((x, k) => prefab('cage-panel', x, z, { id: `customs-grille-${k + 1}` }, FLOOR)),
+    prefab('cage-gate', x0 + 0.91, z - 0.08, { id: 'customs-grille-gate' }, FLOOR),
+    { id: 'customs-grille-track', ...drawn(r.rect[0] + 0.1, z - 0.12, x1, z - 0.04, FLOOR + 2.4, FLOOR + 2.48, '#4a5058') },
+  ];
+}
+
 /** Customs' furniture, both buildings and the bridge, in map coordinates with the ground at y 0. */
 export function customsInterior() {
   const out = [];
@@ -142,6 +153,7 @@ export function customsInterior() {
       const tag = (r.name || r.kind).toLowerCase().replace(/[^a-z0-9]+/g, '-');
       laid.forEach((p, j) => out.push(prefab(p.id, p.x, p.z, { id: `customs-${k + 1}-${tag}-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }), ...(p.loot && { loot: p.loot }) }, y + (p.up ?? 0))));
       if (r.name === 'Cold store') out.push(...coldStore(r));
+      if (r.name === 'Strongroom') out.push(...grille(r));
     });
   });
   out.push(prefab('roller-door-stuck', 312, 407.6, { id: 'customs-roller-door', yaw: 90 }, 0));

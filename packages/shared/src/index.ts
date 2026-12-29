@@ -29,6 +29,7 @@ export {
   type BuyRequest,
   type EndRaidRequest,
   type RaidPerf,
+  type RaidBody,
   type RaidDeath,
   type RaidNet,
   type RaidNetDevice,
@@ -453,7 +454,7 @@ export {
   inCategory,
 } from './inventory/grid';
 export { sortGrid, type SortKey } from './inventory/sort';
-export { SEARCH, isRevealed, revealed, searchKey } from './sim/search';
+export { SEARCH, isRevealed, ownerOfKey, revealed, searchKey } from './sim/search';
 export { DIR_Q, DIR_R, NAV, NavGrid, SPOT_COVER, SPOT_FORBID, SPOT_HOLD } from './nav/nav-grid';
 export { TEMPER, type Temper } from './sim/routes';
 export { NAV_BAKE_VERSION, bakeNav, readNavBake, worldFingerprint, type NavBake } from './nav/bake';

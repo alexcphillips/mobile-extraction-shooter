@@ -68,5 +68,14 @@ export function raidResult(
     ...(record ? { record: JSON.parse(JSON.stringify(record)) as typeof record } : {}),
     spawn,
     at: [c.x, c.y, c.z].map((n) => Math.round(n * 10) / 10) as [number, number, number],
+    // Rounded up, so a limb with a sliver left never reads as broken.
+    ...(c.health.dead
+      ? {}
+      : {
+          body: {
+            hp: c.health.hp.map((n) => Math.ceil(n * 10) / 10),
+            bleeding: c.health.bleeding.slice(),
+          },
+        }),
   };
 }

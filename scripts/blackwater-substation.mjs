@@ -26,7 +26,7 @@ const doc = JSON.parse(readFileSync(new URL('./blackwater-substation-build.json'
 function bare(n) {
   if (n.type === 'questMarker' || n.type === 'lootSpawn' || n.prefab === 'elevator-power-switch') return [];
   const { loot, lootTable, key, switch: _, ...rest } = n;
-  if (n.name === 'Store door') rest.name = 'Parts shed'; // storage, never a shop (the user's call)
+  if (n.name === 'Store door') Object.assign(rest, { name: 'Parts shed', yaw: 90 }); // storage, never a shop (the user's call); the build's stood across its opening
   if (n.name === 'Substation key room') rest.key = 'blackwater-substation-key';
   return [{ ...rest, ...(n.nodes && { nodes: n.nodes.flatMap(bare) }) }];
 }

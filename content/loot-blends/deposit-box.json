@@ -7,7 +7,8 @@
     "tables": {
       "craftwork": 1,
       "safekeeping": 0.5,
-      "craftwork-fine": 0.11
+      "craftwork-fine": 0.11,
+      "bank-cash": 0.06
     },
     "each": true,
     "rolls": [1, 2]

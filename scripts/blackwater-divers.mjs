@@ -5,7 +5,7 @@
 // for the compressors and the suits. Its yard is the buoys stood close for paint, which the back lane
 // bends round. No window at eye height: the light comes in high. Its loot is blackwater-loot.mjs.
 import { BUILDINGS, PIECES, outline } from './blackwater-middle-plan.mjs';
-import { planFurniture, planHouse } from './blackwater-plan-house.mjs';
+import { planFurniture, planHouse, splitShared } from './blackwater-plan-house.mjs';
 import { buildingKit } from './mapkit/building.mjs';
 import { cornersOf, dresser } from './mapkit/cladding.mjs';
 import { along, box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
@@ -98,5 +98,5 @@ const HOUSE = { plan: PLAN, id: 'divers', ground: GROUND, floor: FLOOR, colors: 
 export const DIVERS_RECTS = PLAN.rooms.map(({ rect: [a, b, c, d] }) => [a - T, b - T, c + T, d + T]);
 export function diversWorkshop() {
   const house = planHouse(HOUSE);
-  return [...house.nodes, ...planFurniture({ plan: PLAN, id: 'divers', floor: FLOOR, kit: KIT }), ...outside(house), ...roofs(), ...overhead(), ...yard()];
+  return [...splitShared(house), ...planFurniture({ plan: PLAN, id: 'divers', floor: FLOOR, kit: KIT }), ...outside(house), ...roofs(), ...overhead(), ...yard()];
 }

@@ -20,6 +20,9 @@ const SHELF = { under: 1.3 };
 
 /** Containers the furniture doesn't bring: [name, prefab, floor, x, z, yaw, up]. Fronts face +z at yaw 0. */
 const PIECES = [
+  ['waiting-suitcase', 'suitcase', 0, 267.5, 388.5, 0, 0], // left at the end of the bench
+  ['restroom-cabinet', 'medicine-cabinet', 0, 337.89, 403, -90, 0], // over the basin
+  ['director-safe', 'desk-safe', 1, 292.05, 410.06, 0, 0.82], // on the desk, its door to the chair's side
   ['inspection-bag', 'duffle-bag', 0, 292.5, 407.2, 15, 0.9], // open on the exam tables
   ['inspection-briefcase', 'briefcase', 0, 295.2, 407.2, -10, 0.9],
   ['inspection-suitcase', 'suitcase', 0, 295.7, 402.7, -90, 0],
@@ -33,9 +36,11 @@ const PIECES = [
 /** Rooms with computers on some of their desks: [room, which of its desks]. */
 const COMPUTERS = [
   ['1-declarations', [0]],
+  ['1-case-officer', [0]],
+  ['1-seizure-clerk', [0]],
   ['2-scan-review', [0]],
   ['2-intelligence', [0]],
-  ['2-analysts', [1]],
+  ['2-analysts', [0]],
 ];
 
 /** Adds Customs' loot to its built nodes (map coordinates, the ground at y 0). */
@@ -65,24 +70,29 @@ export function customsLoot(nodes, lib, prefabs) {
 
   // ---- the customs house, ground floor
   spots(ids('1-duty-office', 'metal-desk'), blend('office-desk'), { chance: 0.5 });
+  fill('customs-loot-waiting-suitcase', blend('personal-bag'));
+  fill(ids('1-room', 'loot-server'), blend('server'));
   fill('customs-loot-inspection-bag', blend('smuggler-bag'));
   fill(['customs-loot-inspection-briefcase', 'customs-loot-inspection-suitcase'], blend('personal-bag')); // nothing found in these yet
   spots(ids('1-inspection', 'evidence-shelf', [0, 2]), blend('smuggler-bag'), { ...SHELF, chance: 0.4 });
 
   // ---- the customs house, upper floor
   spots(ids('2-archive', 'file-shelf', [0, 2]), 'documents', { ...SHELF, chance: 0.35 });
+  fill(ids('2-archive', 'loot-server'), blend('server'));
   spots(ids('2-drug-lab', 'lab-bench', [0, 3, 4]), blend('lab-kit'), { chance: 0.5 });
   spots(ids('2-drug-lab', 'metal-shelving', [0]), blend('lab-kit'), { ...SHELF, chance: 0.4 });
-  spots(ids('2-cold-store', 'cold-shelf', [0, 1, 3]), blend('pharmacy'), { ...SHELF, chance: 0.5 });
+  spots(ids('2-cold-store', 'cold-shelf'), blend('pharmacy'), { ...SHELF, chance: 0.9 });
   spots(ids('2-maintenance-store', 'metal-shelving'), blend('toolbox'), { ...SHELF, chance: 0.4 });
   spots(ids('2-radio-room', 'field-radio-desk', [1]), blend('tech-desk'), { chance: 0.5 });
   spots(ids('2-case-room', 'metal-desk'), blend('secrets-desk'), { chance: 0.4 });
+  fill('customs-loot-director-safe', blend('desk-safe'), { kind: 'desk-safe', searched: 'desk-safe-open' });
   fill('customs-loot-director-laptop', blend('tech-desk'));
   spots(ids('2-director', 'bookcase-tall'), 'documents', { ...SHELF, chance: 0.4 });
 
-  // the seized cash room: the house's best loot without a key (the user's call)
-  fill('customs-loot-cash-bag', blend('seized-cash'));
-  spots([...ids('2-seized-cash', 'cash-counting-table', [0]), ...ids('2-seized-cash', 'cash-shelf'), ...ids('2-seized-cash', 'cash-pallet', [1])], blend('seized-cash'), { under: 1.4, chance: 0.6 });
+  // the seized cash room: no key, and cash fits the secure container, so it can't pay for a run in with
+  // no gear (the user's call): one bag, and now and then a strap left on the shelf
+  fill('customs-loot-cash-bag', blend('seized-cash', 0.4));
+  spots(ids('2-seized-cash', 'cash-shelf'), blend('seized-cash'), { under: 1.4, chance: 0.4 });
 
   // the strongroom, locked: the safe, the evidence server, high-value goods on the shelves.
   // Customs leans to electronics; its craftwork is the antiquities room's (the user's call).
@@ -96,7 +106,7 @@ export function customsLoot(nodes, lib, prefabs) {
   spots(ids('1-bonded-store', 'bond-shelf'), blend('bonded-store'), { ...SHELF, chance: 0.35 });
   spots(ids('1-bonded-store', 'stock-cartons'), blend('bonded-store'), { chance: 0.4 });
   fill(ids('1-bonded-store', 'freight-crate'), blend('contraband-freight'));
-  spots(ids('1-evidence-store', 'evidence-shelf', [1, 5, 7, 10]), blend('smuggler-bag'), { ...SHELF, chance: 0.35 });
+  spots(ids('1-evidence-store', 'evidence-shelf', [1, 3, 5, 7]), blend('smuggler-bag'), { ...SHELF, chance: 0.35 });
   spots(ids('1-evidence-store', 'cataloging-table'), blend('records-cabinet'), { chance: 0.5 });
   spots(ids('1-vehicle-search-bay', 'contraband-pallet'), blend('contraband-freight'), { chance: 0.6 });
   fill(ids('1-seizure-room', 'freight-crate'), blend('seized-goods'));
@@ -116,7 +126,8 @@ export function customsLoot(nodes, lib, prefabs) {
   spots(ids('2-file-room', 'file-shelf', [1, 5]), blend('records-cabinet'), { ...SHELF, chance: 0.35 });
   spots(ids('2-scanner-control', 'scanner-console'), blend('tech-desk'), { chance: 0.5 });
   spots([...ids('2-intelligence', 'ops-table'), ...ids('2-intelligence', 'metal-desk', [2])], blend('secrets-desk'), { chance: 0.35 });
-  spots(ids('2-analysts', 'metal-desk', [4]), blend('office-desk'), { chance: 0.5 });
+
+  spots(ids('2-analysts', 'file-shelf', [1]), blend('records-cabinet'), { ...SHELF, chance: 0.35 });
 
   L.done('customs');
   return nodes;

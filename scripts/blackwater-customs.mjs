@@ -97,10 +97,18 @@ function floorSegments(k, outline) {
   });
 }
 
-/** A segment less the stretches that fell. */
+/** What stands in no wall: where they fell, and where the plan leaves a room open: [axis, line, from, to, floor]. */
+const CUT = [
+  ...FALLEN.map((f) => [...f, 1]),
+  ...FLOORS.flatMap((f, k) => f.doors.filter((d) => d.style === 'gone').map((d) => {
+    const [c, at] = d.axis === 'x' ? [d.z, d.x] : [d.x, d.z];
+    return [d.axis, c, r3(at - d.w / 2), r3(at + d.w / 2), k];
+  })),
+];
+/** A segment less those stretches. */
 const standing = (s) =>
-  FALLEN.reduce((left, [axis, c, a, b]) => left.flatMap((p) => {
-    if (p.axis !== axis || p.c !== c || p.yb !== FLOOR || a >= p.b || b <= p.a) return [p];
+  CUT.reduce((left, [axis, c, a, b, k]) => left.flatMap((p) => {
+    if (p.axis !== axis || p.c !== c || p.yb !== k * FLOOR || a >= p.b || b <= p.a) return [p];
     return [{ ...p, b: a }, { ...p, a: b }].filter((q) => q.b - q.a > 0.05);
   }), [s]);
 
@@ -121,6 +129,7 @@ function floorOpenings(k, segs) {
     return { at: r3((a + b) / 2), w: r3(b - a) };
   };
   for (const d of FLOORS[k].doors) {
+    if (d.style === 'gone') continue; // no wall to open
     const [c, at] = d.axis === 'x' ? [d.z, d.x] : [d.x, d.z];
     if (FALLEN.some(([axis, line, a, b]) => k && axis === d.axis && line === c && at > a && at < b)) continue;
     const o = { axis: d.axis, c, y, ...clear(d.axis, c, at, Math.max(d.w, NARROWEST)) };
@@ -177,7 +186,7 @@ const onFloor = (o, k) => (o.y >= FLOOR ? 1 : 0) === k;
 
 /** One building's walls, both floors, and its ground floor. */
 function building(outline, upper, color) {
-  const segs = [floorSegments(0, outline), floorSegments(1, upper).flatMap(standing)];
+  const segs = [floorSegments(0, outline), floorSegments(1, upper)].map((f) => f.flatMap(standing));
   const all = segs.flat();
   const rooms = [{ r: outline, yb: 0, yt: CEIL }, { r: upper, yb: FLOOR, yt: TOP }];
   const near = grow(outline, 0.01);
@@ -277,8 +286,11 @@ export function customsBones() {
   n.push(...stairs.nodes);
   n.push(...slab('customs-house-floor', [grow(HOUSE, T)], [...stairs.holes, [ax, az, cx, bz], [cx, cz, bx, bz]]));
   n.push(...ided('customs-house-roof', union([grow(HOUSE, 0.3)], [], TOP, TOP + 0.3, LOOK.roof)));
-  for (const [k, t] of FLOORS[0].rooms[0].things.filter((p) => p.name === '(column)').entries())
-    n.push({ id: `customs-column-${k + 1}`, ...box(...t.rect, 0, CEIL, LOOK.column) });
+  for (const [k, t] of FLOORS[0].rooms.flatMap((r) => r.things).filter((p) => p.name === '(column)').entries())
+    n.push(
+      { id: `customs-column-${k + 1}`, ...box(...t.rect, 0, CEIL - 0.2, LOOK.column) },
+      { id: `customs-column-head-${k + 1}`, ...box(...grow(t.rect, 0.1), CEIL - 0.2, CEIL, LOOK.column) },
+    );
 
   // the seizure building: its floor holed over the stair and the collapse, the lobby's flat roof
   const wide = wideStair();

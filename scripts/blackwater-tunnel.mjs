@@ -121,6 +121,13 @@ function ventHouse() {
       for (let k = 0; k < 5; k++) D.skin(f, u - 0.56, u + 0.56, r2(F + 1.16 + k * 0.25), r2(F + 1.32 + k * 0.25), 0.07, C.louver, 'louver');
     }
   }
+  // each doorway's inner half lined: a reveal is one face from outdoors to in, and the bake lit its inside edge with the daylight past the shut door
+  for (const q of FLOORS.up.doors) {
+    const [line, at, s] = q.axis === 'x' ? [q.z, q.x, q.z === d ? -1 : 1] : [q.x, q.z, q.x === c ? -1 : 1];
+    const [n0, n1] = [line + s * 0.03, line + s * (T + 0.01)].sort((p, o) => p - o);
+    const lining = (u0, u1, y0, y1) => D.put(q.axis === 'x' ? box(u0, n0, u1, n1, y0, y1, C.steel) : box(n0, u0, n1, u1, y0, y1, C.steel), 'lining');
+    lining(at - q.w / 2, at - q.w / 2 + 0.018, F, F + 2.182); lining(at + q.w / 2 - 0.018, at + q.w / 2, F, F + 2.182); lining(at - q.w / 2, at + q.w / 2, F + 2.182, F + 2.2);
+  }
   D.corners(cornersOf(HOUSE), F + 0.4, TOP - 0.28, C.stone);
   // the shaft's cowl over the fan, the mark you see from the shelf
   const [x, z, y] = [448.6, 161.6, r2(TOP + 0.25)];

@@ -3,7 +3,7 @@
 // quest sends you to discover, and the spots it has you investigate or stash at.
 // The rooms' outlines are the building scripts' own (calder-office, -hotel, -bank, -market).
 import { RISE } from './calder-bank.mjs';
-import { DECK } from './calder-garage.mjs';
+import { DECK } from './calder-depot.mjs';
 import * as P from './calder-plan.mjs';
 
 /** A zone over a rectangle [x0, z0, x1, z1]; not an extraction, so it's quest-only and unseen. */

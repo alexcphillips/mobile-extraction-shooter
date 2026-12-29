@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "bonded-safe",
   "name": "A ship's safe",
-  "about": "A ship's safe: the ship's money and papers and passengers' valuables, with goods under bond.",
+  "about": "A ship's safe: the ship's papers and passengers' valuables, with goods under bond.",
   "mix": {
     "tables": {
       "craftwork-fine": 0.5,

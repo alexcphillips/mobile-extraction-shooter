@@ -27,7 +27,7 @@ const PIECES = [
 ];
 
 /** Rooms with computers on some of their desks: [room, which of its desks]. */
-const COMPUTERS = [['1-dispatch', [0, 1]], ['2-transport-office', [0, 2]], ['2-sort-control', [0]]];
+const COMPUTERS = [['1-dispatch', [0, 1]], ['2-transport-office', [0]], ['2-sort-control', [0]]];
 
 /** The crates in a trailer open to the hall: three along its side, from the nose back. */
 const trailers = () => DOCKS.filter(([, , what]) => what === 'load').map(([x, z]) => {
@@ -98,7 +98,7 @@ export function depotLoot(nodes, lib, prefabs) {
 export function depotGateLoot(nodes, lib, prefabs) {
   const L = lootPass(nodes, lib, prefabs);
   const at = (id) => nodes.filter((n) => n.prefab === id).map((n) => n.id);
-  L.spotLoot([...at('clearance-counter'), ...at('monitor-desk')], blend('harbor-office'));
+  L.spotLoot([...at('issue-counter'), ...at('monitor-desk')], blend('harbor-office'));
   L.done('depot gate');
   return nodes;
 }

@@ -6,7 +6,7 @@
 // greengrocer's van stands: the lane's first bend. Its loot is blackwater-loot.mjs.
 import { hip } from './blackwater-lock.mjs';
 import { BUILDINGS, PIECES } from './blackwater-middle-plan.mjs';
-import { planFurniture, planHouse } from './blackwater-plan-house.mjs';
+import { planFurniture, planHouse, splitShared } from './blackwater-plan-house.mjs';
 import { cornersOf, dresser } from './mapkit/cladding.mjs';
 import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 
@@ -70,5 +70,5 @@ function yard() {
 export const CANTEEN_RECTS = PLAN.rooms.map(({ rect: [a, b, c, d] }) => [a - T, b - T, c + T, d + T]);
 export function dockersCanteen() {
   const house = planHouse({ plan: PLAN, id: 'canteen', ground: GROUND, floor: FLOOR, colors: C, high: HIGH, heights: { 'Dining room': TALL } });
-  return [...house.nodes, ...planFurniture({ plan: PLAN, id: 'canteen', floor: FLOOR, kit: KIT, walls: { menu: 'menu-board' }, ups: { menu: 1.35 } }), ...outside(house), ...roofs(), ...yard()];
+  return [...splitShared(house), ...planFurniture({ plan: PLAN, id: 'canteen', floor: FLOOR, kit: KIT, walls: { menu: 'menu-board' }, ups: { menu: 1.35 } }), ...outside(house), ...roofs(), ...yard()];
 }

@@ -29,7 +29,7 @@ function lay({ name, rect }, r) {
     case 'desk':
       return desk('metal-desk', rect, room);
     case 'gate counter': // to the drivers, in from the west
-      return [piece('clearance-counter', rect, room, { face: [room[0], (z0 + z1) / 2] })];
+      return [piece('issue-counter', rect, room, { face: [room[0], (z0 + z1) / 2] })];
     case 'gate desk': // at the road window
       return desk('monitor-desk', rect, room);
     case 'control desk': // facing the window over the hall

@@ -617,7 +617,7 @@ export async function sheet(shop, out) {
   const [w, h] = [(V[2] - V[0]) * K, (V[3] - V[1]) * K];
   const width = Math.max(2 * M + w + (floors.length - 1) * gap, 1300), height = head + h + 30;
   const inside = floors.flatMap((f) => f.doors).filter((d) => d.style === 'door' || d.style === 'locked').length;
-  const legend = `<text x="${M}" y="34" font-size="20" font-weight="700">Calder ${shop.name.toLowerCase()}, re-planned inside its shell: ${area} m² to walk, from ${shop.was} today. For review: nothing is rebuilt yet.</text>
+  const legend = `<text x="${M}" y="34" font-size="20" font-weight="700">${shop.title ?? `Calder ${shop.name.toLowerCase()}, re-planned inside its shell`}: ${area} m² to walk, from ${shop.was} today. For review: nothing is rebuilt yet.</text>
 <text x="${M}" y="56" font-size="13" fill="#444">North up, true to scale. Dark gray blocks a standing eye, light gray is waist high or lower. Red way in from outside, orange inside door (${inside}), blue window. Gray floor is closed off.</text>
 <text x="${M}" y="74" font-size="13" fill="#444">Red numbers break the room rule (${RULE.narrowest} m, ${RULE.area} m², ${RULE.walkable}% walkable). Sightlines on the plan: median ${lines.median.toFixed(0)} m, ${lines.over}% over 25 m, longest ${lines.long[0].toFixed(0)} m.</text>`;
   const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="Helvetica" fill="#222"><rect width="100%" height="100%" fill="#fff"/>${legend}${s}</svg>`;
@@ -633,6 +633,7 @@ export async function sheet(shop, out) {
   const hit = (p, q) => p[0] < q[2] - 0.01 && q[0] < p[2] - 0.01 && p[1] < q[3] - 0.01 && q[1] < p[3] - 0.01;
   for (const shopFloor of floors) {
   const list = rooms(shopFloor);
+  shopFloor.rooms.forEach((r, i) => shopFloor.rooms.slice(i + 1).forEach((q) => !(r.kind === 'sealed' && q.kind === 'sealed') && hit(r.rect, q.rect) && console.log(`rooms overlap (${shopFloor.name ?? shop.name}): ${r.name || r.kind} ${r.rect} / ${q.name || q.kind} ${q.rect}`)));
   for (const r of shopFloor.rooms) {
     r.things.forEach((p, i) => r.things.slice(i + 1).forEach((q) => hit(p.rect, q.rect) && console.log(`overlap (${r.name}): ${p.prefab} ${p.rect} / ${q.prefab} ${q.rect}`)));
     for (const t of r.things) {

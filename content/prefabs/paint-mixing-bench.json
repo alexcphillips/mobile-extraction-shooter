@@ -1,0 +1,197 @@
+{
+  "formatVersion": 3,
+  "id": "paint-mixing-bench",
+  "name": "Paint mixing bench",
+  "tags": ["industrial"],
+  "front": 0,
+  "colors": {
+    "steel": "#8d9296",
+    "dark": "#33373b",
+    "frame": "#565c61",
+    "top": "#a9adad",
+    "cabinet": "#5b666c",
+    "panel": "#d8d3c4",
+    "red": "#a8452f",
+    "blue": "#3f6f8f",
+    "yellow": "#d0a02a",
+    "white": "#e4e0d5"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0],
+      "size": [2.4, 0.06, 0.8],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0.06, -0.01],
+      "size": [0.84, 0.8, 0.7],
+      "color": "cabinet"
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0, -0.02],
+      "size": [0.76, 0.06, 0.6],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.92, 0.14, 0.348],
+      "size": [0.36, 0.64, 0.035],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.52, 0.14, 0.348],
+      "size": [0.36, 0.64, 0.035],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, -0.33],
+      "size": [0.08, 0.86, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, 0.33],
+      "size": [0.08, 0.86, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.42, 0.12, -0.01],
+      "size": [1.44, 0.06, 0.66],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.02, 0.18, 0],
+      "radius": 0.19,
+      "height": 0.5,
+      "sides": 10,
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.02, 0.675, 0],
+      "radius": 0.17,
+      "height": 0.03,
+      "sides": 10,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 0.18, 0],
+      "radius": 0.19,
+      "height": 0.5,
+      "sides": 10,
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 0.675, 0],
+      "radius": 0.17,
+      "height": 0.03,
+      "sides": 10,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.82, 0.18, 0],
+      "radius": 0.19,
+      "height": 0.5,
+      "sides": 10,
+      "color": "yellow",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.82, 0.675, 0],
+      "radius": 0.17,
+      "height": 0.03,
+      "sides": 10,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.18, 0],
+      "size": [1.26, 0.52, 0.4],
+      "color": "dark",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.92, -0.2],
+      "size": [1, 0.58, 0.36],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 1.5, -0.19],
+      "size": [1.06, 0.08, 0.42],
+      "color": "cabinet",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 1.2, -0.015],
+      "size": [0.86, 0.24, 0.03],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.13, 0.12],
+      "radius": 0.2,
+      "height": 0.14,
+      "sides": 12,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 1.27, 0.09],
+      "size": [0.16, 0.09, 0.22],
+      "color": "cabinet",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.92, 0.15],
+      "size": [0.42, 0.04, 0.3],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.92, -0.11],
+      "size": [0.6, 0.42, 0.46],
+      "color": "cabinet"
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.98, 0.13],
+      "size": [0.46, 0.3, 0.04],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 1.02, 0.153],
+      "size": [0.38, 0.22, 0.025],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

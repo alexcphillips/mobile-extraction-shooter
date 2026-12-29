@@ -8,6 +8,8 @@ import { group, prefab, r2 } from './mapkit/nodes.mjs';
 export const COMMAND_KEY = 'hotel-command-key';
 export const VOLTEX_KEY = 'voltex-server-key';
 export const DEPOSIT_KEY = 'bank-deposit-key';
+/** The mechanic depot's parts store. */
+export const PARTS_KEY = 'depot-parts-key';
 /** The decon point's two booths, one key (the laundromat, CA-9). */
 export const DECON_KEY = 'decon-booth-key';
 
@@ -64,6 +66,13 @@ const PIECES = [
   // the law firm's files: two drawers in the records room, two on the associates' floor
   ['office', 'archive-files', 'filing-cabinet', 'office-records-plan-chest-1', 144.6, 216.77, -90],
   ['office', 'associates-files', 'filing-cabinet', 'office-associates-desk-1', 140.52, 196.54, 90],
+  // The mechanic depot
+  ['depot', 'store-safe', 'office-safe', 'depot-store-metal-shelving-1', 102.45, 228.9, 90],
+  ['depot', 'shop-chest', 'tool-chest', 'depot-shop-workbench-1', 133.7, 234.4, -90],
+  ['depot', 'body-toolbox', 'toolbox', 'depot-body-car-on-stands-1', 126.5, 252.6, 15],
+  ['depot', 'bus-toolbox', 'toolbox', 'depot-bus-bus-on-lifts-1', 119.2, 199.6, -10],
+  ['depot', 'crew-locker', 'footlocker', 'depot-crew-folding-table-set-1', 131.4, 211.5, 0],
+  ['depot', 'foreman-pc', 'office-computer', 'depot-foreman-metal-desk-1', 116.1, 212.6, 180, DESK],
   // Bank
   // the bank's safe, in the locked deposit room (the user's call)
   ['bank', 'manager-safe', 'office-safe', 'bank-deposit-deposit-boxes-1', 119.4, 161.5, 180],
@@ -289,8 +298,8 @@ export function calderLoot(nodes, lib, prefabs) {
   tables(['hotel-command-folding-table-set-1'], blend('secrets-desk'));
   onDesk('hotel-command-metal-desk-1', blend('secrets-desk'), 0.9);
   L.fill('hotel-command-server-rack-1', blend('military-server'));
-  L.fill('hotel-loot-command-arms', blend('armory', 0.05));
-  L.fill('hotel-loot-post-arms', blend('armory', 0.05));
+  L.fill('hotel-loot-command-arms', blend('armory-crate', 0.05));
+  L.fill('hotel-loot-post-arms', blend('armory-crate', 0.05));
   // papers on the command room's side table, behind its key; the blend carries mythic intel
   L.spot('hotel-command-folding-table', 'hotel-command-intel', blend('secrets-cabinet'), {
     at: [0.5, 0],
@@ -659,19 +668,38 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('grocery-bedroom-office-computer-1', pc);
   L.fill('grocery-loot-flat-case', blend('personal-bag', 0.05));
 
-  // ---- Garage and gas station forecourt: trunks left open. Few on purpose (the user's call):
+  // ---- The mechanic depot (CA-15): the town's industrial place. Machine parts and tools through
+  // both halls, a few loose spares at the counter, and the costly ones behind the parts store's key.
+  const D = (s) => `depot-${s}`;
+  L.fill(L.ids(/^depot-(bus|service)-tool-chest-\d$/), blend('tool-chest'));
+  L.fill(D('loot-shop-chest'), blend('machine-shop'));
+  L.fill([D('loot-body-toolbox'), D('loot-bus-toolbox')], blend('toolbox', 0.09));
+  L.fill(D('loot-crew-locker'), blend('worker-locker'));
+  L.spots(L.ids(/^depot-bus-repair-bench-\d$/), blend('mechanic'), { chance: 0.6, under: 1.3 });
+  L.spots([D('service-repair-bench-1')], blend('mechanic'), { chance: 0.6, under: 1.3 });
+  L.spotLoot(L.ids(/^depot-shop-workbench-\d$/), blend('machine-shop'));
+  L.spotLoot(D('counter-issue-counter-1'), blend('service-counter'));
+  L.spotLoot(D('counter-issue-counter-2'), blend('mechanic-desk'));
+  L.spots([D('counter-metal-shelving-1'), D('counter-metal-shelving-2')], blend('mechanic'), { chance: 0.5, under: 1.3 });
+  onDesk(D('foreman-metal-desk-1'), blend('mechanic-desk'));
+  L.fill(D('loot-foreman-pc'), pc);
+  L.spotLoot(D('crew-kitchen-run-1'), blend('kitchen'));
+  L.fill(D('crew-fridge-v2-1'), mix({ 'fridge-food': 1 }, { empty: 0.4 }));
+  // the parts store: a bay in every other rack, and the safe the dear ones are kept in
+  for (const k of [1, 3, 4, 6]) L.spot(D(`store-bus-parts-rack-${k}`), D(`store-rack-loot-${k}`), blend('works-spares'), { at: [0.6, 0.27], under: 1.3 });
+  L.spots([D('store-metal-shelving-1')], blend('works-spares'), { under: 1.3 });
+  L.fill(D('loot-store-safe'), blend('works-safe'), SAFE);
+
+  // ---- The deck's and the gas station forecourt's trunks left open. Few on purpose (the user's call):
   // open trunks were a ninth of the map's containers and its least interesting loot.
-  const GARAGE_TRUNKS = [1, 7, 9, 17, 20, 26];
+  const DECK_TRUNKS = [1, 3, 4];
   L.swap(
     [
-      ...GARAGE_TRUNKS.map((n) => `garage-v${n}-car`),
+      ...DECK_TRUNKS.map((n) => `depot-deck-car-${n}`),
       ...['gas-lot-car-1', 'yard-5-car', 'yard-18-car'],
     ],
     'car-trunk-open',
   );
-  // parked nose in, their trunks to the aisle
-  for (const n of GARAGE_TRUNKS) L.turn(`garage-v${n}-car`, 180);
-  onDesk('garage-v30-metal-desk', blend('mechanic-desk'));
 
   // ---- The motor pool: the crews' kit, what the trucks run on.
   L.fill('motorpool-loot-tent-kit', each({ meds: 1 }, 0.2));
@@ -683,7 +711,7 @@ export function calderLoot(nodes, lib, prefabs) {
   });
 
   // ---- Checkpoint: the guards' entry-level kit.
-  L.fill('checkpoint-loot-arms', blend('armory', 0.05));
+  L.fill('checkpoint-loot-arms', blend('armory-crate', 0.05));
   L.spot('checkpoint-29-folding-table', 'checkpoint-29-loot', blend('army-stores'));
   L.spot('checkpoint-32-crate-pallet', 'checkpoint-32-loot', blend('army-stores'), {
     chance: 0.6,

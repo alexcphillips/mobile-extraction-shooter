@@ -216,12 +216,12 @@ describe('loot rules', () => {
   });
 
   // A safe is always a loot container (the user's rule): no safe placed as a prop. There is
-  // one safe, `office-safe` (the user's call): no second look for a richer one. It holds no
-  // container itself, so their searched look can swap in, so each
+  // one big safe, `office-safe`, and a small one for a desk, `desk-safe` (the user's calls): no
+  // second look for a richer one. Neither holds a container itself, so their searched look can swap in, so each
   // placement must make it one. It has no loot of its own either (the user's call): every
   // safe names the table or blend its room calls for.
   it('every safe is a loot container that names its own loot', () => {
-    const SAFES = new Set(['office-safe']);
+    const SAFES = new Set(['office-safe', 'desk-safe']);
     const bad = [];
     const walk = (where, nodes) => {
       for (const n of nodes ?? []) {

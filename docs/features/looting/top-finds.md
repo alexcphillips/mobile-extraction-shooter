@@ -31,7 +31,7 @@ Where mythics, paintings and the few items the Hangar leans on may turn up, so a
 - **Craftwork is antique and rare, never what a bag carries** *(user's call)*: `craftwork` holds nothing above rare, and rolls from the places that keep such things (deposit boxes, a museum, a pawn shop, a home), not from an evacuee's or a traveler's bag.
 - **Legendary files live in `classified-files` alone** *(user's call on tiers)*: `intel` holds working secrets up to epic, so a table rolled across a map can't turn up a top file. The blends for secret places (`secrets-cabinet`, `secrets-desk`, the safes) name `classified-files` at a small share.
 - **A spot for goods of any kind worth locking up rolls the `high-value-goods` blend**, a mix of the tier tables (`legendary-electronics`, `legendary-industrial`, `classified-files`), never a table that gathers top finds across categories.
-- **Secret files worth a safe are `classified-files`**, the richer tier of `intel`, and papers and cash someone locked away are `safekeeping`, the richer tier of `documents`: safes and locked rooms name them, an everyday drawer never does.
+- **Secret files worth a safe are `classified-files`**, the richer tier of `intel`, and papers someone locked away are `safekeeping`, the richer tier of `documents`: safes and locked rooms name them, an everyday drawer never does.
 
 ### Wanted in numbers
 

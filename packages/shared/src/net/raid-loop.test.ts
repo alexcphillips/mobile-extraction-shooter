@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CompiledMap } from '../content/compile';
 import { createGear } from '../sim/gear';
+import { CHEST, LEFT_LEG, RIGHT_LEG, STOMACH } from '../sim/health';
 import { predictOwn } from '../sim/predict';
 import { eyeHeight, eyeX, eyeZ, type PlayerInput, type SimState } from '../sim/state';
 import { TEST_ITEMS as items } from '../sim/test-items';
@@ -16,7 +17,7 @@ import {
   type RaidJoiner,
 } from './raid-loop';
 import { apply } from './sync';
-import type { Tally } from './raid-result';
+import { newTally, raidResult, type Tally } from './raid-result';
 
 const world = {
   terrain: {
@@ -723,6 +724,24 @@ describe('what the raid server takes from a player (C16)', () => {
     r.tick();
     // The median delay is 2 ticks, and 4 more are allowed (it claimed 14).
     expect(now - inside(r).inputs[you]!.seen!).toBe(2 + 4);
+  });
+
+  it('says how hurt a player was who got out alive, and nothing of a dead one', () => {
+    const { r, me } = begun();
+    me.health.hp[CHEST] = 40.12;
+    me.health.hp[LEFT_LEG] = 0;
+    me.health.hp[RIGHT_LEG] = 0.01;
+    me.health.bleeding[STOMACH] = true;
+    const alive = raidResult(r.sim, me, 'extracted', '', newTally(), new Map(), '');
+    expect(alive.body!.hp[CHEST]).toBe(40.2);
+    expect(alive.body!.hp[LEFT_LEG]).toBe(0);
+    expect(alive.body!.hp[RIGHT_LEG]).toBe(0.1);
+    expect(alive.body!.bleeding[STOMACH]).toBe(true);
+    // Its own copy: the sim goes on.
+    expect(alive.body!.bleeding).not.toBe(me.health.bleeding);
+    r.receive('a', { t: 'giveUp' });
+    r.tick();
+    expect(r.takeResults()[0]!.end.body).toBeUndefined();
   });
 
   it("keeps each shot as it was judged, for the player's result", () => {

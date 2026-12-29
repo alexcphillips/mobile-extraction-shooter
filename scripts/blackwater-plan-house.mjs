@@ -12,6 +12,28 @@ const T = 0.1;
 const ided = (id, nodes) => nodes.map((n, k) => ({ id: `${id}-${k + 1}`, ...n }));
 
 /**
+ * A tall room's wall that a low room shares, in two at the low ceiling: its light is baked at its corners,
+ * and the ones up over the low roof, out in the sun, lit a patch of the wall inside the low room. Called
+ * once the outside is dressed, which reads each wall whole.
+ */
+export const splitShared = ({ nodes, rooms }) => nodes.flatMap((w) => split(w, rooms));
+function split(w, rooms) {
+  if (w.type !== 'wall') return [w];
+  const [x, y, z] = w.pos, [len, h] = w.size, along = w.yaw ? 1 : 0;
+  const low = rooms.find(({ r, yt }) => {
+    const touches = Math.abs(r[1 - along] - (along ? x : z)) < 0.01 || Math.abs(r[3 - along] - (along ? x : z)) < 0.01;
+    const mid = along ? z : x;
+    return touches && yt > y + 0.1 && yt < y + h - 0.1 && Math.min(r[2 + along], mid + len / 2) - Math.max(r[along], mid - len / 2) > 0.3;
+  });
+  const cut = low && r2(low.yt - y);
+  if (!cut || w.openings.some((o) => o.bottom < cut && o.top > cut)) return [w];
+  return [
+    { ...w, size: [len, cut, w.size[2]], openings: w.openings.filter((o) => o.top <= cut) },
+    { ...w, pos: [x, r2(y + cut), z], size: [len, r2(h - cut), w.size[2]], openings: w.openings.filter((o) => o.bottom >= cut).map((o) => ({ ...o, bottom: r2(o.bottom - cut), top: r2(o.top - cut) })) },
+  ];
+}
+
+/**
  * The building before its outside is dressed.
  * @param {object} o
  * @param {any} o.plan its entry in the plan

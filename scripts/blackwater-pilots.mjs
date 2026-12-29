@@ -49,7 +49,7 @@ function roof() {
   return n;
 }
 
-const KIT = { 'duty desk': 'lock-desk', chair: 'office-chair', settle: 'ship-bench', 'chart table': 'chart-table', 'radio desk': 'ship-radio-desk', 'plan chest': 'plan-chest' };
+const KIT = { 'duty desk': 'metal-desk', chair: 'office-chair', settle: 'ship-bench', 'chart table': 'chart-table', 'radio desk': 'ship-radio-desk', 'plan chest': 'plan-chest' };
 
 /** The launch ashore, on her cradle, bow to the lane. */
 function yard() {
@@ -60,5 +60,5 @@ function yard() {
 export const PILOTS_RECTS = PLAN.rooms.map(({ rect: [a, b, c, d] }) => [a - T, b - T, c + T, d + T]);
 export function pilotsOffice() {
   const house = planHouse({ plan: PLAN, id: 'pilots', ground: GROUND, floor: FLOOR, colors: C, high: HIGH });
-  return [...house.nodes, ...planFurniture({ plan: PLAN, id: 'pilots', floor: FLOOR, kit: KIT, walls: { 'tide board': 'notice-board' } }), ...outside(house), ...roof(), ...yard()];
+  return [...house.nodes, ...planFurniture({ plan: PLAN, id: 'pilots', floor: FLOOR, kit: KIT, walls: { 'tide board': 'notice-board' }, yaws: { 'duty desk': 270 } }), ...outside(house), ...roof(), ...yard()];
 }

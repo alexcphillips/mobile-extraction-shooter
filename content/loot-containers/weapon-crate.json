@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "weapon-crate",
   "name": "Weapon crate",
-  "grid": [6, 3],
+  "grid": [6, 4],
   "loot": {
     "blend": "weapon-crate"
   },

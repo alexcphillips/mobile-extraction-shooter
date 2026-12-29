@@ -11,6 +11,8 @@ async function signedIn() {
   await client.register();
   // case-notes needs PMC level 2.
   await client.editProfile((p) => (p.xp = xpForLevel(3)));
+  // and the quests before it done
+  await client.finishQuestsBefore('case-notes');
   return client;
 }
 

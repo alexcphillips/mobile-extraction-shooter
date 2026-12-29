@@ -4,7 +4,7 @@
   "name": "Jacket",
   "grid": [2, 2],
   "loot": {
-    "blend": "jacket",
+    "blend": "coat-pockets",
     "empty": 0.5
   },
   "maxEmpty": 0.1

@@ -36,7 +36,7 @@ function lay({ name, rect }, r) {
     case 'parts bins': // back to back, out from the wall
       return [-1, 1].map((s) => ({ id: 'bin-shelving', x: mid.x + s * 0.3, z: mid.z, yaw: s * 90 }));
     case 'release': // the stores' yard door, let go from behind the counter: a short clack at the door, never an alarm (the user's call)
-      return [{ id: 'door-release-post', ...mid, yaw: 180, switch: { name: 'Yard door', useTime: 2, rows: [{ opens: 'rail-stores-yard-door', openNoise: 'gate-release' }] } }];
+      return [{ id: 'door-release-post', ...mid, yaw: 90, switch: { name: 'Yard door', useTime: 2, rows: [{ opens: 'rail-stores-yard-door', openNoise: 'gate-release' }] } }];
     case 'kitchen': // a sink and a counter, side by side
       return ['dorm-counter-sink', 'dorm-counter'].map((id, i) => piece(id, [x0, z0 + ((z1 - z0) * i) / 2, x1, z0 + ((z1 - z0) * (i + 1)) / 2], room));
     case 'key board':

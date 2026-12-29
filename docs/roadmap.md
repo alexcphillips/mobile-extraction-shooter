@@ -110,39 +110,30 @@ The design is [hangar.md](hangar.md). The material items and loot tables are the
 ## More Hangar modules (planned 2026-12-09 with the user)
 What each is for and gives is in [hangar.md](hangar.md) → More modules. They don't depend on each other, but HM-2 waits for scav runs.
 
-- [ ] **HM-1. Firing range.** A small flat map with targets at several distances, entered from the Hangar; a picker for the gun and its attachments by module level; nothing kept from it (no result sent to the server).
-- [ ] **HM-2. Scav quarters.** Built **only after the game's own scav runs are** (SR-1, Scav runs). **Verify the requirements with the user first:** what each level costs and gives. Their idea: shorter waits, and possibly better gear for the player's scav.
+- [ ] **HM-2. Scav quarters.** Built **only after scav runs are open and SR-6 has measured what they pay** (Scav runs, below). What it gives is in hangar.md. **Settle with the user first:** the levels and what each costs.
 - [ ] **HM-3. Trophy wall.** A page of slots and counters, items given up through the server, and what cosmetics it unlocks (ask the user; the game has none yet).
-- [ ] **HM-4. Training room.** **Confirm with the user first:** it breaks the rule that the Hangar never changes your character. Then settle the perks and build them in the sim. Starting points:
 
-  | Perk | Gain | Cost |
-  |---|---|---|
-  | Pack mule | Weight slows you from 32 kg | Shorter sprint |
-  | Marksman | Longer held breath | Slower stamina refill |
-  | Light foot | Quieter steps | Weight slows you from 20 kg |
-  | Runner | Longer sprint | Louder steps |
+## Firing range (tabled by the user; don't start it until they bring it back)
+- [ ] **FR-1. Test your loadout.** A button in the stash opens a small range to try what you're wearing. Free from the start, not a Hangar module *(user's call)*. Nothing is used up or brought out, and it gives no XP or quest progress (no result sent to the server). **Settle with the user first:** whether it also has a rack of vendor guns to try (Claude's suggestion: most guns are only bartered, so players trade for them blind), and which targets it has.
 
-## The Operations board (planned 2026-12-09 with the user)
-Loot buys something that happens in your next raid. The rules, and Manhunt's design, are in [hangar.md](hangar.md) → The Operations board. **Manhunt is agreed; the other events aren't yet.**
+## Injuries between raids (planned with the user)
+The design is [recovery.md](recovery.md): read it for every session here. **Settle its To confirm list with the user before RS-2** (the level costs before RS-4).
 
-- [ ] **OP-1. Verify the other events with the user, first.** No code. Go through the table below one at a time: keep, change or cut, and what each costs. Also confirm: at most two operations a raid with unused ones refunded, how that works when several players in a lobby pay, and which Power grid level unlocks what. Write the answers into hangar.md, then split OP-5 to fit.
+- [ ] **RS-1. Measure how hurt players extract.** The measuring is built: a raid's result keeps the body of a player who ended it alive (`RaidBody`), changing nothing for them. **Left:** once it's deployed and people have played on it, run `node scripts/raid-injuries.mjs`, go through the figures with the user, and set Doc's markup and the speed of rest. If nearly everyone comes out in the same state, rethink the feature before RS-2.
+- [ ] **RS-2. The body on the profile.** The format, migration and test; every raid ending in the table; deploying with the body you have; rest over time. Ships together with RS-3, or players would be hurt with no way to heal.
+- [ ] **RS-3. Healing.** Quick heal and Doc in shared code and on the server, with tests (the meds chosen, Doc always dearer than the meds, nothing taken from worn gear or the vault). The shared panel on the results screen and in the lobby, and the Deploy warning.
+- [ ] **RS-4. The Recovery station.** The module's three levels, faster rest by level, and its page. **Waits for** the user's costs.
 
-  | Event | Map | What you start | Why it's fair |
-  |---|---|---|---|
-  | Supply drop | Any | Fire a flare at one of several fixed drop points; a crate lands after a delay | Seen and heard by all, never near a spawn or extraction |
-  | Bank job | Calder | Cut into the deposit room: slow, the alarm ringing | You're stuck there while anyone can come; the key stays the quick, quiet way in |
-  | Crack the container | Blackwater | Cut open a sealed container in the container depot | As the Bank job, but in the open with many angles |
-  | Call out Jug | Blackwater | Sound a horn at a fixed spot; Jug comes to guard a cache there | He stays at that spot, so others can avoid him |
-  | Ship's safe | Blackwater | Start a timed safe on the cargo ship, which alerts the Captain's crew | The crew never leaves the ship, so only people aboard are affected |
+## Raid events (planned with the user)
+One event a raid, from the map's pool, the same for the whole lobby. The rules are in [features/raid-events.md](features/raid-events.md): read it for every session here. Manhunt is parked in [manhunt.md](manhunt.md).
 
-- [ ] **OP-2. Manhunt: the squad and the hunt.** In the sim: who they fight (a faction of their own in `factions.ts`, with other players left alone until they shoot), coming in at an edge, the rough fix on where you are, leaving when you're dead or out. Start from how squads are spawned (`startSquads` in `squads.ts`) and the Captain's fix (`skill.aboard`). Tests for each rule.
-- [ ] **OP-3. Manhunt: roles and clearing rooms.** The pusher, flanker and watcher, and the assault on a room. Today's grenade AI (`considerThrow` in `ai.ts`) can't do it: it won't throw within 10 m, while pushing, or without having just lost sight of you, and aims only straight at you. The pusher needs his own:
-  - stop beside the doorway while the others get in place, opening the door if it's shut;
-  - try random spots in the room, direct and off walls, and throw only if the simulated grenade (`predictThrow`) ends up in the room and he has cover from it;
-  - take cover, then enter right after it goes off. Three frags each raid, about 20 s apart.
-  - **Done when** a sim test has a player wait in a one-door room on each map and the squad clears it.
-- [ ] **OP-4. The board.** The module's card and page, operations as content, choosing one before a raid, the server taking the loot at deployment, Power grid unlocks, and Manhunt's squad kit and cost. Starting numbers: guns worth 60,000–80,000 with mostly epic gear, about 185,000 a member; the cost, 2 `portable-satcom` and 2 `radar-system-designs` (about 141,000).
-- [ ] **OP-5. The other events**, as OP-1 settles them. **Waits for** OP-1.
+- [ ] **EV-0. The bank, planned again from nothing.** The user is re-planning its place on the map and its whole layout, to hold the bank job. **Don't build `scripts/calder-bank-job-plan.mjs`**: it put a second vault into today's bank and was dropped. The place is settled (East Avenue, on the Haldane Street corner); the plan is `scripts/calder-bank-new-plan.mjs`, built once the user approves its sheet. The shut `market-annex` stays, trimmed to end at the bank's north wall; `ce-a` goes. The old site, the quest markers, the AI's stops and the loot move with it.
+  - **Read:** map-work.md; calder.md → Major places (Bank); level-design/planning-a-building.md.
+- [ ] **EV-1. Events, and the bank job for players.** A map's event pool as content, one rolled at the raid's start on the server and kept in the sim state (a checkpoint version step); pieces and loot that are there only when their event is on (the drill, the second vault's finds), collision and nav included; its icon and name on the map tab; the drill started and stopped by anyone, its progress kept, its sound with a reach (a switch's noise is heard map-wide today), and the second vault's door opening when it's through. The loot rates count the vault at its event's odds. **Not switched on in the live game until EV-2.** **Waits for** EV-0.
+- [ ] **EV-2. AI squads play the event.** The event as a stop on a squad's route, hearing it (the AI's hearing takes no part in switch noises today), the careful approach by both ways down, starting the drill, guarding while it runs, taking the find and leaving with it. A player's running drill is left running and fought over. Sim tests for each, and headless raids counting how often a squad comes, finishes and gets out.
+  - **Read:** features/ai.md.
+- [ ] **EV-3. Judge the bank job in play, with the user.** How long the drill takes, how often squads come, whether the lobby can be held and attacked, and what the second vault should pay. Settle this before building another event.
+- [ ] **EV-4. The rest of the pools.** Agree the table in raid-events.md → Open questions with the user, then one session an event, the Blackwater container first. **Waits for** EV-3.
 
 ## Calder (planned 2026-12-09 with the user)
 A five-party city map that sets the bar on its own: an abandoned evacuation point in a business district. Purpose, places and rules: [features/maps/calder.md](features/maps/calder.md). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs calder --compare port` before handing over.
@@ -151,6 +142,12 @@ A five-party city map that sets the bar on its own: an abandoned evacuation poin
 
 A review against the plan-first standards (map-work.md) found Calder passes its gates but its insides and outsides predate them. `node scripts/map-rooms.mjs calder --all` lists every room.
 
+- [ ] **CA-15. Calder's places, judged and re-planned** *(user's call: many are low quality beside Blackwater's)*. The streets, spawns, extracts, plaza and theme stay. First judge every place in the game by level-design/reviewing-a-poi.md and mark it keep, rework, replace or cut; then settle the site plan once, with the user; then rebuild one place at a time from its own plan sheet. **Ahead of CA-12 and CA-13**, which may be spent on buildings that go.
+  - **Decided** *(user's calls)*: the hunting store is deleted; the gas station's repair bay closes so the two don't compete; the bank is planned again from nothing (EV-0), its place settled in this site plan.
+  - **The site plan is approved** *(user's call)*: `node scripts/calder-rework-plan.mjs` draws it, a fire station in the southwest corner included. Build order: mechanic depot, bank, southwest corner, supermarket, then the rest; the hunting store stands until the fire station is ready. The bank's front doors go at the south end of its plot, where two squads' walks come out nearly even; at the north end the east spawn has it to itself.
+  - **The mechanic depot is built** (calder.md → Places). Next: the bank's plan (EV-0). The gas station's repair bay still has to close.
+  - **The hunting store takes with it** the southwest spawn's own place and Calder's scopes and civilian guns: decide where each goes before it's deleted.
+  - **Read:** map-work.md; calder.md; port-lessons.md.
 - [ ] **CA-12. Outsides that say what the building is.** The bank, the office's plaza face and the shops read as boxes with one sign beside the hotel, the museum and the hunting store; none is dressed with the kit (`dresser`). Each by exteriors.md, its own look, named from the street.
   - **Read:** exteriors.md; calder.md → Places.
 - [ ] **CA-13. Rooms the review found.** The shops' floors holding little for their size (one shop at a time from a plan in `scripts/calder-shop-plans.mjs`, each judged for its play first; all done but the west half of the gas station's forecourt, which is still open paving with long lines, where a car wash would need new prefabs; bot raids' extraction on Calder swings threefold from one shop's rebuild to the next at the default raid count, so judge a scav or spawn change here on a longer run).
@@ -249,12 +246,34 @@ Consumables that give **timed effects**: painkillers hide pain, injectors boost 
 ## Replays: recorded raids for admins
 Purpose, rules and open questions: [features/replays.md](features/replays.md). The raid server records each raid's inputs and the API's database keeps them; the same build runs it again exactly, with every character and each player's view. Admin only; there is no death replay (the user's call).
 
-- [ ] **RP-3. What the viewer lacks.** The board lists recorded raids and the viewer plays one through any connected player's eyes or a free camera over the whole raid (features/replays.md → The viewer). Still to do, in the user's order: the viewer running an old build's raid on its replay kit (features/replays.md → Analytics; the reader of raids' facts already does). First, on the deployed raid server: replay one real raid with `node scripts/recording.mjs <room> --remote` (it must say matched), watch it from the board's live side, and measure what recording adds to a tick and to the room's memory (coop.md C10) and a full raid's stored size.
+- [ ] **RP-3. What recording costs.** The viewer plays a raid on its own build's kit, with the player's screens (features/replays.md → The viewer), and real raids from the deployed raid server replay matched. Still to do: measure what recording adds to a tick and to the room's memory (coop.md C10) and a full raid's stored size.
   - **Read:** features/replays.md (The viewer, Open questions); features/admin-board.md; coop.md Phase 7 (C32, C33).
 
-## Scav runs (proposed 2026-11-12, design to confirm)
-- [ ] **SR-1. Play a raid as a scav.** **Verify the requirements with the user first** (the list below). Scav runs are open to everyone, without a Hangar module. A random scav kit (from the scav loadouts), on a cooldown, so losing your gear never locks you out and you can learn a map for free. **To decide:** cooldown length; whether scavs treat you as one of them (and what breaks that: shooting a scav); which maps, spawn points and how late in the raid you join; whether PMCs are hostile (yes, as now); what you can take home (all of it to the stash, as in Tarkov); quests and XP on a scav run or not; and how far the Scav quarters (hangar.md, HM-2) shorten the cooldown. Reuses scav loadouts, spawns and the AI's sides.
-  - **Read:** design/ai-scavs-pmcs-bosses.md; design/raids-and-maps.md; hangar.md.
+## Scav runs (design agreed with the user)
+A raid with a free random kit, for playing on after a loss and learning a map without risk. Open to everyone, without a Hangar module. **Don't start until the Hangar's upgrade costs are final and enough people play for raids to overlap** *(user's call)*. All numbers here are first guesses.
+
+**The rules**
+- **You keep 3 items, at most one of them rare or better** *(user's call)*. Chosen after extracting; the scav crew takes the rest, and the kit's own gun counts as a pick. Keeping everything would pay for loot volume with no stake and make the Hangar too easy.
+- **You join a raid part-way through,** in a seat freed by a player who died or left. A live raid is always tried first, then a prepared one (below).
+- **AI scavs are friendly until you hurt one,** then hostile for the rest of the raid. Bosses, AI PMCs and every player, other player scavs included, are hostile throughout.
+- **Nothing marks you as a player,** so others have to judge.
+- **Dying costs only the wait:** about 30 minutes from the end of the run.
+- **No XP, quests, leaderboards or vault.** A map's level limit still applies. Your body is a healthy one of its own ([recovery.md](recovery.md)).
+
+**Prepared raids, for when no live one has a seat** *(user's idea: snapshots of raids part-way through)*
+- **Made ahead from bot raids, never from real players' raids.** A real one would mint copies of players' gear, need its living players replaced, and be known to whoever played it.
+- **Several a map, saved at different minutes** (say 6, 9 and 12), and made again when the map, its loot or the shared code changes.
+- **On use:** a new random seed, loot rolled again in unsearched containers, and more containers emptied to match how often real players have searched each by that minute. Only those rates come from real raids.
+- **Never the same one twice running for a player,** and open to other scavs once started.
+- **It must not pay better than joining a live raid.** If it does, empty more containers.
+
+**The sessions**
+- [ ] **SR-1. Prove a bot raid can be saved and joined.** Bot raids already run on the raid server's own loop (`scripts/bot-raids/`). Save one part-way with `RaidLoop.checkpoint`, restore it with a new seed and no players, and put a new player in. Settle what happens to the scripted players and their kits, which mustn't become free high-value loot. If it can't work, rethink the prepared raids with the user before going on.
+- [ ] **SR-2. Sides for players.** A player on the scavs' side, and hurting one ending it (`packages/shared/src/sim/factions.ts` tells sides by the AI's faction, which players don't have). A checkpoint version step if the state changes. Tests for each pair of sides.
+- [ ] **SR-3. Joining a running raid.** The raid server lets no one join once a raid runs ([coop.md](coop.md)), so this changes that rule: finding a raid with a free seat and enough time left, a spawn out of every player's sight, the extracts a scav gets, and the player limit held.
+- [ ] **SR-4. Prepared raids.** The script that makes them, where they're stored, the search rates from real raids, and falling back to one. **Waits for** SR-1 and SR-3.
+- [ ] **SR-5. The run itself.** The kit, the wait, the button, and the picks on the results screen, with the server enforcing the wait and the picks.
+- [ ] **SR-6. Check what it pays.** A scav run's income an hour against a normal raid's, live and prepared, and how many raids each Hangar level takes with and without scav runs. If they shorten the whole Hangar by more than about 10–15%, cut the picks or lengthen the wait. **Before scav runs open to players.**
 
 ## App Store and monetization (planned 2026-11-12 with the user; just before an App Store release)
 The user's brief: **a few dollars** for extra vault squares, an extra stash page or containers, maybe other ideas. **No ads of any kind.** Opt-in ads for a convenience may come once there are a lot of players, **never forced**. Rules: design/overview.md → Monetization.

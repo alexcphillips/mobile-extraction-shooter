@@ -1,0 +1,247 @@
+{
+  "formatVersion": 3,
+  "id": "bus-engine",
+  "name": "Bus engine on a stand",
+  "tags": ["industrial", "vehicle"],
+  "colors": {
+    "steel": "#8d9296",
+    "dark": "#33373b",
+    "frame": "#565c61",
+    "block": "#6d7a5e",
+    "block-dark": "#4f5946",
+    "rust": "#7a5a44",
+    "stand": "#a8452f",
+    "tire": "#232426",
+    "belt": "#1f2022"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.1, 0.42, 0],
+      "size": [1.24, 0.6, 0.6],
+      "color": "block"
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 1.02, 0],
+      "size": [1.12, 0.14, 0.4],
+      "color": "block-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.16, 0],
+      "size": [0.26, 0.06, 0.3],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 1.16, 0],
+      "size": [0.26, 0.06, 0.3],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 1.16, 0],
+      "size": [0.26, 0.06, 0.3],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.3, 0],
+      "size": [0.92, 0.12, 0.44],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.84, 0.34],
+      "size": [1, 0.11, 0.12],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.7, 0.32],
+      "size": [0.1, 0.15, 0.08],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.7, 0.32],
+      "size": [0.1, 0.15, 0.08],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0.7, 0.32],
+      "size": [0.1, 0.15, 0.08],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.56, 0.84, 0.33],
+      "radius": 0.14,
+      "height": 0.18,
+      "sides": 10,
+      "color": "steel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.35, 0.51, -0.37],
+      "radius": 0.08,
+      "height": 0.3,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.08, 0.51, -0.37],
+      "radius": 0.08,
+      "height": 0.3,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.58, 0.58, 0],
+      "radius": 0.27,
+      "height": 0.12,
+      "sides": 12,
+      "color": "steel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.77, 0.5, 0],
+      "radius": 0.16,
+      "height": 0.1,
+      "sides": 10,
+      "color": "dark",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.77, 0.85, 0.1],
+      "radius": 0.1,
+      "height": 0.1,
+      "sides": 10,
+      "color": "dark",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.775, 0.55, 0.16],
+      "size": [0.05, 0.37, 0.08],
+      "color": "belt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.14, -0.36],
+      "size": [1.6, 0.08, 0.1],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.14, 0.36],
+      "size": [1.6, 0.08, 0.1],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.145, 0],
+      "size": [0.1, 0.07, 0.62],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.22, -0.34],
+      "size": [0.09, 0.34, 0.07],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.22, 0.34],
+      "size": [0.09, 0.34, 0.07],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.44, 0.145, 0],
+      "size": [0.1, 0.07, 0.62],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.44, 0.22, -0.34],
+      "size": [0.09, 0.34, 0.07],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.44, 0.22, 0.34],
+      "size": [0.09, 0.34, 0.07],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.035, -0.36],
+      "radius": 0.07,
+      "height": 0.07,
+      "sides": 8,
+      "color": "tire",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.035, 0.36],
+      "radius": 0.07,
+      "height": 0.07,
+      "sides": 8,
+      "color": "tire",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.65, 0.035, -0.36],
+      "radius": 0.07,
+      "height": 0.07,
+      "sides": 8,
+      "color": "tire",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.65, 0.035, 0.36],
+      "radius": 0.07,
+      "height": 0.07,
+      "sides": 8,
+      "color": "tire",
+      "collide": false,
+      "roll": 90
+    }
+  ]
+}

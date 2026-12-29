@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "armory-crate",
+  "name": "Armory crate",
+  "about": "An army post's arms crate: gun parts, sights, guns and full stacks of rounds.",
+  "mix": {
+    "tables": {
+      "weapons": 0.3,
+      "attachments": 0.85,
+      "optics": 0.15,
+      "ammo-crate": 0.6
+    },
+    "rolls": [2, 3],
+    "each": true
+  }
+}

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { addItem, createItem, type EndRaidRequest, type Gear } from '@mes/shared';
+import {
+  addItem,
+  createHealth,
+  createItem,
+  type EndRaidRequest,
+  type Gear,
+  type RaidBody,
+  xpForLevel,
+} from '@mes/shared';
 import { endFromServer } from './raids';
 import { loadItems } from './content';
 import { testEnv } from './test/d1';
@@ -362,6 +370,52 @@ describe('raids', () => {
     // A result for someone else's raid: the raid server names the account, never the phone.
     expect((await endFromServer(client.env, 'someone', raid!.id, end(profile.gear)))?.[0]).toBe(
       'not-found',
+    );
+  });
+});
+
+describe("a player's body at the end", () => {
+  const kept = async (body: unknown) => {
+    const env = testEnv();
+    const client = new TestClient(env);
+    await client.register();
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'calder' });
+    await client.ok('POST', `/raids/${raid!.id}/end`, {
+      ...end(profile.gear),
+      body: body as RaidBody,
+    });
+    const row = await env.DB.prepare('SELECT outcome, result FROM raids WHERE id = ?')
+      .bind(raid!.id)
+      .first<{ outcome: string; result: string }>();
+    expect(row!.outcome).toBe('extracted');
+    return (JSON.parse(row!.result) as EndRaidRequest).body;
+  };
+
+  it('is kept with the result', async () => {
+    const { hp, bleeding } = createHealth();
+    hp[4] = 0;
+    bleeding[1] = true;
+    expect(await kept({ hp, bleeding })).toEqual({ hp, bleeding });
+  });
+
+  it('is dropped when malformed, and the raid still counts', async () => {
+    const { hp, bleeding } = createHealth();
+    expect(await kept({ hp: hp.map((n) => n + 1), bleeding })).toBeUndefined();
+    expect(await kept({ hp: hp.slice(1), bleeding })).toBeUndefined();
+    expect(await kept({ hp })).toBeUndefined();
+  });
+});
+
+describe('a map locked to a PMC level', () => {
+  it('is refused below the level, and starts at it', async () => {
+    const client = new TestClient(testEnv());
+    await client.register();
+    const refused = await client.fails('POST', '/raids', { raid: 'test-locked' });
+    expect(refused.message).toBe('that map opens at level 2');
+    expect((await client.ok('GET', '/profile')).raid).toBeNull();
+    await client.editProfile((p) => (p.xp = xpForLevel(2)));
+    expect((await client.ok('POST', '/raids', { raid: 'test-locked' })).raid?.raid).toBe(
+      'test-locked',
     );
   });
 });

@@ -26,7 +26,7 @@ import { bank, bankHoles, bankOpenings } from './calder-bank.mjs';
 import { alley } from './calder-alley.mjs';
 import { SHUT_TOP, shutFront, tower } from './calder-blocks.mjs';
 import { checkpoint as checkpointNodes } from './calder-checkpoint.mjs';
-import { garage } from './calder-garage.mjs';
+import { depot } from './calder-depot.mjs';
 import { hotel } from './calder-hotel.mjs';
 import { hunting } from './calder-hunting.mjs';
 import { laundromat } from './calder-laundromat.mjs';
@@ -312,7 +312,7 @@ function place(p, k) {
 const BUILT = {
   hotel: () => hotel(SLAB),
   office: () => office(SLAB),
-  garage: () => garage(SLAB),
+  depot: () => depot(SLAB),
   bank: () => bank(SLAB),
   supermarket: () => market(SLAB),
   hunting: () => hunting(SLAB),
@@ -634,7 +634,7 @@ mixCars(map.nodes);
     'court-van',
     'checkpoint-31-box-van',
     'motorpool-3-armored-van',
-    'garage-v14-box-van',
+    'depot-service-box-van-1',
     // between places
     'street-queue-west-ave-134', // pharmacy and bank
     'street-parked-north-st-155', // laundromat and hotel

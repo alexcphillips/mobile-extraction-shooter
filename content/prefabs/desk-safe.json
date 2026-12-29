@@ -1,0 +1,80 @@
+{
+  "formatVersion": 3,
+  "id": "desk-safe",
+  "name": "Desk safe",
+  "tags": ["office"],
+  "colors": {
+    "plinth": "#1d1f22",
+    "body": "#2c2f34",
+    "door": "#3a3f46",
+    "steel": "#b9bfc4",
+    "accent": "#e8731a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.52, 0.02, 0.38],
+      "color": "plinth"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, 0],
+      "size": [0.52, 0.32, 0.38],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.31, 0.195],
+      "size": [0.46, 0.014, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.036, 0.195],
+      "size": [0.46, 0.014, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.223, 0.05, 0.195],
+      "size": [0.014, 0.26, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.223, 0.05, 0.195],
+      "size": [0.014, 0.26, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 0.194],
+      "size": [0.42, 0.26, 0.008],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.07, 0.18, 0.20400000000000001],
+      "radius": 0.04,
+      "height": 0.016,
+      "sides": 10,
+      "pitch": 90,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.115, 0.172, 0.207],
+      "size": [0.09, 0.018, 0.018],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

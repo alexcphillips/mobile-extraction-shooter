@@ -62,6 +62,7 @@ Each feature doc gets written in its own session: read the code for that feature
   - ◐ [looting/map-loot](features/looting/map-loot.md): giving a map its loot, how its spread is judged, keys and key rooms
   - ◐ [looting/in-raid](features/looting/in-raid.md): searching, reach and sight, items on the ground
 - ◐ [raids](features/raids.md): raid flow, spawns, waves, zones, extraction, switches, doors (started: extraction only)
+  - ◐ [raid-events](features/raid-events.md): one event a raid from the map's pool, which AI squads play too (planned, not built)
 - ☑ [vendors-and-quests](features/vendors-and-quests.md): vendors, barters, rep and levels, quests, XP
 - ☑ [market](features/market.md): the player market: listing, buying, escrow and collecting, and its transactions
 - ☑ [leaderboards](features/leaderboards.md): the Rankings page: boards, their scoring, periods and friends
@@ -100,6 +101,7 @@ These come from before this system. They are kept because no code holds what's i
 - [coop.md](coop.md): the multiplayer plan (PvP raids on Cloudflare).
 - [platforms.md](platforms.md): the plan for desktop (Steam) and phone apps.
 - [customization.md](customization.md): the plan for choosing your character's look (examples first).
+- [manhunt.md](manhunt.md): a squad that hunts you, parked by the user.
 - [hangar.md](hangar.md): the Hangar plan. Partly stale (crafting was removed for barters).
 
 ## The archive

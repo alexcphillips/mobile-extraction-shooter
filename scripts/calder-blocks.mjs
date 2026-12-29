@@ -62,7 +62,6 @@ const BLOCKS = {
     [1.1, 54, 'concrete'],
   ],
   'se-a': [[1, 34, 'brown']],
-  'garage-shops': [[1, 27, 'tan']],
   'office-annex': [
     [1.1, 30, 'brown'],
     [1, 22, 'brick'],
@@ -284,7 +283,7 @@ export function shutFront(p, k, street) {
             );
       }
       // an awning on some, left up
-      if ((i + k) % 3 === 0 && !(p.id === 'garage-shops' && f === 's'))
+      if ((i + k) % 3 === 0)
         put(
           `awning-${i}`,
           t - w - 0.2,

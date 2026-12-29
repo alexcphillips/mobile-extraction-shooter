@@ -93,7 +93,7 @@ const PIECES = {
       ['bunk-locker-2', 'footlocker', 593.3, 5.3, 388.3, -90],
       ['office-pc', 'office-computer', 578.58, 6.09, 383.6, 90],
       ['wash-cabinet', 'medicine-cabinet', 581.6, 5.3, 390.88, 180],
-      ['captain-safe', 'office-safe', 595.5, 8.5, 381, -90],
+      ['captain-safe', 'desk-safe', 593, 9.31, 385.25, 90], // on the desk, its door to the chair's side
       ['foredeck-toolbox', 'toolbox', 587.2, 5.3, 313.6, 0],
     ],
   ],
@@ -168,7 +168,7 @@ const PIECES = {
       ['wagon-crate', 'freight-crate', 423.2, 4.3, 149.3, 180],
     ],
   ],
-  'Tunnel ventilation house': ['tunnel', [['vent-chest', 'tool-chest', 446, 8.14, 160.4, 0]]],
+  'Tunnel ventilation house': ['tunnel', [['vent-chest', 'tool-chest', 452.9, 8.14, 156.97, 0]]],
   'Lock keeper': [
     'lock',
     [
@@ -183,6 +183,15 @@ const PIECES = {
       ['mess-bag', 'loot-backpack', 457.6, 2.16, 411.9, 90],
       ['gear-toolbox', 'toolbox', 468.6, 2.16, 411.6, -90],
       ['gear-cabinet', 'metal-cabinet', 469.4, 2.16, 407.2, -90],
+    ],
+  ],
+  // in the group's own frame: x 345 less the map's, z 58 less it, turned half round
+  Substation: [
+    'sub',
+    [
+      ['hall-chest', 'tool-chest', -35.88, 0.21, 16.7, 180],
+      ['lobby-toolbox', 'toolbox', -28.75, 0.21, 1.77, -90],
+      ['desk-pc', 'office-computer', -35.46, 4.36, -2.9, 0],
     ],
   ],
   'Divers workshop': [
@@ -207,7 +216,7 @@ const PIECES = {
   'Pilots office': [
     'pilots',
     [
-      ['duty-pc', 'office-computer', 329.5, 3, 301.6, 90],
+      ['duty-pc', 'office-computer', 329.5, 2.9, 301.25, -90],
       ['chart-laptop', 'laptop-bag', 333.9, 2.14, 309.2, -90],
       ['duty-bag', 'duffle-bag', 326.7, 2.14, 302.4, 90],
     ],
@@ -216,7 +225,7 @@ const PIECES = {
     'canteen',
     [
       ['fridge', 'fridge-v2', 330.6, 2.12, 281.1, -90],
-      ['freezer', 'chest-freezer', 323.6, 2.12, 288.4, 90],
+      ['freezer', 'chest-freezer', 323.6, 2.12, 287.5, 90],
     ],
   ],
   'Transit shed': [
@@ -323,10 +332,16 @@ export function blackwaterLoot(groups, lib, prefabs, groundAt) {
     blend('machine-shop'),
   );
   spots(
-    ['rail-1-machine-shop-2-in-1', 'rail-1-machine-shop-2-in-3', 'rail-1-machine-shop-2-in-4'],
+    ['rail-1-machine-shop-2-in-1'],
     blend('machine-shop'),
     { under: 1.3, chance: 0.5 },
   );
+  // on the mills' tables, clear of the head and the column: seen from the front and the side
+  spots(['rail-1-machine-shop-2-in-3', 'rail-1-machine-shop-2-in-4'], blend('machine-shop'), {
+    at: [0.48, 0.3],
+    under: 1.3,
+    chance: 0.5,
+  });
   spots(['rail-1-engine-hall-1-in-13'], blend('machine-shop'), { under: 1.5, chance: 0.5 });
   fill(['rail-1-engine-hall-1-in-8', 'rail-1-engine-hall-1-in-10'], blend('tool-chest'));
   fill('rail-loot-shop-cabinet', blend('machine-shop'));
@@ -426,6 +441,7 @@ export function blackwaterLoot(groups, lib, prefabs, groundAt) {
   fill(['ship-loot-bunk-locker-1', 'ship-loot-bunk-locker-2'], blend('sailor-kit', 0.1));
   spots(['ship-vehicle-engine-room-in-4'], blend('machine-shop'), { chance: 0.6 });
   spots(['ship-vehicle-control-room-in-5', 'ship-vehicle-control-room-in-6'], blend('boat-shop'), {
+    at: [0.1, 0.1], // the rack's bare stretch of shelf
     under: 1.6,
     chance: 0.5,
   });
@@ -442,7 +458,7 @@ export function blackwaterLoot(groups, lib, prefabs, groundAt) {
   spots(['ship-command-bridge-in-1'], blend('radio-room'), { chance: 0.6 });
   spots(['ship-command-bridge-in-2'], blend('boat-locker'), { chance: 0.6 });
   spots(['ship-command-radio-room-in-1'], blend('radio-room'), { at: [0.9, 0.1], chance: 0.6 });
-  fill('ship-loot-captain-safe', blend('private-safe'), SAFE);
+  fill('ship-loot-captain-safe', blend('desk-safe'), { kind: 'desk-safe', searched: 'desk-safe-open' });
   spots(['ship-command-captain-s-cabin-in-1'], blend('executive-desk'), { chance: 0.7 });
   spots(
     ['ship-command-captain-s-cabin-in-6', 'ship-command-captain-s-cabin-in-8'],
@@ -484,7 +500,9 @@ export function blackwaterLoot(groups, lib, prefabs, groundAt) {
     blend('watch-desk'),
     { chance: 0.4 },
   );
-  spots(['sub-metal-desk-2', 'sub-metal-desk-4'], blend('watch-desk'), { chance: 0.5 });
+  spots(['sub-metal-desk-2'], blend('watch-desk'), { chance: 0.5 });
+  fill('sub-loot-hall-chest', blend('tool-chest'));
+  fill('sub-loot-lobby-toolbox', blend('toolbox'));
   spots(['sub-switching-desk-1', 'sub-console-bank-1'], grid, { chance: 0.6 });
 
   // ---- Cable station: telecom racks and splicers' tools
@@ -570,7 +588,7 @@ export function blackwaterLoot(groups, lib, prefabs, groundAt) {
   fill(['divers-loot-shop-crate', 'divers-loot-shop-cabinet'], blend('salvage'));
   fill('divers-loot-suit-bag', blend('worker-locker'));
   fill('divers-loot-bay-kit', blend('ship-medic'));
-  spots(['divers-room-1-in-2', 'divers-room-1-in-3'], blend('salvage'), { chance: 0.9 });
+  spots(['divers-room-1-in-2', 'divers-room-1-in-3'], blend('boat-tools'), { chance: 0.9 }); // a bench holds tools; what came up off the wrecks is in the rack and the crate
   spots(['divers-room-1-in-4'], blend('salvage'), { under: 1.6, chance: 0.7 });
   fill('chandler-loot-store-crate', blend('boat-shop'));
   fill(['chandler-loot-shop-cabinet', 'chandler-loot-shop-toolbox'], blend('boat-shop')); // its shelves are full: nothing lies on them
@@ -579,7 +597,7 @@ export function blackwaterLoot(groups, lib, prefabs, groundAt) {
     chance: 0.6,
   });
   spot('pilots-room-1-in-1', 'pilots-duty-loot', blend('harbor-office'), {
-    at: [0.8, 0.2],
+    at: [-0.5, 0.1],
     chance: 0.6,
   });
   spots(['pilots-room-2-in-1', 'pilots-room-2-in-4'], blend('boat-locker'), { chance: 0.9 });

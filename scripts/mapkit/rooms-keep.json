@@ -23,6 +23,14 @@
       ],
       "y": 0.15,
       "why": "The office's fire exit: the east stair's foot run on to the outside door through a 3 m opening, not a room of its own (scripts/calder-office-plan.mjs)"
+    },
+    {
+      "at": [
+        118,
+        225.1
+      ],
+      "y": 0.15,
+      "why": "The mechanic depot's ramp up to the parking deck, walled either side: a way, not a room (scripts/calder-depot-plan.mjs)"
     }
   ]
 }

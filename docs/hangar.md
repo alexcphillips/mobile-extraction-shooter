@@ -7,7 +7,7 @@ The player's base between raids: modules you upgrade with loot for stash and vau
 - **Progress through bad runs.** Five deaths in a row still feel like progress if one early extract brought out the bolts the Power grid needed.
 
 ## Rules (the user's calls)
-- **The Hangar never changes your character, only what you can own** (the planned Training room would be the one exception, if the user confirms it: More modules, below). No stats (stamina, strength and so on), and nothing from outside a raid boosts one. Only items such as future booster injectors change how you play, and those are lost like any other item. Storage and vault size are the only lasting advantages.
+- **The Hangar never changes your character, only what you can own**. No stats (stamina, strength and so on), and nothing from outside a raid boosts one. Only items such as future booster injectors change how you play, and those are lost like any other item. Storage and vault size are the only lasting advantages.
 - **The Hangar doesn't print money.** There's no passive income module (no "Bitcoin farm").
 - **Inputs can be anything, vendor stock included.**
 - **Upgrades cost items, and money where a level says so.** The Secure locker's levels each cost money that rises every level, plus a barter-style mix of items (the user's call, 2026-12-11).
@@ -47,43 +47,17 @@ All in `PROFILE` (shared `profile.ts`). The starting stash and vault are small o
 ## More modules (planned; sessions in roadmap.md → More Hangar modules)
 Vendors are the repeatable economy (loot becomes gear); the Hangar is for permanent unlocks (loot becomes features and space). So each module's upgrade gives something to use, and it's fine for a module to be finished.
 
-### Firing range
-Try guns without risk. Most guns are only bartered, so players would otherwise trade for one blind. A small flat map, so it doesn't need a 3D Hangar.
-- **Level 1:** guns you own. **Level 2:** any gun a vendor sells. **Level 3:** any attachments on them.
-- Nothing comes out, nothing is used up, and it gives no XP or quest progress.
-
 ### Scav quarters
-Improves scav runs (a raid with a random free kit, on a cooldown), which are part of the game itself and built first (roadmap.md → Scav runs).
-- **Upgrades shorten the wait, and possibly give your scav better gear** *(user's call)*. What each level gives is the user's to confirm.
-- It mustn't become the safest way to make money.
+Improves scav runs (a raid with a random free kit, on a wait), which are part of the game itself and built first (roadmap.md → Scav runs).
+- **Its levels give a shorter wait** (never under about 15 minutes), **one or two more picks to take home, and a choice between two rolled kits.**
+- **Not better gear for your scav:** he'd meet players who paid for theirs while risking nothing.
+- **An exception to two rules above:** it's a small lasting gain in income, neither storage nor vault. So it mustn't become the safest way to make money, and each level is checked against what a normal raid pays.
 
-### Training room (the user to confirm)
-Perks: before a raid you pick from a few, **each a gain with a cost**, unlocked by PMC level. Levels add choices, not strength, so a veteran isn't stronger than a newcomer. **Not trainable skills:** they'd need new players weakened to leave room to grow, reward whoever is already ahead, and turn into chores.
-- **Level 1:** one perk slot. **Level 2:** more perks to pick from. **Level 3:** a second slot.
+### Recovery station
+Injuries carry over from a raid, and this makes recovering quicker and cheaper. It restores you to normal, never past it, so the rule that the Hangar never changes your character holds. The design is [recovery.md](recovery.md).
 
 ### Trophy wall
 Show off your best finds: a slot for each legendary or mythic item given up to it, and counters from raid results (PMC kills, boss kills, special doors opened). **Display and cosmetics only, never a perk.** The only open-ended module. No player kills until PvP exists.
-
-## The Operations board (planned; sessions in roadmap.md → The Operations board)
-A module where you spend loot on something that happens in your next raid. Barters turn loot into gear; this turns it into raids.
-
-### Rules
-- **An operation opens a fight people can choose to join, or puts the risk on whoever paid** *(user's call)*. Everything is judged as if strangers share the raid: nothing one player buys may be forced on the rest of the lobby (no fog, no changed conditions).
-- **You pay in loot when you deploy**, win or lose.
-- **Events at a place are started in the raid, at a set spot.** Everyone gets the same warning, anyone can take the reward, and the one who paid gets first move. Never near a spawn or an extraction, and with more than one way in, so nobody can camp the spot waiting for someone else to pay.
-- **The Power grid's level unlocks operations** (Claude's suggestion; the user keeps the Power grid).
-
-### Manhunt
-You pay to have an elite PMC squad hunt you: beat them and their gear is yours.
-- **Who they fight** *(user's call)*: your whole party, and nobody else. Scavs, PMCs, bosses and the squad all ignore each other. Another player is left alone unless they shoot the squad; then it fights that player.
-- **No markers on screen** *(user's call)*: the game draws no symbols pointing at people. Their arrival is a distant radio call that only the hunted party hears.
-- **They come at an edge, well away and out of every player's sight, after a head start** of about 6 minutes, varied so it can't be timed. At least 80 m away.
-- **They know roughly where you are, never exactly** *(user's call)*: the building, not the room; outdoors, a rough area. Refreshed now and then, so moving quietly shakes them for a while.
-- **Three, each with a role** *(user's call)*: the **pusher** closes in and clears rooms; the **flanker** comes from another side and waits for contact; the **watcher** hangs back with a longer-range gun over your way out. The last one alive turns cautious.
-- **Waiting in a one-door room never works** *(user's call)*. They don't file through the door: the watcher and flanker take their places, the pusher grenades the room, then they go in. Grenades again if you stay. Out of grenades, the pusher and flanker enter together.
-- **The pusher likes to open with a grenade** in any building or room fight *(user's call)*. It needn't be accurate, only end up in the room, thrown or bounced, and not at your feet every time. He takes cover from it, though AI can't be hurt by their own squad's grenades, or it looks like cheating.
-- **When you die or get out, they walk to an edge and leave**, lootable on the way.
-- **Expensive to start** *(user's call)*: their gear is rare to epic, mostly epic, so the cost is set against what their kits are worth. Guns have no rarity tiers, so theirs are picked by value. One hunt a raid.
 
 ## Removed: crafting (the user's call, 2026-11-17)
 The Gun workshop, Armor bench, Trauma bay and Munitions bench are gone, with recipes and crafting (profile format 23 drops `crafts` and their levels). The reason, so it isn't proposed again in another form: **it duplicated the vendors.** Every recipe made something a vendor sold, and turning loot into gear is the job of vendor barters (design/quests-and-vendors.md → Barters). Better repair kits, stimulants and higher-level rounds come from barters or loot.
@@ -95,6 +69,15 @@ Its contracts, drive decryption and the Flash drive and Hard drive items are gon
 - **Unlocking knowledge or map information goes against an even playing field.**
 
 The Encrypted USB drive is plain loot and stays.
+
+## Removed: the Operations board (the user's call)
+Loot paid before a raid for something that happens in it, never built. The reason, so it isn't proposed again in another form: **it was three ideas sharing a menu.** A use for valuable loot is the vendors' barters, places worth fighting over are the maps' own ([features/raid-events.md](features/raid-events.md)), and a harder raid on request is Manhunt, parked in [manhunt.md](manhunt.md).
+
+## Removed: the Training room (the user's call)
+Perks picked before a raid, never built. The reason, so it isn't proposed again in another form: **it changed your character**, which the Hangar never does, and its second perk slot would have made a veteran stronger than a newcomer.
+
+## Not a module: the firing range (the user's call)
+It's free from the start and opens from the stash, where you're wondering about your own loadout, so there's no upgrade to sell. The plan is in [roadmap.md](roadmap.md) → Firing range.
 
 ## Deferred
 - **Bio lab and hazard zones:** wait for a map that wants them. A named zone gets a hazard (radiation, or gas in a mall); inside it a dose builds that lowers your max HP until anti-rad meds clear it; a respirator or suit (an item, not a stat) slows it; the best loot sits behind it. The bio lab would craft filters and anti-rad meds.

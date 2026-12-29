@@ -22,7 +22,7 @@ export const ANTIQUITIES_KEY = 'blackwater-antiquities-key';
 // stairwells are walled all round, a door at the stair's foot and one at its head
 // a piece: [label, x0, z0, x1, z1, tall]; tall is eye-height cover; a name in brackets is solid but unlabeled
 const T = (name, x0, z0, x1, z1, tall = false) => ({ name, rect: [x0, z0, x1, z1], tall });
-// a door: [x, z, width, the axis its wall runs along, style]; style: door, open, outside, hatch
+// a door: [x, z, width, the axis its wall runs along, style]; style: door, open, outside, hatch; gone: no wall there at all, floor to ceiling
 // (vault over the counter), locked, gate (a barred or mesh gate)
 const D = (x, z, w, axis, style = 'door') => ({ x, z, w, axis, style });
 const H = (why, rect, extra = {}) => ({ name: '', why, loot: '', rect, kind: 'hall', things: [], ...extra });
@@ -67,7 +67,7 @@ export const FLOORS = [
       D(322.4, 408.4, 1, 'z'), // the seizure room's west door, off the hallway
       D(321.2, 412.8, 2.4, 'x', 'open'), // the hallway, open to the lobby
       D(335.5, 412.8, 5, 'x', 'open'), // the stair's foot, open to the lobby
-      D(325, 394.8, 1, 'z'), // the bonded store, off the north hall
+      D(325, 395.1, 8.6, 'z', 'gone'), D(321.5, 399.4, 7, 'x', 'gone'), // the bonded store, open to the north hall and the cross hall (the user's call)
       D(318, 395.1, 1.2, 'z', 'locked'), // the antiquities room, only through the bonded store
       D(327.4, 394.8, 1, 'z'), // the evidence store, off the north hall
     ],
@@ -80,8 +80,8 @@ export const FLOORS = [
         rect: [262, 388, 298, 412], kind: 'room', label: [277, 398.6], stair: [262.4, 394, 264.8, 401, 'south'],
         minus: [[293, 388, 298, 393], [262, 388, 270, 392], [278, 388, 287, 395], [287, 388, 293, 393], [269, 404, 283, 412], [289, 401.5, 298, 412]],
         things: [T('arch', 272.3, 389.6, 273.5, 390.3, true), T('arch', 274.5, 389.6, 275.7, 390.3, true), T('seized goods case', 288.2, 401.8, 288.88, 403.8),
-          // columns under the upper floor's edges: the atrium's corners and sides, the archive's and the closed block's corners, the security post's
-          ...[[267, 394.4], [272.5, 394.4], [267, 402], [272.5, 402], [277.75, 402], [283, 402], [280, 398.4], [288, 398.4], [292, 398.4]].map(([x, z]) => T('(column)', x - 0.25, z - 0.25, x + 0.25, z + 0.25, true))],
+          // columns under the upper floor's corners: the atrium's west two, the archive's, the closed block's, the security post's. Each stands in from the floor's edge so its head is whole under it
+          ...[[266.75, 394.15], [266.75, 402.25], [280.25, 398.15], [288.25, 398.15], [292, 398.4]].map(([x, z]) => T('(column)', x - 0.25, z - 0.25, x + 0.25, z + 0.25, true))],
       },
       {
         name: 'Waiting room', why: 'benches round the walls, by the front doors', loot: '', rect: [262, 388, 270, 392], kind: 'room', label: [266.4, 389.9],
@@ -89,7 +89,8 @@ export const FLOORS = [
       },
       {
         name: 'Declarations', why: 'where forms are filled and stamped: a row of desks', loot: 'office-pc', rect: [278, 388, 287, 395], kind: 'room', label: [282.5, 392.2],
-        things: [T('desk', 279.2, 389.6, 280.8, 390.5), T('desk', 281.7, 389.6, 283.3, 390.5), T('desk', 284.2, 389.6, 285.8, 390.5), T('forms shelf', 278.05, 392, 278.5, 394, true), T('filing', 286.35, 393.6, 286.95, 394.1)],
+        things: [T('desk', 279.2, 389.6, 280.8, 390.5), T('desk', 281.7, 389.6, 283.3, 390.5), T('desk', 284.2, 389.6, 285.8, 390.5), T('forms shelf', 278.05, 392, 278.5, 394, true),
+          T('queue rope', 280, 391.75, 281.9, 391.81), T('queue rope', 283.1, 391.75, 285, 391.81), T('notices', 278.05, 389.6, 278.15, 391.1), T('poster', 286.85, 390.4, 286.95, 391.6), T('plant', 286.1, 393.9, 286.7, 394.5)],
       },
       {
         name: 'Duty office', why: 'inside the staff door: desk, key board', loot: 'office-desk', rect: [287, 388, 293, 393], kind: 'room', label: [289.8, 391.3],
@@ -97,8 +98,8 @@ export const FLOORS = [
       },
       {
         // part of the hall, not a room of its own (the user's call): walls framing a wide opening on each side
-        name: '', why: 'part of the Long Room, open north and west, bulletproof glass the same size in its east wall; the building\'s standby power, no loot: plant that reads as plant, never door-fronted cabinets', loot: '', rect: [269, 404, 283, 412], kind: 'room', label: [276, 405.4], bulletproof: [[283, 405.5, 283, 410.5]],
-        things: [T('bunker-generator', 274.15, 407.2, 277.85, 408.9, true), T('battery-rack', 271.6, 411.15, 274, 411.95, true), T('battery-rack', 274.8, 411.15, 277.2, 411.95, true), T('battery-rack', 278, 411.15, 280.4, 411.95, true), T('cable-drum', 269.2, 404.2, 270.3, 405.7, true)],
+        name: '', why: 'part of the Long Room, open north and west, bulletproof glass the same size in its east wall; the building\'s standby power and its one server: plant that reads as plant, never door-fronted cabinets', loot: 'server', rect: [269, 404, 283, 412], kind: 'room', label: [276, 405.4], bulletproof: [[283, 405.5, 283, 410.5]],
+        things: [T('bunker-generator', 274.15, 407.2, 277.85, 408.9, true), T('battery-rack', 271.6, 411.15, 274, 411.95, true), T('battery-rack', 274.8, 411.15, 277.2, 411.95, true), T('battery-rack', 278, 411.15, 280.4, 411.95, true), T('cable-drum', 269.2, 404.2, 270.3, 405.7, true), T('server', 281.25, 411.2, 281.9, 411.9, true)],
       },
       {
         name: 'Inspection', why: 'goods brought in by the south and yard doors, opened on the tables', loot: 'smuggler-bag', rect: [289, 401.5, 298, 412], kind: 'room', label: [293.5, 404.4],
@@ -125,11 +126,11 @@ export const FLOORS = [
         ],
       },
       {
-        name: 'Bonded store', why: 'racks of goods held in bond, pallets waiting to be logged; the antiquities room\'s locked door', loot: 'bonded-store',
+        name: 'Bonded store', why: 'racks of goods held in bond along the north wall, pallets waiting to be logged stacked by the west one, the floor clear to the halls; the antiquities room\'s locked door', loot: 'bonded-store',
         rect: [318, 390.8, 325, 399.4], kind: 'room',
         things: [
           T('rack', 318.6, 391, 321.5, 392.1, true), T('rack', 321.9, 391, 324.8, 392.1, true),
-          T('pallet', 320.5, 394.8, 322.5, 396.8), T('crate', 322.5, 397.6, 324.2, 398.7),
+          T('pallet', 318.2, 396.2, 319.4, 398.8), T('crate', 319.75, 396.65, 320.85, 398.35),
         ],
       },
       {
@@ -137,7 +138,7 @@ export const FLOORS = [
         rect: [312, 390.8, 318, 399.4], kind: 'room', key: true, walls: { n: 'no window', w: 'no window' },
         things: [
           T('painting racks', 312.5, 391, 317.5, 391.6, true),
-          T('display case', 313, 394, 314.2, 396.2), T('statue plinth', 315.8, 394.2, 316.6, 395),
+          T('display case', 313, 394, 314.2, 396.2), T('statue plinth', 312.2, 392.3, 313, 393.1),
           T('relic crate', 313, 397.6, 314.6, 398.8), T('relic crate', 315.6, 397.8, 317, 398.9),
         ],
       },
@@ -145,7 +146,7 @@ export const FLOORS = [
         name: 'Evidence store', why: 'rows of sealed evidence, the cataloging table; scanner control\'s floor has come down into it', loot: 'records-cabinet, smuggler-bag',
         rect: [327.4, 390.8, 338, 399.4], kind: 'room',
         things: [
-          ...[329.5, 332.5].map((x) => T('evidence shelves', x, 391.8, x + 1, 395.4, true)),
+          ...[329.5, 332.5].map((x) => T('evidence shelves', x, 391.8, x + 1, 394.2, true)),
           T('cataloging table', 335.6, 391.8, 336.8, 393.6), T('rubble', 336, 397, 337.4, 398.4),
         ],
         // the collapsed slab from scanner control comes down here: its high end at the west, its foot at the east
@@ -166,7 +167,7 @@ export const FLOORS = [
         rect: [322.4, 406.4, 333, 412.8], kind: 'room',
         things: [
           T('shelving', 323, 406.5, 326.1, 407, true), T('shelving', 327, 406.5, 330.1, 407, true), T('shelving', 332.45, 407.3, 332.95, 410.4, true),
-          T('crate', 323, 410.3, 324.7, 411.4), T('pallet', 329.5, 410.1, 331.5, 412.1),
+          T('crate', 323, 411.55, 324.7, 412.65), T('pallet', 329.5, 410.1, 331.5, 412.1),
           T('haul table', 326, 409.1, 327.8, 409.8),
         ],
       },
@@ -200,7 +201,7 @@ export const FLOORS = [
       D(292, 394.3, 1.6, 'z', 'open'), D(293.1, 398.4, 1.6, 'x', 'open'), // the security post, open to the gallery on two sides
       D(265, 405, 0.9, 'x'), D(272, 408.5, 0.9, 'z'), // seized cash, off the gallery and through the drug lab
       D(282, 409.5, 1.1, 'z'), // the cold store, off the lab's back corner
-      D(272, 403.5, 1, 'z'), D(288, 403.5, 1, 'z'), // records, off the west part of the south gallery and the east gallery: the way round the atrium's south side
+      D(272, 403.5, 3, 'z', 'gone'), D(288, 403.5, 3, 'z', 'gone'), // the drug lab, open at both ends to the galleries: the way round the atrium's south side (the user's call)
       D(291, 405, 1, 'x'), // the director's office, off the east gallery, near the bridge and the U stair's head
       D(294, 410.5, 0.9, 'z', 'locked'), // the director's strongroom, only through the director's office
       D(298, 402.5, 1.6, 'z', 'open'), D(312, 402.5, 1.6, 'z', 'open'), // the bridge, into the house's east gallery and the west hall
@@ -210,7 +211,7 @@ export const FLOORS = [
       D(314.4, 400.6, 4.4, 'z', 'open'), // its west wall, collapsed onto the hall where the bridge lands
       D(316, 397.2, 0.9, 'x'), // the file room, only through the conference room (unlocked)
       D(331.1, 393.2, 7.4, 'x', 'open'), D(335.6, 395.7, 3.4, 'z', 'open'), // scanner control's collapsed north and east walls
-      D(330.5, 404, 1, 'x'), // scan review, off the cross hall
+      D(330.9, 404, 9.4, 'x', 'gone'), D(335.6, 401.3, 5.4, 'z', 'gone'), // scan review, open to the cross hall and the east hall (the user's call)
       D(316, 406.4, 1, 'x'), // intelligence, off the cross hall
       D(326, 406.4, 1, 'x'), // the analysts, off the cross hall
     ],
@@ -241,10 +242,11 @@ export const FLOORS = [
       // a closed block in the atrium's northeast corner, under the case room: the open part is an L
       { name: '', why: 'closed, no way in', loot: '', rect: [285, 394.4, 288, 398.4], kind: 'solid', things: [] },
       {
-        name: 'Archive', why: 'off the north gallery, against the atrium: file shelving; no cabinet, since it has no desk', loot: 'documents',
+        name: 'Archive', why: 'off the north gallery, against the atrium: file shelving and a server; no cabinet, since it has no desk', loot: 'documents; server',
         rect: [280, 394.4, 285, 398.4], kind: 'room',
         things: [
           T('shelving', 280.05, 395.6, 280.55, 398.35, true), T('shelving', 281.2, 397.85, 284.4, 398.35, true),
+          T('server', 284.25, 395.05, 284.9, 395.75, true),
         ],
       },
       {
@@ -268,7 +270,7 @@ export const FLOORS = [
       {
         name: 'Cold store', why: 'the walk-in refrigerated store for drug samples: insulated panel walls, a heavy steel door (unlocked), wire shelves; only through the lab', loot: 'pharmacy',
         rect: [282, 407, 288, 412], kind: 'room', label: [285, 409.2], walls: { s: 'no window' },
-        things: [T('wire shelves', 283.4, 407.05, 287.4, 407.65, true), T('wire shelves', 283.4, 411.35, 287.4, 411.95, true), T('sample crates', 286.7, 408.8, 287.9, 410.2)],
+        things: [T('wire shelves', 283.4, 407.05, 287.4, 407.65, true), T('wire shelves', 283.4, 411.35, 287.4, 411.95, true)],
       },
       // three long, shallow rooms along the north face, windows on the road, each off the north gallery
       {
@@ -282,7 +284,7 @@ export const FLOORS = [
       {
         name: 'Radio room', why: 'the radio desk along the windows, equipment racks', loot: 'tech-desk',
         rect: [267, 388, 278, 392], kind: 'room',
-        things: [T('radio desk', 272.3, 388.3, 276.3, 389.1), T('equipment rack', 277.3, 388.4, 277.9, 389.4, true), T('equipment rack', 277.3, 389.5, 277.9, 390.5, true)],
+        things: [T('equipment rack', 267.1, 388.2, 267.7, 389.2, true), T('equipment rack', 267.1, 389.3, 267.7, 390.3, true), T('radio desk', 272.3, 388.3, 276.3, 389.1), T('equipment rack', 277.3, 388.4, 277.9, 389.4, true), T('equipment rack', 277.3, 389.5, 277.9, 390.5, true)],
       },
       {
         name: 'Case room', why: 'against the atrium\'s wall, the hall round it: a case board, a desk', loot: 'office-desk, secrets-desk',
@@ -290,19 +292,19 @@ export const FLOORS = [
         things: [T('case board', 283, 391.2, 283.1, 393.6), T('desk', 284.8, 393.3, 286.6, 394.2)],
       },
       {
-        name: 'Director', why: 'the corner office, no windows: desk, meeting table; the strongroom door behind it', loot: 'executive-desk',
+        name: 'Director', why: 'the corner office, no windows: the desk with a small safe on it; the strongroom door behind it', loot: 'executive-desk; desk-safe',
         rect: [288, 405, 294, 412], kind: 'room', walls: { s: 'no window' },
         things: [
-          T('desk', 289.3, 409.1, 292.5, 410.4), T('armchair', 290.4, 410.9, 291.3, 411.7), T('bookcase', 288.1, 405.9, 288.6, 409, true),
-          T('meeting table', 292, 406.4, 293.8, 407.5),
+          T('desk', 289.3, 409.1, 292.5, 410.4), T('bookcase', 288.1, 405.9, 288.6, 409, true),
         ],
       },
       {
-        name: 'Strongroom', why: 'locked, through the director\'s office only: the vault, the evidence server, high-value loot loose on the shelves', loot: 'office-safe (vault); server-highend; high-value (loose, several)',
+        name: 'Strongroom', why: 'locked, through the director\'s office only: the vault by the door; behind a barred grille, its gate slid open, the evidence server, the light table where valuables are examined, high-value loot loose on the shelves', loot: 'office-safe (vault); server-highend; high-value (loose, several)',
         rect: [294, 405, 298, 412], kind: 'room', key: true, walls: { s: 'no window', e: 'no window' },
         things: [
           T('vault', 296.4, 410.3, 297.9, 411.9, true), T('server', 294.6, 405.2, 295.3, 406, true),
-          T('shelving', 297.4, 405.3, 297.9, 408.4, true),
+          T('shelving', 297.4, 405.3, 297.9, 408.4, true), T('light table', 294.15, 406.05, 295, 408.05),
+          T('grille', 295.9, 408.6, 297.9, 408.75, true),
         ],
       },
       { name: 'Bridge', why: 'enclosed, glazed both sides; cover staggered', loot: '', rect: BRIDGE, kind: 'bridge', walls: { n: 'glass', s: 'glass' },
@@ -363,10 +365,11 @@ export const FLOORS = [
         ],
       },
       {
-        name: 'Analysts', why: 'over the seizure room: desks, the seizure files; two windows you climb out of onto the lobby roof', loot: 'office-desk, secrets-cabinet',
+        name: 'Analysts', why: 'over the seizure room: the case files shelved along the blank wall, the berth board, and the chart table, plotter and plan chest they followed the ships with; the last desk left in use; two windows you climb out of onto the lobby roof', loot: 'office-desk, secrets-cabinet',
         rect: [323.8, 406.4, 333, 412.8], kind: 'room',
         windows: [[324.6, 412.8, 326.6, 412.8], [329.6, 412.8, 331.6, 412.8]], // low sills onto the roof, like intelligence's
-        things: [T('desk block', 325, 408.8, 328.2, 410.6), T('desk', 329.5, 409.3, 331.1, 410.2)],
+        things: [T('file shelves', 323.85, 407.3, 324.35, 412.25, true), T('desk', 329.5, 409.3, 331.1, 410.2),
+          T('map table', 326.2, 409.1, 328.6, 410.3), T('plotter', 328.2, 406.55, 329.9, 407.25), T('plan chest', 330.3, 406.55, 331.6, 407.9), T('berth board', 332.85, 408.1, 332.95, 411.1)],
       },
       { name: 'Stair', why: '', loot: '', rect: [333, 406.4, 338, 412.8], kind: 'stairwell', things: [], stairs: [[333, 406.4, 338, 412.8, 'north']] },
     ],
@@ -419,7 +422,7 @@ export function rooms(floor) {
 
 // ---- the sheet ----
 const FILL = { solid: '#9a9a96', stairwell: '#ffffff', yard: '#f7f7f4', room: '#e3d6b4', restroom: '#c9d3b2', hall: '#f4f2ec', void: '#8d939a', bridge: '#dfe7ee', roof: '#d6d3cb', key: '#d9b1a6', public: '#eceae2' };
-const DOOR = { door: '#e8842c', open: '#f4f2ec', outside: '#c0392b', hatch: '#b07cc6', locked: '#7a2e2e', gate: '#555', window: '#3d8fd1' };
+const DOOR = { gone: '#f4f2ec', door: '#e8842c', open: '#f4f2ec', outside: '#c0392b', hatch: '#b07cc6', locked: '#7a2e2e', gate: '#555', window: '#3d8fd1' };
 const EDGE = { glass: '#3d8fd1', bars: '#555', mesh: '#777', counter: '#b07cc6', 'no window north of the bridge': '#c0392b', 'no window': '#c0392b' };
 const S = 18;
 const VIEW = [260, 376, 342, 420];

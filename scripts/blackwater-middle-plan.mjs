@@ -32,7 +32,7 @@ export const BUILDINGS = [
     ] },
   { id: 'pilots', name: 'Pilots\' office', h: 3.4, note: 'radios, charts', doors: [D(334.5, 299.6, 1.4, 'z', 'outside'), D(326, 305.4, 1.4, 'z', 'outside'), D(332.4, 304, 1.4, 'x', 'open')],
     rooms: [
-      room('Duty room', [326, 298, 334.5, 304], [T('duty desk', 329, 299.6, 330, 302.4), T('chair', 328.1, 300.7, 328.7, 301.3), T('settle', 326.6, 303.2, 329.6, 303.8), T('tide board', 326.2, 299.4, 326.5, 302.4, true)], [[334.5, 301.2, 334.5, 303.2]]),
+      room('Duty room', [326, 298, 334.5, 304], [T('duty desk', 329.1, 300.25, 329.9, 301.75), T('chair', 328.1, 300.7, 328.7, 301.3), T('settle', 326.6, 303.2, 329.6, 303.8), T('tide board', 326.2, 299.4, 326.5, 302.4, true)], [[334.5, 301.2, 334.5, 303.2]]),
       room('Chart and radio room', [326, 304, 334.5, 310], [T('chart table', 329.2, 306, 331.6, 307.2), T('radio desk', 328, 309, 331.6, 309.8), T('chair', 329.5, 308.1, 330.1, 308.7), T('plan chest', 333.1, 306.6, 334.4, 308)]),
     ] },
   { id: 'divers', name: 'Divers\' workshop', h: 6, note: 'tools, salvage', doors: [D(338.5, 319, 4, 'z', 'outside'), D(336.8, 331, 1.6, 'x', 'outside'), D(316.5, 317.6, 1.4, 'z', 'outside'), D(325.5, 321.4, 1.6, 'z'), D(325.5, 328, 2, 'z', 'open'), D(331.6, 325, 5, 'x', 'open')],

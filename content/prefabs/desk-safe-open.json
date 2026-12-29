@@ -1,0 +1,96 @@
+{
+  "formatVersion": 3,
+  "id": "desk-safe-open",
+  "name": "Desk safe (open)",
+  "tags": ["office"],
+  "colors": {
+    "plinth": "#1d1f22",
+    "body": "#2c2f34",
+    "door": "#3a3f46",
+    "steel": "#b9bfc4",
+    "accent": "#e8731a",
+    "inside": "#141518",
+    "goods": "#c9a43a",
+    "goods-b": "#6fa06a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.52, 0.02, 0.38],
+      "color": "plinth",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, 0],
+      "size": [0.52, 0.32, 0.38],
+      "color": "body",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.31, 0.195],
+      "size": [0.46, 0.014, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.036, 0.195],
+      "size": [0.46, 0.014, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.223, 0.05, 0.195],
+      "size": [0.014, 0.26, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.223, 0.05, 0.195],
+      "size": [0.014, 0.26, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 0.193],
+      "size": [0.42, 0.26, 0.005],
+      "color": "inside",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.065, 0.05, 0.203],
+      "size": [0.17, 0.07, 0.015],
+      "color": "goods-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.105, 0.05, 0.203],
+      "size": [0.09, 0.05, 0.015],
+      "color": "goods",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.233, 0.05, 0.406],
+      "size": [0.034, 0.26, 0.408],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.258, 0.17, 0.53],
+      "size": [0.015, 0.02, 0.08],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

@@ -207,6 +207,17 @@ export interface EndRaidRequest {
   death?: RaidDeath;
   /** Their shots as the raid server judged them (RaidShots). Left out when they fired none. */
   shots?: RaidShots;
+  /** How hurt they were as it ended, if alive (RaidBody). Set by the raid server; only measured so far. */
+  body?: RaidBody;
+}
+
+/**
+ * A player's body as their raid ended, kept with the result (docs/recovery.md, RS-1): what
+ * scripts/raid-injuries.mjs reports. By zone, in the order of sim/health.ts ZONE_NAMES.
+ */
+export interface RaidBody {
+  hp: number[];
+  bleeding: boolean[];
 }
 
 /** The most ShotMarks kept for a raid: the latest, so a death's last fight is there. */

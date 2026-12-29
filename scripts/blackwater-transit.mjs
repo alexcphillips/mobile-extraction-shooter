@@ -6,7 +6,7 @@
 // the timber ground is the broken one beside it. Two timber trailers wait up the berth's road, for
 // whoever walks down from the rail depot. Its loot is blackwater-loot.mjs.
 import { BUILDINGS, PIECES } from './blackwater-middle-plan.mjs';
-import { planFurniture, planHouse } from './blackwater-plan-house.mjs';
+import { planFurniture, planHouse, splitShared } from './blackwater-plan-house.mjs';
 import { dresser } from './mapkit/cladding.mjs';
 import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
 
@@ -92,6 +92,6 @@ function ground() {
 export const TRANSIT_RECTS = PLAN.rooms.map(({ rect: [a, b, c, d] }) => [a - T, b - T, c + T, d + T]);
 export function transitShed() {
   const house = planHouse({ plan: PLAN, id: 'transit', ground: GROUND, floor: FLOOR, colors: C, high: HIGH, heights: { 'Tally office': OFFICE_H }, cartH: 4.2 });
-  return [...house.nodes, ...third(planFurniture({ plan: PLAN, id: 'transit', floor: FLOOR, kit: KIT, walls: { notices: 'notice-board' } })), ...outside(house), ...roofs(), ...overhead()];
+  return [...splitShared(house), ...third(planFurniture({ plan: PLAN, id: 'transit', floor: FLOOR, kit: KIT, walls: { notices: 'notice-board' } })), ...outside(house), ...roofs(), ...overhead()];
 }
 export const timberGround = () => third(ground());

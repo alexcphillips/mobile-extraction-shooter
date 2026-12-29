@@ -212,7 +212,7 @@ const GAPS = {
     ['ad-shelter', 78.8, 214, 90],
     ['ad-shelter', 101.2, 120, -90],
   ],
-  // the lane between the garage and the annex
+  // the lane between the depot and the annex
   'garage-lane': [
     ['dumpster', 141, 238, 90],
     ['crate-pallet', 147, 246],
@@ -252,7 +252,7 @@ const GAPS = {
     ['car', 334, 189, 92],
     ['dumpster', 310.6, 176, 90],
   ],
-  // barriers pulled across West Avenue either side of the garage ramp
+  // barriers pulled across West Avenue either side of the depot's extract
   ramp: [
     ['jersey-barrier', 90, 229],
     ['jersey-barrier', 93.6, 229.4, 10],

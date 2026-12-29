@@ -17,6 +17,7 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 
 ### Closing a map
 - A map can be switched off or on for everyone without a deploy, from the admin board (`scripts/admin.mjs`). The server refuses new raids there and the menu shows it closed; raids under way carry on.
+- A map can need a PMC level (`minLevel` in its raid file) *(user's call)*. The menu grays it out below that, every member of a party needs the level, and the server refuses a raid start under it. Keep it at or below the level of the first quest that sends a player there.
 - A map still being built (`dev` in its raid file) is closed in the live game until it's switched on.
 - A draft (a dev raid tagged `draft`: terrain drafts to compare, not a map being built) never ships: its map and nav bake stay out of production builds (`packages/client/draft-maps.mjs`), so drafts cost the download nothing and can't be switched on in the live game. They're seen on the dev server.
 

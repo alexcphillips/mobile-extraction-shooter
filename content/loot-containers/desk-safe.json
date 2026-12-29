@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "desk-safe",
+  "name": "Desk safe",
+  "grid": [3, 3],
+  "maxEmpty": 0
+}

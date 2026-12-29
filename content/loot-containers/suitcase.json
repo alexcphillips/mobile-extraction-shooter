@@ -4,7 +4,7 @@
   "name": "Suitcase",
   "grid": [3, 3],
   "loot": {
-    "blend": "suitcase"
+    "blend": "personal-bag"
   },
   "maxEmpty": 0.1
 }

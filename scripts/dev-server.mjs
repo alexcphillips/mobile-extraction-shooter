@@ -4,7 +4,7 @@
 // items or a stale map. Wrangler reloads when the bundle changes; a raid started after the
 // assets are rebuilt runs on the new map.
 import { spawn } from 'node:child_process';
-import { watch } from 'node:fs';
+import { readdirSync, statSync, utimesSync, watch } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bundleContent from './bundle-content.mjs';
@@ -53,6 +53,26 @@ function rebuildAssets() {
     }
   });
 }
+
+// Any other wrangler command run in these packages (a deploy) deletes build folders over a day
+// old, this server's among them: every rebuild then fails and it goes on serving old code and
+// content. So the folders made since this server started are kept looking new.
+const started = Date.now();
+const KEEP_FRESH_MS = 60 * 60 * 1000;
+function keepBuildFolders() {
+  for (const pkg of ['server', 'raid']) {
+    const tmp = join(here, '../packages', pkg, '.wrangler/tmp');
+    try {
+      for (const name of readdirSync(tmp)) {
+        const dir = join(tmp, name);
+        if (statSync(dir).birthtimeMs >= started) utimesSync(dir, new Date(), new Date());
+      }
+    } catch {
+      // No folder yet, or one removed as we looked: the next pass gets the rest.
+    }
+  }
+}
+setInterval(keepBuildFolders, KEEP_FRESH_MS).unref();
 
 const [command, ...args] = process.argv.slice(2);
 const child = spawn(command, args, { stdio: 'inherit' });

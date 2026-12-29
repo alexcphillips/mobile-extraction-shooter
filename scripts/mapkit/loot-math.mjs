@@ -15,7 +15,8 @@ export const contentDir = (d) =>
     .filter((f) => f.endsWith('.json'))
     .map((f) => JSON.parse(readFileSync(resolve(ROOT, 'content', d, f), 'utf8')));
 
-const mean = (r) => (r[0] + r[1]) / 2;
+/** The middle of a range; a lone number (`[n]`) is itself. */
+const mean = (r) => (r[0] + (r[1] ?? r[0])) / 2;
 
 /** The game's code and the loot content, and a compiler for maps. */
 export async function loadLoot() {
@@ -147,7 +148,7 @@ export function bodyLoot(ctx, map) {
     if (m.type !== 'enemySpawn') continue;
     if (m.enemy === 'scav') {
       const key = m.oneOf ?? m.id;
-      slots.set(key, Math.max(slots.get(key) ?? 0, m.group ?? 1));
+      slots.set(key, Math.max(slots.get(key) ?? 0, mean([m.group ?? 1].flat())));
     } else {
       const p = m.chance ?? 1;
       put(m.enemy, p);

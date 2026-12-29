@@ -2,7 +2,7 @@
 // on a dark base (docs/features/maps/calder.md → Office building). Floors 1 and 3 are
 // enterable. Floor 2 is a sealed mass between them: the elevators are out of order, so the
 // only way up is two emergency stairs, which pass floor 2's blocked doors. The bridge from
-// the garage's deck 2 runs through the mass into the west stair's landing.
+// the depot's deck runs through the mass into the west stair's landing.
 //
 // Its rooms, ways through, windows and every piece of furniture are read from the plan the
 // user approved (scripts/calder-office-plan.mjs): change the plan, not this. The ground is one
@@ -17,7 +17,7 @@ import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { wallTrims } from './mapkit/trims.mjs';
-import { BRIDGE, DECK } from './calder-garage.mjs';
+import { BRIDGE, DECK } from './calder-depot.mjs';
 
 const C = {
   base: '#5a6066',

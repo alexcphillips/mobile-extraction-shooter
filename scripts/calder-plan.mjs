@@ -110,7 +110,7 @@ export const PLACES = [
       ['n', 21, 'lobby (plaza)'],
       ['s', 21, 'rear lobby'],
       ['s', 4, 'loading dock'],
-      ['w', 19.35, 'bridge from the garage (deck 2)'],
+      ['w', 19.35, 'bridge from the depot deck'],
       ['e', 25.5, 'fire exit'],
     ],
   },
@@ -145,17 +145,23 @@ export const PLACES = [
     ],
   },
   {
-    id: 'garage',
-    name: 'Parking garage',
+    id: 'depot',
+    name: 'Mechanic depot',
     kind: 'minor',
-    // built by scripts/calder-garage.mjs: the ground floor and deck 2 enterable
-    r: [102, 206, 134, 258],
+    // built by scripts/calder-depot.mjs: the works' ground floor and the parking deck enterable
+    r: [102, 184, 134, 258],
     h: 22,
     ways: [
-      ['w', 36, 'ramp'],
-      ['s', 24, 'side door'],
-      ['e', 5.5, 'stair'],
-      ['e', 9.35, 'bridge to offices (deck 2)'],
+      ['w', 6, 'bus door'],
+      ['w', 20, 'bus door'],
+      ['w', 30, 'parts counter'],
+      ['n', 25, 'tow door'],
+      ['e', 13, 'staff door'],
+      ['e', 31.35, 'bridge to offices (deck)'],
+      ['e', 31.5, 'crew door'],
+      ['e', 46, 'stock door'],
+      ['e', 70, 'body shop'],
+      ['s', 16, 'service lane'],
     ],
   },
   // named stops round the center
@@ -300,7 +306,6 @@ export const PLACES = [
     ['e-b', [286, 124, 337, 160], 16],
     ['s-a', [102, 276, 146, 317], 14],
     ['se-a', [322, 276, 337, 296], 9],
-    ['garage-shops', [102, 184, 134, 205.8], 7],
     ['office-annex', [150, 238, 190, 258], 14],
     ['market-annex', [228, 134, 258, 152], 20],
     ['w-c', [23, 230, 74, 258], 10],
@@ -338,7 +343,7 @@ export const EXTRACTS = [
   { id: 'gas-station', name: 'Gas station', r: [326, 24, 337, 44] },
   { id: 'ball-court', name: 'Ball court', r: [24, 24.5, 42, 39.5] },
   { id: 'bus-lot', name: 'Bus lot', r: [160, 286, 204, 308] },
-  { id: 'garage-ramp', name: 'Garage ramp', r: [86, 234, 98, 252] },
+  { id: 'garage-ramp', name: 'Depot ramp', r: [86, 234, 98, 252] },
 ];
 
 /**

@@ -28,9 +28,13 @@ describe('what the board records', () => {
     const start = await events(env, 'money');
     expect(start).toEqual([{ ref: 'start', n: expect.any(Number) }]);
     await ana.editProfile((p) => (p.xp = 20_000));
+    await ana.finishQuestsBefore('case-notes');
     let me = await ana.ok('GET', '/profile');
     me = await ana.ok('POST', '/quests/case-notes/accept', { version: me.version });
-    expect(await events(env, 'quest')).toEqual([{ ref: 'case-notes', n: 1 }]);
+    // The quests before it, set done in the database, are seen as changes too: only its own.
+    expect((await events(env, 'quest')).filter((e) => e.ref === 'case-notes')).toEqual([
+      { ref: 'case-notes', n: 1 },
+    ]);
     await app.request(`/players/${id}/edit`, {
       method: 'POST',
       body: JSON.stringify({ version: me.version, edit: { type: 'money', add: 250 } }),
@@ -190,6 +194,7 @@ describe('the Content and Economy pages', () => {
   it('counts quests, maps and the Hangar across players', async () => {
     const { ana, get } = await setUp();
     await ana.editProfile((p) => (p.xp = 20_000));
+    await ana.finishQuestsBefore('case-notes');
     const me = await ana.ok('GET', '/profile');
     await ana.ok('POST', '/quests/case-notes/accept', { version: me.version });
     const started = await ana.ok('POST', '/raids', { raid: 'calder' });

@@ -11,6 +11,7 @@
       "rigs": 0.25,
       "rigs-fine": 0.05
     },
+    "rolls": [2, 3],
     "each": true
   }
 }

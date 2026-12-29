@@ -111,18 +111,22 @@ export const SECTORS = [
     ],
   },
   {
-    id: 'garage',
+    // through both halls and the machine shop between them, and up on the deck
+    id: 'depot',
     area: 'south',
-    chance: 0.7,
+    chance: 1,
     spawns: [
-      [114, F, 228],
-      [122, U, 244],
+      [122, F, 198],
+      [127, U, 218.4],
     ],
     stops: [
-      [114, F, 228],
-      [122, F, 216],
-      [122, U, 244],
-      [114, U, 222],
+      [122, F, 198],
+      [108.6, F, 218.4],
+      [125.2, F, 226],
+      [117.4, F, 246.6],
+      [129.6, F, 251.8],
+      [127, U, 218.4],
+      [113, U, 211],
     ],
   },
   {

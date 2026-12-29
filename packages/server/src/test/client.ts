@@ -1,4 +1,5 @@
 import type { ApiError, Profile, ProfileResponse } from '@mes/shared';
+import { questDef } from '../content';
 import type { Env } from '../env';
 import { STATUS } from '../errors';
 import { app } from '../index';
@@ -85,6 +86,25 @@ export class TestClient {
     const p = JSON.parse(row!.data) as Profile;
     fn(p);
     await db.prepare('UPDATE profiles SET data = ?').bind(JSON.stringify(p)).run();
+  }
+
+  /**
+   * Marks every quest that comes before this one done, straight in the database, so a test
+   * can accept it whatever the quests' order is in content.
+   */
+  finishQuestsBefore(id: string) {
+    const before = new Set<string>();
+    const add = (q: string): void => {
+      for (const r of questDef(q)?.requires ?? []) {
+        if (before.has(r)) continue;
+        before.add(r);
+        add(r);
+      }
+    };
+    add(id);
+    return this.editProfile((p) => {
+      for (const q of before) p.quests[q] = { status: 'done' };
+    });
   }
 
   register(username = 'ana', password = 'hunter22') {
