@@ -11,12 +11,11 @@
   "slot": "barrel",
   "weapons": ["m416"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
     "handling": 9,
     "accuracy": -6,
     "range": -6,
-    "stability": -9
+    "stability": -6,
+    "loudness": 3
   },
   "model": {
     "parts": [

@@ -17,7 +17,7 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 
 ### Fire button that aims
 - A touch setting (`fireAim`, off by default) makes the fire button aim as well, so one thumb aims, looks and shoots. Pads keep L2.
-- The trigger waits until the gun is fully aimed (*user's call*): no hip-spread first shots, at the cost of the gun's aim time on the first press. Aim stays up a moment after the button lifts, so follow-up taps fire at once and the view doesn't zoom in and out.
+- The trigger waits until the gun is fully aimed (*user's call*): no first shots from a gun still wandering at the hip, at the cost of the gun's aim time on the first press. Aim stays up a moment after the button lifts, so follow-up taps fire at once and the view doesn't zoom in and out.
 - Anything that drops aim (a magazine check, a weapon switch, packing) drops this aim too, until fire is pressed again.
 
 ### Looking with the fire button

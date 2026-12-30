@@ -482,7 +482,7 @@ describe('PMC fighting', () => {
 
 describe('PMC grenades', () => {
   /** A seed whose squad throws behind the wall within the test's time (re-pick if moves change). */
-  const THROWS = 12;
+  const THROWS = 1;
   /** A squad of n carrying `kit` each, standing `dist` m north of a 3 m wall you hide 2 m behind. */
   function behindWall(
     seed: number,
@@ -1383,6 +1383,60 @@ describe('PMC aim (AI-28)', () => {
     // One every AIM.correct or so.
     expect(corrections.size).toBeGreaterThanOrEqual(Math.floor(6 / AIM.correct[1]));
     expect(corrections.size).toBeLessThanOrEqual(Math.ceil(6 / AIM.correct[0]) + 1);
+  });
+
+  it('finds someone crossing its view harder to track close than far, and one coming at it no harder', () => {
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    /** Its settled aim error, in degrees, on someone at a range pushing the stick (x, y). */
+    const error = (range: number, moveX: number, moveY: number): number => {
+      const state = createState(3);
+      // Never fires; its own feet still, so all the error is from its target.
+      const c = pmc(state, world, 0, 0, 0, { ...PMC_SKILL, reaction: 100, contact: true });
+      const me = you(state, world, 0, -range);
+      for (let i = 0; i < 25 * TICK_RATE; i++) {
+        step(state, world, items, { [me.id]: { ...input(moveX), moveY } }, nav);
+        me.x = 0;
+        me.z = -range;
+      }
+      expect(c.ai!.seesTarget).toBe(true);
+      return (c.ai!.aimError * 180) / Math.PI;
+    };
+    const still = error(15, 0, 0);
+    const near = error(15, 1, 0);
+    const far = error(40, 1, 0);
+    expect(near).toBeGreaterThan(far + 0.2);
+    expect(far).toBeGreaterThan(still + 0.1);
+    expect(error(15, 0, 1)).toBeCloseTo(still, 1);
+  });
+
+  it('plants its feet to shoot at someone far off, and moves between bursts', () => {
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const paces = (range: number): { firing: number; most: number; shots: number } => {
+      const state = createState(5);
+      const c = pmc(state, world, 0, 0, 0, { ...PMC_SKILL, holdChance: 0 });
+      you(state, world, 0, -range);
+      let firing = 0;
+      let most = 0;
+      let shots = 0;
+      run(state, world, nav, 12, () => {
+        const pace = Math.hypot(c.vx, c.vz);
+        most = Math.max(most, pace);
+        for (const e of state.events)
+          if (e.type === 'shot' && e.by === c.id) {
+            shots++;
+            firing = Math.max(firing, pace);
+          }
+      });
+      return { firing, most, shots };
+    };
+    const far = paces(30);
+    expect(far.shots).toBeGreaterThan(5);
+    expect(far.most).toBeGreaterThan(0.8);
+    expect(far.firing).toBeLessThan(0.3);
+    // Close in it shoots on the move.
+    expect(paces(12).firing).toBeGreaterThan(0.8);
   });
 
   it('trails a target that sets off, and catches up while it keeps its pace', () => {

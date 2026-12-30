@@ -11,8 +11,8 @@
   "slot": "barrel",
   "weapons": ["mp5"],
   "mods": {
-    "recoilUp": -3,
-    "recoilSide": -3,
+    "recoilUp": -1,
+    "recoilSide": -1,
     "range": 3,
     "handling": 2,
     "stability": 3

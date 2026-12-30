@@ -12,7 +12,6 @@
   "level": 6,
   "durability": 120,
   "blocksHeadset": true,
-  "coversFace": true,
   "hidesHead": true,
   "mask": {
     "edge": 0.16,

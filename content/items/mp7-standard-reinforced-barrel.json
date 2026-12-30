@@ -11,10 +11,10 @@
   "slot": "barrel",
   "weapons": ["mp7"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
+    "recoilUp": -2,
+    "recoilSide": -2,
     "range": 3,
-    "handling": -2
+    "handling": -3
   },
   "model": {
     "parts": [

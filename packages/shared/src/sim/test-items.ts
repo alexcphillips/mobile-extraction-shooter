@@ -353,14 +353,13 @@ const defs = [
     vision: { shape: 'slit' },
     visor: true,
   },
-  // GZ-3: a full mask, covering the face itself.
+  // A helmet with no mounts.
   {
     ...common('mask-helmet', [2, 2]),
     type: 'armor',
     slot: 'helmet',
     level: 5,
     durability: 50,
-    coversFace: true,
   },
   // ID-6: body armor over the thorax and stomach, and a bulky one that shuts the rig slot.
   {

@@ -1,4 +1,4 @@
-import { LEVELS, throughArmor } from '@mes/shared';
+import { ARM_THROUGH, LEVELS, throughArmor } from '@mes/shared';
 import type { ReactNode } from 'react';
 import { levelColor } from '../../levels';
 
@@ -90,7 +90,10 @@ export function PenetrationTip({ level }: { level: number }): ReactNode {
             {' '}
             Level <Lv level={level + 1} /> armor and above stops it.
           </>
-        )}
+        )}{' '}
+        {level < ARM_THROUGH.level
+          ? 'It stops in an arm.'
+          : `It goes through an arm into the body behind with ${pct(ARM_THROUGH.share)} of its damage.`}
       </p>
       <span className="idp-shields" aria-label="Through each armor level">
         {Array.from({ length: LEVELS }, (_, i) => (

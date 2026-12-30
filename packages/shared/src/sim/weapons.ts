@@ -32,7 +32,7 @@ import type { Item, PartMark } from '../inventory/grid';
 import { createRng, keyedHash, nextFloat, type Rng } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
-import { HEALTH, badlyHurt, brokenArms, shootCharacter, type Wound } from './health';
+import { ARM_THROUGH, HEALTH, badlyHurt, brokenArms, shootCharacter, type Wound } from './health';
 import {
   CARRIED_GRIDS,
   QUICK_GRIDS,
@@ -45,7 +45,7 @@ import {
 } from './gear';
 import { cameOffGun } from './raid';
 import { GLASS, breakGlass, glassHit } from './glass';
-import { createCharacterHit, raycastCharacters } from './hit-zones';
+import { createCharacterHit, isArm, raycastCharacters } from './hit-zones';
 import { RECOIL, kickRecoil, settleRecoil } from './recoil';
 import { STAMINA, staminaBreath } from './stamina';
 import {
@@ -66,6 +66,13 @@ const DEG = Math.PI / 180;
 /** How far a gun sways standing still, aimed, in radians. */
 const SWAY_YAW = 0.35 * DEG;
 const SWAY_PITCH = 0.25 * DEG;
+/**
+ * How far a gun wanders from the hip, as shares of its hip-fire degrees (2026-12-30, the
+ * user's call: shots go where the barrel points, from the hip too, so what misses is a gun
+ * seen to wander, not a hidden roll). Two slow swings each way, so it isn't a rhythm to time.
+ */
+const HIP_YAW = 0.35;
+const HIP_PITCH = 0.25;
 /** Sway at walking speed and up, as a multiple of standing still. */
 const SWAY_MOVING = 2;
 const SWAY_WALK_SPEED = 3;
@@ -283,6 +290,8 @@ export function falloffAt(ammo: AmmoDef, distance: number, rangeScale = 1): numb
 
 /** A round's hit, its damage and armor damage scaled by falloffAt; reused, no allocation. */
 const fallen: Wound = { damage: 0, level: 1, armorDamage: 0, bleedChance: 0 };
+/** Scratch for a round that has gone through an arm. */
+const slowed: Wound = { damage: 0, level: 1, armorDamage: 0, bleedChance: 0 };
 
 /** A shot fired this tick, from the shooter's eye to where it stopped. */
 export interface ShotEvent {
@@ -658,7 +667,7 @@ export function magLevel(rounds: number, capacity: number): number {
   return f > 0.7 ? 4 : f >= 0.4 ? 3 : f > 0.15 ? 2 : 1;
 }
 
-/** Spread and aim time are worse with broken arms. */
+/** Hip wander and aim time are worse with broken arms. */
 function armScale(c: Character, perArm: number): number {
   return dpow(perArm, brokenArms(c.health));
 }
@@ -667,7 +676,8 @@ function armScale(c: Character, perArm: number): number {
  * A player's gun off the view this tick: the sim's, so shots and co-op hosts agree. Sway
  * comes from the tick rather than the random numbers, and enemies have none. `aiming` is
  * whether they're aiming in, which holds their breath. The gun's handling scales its idle
- * sway (HANDLING); the lag when turning follows its aim time.
+ * sway (HANDLING); the lag when turning follows its aim time. From the hip it wanders by its
+ * hip-fire (`hip`, degrees; 0 with no gun, which then only sways and lags aimed).
  */
 function updateSway(
   tick: number,
@@ -676,6 +686,7 @@ function updateSway(
   handling: number,
   aiming: boolean,
   breathe = false,
+  hip = 0,
 ): void {
   if (c.ai) return;
   const breath = updateBreath(c, aiming, breathe);
@@ -695,12 +706,8 @@ function updateSway(
   // Feeling hurt (PS-1): broken arms, low stamina and being badly hurt. Painkillers
   // (planned, not built) will hide the arms and the tremor while they last.
   const tired = Math.max(0, 1 - (c.stamina ?? 1) / STAMINA.breathFrom);
-  const shake =
-    (1 + brokenArms(c.health) * SWAY_BROKEN_ARM) *
-    (1 + tired * SWAY_TIRED) *
-    (1 + (SWAY_MOVING - 1) * moving) *
-    swayAt(handling) *
-    breath;
+  const loose = (1 + tired * SWAY_TIRED) * (1 + (SWAY_MOVING - 1) * moving);
+  const shake = (1 + brokenArms(c.health) * SWAY_BROKEN_ARM) * loose * swayAt(handling) * breath;
   let tremorYaw = 0;
   let tremorPitch = 0;
   if (badlyHurt(c.health)) {
@@ -710,6 +717,15 @@ function updateSway(
   }
   c.swayYaw = c.aim * (c.lagYaw + dsin(t * 1.3) * SWAY_YAW * shake + tremorYaw);
   c.swayPitch = c.aim * (c.lagPitch + dsin(t * 2.1) * SWAY_PITCH * shake + tremorPitch);
+  if (hip > 0 && c.aim < 1) {
+    const down = 1 - c.aim;
+    const wander = hip * DEG * loose * armScale(c, HEALTH.brokenArmSpread);
+    c.swayYaw +=
+      down * (c.lagYaw + (dsin(t * 1.7) + 0.5 * dsin(t * 2.9)) * HIP_YAW * wander + tremorYaw);
+    c.swayPitch +=
+      down *
+      (c.lagPitch + (dsin(t * 2.3 + 1) + 0.5 * dsin(t * 3.7)) * HIP_PITCH * wander + tremorPitch);
+  }
 }
 
 /**
@@ -803,7 +819,7 @@ export function updateWeapon(
   // Using a med lowers the gun.
   const aiming = !!input?.aim && free && !c.using;
   c.aim = Math.max(0, Math.min(1, c.aim + (aiming ? aimStep : -aimStep)));
-  updateSway(swayTick, c, s.aimTime, s.points.handling, aiming, !!input?.breathe);
+  updateSway(swayTick, c, s.aimTime, s.points.handling, aiming, !!input?.breathe, s.hipSpread);
   if (input?.sight) switchSight(w, items);
   if (input?.laser) toggleLaser(w, items);
 
@@ -989,9 +1005,9 @@ function fire(
   predict: boolean,
 ): void {
   if (!freeAmmo(c, def)) w.mag--;
-  // A random point in a cone around where the gun (view, recoil and sway) points.
-  const spread =
-    (s.hipSpread + (s.aimSpread - s.hipSpread) * c.aim) * DEG * armScale(c, HEALTH.brokenArmSpread);
+  // Where the gun (view, recoil and sway) points, aimed or from the hip, but for the gun's
+  // own precision: a random point in a cone a few centimeters wide at 50 m.
+  const spread = s.aimSpread * DEG;
   const off = spread * Math.sqrt(nextFloat(rolls.rng));
   const around = nextFloat(rolls.rng) * Math.PI * 2;
   const yaw = c.yaw + c.recoilYaw + (c.swayYaw ?? 0) + off * dcos(around);
@@ -1036,6 +1052,34 @@ function hitWith(ammo: AmmoDef, distance: number, rangeScale: number): Wound {
   fallen.level = ammo.level;
   fallen.bleedChance = ammo.bleedChance;
   return fallen;
+}
+
+/** A round that hit an arm goes on into what's behind it (ARM_THROUGH), if anything is. */
+function throughArm(
+  state: SimState,
+  items: ItemDb,
+  target: Character,
+  by: EntityId,
+  ox: number,
+  oy: number,
+  oz: number,
+  dx: number,
+  dy: number,
+  dz: number,
+  ammo: AmmoDef,
+  s: WeaponStats,
+  wd: number,
+  world: CollisionWorld,
+): void {
+  const most = Math.min(wd, s.range);
+  const d = raycastCharacters(state, ox, oy, oz, dx, dy, dz, most, by, charHit, world, target.id);
+  if (d === Infinity) return;
+  const w = hitWith(ammo, d, s.rangeScale);
+  slowed.damage = w.damage * ARM_THROUGH.share;
+  slowed.armorDamage = w.armorDamage * ARM_THROUGH.share;
+  slowed.level = w.level;
+  slowed.bleedChance = w.bleedChance;
+  shootCharacter(state, items, target, charHit.zone, slowed, by, 'shot', charHit.face, true);
 }
 
 /** One bullet or pellet from the shooter's eye along yaw and pitch: hits and its event. */
@@ -1088,6 +1132,7 @@ function castShot(
   );
   const d = Math.min(wd, cd, s.range);
   let hit: ShotEvent['hit'] = 'none';
+  const hitId = charHit.id;
   if (cd < Infinity) {
     hit = 'character';
     const target = entityById(state, charHit.id);
@@ -1103,6 +1148,8 @@ function castShot(
         'shot',
         charHit.face,
       );
+      if (isArm(charHit.zone) && ammo.level >= ARM_THROUGH.level && !target.health.dead)
+        throughArm(state, items, target, c.id, ox, oy, oz, dx, dy, dz, ammo, s, wd, world);
     }
   } else if (wd < Infinity) {
     hit = 'world';
@@ -1130,7 +1177,7 @@ function castShot(
     toY: oy + dy * d,
     toZ: oz + dz * d,
     hit,
-    target: hit === 'character' ? charHit.id : 0,
+    target: hit === 'character' ? hitId : 0,
     loudness: s.loudness,
     pellet,
     ...(seed === undefined ? {} : { seed }),

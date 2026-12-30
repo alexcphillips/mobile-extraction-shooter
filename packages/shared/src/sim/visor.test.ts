@@ -41,19 +41,42 @@ describe('visors', () => {
     expect(helmet.durability).toBeLessThan(40);
   });
 
-  it('a face with no visor, or a broken one, is bare (GZ-3)', () => {
+  it('a face with a broken visor meets the helmet', () => {
     const { state, c } = setup();
     const helmet = c.gear.helmet!;
     helmet.fitted = { ...createItem(items, 'visor'), durability: 0 };
     woundZone(state, items, c, HEAD, 30, round, 0, 'shot', true);
-    expect(helmet.durability).toBe(40);
-    expect(c.health.hp[HEAD]).toBe(5);
+    expect(helmet.durability).toBeLessThan(40);
+    expect(c.health.hp[HEAD]).toBe(35);
     expect(state.events).toContainEqual(
-      expect.objectContaining({ type: 'damage', zone: HEAD, face: true, absorbed: 0 }),
+      expect.objectContaining({ type: 'damage', zone: HEAD, face: true, amount: 0, absorbed: 30 }),
     );
   });
 
-  it('a helmet that covers the face takes a face hit with no visor (GZ-3)', () => {
+  it('a face with a broken helmet, or none, is bare', () => {
+    for (const worn of [true, false]) {
+      const { state, c } = setup();
+      if (worn) c.gear.helmet!.durability = 0;
+      else c.gear.helmet = null;
+      woundZone(state, items, c, HEAD, 30, round, 0, 'shot', true);
+      expect(c.health.hp[HEAD]).toBe(5);
+    }
+  });
+
+  it("a visor stops rounds at its helmet's level when that's higher, until the helmet breaks", () => {
+    const { state, c } = setup();
+    equip(c, items, 'helmet', createArmor(items, 'mask-helmet')); // level 5
+    c.gear.helmet!.fitted = createItem(items, 'visor'); // level 4
+    const four = { ...round, level: 4 };
+    woundZone(state, items, c, HEAD, 30, four, 0, 'shot', true);
+    expect(c.health.hp[HEAD]).toBe(35);
+    expect(c.gear.helmet!.fitted.durability).toBeLessThan(20);
+    c.gear.helmet!.durability = 0;
+    woundZone(state, items, c, HEAD, 30, four, 0, 'shot', true);
+    expect(c.health.hp[HEAD]).toBe(20);
+  });
+
+  it('a helmet takes a face hit with no visor', () => {
     const { state, c } = setup();
     equip(c, items, 'helmet', createArmor(items, 'mask-helmet'));
     woundZone(state, items, c, HEAD, 30, round, 0, 'shot', true);

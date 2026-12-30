@@ -116,11 +116,10 @@ export function effects(items: ItemDb, a: ArmorDef, fitted: ItemDef | null): Eff
   return out;
 }
 
-/** What it protects: "Chest, Stomach"; a helmet "Head, Face (visor Lv.3)". */
+/** What it protects: "Chest, Stomach"; a helmet "Head", or "Head, visor first on the face". */
 export function protects(a: ArmorDef, fitted: ItemDef | null): string {
   if (a.slot === 'body') return (bodyArmorOf(a)?.zones ?? []).map((z) => ZONE_NAMES[z]).join(', ');
-  if (fitted?.type === 'visor') return `Head, Face (visor Lv.${fitted.level})`;
-  return a.coversFace ? 'Head, Face' : 'Head';
+  return fitted?.type === 'visor' ? 'Head, visor first on the face' : 'Head';
 }
 
 export function armorSection(ctx: PanelContext): Section {

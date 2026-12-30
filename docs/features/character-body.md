@@ -49,6 +49,7 @@ Our own body, skeleton and animations, drawn the same in the raid, the lobby and
 ## Decisions
 
 - **Actions key places, not bones** *(user's call)*: the gun's move off its hold, the left hand's place (support, magazine well, magazine, pouch, chest) and where the magazine is. Hands kept on the gun by code can't slide off it when a gun is longer or held further out, which bone keys would.
+- **Forearm zones are slim** *(user's call)*: a forearm across the chest shields less of it. Not much slimmer than drawn, so a shot that visibly hits an arm hits it.
 - **Arm zones follow the drawn arms** *(user's call)*: a shot lands where the arm is seen, so the zones move with an action rather than staying on the hold.
 - **The arm table samples the look, not adds it** *(user's call)*: adding the hold's own change with the look sends a bullpup's left hand the wrong way, since its magazine rises as the handguard drops. It samples a few look angles and blends between them, which keeps nearly all of an action close; a fast hand move between two samples may stray further, the price of a table small enough for the phone and the raid server.
 - **The gun stays in the right hand during a med, held low** *(user's call)*: no sling or holster to build and fit to every gun and rig, and the right arm is the same for every gun, so the med arm table needs no row per gun.

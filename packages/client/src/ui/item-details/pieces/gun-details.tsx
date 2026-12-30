@@ -8,6 +8,7 @@ import {
   loadedAmmo,
   raiseTimeAt,
   roundOf,
+  statAt,
   swayAt,
   weaponDef,
   weaponStats,
@@ -65,9 +66,9 @@ function statTitle(s: WeaponStats, stat: GunStat): string {
     case 'handling':
       return `Aim ${seconds(s.aimTime)} · draw ${seconds(drawTimeAt(s.points.handling))}`;
     case 'hipFire':
-      return `${+s.hipSpread.toFixed(1)}° from the hip`;
+      return `Wanders ×${+(s.hipSpread / statAt('hipFire', 50)).toFixed(2)} from the hip`;
     case 'accuracy':
-      return `${+s.aimSpread.toFixed(2)}° aimed`;
+      return `Within ${+(Math.tan((s.aimSpread * Math.PI) / 180) * 1e4).toFixed(1)} cm at 100 m`;
     case 'range':
       return `Shots stop at ${Math.round(s.range)} m`;
     case 'loudness':

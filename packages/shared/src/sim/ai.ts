@@ -25,7 +25,7 @@ import {
   throwable,
   type Grenade,
 } from './grenades';
-import { HEALTH, LEFT_ARM, RIGHT_LEG, TOTAL_HP, totalHp } from './health';
+import { brokenArms, HEALTH, LEFT_ARM, RIGHT_LEG, TOTAL_HP, totalHp } from './health';
 import { zoneToTreat, type MedRef } from './meds';
 import {
   HIT_CAPSULES,
@@ -265,14 +265,28 @@ export const AI = {
    */
   blink: 0.3,
   /**
-   * Degrees added to its settled aim error by a target moving at sprint speed, side to side
-   * only: tracking a mover misses ahead or behind, not over or under (2026-12-12: up and
-   * down it swung a strafer's chest aim into the face)...
+   * Degrees added to its settled aim error by a target crossing its view at trackFull (the
+   * most it adds), side to side only: tracking a mover misses ahead or behind, not over or
+   * under (2026-12-12: up and down it swung a strafer's chest aim into the face). By how fast
+   * they cross, not how fast they go (2026-12-30): far off, a mover hardly crosses at all.
    */
   targetMoveError: 2.5,
-  /** ...while it moves itself... */
+  /** Radians a second: a sprint across its view at 10 m. */
+  trackFull: 0.56,
+  /**
+   * Degrees more, at any range, for one crossing at a sprint: how far to lead them is a
+   * guess. Without it, strafing far off hardly beat standing still.
+   */
+  leadError: 0.6,
+  /** Degrees added while it moves itself... */
   selfMoveError: 0.5,
-  /** ...and in one go when it's hit (flinch). */
+  /**
+   * ...so with a target further than standRange it stands to shoot, from standBefore seconds
+   * ahead of a burst until the burst is done, and moves between bursts.
+   */
+  standRange: 20,
+  standBefore: 0.25,
+  /** Degrees added in one go when it's hit (flinch). */
   hitFlinch: 3,
   /**
    * Hit, it can't fire for at least this long (s): landing the first hit earns a moment.
@@ -286,12 +300,12 @@ export const AI = {
    * the map, and a PMC doesn't clear a place in a few shots). Measured by the raid runner
    * (client/src/raid-runner.measure.test.ts: fight lengths, and who kills whom).
    */
-  vsAiError: 1.5,
+  vsAiError: 2,
   /**
    * A scav's instead, against another AI: worse than a PMC's, so PMCs win most of their
    * fights with scavs rather than being ground down by groups of them (the user's call).
    */
-  scavVsAiError: 3,
+  scavVsAiError: 3.5,
   /**
    * Where on a body it aims (2026-11-08, the user's call: torso and head, not legs): the
    * upper chest, this share of the body's height (1.35 m of a 1.8 m body: the chest zone is
@@ -310,7 +324,7 @@ export const AI = {
   /**
    * It aims lower the less sure its shot is, as a shooter goes for center mass (2026-12-12,
    * the user's call: face shots ended most fights). The top of its error (vertical wander
-   * plus aimMargin times its gun's spread, hip or aimed, in radians times the range) stays
+   * with its hold's, hipError, in radians times the range) stays
    * aimChinGap meters under the bottom of the head's capsule where it is now (a runner's
    * head drops and leans into the run; a fixed share of standing height left the aim a few
    * centimeters under a strafer's face at 3–5 m); never lower than aimLowest.
@@ -321,8 +335,7 @@ export const AI = {
    * is a capsule of its own): the gap keeps the aim where it was measured.
    */
   aimChinGap: 0.07,
-  aimMargin: 0.45,
-  aimLowest: 0.55,
+  aimLowest: 0.65,
   /**
    * Degrees of aim error added, at once, while all it can see of its target is the head
    * (over cover or round a corner). A head is a small mark: it takes a few bursts to find
@@ -331,6 +344,12 @@ export const AI = {
    * helmet or visor stops it; this changes how soon, not how hard.
    */
   headOnlyError: 2,
+  /**
+   * Degrees more while its gun isn't up, as a share of the gun's hip-fire, and for each
+   * broken arm: rounds go where a gun points (weapons.ts), so its hold is what's off.
+   */
+  hipError: 0.3,
+  armError: 0.3,
   /** How much of its own recoil it pulls against, up and sideways. */
   recoilControl: 1,
   /** Only fires while facing within this many degrees of where it's aiming. */
@@ -3091,7 +3110,8 @@ function hearEvents(
         alarm(ai, by, by.x, by.y, by.z);
         if (blind) fromNowhere(state, c, ai, world, nav, by);
         ai.hurt = true;
-        flinch(state, ai, by, blind);
+        // One round through an arm and into the body is one hit.
+        if (!ev.onward) flinch(state, c, ai, by, blind);
         if (ai.skill.stagger && ev.cause === 'shot')
           staggered(ai, ev.zone, ev.amount + ev.absorbed);
         // The hunt is for players (2026-11-08): an AI that shoots it is fought where it is.
@@ -3429,8 +3449,7 @@ function joinResponders(state: SimState, c: Character, x: number, z: number): bo
   const out = furthest.ai!.squad;
   if (out === undefined) stayBack(furthest);
   else
-    for (const e of state.entities)
-      if (e.ai?.squad === out && respondsTo(c, e, x, z)) stayBack(e);
+    for (const e of state.entities) if (e.ai?.squad === out && respondsTo(c, e, x, z)) stayBack(e);
   return true;
 }
 
@@ -5158,7 +5177,7 @@ function pinDown(
     return false;
   const ty = y + MOVEMENT.standHeight * 0.6;
   if (!landsNear(world, c, x, ty, z)) return false;
-  aimAt(state, c, ai, x, ty, z);
+  aimAt(state, c, ai, x, ty, z, holdError(c, weaponDef(items, w.item)));
   ai.input.fire =
     w.mag > 0 &&
     w.reloading === 0 &&
@@ -5177,8 +5196,18 @@ function staggered(ai: AiState, zone: number, hit: number): void {
 }
 
 /** The share of its aim error (radians) that's from its target moving: side to side only (aimAt). */
-function sidewaysError(target: Character): number {
-  return AI.targetMoveError * DEG * Math.min(1, hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed);
+function sidewaysError(c: Character, target: Character): number {
+  const dx = target.x - c.x;
+  const dz = target.z - c.z;
+  const d2 = Math.max(1, dx * dx + dz * dz);
+  const d = Math.sqrt(d2);
+  // Its pace across the view, in m/s; over the distance, radians a second.
+  const pace = Math.abs(target.vx * dz - target.vz * dx) / d;
+  return (
+    DEG *
+    (AI.targetMoveError * Math.min(1, pace / d / AI.trackFull) +
+      AI.leadError * Math.min(1, pace / MOVEMENT.sprintSpeed))
+  );
 }
 
 /**
@@ -5186,7 +5215,7 @@ function sidewaysError(target: Character): number {
  * stays where it was (AIM.steadyFlinch), its place in the wider error shrunk to match,
  * unless it's only now turning to them (`blind`): that's a fresh sight.
  */
-function flinch(state: SimState, ai: AiState, by: Character, blind: boolean): void {
+function flinch(state: SimState, c: Character, ai: AiState, by: Character, blind: boolean): void {
   const was = ai.aimError;
   ai.aimError += AI.hitFlinch * DEG;
   if (!AIM.steadyFlinch) return;
@@ -5197,7 +5226,7 @@ function flinch(state: SimState, ai: AiState, by: Character, blind: boolean): vo
   if (blind || ai.aimWas === undefined) return;
   // Not a jump to aimAt, so no flick.
   ai.aimWas += AI.hitFlinch * DEG;
-  const side = sidewaysError(by);
+  const side = sidewaysError(c, by);
   const across = was / ai.aimError;
   const up = Math.max(0, was - side) / Math.max(1e-9, ai.aimError - side);
   ai.aimOx = (ai.aimOx ?? 0) * across;
@@ -6182,7 +6211,7 @@ function suppress(
   const across = hypot(tx - c.x, tz - c.z);
   const settled = ai.skill.aimSettled * DEG;
   ai.aimError = settled + (ai.aimError - settled) * dexp(-DT / ai.skill.aimSettle);
-  aimAt(state, c, ai, tx, ty, tz);
+  aimAt(state, c, ai, tx, ty, tz, holdError(c, def));
   ai.input.aim = across > AI.aimDownRange;
   reloadIfLow(state, c, items, 0.3);
   const ready =
@@ -7699,7 +7728,7 @@ function fight(
   let tz = ai.focusZ;
   let headOnly = false;
   // The share of its aim error that's from its target moving: side to side only (aimAt).
-  const sideways = sees ? sidewaysError(target) : 0;
+  const sideways = sees ? sidewaysError(c, target) : 0;
   if (sees) {
     const p = chestPoint;
     bodyPoint(target, aimHeightOn(c, ai, def, target, sideways), p);
@@ -7715,9 +7744,23 @@ function fight(
   // Seen through bulletproof glass: it holds its fire and goes round to them.
   const stopped = sees && shotStopped(world, c, tx, ty, tz);
 
+  // Far off it plants its feet to shoot (AI.standRange): a burst now, or about to be.
+  const planted =
+    sees &&
+    !stopped &&
+    !ai.skill.charge &&
+    across > AI.standRange &&
+    across <= statAt('range', def.stats.range) &&
+    w.mag > 0 &&
+    w.reloading === 0 &&
+    ai.reaction <= AI.standBefore &&
+    (ai.burst > 0 || ai.pause <= AI.standBefore);
+
   let moving = hold;
   if (hold) {
     // Moving already.
+  } else if (planted) {
+    // Its feet stay where they are.
   } else if (!sees) {
     // An ambusher (PT-16) never walks straight at where you went: it bounds or holds.
     if (ai.push && (!ai.skill.ambush || ai.closeIn) && mayGo(ai, ai.focusX, ai.focusZ))
@@ -7762,13 +7805,12 @@ function fight(
 
   if (sees) {
     ai.reaction -= DT;
-    const speed = Math.min(1, hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed);
     const settled =
+      sideways +
       (ai.skill.aimSettled +
-        AI.targetMoveError * speed +
         (moving ? AI.selfMoveError : 0) +
         (target.ai ? ((ai.faction ?? 'scav') === 'scav' ? AI.scavVsAiError : AI.vsAiError) : 0)) *
-      DEG;
+        DEG;
     ai.aimError = settled + (ai.aimError - settled) * dexp(-DT / ai.skill.aimSettle);
   }
   aimAt(
@@ -7778,7 +7820,7 @@ function fight(
     tx,
     ty,
     tz,
-    headOnly ? AI.headOnlyError * DEG : 0,
+    (headOnly ? AI.headOnlyError * DEG : 0) + holdError(c, def),
     sideways,
     sees ? target.vx : 0,
     sees ? target.vz : 0,
@@ -7847,6 +7889,12 @@ function restHand(ai: AiState): void {
   if (ai.fireFor) ai.fireFor = Math.max(0, ai.fireFor - DT * AIM.recover);
 }
 
+/** Radians its gun is off its aim for being at the hip or in broken arms (AI.hipError). */
+function holdError(c: Character, def: ReturnType<typeof weaponDef>): number {
+  const hip = c.aim < 1 ? statAt('hipFire', def.stats.hipFire) * (1 - c.aim) * AI.hipError : 0;
+  return (hip + brokenArms(c.health) * AI.armError) * DEG;
+}
+
 /** How high on a seen target's body it aims, from its feet (AI.aimChinGap). */
 function aimHeightOn(
   c: Character,
@@ -7856,9 +7904,7 @@ function aimHeightOn(
   /** Radians of its aim error that are side to side only (aimAt). */
   sideways: number,
 ): number {
-  const hip = statAt('hipFire', def.stats.hipFire);
-  const spread = (hip + (statAt('accuracy', def.stats.accuracy) - hip) * c.aim) * DEG;
-  const error = Math.max(0, ai.aimError - sideways) * AI.aimVertical + spread * AI.aimMargin;
+  const error = (Math.max(0, ai.aimError - sideways) + holdError(c, def)) * AI.aimVertical;
   const below = error * hypot(target.x - c.x, target.z - c.z);
   const head = HIT_CAPSULES[0]!;
   capsuleEnds(target, head, chinA, chinB);

@@ -11,8 +11,8 @@
   "slot": "barrel",
   "weapons": ["m416"],
   "mods": {
-    "recoilUp": -9,
-    "recoilSide": -9,
+    "recoilUp": -2,
+    "recoilSide": -2,
     "range": 9,
     "stability": 6,
     "handling": -9,

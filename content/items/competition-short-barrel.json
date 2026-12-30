@@ -11,11 +11,10 @@
   "slot": "barrel",
   "classes": ["shotgun"],
   "mods": {
-    "recoilUp": -12,
-    "recoilSide": -12,
-    "handling": 3,
+    "handling": 6,
     "accuracy": -3,
-    "range": -3
+    "range": -3,
+    "loudness": 2
   },
   "model": {
     "parts": [

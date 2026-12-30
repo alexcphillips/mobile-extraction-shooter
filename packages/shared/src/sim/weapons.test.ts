@@ -565,12 +565,44 @@ describe('firing', () => {
     expect(shooter.recoilPitch).toBe(0);
   });
 
-  it('sways and lags only while aimed', () => {
+  it('wanders at the hip by its hip-fire, more on the move, and shoots where it points', () => {
+    const DEG = Math.PI / 180;
+    const items = new Map(TEST_ITEMS);
+    const rifle = weaponDef(TEST_ITEMS, 'rifle');
+    items.set('rifle', { ...rifle, stats: { ...rifle.stats, hipFire: pointsFor('hipFire', 3) } });
+    const wander = (moveX: number): number => {
+      const { world, state, shooter } = range();
+      giveWeapon(shooter, items, 'rifle', [], 'round');
+      let most = 0;
+      for (let i = 0; i < TICK_RATE * 8; i++) {
+        step(state, world, items, {
+          [shooter.id]: input({ pitch: 1, moveX: i % 60 < 30 ? moveX : -moveX }),
+        });
+        most = Math.max(most, Math.abs(shooter.swayYaw!));
+      }
+      return most;
+    };
+    const still = wander(0);
+    expect(still).toBeGreaterThan(0.8 * DEG);
+    expect(still).toBeLessThan(1.7 * DEG);
+    expect(wander(1)).toBeGreaterThan(still * 1.3);
+
+    const { world, state, shooter } = range();
+    giveWeapon(shooter, items, 'rifle', [], 'round');
+    for (let i = 0; i < 25; i++) step(state, world, items, { [shooter.id]: input({ pitch: 0.5 }) });
+    step(state, world, items, { [shooter.id]: input({ pitch: 0.5, fire: true }) });
+    const shot = state.events.find((e) => e.type === 'shot');
+    if (shot?.type !== 'shot') throw new Error('no shot');
+    const yaw = Math.atan2(-(shot.toX - shot.fromX), -(shot.toZ - shot.fromZ));
+    expect(Math.abs(shooter.swayYaw!)).toBeGreaterThan(0.2 * DEG);
+    expect(yaw).toBeCloseTo(shooter.swayYaw!, 3);
+  });
+
+  it('sways and lags aimed', () => {
     const { world, state, shooter } = range();
     giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     const hold = input({ pitch: 1, aim: true });
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ pitch: 1 }) });
-    expect(shooter.swayYaw).toBe(0);
     for (let i = 0; i < TICK_RATE; i++) step(state, world, TEST_ITEMS, { [shooter.id]: hold });
     expect(shooter.aim).toBe(1);
     expect(shooter.swayYaw).not.toBe(0);
@@ -828,7 +860,10 @@ describe('firing', () => {
     expect(fireOnce().ends).toEqual(phone.ends);
     // With it the seed rolls none of the spread, so no seed a phone sends picks it; and
     // another raid's secret rolls another.
-    expect(fireOnce([123_456_789, 987_654_321], 42).ends).toEqual(server.ends);
+    // (The seed also times the gun's wander, which moves every pellet alike.)
+    const apart = (ends: number[][]) => ends.map((e) => e[0]! - ends[0]![0]!);
+    const other = apart(fireOnce([123_456_789, 987_654_321], 42).ends);
+    apart(server.ends).forEach((x, i) => expect(other[i]).toBeCloseTo(x, 1));
     expect(fireOnce([123_456_789, 987_654_322]).ends).not.toEqual(server.ends);
   });
 
@@ -1004,13 +1039,13 @@ describe('firing', () => {
 
 describe('attachments', () => {
   const world = makeWorld();
-  /** The test rifle with 3° of hip spread and 0.5° aimed. */
+  /** The test rifle with 3° of hip-fire and 0.05° of spread. */
   const spreadRifle = () => {
     const rifle = weaponDef(TEST_ITEMS, 'rifle');
     const stats = {
       ...rifle.stats,
       hipFire: pointsFor('hipFire', 3),
-      accuracy: pointsFor('accuracy', 0.5),
+      accuracy: pointsFor('accuracy', 0.05),
     };
     return { ...rifle, stats };
   };
@@ -1037,11 +1072,11 @@ describe('attachments', () => {
     expect(shooter.recoil?.kickPitch).toBeCloseTo(kick, 6);
   });
 
-  it('tightens hip-fire spread with a laser, not aimed spread', () => {
+  it('steadies the hip with a laser, not the spread', () => {
     const items = new Map(TEST_ITEMS).set('rifle', spreadRifle());
     const s = weaponStats(items, createWeapon(items, 'rifle', ['laser']), createWeaponStats());
     expect(s.hipSpread).toBeCloseTo(1.5);
-    expect(s.aimSpread).toBeCloseTo(0.5);
+    expect(s.aimSpread).toBeCloseTo(0.05, 4);
   });
 
   it('switches lasers on and off with the laser button, off losing their mods', () => {

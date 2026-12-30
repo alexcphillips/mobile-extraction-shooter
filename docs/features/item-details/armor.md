@@ -34,9 +34,11 @@ An armor's or helmet's panel in the shared item panel ([item-details.md](../item
 - The tile opens the same attached panel as a gun's: the fitted part's short details with Unequip, the parts within reach that fit, and a market link naming what fits. Double-tapping a fitted tile takes the part off, into the stash when it's open, as a gun's parts.
 
 ### Protected parts
-- **Protected parts**: the zones the piece covers ("Chest, Stomach"). A helmet adds the face when it covers it itself or has a visor fitted. A visor protects at its own level, not the helmet's, so its face entry names that level ("Head, Face (visor Lv.3)").
+- **Protected parts**: the zones the piece covers ("Chest, Stomach"). A helmet covers the whole head, face included; with a visor fitted the line adds that the visor takes the face's hits first.
 
 ## Decisions
+- **A helmet covers the whole head, face included** *(user's call)*: a face left bare let rounds far below a helmet's level kill in one hit with the helmet untouched, so good headgear felt useless. A round's level against the helmet's decides every head hit; no helmet, or a broken one, protects nothing.
+- **A visor is extra durability for the face**: it wears before the helmet, and stops rounds at its own level or its working helmet's, whichever is higher, so fitting one never weakens the face. It costs view and the night vision mount. Whether visors stay items or become part of some helmets' look is open.
 - **No plates** *(user's call)*: armor is one piece with one level, one durability and the zones it covers. Removable plates made armor a container to manage and hid its state behind another layer, for little play.
 - **How the carriers became one piece**: each took the level of the plates it came with, covers its plate and soft zones together, and weighs its plates too; its value and its own durability stayed (vendors already sold it with its plates). Dropping to one plate's durability, which would keep a close fight as long as before, was turned down *(user's call)*: at those values repairs would make money, and fixing that meant halving top armor's prices or making every repair dearer. Fitted plates came across as the carrier's durability (their average share left); loose plates, and plates in old market listings, as what a vendor paid, sent in Mail.
 - **No repair row**: every piece repairs the same way; the kit's efficiency is what differs ([repair-kits.md](repair-kits.md)).

@@ -15,8 +15,8 @@
   "armorDamage": 12,
   "bleedChance": 0.32,
   "falloff": {
-    "from": 60,
-    "to": 250,
+    "from": 40,
+    "to": 140,
     "floor": 0.6
   },
   "model": {

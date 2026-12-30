@@ -117,6 +117,8 @@ export type Hold = (typeof HOLDS)[number];
 /** The holds of a gun, whose arms come from the gun's row in sim/zone-table.ts. */
 export type ArmGunHold = Extract<Hold, 'rifle' | 'pistol'>;
 
+export const isArm = (zone: Zone): boolean => zone === LEFT_ARM || zone === RIGHT_ARM;
+
 /** An arm: upper arm from the shoulder to the elbow, then forearm to the wrist. */
 function arm(
   zone: Zone,
@@ -126,7 +128,7 @@ function arm(
 ): HitCapsule[] {
   return [
     { zone, a: shoulder, b: elbow, radius: 0.065 },
-    { zone, a: elbow, b: wrist, radius: 0.055 },
+    { zone, a: elbow, b: wrist, radius: 0.045 },
   ];
 }
 
@@ -544,6 +546,8 @@ export function raycastCharacters(
   skip: EntityId,
   hit?: CharacterHit,
   world?: CollisionWorld,
+  /** Only this one, but for their arms: what a round through an arm goes on into. */
+  behindArms?: EntityId,
 ): number {
   let best = maxDist;
   let bestId = 0;
@@ -553,9 +557,11 @@ export function raycastCharacters(
   let visor = false;
   for (const c of state.entities) {
     if (c.id === skip || c.health.dead) continue;
+    if (behindArms !== undefined && c.id !== behindArms) continue;
     const half = c.height / 2;
     if (raySphere(ox, oy, oz, dx, dy, dz, c.x, c.y + half, c.z, BOUND_RADIUS) >= best) continue;
     for (const cap of characterCapsules(c)) {
+      if (behindArms !== undefined && isArm(cap.zone)) continue;
       capsuleEnds(c, cap, A, B);
       const t = rayCapsule(ox, oy, oz, dx, dy, dz, A, B, cap.radius);
       if (t < best) {

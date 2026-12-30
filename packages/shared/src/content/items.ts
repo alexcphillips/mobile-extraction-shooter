@@ -80,8 +80,9 @@ const statsSchema = z.strictObject({
  * 15 (ID-10): a gun's own magazine is part of it, so a gun lost `defaults`.
  * 16: a gun names its caliber, not a round it comes loaded with: there's no default round,
  *    and a new gun comes empty (the user's call).
+ * 18: every helmet covers the face, so a helmet lost `coversFace`.
  */
-export const ITEM_FORMAT_VERSION = 17;
+export const ITEM_FORMAT_VERSION = 18;
 
 /**
  * Handling (2026-11-13, the user's call, after Tarkov): one number per gun, 0 to 100, higher
@@ -216,10 +217,13 @@ export const STAT_CURVES = {
   recoilUp: { at0: 0.08, at100: 8 },
   /** Random kick sideways per round, up to this either way, in degrees. */
   recoilSide: { at0: 0.03, at100: 3 },
-  /** The most a hip-fired shot strays, in degrees: higher is tighter. */
+  /** How loosely it's held at the hip, in degrees its wander is a share of: higher is steadier. */
   hipFire: { at0: 10, at100: 0.1 },
-  /** The most an aimed shot strays, in degrees: higher is tighter. */
-  accuracy: { at0: 2, at100: 0.02 },
+  /**
+   * The most a shot strays from where the gun points, in degrees: higher is tighter. A real
+   * gun's precision (2026-12-30, the user's call): a few centimeters at 50 m.
+   */
+  accuracy: { at0: 0.15, at100: 0.0015 },
   /** Where shots stop, in meters; points above the gun's own also stretch its round's falloff. */
   range: { at0: 10, at100: 1000 },
   /** How far away a shot is heard, in meters. */
@@ -695,11 +699,6 @@ const armorSchema = z
     /** Helmets (GZ-2): what it takes of the view. */
     vision: visionSchema.optional(),
     /**
-     * Helmets (GZ-3): it covers the face too (a full mask, Jug's), so a face hit with no
-     * visor fitted meets it. Without it, a face hit with no visor is bare.
-     */
-    coversFace: z.literal(true).optional(),
-    /**
      * Helmets (CH-2, 2026-11-13): drawn, it hides the body's head (a full shell or mask
      * that the head would poke through). An open helmet leaves the head showing.
      */
@@ -730,15 +729,9 @@ const armorSchema = z
   .refine(
     (a) =>
       a.slot === 'helmet' ||
-      (!a.hearing &&
-        !a.blocksHeadset &&
-        !a.vision &&
-        !a.visor &&
-        !a.nightVision &&
-        !a.coversFace &&
-        !a.hidesHead),
+      (!a.hearing && !a.blocksHeadset && !a.vision && !a.visor && !a.nightVision && !a.hidesHead),
     {
-      message: 'only a helmet has hearing, blocksHeadset, vision, coversFace, hidesHead or mounts',
+      message: 'only a helmet has hearing, blocksHeadset, vision, hidesHead or mounts',
       path: ['hearing'],
     },
   )
@@ -752,9 +745,9 @@ const armorSchema = z
   });
 
 /**
- * A visor (GZ-5): fitted to a helmet with a visor mount, it's armor for the face (GZ-3: a
- * head hit from the front, under the brow) with its own level and durability, and its
- * own view. Cracks spread over that view as it wears (drawn by the client).
+ * A visor (GZ-5): fitted to a helmet with a visor mount, it takes the face's hits (GZ-3: a
+ * head hit from the front, under the brow) before the helmet does, with its own durability,
+ * at its own level or the helmet's, whichever is higher, and has its own view. Cracks spread over that view as it wears (drawn by the client).
  */
 const visorSchema = z.strictObject({
   ...common,
@@ -1481,7 +1474,8 @@ export const ITEM_FORMAT: ContentFormat<ItemDef> = {
             stability: stability ?? 50,
             handling: ergonomics,
             hipFire: at('hipFire', hipSpread),
-            accuracy: at('accuracy', aimSpread),
+            // Degrees on the curve of the time, 2 at 0 points.
+            accuracy: at('accuracy', (aimSpread * STAT_CURVES.accuracy.at0) / 2),
             range: at('range', range),
             loudness: at('loudness', loudness),
           },
@@ -1574,6 +1568,11 @@ export const ITEM_FORMAT: ContentFormat<ItemDef> = {
       const caliber = CALIBER_OF_ROUND_16[ammo as string];
       if (!caliber) throw new Error(`no caliber known for round "${String(ammo)}"`);
       return { ...rest, caliber };
+    },
+    // Every helmet covers the face now, so none says it does.
+    17: (doc) => {
+      const { coversFace: _, ...rest } = doc;
+      return rest;
     },
   },
 };

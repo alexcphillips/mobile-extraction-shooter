@@ -470,6 +470,7 @@ export { MAX_EXPAND, findPath, straight, type Avoid, type PathResult } from './n
 export {
   CHEST,
   ARMOR,
+  ARM_THROUGH,
   HEAD,
   HEALTH,
   LEFT_ARM,

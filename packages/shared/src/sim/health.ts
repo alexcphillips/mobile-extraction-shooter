@@ -90,6 +90,14 @@ export const ARMOR = {
 } as const;
 
 /**
+ * A round that hits an arm goes on into the body behind it (2026-12-30, the user's call, as
+ * in Tarkov: arms held over the chest took two hits in three, each stopped dead). Rounds
+ * under `level` stop in the arm; the rest hit what's behind with `share` of their damage and
+ * armor damage, meeting its armor as any hit does. The arm is hurt in full either way.
+ */
+export const ARM_THROUGH = { level: 2, share: 0.6 };
+
+/**
  * The share of a hit's damage armor with durability left lets through: none for a round
  * below its level (2026-11-08, the user's call: it was a quarter through a helmet and a
  * sixth through a vest, as blunt damage, which let low-level rounds kill through the best
@@ -207,6 +215,8 @@ export interface DamageEvent {
   cause: DamageCause;
   /** A head hit to the face (GZ-3): from the front, under the brow. */
   face?: true;
+  /** The same round's second hit: what it hit behind an arm (ARM_THROUGH). */
+  onward?: true;
 }
 
 export type DamageCause = 'shot' | 'melee' | 'fall' | 'explosion';
@@ -324,8 +334,21 @@ export function shootCharacter(
   by: EntityId,
   cause: 'shot' | 'melee' = 'shot',
   face = false,
+  /** What a round hit behind an arm (ARM_THROUGH). */
+  onward = false,
 ): void {
-  woundZone(state, items, c, zone, ammo.damage * HEALTH.multiplier[zone]!, ammo, by, cause, face);
+  woundZone(
+    state,
+    items,
+    c,
+    zone,
+    ammo.damage * HEALTH.multiplier[zone]!,
+    ammo,
+    by,
+    cause,
+    face,
+    onward,
+  );
 }
 
 /** How far either side of straight ahead a hit counts as from the front, as a cosine. */
@@ -345,9 +368,9 @@ export function fromFront(c: Character, fromX: number, fromZ: number, cos = FRON
 }
 
 /**
- * What a hit on a zone meets (one check, no layering). On the head: a face hit (GZ-3) meets
- * a visor fitted to the helmet, else a helmet that covers the face (`coversFace`), else
- * nothing; any other head hit, the helmet. On the chest (the thorax) or stomach, chestArmor
+ * What a hit on a zone meets (one check, no layering). On the head: the helmet, face and all
+ * (2026-12-30, the user's call: rounds far under a helmet's level one-tapped through the bare
+ * face), except that a face hit wears an unbroken visor fitted to it first. On the chest (the thorax) or stomach, chestArmor
  * if it covers that zone (ID-6: one piece, one level, no plates).
  */
 function armorHit(items: ItemDb, c: Character, zone: Zone, face: boolean): ArmorState | null {
@@ -359,11 +382,22 @@ function armorHit(items: ItemDb, c: Character, zone: Zone, face: boolean): Armor
   }
   if (zone !== HEAD) return null;
   const helmet = c.gear.helmet;
-  if (!face) return helmet;
-  const visor = helmet?.fitted;
+  const visor = face ? helmet?.fitted : null;
   if (visor && (visor.durability ?? 0) > 0 && itemDef(items, visor.item).type === 'visor')
     return visor as ArmorState;
-  return helmet && armorDef(items, helmet.item).coversFace ? helmet : null;
+  return helmet;
+}
+
+/**
+ * The level a piece armorHit found stops rounds at: its own, but a visor's is never less
+ * than its helmet's while that holds, so fitting one can't make the face weaker.
+ */
+function armorHitLevel(items: ItemDb, c: Character, armor: ArmorState): number {
+  const level = armorStatsOf(items, armor.item).level;
+  const helmet = c.gear.helmet;
+  return helmet && armor === helmet.fitted && helmet.durability > 0
+    ? Math.max(level, armorStatsOf(items, helmet.item).level)
+    : level;
 }
 
 /**
@@ -382,6 +416,7 @@ export function woundZone(
   by: EntityId,
   cause: DamageCause,
   face = false,
+  onward = false,
 ): void {
   if (c.health.dead || byAlly(state, c, by)) return;
   if (c.admin?.infiniteHealth || harmless(state, by)) {
@@ -397,6 +432,7 @@ export function woundZone(
       wear: 0,
       cause,
       ...(face && { face: true as const }),
+      ...(onward && { onward: true as const }),
     });
     punchAim(state, c, damage);
     return;
@@ -406,7 +442,7 @@ export function woundZone(
   let stopped = false;
   const armor = armorHit(items, c, zone, face);
   if (armor && armor.durability > 0) {
-    const level = armorStatsOf(items, armor.item).level;
+    const level = armorHitLevel(items, c, armor);
     stopped = wound.level < level;
     absorbed = damage * (1 - throughArmor(wound.level, level));
     const wear = wound.armorDamage * armorWear(wound.level, level);
@@ -428,6 +464,7 @@ export function woundZone(
     wear: worn,
     cause,
     ...(face && { face: true as const }),
+    ...(onward && { onward: true as const }),
   });
   punchAim(state, c, amount + absorbed);
 }

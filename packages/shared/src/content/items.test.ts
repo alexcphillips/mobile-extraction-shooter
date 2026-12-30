@@ -3,6 +3,7 @@ import { ContentError, loadContent } from './format';
 import {
   ITEM_FORMAT,
   ITEM_FORMAT_VERSION,
+  STAT_CURVES,
   LOOT_VALUE_BANDS,
   checkItems,
   defaultSounds,
@@ -222,7 +223,8 @@ describe('items', () => {
       stability: 50,
       handling: 67,
       hipFire: pointsRound('hipFire', 3),
-      accuracy: pointsRound('accuracy', 0.5),
+      // On the curve of format 12's time, 2° at 0 points.
+      accuracy: pointsRound('accuracy', (0.5 * STAT_CURVES.accuracy.at0) / 2),
       range: pointsRound('range', 150),
       loudness: pointsRound('loudness', 150),
     });

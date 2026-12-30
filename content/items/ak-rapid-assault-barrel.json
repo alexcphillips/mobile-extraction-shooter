@@ -11,12 +11,11 @@
   "slot": "barrel",
   "weapons": ["akm", "ak-74m"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
     "handling": 12,
     "accuracy": -3,
-    "range": -3,
-    "stability": -9
+    "range": -6,
+    "stability": -9,
+    "loudness": 3
   },
   "model": {
     "parts": [

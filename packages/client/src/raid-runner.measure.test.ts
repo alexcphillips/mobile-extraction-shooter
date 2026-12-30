@@ -14,6 +14,7 @@
 // AIM=off has every enemy aim as before AI-28 (a swing on a sine). NERVE=off has scavs
 // never break contact nor hurry to cover under a gun (before AI-30).
 // LEAN=off has no enemy lean out to peek or hold a corner, nor crouch holding a spot (before AI-31).
+// TUNE=standRange=1e9,leadError=0 runs with those AI numbers changed.
 // MARSHAL=on has the Marshal's men (HB-4) in every raid, off in none.
 // SPOTS=off has holds search all cover and hand-marked spots ignored (before AI-32b).
 // TEMPER=off has no squad lean its decisions by a temperament (before AI-33; the read's
@@ -99,6 +100,11 @@ if (import.meta.env.PLACE === 'off')
     holdSigns: 0,
     leaveFor: 0,
   });
+for (const t of ((import.meta.env.TUNE as string | undefined) ?? '').split(',').filter(Boolean)) {
+  const [name, value] = t.split('=') as [string, string];
+  if (!(name in AI)) throw new Error(`TUNE: no number called ${name}`);
+  (AI as unknown as Record<string, number>)[name] = Number(value);
+}
 if (import.meta.env.CONTACT === 'off') CONTACT.on = false;
 if (import.meta.env.READ === 'off') READ.on = false;
 if (import.meta.env.AIM === 'off') AIM.on = false;

@@ -12,12 +12,14 @@ Shown on every gun and part, in this order:
 | Horizontal recoil | How hard each shot kicks sideways |
 | Stability | How much the view and gun jump per shot, on both axes |
 | Handling | ADS speed, draw time, aimed sway, sprint-to-fire, ADS move speed and reload speed |
-| Hip-fire | Spread when not aimed |
-| Accuracy | Spread when aimed: precision, mostly a trait of the gun and its barrel |
+| Hip-fire | How little the gun wanders when not aimed |
+| Accuracy | The gun's own precision: how far a shot can land from where the gun points, mostly a trait of the gun and its barrel |
 | Range | How far its round keeps its damage, and where shots stop |
 | Loudness | How far its shots are heard (AI hearing) |
 
 ## Rules
+
+- **A bullet goes where the barrel points, aimed or from the hip** *(user's call)*. What misses is what a player can see and steady: recoil, sway, the lag of a turn, moving, a gun wandering at the hip, hurt arms. Never a hidden roll. What's left of spread is a real gun's precision, a few centimeters at the ranges raids are fought at, so accuracy points tell only on long shots. There's no crosshair: from the hip the drawn gun and its laser show where shots go.
 
 - **Every shown stat is points on 0–100** *(user's call)*. A gun's are its `stats`; attachments add or subtract points, they don't multiply, and the total is clamped to 0–100. The sim turns points into values through a curve per stat, so the curve and not the content decides what a point is worth.
 - **Recoil, hip-fire, accuracy, range and loudness curves change by the same share per point** *(user's call)*, and every curve covers the same spread of values. A part's points then do the same to a light gun as a heavy one, and a point is worth the same on every one of these bars.
@@ -36,7 +38,7 @@ Shown on every gun and part, in this order:
 - **A gun comes with its own magazine and nothing else** *(user's call)*. The magazine is a factory part too (`model.magazine`), part of the gun and never an item: its weight and value are the gun's, the magazine slot stays empty, and an extended or drum magazine is a part that replaces it. Every other slot starts empty, and the gun's model draws its factory parts (stock, barrel, grip) until a part fills the slot. Factory parts aren't items: they have no points, are never found or sold, and can't come off. This keeps the inventory free of factory parts when a new gun is built out. Compact stocks are separate parts that trade control for handling.
 - **A factory stock is in the gun's size and value.** A fitted stock's cells take the place of the factory stock's, and taking a fitted stock off puts the factory one back.
 - **Stocks tame recoil with recoil and stability points.** A light stock trades some of that for handling.
-- **Accuracy moves mainly with barrels.** Long or heavy barrels add accuracy and range and cost handling; short barrels do the reverse *(user's call)*. Barrels don't move hip-fire. Grips, stocks and foregrips don't touch accuracy; a few muzzles (chokes, a precision compensator) add a little.
+- **A barrel's job is range against handling, as in Tarkov** *(user's call)*. A long one keeps a round's damage further and costs handling; a short one handles better, loses damage sooner and is a little louder; a heavy or precision one adds accuracy and costs the most handling. A barrel takes off only a little recoil, for its weight: taming recoil is the muzzle's and the stock's job. Rifle rounds start to fall off inside mid-range fights, so a barrel's range is worth having there. Barrels don't move hip-fire. Grips, stocks and foregrips don't touch accuracy; a few muzzles (chokes, a precision compensator) add a little.
 - **A barrel's accuracy goes by its length** *(user's call)*: one longer than the gun's own (it costs handling) adds accuracy; a shorter one (it adds handling) takes accuracy off, and range by the same points. The list's accuracy marks give how much, never which way. A barrel that only tames recoil and adds range, at its gun's length, leaves accuracy alone.
 - **A barrel can add rounds** (a shotgun's, with a longer tube under it): the same `magazine` mod as a tube extension, and taking it off hands back what no longer fits.
 - **Stability is one stat for both axes** *(user's call)*. It moves the view and the gun, not where the shot goes.
@@ -65,7 +67,8 @@ Shown on every gun and part, in this order:
 - **Handling is kept rather than split into its parts** *(user's call)*: one setting to tune instead of four per part across every attachment, and one bar on the card. Item details list what it works out to (seconds, %).
 - **Parts meant for ADS speed or ADS move speed get handling points** *(user's call)*, not an exception of their own.
 - **Recovery isn't shown or moddable** *(user's call)*: it's part of a gun's character. Parts meant to tame recoil over a burst use stability points instead.
-- **Accuracy stays a stat** *(user's call)*: without aimed spread every gun's first aimed shot lands on the dot, and a DMR's edge at distance would come only from range. It's kept coarse enough to see at this game's distances.
+- **Accuracy stays a stat, but a fine one** *(user's call, replacing a coarse one)*: a spread wide enough to notice at mid-range was a dice roll on a well-aimed shot. A DMR's edge is its damage, range and optics, and accuracy past that.
+- **No bullet travel or drop** *(Claude's call)*: at these ranges a round arrives in a few hundredths of a second, so it would cost the server work nobody would notice. Damage falloff stands in for muzzle velocity.
 - **The AR-15 platform is wide** *(user's call)*: every gun that takes an AR stock, not only true AR-15s. Its stocks fit all of them; barrels that don't fit every one list their guns. The `m250` is the exception *(user's call)*: it takes AR stocks and grips by name, off the platform.
 - **A gun that takes AR grips but not AR stocks is listed on the grips by name** *(user's call)*, not put on the platform, which would bring it the stocks too (the `g3`).
 - **ADS move speed and sprint-to-fire are mechanics, not only numbers**: they change how fights feel on a thumbstick, so they're tuned in play with the AI, not in content alone.
