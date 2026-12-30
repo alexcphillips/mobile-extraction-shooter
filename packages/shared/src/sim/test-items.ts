@@ -351,7 +351,7 @@ const defs = [
     hearing: 0.1,
     blocksHeadset: true,
     vision: { shape: 'slit' },
-    visor: true,
+    nightVision: true,
   },
   // A helmet with no mounts.
   {
@@ -378,13 +378,15 @@ const defs = [
     durability: 30,
     blocksRig: true,
   },
-  // GZ-5: a visor for it.
+  // GZ-5: night vision goggles for it.
   {
-    ...common('visor', [2, 1]),
-    type: 'visor',
-    level: 4,
-    durability: 20,
-    vision: { vignette: 0.2 },
+    ...common('goggles', [2, 1]),
+    type: 'nightVision',
+    shape: 'tube',
+    tint: '#7dff8a',
+    noise: 0.3,
+    gain: 1.5,
+    softness: 0.3,
   },
   { ...common('bandage', [1, 1]), type: 'med', effect: 'bandage', useTime: 2 },
   { ...common('surgery', [2, 1]), type: 'med', effect: 'surgery', useTime: 10 },

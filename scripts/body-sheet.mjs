@@ -96,7 +96,7 @@ const slotOf = (def) =>
     ? def.slot === 'helmet'
       ? 'helmet'
       : 'armor'
-    : def.type === 'visor' || def.type === 'headset'
+    : def.type === 'headset'
       ? def.type
       : def.type === 'container' && ['rig', 'backpack'].includes(def.slot)
         ? def.slot

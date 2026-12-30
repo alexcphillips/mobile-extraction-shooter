@@ -53,12 +53,12 @@ export const PLATING_TO_SKELETON: Readonly<Record<BodyBone, SkeletonBone>> = {
 };
 
 /**
- * Worn gear, by item id (null for none). The visor is the one fitted to the helmet's
- * mount; it and the headset hang on the helmet's mount bone (CH-3).
+ * Worn gear, by item id (null for none). Goggles fitted to the helmet hang on its mount
+ * bone (CH-3), as the headset does.
  */
 export interface WornGear {
   helmet: string | null;
-  visor: string | null;
+  goggles: string | null;
   headset: string | null;
   armor: string | null;
   rig: string | null;
@@ -66,19 +66,19 @@ export interface WornGear {
 }
 export const NO_WORN: WornGear = {
   helmet: null,
-  visor: null,
+  goggles: null,
   headset: null,
   armor: null,
   rig: null,
   backpack: null,
 };
-const WORN = ['helmet', 'visor', 'headset', 'armor', 'rig', 'backpack'] as const;
+const WORN = ['helmet', 'goggles', 'headset', 'armor', 'rig', 'backpack'] as const;
 /** Worn slots whose gear is hard (shells, lenses, cups): worn edges, CS-2. */
-const HARD: ReadonlySet<(typeof WORN)[number]> = new Set(['helmet', 'visor', 'headset']);
+const HARD: ReadonlySet<(typeof WORN)[number]> = new Set(['helmet', 'goggles', 'headset']);
 /** The skeleton mount each worn slot hangs on. */
 export const MOUNT_OF = {
   helmet: 'helmet',
-  visor: 'helmet',
+  goggles: 'helmet',
   headset: 'helmet',
   armor: 'armor',
   rig: 'rig',

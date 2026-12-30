@@ -32,12 +32,12 @@ export function repairParts(k: RepairDef): StatLine {
     ? {
         label: 'Repair parts',
         value: 'Chest armor',
-        tip: 'Body armor and armored rigs. Helmets and visors need a helmet kit.',
+        tip: 'Body armor and armored rigs. Helmets need a helmet kit.',
       }
     : {
         label: 'Repair parts',
-        value: 'Helmets and visors',
-        tip: 'Helmets, and visors fitted to them or carried apart. Chest armor needs a vest kit.',
+        value: 'Helmets',
+        tip: 'Helmets only. Chest armor needs a vest kit.',
       };
 }
 

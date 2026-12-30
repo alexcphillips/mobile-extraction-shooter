@@ -517,7 +517,6 @@ export {
   STANCE_BODY,
   STANCE_LINE,
   STANCE_SHOULDERS,
-  VISOR_SHELLS,
 } from './sim/zone-table';
 export { OWN_HEAD_CROUCH, OWN_HEAD_MOVING, OWN_HEAD_PRONE } from './sim/head-table';
 export {
@@ -670,7 +669,6 @@ export {
   bodyArmorOf,
   type BodyArmor,
   type CoverZone,
-  type VisorDef,
   type NightVisionDef,
   type VisionShape,
   type HeadsetDef,
@@ -843,6 +841,7 @@ export {
   nameOwnRounds,
   nameVeinFinder,
   retireKnife,
+  takeVisors,
   unfitOwnMagazines,
   checkGear,
   checkProfile,
@@ -933,15 +932,7 @@ export {
   type VendorDef,
   type VendorOffer,
 } from './content/vendors';
-export {
-  REPAIR,
-  kitUsedUp,
-  maxDurability,
-  kitMends,
-  repairArmor,
-  repairPiece,
-  repairable,
-} from './sim/repair';
+export { REPAIR, kitUsedUp, maxDurability, kitMends, repairArmor, repairable } from './sim/repair';
 export {
   QUEST_FORMAT,
   QUEST_FORMAT_VERSION,
@@ -1327,3 +1318,11 @@ export {
   type MagazineRefund,
   type RetiredMagazine,
 } from './content/retired-magazines';
+export {
+  RETIRED_VISORS,
+  isRetiredVisor,
+  visorMail,
+  visorRefund,
+  type RetiredVisor,
+  type VisorRefund,
+} from './content/retired-visors';

@@ -396,35 +396,11 @@
     {
       "weight": 2,
       "item": "heavy-helmet",
-      "fitted": [
-        {
-          "weight": 1,
-          "item": null
-        },
-        {
-          "weight": 2,
-          "item": "heavy-visor"
-        }
-      ],
       "condition": [0.8, 1]
     },
     {
       "weight": 1,
       "item": "basalt-mk2-helmet",
-      "fitted": [
-        {
-          "weight": 1,
-          "item": null
-        },
-        {
-          "weight": 1.5,
-          "item": "heavy-visor"
-        },
-        {
-          "weight": 0.5,
-          "item": "anvil-faceplate"
-        }
-      ],
       "condition": [0.8, 1]
     },
     {
@@ -433,7 +409,7 @@
       "fitted": [
         {
           "weight": 4,
-          "item": "face-shield"
+          "item": null
         },
         {
           "weight": 1,

@@ -21,7 +21,7 @@ What a player can reach, what they must search, and what happens to things put d
 
 ### Items on the ground
 
-- **A drop is the item itself, whole.** Armor keeps its durability, visor and goggles; a gun its attachments and rounds; a bag everything in it. Nothing is copied or rebuilt, and every player in the raid sees it.
+- **A drop is the item itself, whole.** Armor keeps its durability and goggles; a gun its attachments and rounds; a bag everything in it. Nothing is copied or rebuilt, and every player in the raid sees it.
 - **Drops scatter round you and never pile into one spot** *(user's call)*. Each goes where it fits whole by its model's size: on the floor you dropped it from, clear of walls, props and what's already lying there, and in your sight, so you can take it back from where you stand. Straight ahead first, then further round and out. Only when nowhere round you is clear does it go on another item, and only when nowhere is open at all does it lie at your feet. It never lands through a wall, inside a prop, a floor down, or off a pier.
 - **Ground items have no collision** *(user's call)*: bullets and players pass through them, so they're never cover and can't be stacked to climb.
 - **A rig or backpack on the ground opens where it lies** *(user's call)*, for anyone in reach, without picking it up: take things out, put things in. There's nothing to search in it; bodies and containers still search.

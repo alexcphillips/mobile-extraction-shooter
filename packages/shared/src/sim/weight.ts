@@ -28,7 +28,7 @@ export const WEIGHT = {
   recount: 1,
 } as const;
 
-/** A gun's attachments, its magazine's rounds, a helmet's visor and a bag's contents count. */
+/** A gun's attachments, its magazine's rounds, a helmet's goggles and a bag's contents count. */
 export function itemWeight(items: ItemDb, item: Item): number {
   let kg = itemDef(items, item.item).weight * item.count;
   if (item.attachments) {

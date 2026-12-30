@@ -38,7 +38,7 @@ Ranked boards of players, the Rankings page off the main menu: something to meas
   - The top rows and yours come from one ranked query.
 - **AI PMCs count as PMC kills** *(user's call)*: they dress, fight and loot like players and are hard to kill, so a kill that didn't count would look broken; and the game already tells them apart after a death (an AI PMC is named "PMC", a player by username), so counting them hides nothing. The board measures who's dangerous in a raid, not PvP alone. The same count is the profile page's.
 - **PMC kills read both tables:** players from `board_stats.kills` (only results that carry `players` count), AI PMCs from `enemy_kills` for the pmc faction's enemies, so raids from before the change counted at once; boss kills count from every recorded result.
-- **Worth is vendor sell value, item by item** (`sellPrice`): a gun's attachments and rounds and a helmet's visor or goggles each count at their own wear, the same as selling them.
+- **Worth is vendor sell value, item by item** (`sellPrice`): a gun's attachments and rounds and a helmet's goggles each count, the same as selling them.
 - **Risks left open:** Money's market funneling and its hunting signal (above).
 
 ## Where it lives

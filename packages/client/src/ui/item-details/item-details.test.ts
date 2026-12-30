@@ -175,9 +175,7 @@ describe('repair kit panel (ID-14)', () => {
         repairEffects(k).map((r) => r.label),
         k.id,
       ).toEqual(['Activation time', 'Recovers durability']);
-      expect(repairParts(k).value, k.id).toBe(
-        k.repairs === 'body' ? 'Chest armor' : 'Helmets and visors',
-      );
+      expect(repairParts(k).value, k.id).toBe(k.repairs === 'body' ? 'Chest armor' : 'Helmets');
     }
     expect(efficiencyTip(0.9)).toContain('90% of each repair stays; the other 10%');
     expect(efficiencyTip(1)).toContain('nothing comes off the max');

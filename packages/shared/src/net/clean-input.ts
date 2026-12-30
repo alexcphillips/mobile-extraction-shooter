@@ -87,7 +87,6 @@ const action = z.discriminatedUnion('type', [
       type: z.literal('repair'),
       kit: itemRef,
       armor: itemRef,
-      fitted: z.literal(true).optional(),
     })
     .strict(),
   z.object({ type: z.literal('unload'), gun: itemRef }).strict(),

@@ -79,7 +79,7 @@ export function equipLoadout(c: Character, items: ItemDb, loadout: LoadoutDef, r
   for (const k of loadout.carried ?? []) {
     if (k.chance !== undefined && nextFloat(rng) >= k.chance) continue;
     for (let i = 0; i < (k.count ?? 1); i++) {
-      const item = createItem(items, k.item, 1, rng);
+      const item = createItem(items, k.item);
       if (k.left !== undefined && item.left !== undefined) item.left = Math.min(item.left, k.left);
       stow(c, items, item);
     }
@@ -98,16 +98,11 @@ function rollArmor(
   const o = byWeight(rng, options);
   if (o.item === null) return null;
   const [min, max] = o.condition ?? [1, 1];
-  const condition = nextRange(rng, min, max);
-  const armor = createArmor(items, o.item, condition);
-  // GZ-5: a visor or goggles on the helmet; a visor as worn as the helmet.
+  const armor = createArmor(items, o.item, nextRange(rng, min, max));
+  // GZ-5: night vision goggles on the helmet.
   if (o.fitted?.length) {
     const f = byWeight(rng, o.fitted);
-    if (f.item !== null)
-      armor.fitted =
-        itemDef(items, f.item).type === 'visor'
-          ? createArmor(items, f.item, condition)
-          : createItem(items, f.item, 1, rng);
+    if (f.item !== null) armor.fitted = createItem(items, f.item);
   }
   return armor;
 }
@@ -121,7 +116,7 @@ function rollContainer(
 ): void {
   if (!options?.length) return;
   const o = byWeight(rng, options);
-  if (o.item !== null) equip(c, items, slot, createItem(items, o.item, 1, rng));
+  if (o.item !== null) equip(c, items, slot, createItem(items, o.item));
 }
 
 /** One of options by weight, stowed: grenades, or a group of meds (the same shape). */
@@ -136,5 +131,5 @@ function rollGrenades(
   if (o.item === null) return;
   const [min, max] = o.count ?? [1, 1];
   const n = min + Math.floor(nextFloat(rng) * (max - min + 1));
-  for (let i = 0; i < n; i++) stow(c, items, createItem(items, o.item, 1, rng));
+  for (let i = 0; i < n; i++) stow(c, items, createItem(items, o.item));
 }

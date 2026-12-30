@@ -736,13 +736,13 @@ describe('stateGained (T1)', () => {
     expect(stateGained(items, before, after)).toMatch(/more "scope" found/);
   });
 
-  it('refuses found on a fitted visor or a plate', () => {
+  it("refuses found on what's fitted to a helmet", () => {
     const before = profile();
     const helmet = add(before, 'full-helmet');
-    helmet.fitted = createItem(items, 'visor');
+    helmet.fitted = createItem(items, 'goggles');
     const after = copy(before);
     after.stash[0]!.items.at(-1)!.item.fitted!.found = true;
-    expect(stateGained(items, before, after)).toMatch(/"visor" found/);
+    expect(stateGained(items, before, after)).toMatch(/"goggles" found/);
   });
 
   it('refuses refilled meds, repair kits and keys, and uses poured from one into another', () => {
@@ -1037,6 +1037,70 @@ describe('settleFits', () => {
     expect(spill).toEqual([rifle]);
     expect(page.items.some((g) => g.item === rifle)).toBe(false);
     expect(checkProfile(items, p)).toBeNull();
+  });
+});
+
+describe('retiring visors (format 35 → 36)', () => {
+  const load = (p: unknown) =>
+    loadContent(
+      PROFILE_FORMAT,
+      JSON.parse(JSON.stringify({ ...(p as object), formatVersion: 35 })),
+      'profile',
+    );
+  const at = { x: 0, y: 0, rotated: false };
+
+  it('pays for every visor in one Mail message, and keeps what each helmet had left', () => {
+    const p = profile();
+    const stored = p.stash[0]!.items.length;
+    p.gear.helmet = {
+      item: 'heavy-helmet',
+      count: 1,
+      durability: 60,
+      fitted: { item: 'heavy-visor', count: 1, durability: 35 },
+    };
+    p.stash[0]!.items.push(
+      { ...at, x: 9, y: 9, item: { item: 'face-shield', count: 1, durability: 0 } },
+      // Half worn, and repaired down to a lower max.
+      { ...at, x: 7, y: 9, item: { item: 'riot-helmet', count: 1, durability: 15, max: 24 } },
+      {
+        ...at,
+        x: 5,
+        y: 9,
+        item: {
+          item: 'combat-helmet',
+          count: 1,
+          durability: 50,
+          fitted: { item: 'nvg-monocular', count: 1 },
+        },
+      },
+    );
+    p.mail = [
+      {
+        id: 'm-4',
+        at: 1,
+        title: 'T',
+        text: '',
+        money: 0,
+        items: [{ item: 'heavy-visor', count: 1, durability: 35 }],
+      },
+    ];
+    const out = load(p);
+    expect(JSON.stringify([out.gear, out.stash])).not.toMatch(/visor|face-shield/);
+    expect(out.gear.helmet).toEqual({ item: 'heavy-helmet', count: 1, durability: 66 });
+    const [riot, combat] = out.stash[0]!.items.slice(stored).map((g) => g.item);
+    expect(riot).toMatchObject({ durability: 17, max: 27.2 });
+    // Goggles stay on, and a helmet without a mask is as it was.
+    expect(combat).toMatchObject({ durability: 50, fitted: { item: 'nvg-monocular' } });
+    expect(out.mail).toHaveLength(2);
+    expect(out.mail![0]!.items).toEqual([]);
+    expect(out.mail![1]).toMatchObject({ id: 'm-5', items: [], money: 14000 + 14000 + 1 });
+    expect(out.mail![1]!.text).toContain('2 × Heavy visor ($14,000)');
+  });
+
+  it('says nothing to a player who had none', () => {
+    const p = profile();
+    const had = p.mail?.length ?? 0;
+    expect(load(p).mail?.length ?? 0).toBe(had);
   });
 });
 

@@ -502,8 +502,8 @@ const armorOptionSchema = z.strictObject({
   /** Durability left, as a fraction of full, rolled between these. Defaults to [1, 1]. */
   condition: rangeOf(fraction).optional(),
   /**
-   * Helmets (GZ-5): a visor or night vision goggles to fit, by weight (null: none). Each
-   * must go on the helmet's mounts. A visor comes at the helmet's condition.
+   * Helmets (GZ-5): night vision goggles to fit, by weight (null: none), on a helmet with
+   * the mount for them.
    */
   fitted: z.array(z.strictObject({ weight: positive, item: idSchema.nullable() })).optional(),
 });

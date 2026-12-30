@@ -285,34 +285,21 @@ describe('hit zones', () => {
     expect(zoneAt(state, 1.79, 0)).toBe(null);
   });
 
-  it("hits a fitted visor's shell as the face, from any side, and only its front (CH-3h)", () => {
-    // Facing −x: forward is −x. Across the face 15 cm forward, in front of the skull.
+  it("hits a masked helmet's shell where the mask is, as the face from the front", () => {
+    // Facing −x: forward is −x. Across the face 17 cm forward, in front of the skull.
     const { state, t } = target(Math.PI / 2);
-    const across = (forward: number): [number | null, boolean] => {
+    const across = (): [number | null, boolean] => {
       const hit = createCharacterHit();
-      raycastCharacters(state, -forward, 1.62, -10, 0, 0, 1, 100, 0, hit);
+      raycastCharacters(state, -0.17, 1.62, -10, 0, 0, 1, 100, 0, hit);
       return [hit.id ? hit.zone : null, hit.face];
     };
-    expect(across(0.15)).toEqual([null, false]);
     t.gear.helmet = { item: 'combat-helmet', count: 1, durability: 10 };
-    expect(across(0.15)).toEqual([null, false]);
-    // With the visor (sim/zone-table.ts, from its model) fitted, it's the face.
-    t.gear.helmet.fitted = { item: 'heavy-visor', count: 1, durability: 10 };
-    expect(across(0.15)).toEqual([HEAD, true]);
-    // Behind its cut, nothing of it: the back of the head is still just the head.
-    const behind = createCharacterHit();
-    raycastCharacters(state, 10, 1.62, 0, -1, 0, 0, 100, 0, behind);
-    expect([behind.zone, behind.face]).toEqual([HEAD, false]);
-    // A face shield's top stands up beside the helmet's rim: where the helmet's outline
-    // stands in front of it, in the shield's band, the shield still takes the shot.
-    const level = (y: number) => {
-      const hit = createCharacterHit();
-      raycastCharacters(state, -10, y, 0, 1, 0, 0, 100, 0, hit);
-      return [hit.zone, hit.face];
-    };
-    expect(level(1.7)).toEqual([HEAD, false]);
-    t.gear.helmet.fitted = { item: 'face-shield', count: 1, durability: 10 };
-    expect(level(1.7)).toEqual([HEAD, true]);
+    expect(across()).toEqual([null, false]);
+    t.gear.helmet = { item: 'heavy-helmet', count: 1, durability: 10 };
+    expect(across()[0]).toBe(HEAD);
+    const front = createCharacterHit();
+    raycastCharacters(state, -10, 1.62, 0, 1, 0, 0, 100, 0, front);
+    expect([front.zone, front.face]).toEqual([HEAD, true]);
   });
 
   it('counts a head hit from the front under the brow as the face (GZ-3)', () => {

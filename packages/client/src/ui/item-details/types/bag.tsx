@@ -62,10 +62,10 @@ export function bagSection(ctx: PanelContext): Section {
         value: <LevelTag level={c.armor.level} />,
         tip: <ProtectionTip level={c.armor.level} />,
       },
-      { label: 'Protects', value: protects(a, null) },
+      { label: 'Protects', value: protects(a) },
     );
   }
-  const rows = effects(items, a, null);
+  const rows = effects(items, a);
   if (c.armor) rows.push({ label: 'No body armor with it', tone: 'danger' });
 
   return {

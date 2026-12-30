@@ -2,7 +2,6 @@ import {
   HEALTH,
   HELMET_SHELLS,
   HIT_CAPSULES,
-  VISOR_SHELLS,
   MOVEMENT,
   CHEST,
   capsuleLocal,
@@ -11,7 +10,6 @@ import {
   ZONE_COUNT,
   headOffset,
   isBroken,
-  type ArmorState,
   type Character,
   type ItemDb,
   type Zone,
@@ -59,10 +57,6 @@ export class CapsuleBody {
   /** A worn helmet's shell (HELMET_SHELLS), an upright cylinder a unit across and high,
    * scaled to it each update. */
   private readonly helmet: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshBasicMaterial>;
-  /** A fitted visor's shell (VISOR_SHELLS): the front of an upright cylinder a unit across
-   * and high, its arc rebuilt when the visor changes, scaled to it each update. */
-  private readonly visor: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshBasicMaterial>;
-  private visorItem = '';
   private readonly vest: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>;
 
   constructor(opacity = 1) {
@@ -88,15 +82,11 @@ export class CapsuleBody {
       new THREE.CylinderGeometry(1, 1, 1, 16),
       new THREE.MeshBasicMaterial(see),
     );
-    this.visor = new THREE.Mesh(
-      new THREE.CylinderGeometry(1, 1, 1, 16, 1, true),
-      new THREE.MeshBasicMaterial({ ...see, side: THREE.DoubleSide }),
-    );
     this.vest = new THREE.Mesh(
       new THREE.BoxGeometry(0.44, 0.42, 0.42),
       new THREE.MeshBasicMaterial(see),
     );
-    this.upper.add(this.helmet, this.visor);
+    this.upper.add(this.helmet);
     this.root.add(this.vest);
   }
 
@@ -148,31 +138,6 @@ export class CapsuleBody {
       // Moving with the head, as the sim's does (headOffset).
       this.helmet.position.set(offset[0]!, (rim + top) / 2 + offset[1]!, -forward - offset[2]!);
       this.helmet.material.color.set(armorColor(c.gear.helmet, items));
-    }
-    const fitted = c.gear.helmet?.fitted;
-    const front = fitted ? VISOR_SHELLS[fitted.item] : undefined;
-    this.visor.visible = !!front;
-    if (front && fitted) {
-      const [forward, halfWidth, halfDepth, bottom, top, back] = front;
-      if (fitted.item !== this.visorItem) {
-        this.visorItem = fitted.item;
-        // Forward is −z, the arc's middle at θ = π; the cut, `back` forward, bounds it.
-        const half = Math.acos(Math.max(-1, Math.min(1, (back - forward) / halfDepth)));
-        this.visor.geometry.dispose();
-        this.visor.geometry = new THREE.CylinderGeometry(
-          1,
-          1,
-          1,
-          16,
-          1,
-          true,
-          Math.PI - half,
-          half * 2,
-        );
-      }
-      this.visor.scale.set(halfWidth, top - bottom, halfDepth);
-      this.visor.position.set(offset[0]!, (bottom + top) / 2 + offset[1]!, -forward - offset[2]!);
-      this.visor.material.color.set(armorColor(fitted as ArmorState, items));
     }
     this.vest.visible = !!c.gear.bodyArmor;
     if (c.gear.bodyArmor) this.vest.material.color.set(armorColor(c.gear.bodyArmor, items));

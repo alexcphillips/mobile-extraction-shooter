@@ -370,34 +370,17 @@ export function fromFront(c: Character, fromX: number, fromZ: number, cos = FRON
 /**
  * What a hit on a zone meets (one check, no layering). On the head: the helmet, face and all
  * (2026-12-30, the user's call: rounds far under a helmet's level one-tapped through the bare
- * face), except that a face hit wears an unbroken visor fitted to it first. On the chest (the thorax) or stomach, chestArmor
- * if it covers that zone (ID-6: one piece, one level, no plates).
+ * face). On the chest (the thorax) or stomach, chestArmor if it covers that zone (ID-6: one
+ * piece, one level, no plates).
  */
-function armorHit(items: ItemDb, c: Character, zone: Zone, face: boolean): ArmorState | null {
+function armorHit(items: ItemDb, c: Character, zone: Zone): ArmorState | null {
   if (zone === CHEST || zone === STOMACH) {
     const chest = chestArmor(items, c.gear);
     const body = chest && bodyArmorOf(itemDef(items, chest.item));
     if (!chest || !body) return null;
     return body.zones.includes(zone === CHEST ? 'thorax' : 'stomach') ? chest : null;
   }
-  if (zone !== HEAD) return null;
-  const helmet = c.gear.helmet;
-  const visor = face ? helmet?.fitted : null;
-  if (visor && (visor.durability ?? 0) > 0 && itemDef(items, visor.item).type === 'visor')
-    return visor as ArmorState;
-  return helmet;
-}
-
-/**
- * The level a piece armorHit found stops rounds at: its own, but a visor's is never less
- * than its helmet's while that holds, so fitting one can't make the face weaker.
- */
-function armorHitLevel(items: ItemDb, c: Character, armor: ArmorState): number {
-  const level = armorStatsOf(items, armor.item).level;
-  const helmet = c.gear.helmet;
-  return helmet && armor === helmet.fitted && helmet.durability > 0
-    ? Math.max(level, armorStatsOf(items, helmet.item).level)
-    : level;
+  return zone === HEAD ? c.gear.helmet : null;
 }
 
 /**
@@ -440,9 +423,9 @@ export function woundZone(
   let absorbed = 0;
   let worn = 0;
   let stopped = false;
-  const armor = armorHit(items, c, zone, face);
+  const armor = armorHit(items, c, zone);
   if (armor && armor.durability > 0) {
-    const level = armorHitLevel(items, c, armor);
+    const level = armorStatsOf(items, armor.item).level;
     stopped = wound.level < level;
     absorbed = damage * (1 - throughArmor(wound.level, level));
     const wear = wound.armorDamage * armorWear(wound.level, level);

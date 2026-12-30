@@ -338,7 +338,7 @@ export class OwnBody implements GameBody {
     const sheath = !ch.look;
     const worn: WornGear = {
       helmet: g.helmet?.item ?? null,
-      visor: g.helmet?.fitted?.item ?? null,
+      goggles: g.helmet?.fitted?.item ?? null,
       headset: g.headset?.item ?? null,
       armor: g.bodyArmor?.item ?? null,
       rig: g.rig?.item ?? null,

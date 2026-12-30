@@ -31,7 +31,6 @@ export const ITEM_KINDS: readonly ItemKind[] = [
   'loot',
   'repair',
   'headset',
-  'visor',
   'nightVision',
 ];
 
@@ -573,16 +572,6 @@ function blankStats(kind: ItemKind, id: string, name: string, caliber: string) {
       };
     case 'headset':
       return { ...common, type, size: [2, 1], value: 8_000, hearing: 0.15 };
-    case 'visor':
-      return {
-        ...common,
-        type,
-        size: [2, 1],
-        value: 12_000,
-        level: 3,
-        durability: 30,
-        vision: { vignette: 0.25 },
-      };
     case 'nightVision':
       return {
         ...common,

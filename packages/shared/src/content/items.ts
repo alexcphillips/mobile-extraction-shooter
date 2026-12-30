@@ -81,8 +81,9 @@ const statsSchema = z.strictObject({
  * 16: a gun names its caliber, not a round it comes loaded with: there's no default round,
  *    and a new gun comes empty (the user's call).
  * 18: every helmet covers the face, so a helmet lost `coversFace`.
+ * 19: visors are part of some helmets' looks, not items, so a helmet lost its `visor` mount.
  */
-export const ITEM_FORMAT_VERSION = 18;
+export const ITEM_FORMAT_VERSION = 19;
 
 /**
  * Handling (2026-11-13, the user's call, after Tarkov): one number per gun, 0 to 100, higher
@@ -667,12 +668,12 @@ const burden = {
 
 /**
  * The hard shapes a helmet's view can have (GZ-2, 2026-11-12), drawn over the screen by the
- * client: an angular T-shaped visor slit, or cheek guards closing in at the bottom corners.
+ * client: an angular T-shaped slit, or cheek guards closing in at the bottom corners.
  */
 export const VISION_SHAPES = ['slit', 'cheeks'] as const;
 export type VisionShape = (typeof VISION_SHAPES)[number];
 
-/** How much of the view a helmet (or a visor, GZ-5) takes: drawn over it, never a narrower field of view. */
+/** How much of the view a helmet takes: drawn over it, never a narrower field of view. */
 const visionSchema = z.strictObject({
   /** A soft dark vignette round the edges, 0 (none) to 1 (heavy). */
   vignette: fraction.optional(),
@@ -703,11 +704,7 @@ const armorSchema = z
      * that the head would poke through). An open helmet leaves the head showing.
      */
     hidesHead: z.literal(true).optional(),
-    /**
-     * Helmets (GZ-5): the mounts it has, a visor's and night vision's. Only one thing is
-     * fitted at a time, whichever it is (Item.fitted).
-     */
-    visor: z.literal(true).optional(),
+    /** Helmets (GZ-5): it has a mount, so night vision goggles can be fitted (Item.fitted). */
     nightVision: z.literal(true).optional(),
     /** Body armor: what it covers and how loud it is (ID-6). */
     ...bodyStats,
@@ -729,7 +726,7 @@ const armorSchema = z
   .refine(
     (a) =>
       a.slot === 'helmet' ||
-      (!a.hearing && !a.blocksHeadset && !a.vision && !a.visor && !a.nightVision && !a.hidesHead),
+      (!a.hearing && !a.blocksHeadset && !a.vision && !a.nightVision && !a.hidesHead),
     {
       message: 'only a helmet has hearing, blocksHeadset, vision, hidesHead or mounts',
       path: ['hearing'],
@@ -743,19 +740,6 @@ const armorSchema = z
     message: 'only a helmet that blocks the headset slot hears better (integrated comms)',
     path: ['hearing'],
   });
-
-/**
- * A visor (GZ-5): fitted to a helmet with a visor mount, it takes the face's hits (GZ-3: a
- * head hit from the front, under the brow) before the helmet does, with its own durability,
- * at its own level or the helmet's, whichever is higher, and has its own view. Cracks spread over that view as it wears (drawn by the client).
- */
-const visorSchema = z.strictObject({
-  ...common,
-  type: z.literal('visor'),
-  ...armorStats,
-  vision: visionSchema,
-  ...plainModel,
-});
 
 /** The shapes night vision's view can have (GZ-5): one tube, or two side by side. */
 export const NIGHT_VISION_SHAPES = ['tube', 'dual'] as const;
@@ -1259,8 +1243,7 @@ const lootSchema = z.strictObject({
   ...plainModel,
 });
 
-/** Armor repair kits. */
-/** What a repair kit mends (ID-13): body armor and armored rigs, or helmets and visors. */
+/** What a repair kit mends (ID-13): body armor and armored rigs, or helmets. */
 export const REPAIR_KINDS = ['body', 'helmet'] as const;
 export type RepairKind = (typeof REPAIR_KINDS)[number];
 
@@ -1296,7 +1279,6 @@ export const itemSchema = z.discriminatedUnion('type', [
   lootSchema,
   repairSchema,
   headsetSchema,
-  visorSchema,
   nightVisionSchema,
 ]);
 
@@ -1310,7 +1292,6 @@ export type GrenadeDef = z.infer<typeof grenadeSchema>;
 export type ContainerDef = z.infer<typeof containerSchema>;
 export type RepairDef = z.infer<typeof repairSchema>;
 export type HeadsetDef = z.infer<typeof headsetSchema>;
-export type VisorDef = z.infer<typeof visorSchema>;
 
 /** What body armor or an armored rig's armor covers and costs (ID-6), or null for anything else. */
 export interface BodyArmor {
@@ -1333,12 +1314,13 @@ export function bodyArmorOf(def: ItemDef): BodyArmor | null {
 }
 export type NightVisionDef = z.infer<typeof nightVisionSchema>;
 
-/** Whether a helmet takes a part (GZ-5): a visor on a visor mount, goggles on a night vision one. */
+/** Whether a helmet takes a part (GZ-5): night vision goggles, on its mount for them. */
 export function mountsOn(helmet: ItemDef, part: ItemDef): boolean {
-  if (helmet.type !== 'armor' || helmet.slot !== 'helmet') return false;
   return (
-    (part.type === 'visor' && !!helmet.visor) ||
-    (part.type === 'nightVision' && !!helmet.nightVision)
+    helmet.type === 'armor' &&
+    helmet.slot === 'helmet' &&
+    !!helmet.nightVision &&
+    part.type === 'nightVision'
   );
 }
 export type AttachmentMods = z.infer<typeof modsSchema>;
@@ -1574,6 +1556,11 @@ export const ITEM_FORMAT: ContentFormat<ItemDef> = {
       const { coversFace: _, ...rest } = doc;
       return rest;
     },
+    // Visors aren't items, so no helmet has a mount for one.
+    18: (doc) => {
+      const { visor: _, ...rest } = doc;
+      return rest;
+    },
   },
 };
 
@@ -1717,7 +1704,7 @@ export type ArmorStats = z.infer<z.ZodObject<typeof armorStats>>;
 
 /** An item's armor (2026-11-11): armor's own, an armored rig's, or null. */
 export function armorOf(def: ItemDef): ArmorStats | null {
-  if (def.type === 'armor' || def.type === 'visor') return def;
+  if (def.type === 'armor') return def;
   if (def.type === 'container') return def.armor ?? null;
   return null;
 }
@@ -1731,7 +1718,6 @@ export function armorStatsOf(items: ItemDb, id: string): ArmorStats {
 
 /** The kind of kit that mends an item (ID-13), or null if none does. */
 export function repairKindOf(def: ItemDef): RepairKind | null {
-  if (def.type === 'visor') return 'helmet';
   if (def.type === 'armor') return def.slot === 'helmet' ? 'helmet' : 'body';
   if (def.type === 'container' && def.armor) return 'body';
   return null;

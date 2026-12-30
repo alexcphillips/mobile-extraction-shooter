@@ -19,7 +19,7 @@ import {
   type Zone,
 } from './health';
 import { reachableItem, type ItemRef } from './looting';
-import { kitUsedUp, repairArmor, repairPiece, repairable } from './repair';
+import { kitUsedUp, repairArmor, repairable } from './repair';
 import type { Character, PlayerInput, SimState } from './state';
 
 /**
@@ -118,17 +118,17 @@ export interface MedRef extends CarriedRef {
 
 /**
  * The worn pieces a quick repair mends, in the order it picks (repair-kits.md → Repairs):
- * body armor (or an armored rig), then the helmet, then the visor fitted to it.
+ * body armor (or an armored rig), then the helmet.
  */
-export const QUICK_PIECES = ['chest', 'helmet', 'visor'] as const;
+export const QUICK_PIECES = ['chest', 'helmet'] as const;
 export type QuickPiece = (typeof QUICK_PIECES)[number];
 
-/** A worn piece a quick repair names, as a repair's ItemRef and whether it's the visor. */
+/** A worn piece a quick repair names, with a repair's ItemRef to it. */
 function quickPiece(
   items: ItemDb,
   gear: Gear,
   piece: QuickPiece,
-): { item: Item; ref: ItemRef; fitted?: true } | null {
+): { item: Item; ref: ItemRef } | null {
   const self = { kind: 'self' } as const;
   if (piece === 'chest') {
     const a = chestArmor(items, gear);
@@ -138,9 +138,7 @@ function quickPiece(
   }
   const helmet = gear.helmet;
   if (!helmet) return null;
-  const ref = { owner: self, slot: 'helmet', item: helmet.item } as const;
-  if (piece === 'helmet') return { item: helmet, ref };
-  return helmet.fitted ? { item: helmet.fitted, ref, fitted: true } : null;
+  return { item: helmet, ref: { owner: self, slot: 'helmet', item: helmet.item } };
 }
 
 /**
@@ -186,8 +184,6 @@ export interface MedUse extends MedRef {
   full?: number;
   /** A repair kit's: the armor piece, as the sender saw it. */
   armor?: ItemRef;
-  /** A repair of the visor fitted to that helmet (ID-13). */
-  fitted?: true;
 }
 
 /**
@@ -272,7 +268,6 @@ export function startUse(c: Character, items: ItemDb, ref: MedRef): boolean {
       left: def.useTime,
       full: def.useTime,
       armor: p.ref,
-      ...(p.fitted && { fitted: p.fitted }),
     };
     return true;
   }
@@ -328,7 +323,7 @@ export function updateMedUse(
   if (!found) return;
   const ref: CarriedRef & { zone?: Zone } = found;
   if (!still && u.zone !== undefined) ref.zone = u.zone;
-  if (u.armor) finishRepair(state, c, items, ref, u.armor, world, u.fitted);
+  if (u.armor) finishRepair(state, c, items, ref, u.armor, world);
   else useMed(c, items, ref);
 }
 
@@ -343,11 +338,10 @@ function finishRepair(
   ref: CarriedRef,
   armorRef: ItemRef,
   world: CollisionWorld | null,
-  fitted?: true,
 ): void {
   const grid = carriedGrid(c.gear, ref.grid)!;
   const kit = grid.items[ref.index]!.item;
-  const armor = repairPiece(reachableItem(state, c, armorRef, world), fitted);
+  const armor = reachableItem(state, c, armorRef, world);
   const points = kit.left ?? 0;
   if (!armor || repairArmor(items, kit, armor) <= 0) return;
   // The infinite consumables cheat gives the points back.

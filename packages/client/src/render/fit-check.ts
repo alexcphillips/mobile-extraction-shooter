@@ -43,7 +43,7 @@ import {
  */
 
 /** Worn slots. */
-export const FIT_SLOTS = ['armor', 'rig', 'backpack', 'headset', 'helmet', 'visor'] as const;
+export const FIT_SLOTS = ['armor', 'rig', 'backpack', 'headset', 'helmet'] as const;
 export type FitSlot = (typeof FIT_SLOTS)[number];
 export type FitKit = Partial<Record<FitSlot, string>>;
 type Stack = 'head' | 'torso';
@@ -53,19 +53,14 @@ const STACK: Record<FitSlot, Stack> = {
   backpack: 'torso',
   headset: 'head',
   helmet: 'head',
-  visor: 'head',
 };
-/**
- * What each is worn over. The visor isn't over the helmet: its brow tucks under the
- * helmet's rim, so the two sit side by side and are checked for sinking into each other.
- */
+/** What each is worn over. */
 const UNDER: Record<FitSlot, readonly FitSlot[]> = {
   armor: [],
   rig: ['armor'],
   backpack: ['armor', 'rig'],
   headset: [],
   helmet: ['headset'],
-  visor: ['headset'],
 };
 const COVERS: Record<Stack, readonly SkeletonBone[]> = {
   head: ['head'],
@@ -75,7 +70,6 @@ const COVERS: Record<Stack, readonly SkeletonBone[]> = {
 /** The test kit built in CH-3 to the look target. */
 export const FIT_KIT: FitKit = {
   helmet: 'combat-helmet',
-  visor: 'heavy-visor',
   headset: 'tactical-headset',
   armor: 'plate-carrier',
   rig: 'm12-patrol-rig',
@@ -571,8 +565,8 @@ export function fitCheck(
             continue;
           }
           nv.set(s.n[i * 3]!, s.n[i * 3 + 1]!, s.n[i * 3 + 2]!).applyMatrix3(nm.setFromMatrix4(m));
-          // Inside anything worn on the same mount (the brow up in the helmet's rim, seen
-          // from the visor), it's hidden whatever this piece does.
+          // Inside anything worn on the same mount (a headset's band up in the
+          // helmet's shell), it's hidden whatever this piece does.
           let hidden = worn.some(
             (o) =>
               o.mount === w.mount &&

@@ -7,7 +7,7 @@ import type { Item } from '../inventory/grid';
  * kit's use time, like a med (a 'repair' inventory action starts it, see looting.ts).
  *
  * A kit mends one kind (features/item-details/repair-kits.md): a vest kit body armor and
- * armored rigs, a helmet kit helmets and visors, a helmet's fitted visor too.
+ * armored rigs, a helmet kit helmets.
  *
  * Repairs wear down the most a piece can have, as in Delta Force (the user's call,
  * 2026-11-06), and how much depends on the kit alone (ID-13): of the durability x it
@@ -30,12 +30,6 @@ export function maxDurability(items: ItemDb, armor: Item): number {
 export function kitMends(items: ItemDb, kit: Item, piece: Item): boolean {
   const k = itemDef(items, kit.item);
   return k.type === 'repair' && k.repairs === repairKindOf(itemDef(items, piece.item));
-}
-
-/** The piece a repair names: the item, or the visor fitted to it (a helmet's). */
-export function repairPiece(item: Item | null | undefined, fitted?: boolean): Item | null {
-  if (!item) return null;
-  return fitted ? (item.fitted ?? null) : item;
 }
 
 /**

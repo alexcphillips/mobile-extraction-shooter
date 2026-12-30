@@ -48,7 +48,7 @@ import { itemUses, soundSources } from '../content';
 import { C, get, N, P, put, type Bound, type Path } from '../editor/bound-fields';
 import { HexColor, Num, Text, Toggle } from '../editor/fields';
 import { asGun, previewPortrait, viewOf } from '../render/item-portrait';
-import { crackBackground, visionBackground } from '../render/vision';
+import { visionBackground } from '../render/vision';
 import { colorOf, RARITY_COLORS, tileName } from '../ui/levels';
 import { StatChange, StatScore } from '../ui/stat-bars';
 import { sectionBoxes } from '../ui/inventory-layout';
@@ -808,15 +808,6 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
           {def.slot === 'body' && <BodyFields {...b} at={[]} bulky />}
         </>
       );
-    case 'visor':
-      return (
-        <>
-          <Group title="Visor" aside={<span className="ed-note">GZ-5: armor for the face</span>}>
-            <ArmorStats {...b} at={[]} />
-          </Group>
-          <ViewFields {...b} path={['vision']} title="Its view" />
-        </>
-      );
     case 'nightVision':
       return (
         <Group title="Night vision" aside={<span className="ed-note">GZ-5: client only</span>}>
@@ -1463,12 +1454,11 @@ function HelmetFields(props: Bound & { def: Extract<ItemDef, { type: 'armor' }> 
         }
       />
       <div className="ie-grid">
-        <T {...b} path={['visor']} label="Visor mount" title="A visor can be fitted (GZ-5)" />
         <T
           {...b}
           path={['nightVision']}
           label="Night vision mount"
-          title="Night vision goggles can be fitted (GZ-5); one thing at a time, whichever"
+          title="Night vision goggles can be fitted (GZ-5)"
         />
         <T
           {...b}
@@ -1490,20 +1480,19 @@ function HelmetFields(props: Bound & { def: Extract<ItemDef, { type: 'armor' }> 
           }
         />
       </div>
-      <ViewFields {...b} path={['vision']} title="" />
+      <ViewFields {...b} path={['vision']} />
     </Group>
   );
 }
 
 /**
- * What a helmet or visor takes of the view (GZ-2, GZ-5): a vignette's strength, a hard
- * shape, and a 16:9 preview drawn as in the game; a visor's with its cracks at half wear.
+ * What a helmet takes of the view (GZ-2): a vignette's strength, a hard shape, and a 16:9
+ * preview drawn as in the game.
  */
-function ViewFields(props: Bound & { path: Path; title: string }) {
-  const { path, title, ...b } = props;
+function ViewFields(props: Bound & { path: Path }) {
+  const { path, ...b } = props;
   const vision = get(b.doc, path) as { vignette?: number; shape?: VisionShape } | undefined;
-  const visor = b.doc.type === 'visor';
-  const body = (
+  return (
     <>
       <div className="ie-grid">
         <N
@@ -1524,23 +1513,13 @@ function ViewFields(props: Bound & { path: Path; title: string }) {
         fallback="none"
         then={(d, v) => {
           if (v === 'none') put(d, [...path, 'shape'], undefined);
-          // A visor always has a view, if only an empty one.
-          if (visor && get(d, path) === undefined) put(d, path, {});
         }}
       />
-      <div
-        className="ie-vision"
-        title={
-          visor
-            ? 'The view as drawn in the game, cracked as at half wear'
-            : 'The view as drawn in the game'
-        }
-      >
+      <div className="ie-vision" title="The view as drawn in the game">
         <div
           style={{
             ['--vignette' as string]: String(vision?.vignette ?? 0),
             background: [
-              visor ? crackBackground(7, 0.5) : '',
               visionBackground(vision?.shape),
               `radial-gradient(ellipse at center, transparent 50%, rgb(5 5 5 / ${(vision?.vignette ?? 0) * 0.95}) 100%)`,
             ]
@@ -1551,7 +1530,6 @@ function ViewFields(props: Bound & { path: Path; title: string }) {
       </div>
     </>
   );
-  return title ? <Group title={title}>{body}</Group> : body;
 }
 
 /**

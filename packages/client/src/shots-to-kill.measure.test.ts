@@ -30,7 +30,7 @@ import { loadEnemies, loadItems } from './content';
 // kill, and where they land. Skipped unless asked for:
 //   MEASURE=1 npx vitest run src/shots-to-kill.measure.test.ts --silent=false
 // ARMOR=none,tactical-vest,reaper-assault-rig chooses the armor (body armor or an armored rig).
-// HELMET=combat-helmet and VISOR=face-shield put a helmet, and a visor on it, on the player;
+// HELMET=combat-helmet puts a helmet on the player;
 // GUN=m9a3 and AMMO=ammo-9mm arm the PMC with something else, and
 // ENEMY=scav gives it another enemy's skill.
 // HOLD=rifle, pistol or knife arms the player (its arm zones follow); empty-handed without.
@@ -62,7 +62,6 @@ const ARMORS = ((import.meta.env.ARMOR as string | undefined) ?? 'none,tactical-
   .map((a) => (a === 'none' ? null : a));
 
 const HELMET = import.meta.env.HELMET as string | undefined;
-const VISOR = import.meta.env.VISOR as string | undefined;
 const GUN = (import.meta.env.GUN as string | undefined) ?? 'akm';
 const AMMO = (import.meta.env.AMMO as string | undefined) ?? 'ammo-762x39';
 
@@ -147,7 +146,6 @@ function trial(
   else if (armor) player.gear.bodyArmor = createArmor(items, armor);
   if (HELMET) {
     const helmet = createArmor(items, HELMET);
-    if (VISOR) helmet.fitted = createItem(items, VISOR);
     player.gear.helmet = helmet;
   }
   // What the player holds places its arm zones (HOLD=rifle|pistol|knife; default empty).

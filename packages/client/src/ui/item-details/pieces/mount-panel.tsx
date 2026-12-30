@@ -4,14 +4,14 @@ import { PartPicture } from './part-picture';
 
 /*
  * A helmet mount's attached panel (armor.md → Helmet mounts), as a gun slot's: the fitted
- * visor or goggles with its short details and Unequip, the ones within reach that fit,
+ * goggles with their short details and Unequip, the ones within reach that fit,
  * and a market link.
  */
 
 export interface MountPart {
   id: string;
   name: string;
-  /** Its short details: "Lv.3 · 40/40", "Narrows the view". */
+  /** Its short details: "3× brighter · one tube". */
   facts: string;
   picture: string | null;
   color: string;
@@ -21,18 +21,12 @@ export function MountPanel({
   fitted,
   choices,
   onUnequip,
-  repair,
   onMarket,
-  market,
 }: {
   fitted: MountPart | null;
   choices: readonly (MountPart & { where: string; run: () => void })[];
   onUnequip?: (() => void) | undefined;
-  /** Repairs the fitted visor (repair-kits.md → Repairs); `why` grays it out. */
-  repair?: { why: string | null; run: () => void } | undefined;
   onMarket?: (() => void) | undefined;
-  /** What the market row names: "Night vision", "Visors and night vision". */
-  market: string;
 }): ReactNode {
   return (
     <>
@@ -42,11 +36,6 @@ export function MountPanel({
           <b>{fitted.name}</b>
           <span className="idp-part-changes">{fitted.facts}</span>
           {onUnequip && <Button onClick={onUnequip}>Unequip</Button>}
-          {repair && (
-            <Button disabled={!!repair.why} title={repair.why ?? undefined} onClick={repair.run}>
-              {repair.why ? `Repair · ${repair.why}` : 'Repair'}
-            </Button>
-          )}
         </section>
       )}
       <section className="idp-group">
@@ -68,7 +57,7 @@ export function MountPanel({
       {onMarket && (
         <section className="idp-group">
           <h4>Market</h4>
-          <ListRow name={market} meta="Everything that fits" onClick={onMarket} />
+          <ListRow name="Night vision" meta="Everything that fits" onClick={onMarket} />
         </section>
       )}
     </>

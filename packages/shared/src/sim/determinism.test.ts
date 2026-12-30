@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NavGrid } from '../nav/nav-grid';
-import { createRng } from '../rng';
 import { TICK_RATE } from '../tick';
 import { CollisionWorld, type BoxDef } from '../world/collision-world';
-import { createItem } from './create-item';
 import { spawnEnemy } from './ai';
 import { stow } from './gear';
 import {
@@ -162,14 +160,5 @@ describe('the sim is deterministic', () => {
     const back: Raid = { ...first, state: JSON.parse(saved(first)) as SimState };
     run(back, TICKS / 2);
     expect(same(back, whole)).toBeNull();
-  });
-
-  it("takes a visor's cracks from the raid's rng", () => {
-    const visor = [...items.values()].find((d) => d.type === 'visor');
-    if (!visor) throw new Error('the test items have no visor');
-    const a = createItem(items, visor.id, 1, createRng(5));
-    const b = createItem(items, visor.id, 1, createRng(5));
-    expect(a.seed).toBe(b.seed);
-    expect(createItem(items, visor.id, 1, createRng(6)).seed).not.toBe(a.seed);
   });
 });

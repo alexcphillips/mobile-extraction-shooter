@@ -34,10 +34,8 @@ export interface Item {
    * on top is 1); left out, the first. Cleared when the optic comes off or is swapped.
    */
   sight?: number;
-  /** Helmets (GZ-5): the visor or night vision goggles fitted, with their own state. */
+  /** Helmets (GZ-5): the night vision goggles fitted, with their own state. */
   fitted?: Item;
-  /** Visors (GZ-5): where its cracks run, for the client's drawing only. */
-  seed?: number;
   /** Rigs and backpacks: what's in them. */
   grid?: Grid;
   /** Found in a raid and brought out: what some quests want. Only ever on stored items. */

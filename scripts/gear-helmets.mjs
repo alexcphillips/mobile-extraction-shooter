@@ -1,6 +1,6 @@
 // Helmet and headset models: every helmet built on our head from one kit (a shell with its
 // rim cut per face, rails, front mounts, pouches, ear covers and cheek plates, a face
-// plate), each helmet with its own look, and the headsets that fit under them all
+// plate, a face shield or mask on some), each helmet with its own look, and the headsets that fit under them all
 // (docs/props.md → Helmets). Replaces only `model` in each item
 // file. The reference build is `combat-helmet`; every other helmet is built to its bar.
 //
@@ -588,7 +588,7 @@ function sideBolts(add, rings, side, color, { y = 1.704, zs = [-0.05, -0.005] } 
 
 /**
  * An ear cover on a full-cut's side face: a plate from below the ear up onto the shell,
- * reaching forward over the side's sloping edge, so a shell cut at the brow for a visor
+ * reaching forward over the side's sloping edge, so a shell cut at the brow for a mask
  * still covers the ear. Its bolts at the top and bottom.
  */
 function earCover(
@@ -865,7 +865,8 @@ function steelHelmet() {
 
 /**
  * Sentry: a sealed full-cut, the shell down over the ears behind ear covers with ear
- * defenders built in, a short rail above each and a plain brow for a visor.
+ * defenders built in, a short rail above each and a plain brow its
+ * face shield hangs in front of.
  */
 function sentrySealed() {
   const { parts, add } = partList();
@@ -974,8 +975,8 @@ function heavyHelmet() {
 }
 
 /**
- * Basalt Mk II: one-piece full-cut armor in big flat facets, cut level with the brow for a
- * visor, broad bolted covers over the ears reaching forward toward the cheeks, a rail
+ * Basalt Mk II: one-piece full-cut armor in big flat facets, cut level with the brow over
+ * its faceplate, broad bolted covers over the ears reaching forward toward the cheeks, a rail
  * above each and a rear plate.
  */
 function basaltMk2() {
@@ -1165,12 +1166,11 @@ function headset({ cup, cap, band, mic }) {
 // ---------------------------------------------------------------- the face shield
 
 /**
- * Clearguard: a riot face shield, three tinted panels wrapping the face 3 cm off it from
+ * The riot helmet's face shield: three tinted panels wrapping the face 3 cm off it from
  * over the helmet's brow rim to below the chin, a rubber edge round the top, and arms
- * running back outside every helmet's rails to pivots on the shell's sides. Fits every
- * helmet that takes a visor; its sides stop short of a heavy helmet's cheek plates.
+ * running back outside every helmet's rails to pivots on the shell's sides.
  */
-function clearguardVisor() {
+function riotShield() {
   const { parts, add } = partList();
   const c = { mid: '#5f6f78', side: '#52616a', edge: '#262a2d', arm: '#3a3f43', metal: '#7d8590' };
   const top = 1.722;
@@ -1268,7 +1268,7 @@ function clearguardVisor() {
   return parts;
 }
 
-// --- Visors: a faceted mask (CS-4), to the look target's (docs/reference/character-target.png):
+// --- Face masks: a faceted mask (CS-4), to the look target's (docs/reference/character-target.png):
 // big angled planes, a dark goggle band set back in its frames, a beak with a ridge.
 
 /** A plate from its front face (four corners) pushed back along `back`: one hull. */
@@ -1325,17 +1325,17 @@ function faceMask(
   { band = false, ridge = -0.164, side = -0.13, vents = 2, grill = 0, chin = 0.046 } = {},
 ) {
   const X = (sd, v) => sd * v;
-  // brow bar: a shallow V along the rim's line
+  // brow bar: a shallow V along the rim's line, its top up under the shell so no brow shows
   slab(
     add,
     'brow bar',
     [
-      [-0.086, 1.69, -0.126],
-      [0.086, 1.69, -0.126],
-      [0.086, 1.674, -0.128],
-      [-0.086, 1.674, -0.128],
+      [-0.086, 1.706, -0.13],
+      [0.086, 1.706, -0.13],
+      [0.086, 1.674, -0.13],
+      [-0.086, 1.674, -0.13],
     ],
-    [0, 0, 0.014],
+    [0, 0, 0.04],
     c.dark,
   );
   add({
@@ -1356,12 +1356,12 @@ function faceMask(
   if (band) {
     framedLens(
       add,
-      'visor',
+      'eye band',
       [
-        [-0.078, 1.672, -0.13],
-        [0.078, 1.672, -0.13],
-        [0.074, 1.643, -0.13],
-        [-0.074, 1.643, -0.13],
+        [-0.078, 1.672, -0.135],
+        [0.078, 1.672, -0.135],
+        [0.074, 1.643, -0.135],
+        [-0.074, 1.643, -0.135],
       ].map(([x, y, z]) => [x, y, z - 0.024 * (1 - Math.abs(x) / 0.078)]),
       [c.frame, c.lens],
       { inset: 0.16 },
@@ -1440,10 +1440,11 @@ function faceMask(
         c.frame,
       );
     }
-    // cheek plates, turned back toward the ear cups (whose fronts are at z −0.054)
+    // cheek plates, their tops up under the rim so no temple shows, turned back toward the
+    // ear cups (whose fronts are at z −0.054)
     const cq = [
-      [X(sd, 0.074), 1.678, -0.128],
-      [X(sd, 0.1), 1.676, -0.08],
+      [X(sd, 0.074), 1.702, -0.128],
+      [X(sd, 0.1), 1.702, -0.08],
       [X(sd, 0.094), 1.592, -0.084],
       [X(sd, 0.052), 1.576, -0.124],
     ];
@@ -1454,8 +1455,8 @@ function faceMask(
       add,
       `cheek wing ${tag}`,
       [
-        [X(sd, 0.1), 1.676, -0.082],
-        [X(sd, 0.092), 1.672, -0.044],
+        [X(sd, 0.1), 1.702, -0.082],
+        [X(sd, 0.092), 1.702, -0.044],
         [X(sd, 0.088), 1.598, -0.048],
         [X(sd, 0.094), 1.592, -0.086],
       ],
@@ -1504,32 +1505,32 @@ function faceMask(
   );
 }
 
-/** Heavy visor: the look target's mask, gray plates, two goggles, a vented beak. */
-function heavyVisor() {
+/** Rampart's mask: the look target's, in the helmet's green, two goggles, a vented beak. */
+function heavyMask() {
   const { parts, add } = partList();
   faceMask(add, {
-    plate: '#5d6266',
-    dark: '#4e5357',
-    frame: '#2b2d2f',
+    plate: '#46523f',
+    dark: '#354032',
+    frame: '#23281f',
     lens: '#141516',
-    strap: '#3f4636',
-    bolt: '#8a8f92',
+    strap: '#2b3229',
+    bolt: '#788073',
   });
   return parts;
 }
 
-/** Anvil: a blunter, darker faceplate: one wide visor band, a flatter beak with a grill. */
-function anvilFaceplate() {
+/** Basalt's faceplate: blunter, in the helmet's brown: one wide lens band, a flatter beak with a grill. */
+function basaltFaceplate() {
   const { parts, add } = partList();
   faceMask(
     add,
     {
-      plate: '#33363a',
-      dark: '#2a2c2f',
-      frame: '#1d1f21',
+      plate: '#4a453e',
+      dark: '#38342f',
+      frame: '#1f1c19',
       lens: '#101112',
-      strap: '#3f4636',
-      bolt: '#6e7376',
+      strap: '#312e2a',
+      bolt: '#857e74',
     },
     { band: true, ridge: -0.158, side: -0.134, vents: 0, grill: 3, chin: 0.056 },
   );
@@ -1537,9 +1538,9 @@ function anvilFaceplate() {
 }
 
 /**
- * A ballistic face shield (CS-4b): thick smoked glass in three angled panels, framed all
+ * Sentry's ballistic face shield (CS-4b): thick smoked glass in three angled panels, framed all
  * round by a heavy rim with bolts at its corners, hung on armored hinge plates at the
- * helmet's sides. Heavier than the riot visor's clear sheet and rubber edge, so the two read
+ * helmet's sides. Heavier than the riot shield's clear sheet and rubber edge, so the two read
  * apart at range: the frame is what you see.
  */
 function faceShield() {
@@ -1551,7 +1552,7 @@ function faceShield() {
     plate: '#3d4246',
     metal: '#7d8590',
   };
-  // the top stands clear in front of every visor helmet's rim (fit-checked under each)
+  // the top stands clear in front of the helmet's rim
   const top = 1.706;
   const bottom = 1.566;
   const t = 0.012;
@@ -1685,18 +1686,14 @@ function faceShield() {
 const MODELS = [
   { id: 'combat-helmet', build: combatHelmet },
   { id: 'bump-helmet', build: bumpHelmet },
-  { id: 'riot-helmet', build: riotHelmet },
+  { id: 'riot-helmet', build: riotHelmet, mask: riotShield },
   { id: 'scout-high-cut', build: scoutHighCut },
   { id: 'steel-helmet', build: steelHelmet },
-  { id: 'sentry-sealed', build: sentrySealed },
+  { id: 'sentry-sealed', build: sentrySealed, mask: faceShield },
   { id: 'crest-ath-helmet', build: crestAth },
-  { id: 'heavy-helmet', build: heavyHelmet },
-  { id: 'basalt-mk2-helmet', build: basaltMk2 },
+  { id: 'heavy-helmet', build: heavyHelmet, mask: heavyMask },
+  { id: 'basalt-mk2-helmet', build: basaltMk2, mask: basaltFaceplate },
   { id: 'assault-helmet', build: assaultHelmet },
-  { id: 'clearguard-riot-visor', build: clearguardVisor, raw: true },
-  { id: 'face-shield', build: faceShield, raw: true },
-  { id: 'heavy-visor', build: heavyVisor, raw: true },
-  { id: 'anvil-faceplate', build: anvilFaceplate, raw: true },
   {
     id: 'tactical-headset',
     build: () => headset({ cup: '#5a6340', cap: '#2b2d2f', band: '#2b2d2f' }),
@@ -1717,12 +1714,11 @@ const MODELS = [
 ];
 
 let changed = 0;
-for (const { id, build, raw } of MODELS) {
+for (const { id, build, mask } of MODELS) {
   if (only && id !== only) continue;
-  if (
-    await writeModel(item(id), { parts: raw || id.endsWith('headset') ? build() : trim(build()) })
-  )
-    changed++;
+  // A mask is built to the face, not the shell, so it isn't trimmed.
+  const parts = id.endsWith('headset') ? build() : [...trim(build()), ...(mask?.() ?? [])];
+  if (await writeModel(item(id), { parts })) changed++;
 }
 console.log(
   `${changed} item file(s) ${process.argv.includes('--dry') ? 'would change' : 'written'}`,

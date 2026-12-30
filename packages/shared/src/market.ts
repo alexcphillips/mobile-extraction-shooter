@@ -1,6 +1,13 @@
 import { itemDef, stackSize, type ItemDb, type ItemDef } from './content/items';
 import { foundCount, splitOff, type Item } from './inventory/grid';
-import { PROFILE, nameOwnRounds, nameVeinFinder, unfitOwnMagazines, type Profile } from './profile';
+import {
+  PROFILE,
+  nameOwnRounds,
+  nameVeinFinder,
+  takeVisors,
+  unfitOwnMagazines,
+  type Profile,
+} from './profile';
 import type { ProfileResponse } from './protocol';
 import { settleHand } from './sim/knife';
 import type { ItemRef } from './sim/looting';
@@ -62,7 +69,7 @@ export const MARKET_CATEGORIES = [
   {
     id: 'gear',
     label: 'Gear',
-    types: ['armor', 'container', 'headset', 'visor', 'nightVision'],
+    types: ['armor', 'container', 'headset', 'nightVision'],
   },
   { id: 'meds', label: 'Meds', types: ['med', 'repair'] },
   { id: 'keys', label: 'Keys', types: ['key'] },
@@ -173,6 +180,8 @@ export function fromEscrow(item: Item, count: number, found: boolean): Item {
   // Listed while a gun holding its own round didn't name it.
   // Listed while the vein finder's id was `ledx`.
   const out = nameVeinFinder(nameOwnRounds(unfitOwnMagazines(copy(item))));
+  // Listed while a visor could be fitted to a helmet.
+  takeVisors(out);
   out.count = count;
   if (found && item.found) out.found = true;
   else delete out.found;

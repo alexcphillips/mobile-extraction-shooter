@@ -7,7 +7,7 @@ import { NavGrid } from '../nav/nav-grid';
 import { readNavBake } from '../nav/bake';
 import { createRng, pick, type Rng } from '../rng';
 import { createGear, type Gear } from '../sim/gear';
-import { nameOwnRounds, nameVeinFinder, retireKnife } from '../profile';
+import { growHelmets, nameOwnRounds, nameVeinFinder, retireKnife, takeVisors } from '../profile';
 import { killCharacter } from '../sim/health';
 import { placeLootContainers } from '../sim/looting';
 import {
@@ -308,7 +308,7 @@ export interface RaidCheckpoint {
  * kept (checkpoint-fixtures.ts, written by scripts/checkpoint-fixture.mjs) and the test
  * resumes every one of them: a version without its fixture fails it.
  */
-export const CHECKPOINT_VERSION = 7;
+export const CHECKPOINT_VERSION = 8;
 
 /** Each version's step to the next, changing the checkpoint in place. */
 const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
@@ -332,6 +332,12 @@ const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
   // Saved while a stack was all one mark: those read the same. The version is for a deploy
   // rolled back, as the older code would take a mixed stack for all found.
   6: () => {},
+  // Saved while visors were items. The profile, which keeps the gear as it went in, pays for
+  // the ones brought (profile.ts, format 35 → 36).
+  7: (c) => {
+    takeVisors(c);
+    growHelmets(c);
+  },
 };
 
 /** Marks every part on every gun anywhere in `at` as brought (Item.partMarks). */

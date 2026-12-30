@@ -341,7 +341,7 @@ export const AI = {
    * (over cover or round a corner). A head is a small mark: it takes a few bursts to find
    * it rather than the first, so a head over cover has time to drop or move (the user's
    * call: head and face were hit too often). Any head or face hit still kills unless a
-   * helmet or visor stops it; this changes how soon, not how hard.
+   * helmet stops it; this changes how soon, not how hard.
    */
   headOnlyError: 2,
   /**

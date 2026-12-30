@@ -293,7 +293,7 @@ describe('content', () => {
       if (kit.type !== 'repair') continue;
       for (const a of defs) {
         // Every piece the kit mends (repair-kits.md → Repairs): body armor and armored rigs
-        // with a vest kit, helmets and visors with a helmet kit.
+        // with a vest kit, helmets with a helmet kit.
         const armor = armorOf(a);
         if (!armor || repairKindOf(a) !== kit.repairs) continue;
         // What a point of durability adds to the piece's sell price, against its cost.

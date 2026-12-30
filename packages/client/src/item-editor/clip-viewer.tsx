@@ -17,7 +17,7 @@ const SPEEDS = ['0.25', '0.5', '1', '2'] as const;
 /** The worn slot an item goes in, or null. */
 function slotOf(def: ItemDef): FitSlot | null {
   if (def.type === 'armor') return def.slot === 'helmet' ? 'helmet' : 'armor';
-  if (def.type === 'visor' || def.type === 'headset') return def.type;
+  if (def.type === 'headset') return def.type;
   if (def.type === 'container' && (def.slot === 'rig' || def.slot === 'backpack')) return def.slot;
   return null;
 }

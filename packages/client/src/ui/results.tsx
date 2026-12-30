@@ -518,7 +518,7 @@ function Ghost({ zones }: { zones: readonly string[] }) {
  */
 function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: ItemDb }) {
   const meters = hit.distance === undefined ? '—' : `${Math.round(hit.distance)}m`;
-  // A face hit's armor is the helmet or its visor: helmet armor all the same.
+  // A face hit's armor is the helmet too.
   const helmet =
     hit.zones.length > 0 && hit.zones.every((z) => z === ZONE_NAMES[HEAD] || z === 'face');
   const name = (id: string | undefined): string | null =>

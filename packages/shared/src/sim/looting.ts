@@ -57,7 +57,7 @@ import { isRevealed, keepSearches, revealed } from './search';
 import { createItem } from './create-item';
 import { dropItem, groundById, type GroundItem } from './ground';
 import { cameOffGun } from './raid';
-import { repairPiece, repairable } from './repair';
+import { repairable } from './repair';
 import { eyeHeight, eyeX, eyeZ, type Character, type EntityId, type SimState } from './state';
 import { touchGround, touchLoot } from './touched';
 import {
@@ -221,9 +221,8 @@ export type Target = GridSpot | Omit<InSlot, 'item'> | ToGround;
  *   spot in a grid, or with to null into what you carry.
  * - repair (session 13b): starts repairing one of your armor pieces (worn or in a grid)
  *   with a repair kit you carry (pockets, rig or backpack), taking the kit's use time like
- *   a med (see updateMedUse). The stash does it at once, from anywhere (applyStash). With
- *   fitted, the piece is the visor fitted to the helmet named (ID-13); the kit must be the
- *   kind that mends it (sim/repair.ts).
+ *   a med (see updateMedUse). The stash does it at once, from anywhere (applyStash). The
+ *   kit must be the kind that mends the piece (sim/repair.ts).
  * - unload: takes the rounds out of a gun, wherever it is, into what you carry. A
  *   reload in progress stops.
  * - In a raid, what comes off a body's or a container's gun or magazine (an unload, a strip,
@@ -237,7 +236,7 @@ export type Target = GridSpot | Omit<InSlot, 'item'> | ToGround;
  * - strip (2026-11-11, the user's call): unloads a gun and takes off every attachment
  *   (the magazine too) into c's backpack, then rig, then at its feet (between raids, the
  *   stash's pages). Refused if there's nothing to take off.
- * - mount (GZ-5, 2026-11-12): fits a visor or night vision goggles (in a grid) to a helmet
+ * - mount (GZ-5, 2026-11-12): fits night vision goggles (in a grid) to a helmet
  *   that has the mount, wherever the helmet is; what was fitted goes where the part was,
  *   else into what you carry. unmount takes it off (`part`, as the sender saw it) to a
  *   grid spot, or with to null into what you carry.
@@ -266,7 +265,7 @@ export type InventoryAction =
       part: string;
       to: GridSpot | null;
     }
-  | { type: 'repair'; kit: ItemRef; armor: ItemRef; fitted?: true }
+  | { type: 'repair'; kit: ItemRef; armor: ItemRef }
   | { type: 'unload'; gun: ItemRef }
   | { type: 'strip'; gun: ItemRef }
   | { type: 'fold'; gun: ItemRef; folded: boolean }
@@ -715,7 +714,7 @@ function applyAction(ctx: Ctx, action: InventoryAction): boolean {
     case 'detach':
       return detachPart(ctx, action.gun, action.slot, action.part, action.to);
     case 'repair':
-      return startRepair(state, c, items, action.kit, action.armor, world, action.fitted);
+      return startRepair(state, c, items, action.kit, action.armor, world);
     case 'unload':
       return unload(ctx, action.gun);
     case 'strip':
@@ -846,12 +845,11 @@ function startRepair(
   kitRef: ItemRef,
   armorRef: ItemRef,
   world: CollisionWorld | null,
-  fitted?: true,
 ): boolean {
   if (!('grid' in kitRef)) return false;
   const grid = CARRIED_NAMES.indexOf(kitRef.grid);
   const kit = grid < 0 ? null : ownItem(c.gear, kitRef);
-  const armor = repairPiece(reachableItem(state, c, armorRef, world), fitted);
+  const armor = reachableItem(state, c, armorRef, world);
   if (!kit || !armor || repairable(items, kit, armor) <= 0) return false;
   const def = itemDef(items, kit.item);
   if (def.type !== 'repair') return false;
@@ -864,7 +862,6 @@ function startRepair(
     left: def.useTime,
     full: def.useTime,
     armor: armorRef,
-    ...(fitted && { fitted }),
   };
   return true;
 }
@@ -1404,7 +1401,7 @@ function wearItem(ctx: Ctx, fromRef: ItemRef, slot: GearSlot): boolean {
   return true;
 }
 
-/** Fits a visor or goggles to a helmet (see mount in InventoryAction). */
+/** Fits night vision goggles to a helmet (see mount in InventoryAction). */
 function mountPart(ctx: Ctx, helmetRef: ItemRef, fromRef: ItemRef): boolean {
   const { state, c, items, world } = ctx;
   const h = find(state, c, helmetRef, world);
@@ -1425,7 +1422,7 @@ function mountPart(ctx: Ctx, helmetRef: ItemRef, fromRef: ItemRef): boolean {
   return true;
 }
 
-/** Takes a helmet's visor or goggles off (see unmount in InventoryAction). */
+/** Takes a helmet's goggles off (see unmount in InventoryAction). */
 function unmountPart(ctx: Ctx, helmetRef: ItemRef, part: string, to: GridSpot | null): boolean {
   const { state, c, items, world } = ctx;
   const h = find(state, c, helmetRef, world);

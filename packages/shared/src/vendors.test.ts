@@ -119,19 +119,19 @@ describe('vendors', () => {
       { id: 'scope', count: 1, price: 100 * share },
       { id: rifle.loaded ?? 'round', count: 30, price: 30 * 100 * share },
     ]);
-    // Worn armor sells by its wear; a helmet's visor sells with it, by its own.
+    // Worn armor sells by its wear; a helmet's goggles sell with it.
     const full = createItem(items, 'full-vest');
     full.durability = 20;
     expect(sellPrice(items, full)).toBe(
       Math.floor(sellPrice(items, createItem(items, 'full-vest')) / 2),
     );
     const helmet = createItem(items, 'full-helmet');
-    const visor = createItem(items, 'visor');
+    const goggles = createItem(items, 'goggles');
     const bareHelmet = sellPrice(items, helmet);
-    helmet.fitted = visor;
-    expect(sellPrice(items, helmet)).toBe(bareHelmet + sellPrice(items, visor));
-    // Worn to nothing, armor and visors still sell, for next to nothing.
-    for (const id of ['vest', 'full-helmet', 'visor']) {
+    helmet.fitted = goggles;
+    expect(sellPrice(items, helmet)).toBe(bareHelmet + sellPrice(items, goggles));
+    // Worn to nothing, armor still sells, for next to nothing.
+    for (const id of ['vest', 'full-helmet']) {
       const spent = createItem(items, id);
       spent.durability = 0;
       expect(sellPrice(items, spent)).toBe(VENDOR.wornOutPrice);
@@ -438,26 +438,6 @@ describe('repairs in the stash', () => {
     back.gear.bodyArmor!.max = 40;
     back.stash[0]!.items[at]!.item.max = 40;
     expect(overRepaired(items, low, back)).toBe(true);
-  });
-
-  it('taking a visor off, or putting it on, mends nothing', () => {
-    const p = profile();
-    const heavy = createItem(items, 'full-helmet');
-    heavy.fitted = createItem(items, 'visor');
-    heavy.fitted.durability = 8;
-    p.gear.helmet = heavy as typeof p.gear.helmet & object;
-    const before = clone(p);
-    const s = openStash(p);
-    const helmet = { owner: self, slot: 'helmet', item: 'full-helmet' } as const;
-    expect(applyStash(s, items, { type: 'unmount', helmet, part: 'visor', to: null })).toBe(true);
-    expect(p.gear.helmet!.fitted).toBeUndefined();
-    expect(overRepaired(items, before, p)).toBe(false);
-    expect(overRepaired(items, p, before)).toBe(false);
-    // Mending the visor for free is still caught, on the helmet or off it.
-    const forged = clone(before);
-    forged.gear.helmet!.fitted!.durability = 20;
-    expect(overRepaired(items, before, forged)).toBe(true);
-    expect(overRepaired(items, p, forged)).toBe(true);
   });
 });
 

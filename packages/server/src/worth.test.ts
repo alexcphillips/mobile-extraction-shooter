@@ -40,15 +40,15 @@ describe('profileWorth (the money board)', () => {
     expect(profileWorth(items, p)).toBe(want);
   });
 
-  it('counts a visor fitted to a stored helmet', () => {
+  it('counts goggles fitted to a stored helmet', () => {
     const p = empty();
     const helmet = createItem(items, 'combat-helmet');
     const bare = price(helmet);
-    const visor = createItem(items, 'face-shield');
-    helmet.fitted = visor;
+    const goggles = createItem(items, 'nvg-monocular');
+    helmet.fitted = goggles;
     addItem(items, p.stash[0]!, helmet);
-    expect(profileWorth(items, p)).toBe(bare + price(visor));
-    expect(price(visor)).toBeGreaterThan(0);
+    expect(profileWorth(items, p)).toBe(bare + price(goggles));
+    expect(price(goggles)).toBeGreaterThan(0);
   });
 });
 

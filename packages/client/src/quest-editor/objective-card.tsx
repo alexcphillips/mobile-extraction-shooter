@@ -74,7 +74,7 @@ const KNIFE_CHOICE = { id: KNIFE_ID, name: 'Knife' };
 const parts = (items: ItemDb) => itemsOf(items, 'parts', (t) => t === 'attachment');
 const wearable = (items: ItemDb) =>
   itemsOf(items, 'wear', (t) =>
-    ['armor', 'container', 'headset', 'nightVision', 'visor', 'attachment', 'weapon'].includes(t),
+    ['armor', 'container', 'headset', 'nightVision', 'attachment', 'weapon'].includes(t),
   );
 
 /** An objective's line, or what's wrong with it (a missing item). */

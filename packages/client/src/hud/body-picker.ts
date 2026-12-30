@@ -52,7 +52,6 @@ const PAD_ORDER: readonly Zone[] = [HEAD, RIGHT_ARM, CHEST, LEFT_ARM, STOMACH, R
 const PIECE_NAMES: Record<QuickPiece, string> = {
   chest: 'body armor',
   helmet: 'helmet',
-  visor: 'visor',
 };
 
 /** What a heal button choice says: the med, or a repair's kit and the piece it mends. */

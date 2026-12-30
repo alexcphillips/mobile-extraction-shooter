@@ -20,6 +20,7 @@ import {
   mailSpill,
   type Item,
   settleGuns,
+  takeVisors,
   settlePockets,
   type EndRaidRequest,
   HEALTH,
@@ -722,6 +723,8 @@ async function endRaid(
   nameOwnRounds(gear);
   // A raid started while the vein finder's id was `ledx`.
   nameVeinFinder(gear);
+  // A raid started while visors were items: the profile's migration paid for those brought.
+  takeVisors(gear);
   // What the stash has no room for goes to Mail (features/mail.md).
   const spill: Item[] = [];
   settleGuns(items, gear, profile.stash, spill);

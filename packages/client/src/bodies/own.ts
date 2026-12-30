@@ -20,7 +20,7 @@ import { Pose, compileSkeleton, type Skeleton } from '../render/skeleton-pose';
 /**
  * /bodies?body=own (CH-3): our own body in the fit check's test poses (render/fit-check.ts,
  * the poses `scripts/anim-check.mjs --fit` measures), wearing the CH-3 test kit, so the
- * look and the numbers come from the same poses. ?kit=helmet=steel-helmet,visor= changes
+ * look and the numbers come from the same poses. ?kit=helmet=steel-helmet,headset= changes
  * slots of the kit (an empty id takes it off), ?bare wears nothing, ?outfit=scav-2 an enemy
  * outfit. ?focus, ?view, ?close as on /bodies. Still: no clips until CH-4.
  */

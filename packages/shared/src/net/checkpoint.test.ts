@@ -65,6 +65,28 @@ describe('raid checkpoints', () => {
     expect(seats.map((s) => sim.raid!.sides![s.id!])).toEqual([...SCENARIO_PLAYERS]);
   });
 
+  it('takes visors out of a raid saved while they were items', () => {
+    const old = JSON.parse(CHECKPOINT_FIXTURES[7]!) as {
+      sim: { entities: { gear: Record<string, unknown> }[]; ground: unknown[] };
+    };
+    const visor = { item: 'heavy-visor', count: 1, durability: 35 };
+    old.sim.entities[0]!.gear.helmet = {
+      item: 'heavy-helmet',
+      count: 1,
+      durability: 30,
+      fitted: visor,
+    };
+    old.sim.ground.push({ id: 9999, item: visor, x: 0, y: 0, z: 0, yaw: 0 });
+    const { sim } = loadCheckpoint(old);
+    expect(JSON.stringify(sim)).not.toContain('heavy-visor');
+    // Half left is still half of what it has now.
+    expect(sim.entities[0]!.gear.helmet).toEqual({
+      item: 'heavy-helmet',
+      count: 1,
+      durability: 33,
+    });
+  });
+
   it("refuses what isn't a checkpoint, one from newer code, and one with no version", () => {
     const good = JSON.parse(CHECKPOINT_FIXTURES[CHECKPOINT_VERSION]!) as Record<string, unknown>;
     expect(() => loadCheckpoint(null)).toThrow();

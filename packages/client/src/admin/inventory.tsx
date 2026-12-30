@@ -402,7 +402,7 @@ const KINDS: readonly { name: string; has: (d: ItemDef) => boolean }[] = [
   { name: 'Parts', has: (d) => d.type === 'attachment' },
   {
     name: 'Armor',
-    has: (d) => ['armor', 'visor', 'headset', 'nightVision'].includes(d.type),
+    has: (d) => ['armor', 'headset', 'nightVision'].includes(d.type),
   },
   { name: 'Bags', has: (d) => d.type === 'container' },
   { name: 'Meds', has: (d) => d.type === 'med' || d.type === 'repair' },

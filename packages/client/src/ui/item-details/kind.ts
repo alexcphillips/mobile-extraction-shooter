@@ -43,8 +43,6 @@ export function kindOf(def: ItemDef): string {
       return 'Repair kit';
     case 'headset':
       return 'Headset';
-    case 'visor':
-      return 'Visor';
     case 'nightVision':
       return 'Night vision';
   }

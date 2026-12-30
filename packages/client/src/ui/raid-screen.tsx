@@ -487,8 +487,8 @@ export function Inventory({ inv, version }: Props): ReactNode {
                     : null,
                 repair: armorOf(sel.def)
                   ? {
-                      why: (only) => inv.repairWhy(selected, only),
-                      run: (only) => inv.askRepair(selected, null, only),
+                      why: () => inv.repairWhy(selected),
+                      run: () => inv.askRepair(selected),
                     }
                   : null,
                 gun: sel.def.type === 'weapon' ? gunActions(inv, selected, sel.item) : undefined,
@@ -708,7 +708,6 @@ const KIND_NAMES: Record<ItemDef['type'], string> = {
   quest: 'quest item',
   loot: 'loot',
   headset: 'headset',
-  visor: 'visor',
   nightVision: 'night vision',
 };
 
@@ -843,77 +842,38 @@ function oldActions(inv: InventoryController, at: ItemRef, item: Item, def: Item
         {inv.medRef(at) ? 'Use' : 'Nothing to treat'}
       </button>,
     );
-  // A loose visor has no section of its own yet: its Repair stays in the footer.
-  if (def.type === 'visor' && !ctx.player.using) {
-    const why = inv.repairWhy(at);
-    if (why !== 'Undamaged')
-      out.push(
-        <button
-          key="repair"
-          disabled={!!why}
-          title={why ?? undefined}
-          onClick={() => inv.askRepair(at)}
-        >
-          Repair
-        </button>,
-      );
-  }
   return out;
 }
 
-/**
- * The repair chooser (repair-kits.md → Repairs), open on a piece: its damaged pieces (a
- * helmet and its visor) and the kits within reach that mend each.
- */
+/** The repair chooser (repair-kits.md → Repairs), open on a piece several kits could mend. */
 function RepairPick({ inv }: { inv: InventoryController }): ReactNode {
   const { ctx } = inv;
-  const r = inv.repairing!;
-  const holder = inv.find(r.target)?.item;
-  const pieces = holder ? inv.repairPieces(r.target, r.kit, r.only) : [];
-  if (!holder || !pieces.length) return null;
-  const kits = new Map<string, { ref: ItemRef; mends: ('self' | 'fitted')[] }>();
-  for (const p of pieces) {
-    const key = p.fitted ? 'fitted' : 'self';
-    for (const ref of r.kit ? [r.kit] : inv.kitsFor(r.target, p.fitted)) {
-      const k = refKey(ref);
-      const had = kits.get(k) ?? { ref, mends: [] };
-      had.mends.push(key);
-      kits.set(k, had);
-    }
-  }
+  const target = inv.repairing!;
+  const piece = inv.find(target)?.item;
+  const armor = piece && armorOf(itemDef(ctx.items, piece.item));
+  if (!piece || !armor) return null;
+  const kits = new Map(inv.kitsFor(target).map((ref) => [refKey(ref), ref]));
   const look = (it: Item): { name: string; picture: string | null; color: string } => {
     const d = itemDef(ctx.items, it.item);
     return { name: d.name, picture: itemPortrait(ctx.items, it, d.size), color: colorOf(d) };
   };
   return (
     <RepairChooser
-      kitGiven={!!r.kit}
-      pieces={pieces.map((p) => {
-        const d = armorOf(itemDef(ctx.items, p.item.item))!;
-        return {
-          key: p.fitted ? 'fitted' : 'self',
-          ...look(p.item),
-          now: p.item.durability ?? d.durability,
-          max: maxDurability(ctx.items, p.item),
-          start: d.durability,
-        };
-      })}
-      kits={[...kits].map(([key, k]) => {
-        const it = inv.find(k.ref)!.item;
+      piece={{
+        ...look(piece),
+        now: piece.durability ?? armor.durability,
+        max: maxDurability(ctx.items, piece),
+        start: armor.durability,
+      }}
+      kits={[...kits].map(([key, ref]) => {
+        const it = inv.find(ref)!.item;
         const where =
-          k.ref.owner.kind === 'self' && 'grid' in k.ref
-            ? `Your ${GRID_LABELS[k.ref.grid as keyof typeof GRID_LABELS] ?? k.ref.grid}`
-            : ctx.nameOf(k.ref.owner);
-        return {
-          key,
-          ...look(it),
-          meta: `${where} · ${Math.floor(it.left ?? 0)} points left`,
-          mends: k.mends,
-        };
+          ref.owner.kind === 'self' && 'grid' in ref
+            ? `Your ${GRID_LABELS[ref.grid as keyof typeof GRID_LABELS] ?? ref.grid}`
+            : ctx.nameOf(ref.owner);
+        return { key, ...look(it), meta: `${where} · ${Math.floor(it.left ?? 0)} points left` };
       })}
-      onRepair={(piece, key) =>
-        inv.repair(r.target, kits.get(key)!.ref, piece === 'fitted' ? true : undefined)
-      }
+      onRepair={(key) => inv.repair(target, kits.get(key)!)}
       onCancel={() => inv.cancelRepair()}
     />
   );
@@ -1726,8 +1686,6 @@ export function tenths(n: number): string {
  */
 function badge(item: Item, def: ItemDef): string {
   switch (def.type) {
-    case 'visor':
-      return `${tenths(item.durability ?? 0)}/${tenths(item.max ?? def.durability)}`;
     case 'armor':
       // Out of its max now, which repairs wear down (sim/repair.ts).
       return `${tenths(item.durability ?? 0)}/${tenths(item.max ?? def.durability)}`;

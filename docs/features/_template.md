@@ -5,7 +5,7 @@
 ## Rules
 
 <!-- The behavior that must keep holding, one bullet each. A rule, not a value:
-     "A helmet fits one thing at a time: a visor or night vision" — yes.
+     "Night vision goes on a helmet with the mount" — yes.
      "The face shield is level 3 and sold at vendor level 3" — no, that's content. -->
 
 -

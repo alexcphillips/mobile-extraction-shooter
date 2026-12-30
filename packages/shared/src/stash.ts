@@ -18,7 +18,7 @@ import { createWeapon } from './sim/weapons';
 import { createState, type Character, type SimState } from './sim/state';
 import { createHealth } from './sim/health';
 import { MOVEMENT } from './sim/movement';
-import { kitUsedUp, repairArmor, repairPiece } from './sim/repair';
+import { kitUsedUp, repairArmor } from './sim/repair';
 
 /*
  * The stash screen between raids (session 13). The profile is wrapped in a tiny raid
@@ -194,17 +194,10 @@ export function addToStash(
  * A kit with no points left is removed. The infinite consumables cheat (on s.player)
  * gives the points back.
  */
-function repairNow(
-  s: StashState,
-  items: ItemDb,
-  kitRef: ItemRef,
-  armorRef: ItemRef,
-  fitted?: true,
-): boolean {
+function repairNow(s: StashState, items: ItemDb, kitRef: ItemRef, armorRef: ItemRef): boolean {
   const kit = itemAt(s, kitRef);
-  const holder = itemAt(s, armorRef);
-  const armor = repairPiece(holder, fitted);
-  if (!kit || !armor || kit.item !== kitRef.item || holder!.item !== armorRef.item) return false;
+  const armor = itemAt(s, armorRef);
+  if (!kit || !armor || kit.item !== kitRef.item || armor.item !== armorRef.item) return false;
   const points = kit.left ?? 0;
   if (repairArmor(items, kit, armor) <= 0) return false;
   if (s.player.admin?.infiniteConsumables) kit.left = points;
@@ -217,7 +210,7 @@ function repairNow(
 
 /** Applies the action; a double-tap into a page without room for all of it tries the others. */
 function apply(s: StashState, items: ItemDb, action: InventoryAction): boolean {
-  if (action.type === 'repair') return repairNow(s, items, action.kit, action.armor, action.fitted);
+  if (action.type === 'repair') return repairNow(s, items, action.kit, action.armor);
   if (action.type === 'load') return loadGun(s.sim, s.player, items, action.gun, action.from, true);
   // Into a stored bag: that one only.
   const page = action.type === 'quick' && !action.inside ? stashPageOf(action.to) : -1;

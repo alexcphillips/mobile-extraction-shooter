@@ -42,7 +42,7 @@ const DOUBLE_TAP_MS = 320;
 export interface SlotTile<K extends string = string> {
   /** The slot, as the section knows it. */
   key: K;
-  /** What the tile says: the slot's name ("Optic", "Visor / NVG"). */
+  /** What the tile says: the slot's name ("Optic", "NVG"). */
   label: string;
   /** The fitted part, drawn on its rarity. */
   part: { id: string; name: string; picture: string | null; color: string } | null;

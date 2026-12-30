@@ -6,7 +6,7 @@
   "items": [
     {
       "item": "riot-helmet",
-      "weight": 1
+      "weight": 1.4
     },
     {
       "item": "scout-high-cut",
@@ -31,10 +31,6 @@
     {
       "item": "basic-headset",
       "weight": 0.6
-    },
-    {
-      "item": "clearguard-riot-visor",
-      "weight": 0.4
     }
   ]
 }

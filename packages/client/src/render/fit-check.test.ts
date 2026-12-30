@@ -112,7 +112,6 @@ describe('fit check', () => {
       'm12-patrol-rig',
       'tactical-headset',
       'combat-helmet',
-      'heavy-visor',
     ]);
     for (const row of rows)
       row.cells.forEach((cell, i) =>

@@ -13,7 +13,6 @@ import {
   RIGHT_LEG,
   STOMACH,
   HELMET_SHELLS,
-  VISOR_SHELLS,
   OWN_HEAD_CROUCH,
   OWN_HEAD_MOVING,
   OWN_HEAD_PRONE,
@@ -38,7 +37,7 @@ import { KNIFE_MODEL } from './player-models';
 import { loadBody, loadClips, loadItems, loadSkeleton } from '../content';
 import { headTable } from './head-table';
 import { stanceZones } from './stance-zones';
-import { armJoints, helmetShell, visorShell } from './zone-table';
+import { armJoints, helmetShell } from './zone-table';
 import { TriangleBuilder } from './geometry';
 import {
   ClipLayer,
@@ -166,13 +165,6 @@ describe('skeleton', () => {
     expect([...CROUCH_ARMS.pistol]).toEqual(got.crouchArms.pistol);
     expect([...PRONE_ARMS]).toEqual(got.proneArms);
   });
-
-  it("fits each visor's shell to its model (CH-3h)", () => {
-    // Out of date (a visor added or reshaped): run `node scripts/anim-check.mjs --zones`.
-    for (const def of loadItems().values())
-      if (def.type === 'visor')
-        expect([...(VISOR_SHELLS[def.id] ?? [])], def.id).toEqual(visorShell(def));
-  }, 30_000);
 
   it("fits the sim's hit zones to the body", () => {
     // In the sim's frame: side (+ right), height, forward.

@@ -517,16 +517,6 @@
     {
       "weight": 3,
       "item": "sentry-sealed",
-      "fitted": [
-        {
-          "weight": 3,
-          "item": null
-        },
-        {
-          "weight": 1,
-          "item": "face-shield"
-        }
-      ],
       "condition": [0.6, 1]
     },
     {

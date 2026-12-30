@@ -13,7 +13,7 @@
 // FIT_POSES until CH-5 brings clips), in cm: "through" is the covered body (or gear worn
 // under it) poking out through the gear, "into" a limb, the gun or the other stack's gear
 // sunk into it. Default kit: the CH-3 test kit (FIT_KIT). --kit replaces slots of it
-// (helmet=steel-helmet,visor=); --each checks every helmet, body armor, rig and backpack
+// (helmet=steel-helmet,headset=); --each checks every helmet, body armor, rig and backpack
 // alone on the bare body instead. --where adds where the worst point is (rest pose).
 // --outfit adds that enemy outfit's plating to the body.
 // --spread (CH-3e): how far the arm solver (clearArms) moved the arms in each fit pose to
@@ -23,8 +23,8 @@
 // It also says how deep an arm is still in when the solver's turn couldn't clear it.
 // --zones (CH-3g): writes packages/shared/src/sim/zone-table.ts, the sim's zones that come
 // from models: every gun's hold drawn at the sim's aims, pitches and layers (its arm
-// joints), its arms through each gun action (CH-6a), and every helmet's and visor's
-// shell. Run it after adding or reshaping a gun, helmet or visor, or changing a hold or a
+// joints), its arms through each gun action (CH-6a), and every helmet's shell.
+// Run it after adding or reshaping a gun or helmet, or changing a hold or a
 // gun action; skeleton-pose.test.ts and gun-actions.test.ts fail until then.
 // --envelope (CH-3d): every body armor and rig model against its layer's room where the
 // arms go (fit-check.ts → envelopeFit, which fit-check.test.ts holds every item to): how
@@ -234,11 +234,8 @@ if (opt.zones) {
   const guns = Object.keys(table.guns).length;
   const rows = Object.keys(table.rows).length;
   const helmets = Object.keys(table.helmets).length;
-  const visors = Object.keys(table.visors).length;
   const medRows = Object.keys(table.meds).length;
-  console.log(
-    `${file}: ${guns} guns in ${rows} rows, ${helmets} helmets, ${visors} visors, ${medRows} med actions`,
-  );
+  console.log(`${file}: ${guns} guns in ${rows} rows, ${helmets} helmets, ${medRows} med actions`);
   if (!opt.fit && !opt.spread) process.exit(0);
 }
 

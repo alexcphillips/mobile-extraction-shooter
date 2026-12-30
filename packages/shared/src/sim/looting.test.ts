@@ -178,9 +178,9 @@ describe('found in raid', () => {
     const inBag = { ...createItem(items, 'watch'), brought: true as const };
     const bag: Item = { item: 'bag', count: 1, grid: createGrid(4, 4) };
     bag.grid!.items.push({ x: 0, y: 0, rotated: false, item: inBag });
-    const visor: Item = { item: 'visor', count: 1, refound: true };
+    const goggles: Item = { item: 'goggles', count: 1, refound: true };
     Object.assign(gear, {
-      helmet: { item: 'full-helmet', count: 1, brought: true, fitted: visor },
+      helmet: { item: 'full-helmet', count: 1, brought: true, fitted: goggles },
     });
     gear.backpack = { ...bag, brought: true } as ContainerState;
     const nested = JSON.parse(JSON.stringify(bag)) as Item;
@@ -188,16 +188,16 @@ describe('found in raid', () => {
     settleFound(gear);
     expect(JSON.stringify(gear)).not.toMatch(/brought|refound/);
     expect(inBag.found).toBeUndefined();
-    expect(visor.found).toBe(true);
+    expect(goggles.found).toBe(true);
   });
 
-  it('marks visors and a stored bag contents, so taken out they are not found', () => {
+  it('marks goggles and a stored bag contents, so taken out they are not found', () => {
     const { c } = setup();
-    const visor: Item = { item: 'visor', count: 1 };
+    const goggles: Item = { item: 'goggles', count: 1 };
     const watch: Item = { item: 'watch', count: 1 };
     const foundWatch: Item = { item: 'watch', count: 1, found: true };
     Object.assign(c.gear, {
-      helmet: { item: 'full-helmet', count: 1, fitted: visor },
+      helmet: { item: 'full-helmet', count: 1, fitted: goggles },
     });
     const bag: Item = { item: 'bag', count: 1, grid: createGrid(4, 4) };
     bag.grid!.items.push({ x: 0, y: 0, rotated: false, item: watch });
@@ -208,13 +208,13 @@ describe('found in raid', () => {
     // In the raid, each is taken out loose into the backpack: the marks go with them.
     delete c.gear.helmet!.fitted;
     bag.grid!.items.length = 0;
-    for (const [x, item] of [visor, watch, foundWatch].entries())
+    for (const [x, item] of [goggles, watch, foundWatch].entries())
       c.gear.backpack!.grid!.items.push({ x: x + 1, y: 2, rotated: false, item });
     const gear = JSON.parse(JSON.stringify(c.gear)) as typeof c.gear;
     settleFound(gear);
     const loose = gear.backpack!.grid.items.slice(1).map((g) => [g.item.item, !!g.item.found]);
     expect(loose).toEqual([
-      ['visor', false],
+      ['goggles', false],
       ['watch', false],
       ['watch', true],
     ]);

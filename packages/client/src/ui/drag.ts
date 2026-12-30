@@ -33,7 +33,7 @@ export interface LoadOn {
   load: ItemRef;
 }
 
-/** Onto a helmet, to fit the visor or goggles dropped (GZ-5). */
+/** Onto a helmet, to fit the goggles dropped (GZ-5). */
 export interface MountOn {
   mount: ItemRef;
 }
@@ -52,7 +52,7 @@ export type DropZone =
   | { kind: 'into'; owner: Owner }
   /** A repair kit onto armor (an element with a data-armor attribute). */
   | { kind: 'repair'; armor: ItemRef }
-  /** A visor or night vision goggles onto a helmet with the mount (GZ-5, data-armor too). */
+  /** Night vision goggles onto a helmet with the mount (GZ-5, data-armor too). */
   | { kind: 'mount'; helmet: ItemRef }
   /** Rounds onto a gun that fires them (an element with a data-gun attribute). */
   | { kind: 'load'; gun: ItemRef };
@@ -194,8 +194,7 @@ export class DragController {
     ok: boolean;
     /** The gun's tile under the finger, whether or not the gun takes the item. */
     gun?: HTMLElement | undefined;
-  } | null =
-    null;
+  } | null = null;
   private readonly highlight = document.createElement('div');
   /** The area the drag was last over that scrolls, and the frame that scrolls it. */
   private scroller: HTMLElement | null = null;

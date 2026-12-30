@@ -75,9 +75,9 @@ export interface ArmorActions {
   } | null;
   /** Night vision on or off, in a raid with goggles fitted; null otherwise. */
   nightVision: { on: boolean; run: () => void } | null;
-  /** A helmet's mount: the loose visors or goggles within reach that fit it. */
+  /** A helmet's mount: the loose goggles within reach that fit it. */
   mountChoices: PartChoice[];
-  /** Takes the fitted visor or goggles off: into your own inventory, or the open stash. */
+  /** Takes the fitted goggles off: into your own inventory, or the open stash. */
   takeOff: (part: string, toStash: boolean) => void;
   /** Whether a part taken off can go into an open stash (a double-tap's target). */
   stashOpen: boolean;
@@ -101,12 +101,12 @@ export interface OwnActions {
     fill?: ((count: number, total: number) => Promise<void>) | undefined;
   } | null;
   /**
-   * Repair (repair-kits.md → Repairs), on armor, an armored rig or a visor: `only` limits it
-   * to the item or its fitted visor; `why` grays the button. Null where nothing repairs.
+   * Repair (repair-kits.md → Repairs), on armor or an armored rig: `why` grays the
+   * button. Null where nothing repairs.
    */
   repair?: {
-    why: (only?: 'self' | 'fitted') => string | null;
-    run: (only?: 'self' | 'fitted') => void;
+    why: () => string | null;
+    run: () => void;
   } | null;
   /** On a gun of the player's own. */
   gun?: GunActions | undefined;

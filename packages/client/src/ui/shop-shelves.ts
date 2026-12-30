@@ -70,8 +70,6 @@ export function shelfOf(def: ItemDef): Shelf {
       return def.slot === 'backpack' ? shelf('backpack', 'Backpacks') : shelf('rig', 'Rigs');
     case 'headset':
       return shelf('headset', 'Headsets', 'headgear');
-    case 'visor':
-      return shelf('visor', 'Visors', 'headgear');
     case 'nightVision':
       return shelf('nightVision', 'Night vision', 'headgear');
     case 'repair':

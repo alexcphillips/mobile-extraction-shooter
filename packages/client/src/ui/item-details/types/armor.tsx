@@ -73,18 +73,14 @@ function worst(items: ItemDb): Record<Penalty, number> {
   return w;
 }
 
-/** A visor's or goggles' short details. */
-function mountFacts(def: ItemDef, durability?: number): string {
-  if (def.type === 'visor') {
-    const view = def.vision.shape ? 'narrows the view' : 'darkens the edges';
-    return `Lv.${def.level} · ${Math.ceil(durability ?? def.durability)}/${def.durability} · ${view}`;
-  }
+/** Goggles' short details. */
+function mountFacts(def: ItemDef): string {
   if (def.type === 'nightVision')
     return `${def.gain}× brighter · ${def.shape === 'dual' ? 'two tubes' : 'one tube'}`;
   return '';
 }
 
-export function effects(items: ItemDb, a: ArmorDef, fitted: ItemDef | null): EffectRow[] {
+export function effects(items: ItemDb, a: ArmorDef): EffectRow[] {
   const w = worst(items);
   const bars = (k: Penalty): number =>
     Math.max(1, Math.round((PENALTIES[k](a) / (w[k] || 1)) * EFFECT_BARS));
@@ -102,24 +98,19 @@ export function effects(items: ItemDb, a: ArmorDef, fitted: ItemDef | null): Eff
     if (PENALTIES[k](a) > 0) out.push({ label, value, tone: 'danger', bars: bars(k) });
   if (a.vision?.shape)
     out.push({
-      label: a.vision.shape === 'slit' ? 'A narrow visor slit' : 'Cheek guards in view',
+      label: a.vision.shape === 'slit' ? 'A narrow slit to see through' : 'Cheek guards in view',
       tone: 'danger',
     });
   if (a.blocksHeadset) out.push({ label: 'No headset with it', tone: 'danger' });
   if (a.blocksRig) out.push({ label: 'No chest rig over it', tone: 'danger' });
   if (a.mask?.muffle) out.push({ label: 'Muffles sound', tone: 'danger' });
-  if (fitted?.type === 'visor')
-    out.push({
-      label: fitted.vision.shape ? 'Visor narrows the view' : 'Visor darkens the edges',
-      tone: 'danger',
-    });
   return out;
 }
 
-/** What it protects: "Chest, Stomach"; a helmet "Head", or "Head, visor first on the face". */
-export function protects(a: ArmorDef, fitted: ItemDef | null): string {
+/** What it protects: "Chest, Stomach"; a helmet "Head". */
+export function protects(a: ArmorDef): string {
   if (a.slot === 'body') return (bodyArmorOf(a)?.zones ?? []).map((z) => ZONE_NAMES[z]).join(', ');
-  return fitted?.type === 'visor' ? 'Head, visor first on the face' : 'Head';
+  return 'Head';
 }
 
 export function armorSection(ctx: PanelContext): Section {
@@ -128,7 +119,7 @@ export function armorSection(ctx: PanelContext): Section {
   const actions = own?.armor;
   const goItems = inRaid ? undefined : player?.goItems;
   const fitted = item.fitted ? itemDef(items, item.fitted.item) : null;
-  const hasMount = a.slot === 'helmet' && (!!a.visor || !!a.nightVision);
+  const hasMount = a.slot === 'helmet' && !!a.nightVision;
   const now = item.durability ?? a.durability;
   const max = item.max ?? a.durability;
   const wear = actions?.wear;
@@ -171,18 +162,15 @@ export function armorSection(ctx: PanelContext): Section {
       value: <LevelTag level={a.level} />,
       tip: <ProtectionTip level={a.level} />,
     },
-    { label: 'Protects', value: protects(a, fitted) },
+    { label: 'Protects', value: protects(a) },
   ];
-  const mountLabel = [a.visor && 'Visor', a.nightVision && 'NVG'].filter(Boolean).join(' / ');
-  const mountMarket =
-    a.visor && a.nightVision ? 'Visors and night vision' : a.visor ? 'Visors' : 'Night vision';
   const fits = hasMount ? [...items.values()].filter((d) => mountsOn(a, d)).map((d) => d.id) : [];
   const fittedPart: MountPart | null =
     item.fitted && fitted
       ? {
           id: fitted.id,
           name: fitted.name,
-          facts: mountFacts(fitted, item.fitted.durability),
+          facts: mountFacts(fitted),
           picture: itemPortrait(items, createItem(items, fitted.id)),
           color: colorOf(fitted),
         }
@@ -193,14 +181,14 @@ export function armorSection(ctx: PanelContext): Section {
     rows: (
       <>
         <StatLines lines={lines} />
-        <EffectRows title="Effects" rows={effects(items, a, fitted)} />
+        <EffectRows title="Effects" rows={effects(items, a)} />
         {hasMount && (
           <PartTiles
             title="Mounts"
             tiles={[
               {
                 key: 'mount',
-                label: mountLabel,
+                label: 'NVG',
                 part:
                   item.fitted && fitted
                     ? {
@@ -242,7 +230,7 @@ export function armorSection(ctx: PanelContext): Section {
         };
       if (view !== 'mount' || !hasMount) return null;
       return {
-        title: mountLabel,
+        title: 'NVG',
         body: (
           <MountPanel
             fitted={fittedPart}
@@ -264,19 +252,7 @@ export function armorSection(ctx: PanelContext): Section {
                   }
                 : undefined
             }
-            repair={
-              fittedPart && own?.repair && fitted?.type === 'visor'
-                ? {
-                    why: own.repair.why('fitted'),
-                    run: () => {
-                      own.repair!.run('fitted');
-                      ctx.close();
-                    },
-                  }
-                : undefined
-            }
-            market={mountMarket}
-            onMarket={goItems && fits.length ? () => goItems(fits, mountMarket) : undefined}
+            onMarket={goItems && fits.length ? () => goItems(fits, 'Night vision') : undefined}
           />
         ),
       };

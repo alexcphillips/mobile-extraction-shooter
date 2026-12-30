@@ -22,7 +22,6 @@ import {
   repairKindOf,
   loadKind,
   repairable,
-  repairPiece,
   maxDurability,
   sellPrice,
   stackSize,
@@ -217,7 +216,7 @@ export class InventoryController implements DragHost {
    * The repair chooser (repair-kits.md → Repairs), open on a piece: the item named, and
    * the kit dropped on it if a drag opened it. Null when closed.
    */
-  repairing: { target: ItemRef; kit: ItemRef | null; only?: 'self' | 'fitted' } | null = null;
+  repairing: ItemRef | null = null;
   target: Owner | null;
   /**
    * The rigs and backpacks whose contents are open (2026-11-01; several since 2026-11-11,
@@ -515,14 +514,14 @@ export class InventoryController implements DragHost {
     this.redraw();
   }
 
-  /** Takes a helmet's visor or goggles off into what you carry (GZ-5). */
+  /** Takes a helmet's goggles off into what you carry (GZ-5). */
   unmount(helmet: ItemRef, part: string): void {
     this.ctx.send({ type: 'unmount', helmet, part, to: null });
     this.redraw();
   }
 
   /**
-   * Takes a helmet's visor or goggles off into the open stash where there's room, into
+   * Takes a helmet's goggles off into the open stash where there's room, into
    * what you carry where there isn't (a double-tap on its mount tile, as a gun's parts).
    */
   unmountToStash(helmet: ItemRef, part: string): void {
@@ -540,7 +539,7 @@ export class InventoryController implements DragHost {
     this.redraw();
   }
 
-  /** Fits a loose visor or goggles to a helmet (the item panel's mount panel). */
+  /** Fits loose goggles to a helmet (the item panel's mount panel). */
   mountOn(helmet: ItemRef, from: ItemRef): void {
     this.ctx.send({ type: 'mount', helmet, from });
     this.redraw();
@@ -584,7 +583,7 @@ export class InventoryController implements DragHost {
   }
 
   /**
-   * The loose visors and goggles you can reach that fit a helmet's mounts: yours first,
+   * The loose goggles you can reach that fit a helmet's mount: yours first,
    * then the open body's or container's. One of each kind.
    */
   mountChoices(helmet: Item): PartChoice[] {
@@ -625,17 +624,17 @@ export class InventoryController implements DragHost {
    * Whether a kit (where it is) can mend an armor piece now: any you can reach, yours, a
    * body's, a container's or the stash's (the user's call, 2026-11-06).
    */
-  canRepair(kit: ItemRef, armor: ItemRef, fitted?: true): boolean {
+  canRepair(kit: ItemRef, armor: ItemRef): boolean {
     if (!('grid' in kit)) return false;
     const from = JSON.stringify([kit.owner, kit.grid]);
     if (!this.kitPlaces().some((p) => JSON.stringify([p.owner, p.grid]) === from)) return false;
     const k = this.find(kit);
-    const a = repairPiece(this.find(armor)?.item, fitted);
+    const a = this.find(armor)?.item;
     return !!k && !!a && repairable(this.ctx.items, k.item, a) > 0;
   }
 
-  /** Every repair kit that can mend a piece now (the item, or the visor fitted to it). */
-  kitsFor(armor: ItemRef, fitted?: true): ItemRef[] {
+  /** Every repair kit that can mend a piece now. */
+  kitsFor(armor: ItemRef): ItemRef[] {
     const { sim, player } = this.ctx;
     const out: ItemRef[] = [];
     for (const place of this.kitPlaces()) {
@@ -643,73 +642,36 @@ export class InventoryController implements DragHost {
       if (!grid) continue;
       for (let index = 0; index < grid.items.length; index++) {
         const ref = { ...place, index, item: grid.items[index]!.item.item };
-        if (this.canRepair(ref, armor, fitted)) out.push(ref);
+        if (this.canRepair(ref, armor)) out.push(ref);
       }
     }
     return out;
   }
 
   /** A repair kit that can mend an armor piece now, or null. */
-  kitFor(armor: ItemRef, fitted?: true): ItemRef | null {
-    return this.kitsFor(armor, fitted)[0] ?? null;
-  }
-
-  /**
-   * The pieces a repair on an item can mend now: the item itself and the visor fitted to
-   * it (a helmet's), each damaged and with a kit that mends it (the kit given, if any).
-   */
-  repairPieces(
-    armor: ItemRef,
-    kit: ItemRef | null = null,
-    only?: 'self' | 'fitted',
-  ): { fitted?: true; item: Item }[] {
-    const holder = this.find(armor)?.item;
-    const out: { fitted?: true; item: Item }[] = [];
-    for (const fitted of [undefined, true] as const) {
-      if (only && (only === 'fitted') !== !!fitted) continue;
-      const item = repairPiece(holder, fitted);
-      if (!item) continue;
-      const ok = kit ? this.canRepair(kit, armor, fitted) : this.kitsFor(armor, fitted).length > 0;
-      if (ok) out.push(fitted ? { fitted, item } : { item });
-    }
-    return out;
+  kitFor(armor: ItemRef): ItemRef | null {
+    return this.kitsFor(armor)[0] ?? null;
   }
 
   /** Why nothing can repair an item now (a Repair button grayed out), or null if something can. */
-  repairWhy(armor: ItemRef, only?: 'self' | 'fitted'): string | null {
-    const holder = this.find(armor)?.item;
-    if (!holder) return 'Gone';
+  repairWhy(armor: ItemRef): string | null {
+    const piece = this.find(armor)?.item;
+    if (!piece) return 'Gone';
     if (this.ctx.player.using) return 'Busy';
-    if (this.repairPieces(armor, null, only).length) return null;
-    const pieces =
-      only === 'self'
-        ? [repairPiece(holder)]
-        : only === 'fitted'
-          ? [repairPiece(holder, true)]
-          : [repairPiece(holder), repairPiece(holder, true)];
-    const damaged = pieces.some(
-      (p) => p && (p.durability ?? 0) < maxDurability(this.ctx.items, p) - 1e-6,
-    );
-    if (!damaged) return 'Undamaged';
-    const kind = repairKindOf(itemDef(this.ctx.items, holder.item));
+    if (this.kitFor(armor)) return null;
+    if ((piece.durability ?? 0) >= maxDurability(this.ctx.items, piece) - 1e-6) return 'Undamaged';
+    const kind = repairKindOf(itemDef(this.ctx.items, piece.item));
     return kind === 'helmet' ? 'No helmet kit' : 'No vest kit';
   }
 
   /**
-   * Starts a repair on an item (repair-kits.md → Repairs): a dragged kit, or the Repair
-   * button. With one piece and one kit it repairs at once; otherwise the chooser opens to
-   * pick the piece (a helmet and its visor both damaged) and the kit (several).
+   * Starts a repair on an item (repair-kits.md → Repairs), from the Repair button. With one
+   * kit that mends it, it repairs at once; with several the chooser opens to pick one.
    */
-  askRepair(armor: ItemRef, kit: ItemRef | null = null, only?: 'self' | 'fitted'): void {
-    const pieces = this.repairPieces(armor, kit, only);
-    if (!pieces.length) return;
-    const one = pieces.length === 1 ? pieces[0]! : null;
-    const kits = one ? (kit ? [kit] : this.kitsFor(armor, one.fitted)) : [];
-    if (one && kits.length === 1) {
-      this.repair(armor, kits[0]!, one.fitted);
-      return;
-    }
-    this.repairing = { target: armor, kit, ...(only && { only }) };
+  askRepair(armor: ItemRef): void {
+    const kits = this.kitsFor(armor);
+    if (kits.length <= 1) return this.repair(armor, kits[0] ?? null);
+    this.repairing = armor;
     this.redraw();
   }
 
@@ -720,9 +682,9 @@ export class InventoryController implements DragHost {
   }
 
   /** Mends a piece with a kit (kitFor's if not given): at once in the stash, timed in a raid. */
-  repair(armor: ItemRef, kit = this.kitFor(armor), fitted?: true): void {
+  repair(armor: ItemRef, kit = this.kitFor(armor)): void {
     this.repairing = null;
-    if (kit) this.ctx.send({ type: 'repair', kit, armor, ...(fitted && { fitted }) });
+    if (kit) this.ctx.send({ type: 'repair', kit, armor });
     this.redraw();
   }
 
@@ -848,7 +810,7 @@ export class InventoryController implements DragHost {
   armorZone(src: DragSource, armor: ItemRef): DropZone | null {
     if (isPart(src.ref)) return null;
     const def = this.find(src.ref)?.def;
-    // A visor or goggles onto a helmet with the mount for it (GZ-5).
+    // Goggles onto a helmet with the mount for it (GZ-5).
     const helmet = this.find(armor)?.def;
     if (def && helmet && mountsOn(helmet, def)) return { kind: 'mount', helmet: armor };
     if (def?.type !== 'repair') return null;
@@ -870,8 +832,7 @@ export class InventoryController implements DragHost {
     const { sim, player, items } = this.ctx;
     // Picking items to sell: nothing moves.
     if (this.selling) return false;
-    if (zone.kind === 'repair')
-      return !isPart(src.ref) && this.repairPieces(zone.armor, src.ref).length > 0;
+    if (zone.kind === 'repair') return !isPart(src.ref) && this.canRepair(src.ref, zone.armor);
     if (zone.kind === 'mount') return !isPart(src.ref) && 'grid' in src.ref;
     if (zone.kind === 'load') {
       if (isPart(src.ref)) return false;
@@ -991,7 +952,7 @@ export class InventoryController implements DragHost {
       return;
     }
     if ('repair' in to) {
-      if (!isPart(ref)) this.askRepair(to.repair, ref);
+      if (!isPart(ref)) this.repair(to.repair, ref);
       return;
     }
     if ('into' in to) {

@@ -59,7 +59,7 @@ function dropAll(state: SimState, c: Character, world: CollisionWorld, ids: stri
   for (const id of ids) dropItem(state, c, createItem(items, id), world, items);
 }
 
-const MIX = ['rifle', 'backpack', 'helmet', 'bandage', 'rig', 'medkit', 'round', 'visor'];
+const MIX = ['rifle', 'backpack', 'helmet', 'bandage', 'rig', 'medkit', 'round', 'goggles'];
 
 describe('dropping items on the ground', () => {
   it('scatters several drops round you, apart, on your floor, the first ahead', () => {

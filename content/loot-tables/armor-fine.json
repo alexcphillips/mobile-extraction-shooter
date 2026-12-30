@@ -10,7 +10,7 @@
     },
     {
       "item": "sentry-sealed",
-      "weight": 1
+      "weight": 1.15
     },
     {
       "item": "warden-soft-armor",
@@ -42,11 +42,11 @@
     },
     {
       "item": "heavy-helmet",
-      "weight": 0.2
+      "weight": 0.25
     },
     {
       "item": "basalt-mk2-helmet",
-      "weight": 0.2
+      "weight": 0.23
     },
     {
       "item": "heavy-plate-carrier",
@@ -74,18 +74,6 @@
     },
     {
       "item": "phantom-headset",
-      "weight": 0.03
-    },
-    {
-      "item": "face-shield",
-      "weight": 0.15
-    },
-    {
-      "item": "heavy-visor",
-      "weight": 0.05
-    },
-    {
-      "item": "anvil-faceplate",
       "weight": 0.03
     },
     {

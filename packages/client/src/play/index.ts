@@ -5,7 +5,6 @@ import {
   armorDef,
   hearingOf,
   type NightVisionDef,
-  type VisorDef,
   CollisionWorld,
   FixedTimestep,
   GRAPHICS_QUALITY,
@@ -197,7 +196,7 @@ import { fetchNavBake, navFromBake } from '../nav-load';
 import { TutorialCard } from '../hud/tutorial-card';
 import { lootableInReach } from './loot';
 import { SpotHold } from './spot-hold';
-import { CRACK_STEPS, showNightVision, showVision } from '../render/vision';
+import { showNightVision, showVision } from '../render/vision';
 import type { NOTE_GUN, NoteGun } from '../dev-notes';
 import { nightVisionOn, resetNightVision, toggleNightVision } from './night-vision';
 import { PropCuller } from '../render/prop-cull';
@@ -1019,9 +1018,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   let hearHeadset: string | null = null;
   let hearOn = false;
   let viewHelmet: string | null = null;
-  let viewVisor: string | null = null;
   // −1: never set, so the first frame sets it.
-  let viewWear = -1;
   sounds().setHearing(0);
   // GZ-5: night vision, switched by the player (N, or the helmet's details), drawn while on
   // and goggles are fitted.
@@ -2214,27 +2211,12 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       if (mask?.edge) maskEl.style.setProperty('--edge', `${mask.edge * 100}%`);
       sounds().setMuffle(mask?.muffle ?? null);
     }
-    // The helmet's view with a visor's over it and its cracks (GZ-5), redrawn as it wears
-    // by a crack at a time, so rarely.
-    const fitted = alive && !ended ? v.gear.helmet?.fitted : undefined;
-    const visor = fitted && items.get(fitted.item)?.type === 'visor' ? fitted : undefined;
-    const visorDef = visor ? (items.get(visor.item) as VisorDef) : undefined;
-    const wear = visor && visorDef ? 1 - (visor.durability ?? 0) / visorDef.durability : 0;
-    const wearStep = Math.round(wear * CRACK_STEPS);
-    const visorId = visor?.item ?? null;
-    if (helmet !== viewHelmet || visorId !== viewVisor || wearStep !== viewWear) {
+    if (helmet !== viewHelmet) {
       viewHelmet = helmet;
-      viewVisor = visorId;
-      viewWear = wearStep;
-      const own = helmet ? armorDef(items, helmet).vision : undefined;
-      const vv = visorDef?.vision;
-      showVision(helmetEl, {
-        vignette: Math.max(own?.vignette ?? 0, vv?.vignette ?? 0),
-        shape: vv?.shape ?? own?.shape,
-        cracks: visor ? { seed: visor.seed ?? 1, wear } : undefined,
-      });
+      showVision(helmetEl, helmet ? armorDef(items, helmet).vision : undefined);
     }
     if (controls.nightVision) toggleNightVision();
+    const fitted = alive && !ended ? v.gear.helmet?.fitted : undefined;
     const goggles =
       nightVisionOn() && fitted && items.get(fitted.item)?.type === 'nightVision'
         ? (items.get(fitted.item) as NightVisionDef)

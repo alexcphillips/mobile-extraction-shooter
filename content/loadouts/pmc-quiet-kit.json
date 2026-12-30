@@ -340,16 +340,6 @@
     {
       "weight": 1.5,
       "item": "combat-helmet",
-      "fitted": [
-        {
-          "weight": 2,
-          "item": null
-        },
-        {
-          "weight": 1,
-          "item": "face-shield"
-        }
-      ],
       "condition": [0.7, 1]
     }
   ],

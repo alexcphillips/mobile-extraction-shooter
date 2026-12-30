@@ -291,6 +291,40 @@ describe('market', () => {
     expect(res.profile.mail![0]!.money).toBe(2 * 4000);
   });
 
+  it('collects listings from before visors went: visors as money, helmets without them', async () => {
+    const env = testEnv();
+    const ana = await player(env, 'ana');
+    const seller = await env.DB.prepare("SELECT id FROM accounts WHERE username = 'ana'").first<{
+      id: string;
+    }>();
+    const visor = { item: 'heavy-visor', count: 1, durability: 35, found: true };
+    const helmet = { item: 'heavy-helmet', count: 1, durability: 66, fitted: visor };
+    for (const [id, data] of [
+      ['l-visor', visor],
+      ['l-helmet', helmet],
+    ] as const)
+      await env.DB.prepare(
+        `INSERT INTO market_listings
+           (id, seller_id, item, type, category, data, count, remaining, price, fee, created_at,
+            expires_at, canceled_at)
+         VALUES (?, ?, ?, 'armor', 'gear', ?, 1, 1, 100, 0, 1, 9e15, 2)`,
+      )
+        .bind(id, seller!.id, data.item, JSON.stringify(data))
+        .run();
+    const mine = await get<MyMarketResponse>(ana, '/market/mine');
+    expect(mine.listings.map((l) => l.id)).toEqual(['l-helmet']);
+    const me = await ana.ok('GET', '/profile');
+    const res = (await ana.ok('POST', '/market/collect', {
+      version: me.version,
+    })) as MarketCollectResponse;
+    expect(res.collected).toMatchObject({ returned: 1, toMail: 0 });
+    expect(res.profile.stash[0]!.items.map((g) => g.item)).toEqual([
+      { item: 'heavy-helmet', count: 1, durability: 66 },
+    ]);
+    expect(res.profile.mail).toHaveLength(1);
+    expect(res.profile.mail![0]!.money).toBe(2 * 14000);
+  });
+
   it('sends returned items with no room in the stash to Mail', async () => {
     const env = testEnv();
     const ana = await player(env, 'ana', [found(AMMO, 5)]);

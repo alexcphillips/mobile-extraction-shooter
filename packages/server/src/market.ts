@@ -7,13 +7,18 @@ import {
   addItemToStash,
   foldPlates,
   isRetiredMagazine,
+  isRetiredVisor,
   magazineMail,
   type MagazineRefund,
   isRetiredPlate,
   plateMail,
   plateRefunds,
   sendMail,
+  takeVisors,
+  visorMail,
+  visorRefund,
   type PlateRefund,
+  type VisorRefund,
   buyFor,
   buyListing,
   cantOrder,
@@ -1139,21 +1144,32 @@ market.post('/collect', async (c) => {
   const mailed: Item[] = [];
   const plates: PlateRefund[] = [];
   const mags: MagazineRefund = { rounds: new Map(), sold: new Map() };
-  let platesBack = 0;
+  const visors: VisorRefund[] = [];
+  let soldBack = 0;
   for (const r of returns.results) {
-    const item = fromEscrow(JSON.parse(r.data) as Item, r.remaining, true);
+    const listed = JSON.parse(r.data) as Item;
+    // Listed before visors went: a helmet comes back without the one fitted, which is paid for.
+    visors.push(...takeVisors(listed));
+    const item = fromEscrow(listed, r.remaining, true);
     // Listed before plates went (ID-6): a plate comes back as money, a carrier without them.
     if (isRetiredPlate(item.item)) {
       plates.push(...plateRefunds(item));
       back.push([r.id, r.remaining]);
-      platesBack++;
+      soldBack++;
       continue;
     }
     // Listed before magazines went (ID-10): a magazine comes back as money.
     if (isRetiredMagazine(item.item)) {
       mags.sold.set(item.item, (mags.sold.get(item.item) ?? 0) + item.count);
       back.push([r.id, r.remaining]);
-      platesBack++;
+      soldBack++;
+      continue;
+    }
+    // …and a loose one comes back as money.
+    if (isRetiredVisor(item.item)) {
+      for (let i = 0; i < item.count; i++) visors.push(visorRefund(item.item, item.durability));
+      back.push([r.id, r.remaining]);
+      soldBack++;
       continue;
     }
     foldPlates(item);
@@ -1163,14 +1179,16 @@ market.post('/collect', async (c) => {
     }
     back.push([r.id, r.remaining]);
   }
-  collected.returned = back.length - collected.toMail - platesBack;
+  collected.returned = back.length - collected.toMail - soldBack;
   // What buy orders bought: never found in raid, as anything bought.
   // A fill the stash has no room for stays in the market, to collect once there is (never
   // to Mail): each fill comes in whole or not at all.
   const fillIds: string[] = [];
   for (const f of fills.results) {
-    // An item retired since it was bought has nothing to give.
+    // An item retired since it was bought has nothing to give, but a visor's price.
     if (!items.has(f.item)) {
+      if (isRetiredVisor(f.item))
+        for (let i = 0; i < f.count; i++) visors.push(visorRefund(f.item));
       fillIds.push(f.id);
       continue;
     }
@@ -1192,6 +1210,7 @@ market.post('/collect', async (c) => {
       items: mailed,
     });
   if (plates.length) sendMail(profile, plateMail(plates, now));
+  if (visors.length) sendMail(profile, visorMail(visors, now));
   // Listed before a gun's own magazine became part of it (ID-10).
   if (mags.sold.size) sendMail(profile, magazineMail(mags, now, true));
   if (!saleIds.length && !back.length && !fillIds.length && !refunded.length)

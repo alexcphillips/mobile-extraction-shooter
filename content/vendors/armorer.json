@@ -63,10 +63,6 @@
       "level": 2
     },
     {
-      "item": "clearguard-riot-visor",
-      "level": 2
-    },
-    {
       "item": "police-vest",
       "level": 2
     },
@@ -235,28 +231,6 @@
       "level": 3
     },
     {
-      "item": "face-shield",
-      "level": 3
-    },
-    {
-      "item": "face-shield",
-      "level": 3,
-      "barter": [
-        {
-          "item": "titanium-turbine-blade",
-          "count": 1
-        },
-        {
-          "item": "fiberglass-roll",
-          "count": 1
-        },
-        {
-          "item": "anchoring-epoxy",
-          "count": 1
-        }
-      ]
-    },
-    {
       "item": "tactical-headset",
       "level": 3
     },
@@ -417,20 +391,6 @@
     {
       "item": "bastion-soft-armor",
       "level": 4
-    },
-    {
-      "item": "heavy-visor",
-      "level": 4
-    },
-    {
-      "item": "heavy-visor",
-      "level": 4,
-      "barter": [
-        {
-          "item": "carbon-fiber-laminate",
-          "count": 1
-        }
-      ]
     },
     {
       "item": "elite-headset",

@@ -456,46 +456,16 @@
     {
       "weight": 3,
       "item": "combat-helmet",
-      "fitted": [
-        {
-          "weight": 1,
-          "item": null
-        },
-        {
-          "weight": 2,
-          "item": "face-shield"
-        }
-      ],
       "condition": [0.7, 1]
     },
     {
       "weight": 3,
       "item": "sentry-sealed",
-      "fitted": [
-        {
-          "weight": 1,
-          "item": null
-        },
-        {
-          "weight": 2,
-          "item": "face-shield"
-        }
-      ],
       "condition": [0.7, 1]
     },
     {
       "weight": 0.5,
       "item": "heavy-helmet",
-      "fitted": [
-        {
-          "weight": 1,
-          "item": null
-        },
-        {
-          "weight": 1,
-          "item": "heavy-visor"
-        }
-      ],
       "condition": [0.7, 1]
     }
   ],

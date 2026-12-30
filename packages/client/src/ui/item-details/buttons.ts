@@ -52,7 +52,7 @@ export function splitButton(ctx: PanelContext): PanelButton | null {
 }
 
 /**
- * Repair (repair-kits.md → Repairs), on your own armor, armored rig or visor: grayed with its
+ * Repair (repair-kits.md → Repairs), on your own armor or armored rig: grayed with its
  * reason ("No helmet kit", "Undamaged"); the chooser opens when there's a choice to make.
  */
 export function repairButton(own: OwnActions | undefined): PanelButton | null {

@@ -58,7 +58,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - The times are `AIM` in `packages/shared/src/sim/ai.ts`. `AIM=off` in the shots-to-kill measurement and the raid runner runs the old swing for a before and after.
 
 ### Aiming at a head over cover
-- **A head alone is a hard mark** *(the user's call: head and face were hit too often)*. When all an enemy can see of its target is the head (over cover, round a corner), it still aims there, but with `AI.headOnlyError` more error, added at once rather than settling in. A head over cover gets a few bursts' grace to drop or move, instead of being taken by the first round. A hit that lands is as deadly as before: against a head, only a working helmet or visor counts. Checked in `packages/shared/src/sim/tactics.test.ts` (only your head over a wall).
+- **A head alone is a hard mark** *(the user's call: head and face were hit too often)*. When all an enemy can see of its target is the head (over cover, round a corner), it still aims there, but with `AI.headOnlyError` more error, added at once rather than settling in. A head over cover gets a few bursts' grace to drop or move, instead of being taken by the first round. A hit that lands is as deadly as before: against a head, only a working helmet counts. Checked in `packages/shared/src/sim/tactics.test.ts` (only your head over a wall).
 
 ### Walking and sprinting
 

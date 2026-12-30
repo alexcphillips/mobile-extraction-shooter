@@ -33,7 +33,7 @@ export const VENDOR = {
    * as well, and wearing all of its price would make repairing one pay (repair-kits.md).
    */
   rigArmorShare: 0.5,
-  /** The least paid for armor or a visor with a value: worn to nothing, it can still be sold off. */
+  /** The least paid for armor with a value: worn to nothing, it can still be sold off. */
   wornOutPrice: 1,
 } as const;
 
@@ -43,7 +43,6 @@ export function condition(items: ItemDb, item: Item): number {
   const of = (left: number | undefined, max: number) => Math.min(1, (left ?? max) / max);
   switch (def.type) {
     case 'armor':
-    case 'visor':
       return of(item.durability, def.durability);
     case 'container':
       // An armored rig's armor wears only its share of the price (VENDOR.rigArmorShare).
@@ -76,14 +75,14 @@ export interface SellPart {
 
 /**
  * What a vendor pays for an item (or stack), part by part: the item first, then a gun's
- * attachments and loaded rounds, a helmet's visor or goggles (by
+ * attachments and loaded rounds, a helmet's goggles (by
  * its own condition). For the item details; sellPrice is their sum.
  */
 export function sellParts(items: ItemDb, item: Item): SellPart[] {
   return [...ownParts(items, item), ...fittedItems(item).flatMap((f) => sellParts(items, f))];
 }
 
-/** The items fitted into an item, with their own state: a helmet's visor or goggles. */
+/** The items fitted into an item, with their own state: a helmet's goggles. */
 function fittedItems(item: Item): Item[] {
   const out: Item[] = [];
   if (item.fitted) out.push(item.fitted);
@@ -96,8 +95,7 @@ function ownParts(items: ItemDb, item: Item): SellPart[] {
   const share = (id: string): number => Math.floor(itemDef(items, id).value * VENDOR.sellShare);
   if (isMoney(items, def.id))
     return [{ id: def.id, count: item.count, price: def.value * item.count }];
-  const least =
-    (def.type === 'armor' || def.type === 'visor') && def.value > 0 ? VENDOR.wornOutPrice : 0;
+  const least = def.type === 'armor' && def.value > 0 ? VENDOR.wornOutPrice : 0;
   const each = Math.floor(def.value * VENDOR.sellShare * condition(items, item));
   const parts: SellPart[] = [
     { id: def.id, count: item.count, price: Math.max(least, each) * item.count },

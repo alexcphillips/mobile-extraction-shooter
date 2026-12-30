@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Item } from '../inventory/grid';
-import { REPAIR, kitMends, maxDurability, repairArmor, repairPiece, repairable } from './repair';
+import { REPAIR, kitMends, maxDurability, repairArmor, repairable } from './repair';
 import { TEST_ITEMS as items } from './test-items';
 
 /** The plate (100 durability) worn down to this much. */
@@ -52,20 +52,17 @@ describe('a kit mends one kind (ID-13)', () => {
   const vestKit = (): Item => ({ item: 'repair-kit', count: 1, left: 50 });
   const helmetKit = (): Item => ({ item: 'helmet-kit', count: 1, left: 50 });
 
-  it('a vest kit mends body armor and armored rigs, never a helmet or visor', () => {
+  it('a vest kit mends body armor and armored rigs, never a helmet or goggles', () => {
     expect(repairable(items, vestKit(), { item: 'vest', count: 1, durability: 10 })).toBe(40);
     expect(repairable(items, vestKit(), { item: 'plate-rig', count: 1, durability: 10 })).toBe(50);
     expect(repairable(items, vestKit(), { item: 'helmet', count: 1, durability: 10 })).toBe(0);
-    expect(kitMends(items, vestKit(), { item: 'visor', count: 1 })).toBe(false);
+    expect(kitMends(items, vestKit(), { item: 'goggles', count: 1 })).toBe(false);
   });
 
-  it('a helmet kit mends a helmet and the visor fitted to it, never body armor', () => {
-    const visor: Item = { item: 'visor', count: 1, durability: 5 };
-    const helmet: Item = { item: 'helmet', count: 1, durability: 30, fitted: visor };
+  it('a helmet kit mends a helmet, never body armor', () => {
+    const helmet: Item = { item: 'helmet', count: 1, durability: 10 };
     expect(repairable(items, helmetKit(), { item: 'vest', count: 1, durability: 10 })).toBe(0);
-    expect(repairPiece(helmet, true)).toBe(visor);
-    expect(repairPiece(helmet)).toBe(helmet);
-    expect(repairArmor(items, helmetKit(), repairPiece(helmet, true)!)).toBe(15);
-    expect(visor.durability).toBe(20);
+    expect(repairArmor(items, helmetKit(), helmet)).toBe(20);
+    expect(helmet.durability).toBe(30);
   });
 });

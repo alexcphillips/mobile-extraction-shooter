@@ -27,7 +27,6 @@ import {
   STANCE_BODY,
   STANCE_LINE,
   STANCE_SHOULDERS,
-  VISOR_SHELLS,
 } from './zone-table';
 import { MOVEMENT } from './movement';
 import { heldWeapon } from './gear';
@@ -393,8 +392,8 @@ export interface CharacterHit {
   distance: number;
   /**
    * A head hit to the face (GZ-3): from within 70° of where the body faces (fromFront) and
-   * under the brow, the head capsule's upper end. It shares the head's HP; only armor
-   * cares (a visor, or a helmet that covers the face).
+   * under the brow, the head capsule's upper end. It shares the head's HP and its helmet;
+   * only what's said of the hit tells them apart.
    */
   face: boolean;
 }
@@ -554,7 +553,6 @@ export function raycastCharacters(
   let bestZone: Zone = CHEST;
   let bestChar: Character | null = null;
   let faceable = false;
-  let visor = false;
   for (const c of state.entities) {
     if (c.id === skip || c.health.dead) continue;
     if (behindArms !== undefined && c.id !== behindArms) continue;
@@ -571,27 +569,18 @@ export function raycastCharacters(
         bestZone = cap.zone;
         bestChar = c;
         faceable = !!cap.face;
-        visor = false;
       }
     }
-    // A fitted visor's shell (CH-3h) is the face: it stands off the face, so a shot that
-    // visibly hits it is a face hit, from any side it's struck.
-    const fitted = c.gear.helmet?.fitted;
-    const front = fitted ? VISOR_SHELLS[fitted.item] : undefined;
-    const tv = front ? rayShell(c, front, ox, oy, oz, dx, dy, dz, front[5]) : Infinity;
-    // A helmet's shell is the head too: the helmet's armor takes it, as any head hit. Its
-    // outline stands off the helmet in places; where it's struck in the visor's band (its
-    // height, in front of its cut) and the visor is struck too, it's the visor's.
+    // A helmet's shell is the head too (its face shield or mask with it): the helmet's armor
+    // takes it, as any head hit.
     const shell = c.gear.helmet ? HELMET_SHELLS[c.gear.helmet.item] : undefined;
-    const th = shell ? rayShell(c, shell, ox, oy, oz, dx, dy, dz) : Infinity;
-    const t = Math.min(th, tv);
+    const t = shell ? rayShell(c, shell, ox, oy, oz, dx, dy, dz) : Infinity;
     if (t < best) {
       best = t;
       bestId = c.id;
       bestZone = HEAD;
       bestChar = c;
       faceable = true;
-      visor = tv <= th || (tv < Infinity && inBand(front!, th));
     }
   }
   const distance = bestId ? best : Infinity;
@@ -599,8 +588,8 @@ export function raycastCharacters(
     hit.id = bestId;
     hit.zone = bestZone;
     hit.distance = distance;
-    hit.face = visor;
-    if (!visor && faceable && bestChar) {
+    hit.face = false;
+    if (faceable && bestChar) {
       // Under the brow, the top of the skull's capsule's axis, as the head moves.
       capsuleEnds(bestChar, BODY_CAPSULES[0]!, A, B);
       hit.face = oy + dy * best < B[1]! && fromFront(bestChar, ox, oz);
@@ -670,8 +659,7 @@ function toLocal(
 
 /**
  * Distance along a ray (d normalized) to a helmet's shell on a character (HELMET_SHELLS: an
- * upright elliptic cylinder that moves with the head, headOffset), or Infinity. A visor's
- * (VISOR_SHELLS) is the same, cut off behind `back` forward of the head.
+ * upright elliptic cylinder that moves with the head, headOffset), or Infinity.
  */
 function rayShell(
   c: Character,
@@ -682,7 +670,6 @@ function rayShell(
   dx: number,
   dy: number,
   dz: number,
-  back = -Infinity,
 ): number {
   toLocal(c, ox, oy, oz, true, LO);
   toLocal(c, dx, dy, dz, false, LD);
@@ -710,14 +697,6 @@ function rayShell(
     t0 = Math.max(t0, Math.min(a, b));
     t1 = Math.min(t1, Math.max(a, b));
   }
-  if (back > -Infinity) {
-    // In front of the cut: forward (pz + forward) at least back.
-    const pb = pz + forward - back;
-    if (Math.abs(qz) < 1e-12) {
-      if (pb < 0) return Infinity;
-    } else if (qz > 0) t0 = Math.max(t0, -pb / qz);
-    else t1 = Math.min(t1, -pb / qz);
-  }
   const qq = qx * qx + qz * qz;
   const pq = px * qx + pz * qz;
   const pp = px * px + pz * pz - halfDepth * halfDepth;
@@ -731,16 +710,6 @@ function rayShell(
     t1 = Math.min(t1, (-pq + r) / qq);
   }
   return t0 <= t1 ? t0 : Infinity;
-}
-
-/**
- * Whether the point t along the ray rayShell last took into a character's frame (LO, LD,
- * OFF) is in a visor's band: between its bottom and top, in front of its cut.
- */
-function inBand(visor: readonly number[], t: number): boolean {
-  const y = LO[1]! + LD[1]! * t - OFF[1]!;
-  const forward = LO[2]! + LD[2]! * t - OFF[2]!;
-  return y >= visor[3]! && y <= visor[4]! && forward >= visor[5]!;
 }
 
 /** Distance along a ray (d normalized) to a sphere, or Infinity; 0 if the origin is inside. */

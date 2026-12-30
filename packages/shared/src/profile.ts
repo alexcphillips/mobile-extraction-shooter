@@ -37,6 +37,13 @@ import {
   type MagazineRefund,
 } from './content/retired-magazines';
 import { OWN_ROUNDS_29 } from './content/retired-own-rounds';
+import {
+  HELMETS_GROWN,
+  isRetiredVisor,
+  visorMail,
+  visorRefund,
+  type VisorRefund,
+} from './content/retired-visors';
 import { idSchema } from './content/schema';
 import type { StartingKitDef } from './content/starting-kits';
 import {
@@ -149,7 +156,7 @@ export interface VendorStanding {
 }
 
 export interface Profile {
-  formatVersion: 35;
+  formatVersion: 36;
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
@@ -223,7 +230,6 @@ const itemFields = (): Record<SavedItemField, z.ZodType> => ({
   laserOff: z.literal(true).optional(),
   sight: z.int().min(1).optional(),
   fitted: itemShape.optional(),
-  seed: z.int().optional(),
   grid: gridShape.optional(),
   found: z.literal(true).optional(),
   // Optional, so still format 35: a stack saved before it is found whole or not at all.
@@ -284,7 +290,7 @@ const questStateShape = z.discriminatedUnion('status', [
 ]);
 
 const profileShape = z.strictObject({
-  formatVersion: z.literal(35),
+  formatVersion: z.literal(36),
   money: count,
   xp: count,
   stash: z.array(gridShape).min(1),
@@ -316,7 +322,7 @@ const profileShape = z.strictObject({
     .optional(),
 });
 
-export const PROFILE_FORMAT_VERSION = 35;
+export const PROFILE_FORMAT_VERSION = 36;
 
 export const PROFILE_FORMAT: ContentFormat<Profile> = {
   kind: 'profile',
@@ -448,6 +454,9 @@ export const PROFILE_FORMAT: ContentFormat<Profile> = {
     33: (doc) => nameBlackwater(doc),
     // Vendors' reputation needs were raised: saved levels are held to them.
     34: (doc, at) => holdVendorLevels(doc, at),
+    // Visors aren't items: a face shield or mask is part of some helmets. Stored ones become
+    // money in Mail, and those helmets' durability grew.
+    35: (doc, at) => retireVisors(doc, at),
   },
 };
 
@@ -528,6 +537,60 @@ export function nameBlackwater<T>(o: T): T {
   };
   walk(o);
   return o;
+}
+
+/**
+ * Takes every visor out of anything holding gear or items at any depth: out of a helmet's
+ * mount, and a loose one from any list (a grid, the ground, Mail). A profile, a raid's
+ * checkpoint, gear from a raid that started before they stopped being items, a market
+ * listing's helmet. Returns what the vendors paid for each.
+ */
+export function takeVisors(o: unknown): VisorRefund[] {
+  const out: VisorRefund[] = [];
+  const take = (e: unknown): boolean => {
+    if (typeof e !== 'object' || e === null) return false;
+    const { item } = e as { item?: unknown };
+    // An item, or something that holds one (a grid's cell, an item on the ground).
+    const it = (typeof item === 'object' && item !== null ? item : e) as Record<string, unknown>;
+    if (!isRetiredVisor(it.item)) return false;
+    const n = typeof it.count === 'number' ? it.count : 1;
+    for (let i = 0; i < n; i++) out.push(visorRefund(it.item, it.durability));
+    return true;
+  };
+  eachObject(o, (x) => {
+    if (take(x.fitted)) delete x.fitted;
+    for (const [k, v] of Object.entries(x))
+      if (Array.isArray(v)) {
+        const kept = v.filter((e) => !take(e));
+        if (kept.length < v.length) x[k] = kept;
+      }
+  });
+  return out;
+}
+
+/**
+ * Gives each stored helmet that took on a face shield or mask its share of its new, higher
+ * durability (HELMETS_GROWN), at any depth: a full one stays full. Only ever once.
+ */
+export function growHelmets(o: unknown): void {
+  eachObject(o, (x) => {
+    if (typeof x.item !== 'string' || !Object.hasOwn(HELMETS_GROWN, x.item)) return;
+    const [was, now] = HELMETS_GROWN[x.item]!;
+    for (const k of ['durability', 'max'])
+      if (typeof x[k] === 'number') x[k] = Math.round(((x[k] * now) / was) * 100) / 100;
+  });
+}
+
+/** Format 35 → 36: visors become money in one Mail message, and helmets with one grow. */
+function retireVisors(doc: Record<string, unknown>, at: number): Record<string, unknown> {
+  const refunds = takeVisors(doc);
+  growHelmets(doc);
+  if (refunds.length) {
+    const mail = ((doc.mail as MailMessage[] | undefined) ??= []);
+    const n = Math.max(0, ...mail.map((m) => Number(m.id.slice(2)) || 0));
+    mail.push({ id: `m-${n + 1}`, items: [], ...visorMail(refunds, at) });
+  }
+  return doc;
 }
 
 /** The items the knife and the vault were until they stopped being items (format 30 → 31). */
@@ -1010,7 +1073,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
   }
   return {
-    formatVersion: 35,
+    formatVersion: 36,
     money: kit.money,
     xp: 0,
     stash: [stash],
@@ -1456,8 +1519,7 @@ export function stateGained(items: ItemDb, before: Profile, after: Profile): str
 
 /**
  * What repairs can change (ID-13): the points left in the repair kits of each kind, and
- * for each armor item (armored rigs too, and visors on helmets, so taking one off or
- * putting it on changes nothing) the durability and max durability (sim/repair.ts) of
+ * for each armor item (armored rigs too) the durability and max durability (sim/repair.ts) of
  * every piece of it, highest first.
  */
 function repairState(items: ItemDb, p: Profile) {
@@ -1631,12 +1693,12 @@ function checkItem(items: ItemDb, item: Item, where: string, stacks = false): st
     return `${at}: found marks must be fewer than its count`;
   if (item.grid && def.type !== 'container') return `${at}: only rigs and backpacks have a grid`;
   if (item.attachments && def.type !== 'weapon') return `${at}: only guns have attachments`;
-  if (item.fitted && def.type !== 'armor') return `${at}: only helmets have a visor or goggles`;
+  if (item.fitted && def.type !== 'armor') return `${at}: only helmets have goggles`;
   switch (def.type) {
     case 'weapon':
       return checkWeapon(items, item, def, at);
     case 'armor': {
-      // A helmet's visor or goggles (GZ-5).
+      // A helmet's goggles (GZ-5).
       if (item.fitted) {
         const part = items.get(item.fitted.item);
         if (!part || !mountsOn(def, part)) return `${at}: "${item.fitted.item}" doesn't go on it`;
@@ -1645,8 +1707,6 @@ function checkItem(items: ItemDb, item: Item, where: string, stacks = false): st
       }
       return checkDurability(item, def.durability, at);
     }
-    case 'visor':
-      return checkDurability(item, def.durability, at);
     case 'container':
       if (!item.grid) return `${at}: no grid`;
       // An armored rig has armor's durability (2026-11-11); another rig has none.

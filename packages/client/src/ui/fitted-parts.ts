@@ -1,7 +1,7 @@
 import { itemDef, type Item, type ItemDb } from '@mes/shared';
 
 /**
- * What's fitted to an item, by name: a gun's attachments, a helmet's visor or goggles. For
+ * What's fitted to an item, by name: a gun's attachments, a helmet's goggles. For
  * telling apart two copies that share a name wherever one is picked to sell or buy
  * (features/market.md → Browsing by item). Empty when nothing is.
  */

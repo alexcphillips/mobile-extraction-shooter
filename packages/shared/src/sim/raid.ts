@@ -341,7 +341,7 @@ export function startQuests(
   for (const { item, spots } of objectives.extract) {
     const { x, y, z } = at(spots[nextInt(state.rng, spots.length)]!);
     const yaw = nextFloat(state.rng) * Math.PI * 2;
-    addGround(state, { item: createItem(items, item, 1, state.rng), x, y, z, yaw });
+    addGround(state, { item: createItem(items, item), x, y, z, yaw });
   }
 }
 
@@ -484,8 +484,8 @@ export function gearItems(gear: Gear): Item[] {
  * their own items from the raid's, which need no marking however they arrive: unmarked
  * means found. A found item taken back in swaps `found` for `refound`: it comes out found
  * again, but isn't counted as the raid's gain (2026-11-11). Everything inside is marked too:
- * a helmet's visor, a stored bag's contents. Taken out in the raid, each keeps its mark, so
- * a bought visor can't come out loose as found.
+ * a helmet's goggles, a stored bag's contents. Taken out in the raid, each keeps its mark, so
+ * bought goggles can't come out loose as found.
  */
 export function markBrought(c: Character): void {
   c.marked = true;

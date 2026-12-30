@@ -413,16 +413,6 @@
     {
       "weight": 2,
       "item": "riot-helmet",
-      "fitted": [
-        {
-          "weight": 2,
-          "item": null
-        },
-        {
-          "weight": 1,
-          "item": "clearguard-riot-visor"
-        }
-      ],
       "condition": [0.4, 0.8]
     },
     {
