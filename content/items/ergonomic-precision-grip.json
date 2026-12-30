@@ -4,7 +4,7 @@
   "name": "Ergonomic precision grip",
   "shortName": "PGrip",
   "size": [1, 1],
-  "value": 9000,
+  "value": 8300,
   "weight": 0.1,
   "rarity": "common",
   "type": "attachment",
@@ -12,10 +12,10 @@
   "weapons": ["g3", "m250"],
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": 3,
-    "recoilSide": 3,
-    "stability": 12,
-    "handling": 3
+    "recoilUp": 1,
+    "recoilSide": 1,
+    "stability": 9,
+    "handling": 4
   },
   "model": {
     "parts": [

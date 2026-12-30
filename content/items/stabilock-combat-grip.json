@@ -5,16 +5,16 @@
   "shortName": "Stabilock",
   "type": "attachment",
   "size": [1, 1],
-  "value": 9000,
+  "value": 7800,
   "weight": 0.14,
   "rarity": "common",
   "slot": "foregrip",
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
+    "recoilUp": -2,
+    "recoilSide": -2,
     "stability": 3,
-    "hipFire": 3,
-    "handling": -2
+    "hipFire": 4,
+    "handling": -1
   },
   "model": {
     "parts": [

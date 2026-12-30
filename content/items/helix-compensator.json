@@ -5,16 +5,16 @@
   "shortName": "Helix",
   "type": "attachment",
   "size": [1, 1],
-  "value": 11000,
+  "value": 14000,
   "weight": 0.12,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["assault", "smg", "dmr", "sniper", "lmg"],
   "mods": {
-    "recoilUp": -9,
-    "recoilSide": -9,
+    "recoilUp": -4,
+    "recoilSide": -4,
     "accuracy": 3,
-    "stability": -3
+    "handling": -5
   },
   "model": {
     "parts": [

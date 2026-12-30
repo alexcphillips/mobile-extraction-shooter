@@ -431,6 +431,137 @@ const STOCKS = [
       pad(P, 0.265, 0.014, -0.09, 0.0185);
     },
   },
+  // Not from the list: what the AK and the SMGs had no stock for (a control stock of their own).
+  {
+    id: 'ak-marksman-stock',
+    name: 'AK marksman stock',
+    shortName: 'AK marksman',
+    fits: AK,
+    mods: { ...control(3), stability: 9, handling: -5 },
+    value: 11500,
+    weight: 0.5,
+    build: (P) => {
+      akAdapter(P, 0.054);
+      // A thumbhole frame: a deep comb over an open grip, and an adjustable cheek rest.
+      P.prism(
+        G,
+        'comb body',
+        [
+          [0.03, 0.02],
+          [-0.012, 0.02],
+          [-0.026, 0.15],
+          [-0.026, 0.245],
+          [0.018, 0.245],
+        ].map(([y, z]) => [y, z, 0.0165]),
+        POLY,
+      );
+      P.prism(
+        G,
+        'toe strut',
+        [
+          [-0.024, 0.135],
+          [-0.026, 0.165],
+          [-0.078, 0.245],
+          [-0.094, 0.245],
+        ].map(([y, z]) => [y, z, 0.0125]),
+        POLY,
+      );
+      P.box(G, 'butt', [0, -0.038, 0.24], [0.035, 0.112, 0.014], POLY);
+      P.box(G, 'cheek riser', [0, 0.0278, 0.15], [0.026, 0.012, 0.11], POLY_HI, { pitch: 3 });
+      for (const z of [0.115, 0.185])
+        P.tubeX(G, 'riser screw', [0, 0.014, z], 0.0045, 0.0355, PIN, { sides: 6 });
+      pad(P, 0.262, 0.018, -0.094, 0.0175);
+    },
+  },
+  {
+    id: 'ak-heavy-stock',
+    name: 'AK heavy fixed stock',
+    shortName: 'AK heavy',
+    fits: AK,
+    mods: { ...control(5), stability: 4, handling: -7 },
+    value: 19500,
+    weight: 0.7,
+    build: (P) => {
+      akAdapter(P, 0.056);
+      // A deep solid body, weighted, with steel plates along it and a thick recoil pad.
+      P.prism(
+        G,
+        'stock body',
+        [
+          [0.032, 0.02],
+          [-0.026, 0.02],
+          [-0.098, 0.245],
+          [0.018, 0.245],
+        ].map(([y, z]) => [y, z, 0.02]),
+        POLY,
+      );
+      P.prism(
+        G,
+        'side plate',
+        [
+          [0.014, 0.05],
+          [-0.018, 0.05],
+          [-0.05, 0.17],
+          [0.006, 0.17],
+        ].map(([y, z]) => [y, z, 0.0212]),
+        DARK,
+      );
+      for (const [y, z] of [
+        [-0.001, 0.066],
+        [-0.02, 0.154],
+      ])
+        P.tubeX(G, 'plate bolt', [0, y, z], 0.005, 0.0445, PIN, { sides: 6 });
+      P.box(G, 'pad spacer', [0, -0.04, 0.249], [0.038, 0.112, 0.008], DARK);
+      pad(P, 0.275, 0.018, -0.1, 0.02);
+      P.tubeX(G, 'sling loop', [0, -0.09, 0.222], 0.0034, 0.045, STEEL);
+    },
+  },
+  {
+    id: 'smg-wire-stock',
+    name: 'SMG wire stock',
+    shortName: 'SMG wire',
+    fits: { weapons: ['mp5', 'mp7', 'ump45', 'uzi', 'uzi-pro'] },
+    mods: { ...control(-1), handling: 5, stability: -3 },
+    value: 3900,
+    weight: 0.18,
+    build: (P) => {
+      // Two rods off the back of the receiver to a thin plate: little more than a frame.
+      P.box(G, 'adapter', [0, -0.008, 0.01], [0.034, 0.036, 0.02], DARK);
+      for (const s of [1, -1])
+        P.tubeZ(G, 'rod', 0.002, 0.018, 0.178, 0.0034, STEEL, { x: s * 0.0135, sides: 6 });
+      P.box(G, 'rod brace', [0, 0.002, 0.11], [0.03, 0.007, 0.008], DARK);
+      P.box(G, 'butt frame', [0, -0.026, 0.181], [0.034, 0.088, 0.008], POLY);
+      pad(P, 0.198, 0.019, -0.071, 0.017);
+    },
+  },
+  {
+    id: 'smg-fixed-stock',
+    name: 'SMG fixed stock',
+    shortName: 'SMG fixed',
+    fits: { weapons: ['mp5', 'mp7', 'ump45', 'uzi', 'uzi-pro'] },
+    mods: { ...control(4), stability: 6, handling: -5 },
+    value: 15500,
+    weight: 0.45,
+    build: (P) => {
+      P.box(G, 'adapter', [0, -0.006, 0.012], [0.034, 0.042, 0.024], DARK);
+      // A solid rifle-style stock, deepening back to the butt, with a cheek rest on top.
+      P.prism(
+        G,
+        'stock body',
+        [
+          [0.017, 0.022],
+          [-0.027, 0.022],
+          [-0.05, 0.12],
+          [-0.082, 0.19],
+          [0.018, 0.19],
+        ].map(([y, z]) => [y, z, 0.0165]),
+        POLY,
+      );
+      P.box(G, 'cheek rest', [0, 0.0205, 0.115], [0.024, 0.007, 0.12], POLY_HI);
+      P.box(G, 'sling slot', [0, -0.036, 0.15], [0.0345, 0.007, 0.028], SLOT);
+      pad(P, 0.205, 0.018, -0.082, 0.0175);
+    },
+  },
   // The MP7 (not the k10: its stocks ride a buffer tube, GM-2).
   {
     id: 'compact-end-plate',

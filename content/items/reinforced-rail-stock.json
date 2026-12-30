@@ -5,7 +5,7 @@
   "shortName": "Rail",
   "type": "attachment",
   "size": [2, 1],
-  "value": 6500,
+  "value": 6800,
   "weight": 0.48,
   "rarity": "common",
   "slot": "stock",
@@ -14,10 +14,10 @@
     "length": 1
   },
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
+    "recoilUp": -2,
+    "recoilSide": -2,
     "stability": 9,
-    "handling": -3
+    "handling": -4
   },
   "model": {
     "parts": [

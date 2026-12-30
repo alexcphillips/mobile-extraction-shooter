@@ -5,7 +5,7 @@
   "shortName": "Core",
   "type": "attachment",
   "size": [2, 1],
-  "value": 3000,
+  "value": 2800,
   "weight": 0.4,
   "rarity": "common",
   "slot": "stock",
@@ -14,10 +14,10 @@
     "length": 1
   },
   "mods": {
-    "recoilUp": -3,
-    "recoilSide": -3,
-    "stability": 3,
-    "handling": -2
+    "recoilUp": -2,
+    "recoilSide": -2,
+    "stability": 2,
+    "handling": -3
   },
   "model": {
     "parts": [

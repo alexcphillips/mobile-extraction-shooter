@@ -5,7 +5,7 @@
   "shortName": "Light skel",
   "type": "attachment",
   "size": [2, 1],
-  "value": 8500,
+  "value": 18000,
   "weight": 0.2,
   "rarity": "common",
   "slot": "stock",
@@ -14,9 +14,9 @@
     "length": 1
   },
   "mods": {
-    "recoilUp": -9,
-    "recoilSide": -9,
-    "handling": 9,
+    "recoilUp": 3,
+    "recoilSide": 3,
+    "handling": 11,
     "stability": -9
   },
   "model": {

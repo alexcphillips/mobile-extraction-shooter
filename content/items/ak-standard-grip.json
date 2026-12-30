@@ -5,15 +5,16 @@
   "shortName": "AK Standard",
   "type": "attachment",
   "size": [1, 1],
-  "value": 2500,
+  "value": 1500,
   "weight": 0.08,
   "rarity": "common",
   "slot": "grip",
   "platforms": ["ak"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
-    "handling": -2
+    "recoilUp": -1,
+    "recoilSide": -1,
+    "stability": 2,
+    "handling": -1
   },
   "model": {
     "parts": [

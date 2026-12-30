@@ -5,7 +5,7 @@
   "shortName": "End pad",
   "type": "attachment",
   "size": [1, 1],
-  "value": 2500,
+  "value": 1500,
   "weight": 0.08,
   "rarity": "common",
   "slot": "stock",
@@ -14,9 +14,9 @@
     "length": 0
   },
   "mods": {
-    "handling": 9,
     "recoilUp": 12,
     "recoilSide": 12,
+    "handling": 9,
     "stability": -18
   },
   "model": {

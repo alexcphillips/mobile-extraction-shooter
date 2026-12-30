@@ -5,14 +5,14 @@
   "shortName": "Chromeline",
   "type": "attachment",
   "size": [2, 1],
-  "value": 11000,
+  "value": 10500,
   "weight": 0.14,
   "rarity": "common",
   "slot": "barrel",
   "weapons": ["mp7"],
   "mods": {
-    "recoilUp": -2,
-    "recoilSide": -2,
+    "recoilUp": -1,
+    "recoilSide": -1,
     "range": 12,
     "stability": 6,
     "handling": -9

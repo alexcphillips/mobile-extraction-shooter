@@ -5,16 +5,16 @@
   "shortName": "Full Bore",
   "type": "attachment",
   "size": [1, 1],
-  "value": 7000,
+  "value": 11500,
   "weight": 0.1,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["shotgun"],
   "mods": {
-    "recoilUp": -12,
-    "recoilSide": -12,
+    "recoilUp": -2,
+    "recoilSide": -2,
     "accuracy": 6,
-    "handling": -9
+    "handling": -6
   },
   "model": {
     "parts": [

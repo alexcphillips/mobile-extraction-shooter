@@ -5,14 +5,14 @@
   "shortName": "Cyclone",
   "type": "attachment",
   "size": [1, 1],
-  "value": 2500,
+  "value": 1500,
   "weight": 0.07,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["assault", "smg", "dmr", "sniper", "lmg"],
   "mods": {
-    "stability": 3,
-    "handling": -1
+    "stability": 4,
+    "handling": 1
   },
   "model": {
     "parts": [

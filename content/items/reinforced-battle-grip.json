@@ -5,16 +5,16 @@
   "shortName": "Battle",
   "type": "attachment",
   "size": [1, 1],
-  "value": 5500,
+  "value": 8300,
   "weight": 0.1,
   "rarity": "common",
   "slot": "grip",
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
-    "handling": 6,
-    "stability": -2
+    "recoilUp": -2,
+    "recoilSide": -2,
+    "handling": 3,
+    "stability": -4
   },
   "model": {
     "parts": [

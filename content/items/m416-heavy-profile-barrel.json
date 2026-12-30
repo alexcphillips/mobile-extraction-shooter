@@ -5,14 +5,14 @@
   "shortName": "Heavy profile",
   "type": "attachment",
   "size": [2, 1],
-  "value": 5750,
+  "value": 1500,
   "weight": 0.26,
   "rarity": "common",
   "slot": "barrel",
   "weapons": ["m416"],
   "mods": {
-    "recoilUp": -2,
-    "recoilSide": -2,
+    "recoilUp": -1,
+    "recoilSide": -1,
     "range": 3,
     "handling": -3
   },

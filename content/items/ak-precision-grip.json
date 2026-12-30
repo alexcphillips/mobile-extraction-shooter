@@ -5,13 +5,13 @@
   "shortName": "AK Precision",
   "type": "attachment",
   "size": [1, 1],
-  "value": 4500,
+  "value": 1500,
   "weight": 0.1,
   "rarity": "common",
   "slot": "grip",
   "platforms": ["ak"],
   "mods": {
-    "stability": 6,
+    "stability": 7,
     "handling": -1
   },
   "model": {

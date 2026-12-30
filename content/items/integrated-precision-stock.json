@@ -4,7 +4,7 @@
   "name": "Integrated precision stock",
   "shortName": "Int stock",
   "size": [2, 1],
-  "value": 14000,
+  "value": 29500,
   "weight": 0.55,
   "rarity": "common",
   "type": "attachment",
@@ -12,10 +12,10 @@
   "weapons": ["m250"],
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": -12,
-    "recoilSide": -12,
-    "stability": -9,
-    "handling": 12
+    "recoilUp": -5,
+    "recoilSide": -5,
+    "handling": 5,
+    "stability": -9
   },
   "stock": {
     "length": 1

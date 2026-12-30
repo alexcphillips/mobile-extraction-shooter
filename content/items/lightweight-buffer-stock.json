@@ -5,7 +5,7 @@
   "shortName": "Light buffer",
   "type": "attachment",
   "size": [2, 1],
-  "value": 6000,
+  "value": 13500,
   "weight": 0.22,
   "rarity": "common",
   "slot": "stock",
@@ -14,9 +14,7 @@
     "length": 1
   },
   "mods": {
-    "recoilUp": -3,
-    "recoilSide": -3,
-    "handling": 12,
+    "handling": 8,
     "stability": -9
   },
   "model": {

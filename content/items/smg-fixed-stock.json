@@ -1,0 +1,79 @@
+{
+  "formatVersion": 19,
+  "id": "smg-fixed-stock",
+  "name": "SMG fixed stock",
+  "shortName": "SMG fixed",
+  "type": "attachment",
+  "size": [2, 1],
+  "value": 15500,
+  "weight": 0.45,
+  "rarity": "common",
+  "slot": "stock",
+  "weapons": ["mp5", "mp7", "ump45", "uzi", "uzi-pro"],
+  "stock": {
+    "length": 1
+  },
+  "mods": {
+    "recoilUp": -4,
+    "recoilSide": -4,
+    "stability": 6,
+    "handling": -5
+  },
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, -0.006, 0.012],
+        "size": [0.034, 0.042, 0.024],
+        "color": "#2a2c2f",
+        "name": "adapter",
+        "group": "stock"
+      },
+      {
+        "type": "hull",
+        "pos": [0, -0.0248, 0.1088],
+        "points": [
+          [0.0165, 0.0418, -0.0868],
+          [-0.0165, 0.0418, -0.0868],
+          [0.0165, -0.0022, -0.0868],
+          [-0.0165, -0.0022, -0.0868],
+          [0.0165, -0.0252, 0.0112],
+          [-0.0165, -0.0252, 0.0112],
+          [0.0165, -0.0572, 0.0812],
+          [-0.0165, -0.0572, 0.0812],
+          [0.0165, 0.0428, 0.0812],
+          [-0.0165, 0.0428, 0.0812]
+        ],
+        "color": "#3a3d41",
+        "name": "stock body",
+        "group": "stock"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0205, 0.115],
+        "size": [0.024, 0.007, 0.12],
+        "color": "#45494e",
+        "name": "cheek rest",
+        "group": "stock"
+      },
+      {
+        "type": "box",
+        "pos": [0, -0.036, 0.15],
+        "size": [0.0345, 0.007, 0.028],
+        "color": "#161719",
+        "name": "sling slot",
+        "group": "stock"
+      },
+      {
+        "type": "slab",
+        "pos": [0, -0.032, 0.1975],
+        "size": [0.038, 0.1, 0.015],
+        "corners": [0.004, 0.004, 0.004, 0.004],
+        "segments": 2,
+        "color": "#18191a",
+        "name": "butt pad",
+        "group": "stock"
+      }
+    ]
+  }
+}

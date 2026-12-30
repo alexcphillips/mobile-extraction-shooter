@@ -5,14 +5,15 @@
   "shortName": "Vertical",
   "type": "attachment",
   "size": [1, 1],
-  "value": 3000,
+  "value": 2400,
   "weight": 0.12,
   "rarity": "common",
   "slot": "foregrip",
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
-    "stability": -6
+    "recoilUp": -2,
+    "recoilSide": -2,
+    "handling": -2,
+    "stability": -2
   },
   "model": {
     "parts": [

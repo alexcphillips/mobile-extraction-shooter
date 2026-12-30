@@ -5,13 +5,15 @@
   "shortName": "Rapid",
   "type": "attachment",
   "size": [1, 1],
-  "value": 4200,
+  "value": 6400,
   "weight": 0.07,
   "rarity": "common",
   "slot": "foregrip",
   "mods": {
-    "handling": 9,
-    "stability": -2
+    "recoilUp": -1,
+    "recoilSide": -1,
+    "handling": 4,
+    "stability": -3
   },
   "model": {
     "parts": [

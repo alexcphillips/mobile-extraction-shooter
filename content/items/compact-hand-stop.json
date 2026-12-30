@@ -4,14 +4,14 @@
   "name": "Compact hand stop",
   "shortName": "CStop",
   "size": [1, 1],
-  "value": 1500,
+  "value": 2100,
   "weight": 0.03,
   "rarity": "common",
   "type": "attachment",
   "slot": "foregrip",
   "mods": {
-    "stability": -1,
-    "handling": 3
+    "handling": 3,
+    "stability": -1
   },
   "model": {
     "parts": [

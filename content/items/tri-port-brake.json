@@ -5,14 +5,14 @@
   "shortName": "Tri-Port",
   "type": "attachment",
   "size": [1, 1],
-  "value": 4500,
+  "value": 6800,
   "weight": 0.14,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["assault", "smg", "dmr", "sniper", "lmg"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
+    "recoilUp": -3,
+    "recoilSide": -3,
     "stability": 3,
     "handling": -3,
     "loudness": 3

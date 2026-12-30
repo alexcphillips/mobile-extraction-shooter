@@ -5,7 +5,7 @@
   "shortName": "Tube",
   "type": "attachment",
   "size": [1, 1],
-  "value": 1500,
+  "value": 4000,
   "weight": 0.1,
   "rarity": "common",
   "slot": "stock",
@@ -14,9 +14,9 @@
     "length": 0
   },
   "mods": {
+    "recoilUp": 10,
+    "recoilSide": 10,
     "handling": 12,
-    "recoilUp": 12,
-    "recoilSide": 12,
     "stability": -15
   },
   "model": {

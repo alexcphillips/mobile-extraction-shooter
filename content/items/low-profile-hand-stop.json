@@ -5,14 +5,14 @@
   "shortName": "Low Pro",
   "type": "attachment",
   "size": [1, 1],
-  "value": 3200,
+  "value": 7100,
   "weight": 0.03,
   "rarity": "common",
   "slot": "foregrip",
   "mods": {
-    "handling": 9,
-    "recoilUp": 3,
-    "recoilSide": 3
+    "recoilUp": 1,
+    "recoilSide": 1,
+    "handling": 6
   },
   "model": {
     "parts": [

@@ -5,16 +5,16 @@
   "shortName": "LW Combat",
   "type": "attachment",
   "size": [1, 1],
-  "value": 8500,
+  "value": 8700,
   "weight": 0.06,
   "rarity": "common",
   "slot": "grip",
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
-    "handling": 12,
-    "stability": -6
+    "recoilUp": 1,
+    "recoilSide": 1,
+    "handling": 7,
+    "stability": -5
   },
   "model": {
     "parts": [

@@ -5,7 +5,7 @@
   "shortName": "Rapid adjust",
   "type": "attachment",
   "size": [2, 1],
-  "value": 6500,
+  "value": 9800,
   "weight": 0.34,
   "rarity": "common",
   "slot": "stock",
@@ -14,7 +14,7 @@
     "length": 1
   },
   "mods": {
-    "handling": 12,
+    "handling": 7,
     "stability": -9
   },
   "model": {

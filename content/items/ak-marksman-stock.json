@@ -1,0 +1,139 @@
+{
+  "formatVersion": 19,
+  "id": "ak-marksman-stock",
+  "name": "AK marksman stock",
+  "shortName": "AK marksman",
+  "type": "attachment",
+  "size": [2, 1],
+  "value": 11500,
+  "weight": 0.5,
+  "rarity": "common",
+  "slot": "stock",
+  "platforms": ["ak"],
+  "stock": {
+    "length": 1
+  },
+  "mods": {
+    "recoilUp": -3,
+    "recoilSide": -3,
+    "stability": 9,
+    "handling": -5
+  },
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.004, 0.012],
+        "size": [0.03, 0.054, 0.024],
+        "color": "#2a2c2f",
+        "name": "receiver adapter",
+        "group": "stock"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0175, 0.012],
+        "roll": 90,
+        "radius": 0.0022,
+        "height": 0.032,
+        "color": "#55585d",
+        "name": "pin",
+        "group": "stock"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, -0.0095, 0.012],
+        "roll": 90,
+        "radius": 0.0022,
+        "height": 0.032,
+        "color": "#55585d",
+        "name": "pin",
+        "group": "stock"
+      },
+      {
+        "type": "hull",
+        "pos": [0, -0.0032, 0.136],
+        "points": [
+          [0.0165, 0.0332, -0.116],
+          [-0.0165, 0.0332, -0.116],
+          [0.0165, -0.0088, -0.116],
+          [-0.0165, -0.0088, -0.116],
+          [0.0165, -0.0228, 0.014],
+          [-0.0165, -0.0228, 0.014],
+          [0.0165, -0.0228, 0.109],
+          [-0.0165, -0.0228, 0.109],
+          [0.0165, 0.0212, 0.109],
+          [-0.0165, 0.0212, 0.109]
+        ],
+        "color": "#3a3d41",
+        "name": "comb body",
+        "group": "stock"
+      },
+      {
+        "type": "hull",
+        "pos": [0, -0.0555, 0.1975],
+        "points": [
+          [0.0125, 0.0315, -0.0625],
+          [-0.0125, 0.0315, -0.0625],
+          [0.0125, 0.0295, -0.0325],
+          [-0.0125, 0.0295, -0.0325],
+          [0.0125, -0.0225, 0.0475],
+          [-0.0125, -0.0225, 0.0475],
+          [0.0125, -0.0385, 0.0475],
+          [-0.0125, -0.0385, 0.0475]
+        ],
+        "color": "#3a3d41",
+        "name": "toe strut",
+        "group": "stock"
+      },
+      {
+        "type": "box",
+        "pos": [0, -0.038, 0.24],
+        "size": [0.035, 0.112, 0.014],
+        "color": "#3a3d41",
+        "name": "butt",
+        "group": "stock"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0278, 0.15],
+        "size": [0.026, 0.012, 0.11],
+        "color": "#45494e",
+        "name": "cheek riser",
+        "group": "stock",
+        "pitch": 3
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.014, 0.115],
+        "roll": 90,
+        "radius": 0.0045,
+        "height": 0.0355,
+        "color": "#55585d",
+        "name": "riser screw",
+        "group": "stock",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.014, 0.185],
+        "roll": 90,
+        "radius": 0.0045,
+        "height": 0.0355,
+        "color": "#55585d",
+        "name": "riser screw",
+        "group": "stock",
+        "sides": 6
+      },
+      {
+        "type": "slab",
+        "pos": [0, -0.038, 0.2545],
+        "size": [0.038, 0.112, 0.015],
+        "corners": [0.004, 0.004, 0.004, 0.004],
+        "segments": 2,
+        "color": "#18191a",
+        "name": "butt pad",
+        "group": "stock"
+      }
+    ]
+  }
+}

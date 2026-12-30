@@ -4,7 +4,7 @@
   "name": "Enhanced combat stock",
   "shortName": "Combat stock",
   "size": [2, 1],
-  "value": 5000,
+  "value": 6300,
   "weight": 0.3,
   "rarity": "common",
   "type": "attachment",
@@ -12,10 +12,10 @@
   "weapons": ["m250"],
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": -3,
-    "recoilSide": -3,
+    "recoilUp": -1,
+    "recoilSide": -1,
     "stability": 3,
-    "handling": 6
+    "handling": 3
   },
   "stock": {
     "length": 1

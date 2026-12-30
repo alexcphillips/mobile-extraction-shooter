@@ -5,13 +5,13 @@
   "shortName": "Canted",
   "type": "attachment",
   "size": [1, 1],
-  "value": 6500,
+  "value": 8000,
   "weight": 0.11,
   "rarity": "common",
   "slot": "foregrip",
   "mods": {
-    "recoilSide": -9,
-    "stability": 9,
+    "recoilSide": -5,
+    "stability": 4,
     "handling": -3
   },
   "model": {

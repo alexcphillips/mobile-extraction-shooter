@@ -5,7 +5,7 @@
   "shortName": "Skel precision",
   "type": "attachment",
   "size": [2, 1],
-  "value": 7500,
+  "value": 13000,
   "weight": 0.26,
   "rarity": "common",
   "slot": "stock",
@@ -14,10 +14,10 @@
     "length": 1
   },
   "mods": {
-    "handling": 9,
-    "stability": 9,
-    "recoilUp": 6,
-    "recoilSide": 6
+    "recoilUp": 3,
+    "recoilSide": 3,
+    "handling": 7,
+    "stability": 9
   },
   "model": {
     "parts": [

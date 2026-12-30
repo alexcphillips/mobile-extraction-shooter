@@ -5,7 +5,7 @@
   "shortName": "Rapid",
   "type": "attachment",
   "size": [2, 1],
-  "value": 8000,
+  "value": 14500,
   "weight": 0.28,
   "rarity": "common",
   "slot": "stock",
@@ -14,9 +14,9 @@
     "length": 1
   },
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
-    "handling": 9,
+    "recoilUp": -2,
+    "recoilSide": -2,
+    "handling": 5,
     "stability": -3
   },
   "model": {

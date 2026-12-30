@@ -4,7 +4,7 @@
   "name": "Compact mobility stock",
   "shortName": "CStock",
   "size": [1, 1],
-  "value": 4000,
+  "value": 3500,
   "weight": 0.16,
   "rarity": "common",
   "type": "attachment",
@@ -12,8 +12,8 @@
   "weapons": ["m250"],
   "platforms": ["ar15"],
   "mods": {
-    "stability": -3,
-    "handling": 6
+    "handling": 4,
+    "stability": -3
   },
   "stock": {
     "length": 0

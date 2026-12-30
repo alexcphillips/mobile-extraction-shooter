@@ -5,14 +5,14 @@
   "shortName": "Talon",
   "type": "attachment",
   "size": [1, 1],
-  "value": 2400,
+  "value": 3900,
   "weight": 0.08,
   "rarity": "common",
   "slot": "foregrip",
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
-    "handling": -6,
+    "recoilUp": -2,
+    "recoilSide": -2,
+    "handling": 1,
     "stability": -6
   },
   "model": {

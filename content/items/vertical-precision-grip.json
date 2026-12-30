@@ -5,12 +5,13 @@
   "shortName": "Precision",
   "type": "attachment",
   "size": [1, 1],
-  "value": 8500,
+  "value": 7600,
   "weight": 0.15,
   "rarity": "common",
   "slot": "foregrip",
   "mods": {
-    "recoilUp": -9,
+    "recoilUp": -2,
+    "recoilSide": -2,
     "stability": 9,
     "handling": -3
   },

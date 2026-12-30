@@ -4,7 +4,7 @@
   "name": "Crosswind horizontal compensator",
   "shortName": "CWind comp",
   "size": [1, 1],
-  "value": 3000,
+  "value": 3600,
   "weight": 0.09,
   "rarity": "common",
   "type": "attachment",

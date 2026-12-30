@@ -5,15 +5,15 @@
   "shortName": "Cage",
   "type": "attachment",
   "size": [1, 1],
-  "value": 4500,
+  "value": 10500,
   "weight": 0.18,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["shotgun"],
   "mods": {
-    "recoilUp": -12,
-    "recoilSide": -12,
-    "handling": -6
+    "recoilUp": -4,
+    "recoilSide": -4,
+    "handling": -5
   },
   "model": {
     "parts": [

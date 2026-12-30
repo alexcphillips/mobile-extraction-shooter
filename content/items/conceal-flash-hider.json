@@ -5,15 +5,15 @@
   "shortName": "Conceal",
   "type": "attachment",
   "size": [1, 1],
-  "value": 5000,
+  "value": 3300,
   "weight": 0.1,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["assault", "smg", "dmr", "sniper", "lmg"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
-    "handling": -3
+    "recoilUp": -2,
+    "recoilSide": -2,
+    "handling": -1
   },
   "model": {
     "parts": [

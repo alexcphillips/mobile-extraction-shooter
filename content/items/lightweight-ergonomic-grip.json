@@ -5,13 +5,13 @@
   "shortName": "LW Ergo",
   "type": "attachment",
   "size": [1, 1],
-  "value": 2800,
+  "value": 3700,
   "weight": 0.06,
   "rarity": "common",
   "slot": "grip",
   "platforms": ["ar15"],
   "mods": {
-    "handling": 6,
+    "handling": 4,
     "stability": -2
   },
   "model": {

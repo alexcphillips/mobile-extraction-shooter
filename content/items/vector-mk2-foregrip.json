@@ -4,16 +4,16 @@
   "name": "Vector MK2 foregrip",
   "shortName": "Vec MK2",
   "size": [1, 1],
-  "value": 9500,
+  "value": 9800,
   "weight": 0.09,
   "rarity": "common",
   "type": "attachment",
   "slot": "foregrip",
   "mods": {
-    "recoilUp": -9,
-    "recoilSide": -9,
-    "stability": -9,
-    "handling": 9
+    "recoilUp": -4,
+    "recoilSide": -4,
+    "stability": -3,
+    "handling": -5
   },
   "model": {
     "parts": [

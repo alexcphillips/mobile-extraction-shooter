@@ -4,7 +4,7 @@
   "name": "Standard AR grip",
   "shortName": "S AR grip",
   "size": [1, 1],
-  "value": 3000,
+  "value": 3300,
   "weight": 0.08,
   "rarity": "common",
   "type": "attachment",
@@ -12,10 +12,10 @@
   "weapons": ["g3", "m250"],
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
-    "stability": 6,
-    "handling": -2
+    "recoilUp": -2,
+    "recoilSide": -2,
+    "stability": 3,
+    "handling": -3
   },
   "model": {
     "parts": [

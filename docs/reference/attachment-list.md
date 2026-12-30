@@ -5,7 +5,7 @@ The user's list of attachments to build, by slot, for the AT sessions in [roadma
 ## Converting the marks
 
 - **Points:** + is 3, ++ is 6, +++ is 9, ++++ is 12; − the same taken off. Tune from there in play.
-- **Control** is recoil: vertical and horizontal recoil both down by the points (more control is fewer recoil points). V control is vertical recoil only, H control horizontal.
+- **Control** is recoil: vertical and horizontal recoil both down by the points (more control is fewer recoil points), at about half the points above (features/weapon-stats.md → Parts shape a gun). V control is vertical recoil only, H control horizontal.
 - **Stability, firing stability and camera stability** are all Stability (one stat). Where a part lists more than one, use the largest, not the sum.
 - **ADS speed and ADS move speed** are Handling (the user's call: folded in, no exception). Where a part lists handling too, use the largest.
 - **Hip accuracy** is Hip-fire. **Aiming spread** is Accuracy; where a part lists both accuracy and aiming spread, use the largest. **Suppression** is a suppressor's full cut in loudness (features/weapon-stats.md), not points per +.

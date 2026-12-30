@@ -5,7 +5,7 @@
   "shortName": "Ext buffer",
   "type": "attachment",
   "size": [2, 1],
-  "value": 4500,
+  "value": 7500,
   "weight": 0.18,
   "rarity": "common",
   "slot": "stock",
@@ -14,9 +14,9 @@
     "length": 1
   },
   "mods": {
-    "handling": 12,
-    "recoilUp": 9,
-    "recoilSide": 9,
+    "recoilUp": 6,
+    "recoilSide": 6,
+    "handling": 10,
     "stability": -6
   },
   "model": {

@@ -54,6 +54,9 @@ Shown on every gun and part, in this order:
 - **A part never lists a gun its platforms or classes already cover**, and every platform it names must bring it at least one gun (`checkItems`). A class may bring none yet, and a listed gun may not have the slot yet (a magazine's must), so parts can come before their guns get the slot in their rebuild.
 - **Muzzles fit by class** *(user's call)*: rifle muzzles fit every long gun but shotguns, shotgun muzzles fit only shotguns, and pistols take only the suppressors meant for them.
 - **A suppressor is a full cut in loudness, the same on every can** *(user's call)*: its other stats set it apart. A cut a few points deep wouldn't change what the AI hears. The shot sounds suppressed by that cut alone, whatever the part.
+- **Parts shape a gun; they don't cure it** *(user's call)*: every slot given over to control takes off a little over half the kick, and a gun full of basic parts far less. One part takes off only a few recoil points, so a heavy-kicking gun still kicks with everything on it.
+- **Control costs handling, and handling costs control** *(user's call)*: the parts that tame recoil most are the slowest to aim with, and the parts that aim fastest kick more. Only a stock kit, which fills two slots, does some of both. Stability alone never pays for recoil (it moves only the view).
+- **A part's price follows its strength** *(user's call)*: its points weighed into one number, with the best on one stat worth more than their share, less part of what they cost (`scripts/mapkit/part-values.mjs`). Optics and magazines are priced by hand, since zoom and rounds aren't points. Its vendor level follows the price (vendors-and-quests.md). `node scripts/part-values.mjs` lists them; a test holds both.
 - **Muzzle brakes are louder** *(user's call)*: a brake gets one more step of control than a compensator or flash hider like it, paid for in loudness, so brakes are the most control and the loudest.
 - **Accuracy points tighten a shotgun's pellets** *(user's call)*: a pellet round's spread scales by the same share as aimed spread, from `PELLET_SPREAD_AT`, so a choke's accuracy works on the pellets, which are far wider than any gun's aimed spread.
 - **AI shoots under the same stats** as players, with its own recoil control on top (`sim/ai.ts`).
@@ -76,7 +79,7 @@ Shown on every gun and part, in this order:
 ## Where it lives
 
 - Code: `packages/shared/src/sim/weapons.ts` (`weaponStats`: a gun's stats with its parts), `packages/shared/src/content/items.ts` (schemas, `GUN_STATS`, `STAT_CURVES`, `HANDLING` and `STABILITY` curves, `statAt`, `pointsOf`), `packages/shared/src/sim/recoil.ts`, `packages/shared/src/sim/movement.ts`
-- Content: `content/items/` (weapon and attachment items); `scripts/stocks.mjs` writes the stocks and stock kits (run with `--dry` first: an edited file is the source after that)
+- Content: `content/items/` (weapon and attachment items); `scripts/stocks.mjs` writes the stocks and stock kits (run with `--dry` first: an edited file is the source after that); `scripts/part-values.mjs` prices parts by strength
 - UI: `packages/client/src/ui/stat-bars.tsx` (the bars and +/-, shared), `packages/client/src/ui/item-details/`, the part picker in `packages/client/src/ui/raid-screen.tsx` (`PartChanges`), `packages/client/src/item-editor/panel.tsx`
 - Review: `node scripts/weapon-stats.mjs [gun ...] [--against <dir|git-ref>]` prints every gun with its default parts, or what changed against other content
 - Tests: `packages/shared/src/sim/points.test.ts` (curves, stacking), `packages/shared/src/sim/stock-kits.test.ts`, `packages/shared/src/sim/handling.test.ts`, `packages/shared/src/sim/weapons.test.ts`, `packages/shared/src/sim/recoil.test.ts`

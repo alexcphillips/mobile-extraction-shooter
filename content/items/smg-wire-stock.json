@@ -1,0 +1,82 @@
+{
+  "formatVersion": 19,
+  "id": "smg-wire-stock",
+  "name": "SMG wire stock",
+  "shortName": "SMG wire",
+  "type": "attachment",
+  "size": [2, 1],
+  "value": 3900,
+  "weight": 0.18,
+  "rarity": "common",
+  "slot": "stock",
+  "weapons": ["mp5", "mp7", "ump45", "uzi", "uzi-pro"],
+  "stock": {
+    "length": 1
+  },
+  "mods": {
+    "recoilUp": 1,
+    "recoilSide": 1,
+    "handling": 5,
+    "stability": -3
+  },
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, -0.008, 0.01],
+        "size": [0.034, 0.036, 0.02],
+        "color": "#2a2c2f",
+        "name": "adapter",
+        "group": "stock"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0135, 0.002, 0.098],
+        "pitch": 90,
+        "radius": 0.0034,
+        "height": 0.16,
+        "color": "#202123",
+        "name": "rod",
+        "group": "stock",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0135, 0.002, 0.098],
+        "pitch": 90,
+        "radius": 0.0034,
+        "height": 0.16,
+        "color": "#202123",
+        "name": "rod",
+        "group": "stock",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.002, 0.11],
+        "size": [0.03, 0.007, 0.008],
+        "color": "#2a2c2f",
+        "name": "rod brace",
+        "group": "stock"
+      },
+      {
+        "type": "box",
+        "pos": [0, -0.026, 0.181],
+        "size": [0.034, 0.088, 0.008],
+        "color": "#3a3d41",
+        "name": "butt frame",
+        "group": "stock"
+      },
+      {
+        "type": "slab",
+        "pos": [0, -0.026, 0.1905],
+        "size": [0.037, 0.09, 0.015],
+        "corners": [0.004, 0.004, 0.004, 0.004],
+        "segments": 2,
+        "color": "#18191a",
+        "name": "butt pad",
+        "group": "stock"
+      }
+    ]
+  }
+}

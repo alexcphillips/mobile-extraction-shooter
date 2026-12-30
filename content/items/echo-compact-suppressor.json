@@ -4,18 +4,15 @@
   "name": "Echo compact suppressor",
   "shortName": "ESupp",
   "size": [1, 1],
-  "value": 13000,
+  "value": 10500,
   "weight": 0.3,
   "rarity": "common",
   "type": "attachment",
   "slot": "muzzle",
   "classes": ["assault", "smg", "dmr", "sniper", "lmg", "pistol"],
   "mods": {
-    "recoilUp": -3,
-    "recoilSide": -3,
-    "handling": -6,
-    "hipFire": -6,
-    "range": 3,
+    "handling": -2,
+    "range": -3,
     "loudness": -26
   },
   "model": {

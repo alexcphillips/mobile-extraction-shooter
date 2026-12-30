@@ -5,14 +5,14 @@
   "shortName": "Longbore",
   "type": "attachment",
   "size": [2, 1],
-  "value": 8500,
+  "value": 2700,
   "weight": 0.78,
   "rarity": "common",
   "slot": "barrel",
   "classes": ["shotgun"],
   "mods": {
-    "recoilUp": -2,
-    "recoilSide": -2,
+    "recoilUp": -1,
+    "recoilSide": -1,
     "accuracy": 3,
     "range": 3,
     "handling": -6

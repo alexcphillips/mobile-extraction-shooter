@@ -4,7 +4,7 @@
   "name": "Heavy support grip",
   "shortName": "SGrip",
   "size": [1, 1],
-  "value": 4000,
+  "value": 2300,
   "weight": 0.12,
   "rarity": "common",
   "type": "attachment",
@@ -12,10 +12,10 @@
   "weapons": ["g3", "m250"],
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": -3,
-    "recoilSide": -3,
-    "stability": 3,
-    "handling": 2
+    "recoilUp": -1,
+    "recoilSide": -1,
+    "stability": 5,
+    "handling": -1
   },
   "model": {
     "parts": [

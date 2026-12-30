@@ -5,7 +5,7 @@
   "shortName": "Std tactical",
   "type": "attachment",
   "size": [2, 1],
-  "value": 3000,
+  "value": 2700,
   "weight": 0.35,
   "rarity": "common",
   "slot": "stock",
@@ -14,8 +14,8 @@
     "length": 1
   },
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
+    "recoilUp": -2,
+    "recoilSide": -2,
     "handling": -2
   },
   "model": {

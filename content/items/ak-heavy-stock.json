@@ -1,0 +1,138 @@
+{
+  "formatVersion": 19,
+  "id": "ak-heavy-stock",
+  "name": "AK heavy fixed stock",
+  "shortName": "AK heavy",
+  "type": "attachment",
+  "size": [2, 1],
+  "value": 19500,
+  "weight": 0.7,
+  "rarity": "common",
+  "slot": "stock",
+  "platforms": ["ak"],
+  "stock": {
+    "length": 1
+  },
+  "mods": {
+    "recoilUp": -5,
+    "recoilSide": -5,
+    "stability": 4,
+    "handling": -7
+  },
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.004, 0.012],
+        "size": [0.03, 0.056, 0.024],
+        "color": "#2a2c2f",
+        "name": "receiver adapter",
+        "group": "stock"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.018, 0.012],
+        "roll": 90,
+        "radius": 0.0022,
+        "height": 0.032,
+        "color": "#55585d",
+        "name": "pin",
+        "group": "stock"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, -0.01, 0.012],
+        "roll": 90,
+        "radius": 0.0022,
+        "height": 0.032,
+        "color": "#55585d",
+        "name": "pin",
+        "group": "stock"
+      },
+      {
+        "type": "hull",
+        "pos": [0, -0.0185, 0.1325],
+        "points": [
+          [0.02, 0.0505, -0.1125],
+          [-0.02, 0.0505, -0.1125],
+          [0.02, -0.0075, -0.1125],
+          [-0.02, -0.0075, -0.1125],
+          [0.02, -0.0795, 0.1125],
+          [-0.02, -0.0795, 0.1125],
+          [0.02, 0.0365, 0.1125],
+          [-0.02, 0.0365, 0.1125]
+        ],
+        "color": "#3a3d41",
+        "name": "stock body",
+        "group": "stock"
+      },
+      {
+        "type": "hull",
+        "pos": [0, -0.012, 0.11],
+        "points": [
+          [0.0212, 0.026, -0.06],
+          [-0.0212, 0.026, -0.06],
+          [0.0212, -0.006, -0.06],
+          [-0.0212, -0.006, -0.06],
+          [0.0212, -0.038, 0.06],
+          [-0.0212, -0.038, 0.06],
+          [0.0212, 0.018, 0.06],
+          [-0.0212, 0.018, 0.06]
+        ],
+        "color": "#2a2c2f",
+        "name": "side plate",
+        "group": "stock"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, -0.001, 0.066],
+        "roll": 90,
+        "radius": 0.005,
+        "height": 0.0445,
+        "color": "#55585d",
+        "name": "plate bolt",
+        "group": "stock",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, -0.02, 0.154],
+        "roll": 90,
+        "radius": 0.005,
+        "height": 0.0445,
+        "color": "#55585d",
+        "name": "plate bolt",
+        "group": "stock",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "pos": [0, -0.04, 0.249],
+        "size": [0.038, 0.112, 0.008],
+        "color": "#2a2c2f",
+        "name": "pad spacer",
+        "group": "stock"
+      },
+      {
+        "type": "slab",
+        "pos": [0, -0.041, 0.2675],
+        "size": [0.043, 0.118, 0.015],
+        "corners": [0.004, 0.004, 0.004, 0.004],
+        "segments": 2,
+        "color": "#18191a",
+        "name": "butt pad",
+        "group": "stock"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, -0.09, 0.222],
+        "roll": 90,
+        "radius": 0.0034,
+        "height": 0.045,
+        "color": "#202123",
+        "name": "sling loop",
+        "group": "stock"
+      }
+    ]
+  }
+}

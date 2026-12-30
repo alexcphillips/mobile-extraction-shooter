@@ -14,13 +14,13 @@
       "attachments": ["field-suppressor"],
       "stats": {
         "recoilUp": {
-          "max": 35
+          "max": 55
         },
         "handling": {
           "min": 65
         }
       },
-      "text": "Hand over an M416 with a field suppressor, vertical recoil of 35 or less and handling of 65 or more"
+      "text": "Hand over an M416 with a field suppressor, vertical recoil of 55 or less and handling of 65 or more"
     }
   ],
   "rewards": {

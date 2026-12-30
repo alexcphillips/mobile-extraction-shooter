@@ -5,7 +5,7 @@
   "shortName": "Precision",
   "type": "attachment",
   "size": [2, 1],
-  "value": 5500,
+  "value": 5900,
   "weight": 0.42,
   "rarity": "common",
   "slot": "stock",
@@ -14,10 +14,10 @@
     "length": 1
   },
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
+    "recoilUp": -2,
+    "recoilSide": -2,
     "stability": 6,
-    "handling": -1
+    "handling": -2
   },
   "model": {
     "parts": [

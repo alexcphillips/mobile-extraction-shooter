@@ -4,7 +4,7 @@
   "name": "Heavy integrated stock",
   "shortName": "Heavy int stock",
   "size": [2, 1],
-  "value": 15000,
+  "value": 37500,
   "weight": 0.85,
   "rarity": "common",
   "type": "attachment",
@@ -12,10 +12,10 @@
   "weapons": ["m250"],
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": -12,
-    "recoilSide": -12,
-    "stability": 12,
-    "handling": -9
+    "recoilUp": -8,
+    "recoilSide": -8,
+    "stability": 8,
+    "handling": -12
   },
   "stock": {
     "length": 1

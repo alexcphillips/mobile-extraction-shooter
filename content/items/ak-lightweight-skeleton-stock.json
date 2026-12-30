@@ -5,7 +5,7 @@
   "shortName": "AK skel",
   "type": "attachment",
   "size": [2, 1],
-  "value": 6000,
+  "value": 14500,
   "weight": 0.24,
   "rarity": "common",
   "slot": "stock",
@@ -14,9 +14,9 @@
     "length": 1
   },
   "mods": {
-    "handling": 12,
-    "recoilUp": 6,
-    "recoilSide": 6,
+    "recoilUp": 3,
+    "recoilSide": 3,
+    "handling": 10,
     "stability": -6
   },
   "model": {

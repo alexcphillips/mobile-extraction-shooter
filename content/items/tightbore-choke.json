@@ -5,16 +5,16 @@
   "shortName": "Tightbore",
   "type": "attachment",
   "size": [1, 1],
-  "value": 3500,
+  "value": 2600,
   "weight": 0.08,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["shotgun"],
   "mods": {
-    "recoilUp": -9,
-    "recoilSide": -9,
+    "recoilUp": -1,
+    "recoilSide": -1,
     "accuracy": 3,
-    "handling": -6
+    "handling": -3
   },
   "model": {
     "parts": [

@@ -5,14 +5,14 @@
   "shortName": "HD brake",
   "type": "attachment",
   "size": [1, 1],
-  "value": 7500,
+  "value": 15500,
   "weight": 0.26,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["assault", "smg", "dmr", "sniper", "lmg"],
   "mods": {
-    "recoilUp": -9,
-    "recoilSide": -9,
+    "recoilUp": -5,
+    "recoilSide": -5,
     "handling": -6,
     "loudness": 3
   },

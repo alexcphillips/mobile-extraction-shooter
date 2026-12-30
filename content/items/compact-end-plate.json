@@ -5,7 +5,7 @@
   "shortName": "End plate",
   "type": "attachment",
   "size": [1, 1],
-  "value": 4000,
+  "value": 4800,
   "weight": 0.12,
   "rarity": "common",
   "slot": "stock",
@@ -14,9 +14,9 @@
     "length": 1
   },
   "mods": {
-    "handling": 12,
-    "recoilUp": 12,
-    "recoilSide": 12,
+    "recoilUp": 9,
+    "recoilSide": 9,
+    "handling": 11,
     "stability": -6
   },
   "model": {

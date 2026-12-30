@@ -5,7 +5,7 @@
   "shortName": "Stab core",
   "type": "attachment",
   "size": [2, 1],
-  "value": 8000,
+  "value": 13000,
   "weight": 0.62,
   "rarity": "common",
   "slot": "stock",
@@ -14,10 +14,10 @@
     "length": 1
   },
   "mods": {
-    "recoilUp": -6,
-    "recoilSide": -6,
+    "recoilUp": -3,
+    "recoilSide": -3,
     "stability": 12,
-    "handling": -9
+    "handling": -7
   },
   "model": {
     "parts": [

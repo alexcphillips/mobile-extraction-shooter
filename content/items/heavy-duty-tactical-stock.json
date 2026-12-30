@@ -4,7 +4,7 @@
   "name": "Heavy duty tactical stock",
   "shortName": "HD stock",
   "size": [2, 1],
-  "value": 7000,
+  "value": 19500,
   "weight": 0.6,
   "rarity": "common",
   "type": "attachment",
@@ -12,10 +12,10 @@
   "weapons": ["m250"],
   "platforms": ["ar15"],
   "mods": {
-    "recoilUp": -9,
-    "recoilSide": -9,
-    "stability": 6,
-    "handling": -6
+    "recoilUp": -5,
+    "recoilSide": -5,
+    "stability": 4,
+    "handling": -7
   },
   "stock": {
     "length": 1

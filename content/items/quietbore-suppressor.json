@@ -5,14 +5,14 @@
   "shortName": "Quietbore",
   "type": "attachment",
   "size": [2, 1],
-  "value": 13000,
+  "value": 26000,
   "weight": 0.7,
   "rarity": "common",
   "slot": "muzzle",
   "classes": ["shotgun"],
   "mods": {
-    "recoilUp": -9,
-    "recoilSide": -9,
+    "recoilUp": -3,
+    "recoilSide": -3,
     "handling": -6,
     "loudness": -26
   },
