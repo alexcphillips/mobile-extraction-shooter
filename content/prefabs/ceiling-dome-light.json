@@ -1,0 +1,25 @@
+{
+  "formatVersion": 3,
+  "tags": ["hotel", "office", "store"],
+  "id": "ceiling-dome-light",
+  "name": "Ceiling light, small and warm",
+  "colors": {
+    "frame": "#8d8778",
+    "light": "#fbeed2"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, -0.05, 0],
+      "collide": false,
+      "size": [0.52, 0.05, 0.52],
+      "color": "frame"
+    },
+    {
+      "type": "lamp",
+      "pos": [0, -0.1, 0],
+      "size": [0.42, 0.42],
+      "color": "light"
+    }
+  ]
+}

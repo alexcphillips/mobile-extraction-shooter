@@ -169,6 +169,7 @@ import { GroundItems } from '../render/ground-items';
 import { LandmarkPass } from '../render/landmarks';
 import {
   buildMap,
+  cullChunks,
   showDetail,
   showSealed,
   updateDoors,
@@ -178,7 +179,7 @@ import {
 import { AiDebug, buildNavOverlay } from '../render/nav-debug';
 import { Lasers } from '../render/lasers';
 import { Viewmodel } from '../render/viewmodel';
-import { Shading, StandingLight } from '../render/light-bake';
+import { Shading, StandingLight, indoorLight } from '../render/light-bake';
 import { FLASH, Flashes } from '../render/flashes';
 import { DynamicResolution } from '../render/dynamic-resolution';
 import { useQuietSorts } from '../render/render-sort';
@@ -522,7 +523,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   scene.add(grenades.root);
   const viewmodel = new Viewmodel();
   // What moves takes the bake's darkness where it stands (LT-2b), once the bake is applied.
-  const standing = new StandingLight(world, map.environment.light);
+  const standing = new StandingLight(world, map.environment.light, indoorLight(map));
   const gunShading = new Shading();
   // Shots and explosions light the world for a moment (LT-4).
   const flashes = new Flashes(world);
@@ -1978,6 +1979,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     props.update(camera);
     showSealed(mapView, camera.position);
     showDetail(mapView, camera.position);
+    camera.updateMatrixWorld();
+    cullChunks(mapView, camera);
     watchBar?.draw?.(camera);
     renderer.render(scene, camera);
     renderer.clearDepth();

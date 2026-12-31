@@ -43,7 +43,7 @@ const map = lib
 const compiled = lib.compileMap(map, prefabs);
 const parts = lib.bakeParts(lib.buildMap(compiled));
 const world = new lib.CollisionWorld(compiled.world);
-const baker = new lib.Baker(world, compiled.environment.light);
+const baker = new lib.Baker(world, compiled.environment.light, lib.indoorLight(compiled));
 
 const ray = (x, y, z, dx, dy, dz, max) => world.raycast(x, y, z, dx, dy, dz, max, undefined, true);
 const buried = (x, y, z) => ray(x, y, z, 0, 1, 0, 0.001) === 0;
@@ -155,7 +155,7 @@ for (let c = 0; c < parts.chunks.length; c += every) {
       const z = p[t + 2] * wa + p[t + 5] * wb + p[t + 8] * wc + nz * 0.03;
       if (ray(x, y, z, nx, ny, nz, 0.001) === 0) continue; // inside a box: never seen
       const i = t / 3;
-      const drawn = (bake.values[i] * wa + bake.values[i + 1] * wb + bake.values[i + 2] * wc) / 255;
+      const drawn = lib.byteLight(bake.values[i]) * wa + lib.byteLight(bake.values[i + 1]) * wb + lib.byteLight(bake.values[i + 2]) * wc;
       const e = drawn - baker.at(x, y, z, nx, ny, nz);
       k.area += l / 6;
       k.err.push([Math.abs(e), l / 6]);

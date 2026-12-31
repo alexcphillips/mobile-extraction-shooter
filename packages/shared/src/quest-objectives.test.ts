@@ -451,7 +451,7 @@ describe('content checks', () => {
       ],
     });
     expect(q.objectives.map((o) => objectiveText(items, o))).toEqual([
-      'Eliminate 2 scavs, on Calder',
+      'Eliminate 2 scavs on Calder',
       'Get out of Serova Lab',
     ]);
   });

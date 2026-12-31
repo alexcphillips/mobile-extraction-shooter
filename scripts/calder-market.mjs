@@ -26,7 +26,7 @@ const C = {
 const FOOT = [228, 84, 258, 130];
 const FLATS = [230, 86, 254, 116];
 const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];
-const R = {
+export const R = {
   dock: [228, 84, 246, 94],
   cold: [246, 84, 258, 94],
   cash: [228, 94, 234, 104],

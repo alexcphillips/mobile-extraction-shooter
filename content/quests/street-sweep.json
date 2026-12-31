@@ -4,26 +4,19 @@
   "name": "Street sweep",
   "vendor": "guns-ammo-vendor",
   "minLevel": 1,
-  "description": "Calder's streets are crawling with scavs picking over what the evacuation left. Thin them out and I'll know you can shoot.",
+  "description": "Calder's streets are crawling with scavs picking over what the evacuation left. Clear some out.",
   "objectives": [
     {
       "id": "scavs",
       "type": "eliminate",
       "count": 4,
       "targets": ["scav"],
-      "conditions": {
-        "map": "calder"
-      }
+      "conditions": { "map": "calder" }
     }
   ],
   "rewards": {
     "money": 5000,
-    "items": [
-      {
-        "item": "ammo-9mm-pso",
-        "count": 30
-      }
-    ],
+    "items": [{ "item": "ammo-9mm-pso", "count": 30 }],
     "rep": 0.1,
     "xp": 800
   }

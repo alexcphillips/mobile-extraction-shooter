@@ -134,6 +134,7 @@ for (const id of maps.length ? maps : LIVE) {
       props.update(camera);
       lib.showSealed(view, camera.position);
       lib.showDetail(view, camera.position);
+      lib.cullChunks(view, camera);
       const f = frame(view.root, camera);
       if (f.triangles > own.triangles) own = { ...f, calls: Math.max(f.calls, own.calls) };
       else own.calls = Math.max(own.calls, f.calls);
@@ -159,6 +160,7 @@ for (const id of maps.length ? maps : LIVE) {
   props.update(camera);
   lib.showSealed(view, camera.position);
   lib.showDetail(view, camera.position);
+  lib.cullChunks(view, camera);
   frame(view.root, camera, heavy);
   const chunks = new Set(view.chunks.children);
   const box = new THREE.Box3();

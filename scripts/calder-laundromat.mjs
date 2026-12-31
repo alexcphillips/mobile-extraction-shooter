@@ -39,7 +39,7 @@ const CEILING = 3.8;
 const ROOF = 0.35;
 
 /** The rooms, from the plan. */
-const R = {
+export const R = {
   hall: [130, 52, 141, 66],
   crew: [141, 52, 148, 66],
   strip: [130, 44, 137, 52],
@@ -50,8 +50,8 @@ const R = {
   utility: [143, 46, 148, 52],
 };
 /** The plywood booths in the belongings hall: C (the better bags) and D (quarantine), both locked. */
-const BOOTH_C = [140.6, 43, 143.4, 46];
-const BOOTH_D = [145.2, 42.4, 148, 46];
+export const BOOTH_C = [140.6, 43, 143.4, 46];
+export const BOOTH_D = [145.2, 42.4, 148, 46];
 
 /** `p`: its place in scripts/calder-plan.mjs; `street`: the block slab's top. */
 export function laundromat(p, street) {

@@ -167,6 +167,8 @@ export interface WorldDef {
   foliage?: readonly BoxDef[];
   /** The map's hand-marked AI spots (AI-32b): the nav grid marks its nodes from them. */
   spots?: readonly SpotDef[];
+  /** Rooms left dark on purpose, as boxes: the AI sees less of who's in one. */
+  dark?: readonly { min: readonly number[]; max: readonly number[] }[];
 }
 
 /** A spot a map marks by hand for its AI (the map's aiSpot markers, compiled). */
@@ -325,7 +327,10 @@ export class CollisionWorld {
   private hitSolid = -1;
   private hitFace = -1;
 
+  private readonly dark: NonNullable<WorldDef['dark']>;
+
   constructor(def: WorldDef) {
+    this.dark = def.dark ?? [];
     this.leaves = def.foliage?.length
       ? new CollisionWorld({ terrain: def.terrain, boxes: def.foliage, ramps: [], ladders: [] })
       : null;
@@ -882,6 +887,23 @@ export class CollisionWorld {
     for (let k = 0; k < this.bulletproof.length; k++)
       if (this.raySolid(this.bulletproof[k]!, ox, oy, oz, dx, dy, dz, maxDist) < maxDist)
         return true;
+    return false;
+  }
+
+  /** Whether a point is in a room left dark on purpose. */
+  isDark(x: number, y: number, z: number): boolean {
+    for (let i = 0; i < this.dark.length; i++) {
+      const { min, max } = this.dark[i]!;
+      if (
+        x >= min[0]! &&
+        x <= max[0]! &&
+        y >= min[1]! &&
+        y <= max[1]! &&
+        z >= min[2]! &&
+        z <= max[2]!
+      )
+        return true;
+    }
     return false;
   }
 

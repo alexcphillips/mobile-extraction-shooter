@@ -1,4 +1,11 @@
-import { createRayHit, type CollisionWorld, type CompiledMap, type MapLight } from '@mes/shared';
+import {
+  createRayHit,
+  type CollisionWorld,
+  type CompiledLamp,
+  type CompiledMap,
+  type LightArea,
+  type MapLight,
+} from '@mes/shared';
 import * as THREE from 'three';
 import type { MapView } from './map';
 import { DEFAULT_LIGHT, UP, WRAP, lightOf } from './shade';
@@ -30,7 +37,7 @@ import { propColors, propColorsChanged } from './prop-cull';
  */
 
 /** Bumped when the bake's rules change, so every old file reads as stale. */
-export const BAKE_VERSION = 24;
+export const BAKE_VERSION = 25;
 const MAGIC = 0x3142544c; // 'LTB1'
 const HEAD = 20;
 
@@ -39,7 +46,7 @@ const SUN_REACH = 250;
 const SKY_REACH = 40;
 /**
  * The share of the sky's light a face keeps however enclosed it is: light bounced in. A
- * windowless room isn't black.
+ * windowless room isn't black. Inside a light area the area's own `floor` counts instead.
  */
 const SKY_FLOOR = 0.28;
 /** A sample starts this far off its face. */
@@ -73,6 +80,33 @@ const WINDOW_GAIN = 12;
 const WINDOW_WRAP = 0.3;
 const WINDOW_FACING = 10;
 const WINDOW_FACING_LIT = 0.5;
+/**
+ * Ceiling lights, inside light areas: each lights what's within LAMP_REACH meters under and
+ * round it, falling off with distance and gone by there. LAMP_GAIN is set so one of strength
+ * 1 lights the floor 4 m under it about as a big window does. LAMP_SPREAD of its light goes
+ * sideways, so the ceiling round it and the tops of walls aren't black.
+ */
+const LAMP_REACH = 10;
+const LAMP_GAIN = 26;
+const LAMP_SPREAD = 0.35;
+const LAMP_WRAP = 0.3;
+/** A lamp's numbers: its middle, how far across it is each way, its turn, and its light. */
+const LAMP = 8;
+/**
+ * Light bounced on, inside light areas: a ray that meets a surface brings back this share of
+ * the light there, so a lit room lights the hall outside its door. One bounce.
+ */
+const BOUNCE = 0.9;
+/** The light surfaces give back is worked out once a cell, this many meters across. */
+const BOUNCE_CELL = 1;
+/** Where in a cell it's worked out: its middle, or the first of these that the ray's end sees. */
+const BOUNCE_AT = [
+  [0.5, 0.5, 0.5],
+  [0.25, 0.5, 0.25],
+  [0.75, 0.5, 0.25],
+  [0.25, 0.5, 0.75],
+  [0.75, 0.5, 0.75],
+] as const;
 /** A pane's numbers: its middle, its normal and width axis (flat), size, and light each way. */
 const PANE = 11;
 /**
@@ -126,6 +160,30 @@ const SKY: readonly [number, number, number][] = (() => {
   }
   return out;
 })();
+
+/** SKY and its mirror below: a ceiling's light comes from under it. */
+const AROUND: readonly (readonly [number, number, number])[] = [
+  ...SKY,
+  ...SKY.map(([x, y, z]) => [x, -y, z] as const),
+];
+
+/** What a map has of the indoor rules: its ceiling lights and the boxes they hold in. */
+export interface IndoorLight {
+  lamps: readonly CompiledLamp[];
+  areas: readonly LightArea[];
+}
+
+export const indoorLight = (map: CompiledMap): IndoorLight => ({
+  lamps: map.lamps,
+  areas: map.environment.lightAreas ?? [],
+});
+
+/**
+ * A light, 0 to 1, as a chunk's byte, and back: its square root, so the steps are as fine in
+ * a dark room as in a lit one. The shader squares it (material.ts, PACKED_BAKE).
+ */
+export const lightByte = (v: number): number => Math.round(Math.sqrt(Math.max(0, v)) * 255);
+export const byteLight = (b: number): number => (b / 255) ** 2;
 
 /**
  * What a bake is worked out from and applied to: the chunks, props, looks, doors and
@@ -583,6 +641,7 @@ export function bakeKey(map: CompiledMap, parts: BakeParts): number {
   }
   const { boxes, ramps, doors, glass } = map.world;
   h = mixAll(h, [boxes, ramps, doors ?? [], glass ?? []]);
+  h = mixAll(h, [map.lamps, map.environment.lightAreas ?? []]);
   for (const g of map.instanced) h = mixAll(h, g.placements);
   for (const m of map.movers) h = mixAll(h, [m.x, m.y, m.z, m.yaw]);
   return h;
@@ -643,6 +702,9 @@ export class BakeKeys {
     }
     for (const d of doors ?? []) add(d, d.x, d.z, d.width);
     for (const g of glass ?? []) add(g, g.x, g.z, g.width);
+    for (const l of map.lamps) add(l, l.x, l.z, hypot(l.hx, l.hz));
+    for (const a of map.environment.lightAreas ?? [])
+      this.things.push({ o: a, x0: a.min[0], z0: a.min[2], x1: a.max[0], z1: a.max[2] });
     this.top = top;
     this.things.forEach((t, i) => {
       for (let gx = Math.floor(t.x0 / KEY_CELL); gx <= Math.floor(t.x1 / KEY_CELL); gx++)
@@ -1017,11 +1079,27 @@ export class Baker {
   private readonly sun: number;
   /** Every pane of glass, PANE numbers each. */
   private readonly panes: Float64Array;
+  /** Every ceiling light, LAMP numbers each. */
+  private readonly lamps: Float64Array;
+  private readonly areas: readonly LightArea[];
+  /** The light surfaces give back, by cell and which of BOUNCE_AT: see `given`. */
+  private readonly bounced = new Map<number, number>();
 
   constructor(
     private readonly world: CollisionWorld,
     light: MapLight = DEFAULT_LIGHT,
+    indoor: IndoorLight = { lamps: [], areas: [] },
+    /** Bounced light from every nth ray only: in game, where each new cell costs a frame. */
+    private readonly bounceEvery = 1,
   ) {
+    this.areas = indoor.areas;
+    this.lamps = new Float64Array(indoor.lamps.length * LAMP);
+    indoor.lamps.forEach((l, i) =>
+      this.lamps.set(
+        [l.x, l.y, l.z, l.hx, l.hz, Math.cos(l.yaw), Math.sin(l.yaw), l.strength],
+        i * LAMP,
+      ),
+    );
     const l = lightOf(light);
     this.sunDir = l.dir;
     this.sky = (l.sky[0] + l.sky[1] + l.sky[2]) / 3;
@@ -1123,14 +1201,155 @@ export class Baker {
     return lit * WINDOW_GAIN;
   }
 
+  /** The light area a point is in, or null out in the rest of the map. */
+  private areaAt(x: number, y: number, z: number): LightArea | null {
+    for (let i = 0; i < this.areas.length; i++) {
+      const { min, max } = this.areas[i]!;
+      if (x < min[0] || x > max[0] || y < min[1] || y > max[1] || z < min[2] || z > max[2])
+        continue;
+      return this.areas[i]!;
+    }
+    return null;
+  }
+
+  /** The light the ceiling lights near a point send it, as `windows`. No allocation. */
+  private lampLight(ox: number, oy: number, oz: number, nx: number, ny: number, nz: number): number {
+    const L = this.lamps;
+    let lit = 0;
+    for (let o = 0; o < L.length; o += LAMP) {
+      const vx = L[o]! - ox;
+      // from a little under it, so the ceiling it's on sees it too
+      const vy = L[o + 1]! - 0.1 - oy;
+      const vz = L[o + 2]! - oz;
+      const d2 = vx * vx + vy * vy + vz * vz;
+      if (d2 > LAMP_REACH * LAMP_REACH) continue;
+      const d = Math.sqrt(d2);
+      if (d < 0.05) continue;
+      const facing = ((vx * nx + vy * ny + vz * nz) / d + LAMP_WRAP) / (1 + LAMP_WRAP);
+      if (facing <= 0) continue;
+      const down = LAMP_SPREAD + (1 - LAMP_SPREAD) * Math.max(0, vy / d);
+      const fall = 1 - d2 / (LAMP_REACH * LAMP_REACH);
+      // near one it's a panel, not a point: never brighter than a meter off
+      const f = (L[o + 7]! * LAMP_GAIN * facing * down * fall * fall) / Math.max(d2, 1);
+      if (f < 1e-3) continue;
+      if (blocks(this.world.raycast(ox, oy, oz, vx / d, vy / d, vz / d, d - 0.05, undefined, true)))
+        continue;
+      lit += f;
+    }
+    return lit;
+  }
+
+  /** Whether a point just off a downward face is on a lamp's own glowing one. */
+  private onLamp(x: number, y: number, z: number): boolean {
+    const L = this.lamps;
+    for (let o = 0; o < L.length; o += LAMP) {
+      const dx = x - L[o]!;
+      const dz = z - L[o + 2]!;
+      if (Math.abs(L[o + 1]! - y) > 0.05) continue;
+      const c = L[o + 5]!;
+      const s = L[o + 6]!;
+      if (Math.abs(dx * c - dz * s) <= L[o + 3]! && Math.abs(dx * s + dz * c) <= L[o + 4]!)
+        return true;
+    }
+    return false;
+  }
+
+  /**
+   * The light surfaces round a point give back, as a share of the open sky's: the light on
+   * something facing up there, from the sky, the panes and the lamps. Worked out once a cell,
+   * always at the same point of it, so it comes out the same whichever ray asks first.
+   */
+  private given(x: number, y: number, z: number): number {
+    const gx = Math.floor(x / BOUNCE_CELL);
+    const gy = Math.floor(y / BOUNCE_CELL);
+    const gz = Math.floor(z / BOUNCE_CELL);
+    for (let k = 0; k < BOUNCE_AT.length; k++) {
+      const at = BOUNCE_AT[k]!;
+      const cx = (gx + at[0]) * BOUNCE_CELL;
+      const cy = (gy + at[1]) * BOUNCE_CELL;
+      const cz = (gz + at[2]) * BOUNCE_CELL;
+      const dx = cx - x;
+      const dy = cy - y;
+      const dz = cz - z;
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      // a point of the cell in the next room, or in a solid, isn't this surface's light
+      if (
+        d > 0.01 &&
+        this.world.raycast(x, y, z, dx / d, dy / d, dz / d, d, undefined, true) !== Infinity
+      )
+        continue;
+      const key = (((gx & 4095) * 4096 + (gz & 4095)) * 256 + (gy & 255)) * 8 + k;
+      const known = this.bounced.get(key);
+      if (known !== undefined) return known;
+      const v = this.fromSky(cx, cy, cz);
+      this.bounced.set(key, v);
+      return v;
+    }
+    return 0;
+  }
+
+  /** The light at a point on something facing up, unbounced, as a share of the open sky's. */
+  private fromSky(x: number, y: number, z: number): number {
+    let all = 0;
+    let open = 0;
+    for (let i = 0; i < SKY.length; i++) {
+      const s = SKY[i]!;
+      const w = Math.sqrt(s[1]);
+      all += w;
+      if (!blocks(this.world.raycast(x, y, z, s[0], s[1], s[2], SKY_REACH, undefined, true)))
+        open += w;
+    }
+    const near = this.windows(x, y, z, 0, 1, 0) + this.lampLight(x, y, z, 0, 1, 0);
+    return 1 - (1 - open / all) * Math.exp(-near);
+  }
+
+  /**
+   * How much of the open sky's light a face inside a light area gets: from the sky itself,
+   * the panes, the lamps, and what the surfaces round it give back. Eased toward the open
+   * sky's, as outdoors. A ceiling sees no sky, so all of its light is bounced or a lamp's.
+   */
+  private indoors(ox: number, oy: number, oz: number, nx: number, ny: number, nz: number): number {
+    if (ny < -0.9 && this.onLamp(ox, oy, oz)) return 1;
+    let all = 0;
+    let open = 0;
+    let back = 0;
+    let asked = 0;
+    for (let i = 0; i < AROUND.length; i++) {
+      const s = AROUND[i]!;
+      const c = s[0] * nx + s[1] * ny + s[2] * nz;
+      if (c <= 0) continue;
+      const w = Math.sqrt(c);
+      all += w;
+      const d = this.world.raycast(ox, oy, oz, s[0], s[1], s[2], SKY_REACH, undefined, true);
+      const ask = i % this.bounceEvery === 0;
+      if (ask) asked += w;
+      if (!blocks(d)) {
+        open += s[1] > 0 ? w : 0;
+        continue;
+      }
+      if (!ask) continue;
+      const e = Math.max(0, d - 0.2);
+      back += w * this.given(ox + s[0] * e, oy + s[1] * e, oz + s[2] * e);
+    }
+    if (all <= 0) return 0;
+    const near =
+      this.windows(ox, oy, oz, nx, ny, nz) +
+      this.lampLight(ox, oy, oz, nx, ny, nz) +
+      (asked > 0 ? (BOUNCE * back) / asked : 0);
+    return 1 - (1 - open / all) * Math.exp(-near);
+  }
+
   /**
    * From (ox, oy, oz), already off the face, with the face's unit normal n. A point still
    * inside a solid after stepping out counts as open (1): what moves, doors and props have
-   * nothing better to go on. A chunk's faces use `sample` and look elsewhere instead.
+   * nothing better to go on. In a light area it counts as its darkest corner. A chunk's faces use `sample` and look elsewhere instead.
    */
   at(ox: number, oy: number, oz: number, nx: number, ny: number, nz: number): number {
     const v = this.sample(ox, oy, oz, nx, ny, nz);
-    return v === v ? v : 1;
+    if (v === v) return v;
+    // in a dark room, lit would be a bright speck
+    const area = this.areaAt(ox, oy, oz);
+    return area ? area.floor : 1;
   }
 
   /** As `at`, but NaN for a point that's still inside a solid after stepping out. */
@@ -1151,6 +1370,19 @@ export class Baker {
     let sunSeen = 1;
     if (d > 0.02 && blocks(this.world.raycast(ox, oy, oz, lx, ly, lz, SUN_REACH, undefined, true)))
       sunSeen = 0;
+    const skyTerm = this.sky * (1 + UP * ny);
+    const sunTerm = (this.sun * Math.max(0, d + WRAP)) / (1 + WRAP);
+    const lit = skyTerm + sunTerm;
+    if (lit <= 0) return 1;
+    const area = this.areaAt(ox, oy, oz);
+    if (area) {
+      const seen = this.indoors(ox, oy, oz, nx, ny, nz);
+      if (seen >= 1) return 1; // a lamp's own face
+      // A face turned from the sun still has its wrapped light outdoors: indoors that goes
+      // with the sky's, or walls and ceilings facing away would keep it in a sealed room.
+      const sun = d > 0.02 ? sunSeen : seen;
+      return (skyTerm * (area.floor + (1 - area.floor) * seen) + sunTerm * sun) / lit;
+    }
     let all = 0;
     let open = 0;
     // indexed, not destructured: it runs in game too (StandingLight), and mustn't allocate
@@ -1171,10 +1403,6 @@ export class Baker {
     let skySeen = all > 0 ? open / all : 1;
     // eased toward the open sky's light, never past it: no flat patch where panes add up
     if (skySeen < 1) skySeen = 1 - (1 - skySeen) * Math.exp(-this.windows(ox, oy, oz, nx, ny, nz));
-    const skyTerm = this.sky * (1 + UP * ny);
-    const sunTerm = (this.sun * Math.max(0, d + WRAP)) / (1 + WRAP);
-    const lit = skyTerm + sunTerm;
-    if (lit <= 0) return 1;
     return (skyTerm * (SKY_FLOOR + (1 - SKY_FLOOR) * skySeen) + sunTerm * sunSeen) / lit;
   }
 
@@ -1259,7 +1487,7 @@ export class Baker {
           }
           v = fill;
         }
-        values[t / 3 + k] = Math.round(v * 255);
+        values[t / 3 + k] = lightByte(v);
       }
     };
     /** A split face's piece: its corners' means, found by where they are. */
@@ -1277,7 +1505,7 @@ export class Baker {
       }
       const fill = n ? sum / n : middle(t, nx, ny, nz);
       for (let k = 0; k < 3; k++)
-        values[t / 3 + k] = Math.round((piece[k] === piece[k] ? piece[k]! : fill) * 255);
+        values[t / 3 + k] = lightByte(piece[k] === piece[k] ? piece[k]! : fill);
     };
     const piece = [0, 0, 0];
     let o = 0; // the next face of p, in floats
@@ -1297,8 +1525,8 @@ export class Baker {
       if (range)
         for (let k = o / 3; k < o / 3 + 3; k++)
           values[k] = Math.min(
-            Math.round(range[1] * 255),
-            Math.max(Math.round(range[0] * 255), values[k]!),
+            lightByte(range[1]),
+            Math.max(lightByte(range[0]), values[k]!),
           );
       o += 9;
     }
@@ -1549,8 +1777,8 @@ export function bakeThings(b: Baker, parts: BakeParts): Uint8Array {
  * byte per vertex, its sealed group count and each group's box (6 f32), run count and runs
  * (first face as the step from the last run's end, count); then a byte per thing.
  *
- * A vertex's byte is its light in 128 steps (a step is under 1% of brightness, too fine to
- * see), less a guess, mod 256: a face's first corner is guessed as the face before's first,
+ * A vertex's byte is its light's square root (lightByte) in 128 steps (too fine to see, dark
+ * or light), less a guess, mod 256: a face's first corner is guessed as the face before's first,
  * its others as its first. Corners of one face mostly match, so the bytes are mostly 0 and
  * gzip far better than the light itself (PF-3's download budget). Things keep 256 steps.
  */
@@ -1784,11 +2012,13 @@ export function applyBake(map: CompiledMap, view: MapView, file: Uint8Array): bo
     }
     // Otherwise its own `bake`: into the unbaked one when it fits (a new attribute would leave
     // the old one's GPU buffer behind), a new one for a split chunk.
+    // `bake` is the light itself, not its square root: only packed colors hold that.
+    const light = Uint8Array.from(values, (v) => Math.round(byteLight(v) * 255));
     const own = g.getAttribute('bake') as THREE.BufferAttribute | undefined;
     if (own && !s && own.array instanceof Uint8Array && own.count === values.length) {
-      own.array.set(values);
+      own.array.set(light);
       own.needsUpdate = true;
-    } else g.setAttribute('bake', new THREE.BufferAttribute(values.slice(), 1, true));
+    } else g.setAttribute('bake', new THREE.BufferAttribute(light, 1, true));
   }
   // The sealed faces out of each chunk into their groups' meshes (PF-6), once its faces are
   // as the game draws them. Those of an earlier bake (a restored context) go first.
@@ -1913,6 +2143,8 @@ function setBake(g: THREE.BufferGeometry, f: number): void {
 /** How often a thing's darkness is sampled again, in seconds, and how fast it eases to it. */
 const RESAMPLE = 0.25;
 const EASE = 6;
+/** What moves asks for bounced light along every nth ray: a new spot must fit in a frame. */
+const STANDING_BOUNCE = 6;
 
 /**
  * The bake's darkness for what moves (LT-2b): characters, the gun in hand, items on the
@@ -1934,8 +2166,8 @@ export class StandingLight {
   /** Samples that cast rays, not looked up: for tests and the perf page. */
   casts = 0;
 
-  constructor(world: CollisionWorld, light: MapLight | undefined) {
-    this.baker = new Baker(world, light);
+  constructor(world: CollisionWorld, light: MapLight | undefined, indoor?: IndoorLight) {
+    this.baker = new Baker(world, light, indoor, STANDING_BOUNCE);
   }
 
   /** The darkness at (x, y, z), 0–1: 1 while off. No allocation. */

@@ -4,8 +4,8 @@ import { loadItems, loadMap } from '../content';
 import { characterMaterial, cloneCharacter, loadCharacter } from '../render/character';
 import { FLASH, Flashes } from '../render/flashes';
 import { GrenadeViews } from '../render/grenades';
-import { StandingLight } from '../render/light-bake';
-import { buildMap, showDetail, type MapView } from '../render/map';
+import { StandingLight, indoorLight } from '../render/light-bake';
+import { buildMap, cullChunks, showDetail, type MapView } from '../render/map';
 
 /*
  * /map-view?map=<id> (dev only, LT-2): a map drawn as the raid draws it (buildMap, the scene
@@ -56,7 +56,11 @@ export async function startMapView(canvas: HTMLCanvasElement): Promise<void> {
   const bodies = (q.get('bodies') ?? '').split(';').filter(Boolean);
   if (bodies.length) {
     const template = await loadCharacter('/characters/mannequin.glb');
-    const standing = new StandingLight(new CollisionWorld(map.world), map.environment.light);
+    const standing = new StandingLight(
+      new CollisionWorld(map.world),
+      map.environment.light,
+      indoorLight(map),
+    );
     standing.on = baked;
     for (const b of bodies) {
       const [x, y, z] = b.split(',').map(Number) as [number, number, number];
@@ -95,6 +99,8 @@ export async function startMapView(canvas: HTMLCanvasElement): Promise<void> {
       camera.position.set(cx!, cy!, cz!);
       camera.lookAt(tx!, ty!, tz!);
       if (!allDetail) showDetail(view, camera.position);
+      camera.updateMatrixWorld();
+      cullChunks(view, camera);
       renderer.render(scene, camera);
     },
   };

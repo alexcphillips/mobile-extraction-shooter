@@ -9,6 +9,7 @@ import {
 } from '@mes/shared';
 import * as THREE from 'three';
 import type { FaceCull } from './face-cull';
+import type { WallCuts } from './wall-cuts';
 import { STUDIO_LIGHT, shadeRgb, type Light } from './shade';
 
 /**
@@ -34,12 +35,13 @@ export class TriangleBuilder {
 
   /**
    * With cull, faces it finds hidden are left out (static map geometry only). `light` is
-   * what baked faces are shaded by.
+   * what baked faces are shaded by. With cuts, faces are cut at the walls that cross them.
    */
   constructor(
     private readonly baked: boolean,
     private readonly cull?: FaceCull,
     private readonly light: Light = STUDIO_LIGHT,
+    private readonly cuts?: WallCuts,
   ) {}
 
   get triangles(): number {
@@ -68,7 +70,7 @@ export class TriangleBuilder {
     const len = e1.length();
     if (len < 1e-9) return;
     e1.divideScalar(len);
-    if (this.baked) {
+    if (this.baked && !this.glow) {
       // terrain's relief: its tilt multiplied for its light alone, so gentle slopes read
       if (this.relief !== 1) {
         const [x, z] = [e1.x * this.relief, e1.z * this.relief];
@@ -121,6 +123,13 @@ export class TriangleBuilder {
     const n = points.length;
     while (world.length < n) world.push(new THREE.Vector3());
     for (let i = 0; i < n; i++) world[i]!.copy(points[i]!).applyMatrix4(m);
+    const pieces = this.cuts?.cut(world, n);
+    if (pieces) for (const p of pieces) this.face(p, p.length, flip, color);
+    else this.face(world, n, flip, color);
+  }
+
+  /** A convex polygon in world space, left out if nobody can see it. */
+  private face(world: readonly THREE.Vector3[], n: number, flip: boolean, color: number): void {
     if (this.cull) {
       // Outward in world space: the turn keeps the winding, so flip still says which way.
       e1.set(0, 0, 0);
@@ -141,7 +150,16 @@ export class TriangleBuilder {
     }
   }
 
+  /** Whether what's being added glows: its own color, never shaded (a lamp's face). */
+  private glow = false;
+
   shape(s: ModelShape): void {
+    this.glow = s.glow === true;
+    this.solidShape(s);
+    this.glow = false;
+  }
+
+  private solidShape(s: ModelShape): void {
     euler.set(s.pitch, s.yaw, s.roll, 'YXZ');
     matrix.makeRotationFromEuler(euler).setPosition(s.x, s.y, s.z);
     const v = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
@@ -302,7 +320,9 @@ export class TriangleBuilder {
     const uniform = (i: number, j: number): boolean => {
       if (!blend) return true;
       const own = colorOf(i, j);
-      return at(i, j) === own && at(i + 1, j) === own && at(i, j + 1) === own && at(i + 1, j + 1) === own;
+      return (
+        at(i, j) === own && at(i + 1, j) === own && at(i, j + 1) === own && at(i + 1, j + 1) === own
+      );
     };
     this.relief = relief;
     const corner = (i: number, j: number, out: THREE.Vector3): THREE.Vector3 =>
@@ -436,7 +456,8 @@ export function cornerColors(
         [i - 1, j],
         [i, j],
       ] as const) {
-        if (ci < 0 || cj < 0 || ci >= t.cols || cj >= t.rows || t.holes?.[cj * t.cols + ci]) continue;
+        if (ci < 0 || cj < 0 || ci >= t.cols || cj >= t.rows || t.holes?.[cj * t.cols + ci])
+          continue;
         const c = paint.colors[paint.cells[cj * t.cols + ci]!]!;
         r += c >> 16;
         g += (c >> 8) & 255;

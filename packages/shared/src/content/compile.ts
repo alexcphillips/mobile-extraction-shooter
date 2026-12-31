@@ -14,7 +14,16 @@ import { ContentError } from './format';
 import { loftRing } from './hull';
 import { wallPieces } from './walls';
 import { DEFAULT_CLIFF_COLOR } from './schema';
-import type { LootRef, MapFile, MapLight, MapNode, MapZone, PrefabFile } from './schema';
+import type {
+  DarkRoom,
+  LightArea,
+  LootRef,
+  MapFile,
+  MapLight,
+  MapNode,
+  MapZone,
+  PrefabFile,
+} from './schema';
 import { hypot } from '../math';
 
 /*
@@ -25,6 +34,8 @@ import { hypot } from '../math';
 
 /** A shape to draw, centered on (x, y, z), rotated yaw then pitch then roll ('YXZ'). */
 interface ShapeBase {
+  /** Drawn at its own color, never shaded: a lamp's face. */
+  glow?: true;
   x: number;
   y: number;
   z: number;
@@ -209,10 +220,24 @@ export interface CompiledWater extends WaterDef {
   opacity: number;
 }
 
+/** How thick a lamp's glowing panel is drawn. */
+const LAMP_THICKNESS = 0.02;
+
 /** A pane of glass, in the same order as world.glass (the sim's glass indices). */
 export interface CompiledGlass extends GlassDef {
   id: string;
   color: number;
+}
+
+/** A ceiling light's underside: its middle, turn and half sizes, shining down. */
+export interface CompiledLamp {
+  x: number;
+  y: number;
+  z: number;
+  yaw: number;
+  hx: number;
+  hz: number;
+  strength: number;
 }
 
 /**
@@ -357,7 +382,14 @@ export interface CompiledMap {
   id: string;
   name: string;
   /** `light` as in the map's file; the client's default when left out. */
-  environment: { sky: number; fogNear: number; fogFar: number; light?: MapLight | undefined };
+  environment: {
+    sky: number;
+    fogNear: number;
+    fogFar: number;
+    light?: MapLight | undefined;
+    lightAreas?: LightArea[] | undefined;
+    darkRooms?: DarkRoom[] | undefined;
+  };
   terrainColor: number;
   /** The ground too steep to walk. */
   cliffColor: number;
@@ -380,6 +412,8 @@ export interface CompiledMap {
   doors: CompiledDoor[];
   movers: CompiledMover[];
   glass: CompiledGlass[];
+  /** Ceiling lights, for the baked light alone. */
+  lamps: CompiledLamp[];
   markers: CompiledMarker[];
   patrols: CompiledPatrol[];
   /** Buildings' footprints; their concrete bases are in shapes and world.boxes. */
@@ -482,6 +516,7 @@ interface Sink {
   movers: PendingMover[] | null;
   switches: PendingSwitch[] | null;
   glass: CompiledGlass[] | null;
+  lamps: CompiledLamp[] | null;
   /** Barbed wire's boxes (TU-2). */
   wires: BoxDef[] | null;
   /** Foliage's sight-only boxes (MT-3). */
@@ -512,6 +547,7 @@ const DRAW_ONLY: Sink = {
   movers: null,
   switches: null,
   glass: null,
+  lamps: null,
   wires: null,
   foliage: null,
   water: null,
@@ -544,6 +580,7 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
     movers: [],
     switches: [],
     glass: [],
+    lamps: [],
     wires: [],
     foliage: [],
     water: [],
@@ -662,6 +699,7 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
       wires: out.wires!,
       water: out.water!,
       foliage: out.foliage!,
+      ...(map.environment.darkRooms && { dark: map.environment.darkRooms }),
       spots: out
         .markers!.filter((m) => m.type === 'aiSpot')
         .map((m) => ({ x: m.x, y: m.y, z: m.z, kind: m.kind, radius: m.radius ?? 0 })),
@@ -673,6 +711,7 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
     doors: out.doors!,
     movers,
     glass: out.glass!,
+    lamps: out.lamps!,
     markers: out.markers!,
     patrols: out.patrols!,
     buildings: out.buildings!,
@@ -734,6 +773,7 @@ export function compileNodes(
     ...out,
     hidden: out.invisible,
     ladders: null,
+    lamps: null,
     groups: null,
     looks: null,
     movers: null,
@@ -1456,6 +1496,30 @@ class Compiler {
           ...(node.bulletproof ? { bulletproof: true } : {}),
         });
         return;
+
+      case 'lamp': {
+        if (f.tilt) this.cantTilt(path, 'lamps');
+        const k = f.scale;
+        const [hx, hz] = [(k * node.size[0]) / 2, (k * node.size[1]) / 2];
+        const color = this.color(node.color, scope, path);
+        const hy = LAMP_THICKNESS / 2;
+        out.shapes?.push({
+          kind: 'box',
+          x,
+          y: y + hy,
+          z,
+          yaw,
+          pitch: 0,
+          roll: 0,
+          color,
+          hx,
+          hy,
+          hz,
+          glow: true,
+        });
+        out.lamps?.push({ x, y, z, yaw, hx, hz, strength: node.strength ?? 1 });
+        return;
+      }
 
       case 'water': {
         if (f.tilt) this.cantTilt(path, 'water');

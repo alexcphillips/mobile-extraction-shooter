@@ -1,5 +1,5 @@
 import { CollisionWorld, type BoxDef, type GlassDef } from '@mes/shared';
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ensureMaps, loadMap } from '../content';
 import {
@@ -9,16 +9,20 @@ import {
   bakeKey,
   bakeParts,
   bakeThings,
+  byteLight,
   decodeBake,
   encodeBake,
   Shading,
   gridPieces,
+  indoorLight,
+  lightByte,
   splitFaces,
   StandingLight,
   thingCount,
 } from './light-bake';
 import { buildMap } from './map';
 import { DEFAULT_LIGHT } from './shade';
+import { WallCuts } from './wall-cuts';
 
 // Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
 beforeAll(() => ensureMaps());
@@ -95,6 +99,117 @@ describe('baked light (LT-2)', () => {
     expect(near).toBeGreaterThan(far + 0.05);
     expect(far).toBeGreaterThanOrEqual(bare.at(0, 0.03, 3, 0, 1, 0));
     expect(glazed.at(0, 0.03, -6, 0, 1, 0)).toBeCloseTo(bare.at(0, 0.03, -6, 0, 1, 0), 5);
+  });
+
+  it('in a light area a lamp lights its room and the next through the door, and nothing else does', () => {
+    // two sealed rooms 8 m square side by side, a doorway 2 m wide in the wall between (x = 0)
+    const rooms = [
+      box(0, 3.1, 0, 8.2, 0.1, 4.2),
+      box(0, 1.5, 4.1, 8.2, 1.5, 0.1),
+      box(0, 1.5, -4.1, 8.2, 1.5, 0.1),
+      box(8.1, 1.5, 0, 0.1, 1.5, 4.2),
+      box(-8.1, 1.5, 0, 0.1, 1.5, 4.2),
+      box(0, 1.5, 2.5, 0.1, 1.5, 1.5),
+      box(0, 1.5, -2.5, 0.1, 1.5, 1.5),
+    ];
+    const lamp = { x: 4, y: 2.9, z: 0, yaw: 0, hx: 0.6, hz: 0.3, strength: 1 };
+    const area = {
+      min: [-8, -0.1, -4] as [number, number, number],
+      max: [8, 3, 4] as [number, number, number],
+      floor: 0.08,
+    };
+    const old = new Baker(world(rooms), DEFAULT_LIGHT);
+    const dark = new Baker(world(rooms), DEFAULT_LIGHT, { lamps: [], areas: [area] });
+    const lit = new Baker(world(rooms), DEFAULT_LIGHT, { lamps: [lamp], areas: [area] });
+    const loose = new Baker(world(rooms), DEFAULT_LIGHT, { lamps: [lamp], areas: [] });
+    const floor = (b: Baker, x: number, z = 0): number => b.at(x, 0.03, z, 0, 1, 0);
+    const ceiling = (b: Baker, x: number): number => b.at(x, 2.97, 2, 0, -1, 0);
+    // no lamp: darker than the old rules' room, its ceiling as dark as the rest
+    expect(floor(dark, 4)).toBeLessThan(floor(old, 4) * 0.5);
+    expect(ceiling(old, 4)).toBe(1);
+    expect(ceiling(dark, 4)).toBeLessThan(0.12);
+    // lit: well over the dark room, the ceiling too, and the lamp's own face full
+    expect(floor(lit, 4)).toBeGreaterThan(floor(dark, 4) * 4);
+    expect(ceiling(lit, 4)).toBeGreaterThan(ceiling(dark, 4) * 2);
+    expect(lit.at(4, 2.87, 0, 0, -1, 0)).toBe(1);
+    // the next room's ceiling, which no lamp reaches past the doorway: only bounced light
+    const next = (b: Baker): number => b.at(-1.5, 2.97, 2, 0, -1, 0);
+    expect(next(lit)).toBeGreaterThan(next(dark) * 1.05);
+    expect(next(lit)).toBeLessThan(ceiling(lit, 4));
+    // outside a light area nothing changes, lamp or not
+    expect(floor(loose, 4)).toBe(floor(old, 4));
+    expect(floor(lit, 14)).toBe(floor(old, 14));
+  });
+
+  it('cuts a floor that runs under a wall, so no corner is shared by the rooms beside it', () => {
+    const wall = box(0, 1.5, 0, 0.1, 1.5, 5);
+    const area = {
+      min: [-8, -0.1, -5] as [number, number, number],
+      max: [8, 3, 5] as [number, number, number],
+      floor: 0.08,
+    };
+    const floor = [
+      [-8, -5],
+      [-8, 5],
+      [8, 5],
+      [8, -5],
+    ].map(([x, z]) => new THREE.Vector3(x, 0, z));
+    const pieces = new WallCuts([wall], [area]).cut(floor, 4)!;
+    expect(pieces).toHaveLength(3);
+    let whole = 0;
+    for (const p of pieces) {
+      const xs = p.map((v) => v.x);
+      // none reaches from one room into the other
+      expect(Math.min(...xs) < -0.1 && Math.max(...xs) > 0.1).toBe(false);
+      // wound as the floor was, and none of it lost
+      for (let i = 1; i < p.length - 1; i++) {
+        const up =
+          p[i]!.clone()
+            .sub(p[0]!)
+            .cross(p[i + 1]!.clone().sub(p[0]!)).y / 2;
+        expect(up).toBeGreaterThan(0);
+        whole += up;
+      }
+    }
+    expect(whole).toBeCloseTo(160, 5);
+    // outside a light area, along the wall, or short of it: left whole
+    expect(new WallCuts([wall], []).cut(floor, 4)).toBeNull();
+    const side = [
+      [0.1, 0],
+      [0.1, 3],
+      [8, 3],
+    ].map(([x, y]) => new THREE.Vector3(x, y, 0));
+    expect(new WallCuts([wall], [area]).cut(side, 3)).toBeNull();
+  });
+
+  it('every room a map calls dark is dark, and in a light area', () => {
+    let rooms = 0;
+    for (const id of ['calder']) {
+      const map = loadMap(id);
+      const baker = new Baker(
+        new CollisionWorld(map.world),
+        map.environment.light,
+        indoorLight(map),
+      );
+      for (const { min, max } of map.environment.darkRooms ?? []) {
+        rooms++;
+        const lit: number[] = [];
+        for (let i = 0; i < 5; i++)
+          for (let k = 0; k < 5; k++) {
+            const x = min[0] + ((i + 0.5) * (max[0] - min[0])) / 5;
+            const z = min[2] + ((k + 0.5) * (max[2] - min[2])) / 5;
+            lit.push(baker.at(x, min[1] + 0.12, z, 0, 1, 0));
+          }
+        lit.sort((a, b) => a - b);
+        expect(lit[12], `dark room at ${min.join(', ')}`).toBeLessThan(0.12);
+      }
+    }
+    expect(rooms).toBeGreaterThan(0);
+  });
+
+  it('a light keeps its steps in the dark through its byte', () => {
+    for (const v of [0, 0.02, 0.046, 0.3, 1])
+      expect(Math.abs(byteLight(lightByte(v)) - v)).toBeLessThan(0.002 + v * 0.01);
   });
 
   it('a corner takes the light round it, the same for every face that shares it', () => {

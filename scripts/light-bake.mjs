@@ -65,7 +65,11 @@ if (!isMainThread) {
   // A worker: its share of the chunks to bake (todo), and (part 0) the props and looks.
   const { id, part, of, todo } = workerData;
   const { map, parts } = compile(id);
-  const baker = new lib.Baker(new lib.CollisionWorld(map.world), map.environment.light);
+  const baker = new lib.Baker(
+    new lib.CollisionWorld(map.world),
+    map.environment.light,
+    lib.indoorLight(map),
+  );
   // The sealed faces' test (PF-6): every door open.
   const seal = new lib.Sealer(new lib.CollisionWorld(map.world));
   const out = [];
@@ -150,7 +154,7 @@ if (!isMainThread) {
       groups += c.sealed.length;
       for (const g of c.sealed) for (let i = 1; i < g.runs.length; i += 2) sealed += g.runs[i];
       verts += c.values.length;
-      for (const v of c.values) if (v < 200) dark++;
+      for (const v of c.values) if (lib.byteLight(v) < 200 / 255) dark++;
       split += c.splits.length / 2;
       before += parts.chunks[k].getAttribute('position').count / 3;
     }

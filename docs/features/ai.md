@@ -113,6 +113,12 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **With a gun turned on it, a scav mostly goes for cover sooner** than its usual while in the open, and sometimes stands its ground anyway. That is all scavs take from Contact: no standing to shoot a back, no bounds, no angle held, no read of the fight. The indiscipline is the point; it keeps them unlike PMCs.
 - The shares and times are `NERVE` in `packages/shared/src/sim/ai.ts`. `NERVE=off` in the raid runner runs scavs as before for a before and after.
 
+### Seeing into the dark
+
+- **Someone in a dark room is seen later, and from across it not at all** *(the user's go-ahead: bots saw as well in the dark as in the light)*. It's where the target stands that counts, not the enemy: from inside the dark, a lit hall is in plain sight. Only the rooms a map names (`environment.darkRooms`, lighting.md) are dark to it, and the numbers are `AI.darkRate` and `AI.darkRange`.
+- **Firing undoes it** until the burst is over, as the flashes do for a player, **and so does night vision** on the enemy's helmet.
+- **It's only sight.** Steps, doors and shots are heard in the dark as anywhere, and what it has already seen it remembers.
+
 ### Reading a fight (PMCs)
 
 - **What a PMC does when its target goes out of sight is a read of the fight, not a roll** *(the user's go-ahead on the plan: hold, push and rush were dice, so every squad decided alike and for no reason a player could see)*. It weighs who is left on each side nearby, how hurt its own side is, whether it saw the target badly hurt or with its hands full, and who saw whom first. Winning, it presses, and runs in only on an opening (a target hurt, reloading or treating itself), one of a squad at a time. Even, it holds the angle, or works round by bounds if it can't see where the target was. A small unaccountable part stays, so the same fight isn't always read the same.

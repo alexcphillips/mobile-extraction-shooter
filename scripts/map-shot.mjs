@@ -18,6 +18,8 @@
 //                 --game draws far chunks without their small detail, as the raid does.
 // --detail-pair   with --game implied: each view with every chunk's small detail (left)
 //                 beside the raid's far chunks without it (right): what PF-6 leaves out.
+// --light <file>  with --game implied: this bake file in place of the map's own, to try a
+//                 change to the light before the whole map is baked again.
 // --bodies x,y,z;x,y,z  with --game: the mannequin standing at each point (its feet), as dark
 //                 as a raid draws a character there.
 // --flashes x,y,z;boom:x,y,z  with --game: a shot's flash (or with boom:, an explosion's) at
@@ -36,9 +38,10 @@ const base = flag('--base') ?? 'http://localhost:5180';
 const ref = flag('--before');
 const bodies = flag('--bodies');
 const flashes = flag('--flashes');
+const light = flag('--light');
 const bakePair = args.includes('--bake-pair');
 const detailPair = args.includes('--detail-pair');
-const game = bakePair || detailPair || args.includes('--game');
+const game = bakePair || detailPair || !!light || args.includes('--game');
 for (const f of ['--bake-pair', '--detail-pair', '--game'])
   if (args.includes(f)) args.splice(args.indexOf(f), 1);
 if ([bakePair, detailPair, !!ref].filter(Boolean).length > 1) {
@@ -117,6 +120,7 @@ const browser = await chromium.launch({
 /** The editor on the map, panels hidden; with `fromRef`, its content from the ref. */
 async function openEditor(fromRef) {
   const page = await browser.newPage({ viewport: { width: W, height: H } });
+  if (light) await page.route(/\/light\/[^/]+\.bin$/, (route) => route.fulfill({ path: light }));
   page.on('pageerror', (e) =>
     console.error(fromRef ? 'pageerror (before)' : 'pageerror', e.message),
   );

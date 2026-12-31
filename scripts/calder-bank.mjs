@@ -12,6 +12,7 @@
 // The outside is scripts/calder-bank-exterior.mjs. No loot here (scripts/calder-loot.mjs). Map meters.
 import { BANK, FEATURE, FOOT, SECURE, STAFF, WEST } from './calder-bank-plan.mjs';
 import { bankExterior } from './calder-bank-exterior.mjs';
+import { fitting } from './calder-lights.mjs';
 import { DEPOSIT_KEY } from './calder-loot.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
@@ -270,7 +271,7 @@ export function bank(street) {
   const lamp = (x, z, y, long = 'x', len = 2.4) => {
     const [w, d] = long === 'z' ? [0.14, len / 2] : [len / 2, 0.14];
     put('lamp', drawn(x - w, z - d, x + w, z + d, y - 0.1, y, C.steel));
-    put('lamp', drawn(x - w + 0.03, z - d + 0.03, x + w - 0.03, z + d - 0.03, y - 0.14, y - 0.1, C.lamp));
+    put('lamp', fitting([x - w + 0.03, z - d + 0.03, x + w - 0.03, z + d - 0.03], y - 0.1, C.lamp, F));
   };
   for (const [x, z] of [[240.4, 151.4], [246, 151.4], [240.4, 156.4], [246, 156.4], [254, 152], [254, 156.4], [232, 155.6]]) lamp(x, z, WING_TOP);
   for (const [x, z, l] of [[243, 170.4], [243, 174.6], [254.4, 173, 'z'], [233, 175.2], [230.4, 169.8, 'z'], [235.4, 169.8, 'z'], [232, 184.4], [232, 192], [242, 180.4], [252, 180.4]]) lamp(x, z, CEIL, l);
@@ -327,6 +328,7 @@ export function bank(street) {
     deep.push(box(a, b, c, d, V, V + 2.3, C.walnut, { id: id('booth-divider') }), drawn(a, b - 0.03, c, d + 0.03, V + 2.3, V + 2.36, C.brass, { id: id('booth-divider-cap') }));
   }
   furniture.push(prefab('chandelier', 249.6, 190, { id: id('hall-chandelier') }, HALL_TOP - 0.36));
+  put('lamp', fitting([249.45, 189.85, 249.75, 190.15], HALL_TOP - 0.36 - 1.33, C.lamp, F, 4));
   const [key, second] = [VAULT.doors.find((d) => d.style === 'locked' && d.z > COURT[3]), VAULT.doors.find((d) => d.style === 'locked' && d.z < COURT[1])];
   deep.push(
     prefab('vault-door-frame', key.x, key.z, { id: id('deposit-frame'), yaw: -90 }, V),

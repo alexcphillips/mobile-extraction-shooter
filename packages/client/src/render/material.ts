@@ -79,7 +79,8 @@ const UNDARK_GLSL = `
   float flashDark = 1.0;
   #ifdef WORLD_BAKE
     #ifdef PACKED_BAKE
-      float bakeOf = vColor.a;
+      // the square root of the light, so dark rooms keep their steps (light-bake.ts)
+      float bakeOf = vColor.a * vColor.a;
       vColor.a = 1.0;
       vColor.rgb = mix( vColor.rgb * 0.0773993808,
         pow( vColor.rgb * 0.9478672986 + 0.0521327014, vec3( 2.4 ) ),
@@ -93,7 +94,7 @@ const UNDARK_GLSL = `
   #ifdef USE_INSTANCING_COLOR
     flashDark *= instanceColor.r;
   #endif
-  vUndark = 1.0 / max( flashDark, 0.1 );`;
+  vUndark = 1.0 / max( flashDark, 0.02 );`;
 
 /**
  * Adds the flashes to a shader being compiled: the world place of each vertex, and in the
@@ -174,7 +175,7 @@ export function addFlash(shader: THREE.WebGLProgramParametersWithUniforms, studi
         }
         // Lifted toward the face's own color in daylight (the bake and darkness undone), and
         // only a little past it: a shot shows a dark room, it doesn't white it out.
-        vec3 flashDay = diffuseColor.rgb * vUndark / max( diffuse.r, 0.1 );
+        vec3 flashDay = diffuseColor.rgb * vUndark / max( diffuse.r, 0.02 );
         outgoingLight = max( outgoingLight, min( outgoingLight + flashDay * flashLit, flashDay * ${FLASH_OVER.toFixed(2)} ) );
       }
       #include <opaque_fragment>`,

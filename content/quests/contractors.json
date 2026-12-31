@@ -5,26 +5,20 @@
   "vendor": "guns-ammo-vendor",
   "requires": ["street-sweep"],
   "minLevel": 2,
-  "description": "Scavs are one thing. There are armed crews working Calder too, and they don't share. Take one of them down.",
+  "description": "Scavs are one thing. There are armed crews working Calder too, and they don't share. Take one down.",
   "objectives": [
     {
       "id": "pmcs",
       "type": "eliminate",
       "count": 1,
       "targets": ["pmc"],
-      "conditions": {
-        "map": "calder"
-      },
-      "text": "Kill a PMC on Calder, AI or player"
+      "conditions": { "map": "calder" },
+      "text": "Kill a PMC on Calder"
     }
   ],
   "rewards": {
     "money": 8000,
-    "items": [
-      {
-        "item": "smoke-grenade"
-      }
-    ],
+    "items": [{ "item": "smoke-grenade" }],
     "rep": 0.1,
     "xp": 1200
   }

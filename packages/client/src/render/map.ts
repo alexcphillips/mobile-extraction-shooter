@@ -9,6 +9,7 @@ import type {
   Shape,
   TerrainPaint,
 } from '@mes/shared';
+import { WallCuts } from './wall-cuts';
 import { openingProgress, shapeExtent, TICK_RATE } from '@mes/shared';
 import * as THREE from 'three';
 import { FaceCull } from './face-cull';
@@ -167,6 +168,7 @@ export function buildMap(map: CompiledMap, opts: { bake?: boolean; free?: boolea
       map.cliffColor,
       light,
       { paint: map.terrainPaint, relief: map.terrainRelief },
+      new WallCuts(map.world.boxes, map.environment.lightAreas ?? []),
     );
     for (const c of group.children) {
       const mesh = c as THREE.Mesh;
@@ -403,7 +405,7 @@ function buildLook(shapes: readonly Shape[], light: Light): THREE.BufferGeometry
 
 /**
  * A chunk's colors as 4 bytes a vertex instead of 3 floats, the bake (unbaked: 255) in the
- * fourth (PF-7): the merged chunks are most of the map's vertices. sRGB-encoded, as the
+ * fourth, as its light's square root (light-bake.ts → lightByte; PF-7): the merged chunks are most of the map's vertices. sRGB-encoded, as the
  * content's colors are, so the dark shades keep their steps; the shader decodes them
  * (material.ts → PACKED_BAKE).
  */
@@ -620,6 +622,25 @@ export function showDetail(view: MapView, eye: THREE.Vector3): void {
   }
 }
 
+const frustum = new THREE.Frustum();
+const projView = new THREE.Matrix4();
+
+/**
+ * Leaves out the chunks whose box is out of the camera's view or past the fog. three tests a
+ * sphere round each, which for a chunk with a tower in it reaches far past what's there, so
+ * whole chunks nobody could see were drawn. The camera's matrices must be this frame's.
+ */
+export function cullChunks(view: MapView, camera: THREE.Camera): void {
+  projView.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  frustum.setFromProjectionMatrix(projView);
+  const list = view.chunks.children;
+  for (let i = 0; i < list.length; i++) {
+    const m = list[i] as THREE.Mesh;
+    const box = m.geometry.boundingBox;
+    m.visible = !box || frustum.intersectsBox(box);
+  }
+}
+
 export function buildChunks(
   terrain: HeightGridDef,
   terrainColor: number,
@@ -628,6 +649,7 @@ export function buildChunks(
   cliffColor = terrainColor,
   light: Light = STUDIO_LIGHT,
   ground: { paint?: TerrainPaint | undefined; relief?: number } = {},
+  cuts?: WallCuts,
 ): THREE.Group {
   const cells = Math.max(1, Math.round(CHUNK / terrain.cellSize));
   const size = cells * terrain.cellSize;
@@ -666,7 +688,7 @@ export function buildChunks(
   const cull = new FaceCull(shapes, terrain);
   for (let cz = 0; cz < nz; cz++) {
     for (let cx = 0; cx < nx; cx++) {
-      const b = new TriangleBuilder(true, cull, light);
+      const b = new TriangleBuilder(true, cull, light, cuts);
       const i0 = cx * cells;
       const j0 = cz * cells;
       b.terrain(

@@ -36,6 +36,7 @@ function makeWorld(
   half = 60,
   foliage?: BoxDef[],
   ladders: WorldDef['ladders'] = [],
+  dark?: WorldDef['dark'],
 ): CollisionWorld {
   const n = Math.ceil(half / 4) * 2;
   const def: WorldDef = {
@@ -51,6 +52,7 @@ function makeWorld(
     ramps: [],
     ladders,
     ...(foliage && { foliage }),
+    ...(dark && { dark }),
   };
   return new CollisionWorld(def);
 }
@@ -108,12 +110,20 @@ function setup(
     yaw?: number;
     half?: number;
     ladders?: WorldDef['ladders'];
+    /** Rooms left dark on purpose. */
+    dark?: WorldDef['dark'];
     skill?: Partial<EnemySkill>;
     /** The tutorial's flags (TU-2). */
     flags?: { deaf?: boolean; passive?: boolean; harmless?: boolean };
   } = {},
 ): Setup {
-  const world = makeWorld(options.boxes, options.half, options.foliage, options.ladders);
+  const world = makeWorld(
+    options.boxes,
+    options.half,
+    options.foliage,
+    options.ladders,
+    options.dark,
+  );
   const nav = new NavGrid(world);
   const state = createState(7);
   const enemy = spawnEnemy(state, world, 0, 0, 0, options.yaw ?? 0, {
@@ -187,6 +197,43 @@ describe('enemy sight', () => {
     }
     expect(turned).toBeLessThan(1e-6);
     expect(s.enemy.ai!.awareness).toBe('unaware');
+  });
+
+  it('sees less of you in a dark room, unless you fire or it has night vision', () => {
+    const dark = [{ min: [-6, -0.1, -40], max: [6, 3, -4] }];
+    /** Ticks until it notices someone standing still at z, or null within 12 s. */
+    const noticed = (
+      z: number,
+      options: { dark?: WorldDef['dark'] },
+      tweak?: (s: Setup) => void,
+    ) => {
+      const s = setup(0, z, options);
+      tweak?.(s);
+      for (let t = 1; t <= 12 * 10; t++) {
+        if (runFor(s, 0.1) === 'alert') return t;
+      }
+      return null;
+    };
+    const lit = noticed(-10, {})!;
+    expect(noticed(-10, { dark })!).toBeGreaterThan(lit * 1.8);
+    // past the dark's reach not at all; in the light it does
+    expect(noticed(-20, {})).not.toBeNull();
+    expect(noticed(-20, { dark })).toBeNull();
+    // night vision sees as in the light
+    const goggles = (s: Setup): void => {
+      s.enemy.gear.helmet = {
+        item: 'combat-helmet',
+        count: 1,
+        durability: 50,
+        fitted: { item: 'nvg-monocular', count: 1 },
+      };
+    };
+    expect(noticed(-10, { dark }, goggles)).toBe(noticed(-10, {}, goggles));
+    // the flash of a shot shows you to one that can't hear it, fired away from it
+    const deaf = setup(0, -20, { dark, flags: { deaf: true } });
+    arm(deaf, deaf.player);
+    expect(runFor(deaf, 6)).not.toBe('alert');
+    expect(runFor(deaf, 6, input({ fire: true, yaw: 0 }))).toBe('alert');
   });
 
   it("doesn't see you through smoke", () => {

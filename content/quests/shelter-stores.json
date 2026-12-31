@@ -5,7 +5,7 @@
   "vendor": "medic",
   "requires": ["way-out"],
   "minLevel": 1,
-  "description": "The shelter is running dry. Water and a bandage, found out there: I can't pay what the shops ask.",
+  "description": "The shelter is running dry. Water and a bandage.",
   "objectives": [
     {
       "id": "water",
@@ -14,21 +14,11 @@
       "count": 1,
       "foundInRaid": true
     },
-    {
-      "id": "bandages",
-      "type": "handOver",
-      "item": "bandage",
-      "count": 1,
-      "foundInRaid": true
-    }
+    { "id": "bandages", "type": "handOver", "item": "bandage", "count": 1, "foundInRaid": true }
   ],
   "rewards": {
     "money": 4000,
-    "items": [
-      {
-        "item": "medical-pouch"
-      }
-    ],
+    "items": [{ "item": "medical-pouch" }],
     "rep": 0.1,
     "xp": 800
   }

@@ -16,7 +16,7 @@ import {
   takeSealed,
   thingCount,
 } from './light-bake';
-import { buildMap, showDetail, showSealed } from './map';
+import { buildMap, cullChunks, showDetail, showSealed } from './map';
 import { PropCuller, propColors } from './prop-cull';
 
 // Maps are fetched when first needed (content.ts → ensureMap): all of them, for these.
@@ -264,7 +264,7 @@ describe("a chunk's own key (PF-6)", () => {
   };
   const index = (boxes: BoxDef[]) =>
     new BakeKeys(
-      { environment: {}, world: { boxes, ramps: [], doors: [], glass: [] } } as never,
+      { environment: {}, lamps: [], world: { boxes, ramps: [], doors: [], glass: [] } } as never,
       { chunks: [chunk(0), chunk(500)] } as never,
     );
   const keys = (boxes: BoxDef[]) => {
@@ -294,5 +294,31 @@ describe("a chunk's own key (PF-6)", () => {
     expect(index([box(230.5, 1, 0, 1, 1, 1)]).area(sealed)).not.toBe(a);
     // Out of the box: no matter, whatever the chunk's own key says.
     expect(index([far, box(300, 1, 0, 1, 1, 1)]).area(sealed)).toBe(a);
+  });
+
+  it('leaves out only chunks with nothing in view', () => {
+    const map = loadMap('calder');
+    const view = buildMap(map);
+    const camera = new THREE.PerspectiveCamera(70, 2, 0.1, map.environment.fogFar);
+    camera.position.set(180, 1.7, 75);
+    const p = new THREE.Vector3();
+    let hidden = 0;
+    for (let k = 0; k < 4; k++) {
+      camera.rotation.set(0, (k * Math.PI) / 2, 0);
+      camera.updateMatrixWorld(true);
+      cullChunks(view, camera);
+      for (const o of view.chunks.children) {
+        if (o.visible) continue;
+        hidden++;
+        const at = (o as THREE.Mesh).geometry.getAttribute('position');
+        let seen = 0;
+        for (let i = 0; i < at.count; i++) {
+          p.fromBufferAttribute(at, i).project(camera);
+          if (Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1 && Math.abs(p.z) <= 1) seen++;
+        }
+        expect(seen).toBe(0);
+      }
+    }
+    expect(hidden).toBeGreaterThan(view.chunks.children.length);
   });
 });

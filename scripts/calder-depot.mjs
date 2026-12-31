@@ -11,6 +11,7 @@
 // Its outside is scripts/calder-depot-exterior.mjs. No loot here (scripts/calder-loot.mjs). Map meters.
 import { DEPOT, FOOT, RAMP, STAIR } from './calder-depot-plan.mjs';
 import { depotExterior, sawtooth } from './calder-depot-exterior.mjs';
+import { fitting } from './calder-lights.mjs';
 import { PARTS_KEY } from './calder-loot.mjs';
 import { along, box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { paint } from './mapkit/lettering.mjs';
@@ -155,10 +156,10 @@ export function depot(street) {
   // ------------------------------------------------------------ what's overhead and on the floors
   const fit = [];
   const put = (name, n) => fit.push({ id: id(`fit-${name}-${fit.length + 1}`), ...n });
-  const lamp = (x, z, y, long = 'z', len = 2.4) => {
+  const lamp = (x, z, y, long = 'z', len = 2.4, strength = 1) => {
     const [w, d] = long === 'z' ? [0.14, len / 2] : [len / 2, 0.14];
     put('lamp', drawn(x - w, z - d, x + w, z + d, y - 0.1, y, C.steel));
-    put('lamp', drawn(x - w + 0.03, z - d + 0.05, x + w - 0.03, z + d - 0.05, y - 0.14, y - 0.1, C.lamp));
+    put('lamp', fitting([x - w + 0.03, z - d + 0.05, x + w - 0.03, z + d - 0.05], y - 0.1, C.lamp, F, strength));
   };
   // the traveling crane over the stripping line: rails, brackets, the girder, its trolley and hook
   for (const x of [120.8, 133.5]) {
@@ -182,8 +183,10 @@ export function depot(street) {
   put('duct', drawn(131.4, 236.15, 132.6, 236.75, 3.95, TOP, C.trim));
   // lamps: hung under the deck, and high in the halls
   for (const [x, z, l] of [[108.4, 211.4], [108.4, 218.4], [108.6, 225.4, 'x'], [108.6, 233.2, 'x'], [118, 211, 'x'], [123.4, 213.4], [130, 214.2, 'x'], [125.4, 222.4], [125.4, 230.4], [130.6, 226.4]]) lamp(x, z, CEIL, l);
+  // the bus hall's: under the beams its skylights stand on, over the crane
+  for (const x of [107, 115, 123, 131]) for (const z of [190, 196, 202]) lamp(x, z, TOP - 0.45, 'x', 3, 3.5);
   for (const [x, z] of [[107, 241.4], [107, 247.2], [107, 253], [118.6, 241.4], [118.6, 250.4], [129.4, 240.4], [129.4, 251.6]]) {
-    lamp(x, z, 5.6, 'x', 3);
+    lamp(x, z, 5.6, 'x', 3, 3);
     for (const o of [-1.2, 1.2]) put('hanger', drawn(x + o - 0.015, z - 0.015, x + o + 0.015, z + 0.015, 5.6, TOP, C.dark));
   }
   for (const [x, z] of [[108, 212], [108, 224], [108, 233], [126, 214], [126, 227], [130, 233]]) lamp(x, z, TOP - 0.42, 'x', 3);

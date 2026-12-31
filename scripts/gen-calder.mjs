@@ -36,6 +36,7 @@ import {
   CALDER_SCAV_START_SHARE,
   calderAi,
 } from './calder-ai.mjs';
+import { ceilingLights, darkRooms, lightAreas } from './calder-lights.mjs';
 import { calderLoot, lootFurniture } from './calder-loot.mjs';
 import { market } from './calder-market.mjs';
 import { questMarkers, questZones } from './calder-quests.mjs';
@@ -556,7 +557,13 @@ const map = {
   formatVersion: 4,
   id: 'calder',
   name: 'Calder',
-  environment: { sky: '#a9b4bb', fogNear: 55, fogFar: 150 },
+  environment: {
+    sky: '#a9b4bb',
+    fogNear: 55,
+    fogFar: 150,
+    lightAreas: lightAreas(SLAB),
+    darkRooms: darkRooms(SLAB),
+  },
   terrain: ground.node(C.asphalt, bankHoles(ORIGIN, CELL)),
   hearingScale: 0.6,
   scavStartShare: CALDER_SCAV_START_SHARE,
@@ -648,22 +655,33 @@ mixCars(map.nodes);
   const walk = (list) => {
     for (const n of list) {
       if (n.nodes) walk(n.nodes);
-      if (!/^(box-van(-[a-z-]+)?|armored-van)$/.test(n.prefab ?? '') || n.prefab.endsWith('-closed'))
+      if (
+        !/^(box-van(-[a-z-]+)?|armored-van)$/.test(n.prefab ?? '') ||
+        n.prefab.endsWith('-closed')
+      )
         continue;
       if (OPEN_VANS.has(n.id)) found.add(n.id);
       else n.prefab += '-closed';
     }
   };
   walk(map.nodes);
-  for (const id of OPEN_VANS) if (!found.has(id)) throw new Error(`open van "${id}" isn't on the map`);
+  for (const id of OPEN_VANS)
+    if (!found.has(id)) throw new Error(`open van "${id}" isn't on the map`);
 }
 
-// The loot pass last, over everything built (scripts/calder-loot.mjs).
+// The loot pass, over everything built (scripts/calder-loot.mjs).
 {
   const files = {};
   for (const f of readdirSync(resolve(ROOT, 'content/prefabs')))
     if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
-  calderLoot(map.nodes, lib, lib.loadById(lib.PREFAB_FORMAT, files));
+  const prefabs = lib.loadById(lib.PREFAB_FORMAT, files);
+  calderLoot(map.nodes, lib, prefabs);
+
+  // Then the ceiling lights, hung from what's really over each room (scripts/calder-lights.mjs).
+  const built = lib.loadById(lib.MAP_FORMAT, { 'content/maps/calder.json': map }).get('calder');
+  const compiled = lib.compileMap(built, prefabs);
+  const world = new lib.CollisionWorld(compiled.world);
+  map.nodes.push(group('Ceiling lights', ceilingLights(world, compiled.lamps, SLAB)));
 }
 
 await writeGenerated({ file: MAP_FILE, map, by: fileURLToPath(import.meta.url), root: ROOT, argv });

@@ -142,6 +142,13 @@ export const AI = {
   sprintingRate: 1.3,
   /** Leaning all the way (2026-11-01), less for a part lean: a peek is harder to notice. */
   leaningRate: 0.75,
+  /**
+   * Someone in a room left dark on purpose is noticed at darkRate, and past darkRange not seen
+   * at all, by an enemy without night vision. Firing gives them away until the burst is over:
+   * its flashes light the room.
+   */
+  darkRate: 0.35,
+  darkRange: 14,
   /** An enemy that's already on edge notices faster. */
   waryRate: 1.6,
   /** In view this close is noticed at once. */
@@ -2237,6 +2244,14 @@ const headPoint = { x: 0, y: 0, z: 0 };
 const chestPoint = { x: 0, y: 0, z: 0 };
 
 /**
+ * Whether it has just fired, its burst not yet over (recoil.ts): its flashes show it in the
+ * dark. Not the gun's cooldown, which can be out every time sight looks, the two in step.
+ */
+function flashing(e: Character): boolean {
+  return !!e.recoil && e.recoil.shots > 0;
+}
+
+/**
  * How fast it notices e (per second), or 0 if it can't see e: not through smoke
  * (2026-10-31).
  */
@@ -2255,6 +2270,9 @@ function sightRate(
   const dz = e.z - oz;
   const across = hypot(dx, dz);
   if (across > AI.sightRange) return 0;
+  const dark =
+    world.isDark(e.x, e.y + 1, e.z) && !flashing(e) && c.gear.helmet?.fitted === undefined;
+  if (dark && across > AI.darkRange) return 0;
   const ahead = across > 1e-6 ? (dx * -dsin(c.yaw) + dz * -dcos(c.yaw)) / across : 1;
   const halfFov = ai.skill.fov === undefined ? HALF_FOV_COS : dcos((ai.skill.fov / 2) * DEG);
   if (ahead < halfFov) return 0;
@@ -2274,6 +2292,7 @@ function sightRate(
   if (d < AI.instantRange) return Infinity;
 
   let rate = 1 / AI.reaction;
+  if (dark) rate *= AI.darkRate;
   if (d > AI.nearRange) rate *= dpow(AI.nearRange / d, AI.farFalloff);
   if (ahead < CENTER_COS) {
     const edge = (CENTER_COS - ahead) / (CENTER_COS - halfFov);

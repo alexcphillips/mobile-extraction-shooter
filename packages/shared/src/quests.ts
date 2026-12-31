@@ -98,12 +98,11 @@ function targetText(targets: readonly string[] | undefined, n: number): string {
   return targets.map((t) => plural(n, words(t))).join(' or ');
 }
 
-/** The conditions as words after the objective: " with the AK, to the head". */
+/** The conditions as words after the objective: " on Calder, with the AK, to the head". */
 export function conditionsText(items: ItemDb, c: QuestConditions | undefined): string {
   if (!c) return '';
   const name = (id: string): string => items.get(id)?.name ?? id;
   const out: string[] = [];
-  if (c.map) out.push(`on ${mapWords(c.map)}`);
   if (c.zone) out.push(`from ${words(c.zone.zone)}`);
   if (c.weapons) out.push(`with ${c.weapons.map(name).join(' or ')}`);
   if (c.attachments) out.push(`fitted with ${c.attachments.map(name).join(' and ')}`);
@@ -119,7 +118,7 @@ export function conditionsText(items: ItemDb, c: QuestConditions | undefined): s
     out.push(
       `while ${c.status.map((s) => (s === 'brokenLimb' ? 'with a broken limb' : s)).join(' and ')}`,
     );
-  return out.length ? `, ${out.join(', ')}` : '';
+  return (c.map ? ` on ${mapWords(c.map)}` : '') + out.map((w) => `, ${w}`).join('');
 }
 
 /** The modifiers as words: " in one raid, and get out, without killing scavs". */

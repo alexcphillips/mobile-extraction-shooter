@@ -7,7 +7,7 @@
 import type { CompiledMap, NavGrid } from '@mes/shared';
 import * as THREE from 'three';
 import { FOV } from '../hud/optic';
-import { buildMap, showDetail } from '../render/map';
+import { buildMap, cullChunks, showDetail } from '../render/map';
 import { PropCuller } from '../render/prop-cull';
 import { mainComponent } from './measure';
 
@@ -71,6 +71,7 @@ export function measureCost(
       frustum.setFromProjectionMatrix(m);
       culler.update(camera);
       showDetail(view, camera.position);
+      cullChunks(view, camera);
       let n = 0;
       let t = 0;
       for (const { mesh, sphere, per } of meshes) {

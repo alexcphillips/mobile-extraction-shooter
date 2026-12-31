@@ -714,6 +714,25 @@ const glassSchema = z.strictObject({
 });
 
 /**
+ * A light on a ceiling (docs/features/lighting.md): a glowing panel, pos the middle of its
+ * underside, shining down. It lights only the baked light, and only inside the map's
+ * lightAreas; it's drawn at its own color, never shaded, and never solid. An optional kind
+ * of node, so still the same format.
+ */
+const lampSchema = z.strictObject({
+  type: z.literal('lamp'),
+  id: idSchema.optional(),
+  pos: vec3,
+  yaw: angle,
+  /** Width (x) and depth (z). */
+  size: z.tuple([positive, positive]),
+  /** The glowing face's color. The light itself is white. */
+  color: colorRefSchema,
+  /** How much light it gives: 1, the default, lights the floor of a 4 m room well. */
+  strength: positive.optional(),
+});
+
+/**
  * Barbed wire (TU-2, 2026-11-09; design.md → Tutorial): a box you can't see or bump into,
  * pos the middle of its base. Touching it, standing, crouched or prone, starts a light
  * bleed, once each time you go in. Draw the coils beside it with collide: false shapes.
@@ -758,6 +777,7 @@ export const nodeSchema: z.ZodDiscriminatedUnion<
     typeof doorSchema,
     typeof moverSchema,
     typeof glassSchema,
+    typeof lampSchema,
     typeof wireSchema,
     typeof waterSchema,
     typeof playerSpawnSchema,
@@ -783,6 +803,7 @@ export const nodeSchema: z.ZodDiscriminatedUnion<
   doorSchema,
   moverSchema,
   glassSchema,
+  lampSchema,
   wireSchema,
   waterSchema,
   playerSpawnSchema,
@@ -973,6 +994,24 @@ export const mapLightSchema = z.strictObject({
 });
 export type MapLight = z.infer<typeof mapLightSchema>;
 
+/**
+ * A box of the map lit by the indoor rules (docs/features/lighting.md): lamps, light bounced
+ * from room to room, ceilings as dark as their room, and its own minimum. Everywhere else
+ * keeps the open-air rules. Usually one building's inside.
+ */
+export const lightAreaSchema = z
+  .strictObject({
+    min: vec3,
+    max: vec3,
+    /** The share of the sky's light its darkest corner keeps, 0 to 1. */
+    floor: finite.refine((n) => n >= 0 && n <= 1, 'must be in [0, 1]'),
+  })
+  .refine((a) => a.min.every((v, k) => v < a.max[k]!), 'min must be under max');
+export type LightArea = z.infer<typeof lightAreaSchema>;
+
+export const darkRoomSchema = z.strictObject({ min: vec3, max: vec3 });
+export type DarkRoom = z.infer<typeof darkRoomSchema>;
+
 export const mapSchema = z
   .strictObject({
     formatVersion: z.literal(MAP_FORMAT_VERSION),
@@ -983,6 +1022,13 @@ export const mapSchema = z
       fogNear: positive,
       fogFar: positive,
       light: mapLightSchema.optional(),
+      /** An optional field, so still format 4. */
+      lightAreas: z.array(lightAreaSchema).optional(),
+      /**
+       * Rooms left dark on purpose, as boxes: the AI sees less of who's in one. A test holds
+       * them to the light really baked. An optional field, so still format 4.
+       */
+      darkRooms: z.array(darkRoomSchema).optional(),
     }),
     terrain: terrainSchema,
     /** Water over the whole map, as one `water` node covering the terrain would be. */

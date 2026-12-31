@@ -12,6 +12,7 @@
 // (scripts/calder-hotel-plan.mjs): change the plan, not this builder. What the plan closes
 // off is solid.
 import { HOTEL } from './calder-hotel-plan.mjs';
+import { fitting } from './calder-lights.mjs';
 import { COMMAND_KEY } from './calder-loot.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
@@ -272,6 +273,10 @@ export function hotel(street) {
   // command room's side table and its screen, which the loot pass dresses (calder-loot)
   furniture.push(
     ...[108, 116].map((z, k) => prefab('chandelier', 168, z, { id: id(`ballroom-chandelier-${k + 1}`) }, TOP)),
+    ...[108, 116].map((z, k) => ({
+      id: id(`ballroom-chandelier-light-${k + 1}`),
+      ...fitting([167.85, z - 0.15, 168.15, z + 0.15], TOP - 1.33, '#fbeed2', F, 4),
+    })),
     prefab('notice-board', 199.5, 112.88, { id: id('waiting-notice-board'), yaw: 180 }, F),
     prefab('notice-board', 172.88, 89, { id: id('command-notice-board'), yaw: -90 }, U),
     prefab('notice-board', 191.88, 89.4, { id: id('hall-notice-board'), yaw: -90 }, U),

@@ -4,21 +4,11 @@
   "name": "Way out",
   "vendor": "armorer",
   "minLevel": 1,
-  "description": "Gear's no use to someone who doesn't come back. Go into Calder and get out alive. That's all.",
-  "objectives": [
-    {
-      "id": "out",
-      "type": "survive",
-      "map": "calder"
-    }
-  ],
+  "description": "Gear's no use to someone who doesn't come back. Go into Calder and get out alive.",
+  "objectives": [{ "id": "out", "type": "survive", "map": "calder" }],
   "rewards": {
     "money": 4000,
-    "items": [
-      {
-        "item": "small-backpack"
-      }
-    ],
+    "items": [{ "item": "small-backpack" }],
     "rep": 0.1,
     "xp": 800
   }
