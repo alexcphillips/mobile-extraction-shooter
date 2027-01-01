@@ -23,6 +23,8 @@ export interface GameBody {
   light(standing: StandingLight, dt: number): void;
   readonly laserCount: number;
   laserRay(i: number, from: THREE.Vector3, dir: THREE.Vector3): void;
+  /** Its flashlight's lens in the world, as its gun was last drawn; false without one. */
+  lightLens(out: THREE.Vector3): boolean;
   readonly suppressed: boolean;
   fired(): void;
   hit(): void;

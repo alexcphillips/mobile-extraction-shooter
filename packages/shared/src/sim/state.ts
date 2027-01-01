@@ -133,6 +133,8 @@ export interface Character {
   swing: number;
   /** Seconds until it can throw another grenade; missing (as in older saves) is 0. */
   throwCooldown?: number;
+  /** Seconds until its gun's laser or light can be switched again; missing is 0. */
+  switchWait?: number;
   /** The med it's using, or null. */
   using: MedUse | null;
   /**
@@ -245,7 +247,17 @@ export type SimEvent =
   | CalloutEvent
   | VoiceEvent
   | WireEvent
-  | PainEvent;
+  | PainEvent
+  | ClickEvent;
+
+/** A gun's laser or flashlight switched on or off: a quiet click at the gun. Not for the AI. */
+export interface ClickEvent {
+  type: 'click';
+  by: EntityId;
+  x: number;
+  y: number;
+  z: number;
+}
 
 /**
  * An admin gun's shot (WeaponDef.spawns) asking for an enemy of that type here, facing
@@ -393,7 +405,7 @@ export interface PlayerInput {
    * riding on it (`optic.alt`). Ignored without one.
    */
   sight?: boolean;
-  /** Switch the gun's lasers on or off (a press). Ignored without one. */
+  /** Switch the gun's laser or flashlight (a press): see switchRail. Ignored without one. */
   laser?: boolean;
   /** Start using a carried med (a press), or stop using one. */
   use?: MedRef | 'cancel' | null;
@@ -511,6 +523,7 @@ const CHARACTER_OPTIONAL = [
   'raised',
   'aimMove',
   'throwCooldown',
+  'switchWait',
   'load',
   'burden',
   'stamina',

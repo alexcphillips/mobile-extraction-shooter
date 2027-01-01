@@ -37,6 +37,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☐ **combat**: guns, attachments, recoil, aiming, grenades, melee
   - ☑ [magazine-check](features/magazine-check.md): holding reload to see roughly how full the magazine is
   - ◐ [reloading](features/reloading.md): reloading from loose rounds, no magazine items, enemies' ammo (started: the rules; the work is roadmap ID-10)
+- ☑ [flashlights](features/flashlights.md): lights on guns, who sees them, and glare
 - ☑ [weapon-stats](features/weapon-stats.md): the shown gun stats, points, and what attachments may change (split from combat)
 - ☐ **damage-and-health**: hit zones, armor, limbs, meds, timed effects
 - ◐ [character-body](features/character-body.md): our body, skeleton, clips and gun actions (started: gun actions)

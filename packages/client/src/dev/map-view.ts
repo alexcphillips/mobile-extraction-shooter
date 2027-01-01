@@ -3,6 +3,7 @@ import { CollisionWorld } from '@mes/shared';
 import { loadItems, loadMap } from '../content';
 import { characterMaterial, cloneCharacter, loadCharacter } from '../render/character';
 import { FLASH, Flashes } from '../render/flashes';
+import { Flashlights } from '../render/flashlights';
 import { GrenadeViews } from '../render/grenades';
 import { StandingLight, indoorLight } from '../render/light-bake';
 import { buildMap, cullChunks, showDetail, type MapView } from '../render/map';
@@ -17,6 +18,8 @@ import { buildMap, cullChunks, showDetail, type MapView } from '../render/map';
  * brightest at each point (LT-4); ?flashes=boom:x,y,z an explosion's, with a frag's
  * fireball and shockwave nearly full grown. Far chunks are drawn
  * without their small detail, as the raid draws them (PF-6, showDetail); ?detail=all keeps it.
+ * ?lights=x,y,z,tx,ty,tz;… shines a flashlight from each point toward another, as another
+ * player's: its light, lens and glare; ?torch=1 shines your own, from the camera.
  * window.mapView.look(cx, cy, cz, tx, ty, tz) puts the camera there and draws a frame.
  */
 
@@ -86,6 +89,28 @@ export async function startMapView(canvas: HTMLCanvasElement): Promise<void> {
   }
   flashes.update(1e12, camera.position);
   blasts.update(1e12 + 250, 1);
+  const flashlights = new Flashlights(world);
+  const eyeLight = new StandingLight(world, map.environment.light, indoorLight(map));
+  eyeLight.on = baked;
+  const beams = (q.get('lights') ?? '')
+    .split(';')
+    .filter(Boolean)
+    .map((l) => {
+      const [x, y, z, tx, ty, tz] = l.split(',').map(Number) as number[];
+      const at = new THREE.Vector3(x, y, z);
+      return { at, dir: new THREE.Vector3(tx, ty, tz).sub(at).normalize() };
+    });
+  const shineAll = (): void => {
+    // long enough for every light's rays and the glare to settle
+    for (let i = 0; i < 40; i++) {
+      flashlights.begin();
+      if (q.has('torch'))
+        flashlights.add(0, true, camera.position, camera.getWorldDirection(new THREE.Vector3()));
+      beams.forEach((b, k) => flashlights.add(k + 1, false, b.at, b.dir));
+      const { x, y, z } = camera.position;
+      flashlights.update(0.05, camera, eyeLight.at(x, y, z), []);
+    }
+  };
   window.mapView = {
     baked,
     scene,
@@ -101,7 +126,11 @@ export async function startMapView(canvas: HTMLCanvasElement): Promise<void> {
       if (!allDetail) showDetail(view, camera.position);
       camera.updateMatrixWorld();
       cullChunks(view, camera);
+      shineAll();
+      renderer.autoClear = true;
       renderer.render(scene, camera);
+      renderer.autoClear = false;
+      if (flashlights.dazzles) renderer.render(flashlights.glare, camera);
     },
   };
 }

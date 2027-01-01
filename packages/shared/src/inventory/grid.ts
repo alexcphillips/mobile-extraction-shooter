@@ -29,6 +29,8 @@ export interface Item {
   folded?: true;
   /** Guns: its lasers are switched off: no beam, and none of their mods. Left out, on. */
   laserOff?: true;
+  /** Guns: its flashlight is switched on. Left out, off. */
+  lightOn?: true;
   /**
    * Guns: which of its sights it's aimed with, an index into sightsOf (a scope's red dot
    * on top is 1); left out, the first. Cleared when the optic comes off or is swapped.

@@ -50,6 +50,9 @@ import {
   type PlayerInput,
   type Zone,
   heldWeapon,
+  lightAim,
+  lightShines,
+  type LightAim,
   jumpAt,
   statAt,
   weaponStats,
@@ -181,6 +184,7 @@ import { Lasers } from '../render/lasers';
 import { Viewmodel } from '../render/viewmodel';
 import { Shading, StandingLight, indoorLight } from '../render/light-bake';
 import { FLASH, Flashes } from '../render/flashes';
+import { Flashlights } from '../render/flashlights';
 import { DynamicResolution } from '../render/dynamic-resolution';
 import { useQuietSorts } from '../render/render-sort';
 import { settings } from '../settings';
@@ -527,6 +531,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const gunShading = new Shading();
   // Shots and explosions light the world for a moment (LT-4).
   const flashes = new Flashes(world);
+  const flashlights = new Flashlights(world);
   void mapView.baked.then((ok) => {
     if (!ok) return;
     standing.on = true;
@@ -949,6 +954,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   /** How far a laser reaches (m), and how far away someone else's is drawn. */
   const LASER_RANGE = 100;
   const LASER_SEEN = 60;
+  /** How many times worse a flashlight dazzles through night vision. */
+  const NIGHT_GLARE = 1.8;
   const laserHit = createRayHit();
   const laserFrom = new THREE.Vector3();
   const laserDir = new THREE.Vector3();
@@ -980,6 +987,36 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       const d = laserReach(x, y, z, laserDir.x, laserDir.y, laserDir.z, c.id);
       lasers.add(x, y, z, laserDir.x, laserDir.y, laserDir.z, d);
     }
+  }
+  const lightAt = new THREE.Vector3();
+  const lightDir = new THREE.Vector3();
+  const lightFrom: LightAim = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 };
+  /** Someone else's flashlight, from the lens on their gun when they're in view. */
+  function bodyLight(c: Character, body: GameBody, viewer: Character): void {
+    if (c === viewer || !lightShines(c)) return;
+    const a = lightAim(c, lightFrom);
+    const drawn =
+      body.root.visible &&
+      frustum.containsPoint(lightAt.set(a.x, a.y, a.z)) &&
+      body.lightLens(lightAt);
+    if (!drawn) lightAt.set(a.x, a.y, a.z);
+    // A gun held through a wall doesn't light the far side: back to this side of it.
+    const ex = eyeX(c);
+    const ey = eyeHeight(c);
+    const ez = eyeZ(c);
+    lightDir.set(lightAt.x - ex, lightAt.y - ey, lightAt.z - ez);
+    const out = lightDir.length();
+    if (out > 1e-3) {
+      lightDir.divideScalar(out);
+      const d = world.raycast(ex, ey, ez, lightDir.x, lightDir.y, lightDir.z, out + 0.05);
+      if (d < out + 0.05) lightAt.set(ex, ey, ez).addScaledVector(lightDir, Math.max(0, d - 0.05));
+    }
+    aimLight(a.yaw, a.pitch);
+    flashlights.add(c.id, false, lightAt, lightDir);
+  }
+  function aimLight(yaw: number, pitch: number): void {
+    const cp = Math.cos(pitch);
+    lightDir.set(-Math.sin(yaw) * cp, Math.sin(pitch), -Math.cos(yaw) * cp);
   }
   /** Keeps a marker about the same size on screen at any distance. */
   function placeMarker(m: THREE.Mesh, x: number, y: number, z: number, size: number): void {
@@ -1336,7 +1373,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       .then((ui) => {
         // The next raid starts from the page.
         ui.showResults(el.results, result, items, () =>
-          tutorialMode ? (flashes.clear(), tutorialMode.leave()) : location.reload(),
+          tutorialMode
+            ? (flashes.clear(), flashlights.clearAll(), tutorialMode.leave())
+            : location.reload(),
         );
         // Nothing more to play: stop drawing.
         pause.set('ended', true);
@@ -1987,6 +2026,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     gunCamera.position.copy(camera.position);
     gunCamera.quaternion.copy(camera.quaternion);
     renderer.render(viewmodel.scene, gunCamera);
+    if (flashlights.dazzles) renderer.render(flashlights.glare, camera);
   }
 
   // The items lying about are built now, not in the first tick, where building every loose
@@ -2004,7 +2044,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   lasers.begin(camera);
   lasers.add(camera.position.x, camera.position.y, camera.position.z, 0, 0, -1, 1);
   lasers.end();
+  flashlights.warm(true);
   render();
+  flashlights.warm(false);
   grenades.warm(false);
   lasers.begin(camera);
   lasers.end();
@@ -2202,6 +2244,24 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       bodyLasers(enemies[enI]!.c, enemies[enI]!.body, v);
     for (let oi = 0; oi < others.length; oi++) bodyLasers(others[oi]!.c, others[oi]!.body, v);
     lasers.end();
+    // Flashlights: yours from your eye, where your gun points, aside with the gun lowered.
+    flashlights.begin();
+    if (alive && lightShines(v)) {
+      const down = Math.max(running, lowered, w?.reloading ? 0.5 : 0);
+      aimLight(aimYaw + 0.5 * down, Math.max(-1.5, aimPitch - 0.6 * down));
+      flashlights.add(v.id, true, camera.position, lightDir);
+    }
+    for (let enI = 0; enI < enemies.length; enI++)
+      bodyLight(enemies[enI]!.c, enemies[enI]!.body, v);
+    for (let oi = 0; oi < others.length; oi++) bodyLight(others[oi]!.c, others[oi]!.body, v);
+    flashlights.update(
+      dtMs / 1000,
+      camera,
+      standing.on ? gunShading.value : 1,
+      sim.smokes,
+      nvFor ? NIGHT_GLARE : 1,
+      alive && !ended,
+    );
     effects.update(performance.now());
     grenades.update(performance.now(), alpha);
     // Wearing a mask (AI-7, Jug's): the view's edges hidden and every sound muffled, until

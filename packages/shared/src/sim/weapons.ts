@@ -46,6 +46,7 @@ import {
 import { cameOffGun } from './raid';
 import { GLASS, breakGlass, glassHit } from './glass';
 import { createCharacterHit, isArm, raycastCharacters } from './hit-zones';
+import { FLASHLIGHT } from './flashlight';
 import { RECOIL, kickRecoil, settleRecoil } from './recoil';
 import { STAMINA, staminaBreath } from './stamina';
 import {
@@ -474,6 +475,7 @@ export function detach(w: WeaponState, items: ItemDb, slot: AttachmentSlot): num
   setPartMark(w, slot, undefined);
   if (slot === 'stock') delete w.folded;
   if (!hasLaser(w, items)) delete w.laserOff;
+  if (!hasLight(w, items)) delete w.lightOn;
   if (isSightSlot(slot)) delete w.sight;
   return changesRounds(items, slot, was, null) ? magazineChanged(w, items) : 0;
 }
@@ -520,6 +522,28 @@ export function toggleLaser(w: Item, items: ItemDb): boolean {
   if (!hasLaser(w, items)) return false;
   if (w.laserOff) delete w.laserOff;
   else w.laserOff = true;
+  return true;
+}
+
+/** Whether a gun has a flashlight fitted: an attachment whose model has a light point. */
+export function hasLight(w: Item, items: ItemDb): boolean {
+  for (const slot of ATTACHMENT_SLOTS) {
+    const id = w.attachments?.[slot];
+    if (id && attachmentDef(items, id).model.light) return true;
+  }
+  return false;
+}
+
+/**
+ * The laser button: switches the gun's laser or its flashlight. A gun with both (two rails)
+ * steps through laser, both, light, neither. Returns whether anything changed.
+ */
+export function switchRail(w: Item, items: ItemDb): boolean {
+  if (!hasLight(w, items)) return toggleLaser(w, items);
+  // With both, the light turns on every other press, the laser switches on the ones between.
+  if (hasLaser(w, items) && !!w.lightOn === !w.laserOff) return toggleLaser(w, items);
+  if (w.lightOn) delete w.lightOn;
+  else w.lightOn = true;
   return true;
 }
 
@@ -821,7 +845,13 @@ export function updateWeapon(
   c.aim = Math.max(0, Math.min(1, c.aim + (aiming ? aimStep : -aimStep)));
   updateSway(swayTick, c, s.aimTime, s.points.handling, aiming, !!input?.breathe, s.hipSpread);
   if (input?.sight) switchSight(w, items);
-  if (input?.laser) toggleLaser(w, items);
+  if (c.switchWait) c.switchWait = Math.max(0, c.switchWait - DT);
+  if (input?.laser && !c.switchWait && switchRail(w, items)) {
+    c.switchWait = FLASHLIGHT.switchDelay;
+    // Predicting, your own click comes from your gun's change (audio/cues.ts), as here.
+    if (!predict)
+      state.events.push({ type: 'click', by: c.id, x: c.x, y: eyeHeight(c) - 0.3, z: c.z });
+  }
 
   if (w.reloading > 0) {
     w.reloading -= DT;

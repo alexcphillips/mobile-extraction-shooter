@@ -225,6 +225,8 @@ export function attachmentSection(ctx: PanelContext): Section {
     },
   ];
   if (a.optic) lines.push({ label: 'Zoom', value: `${a.optic.zoom}×` });
+  if (a.model.light)
+    lines.push({ label: 'Light', value: 'Lights the dark and dazzles, but shows where you are' });
   if (a.capacity !== undefined) lines.push({ label: 'Holds', value: `${a.capacity} rounds` });
   if (a.stock)
     lines.push({

@@ -293,6 +293,8 @@ export const attachmentModelSchema = z.strictObject({
   grip: vec3Schema.optional(),
   /** Lasers: where the beam leaves (it runs along −z), from its origin. */
   laser: vec3Schema.optional(),
+  /** Flashlights: the lens, where its light leaves (along −z), from its origin. */
+  light: vec3Schema.optional(),
   /** Stocks that fold by themselves (WF-1): how, from its origin. */
   fold: foldSchema.optional(),
   /**

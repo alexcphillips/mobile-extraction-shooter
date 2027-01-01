@@ -125,7 +125,7 @@ export class Controls {
   breathe = false;
   /** The sight button: switch a two-sight optic's sight (V, D-pad up or its button, while aimed). */
   sight = false;
-  /** The laser button: switch the gun's lasers on or off (L, D-pad down or its button). */
+  /** The laser button: switch the gun's laser or flashlight (L, D-pad down or its button). */
   laser = false;
   /** A debug action (0 or 1), or -1. */
   debug = -1;

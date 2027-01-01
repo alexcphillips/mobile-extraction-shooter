@@ -67,6 +67,10 @@ interface Track {
   reloading: boolean;
   using: string | null;
   draw: number;
+  /** The gun in hand and what's switched on on it: the player's own click. */
+  gun: string | undefined;
+  laserOff: boolean;
+  lightOn: boolean;
 }
 
 /** Heavy breathing when badly hurt (PS-1): seconds between breaths, and before the first. */
@@ -251,6 +255,10 @@ export class SoundCues {
         if (caller && id) this.at(id, caller.x, caller.y + MOVEMENT.standHeight - 0.2, caller.z);
         return;
       }
+      case 'click':
+        // Your own is heard as your gun changes (watch), ahead of the raid server's word.
+        if (!own) this.at(S.railClick, e.x, e.y, e.z);
+        return;
       case 'pain': {
         // A blacked stomach groaning (GZ-3): yours in your head, anyone else's where they are.
         const who = entityById(sim, e.by);
@@ -277,7 +285,18 @@ export class SoundCues {
   private watch(c: Character, own: boolean): void {
     let t = this.tracks.get(c.id);
     if (!t) {
-      t = { stride: 0, steps: 0, footfalls: 0, climbed: 0, reloading: false, using: null, draw: 0 };
+      t = {
+        stride: 0,
+        steps: 0,
+        footfalls: 0,
+        climbed: 0,
+        reloading: false,
+        using: null,
+        draw: 0,
+        gun: undefined,
+        laserOff: false,
+        lightOn: false,
+      };
       this.tracks.set(c.id, t);
     }
     const speed = hypot(c.vx, c.vz);
@@ -329,6 +348,22 @@ export class SoundCues {
       else this.at(id, c.x, c.y + CHEST, c.z);
     }
     t.reloading = reloading;
+
+    if (own) {
+      const laserOff = !!w?.laserOff;
+      const lightOn = !!w?.lightOn;
+      // Changed on the same gun, not a gun taken out or a part taken off.
+      if (
+        w &&
+        w.item === t.gun &&
+        c.switchWait &&
+        (laserOff !== t.laserOff || lightOn !== t.lightOn)
+      )
+        this.sound.play(S.railClick);
+      t.gun = w?.item;
+      t.laserOff = laserOff;
+      t.lightOn = lightOn;
+    }
 
     const using = c.using?.item ?? null;
     if (using && using !== t.using) {

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { addItem, createGrid } from '../inventory/grid';
 import { createItem } from '../sim/create-item';
-import { equip } from '../sim/gear';
+import { equip, heldWeapon } from '../sim/gear';
+import { giveWeapon } from '../sim/weapons';
 import type { LootContainer } from '../sim/looting';
 import { createState, spawnCharacter, type PlayerInput, type SimState } from '../sim/state';
 import { step } from '../sim/step';
@@ -114,6 +115,34 @@ describe("a player's view of the raid", () => {
       .get(me.id)!
       .e.filter((e) => e.type === 'damage');
     expect(seen).toEqual([hit(me.id), { ...hit(hidden.id), absorbed: 0, wear: 0 }]);
+  });
+
+  it('sends someone out of sight while their flashlight falls on something in view', () => {
+    const { me, hidden, tick, mine, events } = setup();
+    // behind the wall's end, shining past it onto the open ground on my side
+    hidden.x = 22;
+    giveWeapon(hidden, items, 'rifle', ['light'], 'round');
+    const there = () => mine().entities.find((e) => e.id === hidden.id);
+    const run = (n: number, inp: Partial<PlayerInput>) => {
+      for (let i = 0; i < n; i++) tick({ [hidden.id]: { ...still, pitch: -0.15, ...inp } });
+    };
+    run(20, {});
+    expect(there()).toBeUndefined();
+    run(1, { laser: true });
+    run(VIEW.recheck, {});
+    expect(heldWeapon(there()!)!.lightOn).toBe(true);
+    // turned away, it lights nothing I see: gone again
+    run(VIEW.recheck + VIEW.grace + 1, { yaw: Math.PI });
+    expect(there()).toBeUndefined();
+    // too far off to hear the switch; close by I do, without being told who
+    expect(events.some((e) => (e as { type: string }).type === 'click')).toBe(false);
+    me.z = 3;
+    hidden.x = 0;
+    hidden.z = 7;
+    run(1, { yaw: Math.PI, laser: true });
+    expect(events.filter((e) => (e as { type: string }).type === 'click')).toMatchObject([
+      { by: -1 },
+    ]);
   });
 
   it('sends a grenade only to those who see it, and its thrower (C21)', () => {

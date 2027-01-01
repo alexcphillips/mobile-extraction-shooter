@@ -116,7 +116,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 ### Seeing into the dark
 
 - **Someone in a dark room is seen later, and from across it not at all** *(the user's go-ahead: bots saw as well in the dark as in the light)*. It's where the target stands that counts, not the enemy: from inside the dark, a lit hall is in plain sight. Only the rooms a map names (`environment.darkRooms`, lighting.md) are dark to it, and the numbers are `AI.darkRate` and `AI.darkRange`.
-- **Firing undoes it** until the burst is over, as the flashes do for a player, **and so does night vision** on the enemy's helmet.
+- **Firing undoes it** until the burst is over, as the flashes do for a player, **and so does your flashlight** while it's on (flashlights.md), **and night vision** on the enemy's helmet.
 - **It's only sight.** Steps, doors and shots are heard in the dark as anywhere, and what it has already seen it remembers.
 
 ### Reading a fight (PMCs)

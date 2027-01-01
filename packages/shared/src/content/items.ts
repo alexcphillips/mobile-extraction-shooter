@@ -1008,6 +1008,10 @@ const attachmentSchema = z
     message: 'foregrips need a support point, and only they may have one',
     path: ['model', 'support'],
   })
+  .refine((a) => a.slot === 'rail' || !a.model.light, {
+    message: 'only a rail item is a flashlight',
+    path: ['model', 'light'],
+  })
   .refine((a) => a.slot === 'grip' || !a.model.grip, {
     message: 'only a rear grip has a grip point',
     path: ['model', 'grip'],

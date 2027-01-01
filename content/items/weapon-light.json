@@ -1,0 +1,78 @@
+{
+  "formatVersion": 19,
+  "id": "weapon-light",
+  "name": "Rail flashlight",
+  "shortName": "Flashlight",
+  "type": "attachment",
+  "size": [1, 1],
+  "value": 4600,
+  "weight": 0.13,
+  "rarity": "common",
+  "slot": "rail",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.002, 0.004],
+        "size": [0.024, 0.024, 0.026],
+        "color": "#3a3d40",
+        "name": "clamp"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.002, 0.008],
+        "pitch": 90,
+        "radius": 0.0105,
+        "height": 0.06,
+        "color": "#2b2d2f",
+        "name": "body"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.002, 0.019],
+        "pitch": 90,
+        "radius": 0.0116,
+        "height": 0.006,
+        "color": "#3a3d40",
+        "name": "grip ring"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.002, -0.0325],
+        "pitch": 90,
+        "radius": 0.0155,
+        "height": 0.023,
+        "color": "#1d1f21",
+        "name": "head"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.002, -0.043],
+        "pitch": 90,
+        "radius": 0.0165,
+        "height": 0.004,
+        "color": "#3a3d40",
+        "name": "bezel"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.002, -0.0455],
+        "pitch": 90,
+        "radius": 0.0125,
+        "height": 0.002,
+        "color": "#f3f0df",
+        "name": "lens"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.002, 0.0405],
+        "pitch": 90,
+        "radius": 0.0085,
+        "height": 0.006,
+        "color": "#161719",
+        "name": "tail switch"
+      }
+    ],
+    "light": [0, 0.002, -0.047]
+  }
+}

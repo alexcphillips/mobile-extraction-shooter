@@ -39,6 +39,8 @@ export const GAME_SOUNDS = {
   heavyBreath: 'heavy-breathe',
   /** Taking out what's in your hands. */
   draw: 'draw',
+  /** A gun's laser or flashlight switched. */
+  railClick: 'rail-click',
   /** Each second of the extraction countdown, and getting out. */
   extractTick: 'extract-tick',
   extracted: 'extracted',

@@ -16,6 +16,7 @@ import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
 import { closeDoor, doorAhead, doorSide, openDoorAhead, shuts, useDoor } from './doors';
 import { factionOf, hostile } from './factions';
+import { lightShines } from './flashlight';
 import { breakGlass, glassHit } from './glass';
 import {
   GRENADE,
@@ -2271,7 +2272,10 @@ function sightRate(
   const across = hypot(dx, dz);
   if (across > AI.sightRange) return 0;
   const dark =
-    world.isDark(e.x, e.y + 1, e.z) && !flashing(e) && c.gear.helmet?.fitted === undefined;
+    world.isDark(e.x, e.y + 1, e.z) &&
+    !flashing(e) &&
+    !lightShines(e) &&
+    c.gear.helmet?.fitted === undefined;
   if (dark && across > AI.darkRange) return 0;
   const ahead = across > 1e-6 ? (dx * -dsin(c.yaw) + dz * -dcos(c.yaw)) / across : 1;
   const halfFov = ai.skill.fov === undefined ? HALF_FOV_COS : dcos((ai.skill.fov / 2) * DEG);

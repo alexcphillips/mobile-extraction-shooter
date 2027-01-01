@@ -24,6 +24,9 @@
 //                 as a raid draws a character there.
 // --flashes x,y,z;boom:x,y,z  with --game: a shot's flash (or with boom:, an explosion's) at
 //                 its brightest at each point; boom: draws its fireball and shockwave too.
+// --lights x,y,z,tx,ty,tz;...  with --game: another player's flashlight at each point, shining
+//                 toward the second, with its lens and its glare as the camera gets it.
+// --torch         with --game: your own flashlight on, from the camera.
 /* global window, document -- page.evaluate runs these in the browser */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync } from 'node:fs';
@@ -39,10 +42,12 @@ const ref = flag('--before');
 const bodies = flag('--bodies');
 const flashes = flag('--flashes');
 const light = flag('--light');
+const lights = flag('--lights');
+const torch = args.includes('--torch');
 const bakePair = args.includes('--bake-pair');
 const detailPair = args.includes('--detail-pair');
-const game = bakePair || detailPair || !!light || args.includes('--game');
-for (const f of ['--bake-pair', '--detail-pair', '--game'])
+const game = bakePair || detailPair || !!light || !!lights || torch || args.includes('--game');
+for (const f of ['--torch', '--bake-pair', '--detail-pair', '--game'])
   if (args.includes(f)) args.splice(args.indexOf(f), 1);
 if ([bakePair, detailPair, !!ref].filter(Boolean).length > 1) {
   console.error('map-shot: --bake-pair, --detail-pair and --before each make the pair; use one');
@@ -144,7 +149,9 @@ async function openEditor(fromRef) {
       (bakePair && fromRef ? '&bake=0' : '') + (detailPair && fromRef ? '&detail=all' : '');
     const at =
       (bodies ? `&bodies=${encodeURIComponent(bodies)}` : '') +
-      (flashes ? `&flashes=${encodeURIComponent(flashes)}` : '');
+      (flashes ? `&flashes=${encodeURIComponent(flashes)}` : '') +
+      (lights ? `&lights=${encodeURIComponent(lights)}` : '') +
+      (torch ? '&torch=1' : '');
     await page.goto(`${base}/map-view?map=${map}${bake}${at}`, {
       waitUntil: 'domcontentloaded',
       timeout: 120000,

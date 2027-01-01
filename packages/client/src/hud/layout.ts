@@ -61,7 +61,7 @@ export const CONTROLS: readonly ControlDef[] = [
   { id: 'breathe', label: 'breathe', size: 46, x: 0.71, y: 0.67 },
   // The sight button: only shown while aimed with a two-sight optic, between aim and crouch.
   { id: 'sight', label: 'sight', size: 44, x: 0.8, y: 0.88 },
-  // The laser switch: only shown with a laser on the gun; up top, out of the thumb's path
+  // The laser switch, a flashlight's too: only shown with one on the gun; up top, out of the thumb's path
   // between fire and lean, since it's never needed in a hurry.
   { id: 'laser', label: 'laser', size: 42, x: 0.82, y: 0.12 },
 ];

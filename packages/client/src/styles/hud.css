@@ -988,7 +988,7 @@ body[data-input='gamepad'] .slot-num::after {
 }
 
 /* Only while aimed (hud/hands.ts, BW-2; sight only with a two-sight optic); aim only with a
- * gun in hand (2026-11-16); laser only with a laser on the gun. */
+ * gun in hand (2026-11-16); laser only with a laser or flashlight on the gun. */
 .control[data-id='breathe'].unaimed,
 .control[data-id='sight'].unaimed,
 .control[data-id='laser'].unarmed,

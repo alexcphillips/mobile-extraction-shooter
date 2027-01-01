@@ -254,6 +254,15 @@ const defs = [
     slot: 'rail',
     mods: { hipFire: scale('hipFire', 0.5) },
   },
+  {
+    formatVersion: ITEM_FORMAT_VERSION,
+    id: 'light',
+    size: [1, 1],
+    value: 100,
+    name: 'Light',
+    type: 'attachment',
+    slot: 'rail',
+  },
   // WF-1, AT-1b: a carbine with a stub factory stock (no cells), a fixed stock and a folding one.
   {
     formatVersion: ITEM_FORMAT_VERSION,
@@ -519,8 +528,9 @@ function withOwnMagazine(d: Record<string, unknown>, model: ItemModel): ItemMode
   } as ItemModel;
 }
 
-/** The laser has a beam point, which makes it a laser (hasLaser) that can be switched off. */
+/** The laser's beam point makes it a laser (hasLaser), the light's lens a flashlight (hasLight). */
 function withLaser(id: string, model: ItemModel): ItemModel {
+  if (id === 'light') return { ...model, light: [0, 0, -0.03] };
   return id === 'laser' ? { ...model, laser: [0, 0, -0.03] } : model;
 }
 

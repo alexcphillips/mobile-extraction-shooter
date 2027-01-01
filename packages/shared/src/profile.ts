@@ -228,6 +228,7 @@ const itemFields = (): Record<SavedItemField, z.ZodType> => ({
   attachments: z.record(z.enum(ATTACHMENT_SLOTS), idSchema.nullable()).optional(),
   folded: z.literal(true).optional(),
   laserOff: z.literal(true).optional(),
+  lightOn: z.literal(true).optional(),
   sight: z.int().min(1).optional(),
   fitted: itemShape.optional(),
   grid: gridShape.optional(),

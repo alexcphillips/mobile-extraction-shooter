@@ -36,6 +36,8 @@ export interface GunModel {
   suppressed: boolean;
   /** Where each fitted laser's beam leaves (beams run along −z). */
   lasers: Vec3[];
+  /** Its fitted flashlight's lens, or null. */
+  light: Vec3 | null;
   grip: Vec3;
   support: Vec3;
   /**
@@ -123,6 +125,7 @@ export function gunModel(w: WeaponState, items: ItemDb): GunModel {
   let support: Vec3 = m.support;
   let suppressed = gun.suppressed ?? false;
   const lasers: Vec3[] = [];
+  let light: Vec3 | null = null;
   let mag: GunModel['mag'] = null;
   for (const slot of ATTACHMENT_SLOTS) {
     const id = a[slot];
@@ -145,6 +148,7 @@ export function gunModel(w: WeaponState, items: ItemDb): GunModel {
       suppressed = (def.mods?.loudness ?? 0) < 0;
     }
     if (def.model.laser) lasers.push(addVec(mount, def.model.laser));
+    if (def.model.light) light = addVec(mount, def.model.light);
     // A foregrip takes the support hand, a rear grip the firing hand.
     if (slot === 'foregrip' && def.model.support) support = addVec(mount, def.model.support);
     if (slot === 'grip' && def.model.grip) grip = addVec(mount, def.model.grip);
@@ -181,6 +185,7 @@ export function gunModel(w: WeaponState, items: ItemDb): GunModel {
     muzzle,
     suppressed,
     lasers,
+    light,
     grip,
     support,
     scope: scoped ? { shapes: scoped, lens: look!.lens ?? SCOPE_LENS, fill: look!.fill } : null,

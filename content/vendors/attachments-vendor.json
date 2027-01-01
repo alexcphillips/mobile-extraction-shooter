@@ -26,6 +26,7 @@
     { "item": "skylight-reflex-sight", "level": 2 },
     { "item": "asp-reflex-sight", "level": 2 },
     { "item": "offset-reflex-sight", "level": 2 },
+    { "item": "weapon-light", "level": 2 },
     { "item": "tri-port-brake", "level": 2 },
     {
       "item": "tri-port-brake",

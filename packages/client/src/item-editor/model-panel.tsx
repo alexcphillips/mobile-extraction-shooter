@@ -92,7 +92,7 @@ function pointKeys(def: ItemDef): string[] {
           barrel: ['muzzle'],
           foregrip: ['support'],
           grip: ['grip'],
-          rail: ['laser'],
+          rail: ['laser', 'light'],
           // A stock kit's support point is from the gun's foregrip mount (AT-7b).
           stock: def.model.foregrip ? ['foregrip.support'] : [],
         }[def.slot as string] ?? []
@@ -108,6 +108,7 @@ const POINT_NOTES: Record<string, string> = {
   muzzle: 'where shots leave',
   sight: 'the eye lines up here, aimed',
   laser: 'a laser’s beam leaves here, along −z',
+  light: 'a flashlight’s light leaves here, along −z',
   'foregrip.support': 'the left hand, from the gun’s foregrip mount',
   'mounts.optic': 'an optic’s origin goes here',
   'mounts.muzzle': 'a muzzle device’s origin goes here',

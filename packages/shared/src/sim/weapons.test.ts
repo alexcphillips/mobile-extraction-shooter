@@ -63,6 +63,7 @@ import {
   detach,
   falloffAt,
   switchSight,
+  switchRail,
   toggleLaser,
   giveWeapon,
   loadedAmmo,
@@ -1075,6 +1076,7 @@ describe('attachments', () => {
     step(state, world, items, { [shooter.id]: input({ laser: true }) });
     expect(w.laserOff).toBe(true);
     expect(weaponStats(items, w, createWeaponStats()).hipSpread).toBeCloseTo(3);
+    for (let i = 0; i < 12; i++) step(state, world, items, { [shooter.id]: input() });
     step(state, world, items, { [shooter.id]: input({ laser: true }) });
     expect(w.laserOff).toBeUndefined();
     expect(weaponStats(items, w, createWeaponStats()).hipSpread).toBeCloseTo(1.5);
@@ -1083,6 +1085,43 @@ describe('attachments', () => {
     detach(w, items, 'rightRail');
     expect(w.laserOff).toBeUndefined();
     expect(toggleLaser(w, items)).toBe(false);
+  });
+
+  it('switches a flashlight on and off, no faster than its delay, with a click', () => {
+    const state = createState(1);
+    const shooter = spawnCharacter(state, world, 0, 0);
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', ['light'], 'round');
+    const w = heldWeapon(shooter)!;
+    expect(w.lightOn).toBeUndefined(); // off until switched on
+    let clicks = 0;
+    let switched = 0;
+    // the button mashed every tick for a second
+    for (let i = 0; i < TICK_RATE; i++) {
+      const was = w.lightOn;
+      step(state, world, TEST_ITEMS, { [shooter.id]: input({ laser: true }) });
+      if (w.lightOn !== was) switched++;
+      clicks += state.events.filter((e) => e.type === 'click' && e.by === shooter.id).length;
+    }
+    expect(switched).toBe(3);
+    expect(clicks).toBe(switched);
+    // taken off, nothing is left on
+    w.lightOn = true;
+    detach(w, TEST_ITEMS, 'rightRail');
+    expect(w.lightOn).toBeUndefined();
+    expect(switchRail(w, TEST_ITEMS)).toBe(false);
+  });
+
+  it('steps a gun with both through laser, both, light, neither', () => {
+    const w = createWeapon(TEST_ITEMS, 'rifle', []);
+    w.attachments.leftRail = 'laser';
+    w.attachments.rightRail = 'light';
+    const now = () => `${w.laserOff ? '' : 'laser '}${w.lightOn ? 'light' : ''}`.trim();
+    const steps = [now()];
+    for (let i = 0; i < 4; i++) {
+      switchRail(w, TEST_ITEMS);
+      steps.push(now());
+    }
+    expect(steps).toEqual(['laser', 'laser light', 'light', '', 'laser']);
   });
 
   it('fills a bigger magazine, and reloads up to it', () => {

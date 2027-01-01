@@ -60,7 +60,7 @@ export function padLayout(s: Pick<Settings, 'aim' | 'crouch' | 'lean'>): PadRow[
     },
     {
       keys: ['D-pad ↑', 'D-pad ↓'],
-      raid: '↑ while aimed: switch sights on a two-sight optic; ↓: lasers on or off',
+      raid: '↑ while aimed: switch sights on a two-sight optic; ↓: laser or flashlight',
       menus: 'Step the cursor',
     },
     { keys: ['Options'], raid: 'Settings', menus: 'Close the screen' },

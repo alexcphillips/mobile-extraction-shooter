@@ -1,6 +1,7 @@
 import {
   sightsOf,
   hasLaser,
+  hasLight,
   throwable,
   QUICK_GRIDS,
   carriedGrenade,
@@ -79,8 +80,8 @@ export class HandsHud {
   private breathKey = '';
   /** The sight button's look: '' hidden, else the sight a tap goes to. */
   private sightKey = '';
-  /** The laser button's look: 0 hidden (no laser on the gun), 1 off, 2 on. */
-  private laserKey = -1;
+  /** The laser button's label and whether it's lit; '' hidden (nothing on the gun to switch). */
+  private laserKey = 'none';
   private ticks = 0;
 
   constructor(
@@ -220,14 +221,22 @@ export class HandsHud {
       b.classList.toggle('unaimed', !sightKey);
       if (sightKey) b.textContent = sightKey;
     }
-    // The laser button: with a laser on the gun in hand, lit while it's on.
+    // The laser button: with a laser or a flashlight on the gun in hand, lit while one's on.
+    // With both it says which are.
     const inHand = c.health.dead ? null : heldWeapon(c);
-    const laserKey = !inHand || !hasLaser(inHand, items) ? 0 : inHand.laserOff ? 1 : 2;
+    const laser = !!inHand && hasLaser(inHand, items);
+    const light = !!inHand && hasLight(inHand, items);
+    const laserOn = laser && !inHand!.laserOff;
+    const lightOn = light && !!inHand!.lightOn;
+    const both = laser && light && laserOn === lightOn;
+    const laserName = both ? (laserOn ? 'both' : 'off') : lightOn || !laser ? 'light' : 'laser';
+    const laserKey = !laser && !light ? '' : `${laserName}${laserOn || lightOn ? '+' : ''}`;
     if (laserKey !== this.laserKey) {
       this.laserKey = laserKey;
       const b = this.hud.button('laser');
       b.classList.toggle('unarmed', !laserKey);
-      b.classList.toggle('active', laserKey === 2);
+      b.classList.toggle('active', laserKey.endsWith('+'));
+      if (laserKey) b.textContent = laserName;
     }
     const name = c.using
       ? itemDef(items, c.using.item).name

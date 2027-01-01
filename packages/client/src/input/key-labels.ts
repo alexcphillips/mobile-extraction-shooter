@@ -40,7 +40,7 @@ export const KEY_ACTION_GROUPS: readonly {
       ['use', 'Use, loot or open'],
       ['bag', 'Inventory'],
       ['sight', 'Other sight (while aimed)'],
-      ['laser', 'Laser on or off'],
+      ['laser', 'Laser or flashlight'],
       ['nightVision', 'Night vision'],
       ['rotate', 'Rotate item (while dragging)'],
       ['quickDrop', 'Drop item (hold and click it, or a mouse button)'],

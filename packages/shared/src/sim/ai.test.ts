@@ -229,6 +229,12 @@ describe('enemy sight', () => {
       };
     };
     expect(noticed(-10, { dark }, goggles)).toBe(noticed(-10, {}, goggles));
+    // your flashlight on, you're not in the dark at all
+    const lamp = (s: Setup): void => {
+      arm(s, s.player);
+      heldWeapon(s.player)!.lightOn = true;
+    };
+    expect(noticed(-10, { dark }, lamp)).toBe(noticed(-10, {}, lamp));
     // the flash of a shot shows you to one that can't hear it, fired away from it
     const deaf = setup(0, -20, { dark, flags: { deaf: true } });
     arm(deaf, deaf.player);

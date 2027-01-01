@@ -17,7 +17,7 @@ import { SHOPS } from './calder-shop-plans.mjs';
 import { drawn, group, prefab, r2 } from './mapkit/nodes.mjs';
 
 /** The share of the sky's light the darkest corner of a light area keeps. */
-const FLOOR = 0.08;
+const FLOOR = 0.04;
 
 /** Fixtures: how far apart they hang (m), and what hangs in a tall part of the room instead. */
 const FIXTURES = {

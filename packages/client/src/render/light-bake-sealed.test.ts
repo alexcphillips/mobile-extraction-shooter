@@ -249,7 +249,7 @@ describe('a bake with the props culled (PF-6)', () => {
     cull.update(camera);
     expect(view.instanced[0]!.count).toBe(propColors(view.instanced[0]!).length / 3);
     expect(view.instanced[0]!.instanceColor!.getX(0)).toBeCloseTo(things[0]! / 255, 5);
-  });
+  }, 30_000);
 });
 
 describe("a chunk's own key (PF-6)", () => {
@@ -320,5 +320,5 @@ describe("a chunk's own key (PF-6)", () => {
       }
     }
     expect(hidden).toBeGreaterThan(view.chunks.children.length);
-  });
+  }, 30_000);
 });

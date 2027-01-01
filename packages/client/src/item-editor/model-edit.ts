@@ -70,7 +70,10 @@ export function fitPointsToSlot(doc: Doc): void {
   if (kind === 'foregrip') model.support ??= [0, -0.04, 0];
   else delete model.support;
   if (kind !== 'grip') delete model.grip;
-  if (kind !== 'rail') delete model.laser;
+  if (kind !== 'rail') {
+    delete model.laser;
+    delete model.light;
+  }
 }
 
 /** A new part of a type, small and gray, at a point. */

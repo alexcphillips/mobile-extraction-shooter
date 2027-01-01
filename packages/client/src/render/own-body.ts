@@ -214,6 +214,14 @@ export class OwnBody implements GameBody {
     dir.setFromMatrixColumn(m1, 2).normalize().negate();
   }
 
+  lightLens(out: THREE.Vector3): boolean {
+    const at = this.gun?.light;
+    if (!at) return false;
+    m1.fromArray(this.pose.weapon).premultiply(this.root.matrixWorld);
+    out.set(...at).applyMatrix4(m1);
+    return true;
+  }
+
   /** Drawn as dark as where it stands (LT-2b), from its chest. */
   light(standing: StandingLight, dt: number): void {
     if (!standing.on) return;

@@ -418,6 +418,13 @@ export class CharacterBody {
     dir.setFromMatrixColumn(m, 2).normalize().negate();
   }
 
+  lightLens(out: THREE.Vector3): boolean {
+    const at = this.gun?.light;
+    if (!at) return false;
+    out.set(...at).applyMatrix4(this.bone.weapon.matrixWorld);
+    return true;
+  }
+
   /**
    * Draws it as dark as where it stands (LT-2b), eased as it moves, so it doesn't glow in a
    * dark room: from its chest, after update has placed it. Its gun and gear are in its one

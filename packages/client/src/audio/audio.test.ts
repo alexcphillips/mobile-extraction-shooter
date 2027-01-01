@@ -262,6 +262,24 @@ describe('sound cues', () => {
     expect(played[3]!.options?.range).toBeCloseTo(loud * 0.3);
   });
 
+  it('clicks as a flashlight is switched: your own at once, others at their gun', () => {
+    const { sim, player, enemy, played, cues } = setup();
+    giveWeapon(player, items, 'm9a3', ['weapon-light'], 'ammo-9mm');
+    cues.tick(sim, player, 0);
+    played.length = 0;
+    // yours as your gun changes, once, though the raid server's word of it comes later
+    heldWeapon(player)!.lightOn = true;
+    player.switchWait = 0.3;
+    cues.tick(sim, player, 0);
+    sim.events.push({ type: 'click', by: player.id, x: 0, y: 1, z: 0 });
+    cues.tick(sim, player, 0);
+    expect(played).toEqual([expect.objectContaining({ id: GAME_SOUNDS.railClick, at: false })]);
+    sim.events.length = played.length = 0;
+    sim.events.push({ type: 'click', by: enemy.id, x: enemy.x, y: 1, z: enemy.z });
+    cues.tick(sim, player, 0);
+    expect(played).toEqual([expect.objectContaining({ id: GAME_SOUNDS.railClick, at: true })]);
+  });
+
   it('plays a reload as it starts, once, muffled behind a wall', () => {
     const wall = { x: 0, y: 2, z: -10.5, hx: 5, hy: 2, hz: 0.5, yaw: 0 };
     const { sim, player, enemy, played, cues } = setup([wall]);

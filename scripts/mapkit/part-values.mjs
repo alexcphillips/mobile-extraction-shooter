@@ -2,7 +2,7 @@
 // follows its strength): its points weighed into one strength, and the strength into a price. Optics and
 // magazines are priced by hand: their zoom and rounds aren't points.
 
-/** What one point is worth, recoil on both axes as two. Suppression is priced flat, below. */
+/** What one point is worth, recoil on both axes as two. Suppression and a light are priced flat, below. */
 const WEIGHT = {
   recoilUp: -1,
   recoilSide: -1,
@@ -24,6 +24,8 @@ const COST = 0.6;
 /** Loudness cut by this much is a suppressor, worth this strength whatever the exact cut. */
 const SUPPRESSED = -20;
 const SUPPRESSION = 10.5;
+/** A flashlight lights and dazzles, which are no points: worth this strength (flashlights.md). */
+const LIGHT = 5.2;
 /** Extra rounds a barrel brings, each. */
 const ROUND = 1;
 /** Price = BASE × strength ^ CURVE, no less than FLOOR. */
@@ -41,7 +43,7 @@ const forShotguns = (d) =>
 
 /** A part's strength: what its points give, less a share of what they cost. */
 export function partStrength(def) {
-  let s = 0;
+  let s = def.model?.light ? LIGHT : 0;
   for (const [stat, pts] of Object.entries(def.mods ?? {})) {
     if (stat === 'magazine') s += pts * ROUND;
     else if (stat === 'loudness' && pts <= SUPPRESSED) s += SUPPRESSION;

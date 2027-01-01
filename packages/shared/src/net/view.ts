@@ -9,7 +9,8 @@
  * Seeing is a clear line from the eye to the body, tested a few ticks apart, from a little
  * either side of the eye and ahead by each one's speed, and held for a moment after it
  * closes, so someone stepping round a corner is already there. Glass and foliage are seen
- * through: hiding someone in a bush they can be seen in would make them pop.
+ * through: hiding someone in a bush they can be seen in would make them pop. Seeing what
+ * someone's flashlight falls on is seeing them.
  *
  * New state or event fields are private until listed here: a view is built from what's
  * allowed, never by taking things away.
@@ -32,6 +33,7 @@ import {
 import type { CollisionWorld } from '../world/collision-world';
 import { hiddenItemId, itemSize, type ItemDb } from '../content/items';
 import { revealed } from '../sim/search';
+import { lightInSight, lightShines } from '../sim/flashlight';
 import { MOVEMENT } from '../sim/movement';
 import { hypot, hypot3 } from '../math';
 
@@ -74,6 +76,7 @@ export const VIEW = {
     voice: 40,
     wire: 15,
     pain: 20,
+    click: 8,
   },
 };
 
@@ -142,9 +145,12 @@ export class Perception {
         const test = this.tests.get(e.id);
         if (!test || (state.tick + e.id) % every === 0) {
           // Hidden last time, nobody moved and no door turned: still hidden, no rays.
+          const lit = lightShines(e);
           const still =
             test &&
             !test.seen &&
+            // its light may have been switched on or turned
+            !lit &&
             test.doors === this.doors &&
             hypot3(me.x - test.mx, me.y - test.my, me.z - test.mz) < VIEW.still &&
             hypot3(e.x - test.tx, e.y - test.ty, e.z - test.tz) < VIEW.still &&
@@ -152,12 +158,15 @@ export class Perception {
             Math.abs(me.height - test.height) < 0.05;
           if (!still) {
             const ray = inSight(world, me, e, this.lastRay.get(e.id) ?? 0);
-            if (ray >= 0) {
-              this.lastSeen.set(e.id, state.tick);
-              this.lastRay.set(e.id, ray);
-            }
+            // Behind a corner with its light on something in view, it's sent as seen, or
+            // the light would have nobody to come from.
+            const seen =
+              ray >= 0 ||
+              (lit && lightInSight(world, e, eyeX(me), eyeHeight(me), eyeZ(me), this.range));
+            if (seen) this.lastSeen.set(e.id, state.tick);
+            if (ray >= 0) this.lastRay.set(e.id, ray);
             this.tests.set(e.id, {
-              seen: ray >= 0,
+              seen,
               doors: this.doors,
               mx: me.x,
               my: me.y,
@@ -321,6 +330,7 @@ function outsideItem<T extends Item>(it: T | null | undefined): T | null {
   if (it.attachments) out.attachments = it.attachments;
   if (it.folded) out.folded = it.folded;
   if (it.laserOff) out.laserOff = it.laserOff;
+  if (it.lightOn) out.lightOn = it.lightOn;
   if (it.fitted) out.fitted = { item: it.fitted.item, count: 1 };
   if (it.grid) out.grid = emptyGrid(it.grid);
   return out as T;
@@ -586,6 +596,8 @@ function soundOf(
       return char(e.by, S.voice);
     case 'pain':
       return char(e.by, S.pain);
+    case 'click':
+      return { x: e.x, y: e.y, z: e.z, range: S.click };
     case 'wire':
       return char(e.target, S.wire);
     default:

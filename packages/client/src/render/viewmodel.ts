@@ -229,8 +229,8 @@ export class Viewmodel {
   private readonly toElbow = new THREE.Vector3();
 
   constructor(private readonly outfit: Outfit = DEFAULT_OUTFIT) {
-    this.model = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
-    this.scopedModel = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
+    this.model = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial({ inHand: true }));
+    this.scopedModel = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial({ inHand: true }));
     this.scopedModel.visible = false;
     this.lens = new THREE.Mesh(
       new THREE.CircleGeometry(1, 32),
@@ -238,12 +238,12 @@ export class Viewmodel {
     );
     this.lens.renderOrder = -1;
     this.lens.visible = false;
-    this.checkModel = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
-    this.magModel = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
+    this.checkModel = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial({ inHand: true }));
+    this.magModel = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial({ inHand: true }));
     this.checkModel.visible = false;
     this.magHand.visible = false;
     this.magHand.add(this.magModel);
-    this.sleeve = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
+    this.sleeve = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial({ inHand: true }));
     this.sleeve.visible = false;
     // The right's materials, so they're shaded with it.
     this.leftFist = new THREE.Mesh(new THREE.BufferGeometry(), this.model.material);

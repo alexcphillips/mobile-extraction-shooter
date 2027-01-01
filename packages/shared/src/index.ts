@@ -562,6 +562,8 @@ export {
   slotFor,
   switchSight,
   hasLaser,
+  hasLight,
+  switchRail,
   toggleLaser,
   createWeapon,
   createWeaponStats,
@@ -1121,6 +1123,7 @@ export {
   type ToQueue,
   type Waiting,
 } from './net/queue';
+export { FLASHLIGHT, lightAim, lightShines, type LightAim } from './sim/flashlight';
 export { Perception, STEP_RANGE, VIEW, noiseCell, type Seen } from './net/view';
 export { touchDoor, touchGround, touchLoot, trackTouched, type Touched } from './sim/touched';
 export { gunRecoil } from './sim/recoil';

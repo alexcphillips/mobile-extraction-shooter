@@ -1,3 +1,4 @@
+import { FLASHLIGHT } from '@mes/shared';
 import * as THREE from 'three';
 import { STUDIO_LIGHT, UP, WRAP, type Light } from './shade';
 
@@ -65,8 +66,87 @@ export const flashUniforms = {
   uFlashRing: { value: ring },
   uFlashCount: { value: 0 },
 };
-/** No flashes, ever: the studio light's (portraits, the item editor). */
-const noFlashes = { ...flashUniforms, uFlashCount: { value: 0 } };
+
+// ---- flashlights (render/flashlights.ts) ----------------------------------------------
+
+/** How many flashlights light the world at once, yours (always slot 0) included. */
+export const BEAM_SLOTS = 4;
+/** Rays across the square each other light's walls are found in, and half its angle. */
+export const BEAM_MAP = 24;
+export const BEAM_SPREAD = FLASHLIGHT.cone + 0.08;
+
+const beamMap = new THREE.DataTexture(
+  new Uint8Array(BEAM_MAP * BEAM_MAP * BEAM_SLOTS).fill(255),
+  BEAM_MAP,
+  BEAM_MAP * BEAM_SLOTS,
+  THREE.RedFormat,
+  THREE.UnsignedByteType,
+);
+beamMap.magFilter = beamMap.minFilter = THREE.LinearFilter;
+beamMap.generateMipmaps = false;
+beamMap.needsUpdate = true;
+
+const vectors = () => ({ value: Array.from({ length: BEAM_SLOTS }, () => new THREE.Vector3()) });
+/**
+ * The flashlights lighting the world this frame: each lens and whether it's on (w), which
+ * way it shines, and the rays its walls were found by (where from, forward, right, up; how
+ * far each got in uBeamMap, a square a slot).
+ */
+export const beamUniforms = {
+  uBeam: { value: Array.from({ length: BEAM_SLOTS }, () => new THREE.Vector4()) },
+  uBeamDir: vectors(),
+  uBeamFrom: vectors(),
+  uBeamF: vectors(),
+  uBeamR: vectors(),
+  uBeamU: vectors(),
+  uBeamMap: { value: beamMap },
+  uBeamCount: { value: 0 },
+  /** The first slot that lights this material: 1 for the gun in your hands, 0 for the rest. */
+  uBeamFirst: { value: 0 },
+};
+const inHandBeams = { ...beamUniforms, uBeamFirst: { value: 1 } };
+
+/** No flashes or flashlights, ever: the studio light's (portraits, the item editor). */
+const noFlashes = {
+  ...flashUniforms,
+  ...beamUniforms,
+  uFlashCount: { value: 0 },
+  uBeamCount: { value: 0 },
+};
+
+/** Light from the flashlights on a face at vFlashPos, its normal flashN, added to flashLit. */
+const BEAM_GLSL = `
+  for ( int i = 0; i < ${BEAM_SLOTS}; i++ ) {
+    if ( i < uBeamFirst ) continue;
+    if ( i >= uBeamCount ) break;
+    if ( uBeam[ i ].w == 0.0 ) continue;
+    vec3 v = vFlashPos - uBeam[ i ].xyz;
+    float r2 = dot( v, v );
+    float r = sqrt( r2 );
+    float c = dot( v, uBeamDir[ i ] ) / max( r, 1e-3 );
+    if ( r > ${FLASHLIGHT.reach.toFixed(1)} || c < ${Math.cos(FLASHLIGHT.cone).toFixed(5)} ) continue;
+    float toward = - dot( flashN, v ) / max( r, 1e-3 );
+    if ( toward <= 0.0 ) continue;
+    float open = 1.0;
+    if ( i > 0 ) {
+      // walled off: past where the nearest rays stopped, softened between them
+      vec3 m = vFlashPos - uBeamFrom[ i ];
+      float z = max( dot( m, uBeamF[ i ] ), 1e-3 ) * ${Math.tan(BEAM_SPREAD).toFixed(5)};
+      vec2 at = vec2( dot( m, uBeamR[ i ] ), dot( m, uBeamU[ i ] ) ) / z * 0.5 + 0.5;
+      at = clamp( at, ${(0.5 / BEAM_MAP).toFixed(5)}, ${(1 - 0.5 / BEAM_MAP).toFixed(5)} );
+      float far = texture2D( uBeamMap, vec2( at.x, ( at.y + float( i ) ) / ${BEAM_SLOTS}.0 ) ).r * ${FLASHLIGHT.reach.toFixed(1)};
+      open = 1.0 - smoothstep( far + 0.25, far + 0.6, length( m ) );
+      if ( open <= 0.0 ) continue;
+    }
+    // a bright middle in a wide dim spill
+    float spill = smoothstep( ${Math.cos(FLASHLIGHT.cone).toFixed(5)}, ${Math.cos(FLASHLIGHT.cone * 0.8).toFixed(5)}, c );
+    float middle = smoothstep( ${Math.cos(FLASHLIGHT.middle * 1.7).toFixed(5)}, ${Math.cos(FLASHLIGHT.middle * 0.6).toFixed(5)}, c );
+    float fade = 1.0 - r2 / ${(FLASHLIGHT.reach * FLASHLIGHT.reach).toFixed(1)};
+    float fall = fade * fade / ( 1.0 + r2 / 220.0 );
+    // eased in from edge-on, where the slope's rounding would speckle a face level with it
+    float facing = ( 0.45 + 0.55 * toward ) * smoothstep( 0.01, 0.08, toward );
+    flashLit += vec3( 1.0, 0.97, 0.9 ) * ( ( 0.45 * spill + 1.1 * middle ) * fall * facing * open );
+  }`;
 
 /**
  * How much darker than unbaked a vertex is drawn, undone for a flash's light: a flash lights
@@ -104,8 +184,13 @@ const UNDARK_GLSL = `
  * ones are bound to a count that stays 0. Call after the material's own vertex replacements
  * of color_vertex, so vUndark sees the bake.
  */
-export function addFlash(shader: THREE.WebGLProgramParametersWithUniforms, studio: boolean) {
+export function addFlash(
+  shader: THREE.WebGLProgramParametersWithUniforms,
+  studio: boolean,
+  inHand = false,
+) {
   Object.assign(shader.uniforms, studio ? noFlashes : flashUniforms);
+  if (!studio) Object.assign(shader.uniforms, inHand ? inHandBeams : beamUniforms);
   shader.vertexShader = shader.vertexShader
     .replace(
       '#include <common>',
@@ -140,12 +225,21 @@ export function addFlash(shader: THREE.WebGLProgramParametersWithUniforms, studi
       uniform vec4 uFlashSpan[ ${FLASH_SLOTS} ];
       uniform sampler2D uFlashRing;
       uniform int uFlashCount;
+      uniform vec4 uBeam[ ${BEAM_SLOTS} ];
+      uniform vec3 uBeamDir[ ${BEAM_SLOTS} ];
+      uniform vec3 uBeamFrom[ ${BEAM_SLOTS} ];
+      uniform vec3 uBeamF[ ${BEAM_SLOTS} ];
+      uniform vec3 uBeamR[ ${BEAM_SLOTS} ];
+      uniform vec3 uBeamU[ ${BEAM_SLOTS} ];
+      uniform sampler2D uBeamMap;
+      uniform int uBeamCount;
+      uniform int uBeamFirst;
       varying vec3 vFlashPos;
       varying float vUndark;`,
     )
     .replace(
       '#include <opaque_fragment>',
-      `if ( uFlashCount > 0 ) {
+      `if ( uFlashCount > 0 || uBeamCount > uBeamFirst ) {
         vec3 flashN = normalize( cross( dFdx( vFlashPos ), dFdy( vFlashPos ) ) );
         vec3 flashLit = vec3( 0.0 );
         for ( int i = 0; i < ${FLASH_SLOTS}; i++ ) {
@@ -173,6 +267,7 @@ export function addFlash(shader: THREE.WebGLProgramParametersWithUniforms, studi
           float facing = 0.25 + 0.75 * max( 0.0, toward * inversesqrt( r2 + 1e-4 ) );
           flashLit += uFlashColor[ i ] * fall * fall * facing;
         }
+        ${BEAM_GLSL}
         // Lifted toward the face's own color in daylight (the bake and darkness undone), and
         // only a little past it: a shot shows a dark room, it doesn't white it out.
         vec3 flashDay = diffuseColor.rgb * vUndark / max( diffuse.r, 0.02 );
@@ -318,28 +413,30 @@ export function addLight(
   shader: THREE.WebGLProgramParametersWithUniforms,
   studio = false,
   own?: LightUniforms,
+  inHand = false,
 ) {
   Object.assign(shader.uniforms, own ?? (studio ? studioLight : sceneLight));
   shader.vertexShader = shader.vertexShader.replace(
     '#include <common>',
     `#include <common>\n${LIGHT_HEAD}`,
   );
-  addFlash(shader, studio);
+  addFlash(shader, studio, inHand);
 }
 
 /**
  * Unlit vertex colors shaded per face on the GPU from the world-space normal, with the
  * same formula as shade.ts. For instanced or moving geometry, whose baked shading would
  * go wrong as it turns. `key` adds the key light (shadeGlsl): for item models only.
- * `studio` lights it by the studio light instead of the scene's (item portraits).
+ * `studio` lights it by the studio light instead of the scene's (item portraits). `inHand`
+ * leaves your own flashlight off it: the gun it's on, seen from behind.
  */
 export function shadedMaterial(
-  opts: { key?: boolean; studio?: boolean; world?: boolean } = {},
+  opts: { key?: boolean; studio?: boolean; world?: boolean; inHand?: boolean } = {},
 ): THREE.MeshBasicMaterial {
   const m = new THREE.MeshBasicMaterial({ vertexColors: true });
   if (opts.world) m.defines = { WORLD_BAKE: '' };
   m.onBeforeCompile = (shader) => {
-    addLight(shader, opts.studio === true);
+    addLight(shader, opts.studio === true, undefined, opts.inHand === true);
     shader.vertexShader = shader.vertexShader.replace(
       '#include <color_vertex>',
       `#include <color_vertex>
@@ -358,6 +455,8 @@ export function shadedMaterial(
 }
 
 /** shadedMaterial for item models: guns in hand, items on the ground, the editor. */
-export function itemMaterial(opts: { studio?: boolean } = {}): THREE.MeshBasicMaterial {
+export function itemMaterial(
+  opts: { studio?: boolean; inHand?: boolean } = {},
+): THREE.MeshBasicMaterial {
   return shadedMaterial({ key: true, ...opts });
 }
