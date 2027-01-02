@@ -1,0 +1,56 @@
+{
+  "formatVersion": 3,
+  "id": "police-van",
+  "name": "Police van",
+  "tags": ["vehicle", "street"],
+  "front": 0,
+  "colors": {
+    "bar": "#2c3034",
+    "blue": "#3f7fe0",
+    "red": "#c23a36"
+  },
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "cargo-van",
+      "pos": [0, 0, 0],
+      "colors": {
+        "paint": "#e1e3e0",
+        "band": "#24508f"
+      }
+    },
+    {
+      "type": "prefab",
+      "prefab": "police-star",
+      "pos": [-0.97, 1.5, -0.9],
+      "yaw": -90
+    },
+    {
+      "type": "prefab",
+      "prefab": "police-star",
+      "pos": [0.97, 1.5, -0.9],
+      "yaw": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.6, 0.75],
+      "size": [1.44, 0.08, 0.3],
+      "color": "bar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.42, 2.68, 0.75],
+      "size": [0.56, 0.14, 0.26],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.42, 2.68, 0.75],
+      "size": [0.56, 0.14, 0.26],
+      "color": "red",
+      "collide": false
+    }
+  ]
+}

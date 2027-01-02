@@ -1,0 +1,124 @@
+{
+  "formatVersion": 3,
+  "id": "glass-stillage",
+  "name": "Glass on its frame",
+  "tags": ["construction"],
+  "front": 0,
+  "colors": {
+    "timber": "#9a7448",
+    "board": "#b08a58",
+    "glass": "#9fc0c6",
+    "edge": "#6f9a97"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.08, 0],
+      "size": [2.4, 0.12, 1.2],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [-1.025, 0, 0],
+      "size": [0.15, 0.08, 1.2],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [1.025, 0, 0],
+      "size": [0.15, 0.08, 1.2],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [2.1, 1.9, 0.1],
+      "color": "board"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, -0.225],
+      "size": [2.2, 0.35, 0.35],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, -0.35],
+      "size": [2.1, 0.02, 1.76],
+      "yaw": 0,
+      "pitch": -80.16,
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, -0.29],
+      "size": [2.04, 0.02, 1.75],
+      "yaw": 0,
+      "pitch": -80.81,
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, -0.23],
+      "size": [1.98, 0.02, 1.75],
+      "yaw": 0,
+      "pitch": -81.45,
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.225],
+      "size": [2.2, 0.35, 0.35],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, 0.35],
+      "size": [2.1, 0.02, 1.76],
+      "yaw": 180,
+      "pitch": -80.16,
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, 0.29],
+      "size": [2.04, 0.02, 1.75],
+      "yaw": 180,
+      "pitch": -80.81,
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, 0.23],
+      "size": [1.98, 0.02, 1.75],
+      "yaw": 180,
+      "pitch": -81.45,
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0.2, 0],
+      "size": [0.1, 2, 0.28],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0.2, 0],
+      "size": [0.1, 2, 0.28],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.1, 0],
+      "size": [2.3, 0.08, 0.2],
+      "color": "timber",
+      "collide": false
+    }
+  ]
+}

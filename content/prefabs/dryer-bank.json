@@ -3,6 +3,7 @@
   "id": "dryer-bank",
   "name": "Tumble dryers",
   "tags": ["store", "home"],
+  "front": 0,
   "colors": {
     "body": "#c9ccca",
     "dark": "#26303a",

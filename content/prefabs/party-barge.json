@@ -1,0 +1,373 @@
+{
+  "formatVersion": 3,
+  "id": "party-barge",
+  "name": "Party boat",
+  "tags": ["vehicle", "street", "leisure"],
+  "colors": {
+    "paint": "#3a2f5c",
+    "trim": "#d8c28a",
+    "deck": "#8a6f52",
+    "seat": "#5a3f7a",
+    "canopy": "#c2389a",
+    "bulb": "#ffe7a8",
+    "bulb-pink": "#e86fc4"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, -0.7, 0],
+      "size": [10.8, 0.7, 4],
+      "color": "deck"
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "color": "paint",
+      "points": [
+        [-6, 0.02, -1.5],
+        [-6, 0.02, 1.5],
+        [6, 0.02, -1.5],
+        [6, 0.02, 1.5],
+        [-5.4, 0.02, -2.06],
+        [5.4, 0.02, -2.06],
+        [-5.4, 0.02, 2.06],
+        [5.4, 0.02, 2.06],
+        [-5.3, -0.7, -1.8],
+        [5.3, -0.7, -1.8],
+        [-5.3, -0.7, 1.8],
+        [5.3, -0.7, 1.8]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, 0],
+      "size": [10.6, 0.02, 3.76],
+      "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, -1.95],
+      "size": [10.8, 0.28, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, 1.95],
+      "size": [10.8, 0.28, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [-4.8, 0.01, -1.75],
+      "size": [0.1, 2.44, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [-4.8, 0.01, 1.75],
+      "size": [0.1, 2.44, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [-1.6, 0.01, -1.75],
+      "size": [0.1, 2.44, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [-1.6, 0.01, 1.75],
+      "size": [0.1, 2.44, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.01, -1.75],
+      "size": [0.1, 2.44, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.01, 1.75],
+      "size": [0.1, 2.44, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [4.8, 0.01, -1.75],
+      "size": [0.1, 2.44, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [4.8, 0.01, 1.75],
+      "size": [0.1, 2.44, 0.1],
+      "color": "trim"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.45, 0],
+      "size": [10.2, 0.12, 4],
+      "color": "canopy"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.36, 0],
+      "size": [10.3, 0.09, 4.1],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-4.89, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-4.89, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.91, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.91, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.93, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.93, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.95, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.95, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.97, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.97, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.99, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.99, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.97, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.97, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.95, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.95, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.93, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.93, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [4.91, 2.22, -2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [4.91, 2.22, 2.06],
+      "size": [0.12, 0.12, 0.1],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 0.04, 0],
+      "size": [0.7, 1.06, 2.4],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-4.325, 1.1, 0],
+      "size": [0.85, 0.06, 2.5],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 0.04, -0.95],
+      "size": [0.9, 0.02, 0.9],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 0.04, 0],
+      "size": [0.9, 0.02, 0.9],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 0.04, 0.95],
+      "size": [0.9, 0.02, 0.9],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.04, -0.95],
+      "size": [0.9, 0.02, 0.9],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.04, 0],
+      "size": [0.9, 0.02, 0.9],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.04, 0.95],
+      "size": [0.9, 0.02, 0.9],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.55, 0.04, -0.95],
+      "size": [0.9, 0.02, 0.9],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.55, 0.04, 0],
+      "size": [0.9, 0.02, 0.9],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.55, 0.04, 0.95],
+      "size": [0.9, 0.02, 0.9],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.5, 0.04, -0.95],
+      "size": [0.9, 0.02, 0.9],
+      "color": "bulb-pink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.5, 0.04, 0],
+      "size": [0.9, 0.02, 0.9],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.5, 0.04, 0.95],
+      "size": [0.9, 0.02, 0.9],
+      "color": "bulb-pink",
+      "collide": false
+    }
+  ]
+}

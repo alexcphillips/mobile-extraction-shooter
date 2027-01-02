@@ -4,6 +4,7 @@
   "name": "Ticket machine",
   "tags": ["street", "rail"],
   "instanced": true,
+  "front": 0,
   "colors": {
     "body": "#d9d4c8",
     "body-dark": "#4a4d52",

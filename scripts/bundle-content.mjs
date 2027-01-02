@@ -3,7 +3,7 @@
 // ("content/items/akm.json"), as the client's loader sees them. Run before the server's
 // dev, deploy, typecheck and tests, and on every content change in dev (dev-server.mjs);
 // the output is gitignored.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -47,7 +47,9 @@ export default function bundleContent() {
     files[`content/map-exits/${name}`] = { id: map.id, exits, spawns };
   }
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, `export default ${JSON.stringify(files)};\n`);
+  const text = `export default ${JSON.stringify(files)};\n`;
+  // Left alone when nothing changed: a running dev server restarts on every write.
+  if (!existsSync(out) || readFileSync(out, 'utf8') !== text) writeFileSync(out, text);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) bundleContent();

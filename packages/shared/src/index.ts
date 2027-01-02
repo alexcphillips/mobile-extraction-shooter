@@ -296,8 +296,11 @@ export {
   dropItem,
   footprintOf,
   groundById,
+  suitsHold,
+  CROWN,
   layDown,
   type Footprint,
+  type GroundHold,
   type GroundItem,
 } from './sim/ground';
 export {
@@ -318,6 +321,7 @@ export {
   gridOf,
   groundInReach,
   lootInSight,
+  backFrom,
   lootContainerById,
   ownItem,
   reachableItem,
@@ -884,6 +888,7 @@ export {
   addToStash,
   newStashItem,
   applyStash,
+  stashNoRoom,
   openStash,
   stashGridOf,
   stashOwner,
@@ -1086,6 +1091,7 @@ export {
   type ToRaid,
   type RaidResultOut,
 } from './net/raid-loop';
+export { linkId, linkOrder } from './net/link-id';
 export { NO_UI, RAID_TABS, cleanUi, type RaidTab, type RaidUi } from './net/raid-ui';
 export {
   HASH_TICKS,

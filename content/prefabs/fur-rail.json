@@ -1,0 +1,204 @@
+{
+  "formatVersion": 3,
+  "id": "fur-rail",
+  "name": "Rail of furs",
+  "tags": ["store"],
+  "front": 0,
+  "colors": {
+    "frame": "#4a4540",
+    "rail": "#a98b4c",
+    "sable": "#3f3029",
+    "fox": "#8a5a3a",
+    "mink": "#5f4a3c",
+    "silver": "#85827c"
+  },
+  "nodes": [
+    {
+      "type": "group",
+      "name": "Fur coats",
+      "pos": [0, 0, 0],
+      "loot": {
+        "container": "fur-coats",
+        "mix": {
+          "blend": "confiscated-valuables",
+          "empty": 0.2
+        }
+      },
+      "nodes": [
+        {
+          "type": "box",
+          "pos": [-1.17, 0, 0],
+          "size": [0.06, 1.95, 0.6],
+          "color": "frame"
+        },
+        {
+          "type": "box",
+          "pos": [1.17, 0, 0],
+          "size": [0.06, 1.95, 0.6],
+          "color": "frame"
+        },
+        {
+          "type": "box",
+          "pos": [0, 1.84, 0],
+          "size": [2.28, 0.06, 0.06],
+          "color": "rail",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.08, 0],
+          "size": [2.28, 0.05, 0.56],
+          "color": "frame",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.95, 0.34, 0],
+          "size": [0.3, 1.32, 0.6],
+          "color": "sable",
+          "top": [0.22, 0.42]
+        },
+        {
+          "type": "box",
+          "pos": [-0.95, 1.64, 0],
+          "size": [0.2, 0.14, 0.32],
+          "color": "sable",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.95, 1.78, 0],
+          "size": [0.02, 0.06, 0.02],
+          "color": "rail",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.633, 0.5, 0],
+          "size": [0.3, 1.16, 0.6],
+          "color": "fox",
+          "top": [0.22, 0.42]
+        },
+        {
+          "type": "box",
+          "pos": [-0.633, 1.64, 0],
+          "size": [0.2, 0.14, 0.32],
+          "color": "fox",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.633, 1.78, 0],
+          "size": [0.02, 0.06, 0.02],
+          "color": "rail",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.316, 0.28, 0],
+          "size": [0.3, 1.38, 0.6],
+          "color": "sable",
+          "top": [0.22, 0.42]
+        },
+        {
+          "type": "box",
+          "pos": [-0.316, 1.64, 0],
+          "size": [0.2, 0.14, 0.32],
+          "color": "sable",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.316, 1.78, 0],
+          "size": [0.02, 0.06, 0.02],
+          "color": "rail",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.001, 0.42, 0],
+          "size": [0.3, 1.24, 0.6],
+          "color": "mink",
+          "top": [0.22, 0.42]
+        },
+        {
+          "type": "box",
+          "pos": [0.001, 1.64, 0],
+          "size": [0.2, 0.14, 0.32],
+          "color": "mink",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.001, 1.78, 0],
+          "size": [0.02, 0.06, 0.02],
+          "color": "rail",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.318, 0.36, 0],
+          "size": [0.3, 1.3, 0.6],
+          "color": "silver",
+          "top": [0.22, 0.42]
+        },
+        {
+          "type": "box",
+          "pos": [0.318, 1.64, 0],
+          "size": [0.2, 0.14, 0.32],
+          "color": "silver",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.318, 1.78, 0],
+          "size": [0.02, 0.06, 0.02],
+          "color": "rail",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.635, 0.3, 0],
+          "size": [0.3, 1.36, 0.6],
+          "color": "mink",
+          "top": [0.22, 0.42]
+        },
+        {
+          "type": "box",
+          "pos": [0.635, 1.64, 0],
+          "size": [0.2, 0.14, 0.32],
+          "color": "mink",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.635, 1.78, 0],
+          "size": [0.02, 0.06, 0.02],
+          "color": "rail",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.952, 0.46, 0],
+          "size": [0.3, 1.2, 0.6],
+          "color": "fox",
+          "top": [0.22, 0.42]
+        },
+        {
+          "type": "box",
+          "pos": [0.952, 1.64, 0],
+          "size": [0.2, 0.14, 0.32],
+          "color": "fox",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.952, 1.78, 0],
+          "size": [0.02, 0.06, 0.02],
+          "color": "rail",
+          "collide": false
+        }
+      ]
+    }
+  ]
+}

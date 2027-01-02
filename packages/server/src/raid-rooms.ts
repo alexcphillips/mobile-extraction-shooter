@@ -59,6 +59,9 @@ const CHEAT_KEYS = [
   'fast',
   'keepGear',
   'noEnemies',
+  'atExtract',
+  'lootAtFeet',
+  'shortRaid',
 ] as const satisfies readonly (keyof RaidCheats)[];
 
 /**
@@ -107,11 +110,13 @@ raidQueue.get('/', async (c) => {
   if (current.raid.room) return fail(c, 'invalid', 'that raid has started');
   const def = raidDef(current.raid.raid);
   if (!def || def.offline) return fail(c, 'invalid', 'that raid runs on the phone');
-  // Their party's raid, started by its leader: they queue together.
+  // Their party's raid, started by its leader: those in it then queue together. One who
+  // joined since isn't part of it, nor waited for.
   const party = await db
     .prepare(
-      `SELECT p.session, p.raid, p.started_at, p.region,
-         (SELECT COUNT(*) FROM party_members WHERE party_id = p.id) AS n
+      `SELECT p.session, p.raid, p.started_at, p.region, m.joined_at,
+         (SELECT COUNT(*) FROM party_members
+          WHERE party_id = p.id AND joined_at <= p.started_at) AS n
        FROM parties p JOIN party_members m ON m.party_id = p.id WHERE m.account_id = ?`,
     )
     .bind(account)
@@ -120,6 +125,7 @@ raidQueue.get('/', async (c) => {
       raid: string | null;
       started_at: number | null;
       region: string | null;
+      joined_at: number;
       n: number;
     }>();
   // A member back from the party's raid (dead, say) who queues again goes alone (C21):
@@ -134,6 +140,7 @@ raidQueue.get('/', async (c) => {
     party?.session &&
     party.raid === def.id &&
     party.started_at &&
+    party.joined_at <= party.started_at &&
     Date.now() - party.started_at < SOCIAL.startMs &&
     party.n > 1 &&
     !since;

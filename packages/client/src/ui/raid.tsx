@@ -72,7 +72,12 @@ export interface RaidScreenHandle {
   /** Opens a body or container beside your inventory (null: just yours). */
   setTarget: (target: Owner | null) => void;
   hide: () => void;
+  /** A short message over the screen, which covers the HUD's own (RaidHud.warn). */
+  say: (text: string) => void;
 }
+
+/** How long a message over the raid screen stays (ms). */
+const SAY_MS = 2500;
 
 let root: Root | null = null;
 
@@ -89,9 +94,25 @@ export function openRaidScreen(
   root ??= createRoot(container);
   const r = root;
   let version = 0;
+  let toast: string | null = null;
+  let toastTimer = 0;
+  const say = (text: string | null): void => {
+    window.clearTimeout(toastTimer);
+    toast = text;
+    if (text) toastTimer = window.setTimeout(() => say(null), SAY_MS);
+    render();
+  };
   const render = (): void => {
     version++;
-    r.render(<RaidScreen inv={inv} version={version} ctx={ctx} />);
+    r.render(
+      <RaidScreen
+        inv={inv}
+        version={version}
+        ctx={ctx}
+        toast={toast}
+        onToastDone={() => say(null)}
+      />,
+    );
   };
   const inv = new InventoryController(ctx, target, render);
   container.hidden = false;
@@ -99,7 +120,9 @@ export function openRaidScreen(
   return {
     refresh: render,
     setTarget: (t) => inv.setTarget(t),
+    say,
     hide: () => {
+      window.clearTimeout(toastTimer);
       inv.drag.cancel();
       inv.cancelOpen();
       r.render(null);

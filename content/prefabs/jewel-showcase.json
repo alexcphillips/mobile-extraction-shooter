@@ -1,0 +1,936 @@
+{
+  "formatVersion": 3,
+  "id": "jewel-showcase",
+  "name": "Jeweler’s wall case, bulletproof",
+  "tags": ["store"],
+  "front": 0,
+  "colors": {
+    "wood": "#3f2d2a",
+    "panel": "#553c36",
+    "dark": "#211a19",
+    "brass": "#b0904c",
+    "velvet": "#4a2436",
+    "velvet-light": "#6a3850",
+    "cream": "#e6ddc9",
+    "lit": "#f6edd4",
+    "glass": "#c2d3d4",
+    "gold": "#d9b04a",
+    "strap": "#3a2a22",
+    "ruby": "#b3263c",
+    "ice": "#d8eef4",
+    "emerald": "#2f8a5f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0],
+      "size": [3, 0.72, 0.45],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.01],
+      "size": [2.9, 0.06, 0.38],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.78, -0.202],
+      "size": [3, 1.42, 0.045],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.95, 0.023],
+      "size": [3, 0.25, 0.405],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.2, 0.01],
+      "size": [3.04, 0.05, 0.47],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.78, -0.175],
+      "size": [2.92, 1.17, 0.01],
+      "color": "velvet",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.78, 0.014],
+      "size": [2.94, 0.01, 0.372],
+      "color": "velvet",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.48, 0.78, 0.028],
+      "size": [0.04, 1.17, 0.405],
+      "color": "brass"
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.78, 0.028],
+      "size": [0.04, 1.17, 0.405],
+      "color": "brass"
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.78, 0.028],
+      "size": [0.04, 1.17, 0.405],
+      "color": "brass"
+    },
+    {
+      "type": "box",
+      "pos": [1.48, 0.78, 0.028],
+      "size": [0.04, 1.17, 0.405],
+      "color": "brass"
+    },
+    {
+      "type": "box",
+      "pos": [-1, 0.16, 0.231],
+      "size": [0.84, 0.52, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 0.22, 0.24],
+      "size": [0.72, 0.4, 0.006],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.93, 0.1],
+      "size": [0.8, 0.02, 0.08],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "glass",
+      "pos": [-1, 0.79, 0.205],
+      "size": [0.95, 1.14],
+      "thickness": 0.02,
+      "color": "glass",
+      "bulletproof": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0.231],
+      "size": [0.84, 0.52, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.22, 0.24],
+      "size": [0.72, 0.4, 0.006],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.93, 0.1],
+      "size": [0.8, 0.02, 0.08],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "glass",
+      "pos": [0, 0.79, 0.205],
+      "size": [0.95, 1.14],
+      "thickness": 0.02,
+      "color": "glass",
+      "bulletproof": true
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.16, 0.231],
+      "size": [0.84, 0.52, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.22, 0.24],
+      "size": [0.72, 0.4, 0.006],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.93, 0.1],
+      "size": [0.8, 0.02, 0.08],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "glass",
+      "pos": [1, 0.79, 0.205],
+      "size": [0.95, 1.14],
+      "thickness": 0.02,
+      "color": "glass",
+      "bulletproof": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.12, -0.05],
+      "size": [0.23, 0.07, 0.13],
+      "color": "cream",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.19, -0.05],
+      "size": [0.288, 0.276, 0.1],
+      "color": "cream",
+      "collide": false,
+      "top": [0.345, 0.07]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.466, -0.05],
+      "size": [0.345, 0.06, 0.07],
+      "color": "cream",
+      "collide": false,
+      "top": [0.1, 0.06]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.516, -0.05],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 10,
+      "color": "cream",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.052, 1.386, 0.004],
+      "size": [0.014, 0.196, 0.01],
+      "color": "gold",
+      "collide": false,
+      "roll": 28
+    },
+    {
+      "type": "box",
+      "pos": [0.052, 1.386, 0.004],
+      "size": [0.014, 0.196, 0.01],
+      "color": "gold",
+      "collide": false,
+      "roll": -28
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.315, 0.012],
+      "size": [0.04, 0.05, 0.02],
+      "color": "ruby",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.79, -0.05],
+      "size": [0.5, 0.33, 0.2],
+      "color": "velvet-light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.79, -0.05],
+      "size": [0.18, 0.07, 0.13],
+      "color": "cream",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.86, -0.05],
+      "size": [0.225, 0.216, 0.1],
+      "color": "cream",
+      "collide": false,
+      "top": [0.27, 0.07]
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 1.076, -0.05],
+      "size": [0.27, 0.06, 0.07],
+      "color": "cream",
+      "collide": false,
+      "top": [0.1, 0.06]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 1.126, -0.05],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 10,
+      "color": "cream",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 1.013, 0.004],
+      "size": [0.014, 0.153, 0.01],
+      "color": "gold",
+      "collide": false,
+      "roll": 28
+    },
+    {
+      "type": "box",
+      "pos": [-0.259, 1.013, 0.004],
+      "size": [0.014, 0.153, 0.01],
+      "color": "gold",
+      "collide": false,
+      "roll": -28
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.952, 0.012],
+      "size": [0.04, 0.05, 0.02],
+      "color": "ice",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.79, -0.05],
+      "size": [0.18, 0.07, 0.13],
+      "color": "cream",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.86, -0.05],
+      "size": [0.225, 0.216, 0.1],
+      "color": "cream",
+      "collide": false,
+      "top": [0.27, 0.07]
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 1.076, -0.05],
+      "size": [0.27, 0.06, 0.07],
+      "color": "cream",
+      "collide": false,
+      "top": [0.1, 0.06]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.3, 1.126, -0.05],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 10,
+      "color": "cream",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 1.013, 0.004],
+      "size": [0.014, 0.153, 0.01],
+      "color": "gold",
+      "collide": false,
+      "roll": 28
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.013, 0.004],
+      "size": [0.014, 0.153, 0.01],
+      "color": "gold",
+      "collide": false,
+      "roll": -28
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.952, 0.012],
+      "size": [0.04, 0.05, 0.02],
+      "color": "emerald",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.79, 0],
+      "size": [0.36, 0.09, 0.28],
+      "color": "cream",
+      "collide": false,
+      "top": [0.34, 0.2],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.31, 0.893, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.31, 0.912, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ice",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.31, 0.893, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.31, 0.912, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ruby",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.2, 0.893, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.912, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ruby",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.2, 0.893, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.912, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "emerald",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.09, 0.893, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.09, 0.912, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "emerald",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.09, 0.893, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.09, 0.912, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ice",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.79, 0.79, 0],
+      "size": [0.36, 0.09, 0.28],
+      "color": "cream",
+      "collide": false,
+      "top": [0.34, 0.2],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.893, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.912, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ice",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.893, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.912, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ruby",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.79, 0.893, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.79, 0.912, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ruby",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.79, 0.893, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.79, 0.912, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "emerald",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.68, 0.893, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.912, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "emerald",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.68, 0.893, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.912, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ice",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.32, 0],
+      "size": [0.36, 0.09, 0.28],
+      "color": "cream",
+      "collide": false,
+      "top": [0.34, 0.2],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.11, 1.423, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.11, 1.442, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ice",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.11, 1.423, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.11, 1.442, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ruby",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1, 1.423, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.442, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ruby",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1, 1.423, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.442, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "emerald",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.89, 1.423, -0.05],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.89, 1.442, -0.05],
+      "size": [0.016, 0.016, 0.016],
+      "color": "emerald",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.89, 1.423, 0.035],
+      "radius": 0.018,
+      "height": 0.01,
+      "sides": 8,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.89, 1.442, 0.035],
+      "size": [0.016, 0.016, 0.016],
+      "color": "ice",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.74, 0.79, 0],
+      "size": [0.16, 0.04, 0.16],
+      "color": "velvet-light",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.74, 0.84, 0],
+      "radius": 0.065,
+      "height": 0.12,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.74, 0.883, 0],
+      "radius": 0.07,
+      "height": 0.035,
+      "sides": 10,
+      "color": "strap",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.74, 0.912, 0.068],
+      "radius": 0.034,
+      "height": 0.016,
+      "sides": 10,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.74, 0.917, 0.078],
+      "radius": 0.026,
+      "height": 0.006,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.79, 0],
+      "size": [0.16, 0.04, 0.16],
+      "color": "velvet-light",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1, 0.84, 0],
+      "radius": 0.065,
+      "height": 0.12,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1, 0.883, 0],
+      "radius": 0.07,
+      "height": 0.035,
+      "sides": 10,
+      "color": "strap",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1, 0.912, 0.068],
+      "radius": 0.034,
+      "height": 0.016,
+      "sides": 10,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1, 0.917, 0.078],
+      "radius": 0.026,
+      "height": 0.006,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [1.26, 0.79, 0],
+      "size": [0.16, 0.04, 0.16],
+      "color": "velvet-light",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.26, 0.84, 0],
+      "radius": 0.065,
+      "height": 0.12,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.26, 0.883, 0],
+      "radius": 0.07,
+      "height": 0.035,
+      "sides": 10,
+      "color": "strap",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.26, 0.912, 0.068],
+      "radius": 0.034,
+      "height": 0.016,
+      "sides": 10,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.26, 0.917, 0.078],
+      "radius": 0.026,
+      "height": 0.006,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.87, 1.32, 0],
+      "size": [0.16, 0.04, 0.16],
+      "color": "velvet-light",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.87, 1.37, 0],
+      "radius": 0.065,
+      "height": 0.12,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.87, 1.413, 0],
+      "radius": 0.07,
+      "height": 0.035,
+      "sides": 10,
+      "color": "strap",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.87, 1.442, 0.068],
+      "radius": 0.034,
+      "height": 0.016,
+      "sides": 10,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.87, 1.447, 0.078],
+      "radius": 0.026,
+      "height": 0.006,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [1.13, 1.32, 0],
+      "size": [0.16, 0.04, 0.16],
+      "color": "velvet-light",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.13, 1.37, 0],
+      "radius": 0.065,
+      "height": 0.12,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.13, 1.413, 0],
+      "radius": 0.07,
+      "height": 0.035,
+      "sides": 10,
+      "color": "strap",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.13, 1.442, 0.068],
+      "radius": 0.034,
+      "height": 0.016,
+      "sides": 10,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.13, 1.447, 0.078],
+      "radius": 0.026,
+      "height": 0.006,
+      "sides": 10,
+      "color": "cream",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.3, -0.025],
+      "size": [0.92, 0.02, 0.29],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.3, -0.025],
+      "size": [0.92, 0.02, 0.29],
+      "color": "brass",
+      "collide": false
+    }
+  ]
+}

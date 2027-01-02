@@ -6,7 +6,7 @@ Read the principles before laying out or reviewing an area, then only the part t
 
 | Part | Read it when |
 |---|---|
-| [planning-a-building.md](level-design/planning-a-building.md) | planning floors: the plan sheet, laid out as the real place works, rooms, halls and doors, stairs, windows, loot rooms, wrecked rooms |
+| [planning-a-building.md](level-design/planning-a-building.md) | planning floors: the method step by step, mending sightlines, the plan sheet, laid out as the real place works, rooms, halls and doors, stairs, windows, loot rooms, wrecked rooms |
 | [reach-numbers.md](level-design/reach-numbers.md) | sizing a step, vault, drop, doorway or slope, or asking what the AI reaches and sees |
 | [review-checklist.md](level-design/review-checklist.md) | reviewing an area: the gates (overlaps, voids), then the questions |
 | [checking.md](level-design/checking.md) | proving it: routes in the sim, AI reach, open ground, spawns, bot raids, looks, the user's notes |

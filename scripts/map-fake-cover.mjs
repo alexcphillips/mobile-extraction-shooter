@@ -16,6 +16,9 @@
 //   heap   a faceted hull (always drawn only) at least 1.2 m across both ways and 0.9 m tall that
 //          starts within 0.6 m of the ground: a coal heap, a rock, a wreck's nose. Someone crouches
 //          inside it and sees out. Placed prefabs' hulls count too; foliage hides on purpose
+//   sheet  a level drawn slab at least 1 m across both ways and under 0.3 m thick, with a stretch
+//          of it over nothing, in reach of someone standing under it: a floor they'd walk through
+//          (the user's notes, 2027-01-02: a slab's joint drawn across the stair's opening)
 // A shape with a solid already through its middle (a hidden collider built for it, or the
 // thing it's drawn on) is skipped. Shapes kept drawn on purpose are listed, with the reason,
 // in scripts/mapkit/fake-cover-keep.json ({ map: { id: reason } }), and reported apart.
@@ -40,6 +43,10 @@ export const FAKE = {
   /** A log: radius, lying this close to the ground. */
   logRadius: 0.2,
   logLow: 1.0,
+  /** A sheet: this wide, this thin, a body's height or less over what's under it. */
+  sheetWide: 1,
+  sheetThin: 0.3,
+  sheetReach: 2.2,
   /** A heap: a hull big enough to hide inside, standing on the ground. */
   heapWide: 1.2,
   heapTall: 0.9,
@@ -82,6 +89,26 @@ export function scanMap(raw, id, keep = keptFor(id)) {
     for (let i = 0; i < n; i++) if (bt[i] <= y && tp[i] >= y) return true;
     return false;
   };
+  /** A stretch of a level sheet (two points 0.5 m apart, both ways) with no solid at it and a floor in reach below. */
+  const loose = (x, z, y0, y1, w, d, yaw) => {
+    const [c, s] = [Math.cos(yaw * DEG), Math.sin(yaw * DEG)];
+    const open = (a, b) => {
+      const [px, pz] = [x + a * c + b * s, z - a * s + b * c];
+      let under = world.terrain.heightAt(px, pz);
+      const k = world.solidsAt(px, pz, bt, tp);
+      for (let i = 0; i < k; i++) {
+        if (bt[i] <= y1 + 0.25 && tp[i] >= y0 - 0.25) return null;
+        if (tp[i] < y0) under = Math.max(under, tp[i]);
+      }
+      return under < y0 - 0.25 && y0 - under < FAKE.sheetReach ? [px, pz] : null;
+    };
+    for (let a = -w / 2 + 0.25; a <= w / 2 - 0.7; a += 0.5)
+      for (let b = -d / 2 + 0.25; b <= d / 2 - 0.7; b += 0.5) {
+        const p = open(a, b);
+        if (p && open(a + 0.5, b) && open(a, b + 0.5) && open(a + 0.5, b + 0.5)) return p;
+      }
+    return null;
+  };
   /** The ground (or water's surface) under a point. */
   const floorAt = (x, z) => {
     const g = world.terrain.heightAt(x, z);
@@ -93,14 +120,24 @@ export function scanMap(raw, id, keep = keptFor(id)) {
   let tiltedGroups = 0;
   /** A hull someone could hide inside: its middle, a third of the way up, isn't solid. */
   const heap = (n, x, y, z, yaw, k = 1) => {
-    const span = (i) => [Math.min(...n.points.map((q) => q[i])) * k, Math.max(...n.points.map((q) => q[i])) * k];
+    const span = (i) => [
+      Math.min(...n.points.map((q) => q[i])) * k,
+      Math.max(...n.points.map((q) => q[i])) * k,
+    ];
     const [[x0, x1], [y0, y1], [z0, z1]] = [span(0), span(1), span(2)];
     if (Math.min(x1 - x0, z1 - z0) < FAKE.heapWide || y1 - y0 < FAKE.heapTall) return null;
     const [mx, mz] = [(x0 + x1) / 2, (z0 + z1) / 2];
     const [c, s] = [Math.cos(yaw * DEG), Math.sin(yaw * DEG)];
     const [wx, wz] = [x + mx * c + mz * s, z - mx * s + mz * c];
-    if (y + y0 - floorAt(wx, wz) > FAKE.heapLow || solidThrough(wx, wz, y + y0 + (y1 - y0) * 0.35)) return null;
-    return { kind: 'heap', x: wx, z: wz, y: y + y0, size: [x1 - x0, y1 - y0, z1 - z0].map((v) => v.toFixed(1)).join(' × ') };
+    if (y + y0 - floorAt(wx, wz) > FAKE.heapLow || solidThrough(wx, wz, y + y0 + (y1 - y0) * 0.35))
+      return null;
+    return {
+      kind: 'heap',
+      x: wx,
+      z: wz,
+      y: y + y0,
+      size: [x1 - x0, y1 - y0, z1 - z0].map((v) => v.toFixed(1)).join(' × '),
+    };
   };
   const walk = (nodes, f, path) => {
     for (const n of nodes) {
@@ -129,7 +166,14 @@ export function scanMap(raw, id, keep = keptFor(id)) {
                   const yaw = f.yaw + (n.yaw ?? 0);
                   const [cy, sy] = [Math.cos(yaw * DEG), Math.sin(yaw * DEG)];
                   const [qx, qy, qz] = q.pos.map((v) => v * k);
-                  return heap(q, x + qx * cy + qz * sy, y + qy, z - qx * sy + qz * cy, yaw + (q.yaw ?? 0), k);
+                  return heap(
+                    q,
+                    x + qx * cy + qz * sy,
+                    y + qy,
+                    z - qx * sy + qz * cy,
+                    yaw + (q.yaw ?? 0),
+                    k,
+                  );
                 })
             : [];
       const found = hulls.find(Boolean);
@@ -170,6 +214,26 @@ export function scanMap(raw, id, keep = keptFor(id)) {
           y - world.terrain.heightAt(x, z) < FAKE.under
         )
           kind = 'block';
+        else if (
+          n.type === 'box' &&
+          Math.min(w, d) >= FAKE.sheetWide &&
+          h <= FAKE.sheetThin &&
+          loose(x, z, y, y + h, w, d, f.yaw + (n.yaw ?? 0))
+        ) {
+          const at = loose(x, z, y, y + h, w, d, f.yaw + (n.yaw ?? 0));
+          const row = {
+            kind: 'sheet',
+            id: n.id ?? '',
+            path: path.filter(Boolean),
+            x: at[0],
+            z: at[1],
+            y,
+            size: `${w} × ${h} × ${d}`,
+          };
+          if (n.id && keep[n.id] !== undefined) kept.push({ ...row, reason: keep[n.id] });
+          else rows.push(row);
+          continue;
+        }
         size = `${w} × ${h} × ${d}`;
       }
       if (!kind || solidThrough(x, z, mid)) continue;

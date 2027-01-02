@@ -1,0 +1,53 @@
+{
+  "formatVersion": 3,
+  "id": "luggage-stand",
+  "name": "Luggage display stand",
+  "tags": ["shop"],
+  "colors": {
+    "wood": "#5a4030",
+    "felt": "#8d8674",
+    "brass": "#b08d45"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.225],
+      "size": [3, 0.43, 0.45],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.225],
+      "size": [3, 0.18, 0.45],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.43, -0.215],
+      "size": [3, 0.02, 0.47],
+      "color": "felt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, 0.245],
+      "size": [3, 0.02, 0.45],
+      "color": "felt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.24, 0.01],
+      "size": [2.88, 0.03, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.07, 0.46],
+      "size": [2.88, 0.03, 0.02],
+      "color": "brass",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "formatVersion": 3,
+  "id": "cash-lift-platform",
+  "name": "Cash lift platform, jammed",
+  "tags": ["bank", "machine"],
+  "colors": {
+    "steel": "#5e6468",
+    "deck": "#7b8084",
+    "hazard": "#d8b52e",
+    "dark": "#26282b",
+    "cable": "#1f2123"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3.4, 0.18, 2.2],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, 0],
+      "size": [3.32, 0.01, 2.12],
+      "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, 1.06],
+      "size": [3.4, 0.02, 0.08],
+      "color": "hazard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.375, 0.2, 1.06],
+      "size": [0.25, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.825, 0.2, 1.06],
+      "size": [0.25, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.275, 0.2, 1.06],
+      "size": [0.25, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.275, 0.2, 1.06],
+      "size": [0.25, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.825, 0.2, 1.06],
+      "size": [0.25, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.375, 0.2, 1.06],
+      "size": [0.25, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.62, 0.18, -0.95],
+      "size": [0.12, 2.32, 0.14],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.62, 0.18, -0.95],
+      "size": [0.12, 2.32, 0.14],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.4, -0.95],
+      "size": [3.36, 0.16, 0.14],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 3.47, -0.95],
+      "size": [0.03, 0.03, 1.85],
+      "yaw": 90,
+      "pitch": -83.8,
+      "color": "cable",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 3.47, -0.95],
+      "size": [0.03, 0.03, 1.85],
+      "yaw": -90,
+      "pitch": -83.8,
+      "color": "cable",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.12, -0.54],
+      "size": [3.2, 0.12, 0.12],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.12, 0.46],
+      "size": [3.2, 0.12, 0.12],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

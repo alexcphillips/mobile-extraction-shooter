@@ -1,0 +1,91 @@
+{
+  "formatVersion": 3,
+  "id": "roof-chiller",
+  "name": "Rooftop chiller",
+  "tags": ["structure", "industrial"],
+  "colors": {
+    "metal": "#a4a9ab",
+    "dark": "#4f5559"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [3.8, 1.7, 2],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3.6, 0.2, 1.8],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.1, 1.9, 0],
+      "radius": 0.45,
+      "height": 0.14,
+      "sides": 10,
+      "color": "dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.9, 0],
+      "radius": 0.45,
+      "height": 0.14,
+      "sides": 10,
+      "color": "dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.1, 1.9, 0],
+      "radius": 0.45,
+      "height": 0.14,
+      "sides": 10,
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.875, 0.45, -1.02],
+      "size": [0.75, 1.2, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.025, 0.45, -1.02],
+      "size": [0.75, 1.2, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.825, 0.45, -1.02],
+      "size": [0.75, 1.2, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.875, 0.45, 1.02],
+      "size": [0.75, 1.2, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.025, 0.45, 1.02],
+      "size": [0.75, 1.2, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.825, 0.45, 1.02],
+      "size": [0.75, 1.2, 0.04],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

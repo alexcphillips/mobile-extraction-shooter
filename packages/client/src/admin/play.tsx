@@ -3,7 +3,8 @@ import type { FactsMaps, RaidFacts, StoredFacts } from '../../../server/src/boar
 import { mapIds } from '../content';
 import { mapPending, overviewMap } from '../ui/map-overview';
 import { useFetched } from '../ui/use-fetched';
-import { floorAt, groundFloor, MapGround, mapLayers } from '../ui/map-tab';
+import { floorAt, groundFloor, mapLayers } from '../ui/map-layers';
+import { MapGround } from '../ui/map-tab';
 import { ask, hours, percent, plural, useBoard } from './api';
 import { Stat } from './bits';
 import { fightWords, sumFacts, type PlaySum } from './play-facts';

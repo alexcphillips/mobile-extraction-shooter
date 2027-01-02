@@ -66,6 +66,19 @@ export interface GroundItem {
    * (LootDef.lean, a painting) stands against what's behind the point instead of lying flat.
    */
   placed?: true;
+  /** How the furniture it was put on holds it (a loot spawn's `hold`); none: it lies down. */
+  hold?: GroundHold;
+}
+
+/** See a loot spawn's `hold` (schema.ts). */
+export type GroundHold = 'wall' | 'rack' | 'worn';
+
+/** How far a helmet's crown stands over the point of a stand that holds it, in meters. */
+export const CROWN = 0.24;
+
+/** Whether an item can be held that way; one that can't lies down as anywhere else. */
+export function suitsHold(def: ItemDef, hold: GroundHold): boolean {
+  return hold === 'worn' ? def.type === 'armor' : def.type === 'weapon';
 }
 
 /** Puts an item on the ground with the next id, and returns it. */

@@ -1,0 +1,75 @@
+{
+  "formatVersion": 3,
+  "id": "site-column",
+  "name": "Bare concrete column",
+  "tags": ["construction", "structure"],
+  "colors": {
+    "concrete": "#a7a39a",
+    "dark": "#89857c",
+    "steel": "#7a4a32"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.6, 3.3, 0.6],
+      "color": "concrete"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.66, 0.12, 0.66],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, 0],
+      "size": [0.64, 0.04, 0.64],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 3.3, -0.2],
+      "size": [0.04, 0.8, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 3.3, -0.2],
+      "size": [0.04, 0.92, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 3.3, 0.2],
+      "size": [0.04, 1.04, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 3.3, 0.2],
+      "size": [0.04, 0.8, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.3, 0.2],
+      "size": [0.04, 0.92, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.3, -0.2],
+      "size": [0.04, 1.04, 0.04],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

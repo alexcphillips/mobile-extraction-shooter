@@ -3,6 +3,7 @@
   "id": "false-shelf-wall",
   "name": "False shelf wall (secret door look)",
   "tags": ["industrial", "structure"],
+  "front": 0,
   "colors": {
     "frame": "#5c6a70",
     "back": "#6b5d4c",

@@ -176,3 +176,6 @@ tasks/*
 
 # Replay kits (scripts/replay-kit.mjs): each deploy's game code and raid assets, kept locally
 .replay-kits/
+
+# End-to-end test traces, videos and screenshots (scripts/e2e.mjs)
+e2e/.results/

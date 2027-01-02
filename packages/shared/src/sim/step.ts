@@ -11,7 +11,13 @@ import { applyFall, bleed, painNoise } from './health';
 import { TICK_SECONDS } from '../tick';
 import { switchHand } from './gear';
 import { updateGrenades, updateThrow } from './grenades';
-import { actionItemGone, applyInventory, canReach, searchContainer } from './looting';
+import {
+  actionItemGone,
+  refusedForRoom,
+  applyInventory,
+  canReach,
+  searchContainer,
+} from './looting';
 import { ownerOfKey, searchTick } from './search';
 import { updateMedUse } from './meds';
 import { updateMelee } from './melee';
@@ -60,7 +66,14 @@ export function step(
     for (const a of actions) {
       const ok = applyInventory(state, e, items, a, world);
       const gone = !ok && actionItemGone(state, e, a, world);
-      state.events.push({ type: 'inventory', by: e.id, ok, ...(gone ? { gone } : {}) });
+      const room = !ok && !gone && refusedForRoom(state, e, items, a, world);
+      state.events.push({
+        type: 'inventory',
+        by: e.id,
+        ok,
+        ...(gone ? { gone } : {}),
+        ...(room ? { room } : {}),
+      });
     }
     if (!e.ai && actions.length) countLoad(items, e);
   }

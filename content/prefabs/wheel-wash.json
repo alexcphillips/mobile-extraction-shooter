@@ -1,0 +1,160 @@
+{
+  "formatVersion": 3,
+  "id": "wheel-wash",
+  "name": "Wheel wash",
+  "tags": ["construction"],
+  "front": 0,
+  "colors": {
+    "grate": "#6b7074",
+    "dark": "#2f3336",
+    "panel": "#5f7482",
+    "rim": "#c9a53a",
+    "pipe": "#9aa2a6"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3, 0.1, 6],
+      "color": "grate"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -2.86],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -2.36],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -1.86],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -1.36],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.86],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.36],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.14],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.64],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 1.14],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 1.64],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 2.14],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 2.64],
+      "size": [2.9, 0.02, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.675, 0, 0],
+      "size": [0.25, 0.9, 6],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.675, 0.9, 0],
+      "size": [0.31, 0.06, 6.04],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.525, 0.3, 0],
+      "size": [0.05, 0.05, 5.8],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.525, 0.6, 0],
+      "size": [0.05, 0.05, 5.8],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.675, 0, 0],
+      "size": [0.25, 0.9, 6],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [1.675, 0.9, 0],
+      "size": [0.31, 0.06, 6.04],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.525, 0.3, 0],
+      "size": [0.05, 0.05, 5.8],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.525, 0.6, 0],
+      "size": [0.05, 0.05, 5.8],
+      "color": "pipe",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "formatVersion": 3,
+  "id": "blade-sign-basket",
+  "name": "Picture sign, basket",
+  "tags": ["street", "store"],
+  "colors": {
+    "iron": "#2b2e31",
+    "frame": "#3a3430",
+    "board": "#5a3b2a",
+    "icon": "#f0dfb4"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 1.06, 0.675],
+      "size": [0.06, 0.05, 1.35],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.02],
+      "size": [0.1, 0.4, 0.04],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.775],
+      "size": [0.1, 1.05, 1.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0.775],
+      "size": [0.12, 0.93, 0.93],
+      "color": "board",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.83, 0.776],
+      "size": [0.15, 0.09, 0.264],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.74, 0.6],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.74, 0.952],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.66, 0.512],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.66, 1.04],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.57, 0.776],
+      "size": [0.15, 0.09, 0.792],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0.424],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0.6],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0.776],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0.952],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 1.128],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.39, 0.424],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.39, 0.6],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.39, 0.776],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.39, 0.952],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.39, 1.128],
+      "size": [0.15, 0.09, 0.088],
+      "color": "icon",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0.776],
+      "size": [0.15, 0.09, 0.616],
+      "color": "icon",
+      "collide": false
+    }
+  ]
+}

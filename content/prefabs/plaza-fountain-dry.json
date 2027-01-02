@@ -1,0 +1,452 @@
+{
+  "formatVersion": 3,
+  "id": "plaza-fountain-dry",
+  "name": "Plaza fountain, run dry",
+  "tags": ["street"],
+  "colors": {
+    "stone": "#b3ab9b",
+    "rim": "#cbc3b3",
+    "water": "#4d5748",
+    "bronze": "#5f7a6a",
+    "bed": "#918a7b",
+    "damp": "#6f6a5c",
+    "iron": "#3a3d40",
+    "dry": "#86683c",
+    "gold": "#a08545",
+    "olive": "#6f7040"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 5,
+      "height": 0.5,
+      "color": "stone",
+      "sides": 16
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.5, 0],
+      "radius": 4.8,
+      "height": 0.03,
+      "color": "bed",
+      "sides": 16,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 4.95],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 0
+    },
+    {
+      "type": "box",
+      "pos": [1.894, 0, 4.573],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 22.5
+    },
+    {
+      "type": "box",
+      "pos": [3.5, 0, 3.5],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 45
+    },
+    {
+      "type": "box",
+      "pos": [4.573, 0, 1.894],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 67.5
+    },
+    {
+      "type": "box",
+      "pos": [4.95, 0, 0],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 90
+    },
+    {
+      "type": "box",
+      "pos": [4.573, 0, -1.894],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 112.5
+    },
+    {
+      "type": "box",
+      "pos": [3.5, 0, -3.5],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 135
+    },
+    {
+      "type": "box",
+      "pos": [1.894, 0, -4.573],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 157.5
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -4.95],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 180
+    },
+    {
+      "type": "box",
+      "pos": [-1.894, 0, -4.573],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 202.5
+    },
+    {
+      "type": "box",
+      "pos": [-3.5, 0, -3.5],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 225
+    },
+    {
+      "type": "box",
+      "pos": [-4.573, 0, -1.894],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 247.5
+    },
+    {
+      "type": "box",
+      "pos": [-4.95, 0, 0],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 270
+    },
+    {
+      "type": "box",
+      "pos": [-4.573, 0, 1.894],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 292.5
+    },
+    {
+      "type": "box",
+      "pos": [-3.5, 0, 3.5],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 315
+    },
+    {
+      "type": "box",
+      "pos": [-1.894, 0, 4.573],
+      "size": [2.049, 0.72, 0.42],
+      "color": "rim",
+      "yaw": 337.5
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.5, 0],
+      "radius": 2,
+      "height": 1.3,
+      "color": "stone",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.8, 0],
+      "radius": 2.2,
+      "height": 0.14,
+      "color": "rim",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.94, 0],
+      "radius": 1,
+      "height": 0.5,
+      "color": "stone",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.44, 0],
+      "radius": 1.1,
+      "height": 0.6,
+      "color": "rim",
+      "sides": 12,
+      "radiusTop": 2.6
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 3.04, 0],
+      "radius": 0.5,
+      "height": 1.4,
+      "color": "stone",
+      "sides": 8,
+      "radiusTop": 0.35
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 4.44, 0],
+      "radius": 0.5,
+      "height": 0.4,
+      "color": "rim",
+      "sides": 10,
+      "radiusTop": 1.3
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 4.84, 0],
+      "radius": 0.22,
+      "height": 0.7,
+      "color": "bronze",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 5.54, 0],
+      "radius": 0.4,
+      "height": 0.5,
+      "color": "bronze",
+      "sides": 8,
+      "radiusTop": 0
+    },
+    {
+      "type": "hull",
+      "pos": [3.15, 0.53, 1.1],
+      "color": "damp",
+      "points": [
+        [0.819, 0, 0],
+        [0.819, 0.012, 0],
+        [0.845, 0, 0.51],
+        [0.845, 0.012, 0.51],
+        [0.175, 0, 0.715],
+        [0.175, 0.012, 0.715],
+        [-0.457, 0, 0.57],
+        [-0.457, 0.012, 0.57],
+        [-0.77, 0, 0.202],
+        [-0.77, 0.012, 0.202],
+        [-1.036, 0, -0.271],
+        [-1.036, 0.012, -0.271],
+        [-0.504, 0, -0.629],
+        [-0.504, 0.012, -0.629],
+        [0.159, 0, -0.648],
+        [0.159, 0.012, -0.648],
+        [0.627, 0, -0.379],
+        [0.627, 0.012, -0.379]
+      ]
+    },
+    {
+      "type": "hull",
+      "pos": [3.2, 0.545, 1.05],
+      "color": "water",
+      "points": [
+        [0.515, 0, 0],
+        [0.515, 0.012, 0],
+        [0.44, 0, 0.266],
+        [0.44, 0.012, 0.266],
+        [0.11, 0, 0.449],
+        [0.11, 0.012, 0.449],
+        [-0.346, 0, 0.432],
+        [-0.346, 0.012, 0.432],
+        [-0.484, 0, 0.127],
+        [-0.484, 0.012, 0.127],
+        [-0.54, 0, -0.141],
+        [-0.54, 0.012, -0.141],
+        [-0.317, 0, -0.395],
+        [-0.317, 0.012, -0.395],
+        [0.12, 0, -0.491],
+        [0.12, 0.012, -0.491],
+        [0.394, 0, -0.238],
+        [0.394, 0.012, -0.238]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [3.35, 0.557, 1],
+      "radius": 0.16,
+      "height": 0.02,
+      "sides": 8,
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.75, 0.575, 0],
+      "size": [0.18, 0.01, 0.1],
+      "color": "dry",
+      "collide": false,
+      "yaw": 0
+    },
+    {
+      "type": "box",
+      "pos": [-2.464, 0.581, 2.257],
+      "size": [0.18, 0.01, 0.1],
+      "color": "gold",
+      "collide": false,
+      "yaw": 53
+    },
+    {
+      "type": "box",
+      "pos": [0.344, 0.587, -3.919],
+      "size": [0.18, 0.01, 0.1],
+      "color": "olive",
+      "collide": false,
+      "yaw": 106
+    },
+    {
+      "type": "box",
+      "pos": [1.78, 0.593, 2.322],
+      "size": [0.18, 0.01, 0.1],
+      "color": "dry",
+      "collide": false,
+      "yaw": 159
+    },
+    {
+      "type": "box",
+      "pos": [-3.464, 0.599, -0.613],
+      "size": [0.18, 0.01, 0.1],
+      "color": "gold",
+      "collide": false,
+      "yaw": 32
+    },
+    {
+      "type": "box",
+      "pos": [3.468, 0.575, -2.205],
+      "size": [0.18, 0.01, 0.1],
+      "color": "olive",
+      "collide": false,
+      "yaw": 85
+    },
+    {
+      "type": "box",
+      "pos": [-0.806, 0.581, 2.995],
+      "size": [0.18, 0.01, 0.1],
+      "color": "dry",
+      "collide": false,
+      "yaw": 138
+    },
+    {
+      "type": "box",
+      "pos": [-1.702, 0.587, -3.279],
+      "size": [0.18, 0.01, 0.1],
+      "color": "gold",
+      "collide": false,
+      "yaw": 11
+    },
+    {
+      "type": "box",
+      "pos": [4.025, 0.593, 1.471],
+      "size": [0.18, 0.01, 0.1],
+      "color": "olive",
+      "collide": false,
+      "yaw": 64
+    },
+    {
+      "type": "box",
+      "pos": [-3.03, 0.599, 1.25],
+      "size": [0.18, 0.01, 0.1],
+      "color": "dry",
+      "collide": false,
+      "yaw": 117
+    },
+    {
+      "type": "box",
+      "pos": [1.642, 0.575, -3.505],
+      "size": [0.18, 0.01, 0.1],
+      "color": "gold",
+      "collide": false,
+      "yaw": 170
+    },
+    {
+      "type": "box",
+      "pos": [0.855, 0.581, 2.731],
+      "size": [0.18, 0.01, 0.1],
+      "color": "olive",
+      "collide": false,
+      "yaw": 43
+    },
+    {
+      "type": "box",
+      "pos": [-2.988, 0.587, -1.733],
+      "size": [0.18, 0.01, 0.1],
+      "color": "dry",
+      "collide": false,
+      "yaw": 96
+    },
+    {
+      "type": "box",
+      "pos": [3.952, 0.593, -0.867],
+      "size": [0.18, 0.01, 0.1],
+      "color": "gold",
+      "collide": false,
+      "yaw": 149
+    },
+    {
+      "type": "box",
+      "pos": [-1.749, 0.599, 2.484],
+      "size": [0.18, 0.01, 0.1],
+      "color": "olive",
+      "collide": false,
+      "yaw": 22
+    },
+    {
+      "type": "box",
+      "pos": [-0.465, 0.575, -3.6],
+      "size": [0.18, 0.01, 0.1],
+      "color": "dry",
+      "collide": false,
+      "yaw": 75
+    },
+    {
+      "type": "box",
+      "pos": [3.227, 0.581, 2.723],
+      "size": [0.18, 0.01, 0.1],
+      "color": "gold",
+      "collide": false,
+      "yaw": 128
+    },
+    {
+      "type": "box",
+      "pos": [-3.211, 0.587, 0.131],
+      "size": [0.18, 0.01, 0.1],
+      "color": "olive",
+      "collide": false,
+      "yaw": 1
+    },
+    {
+      "type": "box",
+      "pos": [2.7, 0.593, -2.683],
+      "size": [0.18, 0.01, 0.1],
+      "color": "dry",
+      "collide": false,
+      "yaw": 54
+    },
+    {
+      "type": "box",
+      "pos": [-0.131, 0.599, 2.795],
+      "size": [0.18, 0.01, 0.1],
+      "color": "gold",
+      "collide": false,
+      "yaw": 107
+    },
+    {
+      "type": "box",
+      "pos": [-2.17, 0.575, -2.604],
+      "size": [0.18, 0.01, 0.1],
+      "color": "olive",
+      "collide": false,
+      "yaw": 160
+    },
+    {
+      "type": "box",
+      "pos": [3.946, 0.581, 0.534],
+      "size": [0.18, 0.01, 0.1],
+      "color": "dry",
+      "collide": false,
+      "yaw": 33
+    }
+  ]
+}

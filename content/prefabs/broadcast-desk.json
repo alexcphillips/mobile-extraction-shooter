@@ -1,0 +1,330 @@
+{
+  "formatVersion": 3,
+  "id": "broadcast-desk",
+  "name": "Broadcast desk",
+  "tags": ["office", "electronics"],
+  "front": 0,
+  "colors": {
+    "top": "#8a6a4c",
+    "edge": "#4f382b",
+    "leg": "#33383d",
+    "kit": "#25282c",
+    "trim": "#8f969b",
+    "red": "#b5402f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.7, 0],
+      "size": [2.6, 0.05, 1],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [2.64, 0.02, 1.04],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.06, 0, 0],
+      "size": [0.08, 0.7, 0.68],
+      "color": "leg"
+    },
+    {
+      "type": "box",
+      "pos": [1.06, 0, 0],
+      "size": [0.08, 0.7, 0.68],
+      "color": "leg"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, 0],
+      "size": [2.04, 0.45, 0.06],
+      "color": "leg"
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0.75, 0.16],
+      "color": "kit",
+      "points": [
+        [-0.34, 0, -0.2],
+        [-0.34, 0, 0.2],
+        [-0.34, 0.14, -0.2],
+        [-0.34, 0.05, 0.2],
+        [0.34, 0, -0.2],
+        [0.34, 0, 0.2],
+        [0.34, 0.14, -0.2],
+        [0.34, 0.05, 0.2]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [-0.27, 0.84, 0.18],
+      "size": [0.02, 0.012, 0.25],
+      "yaw": 0,
+      "pitch": 12.45,
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.27, 0.84, 0.115],
+      "size": [0.03, 0.05, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.16, 0.84, 0.18],
+      "size": [0.02, 0.012, 0.25],
+      "yaw": 0,
+      "pitch": 12.45,
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.162, 0.84, 0.165],
+      "size": [0.03, 0.05, 0.03],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.84, 0.18],
+      "size": [0.02, 0.012, 0.25],
+      "yaw": 0,
+      "pitch": 12.45,
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.054, 0.84, 0.215],
+      "size": [0.03, 0.05, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.84, 0.18],
+      "size": [0.02, 0.012, 0.25],
+      "yaw": 0,
+      "pitch": 12.45,
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.054, 0.84, 0.115],
+      "size": [0.03, 0.05, 0.03],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.16, 0.84, 0.18],
+      "size": [0.02, 0.012, 0.25],
+      "yaw": 0,
+      "pitch": 12.45,
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.162, 0.84, 0.165],
+      "size": [0.03, 0.05, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.27, 0.84, 0.18],
+      "size": [0.02, 0.012, 0.25],
+      "yaw": 0,
+      "pitch": 12.45,
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.27, 0.84, 0.215],
+      "size": [0.03, 0.05, 0.03],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.75, 0],
+      "size": [0.08, 0.04, 0.08],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0.96, 0.03],
+      "size": [0.022, 0.022, 0.46],
+      "yaw": -33.69,
+      "pitch": -80.9,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 1.15, 0.18],
+      "size": [0.022, 0.022, 0.39],
+      "yaw": -51.34,
+      "pitch": 11.76,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 0.95, 0.3],
+      "radius": 0.045,
+      "height": 0.17,
+      "sides": 12,
+      "color": "kit",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 1, 0.3],
+      "radius": 0.052,
+      "height": 0.02,
+      "sides": 12,
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.04, 0.75, 0],
+      "size": [0.08, 0.04, 0.08],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.96, 0.03],
+      "size": [0.022, 0.022, 0.46],
+      "yaw": -33.69,
+      "pitch": -80.9,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 1.15, 0.18],
+      "size": [0.022, 0.022, 0.39],
+      "yaw": -51.34,
+      "pitch": 11.76,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.95, 0.3],
+      "radius": 0.045,
+      "height": 0.17,
+      "sides": 12,
+      "color": "kit",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 1, 0.3],
+      "radius": 0.052,
+      "height": 0.02,
+      "sides": 12,
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0.75, -0.08],
+      "size": [0.08, 0.04, 0.08],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.96, -0.11],
+      "size": [0.022, 0.022, 0.46],
+      "yaw": -146.31,
+      "pitch": -80.9,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.15, 1.15, -0.26],
+      "size": [0.022, 0.022, 0.39],
+      "yaw": -128.66,
+      "pitch": 11.76,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.95, -0.38],
+      "radius": 0.045,
+      "height": 0.17,
+      "sides": 12,
+      "color": "kit",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1, -0.38],
+      "radius": 0.052,
+      "height": 0.02,
+      "sides": 12,
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.075, 0.75, 0.11],
+      "size": [0.05, 0.1, 0.1],
+      "color": "kit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.925, 0.75, 0.11],
+      "size": [0.05, 0.1, 0.1],
+      "color": "kit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 0.85, 0.11],
+      "size": [0.18, 0.03, 0.02],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.925, 0.75, 0.11],
+      "size": [0.05, 0.1, 0.1],
+      "color": "kit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.075, 0.75, 0.11],
+      "size": [0.05, 0.1, 0.1],
+      "color": "kit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.85, 0.11],
+      "size": [0.18, 0.03, 0.02],
+      "color": "trim",
+      "collide": false
+    }
+  ]
+}

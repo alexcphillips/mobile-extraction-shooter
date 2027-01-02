@@ -350,6 +350,8 @@ export class CharacterBody {
   private deadFor = 0;
   /** Not animated yet: one already dead when first drawn is lying where it fell. */
   private fresh = true;
+  /** In view last frame: coming into it, it's posed at once rather than on its turn. */
+  private inView = false;
   /** Seconds of animation still to play, for bodies that update every few frames. */
   private pending = 0;
   private frame: number;
@@ -494,7 +496,9 @@ export class CharacterBody {
     const distance = camera.position.distanceTo(this.root.position);
     sphere.set(this.root.position, 1.6);
     sphere.center.y += 0.9;
-    const onScreen = frustum.intersectsSphere(sphere);
+    const onScreen = this.root.visible && frustum.intersectsSphere(sphere);
+    const appears = this.fresh || (onScreen && !this.inView);
+    this.inView = onScreen;
     // Animating is three's mixer, the biggest garbage in a raid left: only what's seen.
     // (A body falling dead goes on falling, or it would start its fall when first seen.)
     if (!onScreen && !this.laserCount && !ch.health.dead) return;
@@ -507,7 +511,7 @@ export class CharacterBody {
           : distance < TUNE.lodFar
             ? 4
             : 8;
-    if (++this.frame % every !== 0) return;
+    if (++this.frame % every !== 0 && !appears) return;
     // Dead before it was first drawn (it fell out of your view, which the raid server drops
     // it from: net/view.ts, so it comes back as a new body): the fall is over, not replayed.
     const step =

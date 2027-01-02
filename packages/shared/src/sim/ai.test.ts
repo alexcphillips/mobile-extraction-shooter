@@ -180,6 +180,22 @@ describe('enemy sight', () => {
     expect(s.enemy.ai!.target).toBe(0);
   });
 
+  it('never takes cover from a peaceful player’s near miss', () => {
+    // A stub of wall it could hide behind, and rounds passing 1.2 m to its side.
+    const s = setup(0, 40, { boxes: [aabb(-6, 0, 5.8, -2, 3, 6.2)] });
+    s.enemy.x = 1.2;
+    s.player.admin = {
+      infiniteHealth: false,
+      infiniteAmmo: false,
+      peaceful: true,
+      infiniteConsumables: false,
+    };
+    giveWeapon(s.player, TEST_ITEMS, 'rifle', [], 'round');
+    s.run(1, input({ fire: true }));
+    expect(s.enemy.ai!.awareness).toBe('unaware');
+    expect(s.enemy.ai!.activity).toBe('guard');
+  });
+
   it("doesn't see behind itself, past its range, or through walls", () => {
     expect(runFor(setup(0, 10), 5)).toBe('unaware');
     expect(runFor(setup(0, -(AI.sightRange + 5), { half: 80 }), 5)).toBe('unaware');
@@ -417,6 +433,15 @@ describe('enemy hearing', () => {
     // Got near where the shot came from, looked around, and went back to guarding.
     expect(s.enemy.ai!.awareness).toBe('unaware');
     expect(s.enemy.ai!.activity).toBe('guard');
+  });
+
+  it('goes to check footsteps that keep on, rather than look afresh at each', () => {
+    // Sprinting back and forth 16 m off behind a wall, heard all the while.
+    const s = setup(-12, 16, { boxes: [aabb(-60, 0, 9.8, 60, 4, 10.2)], half: 80 });
+    for (let leg = 0; leg < 2; leg++)
+      s.run(2, input({ moveY: 1, sprint: true, yaw: leg ? Math.PI / 2 : -Math.PI / 2 }));
+    expect(s.enemy.ai!.awareness).toBe('suspicious');
+    expect(s.enemy.ai!.activity).toBe('investigate');
   });
 
   it('sends only the nearest two to check a shot; the rest look and stay', () => {
@@ -930,6 +955,150 @@ describe('enemy combat', () => {
     expect(firstShot(Infinity)).toBeGreaterThanOrEqual(delay);
     // Every 0.1 s, as from an automatic.
     expect(firstShot(3)).toBeLessThan(delay + TICK_RATE);
+  });
+
+  it('hit again and again, its aim gets only so far off', () => {
+    const { s, ai } = hitWhileAimingLow(false);
+    const most = (DEFAULT_SKILL.aimError + AI.flinchMost) * DEG;
+    for (let i = 0; i < 10; i++) hitEnemy(s);
+    expect(ai.aimError).toBeGreaterThan(most - 0.5 * DEG);
+    expect(ai.aimError).toBeLessThanOrEqual(most);
+  });
+
+  it('a shell’s pellets, or a blast’s zones, are one hit to its aim, not one each', () => {
+    const { s, ai, before } = hitWhileAimingLow(false);
+    s.state.events.length = 0;
+    for (let i = 0; i < 8; i++)
+      shootCharacter(
+        s.state,
+        TEST_ITEMS,
+        s.enemy,
+        STOMACH,
+        ammoDef(TEST_ITEMS, 'round'),
+        s.player.id,
+      );
+    updateAi(s.state, s.world, TEST_ITEMS, s.nav);
+    expect(ai.aimError).toBeGreaterThan(before.error + (AI.hitFlinch - 1) * DEG);
+    expect(ai.aimError).toBeLessThan(before.error + (AI.hitFlinch + 0.5) * DEG);
+  });
+
+  /** Fighting the player at 14 m, and another player with a rifle at (x, z). */
+  function twoPlayers(x: number, z: number) {
+    const s = setup(0, -14);
+    arm(s);
+    const other = spawnCharacter(s.state, s.world, x, z);
+    giveWeapon(s.player, TEST_ITEMS, 'rifle', [], 'round');
+    giveWeapon(other, TEST_ITEMS, 'rifle', [], 'round');
+    for (const e of [s.enemy, s.player, other]) e.health.hp.fill(1e6);
+    other.admin = {
+      infiniteHealth: false,
+      infiniteAmmo: false,
+      peaceful: true,
+      infiniteConsumables: false,
+    };
+    s.run(3);
+    expect(s.enemy.ai!.target).toBe(s.player.id);
+    expect(s.enemy.ai!.seesTarget).toBe(true);
+    other.admin.peaceful = false;
+    return { s, other };
+  }
+
+  it('stays on who it sees while two of them shoot, not swinging round at every shot', () => {
+    const { s, other } = twoPlayers(6, -14);
+    const ai = s.enemy.ai!;
+    for (let t = 0; t < 4 * TICK_RATE; t++) {
+      // Each firing in turn, over its head.
+      const up = (fire: boolean) => input({ pitch: 1.4, fire });
+      heldWeapon(s.player)!.mag = heldWeapon(other)!.mag = 30;
+      step(
+        s.state,
+        s.world,
+        TEST_ITEMS,
+        { [s.player.id]: up(t % 16 < 4), [other.id]: up(t % 16 >= 8 && t % 16 < 12) },
+        s.nav,
+      );
+      expect(ai.target).toBe(s.player.id);
+    }
+  });
+
+  it('in cover from one, is not turned to another by each shot until it has lost the first', () => {
+    const turned = (unseen: number) => {
+      const { s, other } = twoPlayers(6, -14);
+      const ai = s.enemy.ai!;
+      ai.seesTarget = false;
+      ai.unseen = unseen;
+      // Between its looks, so only what it hears counts.
+      while ((s.state.tick + s.enemy.id) % AI.perceiveEvery === 0) s.state.tick++;
+      s.state.events.length = 0;
+      shootCharacter(s.state, TEST_ITEMS, s.enemy, STOMACH, ammoDef(TEST_ITEMS, 'round'), other.id);
+      updateAi(s.state, s.world, TEST_ITEMS, s.nav);
+      return ai.target === other.id;
+    };
+    expect(turned(1)).toBe(false);
+    expect(turned(AI.turnAfter + 0.1)).toBe(true);
+  });
+
+  it('seen in its cover, it keeps off that cover rather than go straight back to it', () => {
+    const { s } = twoPlayers(6, -14);
+    const ai = s.enemy.ai!;
+    ai.activity = 'cover';
+    ai.coverX = s.enemy.x;
+    ai.coverZ = s.enemy.z;
+    ai.coverLow = false;
+    ai.timer = 5;
+    ai.exposed = AI.settleInCover + 0.1;
+    ai.burnTill = undefined;
+    while ((s.state.tick + s.enemy.id) % AI.perceiveEvery === 0) s.state.tick++;
+    s.state.events.length = 0;
+    updateAi(s.state, s.world, TEST_ITEMS, s.nav);
+    expect(ai.activity).toBe('engage');
+    expect(ai.burnTill).toBeGreaterThan(s.state.tick);
+    expect(ai.burnX).toBe(ai.coverX);
+  });
+
+  it('hit by someone plainly nearer it turns on them, its aim and reaction fresh', () => {
+    const hitBy = (x: number, z: number) => {
+      const { s, other } = twoPlayers(x, z);
+      const ai = s.enemy.ai!;
+      ai.reaction = -1;
+      s.state.events.length = 0;
+      shootCharacter(s.state, TEST_ITEMS, s.enemy, STOMACH, ammoDef(TEST_ITEMS, 'round'), other.id);
+      updateAi(s.state, s.world, TEST_ITEMS, s.nav);
+      return { ai, turned: ai.target === other.id };
+    };
+    expect(hitBy(6, -14).turned).toBe(false);
+    const near = hitBy(5, -5);
+    expect(near.turned).toBe(true);
+    expect(near.ai.reaction).toBeGreaterThan(DEFAULT_SKILL.reaction - 0.1);
+    expect(near.ai.aimError).toBeGreaterThan((DEFAULT_SKILL.aimError - 0.5) * DEG);
+  });
+
+  it('far off, aims at the chest that shows over a wall, not at the head', () => {
+    // 1.25 m of wall: the middle of the chest is behind it, the upper chest isn't.
+    const s = setup(0, -25, { boxes: [aabb(-3, 0, -24.15, 3, 1.25, -23.85)] });
+    arm(s);
+    s.player.health.hp.fill(1e6);
+    let sum = 0;
+    let n = 0;
+    for (let t = 0; t < 12 * TICK_RATE; t++) {
+      s.run(1 / TICK_RATE);
+      const ai = s.enemy.ai!;
+      if (ai.awareness !== 'alert') continue;
+      // Held there fighting, unsure of its shot, so it aims as low as it goes.
+      s.enemy.x = s.enemy.z = 0;
+      ai.activity = 'engage';
+      ai.exposed = 0;
+      ai.aimError = 3 * DEG;
+      if (!ai.seesTarget || t < 5 * TICK_RATE) continue;
+      sum +=
+        MOVEMENT.standHeight -
+        MOVEMENT.eyeBelowTop +
+        Math.tan(s.enemy.pitch + s.enemy.recoilPitch) * 25;
+      n++;
+    }
+    expect(n).toBeGreaterThan(TICK_RATE);
+    // The head is drawn from about 1.5 m up; it aimed at 1.65 m.
+    expect(sum / n).toBeLessThan(1.45);
   });
 
   it('never runs dry, and its reloads leave what it carries for its loot (ID-10)', () => {

@@ -1,0 +1,82 @@
+{
+  "formatVersion": 3,
+  "id": "hedge-trough",
+  "name": "Hedge in a trough",
+  "tags": ["street", "nature"],
+  "front": 0,
+  "colors": {
+    "stone": "#a59c8b",
+    "lip": "#b9b1a0",
+    "soil": "#4a3b2e",
+    "leaves": "#51663a",
+    "leaves-dark": "#435630"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.34, 0.52, 1],
+      "color": "stone"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, -0.48],
+      "size": [2.35, 0.11, 0.1],
+      "color": "lip",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, 0.48],
+      "size": [2.35, 0.11, 0.1],
+      "color": "lip",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.52, 0],
+      "size": [2.32, 0.02, 0.86],
+      "color": "soil",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.356, 0.07, 1.03],
+      "color": "lip",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.885, 0.54, 0.01],
+      "size": [0.57, 1.36, 0.76],
+      "color": "leaves",
+      "collide": false,
+      "foliage": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.29, 0.54, -0.02],
+      "size": [0.62, 1.3, 0.76],
+      "color": "leaves-dark",
+      "collide": false,
+      "foliage": true
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.54, 0.02],
+      "size": [0.6, 1.38, 0.76],
+      "color": "leaves",
+      "collide": false,
+      "foliage": true
+    },
+    {
+      "type": "box",
+      "pos": [0.895, 0.54, -0.01],
+      "size": [0.55, 1.32, 0.76],
+      "color": "leaves-dark",
+      "collide": false,
+      "foliage": true
+    }
+  ]
+}

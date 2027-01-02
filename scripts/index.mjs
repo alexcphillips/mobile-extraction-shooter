@@ -96,7 +96,7 @@ const GROUPS = [
   ],
   [
     'Checks for a session',
-    (f) => /^(check|index|docs-check|american-spelling|ui-check)\.mjs$/.test(f),
+    (f) => /^(check|e2e|index|docs-check|american-spelling|ui-check)\.mjs$/.test(f),
   ],
   ...MAPS.map((m) => [
     `Map generators: ${m}`,

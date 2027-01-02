@@ -8,6 +8,10 @@
 //   crack  the same, with something a step or more down: two slabs that should meet
 //   leak   from where someone can stand below ground, a line of sight that leaves the map
 //          without meeting anything (a gap in a wall, floor or ceiling): not one up a stairwell
+//   seen   looking down past the edge of where someone can walk, nothing is drawn: the floor
+//          stops short of the wall or the building behind it. This one goes by what's drawn,
+//          not by solids: an invisible barrier over the gap hides nothing (the user's note,
+//          2027-01-02: Downtown's far walk ended 30 cm short of the city round the map)
 // It knows solids only, so a drawn floor laid over a crack doesn't clear it. Floor past a slit
 // has to go on (a handrail's bar at the floor's height isn't one), and a drop has to hold a
 // millimeter on and to the side (a ray exactly on the line where two solids meet slips
@@ -32,6 +36,8 @@ const DROP = 0.5;
 const LEVEL = 0.1;
 const DEEP = 60;
 const EYE = 1.5;
+/** How far a line of sight is followed: past any map's far side, so a long view isn't a way out. */
+const SIGHT = 600;
 const FOOT = 0.1;
 
 /** The map without its rock faces: a rock's solid is laid into its bank with ground behind it, never a floor. */
@@ -42,6 +48,116 @@ const standing = (map) => {
       .map((n) => (n.nodes ? { ...n, nodes: keep(n.nodes) } : n));
   return { ...map, nodes: keep(map.nodes) };
 };
+
+/**
+ * The map as it's drawn: every part solid, water a thin sheet, and no invisible walls. An
+ * invisible slab stays: it's the floor under a hull, which is drawn to its true outline and
+ * collides with nothing.
+ */
+const asDrawn = (list) =>
+  list
+    .filter((n) => !n.invisible || (n.size && n.size[1] <= 0.6))
+    .map(({ collide, ...n }) => {
+      if (n.type === 'water')
+        return {
+          type: 'box',
+          pos: n.pos,
+          size: [n.size[0], 0.02, n.size[1]],
+          yaw: n.yaw ?? 0,
+          color: '#000000',
+        };
+      return n.nodes ? { ...n, nodes: asDrawn(n.nodes) } : n;
+    });
+let drawnPrefabs;
+const prefabsAsDrawn = () =>
+  (drawnPrefabs ??= new Map(
+    [...loadPrefabs()].map(([id, p]) => [id, { ...p, nodes: asDrawn(p.nodes) }]),
+  ));
+
+/** How far past the edge of the walkable floor it looks, in steps, and from how high. */
+const LOOK = { out: 0.8, step: 0.1, eye: 1.6 };
+
+/** Places where a player looking down past a floor's edge sees nothing at all. */
+export function findSeen(map) {
+  const walked = new lib.NavGrid(new lib.CollisionWorld(lib.compileMap(map, loadPrefabs()).world));
+  const main = walked.componentSizes.indexOf(Math.max(...walked.componentSizes));
+  const world = new lib.CollisionWorld(
+    lib.compileMap({ ...map, nodes: asDrawn(map.nodes) }, prefabsAsDrawn()).world,
+  );
+  const key = (x, z) => `${Math.round(x * 4)},${Math.round(z * 4)}`;
+  const on = new Map();
+  const nodes = [];
+  for (let n = 0; n < walked.component.length; n++) {
+    if (walked.component[n] !== main) continue;
+    const at = [walked.nodeX(n), walked.nodeY(n), walked.nodeZ(n)];
+    nodes.push(at);
+    const k = key(at[0], at[2]);
+    on.set(k, [...(on.get(k) ?? []), at[1]]);
+  }
+  const ground = new lib.CollisionWorld(lib.compileMap({ ...map, nodes: [] }, loadPrefabs()).world);
+  const cell = lib.NAV.cellSize;
+  const floorAt = (x, y, z) => on.get(key(x, z))?.some((v) => Math.abs(v - y) < 0.6);
+  // past the ground's own outer edge is the end of the map, not a gap in it
+  const t = world.def?.terrain ?? lib.compileMap(map, loadPrefabs()).world.terrain;
+  const inMap = (x, z) =>
+    x > t.minX &&
+    z > t.minZ &&
+    x < t.minX + t.cols * t.cellSize &&
+    z < t.minZ + t.rows * t.cellSize;
+  const out = [];
+  for (const [x, y, z] of nodes) {
+    if (
+      floorAt(x + cell, y, z) &&
+      floorAt(x - cell, y, z) &&
+      floorAt(x, y, z + cell) &&
+      floorAt(x, y, z - cell)
+    )
+      continue;
+    for (let k = 0; k < 8; k++) {
+      const [dx, dz] = [Math.cos((k * Math.PI) / 4), Math.sin((k * Math.PI) / 4)];
+      const far = Math.min(LOOK.out, world.raycast(x, y + 0.3, z, dx, 0, dz, LOOK.out));
+      for (let d = LOOK.step; d < far; d += LOOK.step) {
+        const [px, pz] = [x + dx * d, z + dz * d];
+        if (!inMap(px, pz)) break;
+        if (world.raycast(px, y + 0.3, pz, 0, -1, 0, DEEP) !== Infinity) continue;
+        const l = Math.hypot(d, LOOK.eye);
+        const [ux, uy, uz] = [(dx * d) / l, -LOOK.eye / l, (dz * d) / l];
+        const hit = world.raycast(x, y + LOOK.eye, z, ux, uy, uz, SIGHT);
+        // the ground isn't drawn from below: one that meets its underside saw through the gap
+        const under =
+          hit !== Infinity &&
+          y + LOOK.eye + uy * hit <
+            100 - ground.raycast(x + ux * hit, 100, z + uz * hit, 0, -1, 0, 200) - 0.1;
+        if (hit !== Infinity && !under) continue;
+        out.push([px, y, pz]);
+        break;
+      }
+    }
+  }
+  // one row for a run of them
+  const runs = [];
+  for (const p of out) {
+    const near = runs.filter((r) =>
+      r.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < 1.2),
+    );
+    const joined = [p, ...near.flat()];
+    for (const r of near) runs.splice(runs.indexOf(r), 1);
+    runs.push(joined);
+  }
+  // (a lone spot is the step between the strips under a floor cut on the slant, which is drawn straight)
+  return runs
+    .filter((r) => r.length > 1)
+    .map((r) => {
+      const span = [0, 2].map(
+        (i) => Math.max(...r.map((p) => p[i])) - Math.min(...r.map((p) => p[i])),
+      );
+      return {
+        kind: 'seen',
+        pos: r[0],
+        text: `nothing drawn past the floor's edge, about ${Math.max(0.1, ...span).toFixed(1)} m long`,
+      };
+    });
+}
 
 /** @returns {{ kind: string, pos: number[], text: string }[]} */
 export function findVoids(compiled) {
@@ -113,7 +229,11 @@ export function findVoids(compiled) {
           hits++;
           // how wide it is, to the next 2 mm
           let w = d;
-          for (let [x3, z3] = point(t, w); w < over && below(x3, top, z3) >= DROP; [x3, z3] = point(t, w))
+          for (
+            let [x3, z3] = point(t, w);
+            w < over && below(x3, top, z3) >= DROP;
+            [x3, z3] = point(t, w)
+          )
             w += 0.002;
           if (!worst || drop > worst.drop) worst = { drop, x, z, wide: w };
           break;
@@ -159,7 +279,8 @@ export function findVoids(compiled) {
   };
   // A stairwell, wide open to the sky: a slit in a ceiling isn't.
   // From just over the street too: a second flight may climb over the one down.
-  const sky = (x, z) => [2, 0.6, 0.32].some((y) => world.raycast(x, y, z, 0, -1, 0, DEEP) > y + 0.02);
+  const sky = (x, z) =>
+    [2, 0.6, 0.32].some((y) => world.raycast(x, y, z, 0, -1, 0, DEEP) > y + 0.02);
   const open = (x, z) =>
     [
       [0.5, 0.5],
@@ -190,7 +311,7 @@ export function findVoids(compiled) {
         const [ox, oy, oz] = [nav.nodeX(n), nav.nodeY(n) + EYE, nav.nodeZ(n)];
         if (leaks.some((l) => Math.hypot(l[0] - ox, l[1] - oy, l[2] - oz) < 4)) continue;
         for (const [dx, dy, dz] of dirs) {
-          const d = world.raycast(ox, oy, oz, dx, dy, dz, 120, hit);
+          const d = world.raycast(ox, oy, oz, dx, dy, dz, SIGHT, hit);
           const up = dy > 0 ? -oy / dy : Infinity; // where it reaches the street
           if (d < up + 1 && hit.kind === 'solid') continue; // the street's own slab or curb
           const [sx, sz] = [ox + dx * up, oz + dz * up];
@@ -209,11 +330,13 @@ export function findVoids(compiled) {
   return out;
 }
 
+const allVoids = (map) => [...findVoids(lib.compileMap(map, loadPrefabs())), ...findSeen(map)];
+
 export function checkVoids(id) {
   const file = lib
     .loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: readContent(`maps/${id}.json`) })
     .get(id);
-  return findVoids(lib.compileMap(standing(file), loadPrefabs()));
+  return allVoids(standing(file));
 }
 
 const KEEP_FILE = new URL('./mapkit/voids-keep.json', import.meta.url);
@@ -261,17 +384,16 @@ export function voidsGate(raw, id) {
   const map = lib
     .loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: structuredClone(raw) })
     .get(id);
-  return applyKeep(findVoids(lib.compileMap(standing(map), loadPrefabs())), keepOf(id));
+  return applyKeep(allVoids(standing(map)), keepOf(id));
 }
 
-const line = (r) =>
-  `${r.kind.padEnd(6)} (${r.pos.map((v) => v.toFixed(2)).join(', ')}) ${r.text}`;
+const line = (r) => `${r.kind.padEnd(6)} (${r.pos.map((v) => v.toFixed(2)).join(', ')}) ${r.text}`;
 
 /** One line for a gate's result: counts by kind, kept and stale entries. */
 export function formatVoids(id, { rows, kept, stale }) {
   const n = (k) => rows.filter((r) => r.kind === k).length;
   const out = [
-    `${id}: ${n('void')} voids, ${n('crack')} cracks, ${n('leak')} leaks${kept ? `, ${kept} kept on purpose` : ''}`,
+    `${id}: ${n('void')} voids, ${n('crack')} cracks, ${n('leak')} leaks, ${n('seen')} seen past an edge${kept ? `, ${kept} kept on purpose` : ''}`,
   ];
   for (const e of stale)
     out.push(`  keeps nothing (take it out of voids-keep.json): ${e.kind} [${e.area.join(', ')}]`);

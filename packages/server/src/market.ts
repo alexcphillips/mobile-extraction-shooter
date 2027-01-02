@@ -21,6 +21,7 @@ import {
   type VisorRefund,
   buyFor,
   buyListing,
+  canFillOrder,
   cantOrder,
   addToStash,
   placeOrder,
@@ -787,13 +788,28 @@ market.get('/wanted', async (c) => {
   } satisfies MarketWantedResponse);
 });
 
-/** The cheapest open listing of an item by someone else, or null. */
+/**
+ * The cheapest open listing of an item by someone else that an order's bid must stay under,
+ * or null. Of an item whose copies differ, only one an order could have bought
+ * (canFillOrder): a worn one going cheap isn't the better deal, and can be under any bid allowed.
+ */
 async function cheapestListing(
   db: D1Database,
   item: string,
   account: string,
   now: number,
 ): Promise<number | null> {
+  const items = loadItems();
+  if (!isPooled(items, item)) {
+    const { results } = await db
+      .prepare(`SELECT l.price, l.data ${POOL} ORDER BY l.price ASC`)
+      .bind(item, account, now)
+      .all<{ price: number; data: string }>();
+    const asNew = results.find((r) =>
+      canFillOrder(items, fromEscrow(JSON.parse(r.data) as Item, 1, true)),
+    );
+    return asNew?.price ?? null;
+  }
   const row = await db
     .prepare(`SELECT min(l.price) AS price ${POOL}`)
     .bind(item, account, now)

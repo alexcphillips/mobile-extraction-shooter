@@ -1,0 +1,241 @@
+{
+  "formatVersion": 3,
+  "id": "train-table",
+  "name": "Model railway",
+  "tags": ["store", "leisure"],
+  "front": 0,
+  "colors": {
+    "wood": "#6b4c38",
+    "wood-dark": "#4d3729",
+    "grass": "#66794a",
+    "track": "#3c3b3a",
+    "hill": "#7b7a5a",
+    "house": "#c5b391",
+    "roof": "#7a3f34",
+    "engine": "#2f5443",
+    "car": "#8a3b34",
+    "tree": "#435c38"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.66, 0],
+      "size": [3.36, 0.14, 1.66],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0],
+      "size": [3.4, 0.06, 1.7],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0],
+      "size": [3.24, 0.02, 1.54],
+      "color": "grass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.44, 0, -0.64],
+      "size": [0.12, 0.6, 0.12],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-1.44, 0, 0.64],
+      "size": [0.12, 0.6, 0.12],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.44, 0, -0.64],
+      "size": [0.12, 0.6, 0.12],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.44, 0, 0.64],
+      "size": [0.12, 0.6, 0.12],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.82, 0.55],
+      "size": [2.2, 0.02, 0.1],
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.82, -0.55],
+      "size": [2.2, 0.02, 0.1],
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.4, 0.82, 0],
+      "size": [0.1, 0.02, 0.5],
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.4, 0.82, 0],
+      "size": [0.1, 0.02, 0.5],
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.25, 0.82, 0.4],
+      "size": [0.1, 0.012, 0.42],
+      "yaw": -135,
+      "pitch": 0,
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 0.82, 0.4],
+      "size": [0.1, 0.012, 0.42],
+      "yaw": 135,
+      "pitch": 0,
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.25, 0.82, -0.4],
+      "size": [0.1, 0.012, 0.42],
+      "yaw": -45,
+      "pitch": 0,
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 0.82, -0.4],
+      "size": [0.1, 0.012, 0.42],
+      "yaw": 45,
+      "pitch": 0,
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 0.82, -0.52],
+      "size": [0.9, 0.32, 0.44],
+      "color": "hill",
+      "collide": false,
+      "top": [0.4, 0.16]
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 0.83, -0.55],
+      "size": [0.04, 0.14, 0.14],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.82, 0],
+      "size": [0.7, 0.2, 0.4],
+      "color": "house",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 1.02, 0],
+      "size": [0.82, 0.14, 0.52],
+      "color": "roof",
+      "collide": false,
+      "top": [0.7, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0.535, 0.85, 0.55],
+      "size": [0.23, 0.12, 0.09],
+      "color": "engine",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.265, 0.85, 0.55],
+      "size": [0.23, 0.09, 0.09],
+      "color": "car",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.005, 0.85, 0.55],
+      "size": [0.23, 0.09, 0.09],
+      "color": "car",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.275, 0.85, 0.55],
+      "size": [0.23, 0.09, 0.09],
+      "color": "car",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.48, 0.96, 0.55],
+      "size": [0.08, 0.05, 0.07],
+      "color": "engine",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.595, 0.96, 0.55],
+      "size": [0.03, 0.06, 0.03],
+      "color": "track",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.2, 0.82, 0.05],
+      "radius": 0.09,
+      "height": 0.24,
+      "sides": 6,
+      "color": "tree",
+      "collide": false,
+      "radiusTop": 0.01
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.15, 0.82, 0],
+      "radius": 0.09,
+      "height": 0.24,
+      "sides": 6,
+      "color": "tree",
+      "collide": false,
+      "radiusTop": 0.01
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 0.82, 0.15],
+      "radius": 0.09,
+      "height": 0.24,
+      "sides": 6,
+      "color": "tree",
+      "collide": false,
+      "radiusTop": 0.01
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 0.82, 0.2],
+      "radius": 0.09,
+      "height": 0.24,
+      "sides": 6,
+      "color": "tree",
+      "collide": false,
+      "radiusTop": 0.01
+    }
+  ]
+}

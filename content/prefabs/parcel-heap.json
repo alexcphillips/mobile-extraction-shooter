@@ -1,0 +1,159 @@
+{
+  "formatVersion": 3,
+  "id": "parcel-heap",
+  "name": "Heap of parcels",
+  "tags": ["store", "industrial"],
+  "front": 0,
+  "colors": {
+    "paper": "#a5855c",
+    "paper-dark": "#8f7350",
+    "string": "#d3c6a6",
+    "seam": "#6f583c"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.9, 0.42, 1.9],
+      "color": "paper"
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 0.42, 0.04],
+      "size": [1.58, 0.42, 1.52],
+      "color": "paper-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 0.84, 0.02],
+      "size": [1.08, 0.32, 1.08],
+      "color": "paper"
+    },
+    {
+      "type": "box",
+      "pos": [-0.456, 0.01, 0],
+      "size": [0.04, 0.44, 1.916],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.01, -0.456],
+      "size": [1.916, 0.43, 0.04],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.456, 0.01, 0],
+      "size": [0.04, 0.44, 1.916],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.01, 0.456],
+      "size": [1.916, 0.43, 0.04],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, 0],
+      "size": [0.02, 0.42, 1.924],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, 0],
+      "size": [1.924, 0.41, 0.02],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.369, 0.43, 0.04],
+      "size": [0.04, 0.44, 1.536],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 0.43, -0.325],
+      "size": [1.596, 0.43, 0.04],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.389, 0.43, 0.04],
+      "size": [0.04, 0.44, 1.536],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 0.43, 0.405],
+      "size": [1.596, 0.43, 0.04],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 0.44, 0.04],
+      "size": [0.02, 0.42, 1.544],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 0.44, 0.04],
+      "size": [1.604, 0.41, 0.02],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.279, 0.85, 0.02],
+      "size": [0.04, 0.34, 1.096],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 0.85, -0.239],
+      "size": [1.096, 0.33, 0.04],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.239, 0.85, 0.02],
+      "size": [0.04, 0.34, 1.096],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 0.85, 0.279],
+      "size": [1.096, 0.33, 0.04],
+      "color": "string",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 0.86, 0.02],
+      "size": [0.02, 0.32, 1.104],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 0.86, 0.02],
+      "size": [1.104, 0.31, 0.02],
+      "color": "seam",
+      "collide": false
+    }
+  ]
+}

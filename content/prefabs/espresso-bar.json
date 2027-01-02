@@ -3,18 +3,31 @@
   "id": "espresso-bar",
   "name": "Espresso bar",
   "tags": ["food"],
+  "front": 0,
   "colors": {
-    "body": "#6a4a3a",
-    "top": "#e6e0d3",
-    "machine": "#a9afb3",
-    "cups": "#e9e6df"
+    "body": "#4a382d",
+    "slat": "#7a5a42",
+    "slat-b": "#6b4e3a",
+    "kick": "#26221f",
+    "top": "#d3ccbd",
+    "brass": "#a98b4c",
+    "machine": "#8e3b34",
+    "chrome": "#b3b9bc",
+    "beans": "#4a3020"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0, 0],
-      "size": [3.4, 1, 0.8],
+      "pos": [0, 0.1, 0],
+      "size": [3.36, 0.9, 0.72],
       "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.01],
+      "size": [3.28, 0.1, 0.62],
+      "color": "kick",
+      "collide": false
     },
     {
       "type": "box",
@@ -24,15 +37,263 @@
     },
     {
       "type": "box",
-      "pos": [-0.8, 1.05, -0.1],
-      "size": [0.9, 0.42, 0.5],
+      "pos": [-1.52, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.245, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.97, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.695, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.42, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.145, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.13, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.405, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.955, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.23, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.505, 0.16, 0.368],
+      "size": [0.24, 0.78, 0.015],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -1.4, 0.42],
+      "radius": 0.018,
+      "height": 3.2,
+      "sides": 8,
+      "color": "brass",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.4, 0.185, 0.395],
+      "size": [0.03, 0.03, 0.05],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.185, 0.395],
+      "size": [0.03, 0.03, 0.05],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.4, 0.185, 0.395],
+      "size": [0.03, 0.03, 0.05],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 1.09, 0.05],
+      "size": [0.9, 0.43, 0.34],
       "color": "machine"
     },
     {
       "type": "box",
-      "pos": [0.7, 1.05, 0],
-      "size": [0.8, 0.12, 0.3],
-      "color": "cups",
+      "pos": [-0.8, 1.5, -0.025],
+      "size": [0.96, 0.04, 0.55],
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 1.07, -0.24],
+      "size": [0.9, 0.06, 0.24],
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 1.36, -0.21],
+      "size": [0.9, 0.14, 0.18],
+      "color": "machine",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 1.2, 0.224],
+      "size": [0.7, 0.04, 0.008],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 1.38, 0.224],
+      "size": [0.7, 0.04, 0.008],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.02, 1.3, -0.22],
+      "radius": 0.05,
+      "height": 0.07,
+      "sides": 10,
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.02, 1.22, -0.34],
+      "radius": 0.016,
+      "height": 0.16,
+      "sides": 6,
+      "color": "kick",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.58, 1.3, -0.22],
+      "radius": 0.05,
+      "height": 0.07,
+      "sides": 10,
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.58, 1.22, -0.34],
+      "radius": 0.016,
+      "height": 0.16,
+      "sides": 6,
+      "color": "kick",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-1.21, 1.16, -0.26],
+      "size": [0.02, 0.24, 0.02],
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.39, 1.16, -0.26],
+      "size": [0.02, 0.24, 0.02],
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.215, 1.05, -0.275],
+      "size": [0.05, 0.05, 0.05],
+      "color": "kick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.215, 1.05, 0.205],
+      "size": [0.05, 0.05, 0.05],
+      "color": "kick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.375, 1.05, -0.275],
+      "size": [0.05, 0.05, 0.05],
+      "color": "kick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.375, 1.05, 0.205],
+      "size": [0.05, 0.05, 0.05],
+      "color": "kick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 1.05, -0.06],
+      "size": [0.2, 0.31, 0.28],
+      "color": "machine"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.02, 1.36, -0.06],
+      "radius": 0.06,
+      "height": 0.14,
+      "sides": 10,
+      "color": "beans",
+      "collide": false,
+      "radiusTop": 0.1
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.02, 1.5, -0.06],
+      "radius": 0.105,
+      "height": 0.025,
+      "sides": 10,
+      "color": "kick",
       "collide": false
     }
   ]

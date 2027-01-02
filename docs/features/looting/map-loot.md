@@ -25,7 +25,7 @@ Loot goes on after the buildings stand, as a script of its own (a loot pass: `sc
 ### Keys and key rooms
 
 - **Every locked door's key can be found.** It lies loose at one of a few spots on its map (`oneOf`, now and then), or a boss, vendor or quest gives it. `loot-rules.test.mjs` checks that a table rolled on the map holds it, or that something outside maps does.
-- **Any map may roll any map's key** *(user's call)*: `keys` holds every key but the tutorial's, and lab coats roll it now and then.
+- **Any map may roll any map's key** *(user's call)*: `keys` holds every key but the tutorial's, and lab coats roll it now and then; a scav's body has a quite small chance at one, set by its `keys` weight, lookouts the same.
 - **Every reception desk holds a kept spot that rolls `keys` now and then** *(user's call)*, on every map, whatever the placement re-themes.
 - **Keys in `keys` are weighted by rarity** *(user's call)*: each rarity up half as likely, and inside a rarity the pricier key less likely; `scripts/keys-table.mjs` writes the table from the key items, and `loot-rules.test.mjs` fails while it's stale.
 - **A key's rarity and value follow its room's take** *(user's call)*: what the room's containers and spots roll in a raid, mythics left out, so a richer room's key is the rarer, pricier find.

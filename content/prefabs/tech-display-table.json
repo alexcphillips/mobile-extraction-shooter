@@ -4,10 +4,14 @@
   "name": "Tech display table",
   "tags": ["store"],
   "colors": {
-    "top": "#c9a877",
-    "side": "#e9ecef",
+    "top": "#b8966a",
+    "edge": "#8d6f4b",
+    "side": "#dfe2e4",
+    "drawer": "#d0d4d6",
     "device": "#1d1e21",
-    "screen": "#58e0d0"
+    "metal": "#9aa0a5",
+    "screen": "#5b8f9c",
+    "screen-b": "#c08a5a"
   },
   "nodes": [
     {
@@ -18,68 +22,479 @@
     },
     {
       "type": "box",
-      "pos": [-1.25, 0, 0],
-      "size": [0.1, 0.8, 1],
-      "color": "side"
-    },
-    {
-      "type": "box",
-      "pos": [1.25, 0, 0],
-      "size": [0.1, 0.8, 1],
-      "color": "side"
+      "pos": [0, 0.77, 0],
+      "size": [2.68, 0.03, 0.98],
+      "color": "edge",
+      "collide": false
     },
     {
       "type": "box",
       "pos": [0, 0.1, 0],
-      "size": [2.4, 0.56, 0.12],
+      "size": [1.9, 0.66, 0.6],
       "color": "side"
     },
     {
       "type": "box",
-      "pos": [-0.95, 0.86, -0.25],
-      "size": [0.2, 0.02, 0.36],
+      "pos": [0, 0, 0],
+      "size": [1.8, 0.1, 0.5],
       "color": "device",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.4, 0.86, 0.25],
-      "size": [0.2, 0.02, 0.36],
+      "pos": [0, 0.74, 0],
+      "size": [1.94, 0.03, 0.64],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.23, 0, -0.43],
+      "size": [0.1, 0.77, 0.1],
+      "color": "side"
+    },
+    {
+      "type": "box",
+      "pos": [-1.23, 0, 0.43],
+      "size": [0.1, 0.77, 0.1],
+      "color": "side"
+    },
+    {
+      "type": "box",
+      "pos": [-1.23, 0.06, 0],
+      "size": [0.1, 0.08, 0.76],
+      "color": "side",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.23, 0.69, 0],
+      "size": [0.1, 0.08, 0.76],
+      "color": "side",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.23, 0, -0.43],
+      "size": [0.1, 0.77, 0.1],
+      "color": "side"
+    },
+    {
+      "type": "box",
+      "pos": [1.23, 0, 0.43],
+      "size": [0.1, 0.77, 0.1],
+      "color": "side"
+    },
+    {
+      "type": "box",
+      "pos": [1.23, 0.06, 0],
+      "size": [0.1, 0.08, 0.76],
+      "color": "side",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.23, 0.69, 0],
+      "size": [0.1, 0.08, 0.76],
+      "color": "side",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.14, -0.306],
+      "size": [0.6, 0.29, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.45, -0.306],
+      "size": [0.6, 0.27, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.385, -0.318],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.675, -0.318],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, -0.306],
+      "size": [0.6, 0.29, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.45, -0.306],
+      "size": [0.6, 0.27, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.385, -0.318],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.675, -0.318],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.14, -0.306],
+      "size": [0.6, 0.29, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.45, -0.306],
+      "size": [0.6, 0.27, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.385, -0.318],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.675, -0.318],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.14, 0.306],
+      "size": [0.6, 0.29, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.45, 0.306],
+      "size": [0.6, 0.27, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.385, 0.319],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.675, 0.319],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0.306],
+      "size": [0.6, 0.29, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.45, 0.306],
+      "size": [0.6, 0.27, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.385, 0.319],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.675, 0.319],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.14, 0.306],
+      "size": [0.6, 0.29, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.45, 0.306],
+      "size": [0.6, 0.27, 0.012],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.385, 0.319],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.675, 0.319],
+      "size": [0.2, 0.015, 0.013],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 0.86, 0.24],
+      "size": [0.38, 0.014, 0.28],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 0.874, 0.195],
+      "size": [0.32, 0.002, 0.13],
       "color": "device",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.2, 0.86, -0.22],
-      "size": [0.46, 0.02, 0.34],
-      "color": "device",
+      "pos": [-1.02, 0.874, 0.32],
+      "size": [0.11, 0.002, 0.08],
+      "color": "edge",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.85, 0.86, 0.22],
-      "size": [0.46, 0.02, 0.34],
-      "color": "device",
-      "collide": false
+      "pos": [-1.02, 0.872, 0.061],
+      "size": [0.38, 0.25, 0.012],
+      "color": "metal",
+      "collide": false,
+      "pitch": -14
     },
     {
       "type": "box",
-      "pos": [0.2, 0.88, -0.22],
-      "size": [0.4, 0.005, 0.28],
+      "pos": [-1.02, 0.89, 0.07],
+      "size": [0.35, 0.217, 0.004],
       "color": "screen",
+      "collide": false,
+      "pitch": -14
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.86, -0.24],
+      "size": [0.38, 0.014, 0.28],
+      "color": "metal",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.85, 0.88, 0.22],
-      "size": [0.4, 0.005, 0.28],
-      "color": "screen",
+      "pos": [1.02, 0.874, -0.195],
+      "size": [0.32, 0.002, 0.13],
+      "color": "device",
       "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.874, -0.32],
+      "size": [0.11, 0.002, 0.08],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.872, -0.061],
+      "size": [0.38, 0.25, 0.012],
+      "color": "metal",
+      "collide": false,
+      "pitch": 14
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.89, -0.07],
+      "size": [0.35, 0.217, 0.004],
+      "color": "screen",
+      "collide": false,
+      "pitch": 14
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.86, 0],
+      "radius": 0.055,
+      "height": 0.012,
+      "sides": 12,
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.872, 0],
+      "radius": 0.014,
+      "height": 0.1,
+      "sides": 6,
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.95, -0.017],
+      "size": [0.09, 0.17, 0.01],
+      "color": "device",
+      "collide": false,
+      "pitch": 8
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.962, -0.024],
+      "size": [0.066, 0.146, 0.003],
+      "color": "screen-b",
+      "collide": false,
+      "pitch": 8
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.95, 0.017],
+      "size": [0.09, 0.17, 0.01],
+      "color": "device",
+      "collide": false,
+      "pitch": -8
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.962, 0.024],
+      "size": [0.066, 0.146, 0.003],
+      "color": "screen-b",
+      "collide": false,
+      "pitch": -8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.86, 0],
+      "radius": 0.055,
+      "height": 0.012,
+      "sides": 12,
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.872, 0],
+      "radius": 0.014,
+      "height": 0.1,
+      "sides": 6,
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -0.017],
+      "size": [0.26, 0.19, 0.01],
+      "color": "device",
+      "collide": false,
+      "pitch": 8
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.962, -0.024],
+      "size": [0.236, 0.166, 0.003],
+      "color": "screen",
+      "collide": false,
+      "pitch": 8
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0.017],
+      "size": [0.26, 0.19, 0.01],
+      "color": "device",
+      "collide": false,
+      "pitch": -8
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.962, 0.024],
+      "size": [0.236, 0.166, 0.003],
+      "color": "screen",
+      "collide": false,
+      "pitch": -8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 0.86, 0],
+      "radius": 0.055,
+      "height": 0.012,
+      "sides": 12,
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 0.872, 0],
+      "radius": 0.014,
+      "height": 0.1,
+      "sides": 6,
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.95, -0.017],
+      "size": [0.09, 0.17, 0.01],
+      "color": "device",
+      "collide": false,
+      "pitch": 8
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.962, -0.024],
+      "size": [0.066, 0.146, 0.003],
+      "color": "screen-b",
+      "collide": false,
+      "pitch": 8
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.95, 0.017],
+      "size": [0.09, 0.17, 0.01],
+      "color": "device",
+      "collide": false,
+      "pitch": -8
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.962, 0.024],
+      "size": [0.066, 0.146, 0.003],
+      "color": "screen-b",
+      "collide": false,
+      "pitch": -8
     },
     {
       "type": "lootSpawn",
       "id": "loose",
-      "pos": [0.2, 0.88, 0.28],
+      "pos": [0.3, 0.88, 0.32],
       "mix": {
         "blend": "tech-shop"
       },
@@ -88,7 +503,7 @@
     {
       "type": "lootSpawn",
       "id": "loose-2",
-      "pos": [-0.5, 0.88, -0.28],
+      "pos": [-0.4, 0.88, -0.32],
       "mix": {
         "blend": "tech-shop"
       },

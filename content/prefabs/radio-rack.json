@@ -3,6 +3,7 @@
   "id": "radio-rack",
   "name": "Radio rack, open",
   "tags": ["office", "electronics"],
+  "front": 0,
   "colors": {
     "steel-dark": "#55595c",
     "dark": "#2f3234",

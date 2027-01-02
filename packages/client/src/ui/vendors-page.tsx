@@ -306,6 +306,7 @@ export function VendorsPage({
                 now={now}
                 shopper={me.shopper}
                 start={opening?.vendor === vendor.id ? opening.offer : undefined}
+                onStartSeen={() => setOpening(null)}
                 player={player}
                 onBuy={(offer, times) => onBuy(vendor, offer, times)}
               />
@@ -508,6 +509,7 @@ function TraderShop({
   now,
   shopper,
   start,
+  onStartSeen,
   player,
   onBuy,
 }: {
@@ -521,6 +523,8 @@ function TraderShop({
   shopper: number;
   /** The offer to open on. */
   start?: number | undefined;
+  /** Its details were closed: the shop doesn't open on it again. */
+  onStartSeen: () => void;
   player?: PlayerView | undefined;
   onBuy: (offer: number, times: number) => Promise<void>;
 }): ReactNode {
@@ -692,7 +696,10 @@ function TraderShop({
                   : undefined
           }
           onBuy={onBuy}
-          onClose={() => setInspecting(null)}
+          onClose={() => {
+            setInspecting(null);
+            onStartSeen();
+          }}
         />
       )}
     </>
@@ -864,7 +871,7 @@ function OfferDetails({
   });
   const offer = vendor.sells[index]!;
   const item = useMemo(() => newStashItem(items, offer), [items, offer]);
-  const [times, setTimes] = useState(1);
+  const [picked, setTimes] = useState(1);
   const money = profile.money;
   const each = buyPrice(items, offer, vendor);
   const barter = !!offer.barter;
@@ -874,6 +881,8 @@ function OfferDetails({
     : Math.floor(money / each);
   // A pool vendor sells one of each.
   const most = vendor.pool ? 1 : Math.max(1, Math.min(MAX_BUY, affordable));
+  // What was picked may be more than what's left pays for, once some is bought.
+  const times = Math.min(picked, most);
   const total = each * times;
   const cost = barterCost(profile, offer, times);
   const short = barter ? cost.some((c) => c.have < c.need) : money < total;

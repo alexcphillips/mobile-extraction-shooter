@@ -1,0 +1,204 @@
+{
+  "formatVersion": 3,
+  "id": "boxing-ring",
+  "name": "Boxing ring",
+  "tags": ["leisure"],
+  "front": 0,
+  "colors": {
+    "skirt": "#2f3a4a",
+    "apron": "#7a2f2a",
+    "canvas": "#b9c0bd",
+    "wood": "#7a5a3f",
+    "iron": "#3a3f44",
+    "red": "#a8382c",
+    "white": "#d8d5cb",
+    "blue": "#2f5f9a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.3],
+      "size": [5, 0.56, 5],
+      "color": "skirt"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.56, -0.3],
+      "size": [5.08, 0.04, 5.08],
+      "color": "apron"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, -0.3],
+      "size": [4.4, 0.01, 4.4],
+      "color": "canvas",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 2.38],
+      "size": [1, 0.4, 0.28],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 2.66],
+      "size": [1, 0.2, 0.28],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-2.35, 0.6, -2.65],
+      "size": [0.12, 1.4, 0.12],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [-2.23, 0.9, -2.53],
+      "size": [0.22, 1, 0.22],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.35, 0.6, -2.65],
+      "size": [0.12, 1.4, 0.12],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [2.23, 0.9, -2.53],
+      "size": [0.22, 1, 0.22],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.35, 0.6, 2.05],
+      "size": [0.12, 1.4, 0.12],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [2.23, 0.9, 1.93],
+      "size": [0.22, 1, 0.22],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.35, 0.6, 2.05],
+      "size": [0.12, 1.4, 0.12],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [-2.23, 0.9, 1.93],
+      "size": [0.22, 1, 0.22],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.05, -2.65],
+      "size": [4.58, 0.04, 0.04],
+      "color": "red"
+    },
+    {
+      "type": "box",
+      "pos": [-2.35, 1.05, -0.3],
+      "size": [0.04, 0.04, 4.58],
+      "color": "red"
+    },
+    {
+      "type": "box",
+      "pos": [2.35, 1.05, -0.3],
+      "size": [0.04, 0.04, 4.58],
+      "color": "red"
+    },
+    {
+      "type": "box",
+      "pos": [-1.445, 1.05, 2.05],
+      "size": [1.69, 0.04, 0.04],
+      "color": "red"
+    },
+    {
+      "type": "box",
+      "pos": [1.445, 1.05, 2.05],
+      "size": [1.69, 0.04, 0.04],
+      "color": "red"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.4, -2.65],
+      "size": [4.58, 0.04, 0.04],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [-2.35, 1.4, -0.3],
+      "size": [0.04, 0.04, 4.58],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [2.35, 1.4, -0.3],
+      "size": [0.04, 0.04, 4.58],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [-1.445, 1.4, 2.05],
+      "size": [1.69, 0.04, 0.04],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [1.445, 1.4, 2.05],
+      "size": [1.69, 0.04, 0.04],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, -2.65],
+      "size": [4.58, 0.04, 0.04],
+      "color": "blue"
+    },
+    {
+      "type": "box",
+      "pos": [-2.35, 1.75, -0.3],
+      "size": [0.04, 0.04, 4.58],
+      "color": "blue"
+    },
+    {
+      "type": "box",
+      "pos": [2.35, 1.75, -0.3],
+      "size": [0.04, 0.04, 4.58],
+      "color": "blue"
+    },
+    {
+      "type": "box",
+      "pos": [-1.445, 1.75, 2.05],
+      "size": [1.69, 0.04, 0.04],
+      "color": "blue"
+    },
+    {
+      "type": "box",
+      "pos": [1.445, 1.75, 2.05],
+      "size": [1.69, 0.04, 0.04],
+      "color": "blue"
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.6, 2.05],
+      "size": [0.04, 1.22, 0.08],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.6, 2.05],
+      "size": [0.04, 1.22, 0.08],
+      "color": "iron"
+    }
+  ]
+}

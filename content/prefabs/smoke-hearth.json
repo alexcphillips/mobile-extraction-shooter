@@ -3,6 +3,7 @@
   "id": "smoke-hearth",
   "name": "Smokehouse hearth",
   "tags": ["industrial"],
+  "front": 0,
   "colors": {
     "brick": "#6e3e30",
     "dark": "#54302a",

@@ -40,6 +40,13 @@ describe('fake-cover scan', () => {
     const scan = scanMap(raw([heap('coal', 0), heap('coal-solid', 8), inside, heap('spill', -8, 0.4)]), 'fake-test', {});
     expect(scan.rows.map((r) => [r.kind, r.id])).toEqual([['heap', 'coal']]);
   });
+  it('flags a drawn sheet over an opening someone would walk through, not one lying on its slab', () => {
+    const slab = [box(-6, -4, -1, 4, 2, 2.3, '#888888'), box(1, -4, 6, 4, 2, 2.3, '#888888')];
+    const sheet = (x0, x1) => drawn(x0, -4, x1, 4, 2.1, 2.14, '#777777', { id: 'joint' });
+    const kinds = (n) => scanMap(raw([...slab, n]), 'fake-test', {}).rows.map((r) => r.kind);
+    expect(kinds(sheet(-6, 6))).toEqual(['sheet']);
+    expect(kinds(sheet(-6, -1))).toEqual([]);
+  });
   it('flags drawn blocks, beams and logs a player would take for cover', () => {
     const scan = scanMap(
       raw([

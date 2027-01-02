@@ -1,0 +1,150 @@
+{
+  "formatVersion": 3,
+  "id": "duct-stack",
+  "name": "Stacked ducts",
+  "tags": ["construction"],
+  "front": 0,
+  "colors": {
+    "timber": "#8a6a45",
+    "duct": "#a9b0b2",
+    "seam": "#8a9295",
+    "dark": "#2c3033"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-1.025, 0, 0],
+      "size": [0.15, 0.12, 1.2],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [1.025, 0, 0],
+      "size": [0.15, 0.12, 1.2],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, -0.29],
+      "size": [3, 0.8, 0.62],
+      "color": "duct"
+    },
+    {
+      "type": "box",
+      "pos": [-1.503, 0.18, -0.29],
+      "size": [0.006, 0.68, 0.5],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.503, 0.18, -0.29],
+      "size": [0.006, 0.68, 0.5],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 0.13, -0.29],
+      "size": [0.05, 0.8, 0.644],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.13, -0.29],
+      "size": [0.05, 0.8, 0.644],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.13, -0.29],
+      "size": [0.05, 0.8, 0.644],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0.33],
+      "size": [3, 0.8, 0.54],
+      "color": "duct"
+    },
+    {
+      "type": "box",
+      "pos": [-1.503, 0.18, 0.33],
+      "size": [0.006, 0.68, 0.42],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.503, 0.18, 0.33],
+      "size": [0.006, 0.68, 0.42],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 0.13, 0.33],
+      "size": [0.05, 0.8, 0.564],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.13, 0.33],
+      "size": [0.05, 0.8, 0.564],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.13, 0.33],
+      "size": [0.05, 0.8, 0.564],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.92, 0],
+      "size": [2.5, 0.74, 0.84],
+      "color": "duct"
+    },
+    {
+      "type": "box",
+      "pos": [-1.303, 0.98, 0],
+      "size": [0.006, 0.62, 0.72],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.203, 0.98, 0],
+      "size": [0.006, 0.62, 0.72],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.675, 0.93, 0],
+      "size": [0.05, 0.74, 0.864],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.93, 0],
+      "size": [0.05, 0.74, 0.864],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.575, 0.93, 0],
+      "size": [0.05, 0.74, 0.864],
+      "color": "seam",
+      "collide": false
+    }
+  ]
+}

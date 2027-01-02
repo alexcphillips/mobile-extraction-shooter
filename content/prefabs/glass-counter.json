@@ -1,0 +1,209 @@
+{
+  "formatVersion": 3,
+  "id": "glass-counter",
+  "name": "Glass counter",
+  "tags": ["store"],
+  "front": 0,
+  "colors": {
+    "wood": "#6b4c38",
+    "panel": "#7d5d45",
+    "dark": "#2c2622",
+    "glass": "#c2d3d4",
+    "lining": "#3b3348",
+    "lit": "#f1e8cf",
+    "brass": "#a98b4c"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.06, -0.01],
+      "size": [2.36, 0.34, 0.62],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.02],
+      "size": [2.28, 0.06, 0.56],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.98, 0],
+      "size": [2.4, 0.05, 0.68],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.965, 0],
+      "size": [2.41, 0.02, 0.69],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, 0],
+      "size": [2.41, 0.025, 0.69],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 0.1, 0.306],
+      "size": [0.68, 0.26, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 0.14, 0.315],
+      "size": [0.56, 0.18, 0.006],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.306],
+      "size": [0.68, 0.26, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0.315],
+      "size": [0.56, 0.18, 0.006],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 0.1, 0.306],
+      "size": [0.68, 0.26, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 0.14, 0.315],
+      "size": [0.56, 0.18, 0.006],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.425, -0.325],
+      "size": [2.32, 0.54, 0.02],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.425, -0.01],
+      "size": [2.3, 0.007, 0.6],
+      "color": "lining",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, -0.145],
+      "size": [2.3, 0.015, 0.33],
+      "color": "lining"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.698, 0.024],
+      "size": [2.3, 0.02, 0.008],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.18, 0.425, 0.306],
+      "size": [0.032, 0.54, 0.032],
+      "color": "brass"
+    },
+    {
+      "type": "box",
+      "pos": [1.18, 0.425, 0.306],
+      "size": [0.032, 0.54, 0.032],
+      "color": "brass"
+    },
+    {
+      "type": "box",
+      "pos": [-0.392, 0.425, 0.314],
+      "size": [0.016, 0.54, 0.016],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.392, 0.425, 0.314],
+      "size": [0.016, 0.54, 0.016],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.945, 0.245],
+      "size": [2.24, 0.02, 0.05],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "glass",
+      "pos": [-0.776, 0.425, 0.3],
+      "size": [0.76, 0.54],
+      "thickness": 0.01,
+      "color": "glass"
+    },
+    {
+      "type": "glass",
+      "pos": [0, 0.425, 0.3],
+      "size": [0.76, 0.54],
+      "thickness": 0.01,
+      "color": "glass"
+    },
+    {
+      "type": "glass",
+      "pos": [0.776, 0.425, 0.3],
+      "size": [0.76, 0.54],
+      "thickness": 0.01,
+      "color": "glass"
+    },
+    {
+      "type": "glass",
+      "pos": [-1.17, 0.425, -0.012],
+      "yaw": 90,
+      "size": [0.6, 0.54],
+      "thickness": 0.01,
+      "color": "glass"
+    },
+    {
+      "type": "glass",
+      "pos": [1.17, 0.425, -0.012],
+      "yaw": 90,
+      "size": [0.6, 0.54],
+      "thickness": 0.01,
+      "color": "glass"
+    },
+    {
+      "type": "lootSpawn",
+      "id": "case-1",
+      "pos": [-0.62, 0.434, 0.13],
+      "yaw": 0,
+      "mix": {
+        "blend": "pawn-case"
+      },
+      "chance": 0.15
+    },
+    {
+      "type": "lootSpawn",
+      "id": "case-2",
+      "pos": [0.62, 0.434, 0.13],
+      "yaw": 0,
+      "mix": {
+        "blend": "pawn-case"
+      },
+      "chance": 0.15
+    }
+  ]
+}

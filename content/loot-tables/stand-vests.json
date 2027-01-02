@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "id": "stand-vests",
+  "name": "Vests on a stand",
+  "rolls": [
+    1,
+    1
+  ],
+  "items": [
+    {
+      "item": "soft-vest",
+      "weight": 1.4
+    },
+    {
+      "item": "police-vest",
+      "weight": 1
+    },
+    {
+      "item": "tactical-vest",
+      "weight": 0.5
+    },
+    {
+      "item": "kite-lv-carrier",
+      "weight": 0.3
+    }
+  ]
+}

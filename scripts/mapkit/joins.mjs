@@ -20,6 +20,10 @@ const ROD = 0.08;
 const SLAB = 0.6;
 /** A drawn floor is no thicker. */
 const THIN = 0.06;
+/** A skin on a wall is no thicker than this. */
+const SKIN = 0.02;
+/** The widest slit the flush-face fix opens between two skins: 2 mm off each. */
+const PULLS = 0.0045;
 const WALL = 0.5;
 /** Prefabs built into walls and floors by what they are. */
 const BUILT_IN = ['nature', 'rail', 'structure', 'stairs', 'fence', 'vehicle', 'debris'];
@@ -255,6 +259,38 @@ export function joinRows(lib, map, prefabs, parts = partsOf(lib, map, prefabs)) 
           break;
         }
       }
+    }
+  }
+
+  // Wall skins (linings.mjs): two of one color side by side on a wall with a hairline up between them.
+  // Even 2 mm shows here, as the wall behind is another color (the user's notes, 2027-01-02).
+  const skins = parts.filter(
+    (q) =>
+      !q.isPrefab &&
+      !q.solid &&
+      upright(q) &&
+      !q.n.invisible &&
+      Math.min(q.f.hx, q.f.hz) * 2 <= SKIN &&
+      q.f.y1 - q.f.y0 >= 0.5 &&
+      Math.max(q.f.hx, q.f.hz) * 2 >= 0.3,
+  );
+  const nearSkin = index(skins);
+  for (const a of skins) {
+    const long = a.f.hx > a.f.hz;
+    for (const b of nearSkin([a.b[0] - 0.05, a.b[1] - 0.05, a.b[2] + 0.05, a.b[3] + 0.05])) {
+      if (a === b || a.s.color !== b.s.color) continue;
+      if (Math.abs(Math.sin(a.s.yaw - b.s.yaw)) > 0.002 && Math.abs(Math.cos(a.s.yaw - b.s.yaw)) > 0.002) continue;
+      const [bx, bz, by] = boundsIn(b.pts, a.f);
+      const [along, across, he, ht] = long ? [bx, bz, a.f.hx, a.f.hz] : [bz, bx, a.f.hz, a.f.hx];
+      if (Math.abs(across[0] + ht) > 0.002 || Math.abs(across[1] - ht) > 0.002) continue;
+      const gap = along[0] - he;
+      const lap = Math.min(a.f.y1, by[1]) - Math.max(a.f.y0, by[0]);
+      if (gap <= 0.0005 || gap > PULLS || lap < 0.3) continue;
+      const e = he + gap / 2;
+      const [lx, lz] = long ? [e, 0] : [0, e];
+      const y = Math.max(a.f.y0, by[0]) + lap / 2;
+      const p = [a.f.x + lx * a.f.ux + lz * a.f.wx, y, a.f.z + lx * a.f.uz + lz * a.f.wz];
+      if (!inside(p)) push('crack', a, b, at(...p), gap);
     }
   }
 

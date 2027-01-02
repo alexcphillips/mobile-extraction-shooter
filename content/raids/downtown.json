@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "downtown",
+  "name": "Downtown",
+  "map": "downtown",
+  "duration": 1500,
+  "order": 2,
+  "tags": ["test"],
+  "dev": true
+}

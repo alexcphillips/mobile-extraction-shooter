@@ -3,45 +3,442 @@
   "id": "pizza-oven",
   "name": "Pizza oven",
   "tags": ["food"],
+  "front": 0,
   "colors": {
-    "brick": "#a8583a",
-    "mouth": "#1d1e21",
-    "fire": "#e07b2e",
-    "steel": "#a9afb3"
+    "brick": "#96553c",
+    "brick-dark": "#77412f",
+    "mortar": "#a08a78",
+    "stone": "#a7a298",
+    "mouth": "#1b1a1a",
+    "fire": "#e0902e",
+    "ember": "#b8481f",
+    "log": "#5f4733",
+    "log-end": "#b08f63",
+    "steel": "#8f969a",
+    "steel-dark": "#63696e"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0, 0],
-      "size": [2.2, 0.9, 1.4],
-      "color": "steel"
+      "pos": [0, 0, -0.06],
+      "size": [2.2, 0.84, 1.28],
+      "color": "brick-dark"
     },
     {
       "type": "box",
-      "pos": [0, 0.9, 0],
-      "size": [2.2, 1, 1.4],
+      "pos": [0, 0.84, 0],
+      "size": [2.28, 0.09, 1.44],
+      "color": "stone"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, -0.053],
+      "size": [2.21, 0.014, 1.274],
+      "color": "mortar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, -0.053],
+      "size": [2.21, 0.014, 1.274],
+      "color": "mortar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.64, -0.053],
+      "size": [2.21, 0.014, 1.274],
+      "color": "mortar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0.583],
+      "size": [1.12, 0.54, 0.006],
+      "color": "mouth",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.42, 0.135, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.42, 0.135, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.2, 0.135, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.2, 0.135, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.02, 0.135, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.02, 0.135, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.24, 0.135, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.24, 0.135, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 0.135, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 0.135, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.31, 0.315, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.31, 0.315, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.09, 0.315, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.09, 0.315, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.13, 0.315, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.13, 0.315, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.35, 0.315, 0.52],
+      "radius": 0.095,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.35, 0.315, 0.53],
+      "radius": 0.07,
+      "height": 0.17,
+      "sides": 7,
+      "color": "log-end",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.93, -0.04],
+      "radius": 0.68,
+      "height": 0.36,
+      "sides": 14,
       "color": "brick",
-      "top": [1.6, 0.9]
+      "collide": true,
+      "radiusTop": 0.68
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.29, -0.04],
+      "radius": 0.68,
+      "height": 0.24,
+      "sides": 14,
+      "color": "brick",
+      "collide": true,
+      "radiusTop": 0.56
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.53, -0.04],
+      "radius": 0.56,
+      "height": 0.17,
+      "sides": 14,
+      "color": "brick",
+      "collide": true,
+      "radiusTop": 0.34
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.7, -0.04],
+      "radius": 0.34,
+      "height": 0.08,
+      "sides": 14,
+      "color": "brick-dark",
+      "collide": false,
+      "radiusTop": 0.14
     },
     {
       "type": "box",
-      "pos": [0, 1, 0.71],
-      "size": [0.9, 0.5, 0.02],
+      "pos": [0, 0.93, 0.47],
+      "size": [1.24, 0.57, 0.34],
+      "color": "brick"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 0.465],
+      "size": [0.92, 0.12, 0.33],
+      "color": "brick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.935, 0.643],
+      "size": [0.72, 0.305, 0.006],
       "color": "mouth",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 1.02, 0.72],
-      "size": [0.6, 0.1, 0.01],
+      "pos": [0, 1.24, 0.643],
+      "size": [0.58, 0.09, 0.006],
+      "color": "mouth",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.33, 0.643],
+      "size": [0.34, 0.05, 0.006],
+      "color": "mouth",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.96, 0.649],
+      "size": [0.48, 0.07, 0.006],
+      "color": "ember",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 1.03, 0.648],
+      "size": [0.12, 0.1, 0.004],
       "color": "fire",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.6, 1.9, -0.3],
-      "size": [0.3, 1.2, 0.3],
-      "color": "brick"
+      "pos": [0.04, 1.03, 0.648],
+      "size": [0.12, 0.16, 0.004],
+      "color": "fire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 1.03, 0.648],
+      "size": [0.08, 0.07, 0.004],
+      "color": "fire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.41, 0.955, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": 0
+    },
+    {
+      "type": "box",
+      "pos": [-0.41, 1.075, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": 0
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 1.215, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": 28
+    },
+    {
+      "type": "box",
+      "pos": [-0.27, 1.325, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": 52
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 1.385, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": 80
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 1.385, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": -80
+    },
+    {
+      "type": "box",
+      "pos": [0.27, 1.325, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": -52
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 1.215, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": -28
+    },
+    {
+      "type": "box",
+      "pos": [0.41, 1.075, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": 0
+    },
+    {
+      "type": "box",
+      "pos": [0.41, 0.955, 0.653],
+      "size": [0.11, 0.09, 0.025],
+      "color": "brick-dark",
+      "collide": false,
+      "roll": 0
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.66, -0.14],
+      "size": [0.24, 1.44, 0.24],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.74, -0.14],
+      "size": [0.3, 0.06, 0.3],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.5, -0.14],
+      "size": [0.3, 0.05, 0.3],
+      "color": "steel-dark",
+      "collide": false
     }
   ]
 }

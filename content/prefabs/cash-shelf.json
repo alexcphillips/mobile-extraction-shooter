@@ -3,6 +3,7 @@
   "id": "cash-shelf",
   "name": "Cash shelf",
   "tags": ["store"],
+  "front": 0,
   "colors": {
     "frame": "#5d6166",
     "shelf": "#8d9296",

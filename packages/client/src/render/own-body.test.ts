@@ -125,3 +125,33 @@ test('keeps the arm zones on the drawn hands in every stance (CH-5c)', () => {
   ] as const)
     expect(wristGap(height, aim)).toBeLessThan(4);
 });
+
+test('coming into view far off, it is posed at once and not on its turn', () => {
+  const items = loadItems();
+  const camera = new THREE.PerspectiveCamera();
+  // Past lodFar, where a body is posed every 8 frames.
+  camera.position.set(0, 1.5, 120);
+  camera.updateMatrixWorld();
+  const side = (d: number) =>
+    new THREE.Frustum(
+      ...Array.from({ length: 6 }, () => new THREE.Plane(new THREE.Vector3(0, 1, 0), d)),
+    );
+  const inView = side(1e6);
+  const outOfView = side(-1e6);
+  for (let id = 1; id <= 8; id++) {
+    const c = { ...character(0), id };
+    const body = new OwnBody(DEFAULT_OUTFIT, c);
+    const { pose } = body as unknown as { pose: Pose };
+    // Never posed, it would be drawn stiff, as it was modeled.
+    const modeled = pose.skin.slice();
+    body.update(c, items, 1, 1 / 60, camera, inView);
+    expect(pose.skin).not.toEqual(modeled);
+    // Out of view it isn't posed; crouched meanwhile, it comes back crouched.
+    const standing = pose.skin.slice();
+    c.height = MOVEMENT.crouchHeight;
+    for (let i = 0; i < 20; i++) body.update(c, items, 1, 1 / 60, camera, outOfView);
+    expect(pose.skin).toEqual(standing);
+    body.update(c, items, 1, 1 / 60, camera, inView);
+    expect(pose.skin).not.toEqual(standing);
+  }
+});

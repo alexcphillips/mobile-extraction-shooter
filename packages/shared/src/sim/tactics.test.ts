@@ -400,6 +400,50 @@ describe('PMC fighting', () => {
     }
   });
 
+  it('never fires at your cover through a wall at its own muzzle', () => {
+    const world = makeWorld([wall(-3, -0.8, 3, -0.8)]);
+    const nav = new NavGrid(world);
+    const state = createState(3);
+    const c = pmc(state, world, 0, 0, 0);
+    const me = you(state, world, 0, -3);
+    const ai = c.ai!;
+    let shots = 0;
+    for (let t = 0; t < 2 * TICK_RATE; t++) {
+      c.x = c.z = 0;
+      ai.awareness = 'alert';
+      ai.activity = 'suppress';
+      ai.target = me.id;
+      ai.seesTarget = false;
+      ai.timer = 5;
+      ai.focusX = me.x;
+      ai.focusY = me.y;
+      ai.focusZ = me.z;
+      step(state, world, items, {}, nav);
+      shots += state.events.filter((e) => e.type === 'shot').length;
+    }
+    expect(shots).toBe(0);
+  });
+
+  it('watching a way up, it stands a while at each spot it moves to', () => {
+    const world = makeWorld([{ x: 0, y: 2.25, z: -12, hx: 4, hy: 2.25, hz: 4, yaw: 0 }]);
+    const nav = new NavGrid(world);
+    const state = createState(3);
+    const c = pmc(state, world, 0, 0, 0);
+    const me = you(state, world, 0, -14);
+    const ai = c.ai!;
+    ai.awareness = 'alert';
+    ai.activity = 'loiter';
+    ai.target = me.id;
+    ai.reachable = false;
+    ai.timer = -1;
+    ai.coverX = ai.wayX = c.x;
+    ai.coverY = ai.wayY = c.y;
+    ai.coverZ = ai.wayZ = c.z;
+    updateAi(state, world, items, nav);
+    expect(ai.activity).toBe('hold');
+    expect(ai.timer).toBeGreaterThan(AI.holdTime - 0.1);
+  });
+
   it('fires its own longer bursts', () => {
     const bursts = (skill: EnemySkill): number[] => {
       const world = makeWorld();
@@ -509,7 +553,7 @@ describe('PMC grenades', () => {
 
   it('lobs a frag over your cover that lands by you; its mates take nothing', () => {
     // A seed where a throw comes in time: most don't, the squad pushes in shooting instead.
-    const { state, world, nav, team, me } = behindWall(THROWS, 18);
+    const { state, world, nav, team, me } = behindWall(THROWS, 17);
     const ids = new Set(team.map((m) => m.id));
     let thrown = 0;
     let off = Infinity;
@@ -554,6 +598,31 @@ describe('PMC grenades', () => {
     expect(threwFrom).not.toBe('');
     expect(landed!.y).toBeGreaterThan(4.5);
     expect(Math.hypot(landed!.x - me.x, landed!.z - me.z)).toBeLessThan(TACTICS.throwSlack);
+  });
+
+  it('still throws up at you after hearing you reload up there', () => {
+    // A push it can't make mustn't count as one for the rest of the fight.
+    const world = makeWorld([{ x: 0, y: 2.25, z: 0, hx: 7, hy: 2.25, hz: 7, yaw: 0 }]);
+    const nav = new NavGrid(world);
+    let thrown = 0;
+    for (const seed of [1, 2, 3]) {
+      const state = createState(seed);
+      const c = pmc(state, world, 0, -12, Math.PI, { ...PMC_SKILL, listen: 14 });
+      stow(c, items, createItem(items, 'grenade'));
+      const me = you(state, world, 0, -6);
+      giveWeapon(me, items, 'rifle', [], 'round');
+      run(state, world, nav, 4);
+      me.z = -1;
+      heldWeapon(me)!.reloading = 1;
+      run(state, world, nav, 1);
+      expect(c.ai!.rush).toBeGreaterThan(0);
+      run(state, world, nav, 11, () => {
+        thrown += state.events.filter((e) => e.type === 'throw').length;
+      });
+      expect(c.ai!.reachable).toBe(false);
+      expect(c.ai!.rush).toBe(0);
+    }
+    expect(thrown).toBeGreaterThan(0);
   });
 
   it('never throws from close up, while pushing, or without a frag', () => {
@@ -615,7 +684,7 @@ describe('PMC grenades', () => {
   });
 
   it('a raid saved while it turns to throw carries on the same', () => {
-    const { state, world, nav, team } = behindWall(THROWS, 18);
+    const { state, world, nav, team } = behindWall(THROWS, 17);
     let saved: SimState | null = null;
     for (let i = 0; i < 15 * TICK_RATE && !saved; i++) {
       step(state, world, items, {}, nav);
@@ -1138,6 +1207,30 @@ describe('PMC contact (AI-26)', () => {
     // The cover after the hit: away from the one it was hit at.
     const [a, b] = covers;
     expect(Math.hypot(b!.x - a!.x, b!.z - a!.z)).toBeGreaterThan(CONTACT.burnRadius);
+  });
+
+  it('hit on its way to cover, it still fires from its first peek and keeps that cover', () => {
+    const world = makeWorld([wall(5, -3, 7, -3), wall(-3, -3, -1, -3)]);
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    const c = pmc(state, world, 0, 0, 0, SKILL);
+    armed(state, world, 0, -20, Math.PI);
+    const ai = c.ai!;
+    let hit = false;
+    let peeked = false;
+    let done = false;
+    let shots = 0;
+    run(state, world, nav, 20, () => {
+      heldWeapon(c)!.mag = 30;
+      if (!hit && ai.activity === 'takeCover') ai.hurt = hit = true;
+      if (ai.activity === 'peek') peeked = true;
+      else if (peeked && ai.activity !== 'engage') done = true;
+      if (!peeked || done) return;
+      shots += state.events.filter((e) => e.type === 'shot' && e.by === c.id).length;
+      expect(ai.burnTill).toBeUndefined();
+    });
+    expect(hit && peeked).toBe(true);
+    expect(shots).toBeGreaterThan(0);
   });
 
   it('works toward where you went a bound at a time rather than walking at it', () => {

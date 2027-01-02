@@ -3,6 +3,7 @@
   "id": "cold-shelf",
   "name": "Cold store shelf, wire",
   "tags": ["medical", "industrial"],
+  "front": 0,
   "colors": {
     "steel": "#8d9296",
     "steel-dark": "#55595c",

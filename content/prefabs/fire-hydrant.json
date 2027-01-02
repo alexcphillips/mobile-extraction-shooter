@@ -1,0 +1,62 @@
+{
+  "formatVersion": 3,
+  "id": "fire-hydrant",
+  "name": "Fire hydrant",
+  "tags": ["street"],
+  "colors": {
+    "paint": "#a8382c",
+    "cap": "#c9c4b6"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.2,
+      "height": 0.08,
+      "sides": 8,
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.08, 0],
+      "radius": 0.13,
+      "height": 0.52,
+      "sides": 8,
+      "color": "paint"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.6, 0],
+      "radius": 0.17,
+      "height": 0.16,
+      "sides": 8,
+      "color": "paint",
+      "collide": false,
+      "radiusTop": 0.06
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.76, 0],
+      "radius": 0.04,
+      "height": 0.06,
+      "sides": 8,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.38, 0],
+      "size": [0.44, 0.12, 0.12],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.34, 0.15],
+      "size": [0.16, 0.16, 0.1],
+      "color": "cap",
+      "collide": false
+    }
+  ]
+}

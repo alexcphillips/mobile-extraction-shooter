@@ -4,59 +4,152 @@
   "name": "Disco ball",
   "tags": ["leisure"],
   "colors": {
-    "mirror": "#d8dce0",
-    "glint": "#8fe6ff",
+    "mirror": "#cfd6da",
+    "mirror-b": "#aab4ba",
+    "mirror-c": "#e4e8ea",
+    "glint": "#f6fbff",
+    "glint-b": "#8fb8c8",
     "cord": "#2a2c30"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0.0, -1.0, 0.0],
-      "size": [0.02, 1.0, 0.02],
+      "pos": [0, -0.07, 0],
+      "size": [0.18, 0.07, 0.18],
       "color": "cord",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [0, -1.75, 0],
-      "radius": 0.42,
-      "height": 0.75,
-      "sides": 10,
-      "color": "mirror",
+      "pos": [0, -0.4, 0],
+      "radius": 0.012,
+      "height": 0.34,
+      "sides": 6,
+      "color": "cord",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [0, -1.95, 0],
-      "radius": 0.42,
-      "height": 0.2,
-      "sides": 10,
-      "color": "mirror",
-      "radiusTop": 0.0,
-      "pitch": 180,
+      "pos": [0, -0.41, 0],
+      "radius": 0.05,
+      "height": 0.03,
+      "sides": 8,
+      "color": "cord",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [0, -1.0, 0],
-      "radius": 0.42,
-      "height": 0.2,
-      "sides": 10,
+      "pos": [0, -0.93, 0],
+      "radius": 0.03,
+      "height": 0.036,
+      "sides": 14,
       "color": "mirror",
-      "radiusTop": 0.0,
-      "collide": false
+      "collide": false,
+      "radiusTop": 0.135
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.894, 0],
+      "radius": 0.135,
+      "height": 0.099,
+      "sides": 14,
+      "color": "mirror-b",
+      "collide": false,
+      "radiusTop": 0.234
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.795, 0],
+      "radius": 0.234,
+      "height": 0.135,
+      "sides": 14,
+      "color": "mirror-c",
+      "collide": false,
+      "radiusTop": 0.27
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.66, 0],
+      "radius": 0.27,
+      "height": 0.135,
+      "sides": 14,
+      "color": "mirror",
+      "collide": false,
+      "radiusTop": 0.234
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.525, 0],
+      "radius": 0.234,
+      "height": 0.099,
+      "sides": 14,
+      "color": "mirror-b",
+      "collide": false,
+      "radiusTop": 0.135
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.426, 0],
+      "radius": 0.135,
+      "height": 0.036,
+      "sides": 14,
+      "color": "mirror-c",
+      "collide": false,
+      "radiusTop": 0.03
     },
     {
       "type": "box",
-      "pos": [0.33, -1.55, 0.25],
-      "size": [0.06, 0.1, 0.1],
+      "pos": [0.088, -0.64, 0.242],
+      "size": [0.07, 0.06, 0.02],
+      "yaw": 20,
       "color": "glint",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.33, -1.4, -0.15],
-      "size": [0.06, 0.1, 0.1],
+      "pos": [0.235, -0.79, 0.063],
+      "size": [0.07, 0.06, 0.02],
+      "yaw": 75,
+      "color": "glint-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.191, -0.61, -0.161],
+      "size": [0.07, 0.06, 0.02],
+      "yaw": 130,
+      "color": "glint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.044, -0.75, -0.251],
+      "size": [0.07, 0.06, 0.02],
+      "yaw": 190,
+      "color": "glint-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, -0.59, -0.103],
+      "size": [0.07, 0.06, 0.02],
+      "yaw": 245,
+      "color": "glint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.183, -0.8, 0.153],
+      "size": [0.07, 0.06, 0.02],
+      "yaw": 310,
+      "color": "glint-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.059, -0.56, 0.221],
+      "size": [0.07, 0.06, 0.02],
+      "yaw": 345,
       "color": "glint",
       "collide": false
     }

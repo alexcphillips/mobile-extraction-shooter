@@ -172,6 +172,8 @@ export class OwnBody implements GameBody {
   private deadFor = 0;
   /** Not animated yet: one already dead when first drawn is lying where it fell. */
   private fresh = true;
+  /** In view last frame: coming into it, it's posed at once rather than on its turn. */
+  private inView = false;
   private pending = 0;
   private frame: number;
   private readonly prev = { x: 0, y: 0, z: 0, yaw: 0 };
@@ -278,7 +280,9 @@ export class OwnBody implements GameBody {
     const distance = camera.position.distanceTo(this.root.position);
     sphere.set(this.root.position, 1.6);
     sphere.center.y += 0.9;
-    const onScreen = frustum.intersectsSphere(sphere);
+    const onScreen = this.root.visible && frustum.intersectsSphere(sphere);
+    const appears = this.fresh || (onScreen && !this.inView);
+    this.inView = onScreen;
     if (!onScreen && !this.laserCount && !ch.health.dead) return;
     const every = !onScreen
       ? 8
@@ -289,7 +293,7 @@ export class OwnBody implements GameBody {
           : distance < TUNE.lodFar
             ? 4
             : 8;
-    if (++this.frame % every !== 0) return;
+    if (++this.frame % every !== 0 && !appears) return;
     // Dead before it was first drawn (it fell out of your view, which the raid server drops
     // it from: net/view.ts, so it comes back as a new body): the fall is over, not replayed.
     const step =

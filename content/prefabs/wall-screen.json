@@ -3,6 +3,7 @@
   "id": "wall-screen",
   "name": "Wall screen, wide",
   "tags": ["office", "electronics", "wall"],
+  "front": 0,
   "colors": {
     "dark": "#2f3234",
     "screen": "#2c3a40"

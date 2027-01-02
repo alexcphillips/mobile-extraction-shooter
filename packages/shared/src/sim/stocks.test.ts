@@ -3,18 +3,27 @@ import {
   clampPoints,
   FOLDED_STOCK,
   GUN_STATS,
+  itemDef,
   itemSize,
   pointsOf,
   statAt,
   stockFolds,
+  type AttachmentDef,
+  type ItemDb,
 } from '../content/items';
 import { foldParts } from '../content/models';
-import { placeAt, type Item } from '../inventory/grid';
+import { isFree, itemHeight, itemWidth, placeAt, type Grid, type Item } from '../inventory/grid';
 import { buyPrice } from '../vendors';
 import { CollisionWorld } from '../world/collision-world';
 import { createItem } from './create-item';
 import { equip } from './gear';
-import { applyInventory, FOLD_TIME, type InventoryAction, type Owner } from './looting';
+import {
+  applyInventory,
+  FOLD_TIME,
+  type InGrid,
+  type InventoryAction,
+  type Owner,
+} from './looting';
 import { createState, spawnCharacter } from './state';
 import { TEST_ITEMS as items } from './test-items';
 import {
@@ -123,6 +132,126 @@ describe('stocks', () => {
     placeAt(items, pack, gun, 0, 0, false);
     placeAt(items, pack, createItem(items, 'stock'), 3, 0, true);
     expect(act({ type: 'attach', gun: inPack(0, 'carbine'), from: inPack(1, 'stock') })).toBe(true);
+  });
+});
+
+// A short stock makes a gun shorter than its factory stock does (the m416's buffer tube), so
+// the gun grows where it lies when that stock comes off or a longer one takes its place.
+describe('a gun in a grid that grows as its short stock goes', () => {
+  const stock = itemDef(items, 'stock') as AttachmentDef;
+  const db: ItemDb = new Map([
+    ...items,
+    [
+      'stub',
+      { ...stock, id: 'stub', size: [1, 1] as const, stock: { length: 0 } } as AttachmentDef,
+    ],
+  ]);
+  /** A folder with the stub on, 3 × 2 at the top left of a 4 × 4 pack; 4 × 2 without it. */
+  const withStub = () => {
+    const { state, c, pack, inPack } = setup();
+    const gun = createWeapon(db, 'folder', ['stub']);
+    expect(placeAt(db, pack, gun, 0, 0, false)).toBe(true);
+    const act = (a: InventoryAction): boolean => applyInventory(state, c, db, a, world, true);
+    return { c, pack, gun, act, at: inPack(0, 'folder'), inPack };
+  };
+  /** Whether every cell holds one item at most. */
+  const apart = (pack: Grid): boolean =>
+    pack.items.every((g, i) =>
+      isFree(
+        db,
+        pack,
+        g.x,
+        g.y,
+        itemWidth(db, g.item, g.rotated),
+        itemHeight(db, g.item, g.rotated),
+        i,
+      ),
+    );
+  const off = (gun: InGrid): InventoryAction => ({
+    type: 'detach',
+    gun,
+    slot: 'stock',
+    part: 'stub',
+    to: null,
+  });
+
+  it("won't take it off with something in the way, and does once that's gone", () => {
+    const { pack, gun, act, at } = withStub();
+    placeAt(db, pack, createItem(db, 'bandage'), 3, 0, false);
+    expect(act(off(at))).toBe(false);
+    expect(gun.attachments.stock).toBe('stub');
+    pack.items.pop();
+    expect(act(off(at))).toBe(true);
+    expect(gun.attachments.stock).toBeNull();
+    expect(apart(pack)).toBe(true);
+  });
+
+  it('puts the stock swapped off clear of the longer gun', () => {
+    const { c, pack, gun, act, at, inPack } = withStub();
+    c.gear.pockets.items = [];
+    placeAt(db, pack, createItem(db, 'stock'), 3, 0, true); // where the gun grows
+    expect(act({ type: 'attach', gun: at, from: inPack(1, 'stock') })).toBe(true);
+    expect(gun.attachments.stock).toBe('stock');
+    expect(pack.items.map((g) => g.item.item)).toEqual(['folder', 'stub']);
+    expect(apart(pack)).toBe(true);
+  });
+
+  it("won't move it to another gun with something in the way", () => {
+    const { c, pack, gun, act, at } = withStub();
+    placeAt(db, pack, createItem(db, 'bandage'), 3, 0, false);
+    equip(c, db, 'primary1', createWeapon(db, 'folder'));
+    const move: InventoryAction = {
+      type: 'attach',
+      gun: { owner: self, slot: 'primary1', item: 'folder' },
+      from: { gun: at, slot: 'stock', part: 'stub' },
+    };
+    expect(act(move)).toBe(false);
+    expect(gun.attachments.stock).toBe('stub');
+    pack.items.pop();
+    expect(act(move)).toBe(true);
+    expect(apart(pack)).toBe(true);
+  });
+
+  it('strips a loaded one with its rounds and stub clear of the longer gun', () => {
+    for (const stash of [false, true]) {
+      const { state, c, pack, inPack } = setup();
+      c.gear.pockets.items = [];
+      const gun = createWeapon(db, 'folder', ['stub']);
+      gun.mag = 20;
+      gun.loaded = 'round';
+      placeAt(db, pack, gun, 0, 0, false);
+      const strip: InventoryAction = { type: 'strip', gun: inPack(0, 'folder') };
+      expect(applyInventory(state, c, db, strip, world, stash)).toBe(true);
+      expect(gun.mag).toBe(0);
+      expect(gun.attachments.stock).toBeNull();
+      expect(pack.items.find((g) => g.item.item === 'round')?.item.count).toBe(20);
+      expect(pack.items.some((g) => g.item.item === 'stub')).toBe(true);
+      expect(apart(pack)).toBe(true);
+    }
+  });
+
+  it('strips everything but the stub with something in the way', () => {
+    const { pack, gun, act, at } = withStub();
+    attach(gun, db, 'scope');
+    placeAt(db, pack, createItem(db, 'bandage'), 3, 0, false);
+    expect(act({ type: 'strip', gun: at })).toBe(true);
+    expect(gun.attachments).toMatchObject({ stock: 'stub', optic: null });
+    expect(act({ type: 'strip', gun: at })).toBe(false);
+    expect(apart(pack)).toBe(true);
+  });
+
+  it('leaves a folded gun folded when its stock is dropped where it has no room', () => {
+    const { pack, act, inPack } = setup();
+    const gun = createWeapon(items, 'carbine', ['folding-stock']);
+    gun.folded = true;
+    placeAt(items, pack, gun, 0, 0, false);
+    const to = { owner: self, grid: 'backpack', x: 0, y: 0, rotated: false } as const;
+    const gunAt = inPack(0, 'carbine');
+    expect(act({ type: 'detach', gun: gunAt, slot: 'stock', part: 'folding-stock', to })).toBe(
+      false,
+    );
+    expect(gun.attachments.stock).toBe('folding-stock');
+    expect(gun.folded).toBe(true);
   });
 });
 

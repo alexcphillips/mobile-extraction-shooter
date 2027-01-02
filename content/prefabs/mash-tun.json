@@ -1,0 +1,119 @@
+{
+  "formatVersion": 3,
+  "id": "mash-tun",
+  "name": "Copper brewing vessel",
+  "tags": ["brewery", "industrial"],
+  "colors": {
+    "brick": "#7e4630",
+    "copper": "#b06a3f",
+    "copper-dark": "#8c5230",
+    "steel": "#8d9498",
+    "iron": "#2f3438",
+    "dial": "#e6e1d2"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 1.28,
+      "height": 0.35,
+      "sides": 12,
+      "color": "brick"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.35, 0],
+      "radius": 1.2,
+      "height": 1.6,
+      "sides": 12,
+      "color": "copper"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.5, 0],
+      "radius": 1.24,
+      "height": 0.09999999999999998,
+      "sides": 12,
+      "color": "copper-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.72, 0],
+      "radius": 1.24,
+      "height": 0.10000000000000009,
+      "sides": 12,
+      "color": "copper-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.95, 0],
+      "radius": 0.95,
+      "height": 0.2500000000000002,
+      "sides": 12,
+      "color": "copper"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.2, 0],
+      "radius": 0.55,
+      "height": 0.25,
+      "sides": 12,
+      "color": "copper-dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.45, 0],
+      "radius": 0.2,
+      "height": 1.0999999999999996,
+      "sides": 12,
+      "color": "copper"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 1.18],
+      "size": [0.6, 0.6, 0.16],
+      "color": "copper-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 1.275],
+      "size": [0.48, 0.48, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, 1.32],
+      "size": [0.08, 0.2, 0.06],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.62, 1.5, 1.02],
+      "radius": 0.12,
+      "height": 0.08,
+      "sides": 10,
+      "pitch": 90,
+      "color": "dial",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.35, 1.21],
+      "size": [0.12, 0.22, 0.12],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 1.285],
+      "size": [0.32, 0.04, 0.03],
+      "color": "iron",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "id": "rack-guns",
+  "name": "Guns on a rack",
+  "rolls": [
+    1,
+    1
+  ],
+  "items": [
+    {
+      "item": "mp-133",
+      "weight": 1.2
+    },
+    {
+      "item": "sks",
+      "weight": 1.1
+    },
+    {
+      "item": "adar",
+      "weight": 1
+    },
+    {
+      "item": "uzi",
+      "weight": 0.8
+    },
+    {
+      "item": "aks-74u",
+      "weight": 0.8
+    },
+    {
+      "item": "mp5",
+      "weight": 0.4
+    },
+    {
+      "item": "ump45",
+      "weight": 0.4
+    },
+    {
+      "item": "svt-40",
+      "weight": 0.35
+    },
+    {
+      "item": "r93",
+      "weight": 0.3
+    },
+    {
+      "item": "ak-74m",
+      "weight": 0.3
+    },
+    {
+      "item": "akm",
+      "weight": 0.15
+    },
+    {
+      "item": "saiga-12",
+      "weight": 0.12
+    }
+  ]
+}

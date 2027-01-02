@@ -71,13 +71,15 @@ import {
   objectiveMarkers,
   objectiveZones,
 } from '@mes/shared';
+import type { MapOverviewDef } from 'virtual:map-index';
 import { GAME_SOUNDS } from './audio/sound-ids';
 import { CONTROLS } from './hud/layout';
 
 // Every content file but the maps is bundled, and in dev, Vite reloads the page when one
-// changes. A map is fetched when it's first needed (ensureMap): the deploy screen showing
-// it, or its raid starting; a phone that never goes to a map never downloads it. Draft maps
-// are left out of a production build (draft-maps.mjs names them in __DRAFT_MAPS__).
+// changes. A map is fetched when it's first needed (ensureMap): picked on the deploy screen
+// for a moment, or its raid starting; a phone that never goes to a map never downloads it.
+// Draft maps are left out of a production build (draft-maps.mjs names them in
+// __DRAFT_MAPS__).
 const mapLoaders = import.meta.glob<unknown>('../../../content/maps/*.json', { import: 'default' });
 /** The maps fetched so far, by their file. */
 const mapFiles: Record<string, unknown> = {};
@@ -110,8 +112,6 @@ export function ensureMap(id: string): Promise<void> {
   if (!job) {
     job = load().then((doc) => {
       mapFiles[mapFile(id)] = doc;
-      // read again with this one among them
-      maps = undefined;
       mapsLoading.delete(id);
       arrived();
     });
@@ -259,7 +259,7 @@ export function loadMedActions(): Map<string, MedActionDef> {
 
 let prefabs: Map<string, PrefabFile> | undefined;
 let items: ItemDb | undefined;
-let maps: Map<string, MapFile> | undefined;
+const maps = new Map<string, MapFile>();
 let enemies: Enemies | undefined;
 let lootContainers: Map<string, LootContainerDef> | undefined;
 let lootTables: Map<string, LootTableDef> | undefined;
@@ -275,11 +275,23 @@ export function mapIds(): string[] {
   return [...MAP_IDS];
 }
 
+/**
+ * The maps fetched so far, checked: each once, as it's first read. Checking one takes a phone
+ * most of a second, so a map fetched later doesn't have the others checked again.
+ */
+function checkedMaps(): ReadonlyMap<string, MapFile> {
+  const fresh = Object.entries(mapFiles).filter(
+    ([path]) => !maps.has(/([a-z0-9-]+)\.json$/.exec(path)![1]!),
+  );
+  if (fresh.length)
+    for (const [id, map] of loadById(MAP_FORMAT, Object.fromEntries(fresh))) maps.set(id, map);
+  return maps;
+}
+
 /** A map compiled. It must have been fetched (ensureMap). */
 export function loadMap(id: string): CompiledMap {
-  maps ??= loadById(MAP_FORMAT, mapFiles);
   prefabs ??= loadById(PREFAB_FORMAT, prefabFiles);
-  const map = maps.get(id);
+  const map = checkedMaps().get(id);
   if (!map)
     throw new Error(
       MAP_IDS.includes(id)
@@ -287,9 +299,13 @@ export function loadMap(id: string): CompiledMap {
         : `no map "${id}" in content/maps`,
     );
   const compiled = compileMap(map, prefabs);
+  asBuilt.add(compiled);
   compiledMarkers.set(id, { markers: compiled.markers, lootGroups: compiled.lootGroups });
   return compiled;
 }
+
+/** The maps compiled from the build's own files, which the map index's overviews are of. */
+const asBuilt = new WeakSet<CompiledMap>();
 
 /** Each map's markers from when it was last compiled, for the item sources (a raid's own map is). */
 const compiledMarkers = new Map<string, Pick<CompiledMap, 'markers' | 'lootGroups'>>();
@@ -326,11 +342,13 @@ export function itemHotspots(): ReadonlyMap<string, Hotspot[]> {
 const NO_HOTSPOTS: ReadonlyMap<string, Hotspot[]> = new Map();
 let indexLoading: Promise<void> | undefined;
 let indexedRates: ReadonlyMap<string, ReadonlyMap<string, number>> | undefined;
+let indexFailed = false;
+let overviews: ReadonlyMap<string, MapOverviewDef> | undefined;
 
 /**
  * Fetches the map index made at build time (map-index.mjs): the item hotspots (the same
- * hotspotIndex, over every raid's map) and each raid map's loot rates, so an item's Source
- * panel and the deploy screen's loot need no map fetched. A small script of its own, asked
+ * hotspotIndex, over every raid's map), each raid map's loot rates and its overview, so an
+ * item's Source panel and the deploy screen need no map fetched. A small script of its own, asked
  * for once the menu is up.
  */
 export function warmMapIndex(): void {
@@ -339,10 +357,13 @@ export function warmMapIndex(): void {
     (index) => {
       hotspots = new Map(index.default.hotspots);
       indexedRates = new Map(index.default.rates.map(([map, r]) => [map, new Map(r)]));
+      overviews = new Map(index.default.overviews);
       arrived();
     },
     (err: unknown) => {
       indexLoading = undefined;
+      indexFailed = true;
+      arrived();
       console.error('map index', err);
     },
   );
@@ -351,6 +372,19 @@ export function warmMapIndex(): void {
 /** A raid map's loot rates from the map index (items a raid, by item id), once it's in. */
 export function indexedMapRates(map: string): ReadonlyMap<string, number> | undefined {
   return indexedRates?.get(map);
+}
+
+/** A map from above, from the map index: null if it has none, undefined while it's on its way. */
+export function indexedOverview(map: string): MapOverviewDef | null | undefined {
+  return overviews || indexFailed ? (overviews?.get(map) ?? null) : undefined;
+}
+
+/**
+ * The overview of a raid's map, as indexedOverview; null too for a map that isn't the build's
+ * own (a play-test's, a replay's as it was), which its picture may not match.
+ */
+export function overviewOf(map: CompiledMap): MapOverviewDef | null | undefined {
+  return asBuilt.has(map) ? indexedOverview(map.id) : null;
 }
 
 /**
@@ -362,9 +396,8 @@ export function mapSources(): {
   maps: ReadonlyMap<string, MapFile>;
   prefabs: ReadonlyMap<string, PrefabFile>;
 } {
-  maps ??= loadById(MAP_FORMAT, mapFiles);
   prefabs ??= loadById(PREFAB_FORMAT, prefabFiles);
-  return { maps: asWritten(mapFiles, maps), prefabs: asWritten(prefabFiles, prefabs) };
+  return { maps: asWritten(mapFiles, checkedMaps()), prefabs: asWritten(prefabFiles, prefabs) };
 }
 
 function asWritten<T extends { id: string; formatVersion: number }>(
@@ -868,8 +901,7 @@ export function questMarkerProblem(
 export function mapZones(
   map: string,
 ): { id: string; name: string; extraction: boolean }[] | undefined {
-  maps ??= loadById(MAP_FORMAT, mapFiles);
-  return maps.get(map)?.zones.map((z) => ({ id: z.id, name: z.name, extraction: !!z.extraction }));
+  return checkedMaps().get(map)?.zones.map((z) => ({ id: z.id, name: z.name, extraction: !!z.extraction }));
 }
 
 /** A map's zone ids, or undefined if there's no such map. */

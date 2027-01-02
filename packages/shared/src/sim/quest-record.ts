@@ -133,15 +133,18 @@ function inside(w: WatchZone, c: Character): boolean {
 export function recordQuests(state: SimState): void {
   const raid = state.raid;
   if (!raid) return;
-  for (const e of state.events) {
+  for (const [at, e] of state.events.entries()) {
     if (e.type === 'death' && e.by !== e.target) {
       const killer = state.entities.find((c) => c.id === e.by);
       const dead = state.entities.find((c) => c.id === e.target);
       if (!killer || killer.ai || !dead) continue;
       const rec = recordOf(state, killer.id)!;
       if (rec.kills.length >= MAX_RECORDED_KILLS) continue;
+      // The hit that killed comes right after its death event: a shotgun's pellets before it,
+      // in the same tick, landed elsewhere.
       const hit = state.events.find(
-        (d): d is DamageEvent => d.type === 'damage' && d.target === e.target && d.by === e.by,
+        (d, i): d is DamageEvent =>
+          i > at && d.type === 'damage' && d.target === e.target && d.by === e.by,
       );
       const gun = hit?.cause === 'shot' ? heldWeapon(killer) : null;
       const weapon =

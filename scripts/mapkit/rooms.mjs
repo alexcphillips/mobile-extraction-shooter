@@ -74,8 +74,12 @@ export function planSegments({ xs, zs, spaceAt, yb, yt }) {
   return [...alongX, ...alongZ];
 }
 
-/** Wall segments {axis, c, a, b, yb, yt}: room edges merged per line and height. */
-function segments(rooms) {
+/**
+ * Wall segments {axis, c, a, b, yb, yt}: room edges merged per line and height. `gaps`
+ * ({axis, c, a, b}) are edges with no wall at all, where a stair's landing or a recess is part
+ * of the space it opens onto; a doorway there would leave stubs either side and a lintel.
+ */
+export function segments(rooms, gaps = []) {
   const lines = new Map();
   const put = (axis, c, a, b, yb, yt) => {
     const k = `${axis}|${c}|${yb}|${yt}`;
@@ -107,10 +111,18 @@ function segments(rooms) {
         o.yt >= l.yt - EPS
       )
         for (const s of o.spans) spans = minus(spans, s);
+    for (const g of gaps) if (g.axis === l.axis && Math.abs(g.c - l.c) < EPS) spans = minus(spans, [g.a, g.b]);
     for (const [a, b] of spans) segs.push({ axis: l.axis, c: l.c, a, b, yb: l.yb, yt: l.yt });
   }
   return segs;
 }
+
+/** A plan's ways marked `full` (the whole edge open, no wall) as `segments`' gaps. */
+export const fullGaps = (doors) =>
+  doors.filter((d) => d.full).map((d) => {
+    const [c, at] = d.axis === 'x' ? [d.z, d.x] : [d.x, d.z];
+    return { axis: d.axis, c, a: at - d.w / 2, b: at + d.w / 2 };
+  });
 
 /** Whether a point at height y is inside a room whose walls span y. */
 const inRoom = (rooms, x, z, y) =>

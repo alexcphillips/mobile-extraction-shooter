@@ -1,20 +1,25 @@
 import {
-  HeightGrid,
-  boundsShape,
-  scaledShape,
   extractionsOf,
-  waterLevelAt,
   type Character,
   type CompiledMap,
   type CompiledMarker,
   type MapZone,
-  type Shape,
   type SimState,
 } from '@mes/shared';
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { CUT_ABOVE } from '../editor/cut';
+import type { MapOverviewDef } from 'virtual:map-index';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { overviewOf, warmMapIndex } from '../content';
+import {
+  floorAt,
+  mapLayers,
+  mapLayersIn,
+  type Footprint,
+  type Frame,
+  type MapLayers,
+} from './map-layers';
 import { formatMoney } from './money';
 import { Segmented } from './kit';
+import { useFetched } from './use-fetched';
 
 /*
  * The map tab (session 11b): an SVG drawn from the map data, looking straight down with
@@ -24,293 +29,18 @@ import { Segmented } from './kit';
  * well below the floor shown (an atrium's ground floor) is dimmed. Then named zones, map
  * labels, your extraction points and you (no quest spots since
  * 2026-11-11: the objective's text and the map labels say where). The view is framed on what's
- * built, not the whole terrain. Each floor's layers are built once per map and kept, so a
- * redraw only moves your arrow.
+ * built, not the whole terrain.
+ *
+ * What stands is never an SVG element each here: a map has tens of thousands, which froze a
+ * phone for seconds mid-raid. The whole map is the picture made at build time (MapPicture);
+ * near you is a canvas of what's round you (GroundCanvas), drawn again only once you've
+ * walked NEAR_STEP. A map the build has no picture of is a canvas at both.
  */
 
 /** How wide the "near me" view is, in meters. */
 const NEAR = 60;
-/** Footprints smaller than this (m²) are left out: cans, books, rungs. */
-const MIN_AREA = 0.08;
-/** Meters of ground shown round what's built. */
-const FRAME_MARGIN = 8;
-/** You (or a label) stand on a floor from this far under its height. */
-const ON_FLOOR = 0.5;
-/** What tops out this far under the floor shown is below it, so dimmed. */
-const BELOW = 0.5;
-
-interface Footprint {
-  /** SVG polygon points, or a circle. */
-  points: string | null;
-  cx: number;
-  cz: number;
-  r: number;
-  bottom: number;
-  top: number;
-  fill: string;
-  /** Its extent in x and z, for framing the view. */
-  minX: number;
-  maxX: number;
-  minZ: number;
-  maxZ: number;
-}
-
-interface Frame {
-  x: number;
-  z: number;
-  w: number;
-  h: number;
-}
-
-interface MapBase {
-  /** The terrain's extent. */
-  ground: Frame;
-  /** What's built and where the markers are, with a margin, inside the terrain. */
-  frame: Frame;
-  groundColor: string;
-  /** Water as rects, x, z, w, h. */
-  water: [number, number, number, number][];
-  waterColor: string;
-  /** Roads (RD-1) as outlines, x,z pairs for a polygon's points, and their colors. */
-  roads: { points: string; fill: string }[];
-  /** Every footprint, lowest top first. */
-  footprints: Footprint[];
-}
-
-/** One floor's footprints: those below it (dimmed), then those on it. */
-interface FloorLayers {
-  below: Footprint[];
-  on: Footprint[];
-}
-
-interface Cached {
-  base: MapBase;
-  /** By floor index; -1 is the view from above (a map without floors). */
-  floors: Map<number, FloorLayers>;
-}
-
-const cache = new WeakMap<CompiledMap, Cached>();
-
-function css(color: number): string {
-  return `#${color.toString(16).padStart(6, '0')}`;
-}
-
-/** A shape's footprint, placed at (px, pz) turned by pyaw (for instanced copies). */
-function footprint(shape: Shape, px: number, py: number, pz: number, pyaw: number): Footprint | null {
-  const s = boundsShape(shape);
-  const c = Math.cos(pyaw);
-  const sn = Math.sin(pyaw);
-  const cx = px + s.x * c + s.z * sn;
-  const cz = pz - s.x * sn + s.z * c;
-  // A tilted shape reaches further up and down than its hy.
-  const tilt = s.pitch || s.roll;
-  const half =
-    s.kind === 'cylinder' || !tilt
-      ? s.hy
-      : s.hy * Math.abs(Math.cos(s.pitch) * Math.cos(s.roll)) +
-        s.hz * Math.abs(Math.sin(s.pitch)) +
-        s.hx * Math.abs(Math.sin(s.roll));
-  const bottom = py + s.y - half;
-  const top = py + s.y + half;
-  const fill = css(s.color);
-  if (s.kind === 'cylinder') {
-    const r = Math.max(s.radius, s.radiusTop);
-    if (Math.PI * r * r < MIN_AREA) return null;
-    return {
-      points: null,
-      cx,
-      cz,
-      r,
-      bottom,
-      top,
-      fill,
-      minX: cx - r,
-      maxX: cx + r,
-      minZ: cz - r,
-      maxZ: cz + r,
-    };
-  }
-  if (4 * s.hx * s.hz < MIN_AREA) return null;
-  const yaw = s.yaw + pyaw;
-  const yc = Math.cos(yaw);
-  const ys = Math.sin(yaw);
-  const pts: string[] = [];
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minZ = Infinity;
-  let maxZ = -Infinity;
-  for (const [lx, lz] of [
-    [-s.hx, -s.hz],
-    [s.hx, -s.hz],
-    [s.hx, s.hz],
-    [-s.hx, s.hz],
-  ] as const) {
-    const x = cx + lx * yc + lz * ys;
-    const z = cz - lx * ys + lz * yc;
-    minX = Math.min(minX, x);
-    maxX = Math.max(maxX, x);
-    minZ = Math.min(minZ, z);
-    maxZ = Math.max(maxZ, z);
-    pts.push(`${x.toFixed(2)},${z.toFixed(2)}`);
-  }
-  return { points: pts.join(' '), cx, cz, r: 0, bottom, top, fill, minX, maxX, minZ, maxZ };
-}
-
-function buildBase(map: CompiledMap): MapBase {
-  const t = map.world.terrain;
-  const grid = new HeightGrid(t);
-  const footprints: Footprint[] = [];
-  // On ground raised above y 0 (a ridge, MT-2), heights count from the ground, so a cabin
-  // up a hill shows on the ground floor rather than being cut off above it.
-  const add = (f: Footprint | null): void => {
-    if (!f) return;
-    const lift = Math.max(0, grid.heightAt((f.minX + f.maxX) / 2, (f.minZ + f.maxZ) / 2));
-    f.bottom -= lift;
-    f.top -= lift;
-    footprints.push(f);
-  };
-  for (const s of map.shapes) add(footprint(s, 0, 0, 0, 0));
-  for (const group of map.instanced) {
-    for (const p of group.placements) {
-      for (const s of group.shapes) add(footprint(scaledShape(s, p.scale ?? 1), p.x, p.y, p.z, p.yaw));
-    }
-  }
-  footprints.sort((a, b) => a.top - b.top);
-  // Cells whose middle is under water, merged along each row.
-  const water: MapBase['water'] = [];
-  if (map.water.length) {
-    const corner = (i: number, j: number): number => t.heights[j * (t.cols + 1) + i]!;
-    for (let j = 0; j < t.rows; j++) {
-      let start = -1;
-      for (let i = 0; i <= t.cols; i++) {
-        const wet =
-          i < t.cols &&
-          (corner(i, j) + corner(i + 1, j) + corner(i, j + 1) + corner(i + 1, j + 1)) / 4 <
-            waterLevelAt(
-              map.water,
-              t.minX + (i + 0.5) * t.cellSize,
-              t.minZ + (j + 0.5) * t.cellSize,
-            );
-        if (wet && start < 0) start = i;
-        if (!wet && start >= 0) {
-          water.push([
-            t.minX + start * t.cellSize,
-            t.minZ + j * t.cellSize,
-            (i - start) * t.cellSize,
-            t.cellSize,
-          ]);
-          start = -1;
-        }
-      }
-    }
-  }
-  const ground = { x: t.minX, z: t.minZ, w: t.cols * t.cellSize, h: t.rows * t.cellSize };
-  return {
-    ground,
-    frame: frameOf(map, footprints, ground),
-    groundColor: css(map.terrainColor),
-    water,
-    waterColor: css(map.water[0]?.color ?? 0x3a6ea5),
-    roads: map.roads.map((r) => ({ points: roadOutline(r.strip), fill: css(r.color) })),
-    footprints,
-  };
-}
-
-/**
- * What's worth showing: everything built, every marker and zone, with a margin, kept inside
- * the terrain. All of the terrain if there's nothing.
- */
-function frameOf(map: CompiledMap, footprints: readonly Footprint[], ground: Frame): Frame {
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minZ = Infinity;
-  let maxZ = -Infinity;
-  const take = (x0: number, x1: number, z0: number, z1: number): void => {
-    minX = Math.min(minX, x0);
-    maxX = Math.max(maxX, x1);
-    minZ = Math.min(minZ, z0);
-    maxZ = Math.max(maxZ, z1);
-  };
-  for (const f of footprints) take(f.minX, f.maxX, f.minZ, f.maxZ);
-  for (const m of map.markers) take(m.x, m.x, m.z, m.z);
-  for (const zone of map.zones) for (const [x, z] of zone.points) take(x, x, z, z);
-  if (minX > maxX) return ground;
-  const x0 = Math.max(ground.x, minX - FRAME_MARGIN);
-  const z0 = Math.max(ground.z, minZ - FRAME_MARGIN);
-  const x1 = Math.min(ground.x + ground.w, maxX + FRAME_MARGIN);
-  const z1 = Math.min(ground.z + ground.h, maxZ + FRAME_MARGIN);
-  return x1 > x0 && z1 > z0 ? { x: x0, z: z0, w: x1 - x0, h: z1 - z0 } : ground;
-}
-
-/**
- * A floor's footprints: whatever starts under its cut, each drawn up to the cut at most
- * (so a wall rising through it shows, and the slab of the floor above doesn't). Those
- * topping out well under the floor are apart, to be dimmed. -1 is everything, from above.
- */
-function floorLayers(base: MapBase, floors: CompiledMap['floors'], index: number): FloorLayers {
-  const floor = index >= 0 ? floors?.[index] : undefined;
-  if (!floor) return { below: [], on: base.footprints };
-  const cut = floor.y + CUT_ABOVE;
-  const shown = base.footprints
-    .filter((f) => f.bottom < cut)
-    .sort((a, b) => Math.min(a.top, cut) - Math.min(b.top, cut));
-  // The lowest floor has nothing under it to dim.
-  const low = index > 0 ? floor.y - BELOW : -Infinity;
-  return {
-    below: shown.filter((f) => f.top <= low),
-    on: shown.filter((f) => f.top > low),
-  };
-}
-
-function layersOf(map: CompiledMap, index: number): { base: MapBase; layers: FloorLayers } {
-  let c = cache.get(map);
-  if (!c) {
-    c = { base: buildBase(map), floors: new Map() };
-    cache.set(map, c);
-  }
-  let layers = c.floors.get(index);
-  if (!layers) {
-    layers = floorLayers(c.base, map.floors, index);
-    c.floors.set(index, layers);
-  }
-  return { base: c.base, layers };
-}
-
-/**
- * A map's drawing for one floor, framed on what's built (shared with the menu's overview,
- * 2026-11-09). minX, minZ, w and h are the frame.
- */
-export interface MapLayers {
-  minX: number;
-  minZ: number;
-  w: number;
-  h: number;
-  base: MapBase;
-  layers: FloorLayers;
-}
-
-/**
- * A floor's drawing: by default the ground floor (the one at height 0, so not a tunnel under
- * it; 2026-11-11), or from above for a map without floors.
- */
-export function mapLayers(map: CompiledMap, floor = groundFloor(map)): MapLayers {
-  const { base, layers } = layersOf(map, floor);
-  const f = base.frame;
-  return { minX: f.x, minZ: f.z, w: f.w, h: f.h, base, layers };
-}
-
-/** A road's strip as a polygon: along its left edge, back along its right. */
-export function roadOutline(strip: readonly number[]): string {
-  const left: string[] = [];
-  const right: string[] = [];
-  for (let k = 0; k < strip.length; k += 6) {
-    left.push(`${round1(strip[k]!)},${round1(strip[k + 2]!)}`);
-    right.push(`${round1(strip[k + 3]!)},${round1(strip[k + 5]!)}`);
-  }
-  return [...left, ...right.reverse()].join(' ');
-}
-
-const round1 = (v: number): number => Math.round(v * 10) / 10;
+/** Near you, the ground is drawn this much wider than the view, to last while you walk. */
+const NEAR_STEP = 12;
 
 /** The ground, water and footprints, drawn in map meters; what's below the floor dimmed. */
 export function MapGround({ layers: drawn }: { layers: MapLayers }): ReactNode {
@@ -342,22 +72,92 @@ export function MapGround({ layers: drawn }: { layers: MapLayers }): ReactNode {
   );
 }
 
-/**
- * The floor a height is on: the highest whose floor is at most ON_FLOOR over it; the lowest
- * if it's under them all. -1 for a map without floors.
- */
-export function floorAt(floors: CompiledMap['floors'], y: number): number {
-  if (!floors?.length) return -1;
-  let at = 0;
-  floors.forEach((f, i) => {
-    if (f.y <= y + ON_FLOOR) at = i;
-  });
-  return at;
+/** A floor's picture from the map index, over the map's terrain. */
+export function MapPicture({ map, floor }: { map: MapOverviewDef; floor: number }): ReactNode {
+  // a map without floors has one picture, from above
+  const picture = map.pictures[Math.max(0, floor)]!;
+  const g = map.ground;
+  return (
+    <image
+      key={picture}
+      href={`${import.meta.env.BASE_URL}${picture}`}
+      x={g.x}
+      y={g.z}
+      width={g.w}
+      height={g.h}
+      preserveAspectRatio="none"
+    />
+  );
 }
 
-/** The floor at ground height (0), shown first on the deploy screen; -1 without floors. */
-export function groundFloor(map: CompiledMap): number {
-  return floorAt(map.floors, 0);
+/** What MapGround draws, on a canvas (ctx in map meters). */
+function drawGround(ctx: CanvasRenderingContext2D, { base, layers }: MapLayers): void {
+  const g = base.ground;
+  const rect = (x: number, z: number, w: number, h: number, fill: string): void => {
+    ctx.fillStyle = fill;
+    ctx.fillRect(x, z, w, h);
+  };
+  const shapes = (list: readonly Footprint[]): void => {
+    for (const f of list) {
+      ctx.fillStyle = f.fill;
+      if (f.points) ctx.fill(new Path2D(`M${f.points}Z`));
+      else {
+        ctx.beginPath();
+        ctx.arc(f.cx, f.cz, f.r, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
+  };
+  rect(g.x, g.z, g.w, g.h, base.groundColor);
+  for (const [x, z, w, h] of base.water) rect(x, z, w + 0.05, h + 0.05, base.waterColor);
+  for (const r of base.roads) {
+    ctx.fillStyle = r.fill;
+    ctx.fill(new Path2D(`M${r.points}Z`));
+  }
+  if (layers.below.length) {
+    shapes(layers.below);
+    rect(g.x, g.z, g.w, g.h, 'rgb(0 0 0 / 0.45)');
+  }
+  shapes(layers.on);
+}
+
+/** The ground of an area under the map's SVG: drawn when it changes, only moved otherwise. */
+function GroundCanvas({
+  layers,
+  area,
+  left,
+  top,
+  k,
+}: {
+  layers: MapLayers;
+  area: Frame;
+  /** Where the area's corner is in the pane, in CSS pixels. */
+  left: number;
+  top: number;
+  /** Meters per CSS pixel. */
+  k: number;
+}): ReactNode {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const { x, z, w, h } = area;
+  useLayoutEffect(() => {
+    const canvas = ref.current!;
+    const scale = window.devicePixelRatio / k;
+    canvas.width = Math.ceil(w * scale);
+    canvas.height = Math.ceil(h * scale);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+    ctx.translate(-x, -z);
+    drawGround(ctx, layers);
+  }, [layers, x, z, w, h, k]);
+  return (
+    <canvas
+      ref={ref}
+      className="raid-map-ground"
+      aria-hidden="true"
+      style={{ width: w / k, height: h / k, transform: `translate(${left}px, ${top}px)` }}
+    />
+  );
 }
 
 type Label = { x: number; z: number; text: string; big: boolean; key: string };
@@ -397,7 +197,10 @@ const zoneArea = (zone: MapZone): number => {
  * Where each named zone's name goes (for the menu's overview): its middle, biggest zones
  * first, leaving out one that would run into one already placed.
  */
-export function zoneLabels(map: CompiledMap, font: number): [number, number, MapZone][] {
+export function zoneLabels(
+  map: Pick<CompiledMap, 'markers' | 'zones' | 'floors'>,
+  font: number,
+): [number, number, MapZone][] {
   const byId = new Map(map.zones.map((z) => [`z-${z.id}`, z]));
   return placeLabels(
     labelsOn(map, NaN).filter((l) => byId.has(l.key)),
@@ -408,7 +211,10 @@ export function zoneLabels(map: CompiledMap, font: number): [number, number, Map
 type MapLabel = Extract<CompiledMarker, { type: 'mapLabel' }>;
 
 /** The names on a floor: map labels on it (areas first), and named zones, biggest first. */
-function labelsOn(map: CompiledMap, floor: number): Label[] {
+function labelsOn(
+  map: Pick<CompiledMap, 'markers' | 'zones' | 'floors'>,
+  floor: number,
+): Label[] {
   const marks = map.markers.filter(
     (m): m is MapLabel => m.type === 'mapLabel' && floorAt(map.floors, m.y) === floor,
   );
@@ -452,11 +258,15 @@ const EXTRACT = '#9dffb0';
 export function MapTab({ map, sim, player }: Props): ReactNode {
   const floors = map.floors;
   const [floor, setFloor] = useState(() => floorAt(floors, player.y));
-  const drawn = useMemo(() => mapLayers(map, floor), [map, floor]);
-  const base = drawn.base;
+  // The map index has the whole map's picture; the menu asked for it, unless it was skipped.
+  useEffect(warmMapIndex, []);
+  useFetched();
+  const overview = overviewOf(map);
+  const t = map.world.terrain;
+  const terrain = { x: t.minX, z: t.minZ, w: t.cols * t.cellSize, h: t.rows * t.cellSize };
   const [near, setNear] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
-  const [size, setSize] = useState({ w: 1, h: 1 });
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   useLayoutEffect(() => {
     const el = svgRef.current;
     if (!el) return;
@@ -467,14 +277,35 @@ export function MapTab({ map, sim, player }: Props): ReactNode {
     return () => ro.disconnect();
   }, []);
 
+  // No picture of it (null; undefined is one on its way): worked out here.
+  const whole = useMemo(
+    () => (overview === null && !near ? mapLayers(map, floor) : null),
+    [overview, near, map, floor],
+  );
   const view = near
     ? { x: player.x - NEAR / 2, z: player.z - NEAR / 2, w: NEAR, h: NEAR }
-    : base.frame;
+    : (overview?.frame ?? whole?.base.frame ?? terrain);
   // Meters per screen pixel, so labels and lines stay the same size at either zoom.
-  const k = Math.max(view.w / size.w, view.h / size.h);
+  const pane = size ?? { w: 1, h: 1 };
+  const k = Math.max(view.w / pane.w, view.h / pane.h);
+  // What the pane shows: the view, and as much more as its shape leaves room for.
+  const shown = {
+    x: view.x + view.w / 2 - (pane.w * k) / 2,
+    z: view.z + view.h / 2 - (pane.h * k) / 2,
+  };
 
-  // The static layers don't depend on the zoom, so React skips them on a redraw.
-  const ground = useMemo(() => <MapGround layers={drawn} />, [drawn]);
+  // Near you: a canvas of a little more than the pane shows, in steps as you walk.
+  const nearX = Math.round(player.x / NEAR_STEP) * NEAR_STEP;
+  const nearZ = Math.round(player.z / NEAR_STEP) * NEAR_STEP;
+  const nearW = pane.w * k + NEAR_STEP;
+  const nearH = pane.h * k + NEAR_STEP;
+  const measured = size !== null;
+  const round = useMemo(() => {
+    if (!near || !measured) return null;
+    const area = { x: nearX - nearW / 2, z: nearZ - nearH / 2, w: nearW, h: nearH };
+    return { area, layers: mapLayersIn(map, floor, area) };
+  }, [near, measured, map, floor, nearX, nearZ, nearW, nearH]);
+  const canvas = round ?? (whole && measured ? { area: terrain, layers: whole } : null);
 
   const font = 11 * k;
   const label = (l: Label, fill: string, dim = false): ReactNode => {
@@ -513,13 +344,22 @@ export function MapTab({ map, sim, player }: Props): ReactNode {
 
   return (
     <div className="raid-map">
+      {canvas && (
+        <GroundCanvas
+          layers={canvas.layers}
+          area={canvas.area}
+          left={(canvas.area.x - shown.x) / k}
+          top={(canvas.area.z - shown.z) / k}
+          k={k}
+        />
+      )}
       <svg
         ref={svgRef}
         className="raid-map-svg"
         viewBox={`${view.x} ${view.z} ${view.w} ${view.h}`}
         preserveAspectRatio="xMidYMid meet"
       >
-        {ground}
+        {!near && overview && <MapPicture map={overview} floor={floor} />}
         {map.zones
           .filter((zone) => !zone.extraction)
           .map((zone) => (

@@ -2,7 +2,8 @@ import { useMemo, useState, type ReactNode } from 'react';
 import type { MapPoint, MapStat } from '../../../server/src/board-types';
 import { overviewMap } from '../ui/map-overview';
 import { useFetched } from '../ui/use-fetched';
-import { floorAt, groundFloor, MapGround, mapLayers } from '../ui/map-tab';
+import { floorAt, groundFloor, mapLayers } from '../ui/map-layers';
+import { MapGround } from '../ui/map-tab';
 
 /*
  * A map from above with where its raids ended: deaths, ways out and players gone missing,

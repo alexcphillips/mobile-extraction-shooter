@@ -22,7 +22,7 @@ export const BACK = [33.8, 306, 35.9, 315]; // right up to the store's wall
 const T = placer({
   'till-counter': [3.09, 0.85], 'canoe-rack': [4.82, 0.9], 'ridge-tent': [2.65, 3.42], 'pawn-case': [2.44, 0.64], 'outdoor-shelf-low': [3, 0.91], 'store-shelf': [3.03, 0.92, true],
   'camp-display': [2.4, 1.8], 'decoy-shelf': [1.5, 0.6], 'archery-target': [1.24, 0.67], 'bear-mount': [1.28, 1.04], 'round-rack': [1.25, 1.26], mannequin: [0.58, 0.4],
-  'retail-wall-shelf': [3, 0.5, true], 'carton-display': [1.2, 1.04], 'pallet-jack': [0.56, 1.63], 'bond-shelf': [3.02, 0.89, true], 'stock-crate': [1.2, 1], toilet: [0.44, 0.61],
+  'hunting-wall-shelf': [3, 0.5, true], 'carton-display': [1.2, 1.04], 'pallet-jack': [0.56, 1.63], 'bond-shelf': [3.02, 0.89, true], 'stock-crate': [1.2, 1], toilet: [0.44, 0.61],
   'restroom-basin': [1.35, 0.45], 'issue-counter': [3.06, 0.78], workbench: [2.44, 0.87, true], 'kayak-rack': [4.2, 0.76], 'fishing-rod-rack': [1.4, 0.44], 'boot-wall': [2.4, 0.39, true],
   'repair-bench': [2.3, 0.8, true], 'tool-chest': [0.8, 0.47], 'hardware-shelf': [2.44, 0.8, true], 'metal-desk': [1.5, 0.75], 'office-chair': [0.61, 0.65], 'filing-cabinet': [0.47, 0.64],
   'metal-cabinet': [1.32, 0.64], 'monitor-desk': [2.4, 0.8], 'water-cooler': [0.42, 0.41], lathe: [2.9, 0.86, true], 'wood-pallet-boxes': [1.21, 1.01],
@@ -67,7 +67,7 @@ export const HUNTING = {
             T('store-shelf', 33.2, 294.4), T('camp-display', 33, 287.6), T('decoy-shelf', 36, 279.6),
             T('archery-target', 32.5, 299.4, 180), T('bear-mount', 25.6, 297.3, 180, 'bear'),
             T('round-rack', 26.6, 280.6), T('round-rack', 26.6, 285.4), T('mannequin', 28.8, 278.2), T('mannequin', 28.6, 291.4, -90),
-            T('retail-wall-shelf', 23.35, 286, 90), T('retail-wall-shelf', 23.35, 296.4, 90),
+            T('hunting-wall-shelf', 23.35, 286, 90), T('hunting-wall-shelf', 23.35, 296.4, 90),
           ],
         }),
         space('Staff hall', 'hall', [23, 300, 48, 304], {
@@ -114,7 +114,7 @@ export const HUNTING = {
           label: [26.5, 298.4],
           things: [
             T('round-rack', 26.2, 284.5), T('round-rack', 26.2, 289), T('kayak-rack', 27.5, 280.5, 90, 'kayaks'), T('fishing-rod-rack', 23.35, 279.2, 90),
-            T('boot-wall', 23.3, 292, 90, 'boots'), T('retail-wall-shelf', 23.35, 285.6, 90), T('mannequin', 28.4, 294.2, -90),
+            T('boot-wall', 23.3, 292, 90, 'boots'), T('hunting-wall-shelf', 23.35, 285.6, 90), T('mannequin', 28.4, 294.2, -90),
           ],
         }),
         space('Landing', 'hall', [30, 295.8, 36, 300], { key: 'landing', things: [] }),

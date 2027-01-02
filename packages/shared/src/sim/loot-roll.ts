@@ -280,7 +280,7 @@ export function rollLootSpawns(
     addGround(
       state,
       m.placed
-        ? { item, x: m.x, y: m.y, z: m.z, yaw: m.yaw, placed: true }
+        ? { item, x: m.x, y: m.y, z: m.z, yaw: m.yaw, placed: true, ...(m.hold && { hold: m.hold }) }
         : { item, x: m.x, y: m.y, z: m.z, yaw: turn },
     );
   }

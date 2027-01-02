@@ -3,6 +3,7 @@
   "id": "relay-rack",
   "name": "Signal relay rack",
   "tags": ["industrial", "electrical", "rail"],
+  "front": 0,
   "colors": {
     "frame": "#4a5056",
     "panel": "#6a7470",

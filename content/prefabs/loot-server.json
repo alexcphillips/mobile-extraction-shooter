@@ -3,6 +3,7 @@
   "id": "loot-server",
   "name": "Server (lootable)",
   "tags": ["office"],
+  "front": 0,
   "colors": {
     "body": "#15171a",
     "panel": "#2a2e34",

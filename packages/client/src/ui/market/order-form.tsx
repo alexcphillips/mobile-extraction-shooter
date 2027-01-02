@@ -48,7 +48,9 @@ export function OrderForm({
         setBids(b);
         const most = b.cheapest === null ? cap : Math.min(cap, b.cheapest - 1);
         const best = b.levels[0]?.price;
-        if (best !== undefined) setPrice(Math.max(floor, Math.min(most, best + 1)));
+        // Not over a bid typed while this was loading.
+        const over = best !== undefined && Math.max(floor, Math.min(most, best + 1));
+        if (over) setPrice((p) => (p === floor ? over : p));
       },
       () => {},
     );

@@ -1,0 +1,131 @@
+{
+  "formatVersion": 3,
+  "id": "teller-counter-smashed",
+  "name": "Teller's counter, screen smashed",
+  "tags": ["bank", "counter"],
+  "colors": {
+    "marble": "#4a4f52",
+    "top": "#d9d4c8",
+    "brass": "#b08d45",
+    "panel": "#5f6568",
+    "wood": "#5a4030",
+    "dark": "#23272a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0.125],
+      "size": [3, 1, 0.45],
+      "color": "marble"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, 0.05],
+      "size": [3, 0.07, 0.8],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.36],
+      "size": [3, 0.12, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 0.22, 0.36],
+      "size": [1, 0.63, 0.02],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.22, 0.36],
+      "size": [1, 0.63, 0.02],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.46, 1.07, 0],
+      "size": [0.08, 0.45, 0.1],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.46, 1.07, 0],
+      "size": [0.08, 0.27, 0.1],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.23, 1.43, 0.03],
+      "size": [0.07, 0.07, 0.38],
+      "yaw": 80.79,
+      "pitch": 12.05,
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.26, 1.25, 0.05],
+      "size": [0.03, 0.03, 0.41],
+      "yaw": 41.63,
+      "pitch": -72.84,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.04, 1.19, -0.05],
+      "size": [0.03, 0.03, 0.3],
+      "yaw": 141.34,
+      "pitch": -64.62,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 1.09, 0.04],
+      "size": [0.03, 0.03, 0.85],
+      "yaw": 109.29,
+      "pitch": 0,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 1.09, -0.05],
+      "size": [0.03, 0.03, 0.76],
+      "yaw": 66.8,
+      "pitch": 0,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.24, 1.16, 0.04],
+      "size": [0.03, 0.03, 0.24],
+      "yaw": -45,
+      "pitch": -61.69,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.72, -0.22],
+      "size": [0.6, 0.18, 0.24],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.9, -0.215],
+      "size": [0.52, 0.02, 0.19],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

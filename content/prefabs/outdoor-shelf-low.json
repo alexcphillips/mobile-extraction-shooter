@@ -3,6 +3,7 @@
   "id": "outdoor-shelf-low",
   "name": "Outdoor gear shelf",
   "tags": ["store"],
+  "front": 0,
   "colors": {
     "base": "#3a3d40",
     "body": "#7a6a55",

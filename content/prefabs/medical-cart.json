@@ -3,43 +3,214 @@
   "id": "medical-cart",
   "name": "Medical cart",
   "tags": ["medical"],
+  "front": 0,
   "colors": {
-    "body": "#e9ecea",
-    "drawer": "#a8483a",
-    "top": "#7f868a"
+    "body": "#d9dcda",
+    "drawer": "#4f7f8a",
+    "drawer-b": "#a8564a",
+    "top": "#9aa1a5",
+    "dark": "#2f3236"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0, 0],
-      "size": [0.7, 0.95, 0.5],
+      "pos": [0, 0.14, 0],
+      "size": [0.64, 0.79, 0.46],
       "color": "body"
     },
     {
       "type": "box",
-      "pos": [0, 0.2, 0.26],
-      "size": [0.6, 0.22, 0.01],
-      "color": "drawer",
-      "collide": false
+      "pos": [0, 0.93, 0],
+      "size": [0.7, 0.02, 0.5],
+      "color": "top"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.28, 0.035, -0.2],
+      "radius": 0.05,
+      "height": 0.03,
+      "sides": 10,
+      "color": "dark",
+      "collide": false,
+      "roll": 90
     },
     {
       "type": "box",
-      "pos": [0, 0.55, 0.26],
-      "size": [0.6, 0.22, 0.01],
-      "color": "drawer",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0, 0.95, 0],
-      "size": [0.74, 0.03, 0.54],
+      "pos": [-0.28, 0.08, -0.2],
+      "size": [0.04, 0.06, 0.04],
       "color": "top",
       "collide": false
     },
     {
+      "type": "cylinder",
+      "pos": [-0.28, 0.035, 0.2],
+      "radius": 0.05,
+      "height": 0.03,
+      "sides": 10,
+      "color": "dark",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.28, 0.08, 0.2],
+      "size": [0.04, 0.06, 0.04],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.28, 0.035, -0.2],
+      "radius": 0.05,
+      "height": 0.03,
+      "sides": 10,
+      "color": "dark",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 0.08, -0.2],
+      "size": [0.04, 0.06, 0.04],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.28, 0.035, 0.2],
+      "radius": 0.05,
+      "height": 0.03,
+      "sides": 10,
+      "color": "dark",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 0.08, 0.2],
+      "size": [0.04, 0.06, 0.04],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.17, 0.237],
+      "size": [0.59, 0.2, 0.014],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.33, 0.253],
+      "size": [0.24, 0.02, 0.018],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.385, 0.237],
+      "size": [0.59, 0.2, 0.014],
+      "color": "drawer",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.545, 0.253],
+      "size": [0.24, 0.02, 0.018],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0.237],
+      "size": [0.59, 0.095, 0.014],
+      "color": "drawer-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.655, 0.253],
+      "size": [0.24, 0.02, 0.018],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.71, 0.237],
+      "size": [0.59, 0.095, 0.014],
+      "color": "drawer-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.765, 0.253],
+      "size": [0.24, 0.02, 0.018],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.82, 0.237],
+      "size": [0.59, 0.095, 0.014],
+      "color": "drawer-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.875, 0.253],
+      "size": [0.24, 0.02, 0.018],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.343, 0.95, 0],
+      "size": [0.014, 0.04, 0.5],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.8, -0.17],
+      "size": [0.08, 0.025, 0.024],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.343, 0.95, 0],
+      "size": [0.014, 0.04, 0.5],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.8, 0.17],
+      "size": [0.08, 0.025, 0.024],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -0.243],
+      "size": [0.672, 0.04, 0.014],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.43, 0.612, 0],
+      "radius": 0.014,
+      "height": 0.4,
+      "sides": 8,
+      "color": "dark",
+      "collide": false,
+      "pitch": 90
+    },
+    {
       "type": "lootSpawn",
       "id": "loose",
-      "pos": [0, 0.98, 0],
+      "pos": [0, 0.96, 0],
       "mix": {
         "tables": {
           "meds": 1

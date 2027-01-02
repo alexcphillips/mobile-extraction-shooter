@@ -3,6 +3,7 @@
   "id": "liquor-shelf",
   "name": "Liquor shelf",
   "tags": ["store", "shelf", "drink"],
+  "front": 0,
   "colors": {
     "wood": "#6b4a32",
     "wood-dark": "#4a3324",

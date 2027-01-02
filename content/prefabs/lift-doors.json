@@ -1,0 +1,120 @@
+{
+  "formatVersion": 3,
+  "id": "lift-doors",
+  "name": "Lift doors",
+  "tags": ["office", "home", "wall"],
+  "front": 0,
+  "colors": {
+    "stone": "#8d8471",
+    "brass": "#a98b4c",
+    "brass-dark": "#8a7040",
+    "gap": "#25221e"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.835, 0, 0.05],
+      "size": [0.23, 2.5, 0.1],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.835, 0, 0.05],
+      "size": [0.23, 2.5, 0.1],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.24, 0.05],
+      "size": [1.44, 0.26, 0.1],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.5, 0.07],
+      "size": [2.04, 0.1, 0.14],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.365, 0, 0.02],
+      "size": [0.71, 2.24, 0.04],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.365, 0.14, 0.048],
+      "size": [0.51, 0.84, 0.015],
+      "color": "brass-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.365, 1.1, 0.048],
+      "size": [0.51, 1, 0.015],
+      "color": "brass-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.365, 0, 0.02],
+      "size": [0.71, 2.24, 0.04],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.365, 0.14, 0.048],
+      "size": [0.51, 0.84, 0.015],
+      "color": "brass-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.365, 1.1, 0.048],
+      "size": [0.51, 1, 0.015],
+      "color": "brass-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.01],
+      "size": [0.02, 2.24, 0.02],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.29, 0.108],
+      "size": [0.68, 0.16, 0.015],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 2.31, 0.12],
+      "size": [0.04, 0.12, 0.01],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.01, 1.05, 0.015],
+      "size": [0.12, 0.25, 0.03],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.01, 1.15, 0.035],
+      "size": [0.05, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    }
+  ]
+}

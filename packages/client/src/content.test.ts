@@ -28,6 +28,7 @@ import {
   mapItemRates,
 } from '@mes/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { mapLayers, mapLayersIn } from './ui/map-layers';
 import {
   checkDoorKeys,
   checkEnemySpawns,
@@ -327,6 +328,24 @@ describe('content', () => {
     expect(found.length).toBeGreaterThan(0);
   });
 
+  it('a map drawn for one area has just what the whole drawing has there', () => {
+    const map = loadMap('blackwater'); // copies placed at every angle and scale, and water
+    const { base, layers } = mapLayers(map);
+    for (const [x, z] of [
+      [60, 60],
+      [300, 200],
+      [480, 330],
+    ] as const) {
+      const near = mapLayersIn(map, -1, { x, z, w: 90, h: 60 });
+      const inside = layers.on.filter(
+        (f) => f.maxX >= x && f.minX <= x + 90 && f.maxZ >= z && f.minZ <= z + 60,
+      );
+      expect(inside.length).toBeGreaterThan(0);
+      expect(near.layers.on).toEqual(inside);
+      expect(near.base.ground).toEqual(base.ground);
+    }
+  }, 30_000);
+
   it('the map index made at build time holds what the maps themselves give', async () => {
     // The menu reads the index (map-index.mjs) so it needn't fetch a map: the same hotspots
     // and loot rates as the client works out here, with every map fetched.
@@ -336,6 +355,13 @@ describe('content', () => {
     expect(index.rates.map(([map]) => map).sort()).toEqual(
       [...new Set(online.map((id) => loadRaid(id).map))].sort(),
     );
+    // and an overview, a picture a floor, of each map the deploy screen shows
+    const overviews = new Map(index.overviews);
+    for (const [map] of index.rates) {
+      const o = overviews.get(map)!;
+      expect(o.zones).toEqual(loadMap(map).zones);
+      expect(o.pictures).toHaveLength(o.floors?.length || 1);
+    }
     for (const [map, rates] of index.rates)
       expect(new Map(rates)).toEqual(
         mapItemRates(

@@ -40,5 +40,15 @@
       "y": -3.85,
       "why": "The bank's second vault: shut in every raid until the bank job event opens it (roadmap EV-1), so nobody can walk in yet"
     }
+  ],
+  "downtown": [
+    {
+      "at": [
+        244.5,
+        301.6
+      ],
+      "y": -4.6,
+      "why": "The bank's vault: shut in every raid until the break-in event opens it (roadmap EV-1), so the AI can't walk in yet"
+    }
   ]
 }

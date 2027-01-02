@@ -77,6 +77,21 @@ const CHEATS: readonly {
     hint: 'New raids have no scavs, PMCs or bosses, so nothing takes the loot. Not the tutorial.',
   },
   {
+    key: 'atExtract',
+    label: 'Start by an extract',
+    hint: 'Raids start a few steps outside an extraction you can use, facing it.',
+  },
+  {
+    key: 'lootAtFeet',
+    label: 'Loot at your feet',
+    hint: 'Raids start with a valuable find on the ground just ahead of you.',
+  },
+  {
+    key: 'shortRaid',
+    label: 'One-minute raid',
+    hint: 'Time runs out after a minute, if everyone in the raid has this on. For going missing.',
+  },
+  {
     key: 'enemyHealth',
     label: 'Enemy health bars',
     hint: 'A health bar over every living enemy, seen through walls.',

@@ -1,0 +1,146 @@
+{
+  "formatVersion": 3,
+  "id": "umbrella-table-closed",
+  "name": "Umbrella table, umbrella folded",
+  "tags": ["food", "street", "leisure"],
+  "colors": {
+    "metal": "#4a4f52",
+    "top": "#d8d0be",
+    "seat": "#8a6a48",
+    "canopy": "#b5483a",
+    "canopy-edge": "#ece2cc"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.4,
+      "height": 0.08,
+      "color": "metal",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.08, 0],
+      "radius": 0.05,
+      "height": 2.35,
+      "color": "metal",
+      "sides": 6
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.72, 0],
+      "radius": 0.6,
+      "height": 0.05,
+      "color": "top",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.742, 0, 0.742],
+      "radius": 0.06,
+      "height": 0.42,
+      "color": "metal",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.742, 0.42, 0.742],
+      "radius": 0.22,
+      "height": 0.06,
+      "color": "seat",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.742, 0, -0.742],
+      "radius": 0.06,
+      "height": 0.42,
+      "color": "metal",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.742, 0.42, -0.742],
+      "radius": 0.22,
+      "height": 0.06,
+      "color": "seat",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.742, 0, -0.742],
+      "radius": 0.06,
+      "height": 0.42,
+      "color": "metal",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.742, 0.42, -0.742],
+      "radius": 0.22,
+      "height": 0.06,
+      "color": "seat",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.742, 0, 0.742],
+      "radius": 0.06,
+      "height": 0.42,
+      "color": "metal",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.742, 0.42, 0.742],
+      "radius": 0.22,
+      "height": 0.06,
+      "color": "seat",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.38, 0],
+      "radius": 0.17,
+      "height": 0.95,
+      "sides": 8,
+      "color": "canopy",
+      "collide": false,
+      "radiusTop": 0.07
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.26, 0],
+      "radius": 0.21,
+      "height": 0.13,
+      "sides": 8,
+      "color": "canopy-edge",
+      "collide": false,
+      "radiusTop": 0.17
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.72, 0],
+      "radius": 0.148,
+      "height": 0.07,
+      "sides": 8,
+      "color": "canopy-edge",
+      "collide": false,
+      "radiusTop": 0.14
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.43, 0],
+      "radius": 0.08,
+      "height": 0.14,
+      "sides": 6,
+      "color": "metal",
+      "collide": false
+    }
+  ]
+}

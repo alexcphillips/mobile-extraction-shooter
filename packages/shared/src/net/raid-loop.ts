@@ -62,6 +62,7 @@ import {
 import { cleanInput, limitTurn, MOST_SEED } from './clean-input';
 import { mergeInputs } from './inputs';
 import { newTally, raidResult, type Tally } from './raid-result';
+import { lootAtFeet, SHORT_RAID_SECONDS, startByExtract } from './raid-cheats';
 import { RaidSync } from './raid-sync';
 import type { Recorder } from './recording';
 import type { Patch } from './sync';
@@ -114,6 +115,12 @@ export interface RaidCheats extends AdminCheats {
   keepGear: boolean;
   /** No enemies in the raid, if every player in it asked. */
   noEnemies: boolean;
+  /** Starts just outside an extraction they can use, facing it (raid-cheats.ts). */
+  atExtract: boolean;
+  /** Starts with a valuable find on the ground ahead of them. */
+  lootAtFeet: boolean;
+  /** The raid lasts SHORT_RAID_SECONDS, if every player in it asked. */
+  shortRaid: boolean;
 }
 
 /** What the raid server sends a player once, when the raid starts. */
@@ -308,7 +315,7 @@ export interface RaidCheckpoint {
  * kept (checkpoint-fixtures.ts, written by scripts/checkpoint-fixture.mjs) and the test
  * resumes every one of them: a version without its fixture fails it.
  */
-export const CHECKPOINT_VERSION = 8;
+export const CHECKPOINT_VERSION = 9;
 
 /** Each version's step to the next, changing the checkpoint in place. */
 const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
@@ -338,6 +345,9 @@ const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
     takeVisors(c);
     growHelmets(c);
   },
+  // Saved before furniture could hold a loose item (GroundItem.hold): one without lies down,
+  // as it did then.
+  8: () => {},
 };
 
 /** Marks every part on every gun anywhere in `at` as brought (Item.partMarks). */
@@ -763,7 +773,14 @@ export class RaidLoop {
         markBrought(c);
         const cheats = s.joiner.cheats;
         if (cheats) {
-          const { keepGear: _k, noEnemies: _n, ...sim } = cheats;
+          const {
+            keepGear: _k,
+            noEnemies: _n,
+            atExtract: _a,
+            lootAtFeet: _l,
+            shortRaid: _s,
+            ...sim
+          } = cheats;
           if (Object.values(sim).some(Boolean)) c.admin = sim;
         }
         s.character = c;
@@ -783,7 +800,15 @@ export class RaidLoop {
       content.lootBlends,
     );
     rollLootSpawns(sim, map, content.items, content.lootTables, content.lootBlends);
-    startRaid(sim, map, this.seconds);
+    // The cheats for the whole raid (dev server only) hold only if everyone in it asked.
+    const all = (cheat: 'noEnemies' | 'shortRaid'): boolean =>
+      [...this.seats.values()].every((s) => s.joiner.cheats?.[cheat]);
+    startRaid(
+      sim,
+      map,
+      all('shortRaid') ? Math.min(SHORT_RAID_SECONDS, this.seconds) : this.seconds,
+    );
+    const moved: Character[] = [];
     const sides: Record<string, string> = (sim.raid!.sides = {});
     for (const s of this.seats.values()) {
       const c = s.character!;
@@ -800,11 +825,12 @@ export class RaidLoop {
             ? { balance: s.joiner.objectives.balance }
             : {}),
         });
+      // After their quests, which set the balance a paid extraction asks for.
+      if (s.joiner.cheats?.atExtract && startByExtract(sim, this.nav, c, moved)) moved.push(c);
+      if (s.joiner.cheats?.lootAtFeet) lootAtFeet(sim, world, content.items, c);
     }
     const patrols = new Map<string, PatrolDef>((map.patrols ?? []).map((p) => [p.id, p]));
-    // The no enemies cheat (dev server only) holds only if everyone in the raid asked.
-    const noEnemies = [...this.seats.values()].every((s) => s.joiner.cheats?.noEnemies);
-    if (!noEnemies)
+    if (!all('noEnemies'))
       startEnemies(sim, world, map, content.items, {
         types: content.enemies,
         loadouts: content.loadouts,

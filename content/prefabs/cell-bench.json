@@ -3,31 +3,101 @@
   "id": "cell-bench",
   "name": "Cell bench",
   "tags": ["structure"],
+  "front": 0,
   "colors": {
-    "concrete": "#a7a399",
-    "mattress": "#2f4f7a",
-    "pillow": "#3d6194"
+    "concrete": "#9f9b91",
+    "dark": "#6f6c65",
+    "steel": "#7f868a",
+    "mattress": "#3f566b",
+    "seam": "#32465a",
+    "pillow": "#b9b9b0",
+    "blanket": "#6b6454",
+    "blanket-b": "#7d7563"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0, 0],
-      "size": [2, 0.45, 0.8],
+      "pos": [0, 0.1, 0],
+      "size": [2, 0.32, 0.8],
       "color": "concrete"
     },
     {
       "type": "box",
-      "pos": [0.05, 0.45, 0],
-      "size": [1.85, 0.08, 0.7],
-      "color": "mattress",
+      "pos": [0, 0, -0.03],
+      "size": [1.92, 0.1, 0.7],
+      "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.72, 0.53, 0],
-      "size": [0.35, 0.06, 0.5],
-      "color": "pillow",
+      "pos": [0, 0.38, 0.385],
+      "size": [2.01, 0.07, 0.05],
+      "color": "steel",
       "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, -0.015],
+      "size": [1.92, 0.11, 0.73],
+      "color": "mattress",
+      "collide": false,
+      "bulge": [0, 0, 0, 0.012, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.32, 0.43, -0.014],
+      "size": [0.016, 0.118, 0.736],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.43, -0.014],
+      "size": [0.016, 0.118, 0.736],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.71, 0.54, -0.01],
+      "size": [0.38, 0.09, 0.54],
+      "color": "pillow",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0.03, 0.02, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.74, 0.545, -0.01],
+      "size": [0.36, 0.055, 0.58],
+      "color": "blanket",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.74, 0.6, -0.01],
+      "size": [0.34, 0.05, 0.56],
+      "color": "blanket-b",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 0.2, 0.4],
+      "radius": 0.03,
+      "height": 0.04,
+      "sides": 8,
+      "color": "steel",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.2, 0.4],
+      "radius": 0.03,
+      "height": 0.04,
+      "sides": 8,
+      "color": "steel",
+      "collide": false,
+      "pitch": 90
     }
   ]
 }

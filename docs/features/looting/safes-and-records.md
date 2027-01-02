@@ -15,6 +15,7 @@ The two containers with the most rules: the safe, a locked room's reward, and th
 
 ### Safes
 
+- **A safe stands on a map only with the user's yes, asked for that safe** *(user's call)*: at most one in a room that locks, and never in a room that doesn't unless they approve that one by name. Approving a plan sheet that shows safes isn't that yes. Each approved safe is listed in `scripts/mapkit/safes-approved.json`, and `safes.test.mjs` fails on any other. A back room's takings are loose cash or a drawer, not a safe.
 - **There is one big safe, `office-safe`** *(user's call)*: no second, bigger look for a richer one; richer loot is the placement's. **`desk-safe` is its small version, for a desk** *(user's call)*: one pick (the `desk-safe` blend), good enough to pull players to the place, never close to a locked room's safe.
 - **Every safe is a loot container** *(user's call)*: no safe stands on a map as a prop. The safe prefab holds no container of its own, so its opened look can swap in; each placement makes it one, with its searched look.
 - **A safe has no loot of its own** *(user's call)*: every safe names the table or blend its room calls for. One placed without stops a raid from starting (`loot-roll.ts`), and `loot-rules.test.mjs` catches it first.
@@ -32,4 +33,4 @@ None beyond the rules above.
 ## Where it lives
 
 - Content: `content/loot-containers/office-safe.json` and `desk-safe.json`, the safe blends in `content/loot-blends/` (`private-safe`, `command-safe`, `voltex-safe`, `strongroom`, `deposit-box`), the tier tables they roll in `content/loot-tables/`.
-- Tests: `scripts/mapkit/loot-rules.test.mjs` (every safe a container that names its loot), `scripts/mapkit/filing-cabinets.test.mjs`.
+- Tests: `scripts/mapkit/loot-rules.test.mjs` (every safe a container that names its loot), `scripts/mapkit/safes.test.mjs` (each approved, one to a room), `scripts/mapkit/filing-cabinets.test.mjs`.

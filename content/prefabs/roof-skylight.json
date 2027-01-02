@@ -1,0 +1,121 @@
+{
+  "formatVersion": 3,
+  "id": "roof-skylight",
+  "name": "Roof skylight",
+  "tags": ["structure"],
+  "colors": {
+    "frame": "#5b6166",
+    "glass": "#7fa3b2"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [4, 0.35, 1.8],
+      "color": "frame"
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0.35, 0],
+      "color": "glass",
+      "points": [
+        [-1.9, 0, -0.8],
+        [1.9, 0, -0.8],
+        [-1.9, 0, 0.8],
+        [1.9, 0, 0.8],
+        [-1.9, 0.6, 0],
+        [1.9, 0.6, 0]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [-1.27, 0.66, -0.41],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 0,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.27, 0.66, 0.42],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 180,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.63, 0.66, -0.41],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 0,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.63, 0.66, 0.42],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 180,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.66, -0.41],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 0,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.66, 0.42],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 180,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.64, 0.66, -0.41],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 0,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.64, 0.66, 0.42],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 180,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.27, 0.66, -0.41],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 0,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.27, 0.66, 0.42],
+      "size": [0.06, 0.05, 1.04],
+      "yaw": 180,
+      "pitch": -36.76,
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

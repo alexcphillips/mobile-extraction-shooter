@@ -1,9 +1,12 @@
 // Things put where they don't work (roadmap PN-24, the user's notes, 2026-12-10), for
 // scripts/map-overlaps.mjs. Nothing here cuts into anything, so the other rows can't see it.
-// Five kinds of row:
+// Six kinds of row:
 //   stair    a stair with no room to stand at its foot or its head, a slit between it and
 //            the wall beside it, or a dead pocket behind a solid one's head
-//   window   a thin panel of a prefab (a notice board, a mirror) hung over a glazed opening
+//   window   a thin panel of a prefab (a notice board, a mirror) hung over an opening, glazed or
+//            not (a board half across a doorway), or a wall inside that ends on a window's glass
+//   facing   a tall piece that says which way it faces (`front`) turned to a wall, its back to
+//            the room (scripts/map-facings.mjs lists the doubtful ones too)
 //   float    a part of a prefab that touches none of the rest of it
 //   column   a post whose top holds nothing up, right beside the slab it should
 //   doorway  a placed prefab standing in the way just inside or outside a door
@@ -21,6 +24,9 @@ const POCKET = 2.2;
 /** A hung panel is no thicker than this, hangs no further off its wall, and no lower on it. */
 const PANEL = 0.12;
 const OFF = 0.3;
+/** A wall lamp stands out on its bracket, and hangs in the air just the same over an opening. */
+const LAMP = /lantern|sconce|wall-lamp/;
+const BRACKET = 0.5;
 const HUNG = 0.9;
 /** How much of a window a panel may cover, each way (m). */
 const LAP = 0.12;
@@ -30,7 +36,11 @@ const BIG = 0.3;
 /** The clear floor wanted in front of a doorway (m): from the wall's face, and how wide. */
 const CLEAR = [0.75, 0.6];
 const KEEP = JSON.parse(readFileSync(new URL('./placement-keep.json', import.meta.url), 'utf8'));
-const KEEP_WINDOW = /blind|curtain|shutter|window|glass/;
+const KEEP_WINDOW = /blind|curtain|shutter|window|glass|van|truck/;
+/** Pieces used from any side, or pushed to a wall nose first. */
+const NO_BACK = /plant|tree|roll-cage|pallet|bunk|crane/;
+/** A tall piece with its front nearer a wall than this can't be stood at. */
+const STAND_AT = 0.65;
 
 /**
  * @param {any} lib the shared package
@@ -47,6 +57,8 @@ export function placementRows(lib, map, prefabs, parts) {
   const stairs = [];
   const doors = [];
   const windows = [];
+  const walls = [];
+  const pieces = [];
   const walk = (nodes, o, path) =>
     nodes.forEach((n, i) => {
       const [c, s] = [Math.cos(o.yaw), Math.sin(o.yaw)];
@@ -64,7 +76,10 @@ export function placementRows(lib, map, prefabs, parts) {
       } else if (n.type === 'stairs') stairs.push(g);
       else if (n.type === 'door') doors.push({ ...g, w: n.size[0] });
       else if (n.type === 'wall')
-        for (const q of n.openings ?? []) if (q.glass) windows.push({ ...g, q });
+{
+        walls.push(g);
+        for (const q of n.openings ?? []) windows.push({ ...g, q });
+      } else if (n.type === 'prefab' && !n.pitch && !n.roll) pieces.push(g);
     });
   walk(map.nodes, { x: 0, y: 0, z: 0, yaw: 0 }, []);
 
@@ -127,15 +142,48 @@ export function placementRows(lib, map, prefabs, parts) {
       if (!p.isPrefab || p.s.kind !== 'box' || seen.has(p.n)) continue;
       if (KEEP_WINDOW.test(p.n.prefab)) continue;
       const [bx, bz, by] = boundsIn(p.pts, f);
-      if (bz[1] - bz[0] > PANEL || bx[1] - bx[0] < 0.25 || by[1] - by[0] < 0.25) continue;
+      const [deep, least] = LAMP.test(p.n.prefab) ? [BRACKET, 0.15] : [PANEL, 0.25];
+      if (bz[1] - bz[0] > deep || bx[1] - bx[0] < least || by[1] - by[0] < least) continue;
       const off = Math.max(bz[0], -bz[1]) - half;
-      if (off < -0.05 || off > OFF || by[0] < y + HUNG) continue;
+      if (off < -0.05 || off > OFF || by[0] < y + (q.glass ? HUNG : 0.3)) continue;
       const lx = Math.min(q.width / 2, bx[1]) - Math.max(-q.width / 2, bx[0]);
       const ly = Math.min(y + q.top, by[1]) - Math.max(y + q.bottom, by[0]);
       if (lx < LAP || ly < LAP) continue;
       seen.add(p.n);
       rows.push({ kind: 'window', a: p.path, b: path, at: at(p.s.x, p.s.y, p.s.z) });
     }
+  }
+
+  // Walls that end on a window: the room behind is split by what should be one pane.
+  for (const { x, y, z, yaw, q, path, n } of windows) {
+    if (!q.glass) continue;
+    const [ux, uz] = [Math.cos(yaw), -Math.sin(yaw)];
+    const [cx, cz] = [x + ux * q.along, z + uz * q.along];
+    for (const w of walls) {
+      if (w.n === n || Math.abs(Math.cos(w.yaw - yaw)) > 0.05) continue;
+      if (Math.min(y + q.top, w.y + w.n.size[1]) - Math.max(y + q.bottom, w.y) < 0.3) continue;
+      const [vx, vz] = [Math.cos(w.yaw), -Math.sin(w.yaw)];
+      for (const s of [-1, 1]) {
+        const [ex, ez] = [w.x + (vx * s * w.n.size[0]) / 2 - cx, w.z + (vz * s * w.n.size[0]) / 2 - cz];
+        const t = ex * ux + ez * uz;
+        if (Math.abs(ex * uz - ez * ux) > 0.35 || Math.abs(t) > q.width / 2 - LAP) continue;
+        rows.push({ kind: 'window', a: path, b: w.path, at: at(cx + ux * t, y + q.bottom, cz + uz * t), note: 'a wall ends on its glass' });
+      }
+    }
+  }
+
+  // Tall pieces turned to the wall.
+  const shape = new Map();
+  for (const g of pieces) {
+    const def = prefabs.get(g.n.prefab);
+    if (def?.front === undefined || NO_BACK.test(g.n.prefab)) continue;
+    if (!shape.has(g.n.prefab)) shape.set(g.n.prefab, reach(lib, g.n.prefab, prefabs));
+    const r = shape.get(g.n.prefab);
+    if (!r) continue;
+    const a = g.yaw + def.front * RAD;
+    const clear = (s, d) => world.raycast(g.x + Math.sin(a) * s * d, g.y + 1.2, g.z + Math.cos(a) * s * d, Math.sin(a) * s, 0, Math.cos(a) * s, 1);
+    if (clear(1, r.front + 0.02) < STAND_AT && clear(-1, r.back + 0.02) > 0.9)
+      rows.push({ kind: 'facing', a: g.path, at: at(g.x, g.y, g.z), note: 'faces the wall' });
   }
 
   // Posts under nothing.
@@ -217,6 +265,22 @@ export function placementRows(lib, map, prefabs, parts) {
 }
 
 const eyeOf = (g) => g.y + 1;
+
+/** How far a prefab's solids reach out in front of its origin and behind, at 1.2 m up; null for a low one. */
+function reach(lib, id, prefabs) {
+  const { front } = prefabs.get(id);
+  const { boxes } = lib.compileNodes([{ type: 'prefab', prefab: id, pos: [0, 0, 0] }], prefabs, {});
+  const [dx, dz] = [Math.sin(front * RAD), Math.cos(front * RAD)];
+  const ends = boxes
+    .filter((b) => Math.abs(1.2 - b.y) < b.hy)
+    .flatMap((b) => {
+      const mid = b.x * dx + b.z * dz;
+      const [c, s] = [Math.cos(b.yaw ?? 0), Math.sin(b.yaw ?? 0)];
+      const half = Math.abs(c * dx - s * dz) * b.hx + Math.abs(s * dx + c * dz) * b.hz;
+      return [mid - half, mid + half];
+    });
+  return ends.length ? { front: Math.max(...ends), back: -Math.min(...ends) } : null;
+}
 
 /** How far off a wall is all along one side of a stair (m), if that's a slit; else 0. */
 function slitBeside(world, g, side) {

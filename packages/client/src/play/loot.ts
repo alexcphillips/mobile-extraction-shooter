@@ -47,6 +47,21 @@ const scratch = {
 const hit = createRayHit();
 
 /**
+ * Where an item found by lootableInReach lies in the list after a tick, or -1 if it's gone.
+ * In an online raid the list holds only what's in view range, so items coming into and
+ * going out of range as you walk move the rest along it.
+ */
+export function groundIndex(
+  ground: readonly GroundItem[],
+  found: { g: GroundItem; index: number },
+): number {
+  const id = found.g.id;
+  if (ground[found.index]?.id === id) return found.index;
+  for (let i = 0; i < ground.length; i++) if (ground[i]!.id === id) return i;
+  return -1;
+}
+
+/**
  * What the use button acts on: an item on the ground in reach near the crosshair, else a
  * container made of geometry or a door in reach under the crosshair, else the container
  * marker or dead body in reach that the crosshair is nearest, or null. Each has to be

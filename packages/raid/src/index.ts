@@ -7,6 +7,7 @@ import {
   cleanUi,
   maySwap,
   faultResult,
+  linkOrder,
   loadCheckpoint,
   watchSeat,
   watchable,
@@ -168,6 +169,8 @@ export class RaidRoom extends DurableObject<Env> {
   private readonly waiting: RaidJoiner[] = [];
   /** Each player's open sockets. */
   private readonly sockets = new Map<string, WebSocket[]>();
+  /** Which link those are (net/link-id.ts), as they named it. */
+  private readonly links = new Map<string, string>();
   /** Those watching a player here (Phase 7). */
   private readonly watchers = new Set<Watcher>();
   /** Each player's screens as they last said (net/raid-ui.ts), as sent on to watchers. */
@@ -243,8 +246,10 @@ export class RaidRoom extends DurableObject<Env> {
     if (this.setup || this.over) return;
     this.setup = setup;
     this.loading = this.load(setup);
-    this.joinTimer = setTimeout(() => void this.begin(), JOIN_MS);
     await this.loading;
+    // From here, not from before the load: the players hear of the room only once this
+    // returns, and one who comes after the start is refused.
+    this.joinTimer = setTimeout(() => void this.begin(), JOIN_MS);
   }
 
   /** Lets a player in (from the API): null, or why not. */
@@ -451,6 +456,19 @@ export class RaidRoom extends DurableObject<Env> {
       this.seatWatcher(server, account, watch);
       return new Response(null, { status: 101, webSocket: client });
     }
+    const link = (new URL(req.url).searchParams.get('link') ?? '').slice(0, 40);
+    if (this.sockets.has(account)) {
+      const order = linkOrder(this.links.get(account) ?? '', link);
+      if (order === 'older') {
+        server.close(1000, 'moved');
+        return new Response(null, { status: 101, webSocket: client });
+      }
+      // Dialed again, or the page loaded again, before the old pair was known to be dead:
+      // let go of, so the new one gets a whole view below rather than patches to a copy
+      // that missed some. One still alive (another window) is told, and stops dialing.
+      if (order === 'newer') this.close(account, 'moved');
+    }
+    this.links.set(account, link);
     const mine = this.sockets.get(account) ?? [];
     mine.push(server);
     this.sockets.set(account, mine);
@@ -856,7 +874,12 @@ export class RaidRoom extends DurableObject<Env> {
 
   private close(account: string, why: string): void {
     this.send(account, { t: 'over', why });
-    for (const ws of this.sockets.get(account) ?? []) ws.close(1000, why);
+    for (const ws of this.sockets.get(account) ?? [])
+      try {
+        ws.close(1000, why);
+      } catch {
+        // Closed already.
+      }
     this.sockets.delete(account);
     this.loop?.connection(account, false);
   }

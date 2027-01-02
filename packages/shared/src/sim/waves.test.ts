@@ -524,3 +524,23 @@ describe('scav quirks and sight', () => {
     expect(AI.fov).toBe(120);
   });
 });
+
+describe('an enemy spawned off its marker', () => {
+  it('stays on its floor and its side of the walls', () => {
+    // A room 2 m wide on a deck, with room to stand on the deck outside and a drop past that.
+    const world = makeWorld(40, [
+      { x: 0, y: 1.5, z: 0, hx: 2.5, hy: 1.5, hz: 6, yaw: 0 },
+      { x: 1.1, y: 4.5, z: 0, hx: 0.1, hy: 1.5, hz: 6, yaw: 0 },
+      { x: -1.1, y: 4.5, z: 0, hx: 0.1, hy: 1.5, hz: 6, yaw: 0 },
+    ]);
+    const state = createState(3);
+    const at = new Set<number>();
+    for (let i = 0; i < 200; i++) {
+      const c = spawnEnemy(state, world, 0, 3, 0, 0, { radius: 4 });
+      expect(c.y).toBe(3);
+      expect(Math.abs(c.x)).toBeLessThan(1);
+      at.add(c.z);
+    }
+    expect(at.size).toBeGreaterThan(100);
+  });
+});

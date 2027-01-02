@@ -56,4 +56,28 @@ describe('items on the ground, a mesh per cell of the map', () => {
     const m = meshes(view)[1]!.geometry.getAttribute('color').array.length;
     after.slice(-m).forEach((c, i) => expect(c).toBeCloseTo(plain.slice(-m)[i]!, 5));
   });
+
+  it('stands, hangs or dresses what furniture holds, facing out of it', () => {
+    const first = (type: string, slot?: string): string =>
+      [...items.values()].find((d) => d.type === type && (!slot || (d as { slot?: string }).slot === slot))!.id;
+    const size = (item: string, hold?: GroundItem['hold']) => {
+      const view = new GroundItems(items);
+      view.update([{ id: 1, x: 2, y: 1, z: 2, yaw: 0, placed: true, hold, item: { item } } as unknown as GroundItem], -1);
+      const g = meshes(view)[0]!.geometry;
+      g.computeBoundingBox();
+      return g.boundingBox!;
+    };
+    const gun = first('weapon');
+    const wall = size(gun, 'wall');
+    const rack = size(gun, 'rack');
+    // on the pegs its length runs along the wall, its side against it; in the rack it stands up
+    expect(wall.max.x - wall.min.x).toBeGreaterThan(wall.max.y - wall.min.y);
+    expect(wall.min.z).toBeCloseTo(2, 2);
+    expect(rack.max.y - rack.min.y).toBeGreaterThan(rack.max.x - rack.min.x);
+    expect(rack.min.y).toBeCloseTo(1, 2);
+    const vest = first('armor', 'body');
+    expect(size(vest, 'worn').min.y).toBeCloseTo(1, 2);
+    // a thing that can't be held that way lies down as anywhere else
+    expect(size(vest, 'rack')).toEqual(size(vest));
+  });
 });

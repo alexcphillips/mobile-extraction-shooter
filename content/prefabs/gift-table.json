@@ -1,0 +1,310 @@
+{
+  "formatVersion": 3,
+  "id": "gift-table",
+  "name": "Table of wedding gifts",
+  "tags": ["home", "food"],
+  "front": 0,
+  "colors": {
+    "cloth": "#cfc8b8",
+    "cloth-light": "#ded8ca",
+    "sage": "#8b9a82",
+    "cream": "#d8cba8",
+    "rose": "#a8736e",
+    "slate": "#6d7f8c",
+    "ribbon": "#b3945a"
+  },
+  "nodes": [
+    {
+      "type": "group",
+      "name": "Wedding gifts",
+      "pos": [0, 0, 0],
+      "loot": {
+        "container": "wedding-gifts",
+        "mix": {
+          "blend": "confiscated-valuables",
+          "empty": 0.35
+        }
+      },
+      "nodes": [
+        {
+          "type": "box",
+          "pos": [0, 0, 0],
+          "size": [2.32, 0.74, 0.82],
+          "color": "cloth"
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.72, 0],
+          "size": [2.4, 0.05, 0.9],
+          "color": "cloth-light",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.03, 0],
+          "size": [2.38, 0.05, 0.88],
+          "color": "cloth-light",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.96, 0.08, 0.418],
+          "size": [0.06, 0.64, 0.015],
+          "color": "cloth-light",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.58, 0.08, 0.418],
+          "size": [0.06, 0.64, 0.015],
+          "color": "cloth-light",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.2, 0.08, 0.418],
+          "size": [0.06, 0.64, 0.015],
+          "color": "cloth-light",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.18, 0.08, 0.418],
+          "size": [0.06, 0.64, 0.015],
+          "color": "cloth-light",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.56, 0.08, 0.418],
+          "size": [0.06, 0.64, 0.015],
+          "color": "cloth-light",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.94, 0.08, 0.418],
+          "size": [0.06, 0.64, 0.015],
+          "color": "cloth-light",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.84, 0.77, -0.1],
+          "size": [0.5, 0.34, 0.46],
+          "color": "sage"
+        },
+        {
+          "type": "box",
+          "pos": [-0.84, 0.77, -0.1],
+          "size": [0.06, 0.35, 0.476],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.84, 0.77, -0.1],
+          "size": [0.512, 0.35, 0.05],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.84, 1.12, -0.1],
+          "size": [0.16, 0.04, 0.1],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.84, 1.11, -0.08],
+          "size": [0.34, 0.2, 0.3],
+          "color": "cream"
+        },
+        {
+          "type": "box",
+          "pos": [-0.84, 1.11, -0.08],
+          "size": [0.06, 0.21, 0.316],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.84, 1.11, -0.08],
+          "size": [0.352, 0.21, 0.05],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.84, 1.32, -0.08],
+          "size": [0.16, 0.04, 0.1],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.3, 0.77, -0.16],
+          "size": [0.44, 0.26, 0.4],
+          "color": "rose"
+        },
+        {
+          "type": "box",
+          "pos": [-0.3, 0.77, -0.16],
+          "size": [0.06, 0.27, 0.416],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.3, 0.77, -0.16],
+          "size": [0.452, 0.27, 0.05],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.3, 1.04, -0.16],
+          "size": [0.16, 0.04, 0.1],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.26, 0.77, 0.24],
+          "size": [0.3, 0.12, 0.2],
+          "color": "sage"
+        },
+        {
+          "type": "box",
+          "pos": [-0.26, 0.77, 0.24],
+          "size": [0.06, 0.13, 0.216],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.26, 0.77, 0.24],
+          "size": [0.312, 0.13, 0.05],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.26, 0.9, 0.24],
+          "size": [0.16, 0.04, 0.1],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.24, 0.77, -0.08],
+          "size": [0.5, 0.42, 0.5],
+          "color": "cream"
+        },
+        {
+          "type": "box",
+          "pos": [0.24, 0.77, -0.08],
+          "size": [0.06, 0.43, 0.516],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.24, 0.77, -0.08],
+          "size": [0.512, 0.43, 0.05],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.24, 1.2, -0.08],
+          "size": [0.16, 0.04, 0.1],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.82, 0.77, -0.12],
+          "size": [0.46, 0.22, 0.42],
+          "color": "slate"
+        },
+        {
+          "type": "box",
+          "pos": [0.82, 0.77, -0.12],
+          "size": [0.06, 0.23, 0.436],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.82, 0.77, -0.12],
+          "size": [0.472, 0.23, 0.05],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.82, 1, -0.12],
+          "size": [0.16, 0.04, 0.1],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.82, 0.99, -0.12],
+          "size": [0.34, 0.18, 0.3],
+          "color": "rose"
+        },
+        {
+          "type": "box",
+          "pos": [0.82, 0.99, -0.12],
+          "size": [0.06, 0.19, 0.316],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.82, 0.99, -0.12],
+          "size": [0.352, 0.19, 0.05],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.82, 1.18, -0.12],
+          "size": [0.16, 0.04, 0.1],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.74, 0.77, 0.25],
+          "size": [0.34, 0.1, 0.18],
+          "color": "cream"
+        },
+        {
+          "type": "box",
+          "pos": [0.74, 0.77, 0.25],
+          "size": [0.06, 0.11, 0.196],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.74, 0.77, 0.25],
+          "size": [0.352, 0.11, 0.05],
+          "color": "ribbon",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.74, 0.88, 0.25],
+          "size": [0.16, 0.04, 0.1],
+          "color": "ribbon",
+          "collide": false
+        }
+      ]
+    }
+  ]
+}

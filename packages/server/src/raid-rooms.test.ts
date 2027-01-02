@@ -81,7 +81,11 @@ describe('the raid queue', () => {
     expect(q!.queue).toBe('any:calder');
     expect(q!.headers).toMatchObject({ group: `solo:${raid!.id}`, size: '1' });
     expect(q!.headers.account).toBe(await onlyAccount(client));
-    expect(JSON.parse(q!.headers.setup!)).toMatchObject({ raid: 'calder', map: 'calder', spawns: 5 });
+    expect(JSON.parse(q!.headers.setup!)).toMatchObject({
+      raid: 'calder',
+      map: 'calder',
+      spawns: 5,
+    });
     expect((await client.request('GET', '/raid-queue')).status).toBe(400);
   });
 
@@ -107,6 +111,36 @@ describe('the raid queue', () => {
       ['any:calder', group, '2'],
       ['any:calder', group, '2'],
     ]);
+  });
+
+  it('leaves out one who joins after the start: not sent in, nor waited for', async () => {
+    const queues = fakeQueues();
+    const env = testEnv(undefined, queues.ns);
+    const [ana, bob, cat] = [new TestClient(env), new TestClient(env), new TestClient(env)];
+    await ana.register('ana');
+    await bob.register('bob');
+    await cat.register('cat');
+    const { code } = (await (await ana.request('POST', '/party')).json<PartyResponse>()).party!;
+    await bob.request('POST', '/party/join', { code });
+    await ana.request('POST', '/presence', { device: 'pc' });
+    await bob.request('POST', '/presence', { device: 'pc' });
+    await ana.request('POST', '/party/raid', { raid: 'calder' });
+    await bob.request('POST', '/party/ready', { ready: true });
+    await ana.request('POST', '/party/start');
+    await cat.request('POST', '/party/join', { code });
+    await env.DB.prepare(
+      `UPDATE party_members SET joined_at = joined_at + 1000 WHERE account_id IN
+       (SELECT id FROM accounts WHERE username = 'cat')`,
+    ).run();
+    const late = await (await cat.request('GET', '/party')).json<PartyResponse>();
+    expect(late.party!.members).toHaveLength(3);
+    expect(late.party!.start).toBeNull();
+    await ana.ok('POST', '/raids', { raid: 'calder' });
+    await socket(ana, 'raid-queue');
+    expect(queues.queued.at(-1)!.headers.size).toBe('2');
+    const { raid } = await cat.ok('POST', '/raids', { raid: 'calder' });
+    await socket(cat, 'raid-queue');
+    expect(queues.queued.at(-1)!.headers).toMatchObject({ group: `solo:${raid!.id}`, size: '1' });
   });
 
   it('queues alone a member back from the party raid, however soon (C21: a dead player may queue again)', async () => {

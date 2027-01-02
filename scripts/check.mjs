@@ -33,8 +33,9 @@
 //   download   the client, shared code, content or dependencies changed: a production build's
 //              download, largest script and map JSON against the budgets (download-budget.mjs)
 //   typecheck  per package touched; packages/shared touches them all; scripts/ typechecks
-//              shared, whose TypeScript the scripts run
-//   lint       the changed TypeScript under packages/ (every package when eslint.config.js
+//              shared, whose TypeScript the scripts run; e2e/ when it's touched (its tests
+//              are run by hand: npm run e2e)
+//   lint       the changed TypeScript under packages/ and e2e/ (every package when eslint.config.js
 //              changes): eslint, which alone keeps rendering and UI out of packages/shared,
 //              randomness and the clock out of the sim, and unawaited promises out of the
 //              server and the raid server. scripts/ isn't linted yet (its errors aren't cleared)
@@ -42,6 +43,7 @@
 //              scripts/uikit); packages/shared touches every package's tests
 //   rules      anything in content/ or scripts/: the user's standing rules as tests (RULES:
 //              no churches or schools, lootable all or nothing, two filing cabinets a room,
+//              every safe approved and one to a room,
 //              a planned shop's closed-off floor solid,
 //              prefabs written only through the guarded writer) and the content tests that
 //              validate every item, gun and prefab. Left out when vitest runs them anyway.
@@ -163,7 +165,7 @@ function mapsPlacing(ids) {
 }
 
 /** The standing-rule tests in scripts/mapkit, and the shared content tests, as vitest filters. */
-const RULES = ['standing-rules', 'loot-rules', 'filing-cabinets', 'shop-plans'];
+const RULES = ['standing-rules', 'loot-rules', 'filing-cabinets', 'safes', 'shop-plans'];
 const CONTENT_TESTS = 'src/content/';
 let rules = false;
 /** Loot content or its scripts changed: loot-check's errors fail the run (its warnings don't). */
@@ -333,8 +335,10 @@ for (const p of PACKAGES.filter((x) => typecheck.has(x)))
   gate('typecheck', p, TSC, ['-p', `packages/${p}`, '--pretty', 'false'], {
     show: pick(/error TS/),
   });
+if (all || changed.some((f) => f.startsWith('e2e/')))
+  gate('typecheck', 'e2e', TSC, ['-p', 'e2e', '--pretty', 'false'], { show: pick(/error TS/) });
 {
-  const linted = changed.filter((f) => /^packages\/.+\.tsx?$/.test(f) && exists(f));
+  const linted = changed.filter((f) => /^(packages|e2e)\/.+\.tsx?$/.test(f) && exists(f));
   const every = all || changed.includes('eslint.config.js');
   if (every || linted.length)
     gate(

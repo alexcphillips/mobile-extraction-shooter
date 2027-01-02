@@ -84,6 +84,8 @@ const segDist = (a, b) => {
  * across one closes everything past it.
  */
 const AI_CUT = { area: 3, share: 0.35 };
+/** Higher over the floor than this, a spot is the top of a seat, a bench or a planter's rim: no floor at all. */
+const SEAT = 0.3;
 
 export function scanRooms(raw, world, keep = [], nav = null) {
   const navMain = nav ? nav.componentSizes.indexOf(Math.max(...nav.componentSizes)) : -1;
@@ -345,7 +347,7 @@ export function scanRooms(raw, world, keep = [], nav = null) {
             const i = k % W;
             const [wx, wz] = toWorld(...mid(i, (k - i) / W));
             const n = nav.nearest(wx, fy + 0.3, wz, 0.6, true);
-            if (n < 0 || Math.abs(nav.nodeY(n) - fy) > 0.6) continue;
+            if (n < 0 || nav.nodeY(n) - fy > SEAT || fy - nav.nodeY(n) > 0.6) continue;
             if (Math.hypot(nav.nodeX(n) - wx, nav.nodeZ(n) - wz) > nav.cellSize * 0.75) continue;
             nodes.add(n);
           }

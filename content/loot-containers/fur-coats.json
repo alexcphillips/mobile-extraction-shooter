@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "fur-coats",
+  "name": "Fur coats",
+  "grid": [3, 3],
+  "maxEmpty": 0.1
+}

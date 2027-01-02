@@ -1,0 +1,222 @@
+{
+  "formatVersion": 3,
+  "id": "hotel-marquee",
+  "name": "Hotel marquee",
+  "tags": ["street", "structure"],
+  "colors": {
+    "canopy": "#6f2424",
+    "gold": "#b8954a",
+    "bulb": "#ffe7a8",
+    "carpet": "#7a2020"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 3.1, 1.725],
+      "size": [6.4, 0.45, 3.35],
+      "color": "canopy"
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.55, 1.775],
+      "size": [6.6, 0.1, 3.45],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.02, 1.76],
+      "size": [6.54, 0.08, 3.42],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.9, 0, 3.1],
+      "radius": 0.11,
+      "height": 3.02,
+      "sides": 8,
+      "color": "gold"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.9, 0, 3.1],
+      "radius": 0.22,
+      "height": 0.25,
+      "sides": 8,
+      "color": "canopy",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.9, 0, 3.1],
+      "radius": 0.11,
+      "height": 3.02,
+      "sides": 8,
+      "color": "gold"
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.9, 0, 3.1],
+      "radius": 0.22,
+      "height": 0.25,
+      "sides": 8,
+      "color": "canopy",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.4, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.8, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.8, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.4, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3, 3.25, 3.43],
+      "size": [0.1, 0.12, 0.06],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.23, 3.25, 0.55],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.23, 3.25, 1.15],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.23, 3.25, 1.75],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.23, 3.25, 2.35],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.23, 3.25, 2.95],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.23, 3.25, 0.55],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.23, 3.25, 1.15],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.23, 3.25, 1.75],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.23, 3.25, 2.35],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.23, 3.25, 2.95],
+      "size": [0.06, 0.12, 0.1],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.01, 1.675],
+      "size": [2.4, 0.03, 3.25],
+      "color": "carpet",
+      "collide": false
+    }
+  ]
+}

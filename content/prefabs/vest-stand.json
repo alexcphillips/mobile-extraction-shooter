@@ -1,0 +1,134 @@
+{
+  "formatVersion": 3,
+  "id": "vest-stand",
+  "name": "Stand for body armor",
+  "tags": ["military", "store"],
+  "front": 0,
+  "colors": {
+    "wood": "#6b4f38",
+    "metal": "#3a4046",
+    "form": "#8b8373"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.6, 0.06, 0.1],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.1, 0.06, 0.56],
+      "color": "wood"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.05, 0],
+      "radius": 0.05,
+      "height": 0.06,
+      "sides": 10,
+      "color": "metal",
+      "collide": false,
+      "radiusTop": 0.03
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.1, 0],
+      "radius": 0.022,
+      "height": 0.96,
+      "sides": 8,
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1, 0],
+      "radius": 0.1,
+      "height": 0.035,
+      "sides": 10,
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.035, 0],
+      "size": [0.22, 0.265, 0.14],
+      "color": "form",
+      "top": [0.27, 0.16]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.3, 0],
+      "size": [0.27, 0.14, 0.16],
+      "color": "form",
+      "collide": false,
+      "top": [0.25, 0.13]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.44, 0],
+      "size": [0.25, 0.06, 0.13],
+      "color": "form",
+      "collide": false,
+      "top": [0.1, 0.09]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.49, 0],
+      "radius": 0.042,
+      "height": 0.08,
+      "sides": 10,
+      "color": "form",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.56, 0],
+      "radius": 0.05,
+      "height": 0.08,
+      "sides": 10,
+      "color": "form",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.64, 0],
+      "radius": 0.078,
+      "height": 0.09,
+      "sides": 10,
+      "color": "form",
+      "collide": false,
+      "radiusTop": 0.07
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.73, 0],
+      "radius": 0.07,
+      "height": 0.035,
+      "sides": 10,
+      "color": "form",
+      "collide": false,
+      "radiusTop": 0.035
+    },
+    {
+      "type": "lootSpawn",
+      "id": "vest",
+      "pos": [0, 1.05, 0],
+      "yaw": 0,
+      "hold": "worn",
+      "lootTable": "stand-vests",
+      "chance": 0.2
+    },
+    {
+      "type": "lootSpawn",
+      "id": "helmet",
+      "pos": [0, 1.56, 0],
+      "yaw": 0,
+      "hold": "worn",
+      "lootTable": "stand-helmets",
+      "chance": 0.2
+    }
+  ]
+}

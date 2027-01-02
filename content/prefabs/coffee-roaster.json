@@ -1,0 +1,315 @@
+{
+  "formatVersion": 3,
+  "id": "coffee-roaster",
+  "name": "Coffee roaster",
+  "tags": ["store", "kitchen"],
+  "front": 0,
+  "colors": {
+    "body": "#7a3b30",
+    "iron": "#2f3236",
+    "brass": "#b08d45",
+    "steel": "#8b9195",
+    "glass": "#c98a3f",
+    "bean": "#4a3024",
+    "go": "#4f8a55",
+    "stop": "#a8382c",
+    "lamp": "#e0b24a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.45, 0.35, -0.3],
+      "size": [1.2, 1.15, 0.8],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-0.96, 0, -0.62],
+      "size": [0.08, 0.35, 0.08],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [-0.96, 0, 0.02],
+      "size": [0.08, 0.35, 0.08],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [0.06, 0, -0.62],
+      "size": [0.08, 0.35, 0.08],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [0.06, 0, 0.02],
+      "size": [0.08, 0.35, 0.08],
+      "color": "iron"
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 1.5, -0.3],
+      "size": [1.26, 0.05, 0.86],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.33, -0.3],
+      "size": [1.26, 0.05, 0.86],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.08, 1.01, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": -90,
+      "pitch": -75,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 1.19, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": -90,
+      "pitch": -45,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 1.29, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": -90,
+      "pitch": -15,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 1.29, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": -90,
+      "pitch": 15,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 1.19, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": -90,
+      "pitch": 45,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 1.01, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": -90,
+      "pitch": 75,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0.82, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": 90,
+      "pitch": 75,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0.64, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": 90,
+      "pitch": 45,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.54, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": 90,
+      "pitch": 15,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.54, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": 90,
+      "pitch": -15,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 0.64, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": 90,
+      "pitch": -45,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.08, 0.81, 0.14],
+      "size": [0.07, 0.07, 0.21],
+      "yaw": 90,
+      "pitch": -75,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.68, 0.115],
+      "size": [0.54, 0.54, 0.03],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.86, 0.138],
+      "size": [0.2, 0.2, 0.015],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 0.8, 0.185],
+      "size": [0.04, 0.3, 0.11],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "hull",
+      "pos": [-0.45, 1.55, -0.3],
+      "color": "brass",
+      "points": [
+        [-0.15, 0, -0.15],
+        [0.15, 0, -0.15],
+        [-0.15, 0, 0.15],
+        [0.15, 0, 0.15],
+        [-0.34, 0.5, -0.34],
+        [0.34, 0.5, -0.34],
+        [-0.34, 0.5, 0.34],
+        [0.34, 0.5, 0.34]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 2.05, -0.3],
+      "size": [0.6, 0.03, 0.6],
+      "color": "bean",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.55, -0.55],
+      "radius": 0.09,
+      "height": 2.02,
+      "sides": 12,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.525, 0, -0.45],
+      "size": [0.55, 1.15, 0.5],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0.525, 1.15, -0.45],
+      "size": [0.59, 0.04, 0.54],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.525, 0.72, -0.192],
+      "size": [0.39, 0.33, 0.015],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.42, 0.92, -0.177],
+      "size": [0.05, 0.05, 0.015],
+      "color": "go",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.52, 0.92, -0.177],
+      "size": [0.05, 0.05, 0.015],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.92, -0.177],
+      "size": [0.05, 0.05, 0.015],
+      "color": "stop",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.6, 0, 0.36],
+      "radius": 0.14,
+      "height": 0.62,
+      "sides": 12,
+      "color": "iron"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.6, 0.62, 0.36],
+      "radius": 0.46,
+      "height": 0.18,
+      "sides": 12,
+      "color": "steel"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.6, 0.8, 0.36],
+      "radius": 0.41,
+      "height": 0.025,
+      "sides": 12,
+      "color": "bean",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.83, 0.36],
+      "size": [0.8, 0.04, 0.04],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.6, 0.825, 0.36],
+      "radius": 0.05,
+      "height": 0.12,
+      "sides": 12,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 0.75, 0.2],
+      "size": [0.16, 0.05, 0.34],
+      "yaw": 51.34,
+      "pitch": -17.35,
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

@@ -59,6 +59,8 @@ const mapOf = (f) =>
   f.file.match(/^(?:light|nav)\/([^/]+)\.bin$/)?.[1] ??
   // the map's JSON, a script named for it (packages/client/vite.config.ts)
   f.file.match(/^assets\/map-(.+)-[\w-]{8}\.js$/)?.[1] ??
+  // its pictures on the deploy screen, one a floor (packages/client/map-index.mjs)
+  f.file.match(/^assets\/overview-(.+?)(?:-\d+)?-[0-9a-f]{8}\.png$/)?.[1] ??
   null;
 const app = files.filter((f) => !mapOf(f)).reduce((n, f) => n + f.gz, 0) / MB;
 const byMap = new Map();

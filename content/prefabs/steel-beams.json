@@ -1,0 +1,116 @@
+{
+  "formatVersion": 3,
+  "id": "steel-beams",
+  "name": "Steel beams",
+  "tags": ["construction"],
+  "front": 0,
+  "colors": {
+    "timber": "#8a6a45",
+    "steel": "#8f4f3c",
+    "web": "#7a4232"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-1.125, 0, 0],
+      "size": [0.15, 0.12, 1],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [1.125, 0, 0],
+      "size": [0.15, 0.12, 1],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, -0.32],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, -0.32],
+      "size": [3.4, 0.22, 0.05],
+      "color": "web"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.38, -0.32],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0],
+      "size": [3.4, 0.22, 0.05],
+      "color": "web"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.38, 0],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0.32],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0.32],
+      "size": [3.4, 0.22, 0.05],
+      "color": "web"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.38, 0.32],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.44, -0.16],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, -0.16],
+      "size": [3.4, 0.22, 0.05],
+      "color": "web"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, -0.16],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.44, 0.16],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0.16],
+      "size": [3.4, 0.22, 0.05],
+      "color": "web"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, 0.16],
+      "size": [3.4, 0.04, 0.26],
+      "color": "steel"
+    }
+  ]
+}

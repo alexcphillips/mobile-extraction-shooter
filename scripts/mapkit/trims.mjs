@@ -47,7 +47,8 @@ export function wallTrims({ walls, spaces, ground, id, dado, trim }) {
         .sort((p, q) => p - q);
       const face = (d) => (side > 0 ? [c + 0.1, c + 0.1 + d] : [c - 0.1 - d, c - 0.1]);
       for (let i = 0; i + 1 < cuts.length; i++) {
-        const [a, b] = [cuts[i], cuts[i + 1]];
+        // a hair short of an opening: flush with its reveal, the two tear
+        const [a, b] = [cuts[i] + (low.some((o) => o.b === cuts[i]) ? 0.006 : 0), cuts[i + 1] - (low.some((o) => o.a === cuts[i + 1]) ? 0.006 : 0)];
         const t = (a + b) / 2;
         if (b - a < 0.25 || low.some((o) => t > o.a && t < o.b)) continue;
         if (indoors(t, y)) {

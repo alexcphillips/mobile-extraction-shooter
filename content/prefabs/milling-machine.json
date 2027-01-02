@@ -3,6 +3,7 @@
   "id": "milling-machine",
   "name": "Milling machine",
   "tags": ["industrial"],
+  "front": 0,
   "colors": {
     "paint": "#5b7088",
     "paint-dark": "#46586c",

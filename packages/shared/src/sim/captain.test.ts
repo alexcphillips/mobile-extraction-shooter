@@ -4,7 +4,7 @@ import type { EnemyDef, EnemySkill, LoadoutDef } from '../content/enemies';
 import { NavGrid } from '../nav/nav-grid';
 import { TICK_RATE } from '../tick';
 import { CollisionWorld, type BoxDef } from '../world/collision-world';
-import { AMBUSH, DEFAULT_SKILL, clearLine, joinSquad, spawnEnemy } from './ai';
+import { AI, AMBUSH, DEFAULT_SKILL, clearLine, joinSquad, spawnEnemy } from './ai';
 import { MOVEMENT } from './movement';
 import { startRaid } from './raid';
 import { createState, spawnCharacter, type Character, type SimState } from './state';
@@ -275,6 +275,24 @@ describe('the Captain (PT-16)', () => {
       spots++;
     }
     expect(spots).toBe(6);
+  });
+
+  it('forgets the corner he held once you are dead, so the next fight starts afresh', () => {
+    // Dying on each tick between his looks: a look finds you dead before he acts on it.
+    for (let wait = 0; wait < AI.perceiveEvery; wait++) {
+      const world = makeWorld(SHIP);
+      const nav = new NavGrid(world);
+      const state = createState(1);
+      const cap = captain(state, world);
+      const me = you(state, world, BEND.x, -15);
+      run(state, world, nav, 20, () => !!cap.ai!.ambush?.set);
+      expect(cap.ai!.ambush?.set).toBeTruthy();
+      run(state, world, nav, wait / TICK_RATE);
+      me.health.dead = true;
+      run(state, world, nav, 1);
+      expect(cap.ai!.awareness).toBe('unaware');
+      expect(cap.ai!.ambush).toBeNull();
+    }
   });
 
   it('is quicker on you coming round the corner he holds than on a meeting in the open', () => {

@@ -11,11 +11,15 @@
     { "item": "decon-booth-key", "weight": 1.88 },
     { "item": "blackwater-substation-key", "weight": 1.67 },
     { "item": "depot-parts-key", "weight": 1.5 },
+    { "item": "security-arms-key", "weight": 1.5 },
     { "item": "blackwater-antiquities-key", "weight": 1.33 },
+    { "item": "fur-vault-key", "weight": 1.33 },
     { "item": "bank-deposit-key", "weight": 1 },
     { "item": "blackwater-armory-key", "weight": 0.97 },
+    { "item": "police-armory-key", "weight": 0.97 },
     { "item": "blackwater-strongroom-key", "weight": 0.95 },
     { "item": "voltex-server-key", "weight": 0.94 },
+    { "item": "hotel-card-room-key", "weight": 0.93 },
     { "item": "hotel-command-key", "weight": 0.93 },
     { "item": "blackwater-ship-strongroom-key", "weight": 0.9 }
   ]

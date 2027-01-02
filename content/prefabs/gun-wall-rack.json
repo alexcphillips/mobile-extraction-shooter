@@ -3,182 +3,481 @@
   "id": "gun-wall-rack",
   "name": "Gun wall rack",
   "tags": ["store"],
-  "colors": {
-    "base": "#2b2d33",
-    "board": "#4a4d52",
-    "gun": "#1f2124",
-    "stock": "#6b5a44",
-    "label": "#d7c9a0"
-  },
   "front": 0,
+  "colors": {
+    "base": "#3a3733",
+    "drawer": "#4a4641",
+    "dark": "#23252a",
+    "board": "#6b655b",
+    "peg": "#9aa1a5",
+    "rubber": "#1c1d1f",
+    "lit": "#f1e8cf"
+  },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0, 0],
-      "size": [3, 0.9, 0.5],
+      "pos": [0, 0.08, 0],
+      "size": [3, 0.78, 0.5],
       "color": "base"
     },
     {
       "type": "box",
-      "pos": [0, 0.9, -0.19],
-      "size": [3, 1.42, 0.12],
+      "pos": [0, 0, -0.01],
+      "size": [2.92, 0.08, 0.42],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0.01],
+      "size": [3.04, 0.04, 0.52],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.2],
+      "size": [3, 1.4, 0.1],
       "color": "board"
     },
     {
       "type": "box",
-      "pos": [0, 2.32, -0.15],
-      "size": [3.04, 0.08, 0.2],
-      "color": "base",
+      "pos": [0, 2.3, -0.115],
+      "size": [3.04, 0.06, 0.27],
+      "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 2.14, -0.125],
-      "size": [2.6, 0.12, 0.005],
-      "color": "label",
+      "pos": [0, 2.28, -0.035],
+      "size": [2.8, 0.02, 0.05],
+      "color": "lit",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.46, 0.252],
-      "size": [2.9, 0.02, 0.004],
-      "color": "board",
+      "pos": [-1, 0.12, 0.256],
+      "size": [0.94, 0.34, 0.012],
+      "color": "drawer",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.72, 1.2, -0.105],
-      "size": [1, 0.05, 0.04],
-      "color": "gun",
+      "pos": [-1, 0.37, 0.273],
+      "size": [0.2, 0.025, 0.023],
+      "color": "peg",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-1.14, 1.12, -0.105],
-      "size": [0.26, 0.12, 0.045],
-      "color": "stock",
+      "pos": [-1, 0.48, 0.256],
+      "size": [0.94, 0.34, 0.012],
+      "color": "drawer",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.66, 1.09, -0.105],
-      "size": [0.07, 0.12, 0.035],
-      "color": "gun",
+      "pos": [-1, 0.73, 0.273],
+      "size": [0.2, 0.025, 0.023],
+      "color": "peg",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.72, 1.2, -0.105],
-      "size": [1, 0.05, 0.04],
-      "color": "gun",
+      "pos": [0, 0.12, 0.256],
+      "size": [0.94, 0.34, 0.012],
+      "color": "drawer",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.3, 1.12, -0.105],
-      "size": [0.26, 0.12, 0.045],
-      "color": "stock",
+      "pos": [0, 0.37, 0.273],
+      "size": [0.2, 0.025, 0.023],
+      "color": "peg",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.78, 1.09, -0.105],
-      "size": [0.07, 0.12, 0.035],
-      "color": "gun",
+      "pos": [0, 0.48, 0.256],
+      "size": [0.94, 0.34, 0.012],
+      "color": "drawer",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.72, 1.58, -0.105],
-      "size": [1, 0.05, 0.04],
-      "color": "gun",
+      "pos": [0, 0.73, 0.273],
+      "size": [0.2, 0.025, 0.023],
+      "color": "peg",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-1.14, 1.5, -0.105],
-      "size": [0.26, 0.12, 0.045],
-      "color": "gun",
+      "pos": [1, 0.12, 0.256],
+      "size": [0.94, 0.34, 0.012],
+      "color": "drawer",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.66, 1.47, -0.105],
-      "size": [0.07, 0.12, 0.035],
-      "color": "gun",
+      "pos": [1, 0.37, 0.273],
+      "size": [0.2, 0.025, 0.023],
+      "color": "peg",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.72, 1.58, -0.105],
-      "size": [1, 0.05, 0.04],
-      "color": "gun",
+      "pos": [1, 0.48, 0.256],
+      "size": [0.94, 0.34, 0.012],
+      "color": "drawer",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.3, 1.5, -0.105],
-      "size": [0.26, 0.12, 0.045],
-      "color": "gun",
+      "pos": [1, 0.73, 0.273],
+      "size": [0.2, 0.025, 0.023],
+      "color": "peg",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.78, 1.47, -0.105],
-      "size": [0.07, 0.12, 0.035],
-      "color": "gun",
+      "pos": [0, 1, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.72, 1.96, -0.105],
-      "size": [1, 0.05, 0.04],
-      "color": "gun",
+      "pos": [0, 1.14, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-1.14, 1.88, -0.105],
-      "size": [0.26, 0.12, 0.045],
-      "color": "stock",
+      "pos": [0, 1.28, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.66, 1.85, -0.105],
-      "size": [0.07, 0.12, 0.035],
-      "color": "gun",
+      "pos": [0, 1.42, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.72, 1.96, -0.105],
-      "size": [1, 0.05, 0.04],
-      "color": "gun",
+      "pos": [0, 1.56, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.3, 1.88, -0.105],
-      "size": [0.26, 0.12, 0.045],
-      "color": "stock",
+      "pos": [0, 1.7, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.78, 1.85, -0.105],
-      "size": [0.07, 0.12, 0.035],
-      "color": "gun",
+      "pos": [0, 1.84, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.98, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.12, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.26, -0.148],
+      "size": [2.98, 0.025, 0.004],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.47, 0.9, -0.14],
+      "size": [0.06, 1.4, 0.02],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.47, 0.9, -0.14],
+      "size": [0.06, 1.4, 0.02],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.115, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 1.158, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.56, 1.115, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.56, 1.158, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
       "collide": false
     },
     {
       "type": "lootSpawn",
-      "id": "loose",
-      "pos": [0, 0.9, 0.12],
-      "mix": {
-        "blend": "armory"
-      },
-      "chance": 0.5
+      "id": "gun-1",
+      "pos": [-0.73, 1.22, -0.143],
+      "yaw": 0,
+      "hold": "wall",
+      "lootTable": "rack-guns",
+      "chance": 0.07
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.56, 1.115, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 1.158, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.115, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 1.158, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "gun-2",
+      "pos": [0.73, 1.22, -0.143],
+      "yaw": 0,
+      "hold": "wall",
+      "lootTable": "rack-guns",
+      "chance": 0.07
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.495, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 1.538, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.56, 1.495, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.56, 1.538, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "gun-3",
+      "pos": [-0.73, 1.6, -0.143],
+      "yaw": 0,
+      "hold": "wall",
+      "lootTable": "rack-guns",
+      "chance": 0.07
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.56, 1.495, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 1.538, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.495, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 1.538, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "gun-4",
+      "pos": [0.73, 1.6, -0.143],
+      "yaw": 0,
+      "hold": "wall",
+      "lootTable": "rack-guns",
+      "chance": 0.07
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.875, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 1.918, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.56, 1.875, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.56, 1.918, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "gun-5",
+      "pos": [-0.73, 1.98, -0.143],
+      "yaw": 0,
+      "hold": "wall",
+      "lootTable": "rack-guns",
+      "chance": 0.07
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.56, 1.875, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 1.918, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.875, -0.095],
+      "radius": 0.011,
+      "height": 0.11,
+      "sides": 6,
+      "color": "peg",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 1.918, -0.042],
+      "size": [0.022, 0.045, 0.012],
+      "color": "rubber",
+      "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "gun-6",
+      "pos": [0.73, 1.98, -0.143],
+      "yaw": 0,
+      "hold": "wall",
+      "lootTable": "rack-guns",
+      "chance": 0.07
     }
   ]
 }

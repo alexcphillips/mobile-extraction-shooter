@@ -3,6 +3,7 @@
   "id": "lathe",
   "name": "Lathe",
   "tags": ["industrial"],
+  "front": 0,
   "colors": {
     "paint": "#4f6b5a",
     "paint-dark": "#3d5446",

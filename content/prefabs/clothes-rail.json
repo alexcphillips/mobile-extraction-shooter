@@ -3,93 +3,499 @@
   "id": "clothes-rail",
   "name": "Clothes rail",
   "tags": ["store"],
+  "front": 0,
   "colors": {
-    "frame": "#3d4148",
-    "cloth-a": "#b05a7a",
-    "cloth-b": "#e6e0d3",
-    "cloth-c": "#3f6f9a"
+    "frame": "#555b61",
+    "wheel": "#26282b",
+    "hook": "#a4abaf",
+    "cloth-a": "#7c4552",
+    "cloth-b": "#cfc6b2",
+    "cloth-c": "#46607a"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [-1.15, 0, 0],
-      "size": [0.06, 1.6, 0.5],
+      "pos": [-1.15, 0.07, 0],
+      "size": [0.04, 1.55, 0.04],
       "color": "frame"
     },
     {
       "type": "box",
-      "pos": [1.15, 0, 0],
-      "size": [0.06, 1.6, 0.5],
+      "pos": [-1.15, 0.05, 0],
+      "size": [0.05, 0.04, 0.5],
+      "color": "frame"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.15, 0.015, -0.21],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.15, 0.015, 0.21],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [1.15, 0.07, 0],
+      "size": [0.04, 1.55, 0.04],
       "color": "frame"
     },
     {
       "type": "box",
-      "pos": [0, 1.55, 0],
-      "size": [2.36, 0.04, 0.04],
+      "pos": [1.15, 0.05, 0],
+      "size": [0.05, 0.04, 0.5],
+      "color": "frame"
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.15, 0.015, -0.21],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.15, 0.015, 0.21],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.45, 0],
+      "radius": 0.018,
+      "height": 2.34,
+      "sides": 8,
+      "color": "frame",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [2.3, 0.03, 0.03],
       "color": "frame",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.5, 0],
-      "size": [2.1, 1.0, 0.38],
-      "color": "cloth-a"
+      "pos": [-1.02, 0.42, 0],
+      "size": [0.12, 0.98, 0.5],
+      "color": "cloth-a",
+      "top": [0.09, 0.43]
     },
     {
       "type": "box",
-      "pos": [-0.8, 0.48, -0.2],
-      "size": [0.42, 1.018, 0.04],
-      "color": "cloth-b",
+      "pos": [-1.02, 1.4, 0],
+      "size": [0.09, 0.1, 0.43],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.8, 0.48, 0.2],
-      "size": [0.42, 1.018, 0.04],
-      "color": "cloth-b",
+      "pos": [-1.02, 0.84, 0.238],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 0.5, 0],
+      "size": [0.15, 0.9, 0.48],
+      "color": "cloth-a",
+      "top": [0.11249999999999999, 0.4128]
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 1.4, 0],
+      "size": [0.113, 0.1, 0.413],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.2, 0.48, -0.2],
-      "size": [0.3, 1.018, 0.04],
+      "pos": [-0.85, 0.84, 0.228],
+      "size": [0.09, 0.5, 0.06],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.075, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.78, 0],
+      "size": [0.12, 0.62, 0.44],
       "color": "cloth-c",
-      "collide": false
+      "top": [0.09, 0.3784]
     },
     {
       "type": "box",
-      "pos": [-0.2, 0.48, 0.2],
-      "size": [0.3, 1.018, 0.04],
+      "pos": [-0.68, 1.4, 0],
+      "size": [0.09, 0.1, 0.378],
       "color": "cloth-c",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.35, 0.48, -0.2],
-      "size": [0.46, 1.018, 0.04],
+      "pos": [-0.68, 0.84, 0.208],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-c",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [-0.51, 0.8, 0],
+      "size": [0.12, 0.6, 0.44],
       "color": "cloth-b",
-      "collide": false
+      "top": [0.09, 0.3784]
     },
     {
       "type": "box",
-      "pos": [0.35, 0.48, 0.2],
-      "size": [0.46, 1.018, 0.04],
+      "pos": [-0.51, 1.4, 0],
+      "size": [0.09, 0.1, 0.378],
       "color": "cloth-b",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [-0.51, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.85, 0.48, -0.2],
-      "size": [0.26, 1.018, 0.04],
-      "color": "cloth-c",
+      "pos": [-0.51, 0.84, 0.208],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-b",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.76, 0],
+      "size": [0.15, 0.64, 0.42],
+      "color": "cloth-b",
+      "top": [0.11249999999999999, 0.36119999999999997]
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 1.4, 0],
+      "size": [0.113, 0.1, 0.361],
+      "color": "cloth-b",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.85, 0.48, 0.2],
-      "size": [0.26, 1.018, 0.04],
-      "color": "cloth-c",
+      "pos": [-0.34, 0.84, 0.198],
+      "size": [0.09, 0.5, 0.06],
+      "color": "cloth-b",
+      "collide": false,
+      "top": [0.075, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 0.36, 0],
+      "size": [0.12, 1.04, 0.5],
+      "color": "cloth-a",
+      "top": [0.09, 0.43]
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 1.4, 0],
+      "size": [0.09, 0.1, 0.43],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
       "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 0.84, 0.238],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, 0],
+      "size": [0.12, 1, 0.5],
+      "color": "cloth-c",
+      "top": [0.09, 0.43]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.4, 0],
+      "size": [0.09, 0.1, 0.43],
+      "color": "cloth-c",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.84, 0.238],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-c",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 0.8, 0],
+      "size": [0.15, 0.6, 0.44],
+      "color": "cloth-c",
+      "top": [0.11249999999999999, 0.3784]
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 1.4, 0],
+      "size": [0.112, 0.1, 0.378],
+      "color": "cloth-c",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 0.84, 0.208],
+      "size": [0.09, 0.5, 0.06],
+      "color": "cloth-c",
+      "collide": false,
+      "top": [0.075, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0.46, 0],
+      "size": [0.12, 0.94, 0.46],
+      "color": "cloth-b",
+      "top": [0.09, 0.3956]
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.4, 0],
+      "size": [0.09, 0.1, 0.396],
+      "color": "cloth-b",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0.84, 0.218],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-b",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.51, 0.82, 0],
+      "size": [0.12, 0.58, 0.42],
+      "color": "cloth-a",
+      "top": [0.09, 0.36119999999999997]
+    },
+    {
+      "type": "box",
+      "pos": [0.51, 1.4, 0],
+      "size": [0.09, 0.1, 0.361],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0.51, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.51, 0.84, 0.198],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.78, 0],
+      "size": [0.15, 0.62, 0.44],
+      "color": "cloth-a",
+      "top": [0.11249999999999999, 0.3784]
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 1.4, 0],
+      "size": [0.113, 0.1, 0.378],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.84, 0.208],
+      "size": [0.09, 0.5, 0.06],
+      "color": "cloth-a",
+      "collide": false,
+      "top": [0.075, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0.38, 0],
+      "size": [0.12, 1.02, 0.5],
+      "color": "cloth-c",
+      "top": [0.09, 0.43]
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 1.4, 0],
+      "size": [0.09, 0.1, 0.43],
+      "color": "cloth-c",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0.84, 0.238],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-c",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.74, 0],
+      "size": [0.12, 0.66, 0.44],
+      "color": "cloth-b",
+      "top": [0.09, 0.3784]
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 1.4, 0],
+      "size": [0.09, 0.1, 0.378],
+      "color": "cloth-b",
+      "collide": false,
+      "top": [0.05, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 1.49, 0],
+      "size": [0.012, 0.13, 0.012],
+      "color": "hook",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.84, 0.208],
+      "size": [0.072, 0.5, 0.06],
+      "color": "cloth-b",
+      "collide": false,
+      "top": [0.06, 0.05],
+      "lean": [0, -0.02]
     }
   ]
 }

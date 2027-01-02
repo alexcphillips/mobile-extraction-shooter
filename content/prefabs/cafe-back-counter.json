@@ -3,6 +3,7 @@
   "id": "cafe-back-counter",
   "name": "Café back counter",
   "tags": ["food"],
+  "front": 0,
   "colors": {
     "panel": "#4f5f58",
     "rail": "#3d4a45",

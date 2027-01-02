@@ -4,6 +4,7 @@ import {
   createItem,
   GEAR_SLOTS,
   canHold,
+  backFrom,
   canSwap,
   findSpot,
   canReach,
@@ -33,6 +34,7 @@ import {
   type GearSlot,
   type GridName,
   type Grid,
+  type GridItem,
   type GridRef,
   type GroundItem,
   type InGrid,
@@ -228,6 +230,8 @@ export class InventoryController implements DragHost {
   private bags: OpenBagWindow[] = [];
   /** The selected item itself, to follow it when its index changes. */
   private selectedItem: Item | null = null;
+  /** Where it lies in its grid, if it's in one. */
+  private selectedSpot: { x: number; y: number } | null = null;
   private lastTap = { key: '', at: 0 };
   /** A tap's details waiting to open (see tap), or 0. */
   private pendingOpen = 0;
@@ -422,6 +426,7 @@ export class InventoryController implements DragHost {
   select(ref: ItemRef | null): void {
     this.selected = ref;
     this.selectedItem = (ref && this.find(ref)?.item) ?? null;
+    this.selectedSpot = this.spotOf(ref);
     this.picking = null;
     this.redraw();
   }
@@ -435,21 +440,44 @@ export class InventoryController implements DragHost {
     if (!found || found.item.item !== ref.item) return;
     this.selected = ref;
     this.selectedItem = found.item;
+    this.selectedSpot = this.spotOf(ref);
   }
 
   /**
    * Keeps the selection on the same item after a tick moved it to another index (an
-   * attachment taken out of the grid the gun is in), or drops it if it's gone.
+   * attachment taken out of the grid the gun is in), or drops it if it's gone. In a grid
+   * it's known by its spot and kind, not its object: the raid server's patches change a
+   * grid's list by place, so each object there becomes the next item when one before it goes.
    */
   followSelection(): void {
     const sel = this.selected;
     const item = this.selectedItem;
-    if (!sel || !item || this.find(sel)?.item === item) return;
-    this.selected = this.locate(item);
+    if (!sel || !item) return;
+    const spot = this.selectedSpot;
+    if (spot && 'index' in sel) {
+      const list = gridOf(this.ctx.sim, this.ctx.player, sel, this.sight)?.items ?? [];
+      const at = (g: GridItem | undefined): boolean =>
+        g?.x === spot.x && g.y === spot.y && g.item.item === sel.item;
+      const index = at(list[sel.index]) ? sel.index : list.findIndex(at);
+      if (index >= 0) {
+        if (index !== sel.index) this.selected = { ...sel, index };
+        this.selectedItem = list[index]!.item;
+        return;
+      }
+    } else if (this.find(sel)?.item === item) return;
+    const now = this.locate(item);
+    this.selected = now?.item === sel.item ? now : null;
+    this.selectedSpot = this.spotOf(this.selected);
     if (!this.selected) {
       this.selectedItem = null;
       this.picking = null;
     }
+  }
+
+  private spotOf(ref: ItemRef | null): { x: number; y: number } | null {
+    if (!ref || !('index' in ref)) return null;
+    const g = gridOf(this.ctx.sim, this.ctx.player, ref, this.sight)?.items[ref.index];
+    return g ? { x: g.x, y: g.y } : null;
   }
 
   /** Puts a loose attachment on the selected gun. */
@@ -910,7 +938,16 @@ export class InventoryController implements DragHost {
     return (
       !!fromGrid &&
       'index' in src.ref &&
-      canSwap(items, fromGrid, src.ref.index, grid, x, y, rotated)
+      canSwap(
+        items,
+        fromGrid,
+        src.ref.index,
+        grid,
+        x,
+        y,
+        rotated,
+        backFrom(items, player, fromGrid),
+      )
     );
   }
 
@@ -1036,7 +1073,7 @@ export class InventoryController implements DragHost {
     const to = this.quickTo(ref);
     if (to.kind !== 'self') return this.ctx.stash ? 'stash' : this.ctx.nameOf(to);
     if (ref.owner.kind !== 'self') return 'your gear';
-    return 'slot' in ref ? 'your bags' : 'equip';
+    return this.wearable(ref) ? 'equip' : 'your bags';
   }
 
   /** Opens an item's details at once (a right-click). */

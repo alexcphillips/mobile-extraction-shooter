@@ -82,12 +82,14 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☐ **tutorial**
 - ☐ **editors**: map, item, loot, quest, sound editors, layout board
 - ☐ **content-pipeline**: formats, schemas, compile, bundling
+- ☑ [end-to-end-tests](features/end-to-end-tests.md): browsers playing the real game against every server, before a deploy
 - ◐ [environment](features/environment.md): woods, ground and rocks between places, authored with care (planned)
 - ☐ **maps/<map>**: one per playable map, covering its layout intent and areas
   - ☑ [maps/port-lessons](features/maps/port-lessons.md): what Port taught, good and bad, as rules for the maps after it
   - ◐ [maps/blackwater](features/maps/blackwater.md): the next port map, a dock basin with a few places each worth the trip (draft)
   - ◐ [maps/calder](features/maps/calder.md): the five-party city map, an abandoned evacuation point in a business district (planned, not built)
   - ◐ [maps/serova-lab](features/maps/serova-lab.md): the third map, an enclosed biotech lab on three levels where medical loot comes from (planned, not built)
+  - ◐ [maps/downtown](features/maps/downtown.md): the city map meant to replace Calder, a headquarters and plaza ringed by small places, over a sunken riverwalk (bones built)
 
 ## Other docs (older format, to be trimmed)
 

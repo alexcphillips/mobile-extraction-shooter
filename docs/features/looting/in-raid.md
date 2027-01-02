@@ -14,6 +14,7 @@ What a player can reach, what they must search, and what happens to things put d
 - **What's looted must be in sight as well as in reach**: a container, a body, a bag or an item, nothing through a wall or a closed door. A container counts if its middle or a corner is the first thing seen that way, so one half behind a pillar still opens, as the prompt offers it by the part in view; a body by its feet or along it.
 - **Nothing is looted through a barred fence** *(user's call)*: invisible boxes that stop movement stop a looting hand too, though not a shot.
 - **Two players reaching for one item: the first gets it.** The other's action is refused and they're told it's gone; nothing is shared or copied.
+- **An action refused for want of room says so**, in the raid and in the stash. One the screen already shows can't be done (a slot it doesn't go in) is refused silently.
 
 ### Someone else's gun
 

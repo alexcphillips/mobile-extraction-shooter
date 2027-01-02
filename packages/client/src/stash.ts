@@ -48,6 +48,10 @@ export class StashSaver {
   private dirty = false;
   /** How many times the server's copy replaced the one being edited. */
   private reloads = 0;
+  /** The server's changes, one after another: each names the version the last one left. */
+  private posts: Promise<unknown> = Promise.resolve();
+  /** How many changes that can move items have landed (all but reading Mail). */
+  private moves = 0;
 
   /**
    * @param me the profile as last read; its profile object is the one being edited.
@@ -71,6 +75,12 @@ export class StashSaver {
 
   /** Saves now if there's anything unsaved, and resolves when the server has it all. */
   async flush(): Promise<StashSaveStatus> {
+    // Not while the server is changing the profile: one of the two would name an old version.
+    await this.posts;
+    return this.saveNow();
+  }
+
+  private async saveNow(): Promise<StashSaveStatus> {
     clearTimeout(this.timer);
     while (this.running) await this.running;
     if (this.dirty) {
@@ -169,7 +179,7 @@ export class StashSaver {
 
   /** Marks a Mail message read, like upgradeModule. */
   readMail(id: string): Promise<ProfileResponse> {
-    return this.post('/mail/read', { version: this.me.version, id });
+    return this.post('/mail/read', { version: this.me.version, id }, true);
   }
 
   /** Deletes an empty Mail message, like upgradeModule. */
@@ -234,28 +244,43 @@ export class StashSaver {
 
   /**
    * A change only the server makes (it spends or pays money), once everything is saved.
-   * The body is built after the save, so it names the version saved. Sounds like money
-   * changing hands, or a refusal.
+   * It waits its turn behind any other (a tap on Take while the message is being marked
+   * read), and its version is set once that and the save are done. Sounds like money
+   * changing hands, or a refusal; `quiet` for one the player didn't ask for.
    */
-  private async post<T extends { version: number }>(
+  private post<T extends { version: number }>(
     path: string,
     body: T,
+    quiet = false,
+  ): Promise<ProfileResponse> {
+    const { reloads, moves } = this;
+    const done = this.posts.then(() => this.send(path, body, quiet, reloads, moves));
+    this.posts = done.catch(() => {});
+    return done;
+  }
+
+  private async send<T extends { version: number }>(
+    path: string,
+    body: T,
+    quiet: boolean,
+    reloads: number,
+    moves: number,
   ): Promise<ProfileResponse> {
     try {
-      const reloads = this.reloads;
-      const status = await this.flush();
+      const status = await this.saveNow();
       if (status.kind === 'failed')
         throw new AccountError(status.code ?? 'offline', status.message);
       // The request may name an item by its place, and another copy can be there now.
-      if (this.reloads !== reloads)
+      if (this.reloads !== reloads || this.moves !== moves)
         throw new AccountError('stale', 'Your stash was reloaded. Check it and try again.');
       body.version = this.me.version;
       this.me = (await (await call('POST', path, body)).json()) as ProfileResponse;
+      if (!quiet) this.moves++;
     } catch (err) {
-      sounds().play(GAME_SOUNDS.refuse);
+      if (!quiet) sounds().play(GAME_SOUNDS.refuse);
       throw err;
     }
-    sounds().play(GAME_SOUNDS.cash);
+    if (!quiet) sounds().play(GAME_SOUNDS.cash);
     this.onChange();
     return this.me;
   }

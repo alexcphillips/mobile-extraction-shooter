@@ -3,6 +3,7 @@
   "id": "evidence-shelf",
   "name": "Evidence shelf",
   "tags": ["office", "store"],
+  "front": 0,
   "colors": {
     "frame": "#5d6166",
     "shelf": "#8d9296",

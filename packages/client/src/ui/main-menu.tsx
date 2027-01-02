@@ -1,5 +1,6 @@
 import {
   applyStash,
+  stashNoRoom,
   createGear,
   SOCIAL,
   itemDef,
@@ -35,7 +36,7 @@ import {
   marketLocked,
   mailWaiting,
 } from '@mes/shared';
-import { warmMapIndex } from '../content';
+import { ensureMap, indexedOverview, warmMapIndex } from '../content';
 import {
   useCallback,
   useEffect,
@@ -84,7 +85,6 @@ import {
   type StageFigure,
   type NavItem,
 } from './lobby';
-import { mapPending, overviewMap } from './map-overview';
 import { useFetched } from './use-fetched';
 import { InventoryController } from './inventory-controller';
 import { favorites } from './favorites';
@@ -207,6 +207,9 @@ const MENU_SPOT: Spot = {
   stash: null,
 };
 
+/** How long a map stays picked on the deploy screen before its file is fetched. */
+const MAP_AHEAD_MS = 1500;
+
 /** What you're wearing, for the stash button's tooltip: guns and armor by name. */
 const SHOWN: readonly GearSlot[] = ['primary1', 'primary2', 'sidearm', 'helmet', 'bodyArmor'];
 
@@ -217,7 +220,7 @@ function loadoutLine(items: ItemDb, me: ProfileResponse): string {
 }
 
 function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => void }) {
-  // The deploy screen's map is fetched when it's first shown, and drawn when it's in.
+  // The deploy screen's overviews and loot come with the map index: drawn when it's in.
   useFetched();
   const [page, setPage] = useState<Page>('menu');
   /** The player whose profile is open, from the rankings (back goes there); null, your own. */
@@ -481,6 +484,17 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
 
   // The lobby's drawers and the deploy screen (2026-11-09).
   const [sheet, setSheet] = useState<null | 'deploy' | 'modes' | 'party'>(null);
+  // The picked map's file downloads while you read its loot, so its raid starts sooner: once
+  // the pick has stood a moment, since flicking through the maps would fetch them all.
+  const pickedMap = sheet === 'deploy' ? raid?.map : undefined;
+  useEffect(() => {
+    if (!pickedMap) return;
+    const timer = setTimeout(() => {
+      // the raid asks again, and says so if it fails
+      ensureMap(pickedMap).catch(() => {});
+    }, MAP_AHEAD_MS);
+    return () => clearTimeout(timer);
+  }, [pickedMap]);
   // A member tapped on the stage: the party drawer opens on them.
   const [partyFocus, setPartyFocus] = useState<string | null>(null);
   const openParty = (focus: string | null = null): void => {
@@ -1066,8 +1080,8 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     .filter((r) => !r.dev)
     .map((r) => ({ id: r.id, map: r.map, name: r.name }));
   if (sheet === 'deploy' && raid) {
-    const map = overviewMap(raid.map);
-    const squads = map?.pmcs?.squads ?? null;
+    const overview = indexedOverview(raid.map);
+    const squads = overview?.squads ?? null;
     deploy = (
       <DeployScreen
         title="Select map"
@@ -1087,8 +1101,8 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           rememberRaid(id);
         }}
         locked={partyRaid ? `${leaderName} picks the map` : null}
-        map={map}
-        mapLoading={mapPending(raid.map)}
+        map={overview ?? null}
+        mapLoading={overview === undefined}
         info={
           <>
             <h3 className="lobby-intel-title">{raid.name}</h3>
@@ -1292,7 +1306,7 @@ function StashPage({
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category>('all');
   const [sortNote, setSortNote] = useState<string | null>(null);
-  // A short message over the stash that goes by itself (quick equip's "Stash full").
+  // A short message over the stash that goes by itself (quick equip's "Stash full", "No room").
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
     if (!toast) return;
@@ -1333,6 +1347,10 @@ function StashPage({
           // Read each time: the admin page, a tap away, can change them.
           applySimCheats(stash.player, readCheats());
           if (applyStash(stash, items, action, pageOf())) saver.changed();
+          else if (stashNoRoom(stash, items, action)) {
+            sounds().play(GAME_SOUNDS.refuse);
+            setToast('No room');
+          }
           bump();
         },
         nameOf: () => {

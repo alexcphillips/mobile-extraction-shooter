@@ -3,6 +3,7 @@
   "id": "case-board",
   "name": "Case board",
   "tags": ["office", "wall"],
+  "front": 0,
   "colors": {
     "wood": "#7b6248",
     "paper": "#cfc9b8",

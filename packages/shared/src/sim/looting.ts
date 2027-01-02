@@ -8,7 +8,9 @@ import {
   firesRound,
   fitsIn,
   itemDef,
+  itemSize,
   mountsOn,
+  noAttachments,
   slotsTakenBy,
   stockFolds,
   weaponDef,
@@ -37,6 +39,7 @@ import {
   type Grid,
   type GridItem,
   type Item,
+  type MayGoBack,
 } from '../inventory/grid';
 import { placeByShifting } from '../inventory/make-room';
 import {
@@ -246,7 +249,8 @@ export type Target = GridSpot | Omit<InSlot, 'item'> | ToGround;
  * - fold (WF-1, 2026-11-12): folds or unfolds a gun's stock, if it folds. The gun in c's
  *   hands takes FOLD_TIME to be ready again, as a draw does.
  * A gun lying in a grid grows where it lies (to the right, or down when turned) when a
- * stock goes on or unfolds; that's refused if the cells it needs aren't free (WF-1).
+ * stock goes on or unfolds, or a short one comes off for the gun's own; that's refused if
+ * the cells it needs aren't free (WF-1). A strip then leaves that stock on.
  * A magazine change hands back the rounds that no longer fit, into what you carry. What
  * has no room (those rounds, a part swapped off, a part taken off into what you carry)
  * is dropped at your feet rather than the action refused (session 11b).
@@ -284,6 +288,8 @@ export interface InventoryEvent {
    * took or moved it first, or it's out of reach or sight now (C21). The client says so.
    */
   gone?: true;
+  /** Refused because something has no room, for the client to say so (refusedForRoom). */
+  room?: true;
 }
 
 /** The item an action is about, as the player saw it, if it names one. */
@@ -320,6 +326,107 @@ export function actionItemGone(
 ): boolean {
   const ref = actionItem(action);
   return !!ref && !find(state, c, ref, world);
+}
+
+/**
+ * Whether an action just refused was refused for want of room, for InventoryEvent.room:
+ * everything else about it is in order (the item is there, it goes in that slot, the part
+ * fits that gun), so only the cells can be missing. Anything else is refused silently, as
+ * the screen already shows it can't be done.
+ */
+export function refusedForRoom(
+  state: SimState,
+  c: Character,
+  items: ItemDb,
+  action: InventoryAction,
+  world: CollisionWorld | null,
+  stash = false,
+): boolean {
+  const ref = actionItem(action);
+  const f = ref && find(state, c, ref, world);
+  if (!f || isQuestItem(items, f.item.item)) return false;
+  const gun = f.item.attachments ? (f.item as WeaponState) : null;
+  // A bag goes in a grid emptied (bagIn).
+  const holds = (grid: Grid, item: Item): boolean =>
+    canHold(items, grid, item.grid ? { ...item, grid: { ...item.grid, items: [] } } : item);
+  switch (action.type) {
+    case 'move': {
+      const { to } = action;
+      if ('slot' in to) {
+        // Only what comes off needs room, and only where the new one came out of a grid.
+        const ch = ownerCharacter(state, c, to.owner, world);
+        const old = ch && slotOf(ch.gear, to.slot);
+        if (!ch || !old || f.at !== 'grid' || holdsGrid(old, f.grid)) return false;
+        if (!fitsSlot(items, to.slot, f.item) || !holds(f.grid, old)) return false;
+        return !gearConflict(items, ch.gear, to.slot, f.item);
+      }
+      if (!('grid' in to)) return false;
+      const grid = gridOf(state, c, to, world);
+      if (!grid || !holds(grid, f.item) || holdsGrid(f.item, grid)) return false;
+      if (to.grid === 'vault' && isBag(items, f.item)) return false;
+      return !!to.inside || !hidesUnder({ state, c, items, world, stash }, to, grid, f.item);
+    }
+    case 'quick': {
+      const { to } = action;
+      if (to.kind === 'ground' || !canReach(state, c, to, world)) return false;
+      if (!validCount(action.count ?? f.item.count, f.item.count)) return false;
+      if (!action.inside && (to.kind === 'self' || to.kind === 'body')) return true;
+      const grid = gridOf(
+        state,
+        c,
+        {
+          owner: to,
+          grid: action.grid ?? 'loot',
+          ...(action.inside && { inside: action.inside }),
+        },
+        world,
+      );
+      if (!grid || (f.at === 'grid' && f.grid === grid) || holdsGrid(f.item, grid)) return false;
+      // Between raids every page was tried, not only the one named (applyStash).
+      return (stash && !action.inside) || holds(grid, f.item);
+    }
+    case 'rotate': {
+      const [w, h] = itemSize(items, f.item);
+      return w !== h;
+    }
+    case 'split':
+      return validCount(action.count, f.item.count - 1);
+    case 'attach': {
+      if (!gun) return false;
+      if ('gun' in action.from) {
+        const other = find(state, c, action.from.gun, world)?.item;
+        if (!other || other === gun || other.attachments?.[action.from.slot] !== action.from.part)
+          return false;
+        return slotFor(gun, items, action.from.part, action.slot) !== null;
+      }
+      const part = find(state, c, action.from, world);
+      return (
+        part?.at === 'grid' &&
+        itemDef(items, part.item.item).type === 'attachment' &&
+        slotFor(gun, items, part.item.item, action.slot) !== null
+      );
+    }
+    case 'detach':
+      return gun?.attachments[action.slot] === action.part;
+    case 'unload':
+      return !!gun && gun.mag > 0;
+    case 'strip':
+      return !!gun && (gun.mag > 0 || Object.values(gun.attachments).some(Boolean));
+    case 'fold':
+      return !!gun && !action.folded && !!gun.folded && stockFolds(items, gun);
+    case 'load':
+      return loadKind(state, c, items, action.gun, action.from, stash, world) !== null;
+    case 'mount': {
+      const on = find(state, c, action.helmet, world);
+      return !!on && mountsOn(itemDef(items, on.item.item), itemDef(items, f.item.item));
+    }
+    case 'unmount':
+      return f.item.fitted?.item === action.part;
+    case 'wear':
+      return stash && f.at === 'grid' && fitsSlot(items, action.slot, f.item);
+    case 'repair':
+      return false;
+  }
 }
 
 /**
@@ -889,7 +996,17 @@ function moveTo(ctx: Ctx, from: Found, to: Target): boolean {
   if (!to.inside && hidesUnder(ctx, to, grid, from.item)) return false;
   return bagIn(ctx, from, () => {
     if (from.at === 'grid')
-      return dropAt(items, from.grid, from.index, grid, to.x, to.y, to.rotated);
+      return dropAt(
+        items,
+        from.grid,
+        from.index,
+        grid,
+        to.x,
+        to.y,
+        to.rotated,
+        true,
+        backFrom(items, c, from.grid),
+      );
     if (!placeAt(items, grid, from.item, to.x, to.y, to.rotated)) return false;
     takeOut(from);
     return true;
@@ -968,9 +1085,19 @@ function bagIn(ctx: Ctx, from: Found, place: () => boolean): boolean {
   return true;
 }
 
+const isBag = (items: ItemDb, item: Item): boolean =>
+  itemDef(items, item.item).type === 'container';
+
 /** Whether an item stays out of the vault: a bag or rig, even rolled up (ID-8). */
-const noVault = (ctx: Ctx, item: Item): boolean =>
-  itemDef(ctx.items, item.item).type === 'container';
+const noVault = (ctx: Ctx, item: Item): boolean => isBag(ctx.items, item);
+
+/**
+ * What may swap back into a grid of c's for the item dragged out of it (dropAt's `back`):
+ * no bag into the vault. One there has the whole raid result refused (checkGear).
+ */
+export function backFrom(items: ItemDb, c: Character, from: Grid): MayGoBack | undefined {
+  return from === c.gear.vault ? (item) => !isBag(items, item) : undefined;
+}
 
 /** Whether a found item is c's own: worn, in c's grids, or anywhere between raids. */
 function ownFound(ctx: Ctx, f: Found): boolean {
@@ -1280,13 +1407,14 @@ export const FOLD_TIME = 0.5;
 
 /**
  * Whether a gun would still fit where it lies with `slot` holding `part` (or folded as
- * given): always outside a grid, and in one if the cells it would cover are inside the
- * grid and free of everything but itself and `skip` (WF-1).
+ * given, or `bare` of every part): always outside a grid or if it grows no longer or
+ * taller, and else if the cells it would cover are inside the grid and free of everything
+ * but itself and `skip` (WF-1).
  */
 function roomAs(
   ctx: Ctx,
   f: Found,
-  change: { slot?: AttachmentSlot; part?: string | null; folded?: boolean },
+  change: { slot?: AttachmentSlot; part?: string | null; folded?: boolean; bare?: true },
   skip?: Item,
 ): boolean {
   if (f.at !== 'grid') return true;
@@ -1300,10 +1428,12 @@ function roomAs(
   };
   if (change.slot) next.attachments![change.slot] = change.part ?? null;
   // A stock going on or off leaves the gun unfolded (AT-1b: the factory one folds too).
-  if (change.slot === 'stock') delete next.folded;
+  if (change.slot === 'stock' || (change.bare && gun.attachments!.stock)) delete next.folded;
+  if (change.bare) next.attachments = noAttachments();
   const { grid, g } = f;
   const w = itemWidth(items, next, g.rotated);
   const h = itemHeight(items, next, g.rotated);
+  if (w <= itemWidth(items, gun, g.rotated) && h <= itemHeight(items, gun, g.rotated)) return true;
   if (!inGrid(grid, g.x, g.y, w, h)) return false;
   return grid.items.every((o) => {
     if (o === g || o.item === skip) return true;
@@ -1474,7 +1604,9 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
   )
     c.draw = Math.max(c.draw, weaponStats(items, gun, loadStats).reloadTime);
   // A stock kit takes the foregrip's slot: that foregrip comes off (keepWith).
-  clearTaken(ctx, gun, def, gunRef);
+  const taken = clearTaken(ctx, gun, def);
+  const rounds = partIn(gun, items, from.item, slot);
+  // Only now that the gun is its new size, so nothing goes in the cells it grew into.
   // What was on the gun goes where the new part was, else anywhere in that grid or carried.
   if (oldPart) {
     const placed =
@@ -1483,7 +1615,8 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
       addItem(items, grid, oldPart) === 0;
     if (!placed) keepWith(ctx, oldPart, gunRef);
   }
-  stowRounds(ctx, loadedAmmo(gun), partIn(gun, items, from.item, slot), gunRef);
+  keepTaken(ctx, taken, gun, gunRef);
+  stowRounds(ctx, loadedAmmo(gun), rounds, gunRef);
   return true;
 }
 
@@ -1495,9 +1628,12 @@ function detachPart(
   to: GridSpot | null,
 ): boolean {
   const { state, c, items, world } = ctx;
-  const gun = findGun(ctx, gunRef);
-  if (!gun || gun.attachments[slot] !== part) return false;
+  const at = findGunAt(ctx, gunRef);
+  const gun = at?.item;
+  if (!at || !gun || gun.attachments[slot] !== part) return false;
+  if (!roomAs(ctx, at, { slot, part: null })) return false;
   const ammo = loadedAmmo(gun);
+  const { folded, sight, laserOff, lightOn, reloading } = gun;
   // Off first; back on if it can't go there.
   const { part: loose, rounds } = partOut(gun, items, slot);
   if (to) {
@@ -1506,6 +1642,12 @@ function detachPart(
     if (!grid || !placeAt(items, grid, loose, to.x, to.y, to.rotated)) {
       partIn(gun, items, loose, slot);
       if (rounds > 0) gun.mag += rounds;
+      // As it was: taking a part off and putting one on reset these.
+      gun.reloading = reloading;
+      if (folded) gun.folded = folded;
+      if (sight) gun.sight = sight;
+      if (laserOff) gun.laserOff = laserOff;
+      if (lightOn) gun.lightOn = lightOn;
       return false;
     }
   } else {
@@ -1515,14 +1657,22 @@ function detachPart(
   return true;
 }
 
+/** A part that came off a gun, with the rounds that no longer fit. */
+type PartOff = ReturnType<typeof partOut>;
+
 /**
  * Takes off what's in the slots a part takes as it goes on (slotsTakenBy: the foregrip
- * under a stock kit, AT-7b), kept with the gun's owner (keepWith).
+ * under a stock kit, AT-7b). The caller stows it (keepTaken) once the gun is its new size.
  */
-function clearTaken(ctx: Ctx, gun: WeaponState, def: AttachmentDef, gunRef: ItemRef): void {
-  for (const slot of slotsTakenBy(def)) {
-    if (!gun.attachments[slot]) continue;
-    const { part, rounds } = partOut(gun, ctx.items, slot);
+function clearTaken(ctx: Ctx, gun: WeaponState, def: AttachmentDef): PartOff[] {
+  return slotsTakenBy(def)
+    .filter((slot) => gun.attachments[slot])
+    .map((slot) => partOut(gun, ctx.items, slot));
+}
+
+/** Puts what clearTaken took off with the gun's owner (keepWith). */
+function keepTaken(ctx: Ctx, taken: PartOff[], gun: WeaponState, gunRef: ItemRef): void {
+  for (const { part, rounds } of taken) {
     keepWith(ctx, part, gunRef);
     stowRounds(ctx, loadedAmmo(gun), rounds, gunRef);
   }
@@ -1544,16 +1694,18 @@ function movePart(ctx: Ctx, from: PartRef, toRef: ItemRef, toSlot?: AttachmentSl
   const swap =
     old !== null && fitsIn(items, weaponDef(items, a.item), attachmentDef(items, old), from.slot);
   if (!roomAs(ctx, fb, { slot, part: def.id })) return false;
-  if (swap && !roomAs(ctx, fa, { slot: from.slot, part: old })) return false;
+  if (!roomAs(ctx, fa, { slot: from.slot, part: swap ? old : null })) return false;
   // A stock kit swapping onto the first gun takes its foregrip off (AT-7b).
-  if (swap) clearTaken(ctx, a, attachmentDef(items, old), from.gun);
+  const takenA = swap ? clearTaken(ctx, a, attachmentDef(items, old)) : [];
   const part = loosePart(a, from.slot);
   const oldPart = old === null ? null : loosePart(b, slot);
   const outA = swap && oldPart ? partIn(a, items, oldPart, from.slot) : detach(a, items, from.slot);
-  clearTaken(ctx, b, def, toRef);
+  const takenB = clearTaken(ctx, b, def);
   const outB = partIn(b, items, part, slot);
   // What was on the second gun stays with its owner if it can't go on the first.
   if (oldPart && !swap) keepWith(ctx, oldPart, toRef);
+  keepTaken(ctx, takenA, a, from.gun);
+  keepTaken(ctx, takenB, b, toRef);
   stowRounds(ctx, loadedAmmo(a), outA, from.gun);
   stowRounds(ctx, loadedAmmo(b), outB, toRef);
   return true;
@@ -1573,16 +1725,24 @@ function unload(ctx: Ctx, gunRef: ItemRef): boolean {
 /** Unloads a gun and takes every attachment off (see strip in InventoryAction). */
 function strip(ctx: Ctx, gunRef: ItemRef): boolean {
   const { c, items } = ctx;
-  const gun = findGun(ctx, gunRef);
-  if (!gun) return false;
-  const slots = ATTACHMENT_SLOTS.filter((s) => gun.attachments[s] !== null);
+  const at = findGunAt(ctx, gunRef);
+  const gun = at?.item;
+  if (!at || !gun) return false;
+  // A short stock stays on where the gun's own has no room to come back (roomAs).
+  const bare = roomAs(ctx, at, { bare: true });
+  const slots = ATTACHMENT_SLOTS.filter(
+    (s) => gun.attachments[s] !== null && (bare || s !== 'stock'),
+  );
   if (!slots.length && gun.mag <= 0) return false;
   const ammo = loadedAmmo(gun);
-  if (gun.mag > 0 && ammo !== null)
-    keepWith(ctx, cameOffGun(c, createItem(items, ammo, gun.mag)), gunRef, bagOrDrop);
+  const rounds = gun.mag;
   gun.mag = 0;
   gun.reloading = 0;
-  for (const slot of slots) keepWith(ctx, partOut(gun, items, slot).part, gunRef, bagOrDrop);
+  // All off before any is stowed, the rounds too, so none goes in the cells the gun grows into.
+  const parts = slots.map((slot) => partOut(gun, items, slot).part);
+  if (rounds > 0 && ammo !== null)
+    keepWith(ctx, cameOffGun(c, createItem(items, ammo, rounds)), gunRef, bagOrDrop);
+  for (const part of parts) keepWith(ctx, part, gunRef, bagOrDrop);
   return true;
 }
 

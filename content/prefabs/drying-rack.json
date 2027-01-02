@@ -1,0 +1,214 @@
+{
+  "formatVersion": 3,
+  "id": "drying-rack",
+  "name": "Drying rack",
+  "tags": ["store", "workshop"],
+  "front": 0,
+  "colors": {
+    "frame": "#5f676c",
+    "mesh": "#8b9294",
+    "wood": "#8a6a4c",
+    "lamp": "#f3ecd6"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.97, 0, -0.33],
+      "size": [0.05, 1.5, 0.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-0.97, 0, 0.33],
+      "size": [0.05, 0.95, 0.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.97, 0, -0.33],
+      "size": [0.05, 1.5, 0.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.97, 0, 0.33],
+      "size": [0.05, 0.95, 0.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, 0],
+      "size": [1.89, 0.02, 0.66],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.24, -0.335],
+      "size": [1.89, 0.08, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.24, 0.335],
+      "size": [1.89, 0.08, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.93, 0.27, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.27, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.93, 0.27, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.58, 0],
+      "size": [1.89, 0.02, 0.66],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.57, -0.335],
+      "size": [1.89, 0.08, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.57, 0.335],
+      "size": [1.89, 0.08, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.93, 0.6, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.93, 0.6, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.91, 0],
+      "size": [1.89, 0.02, 0.66],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.335],
+      "size": [1.89, 0.08, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.335],
+      "size": [1.89, 0.08, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.93, 0.93, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.93, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.93, 0.93, 0],
+      "size": [0.02, 0.04, 0.65],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.46, -0.33],
+      "size": [1.89, 0.04, 0.03],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.44, -0.16],
+      "size": [0.025, 0.025, 0.34],
+      "yaw": 0,
+      "pitch": 10.3,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.35, 0],
+      "size": [0.6, 0.07, 0.14],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.34, 0],
+      "size": [0.54, 0.02, 0.1],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 1.44, -0.16],
+      "size": [0.025, 0.025, 0.34],
+      "yaw": 0,
+      "pitch": 10.3,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 1.35, 0],
+      "size": [0.6, 0.07, 0.14],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 1.34, 0],
+      "size": [0.54, 0.02, 0.1],
+      "color": "lamp",
+      "collide": false
+    }
+  ]
+}

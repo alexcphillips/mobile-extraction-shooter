@@ -301,6 +301,21 @@ describe('pockets', () => {
 });
 
 describe('findPath', () => {
+  it('keeps a little off the end of a rail it turns round', () => {
+    // A rail 1 m up, ending at z = 4; round its end and back.
+    const nav = new NavGrid(makeWorld({ boxes: [aabb(1.49, 1, -19.9, 1.55, 1.05, 4)] }));
+    for (const to of [3.75, 3.25, 2.75, 1.25, -2.25])
+      for (const x of [3.25, 4.25, 6.25]) {
+        const { result, pts } = route(nav, [1.25, 0, -6.25], [x, 0, to]);
+        expect(result).toBe('found');
+        const k = pts.findIndex((p) => p[0]! > 1.52);
+        const [a, b] = [pts[k - 1]!, pts[k]!];
+        // Where that leg crosses the rail's line.
+        const z = a[2]! + ((b[2]! - a[2]!) * (1.52 - a[0]!)) / (b[0]! - a[0]!);
+        expect(z, `to ${x}, ${to}`).toBeGreaterThan(4.14);
+      }
+  });
+
   it('goes straight across open ground in one leg', () => {
     const nav = new NavGrid(makeWorld());
     const { result, pts } = route(nav, [-10, 0, -10], [12, 0, 7]);

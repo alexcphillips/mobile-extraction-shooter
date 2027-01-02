@@ -1,7 +1,10 @@
 import {
+  suitsHold,
+  CROWN,
   itemDef,
   layDown,
   modelShapes,
+  type GroundHold,
   type GroundItem,
   type Item,
   type ItemDb,
@@ -36,7 +39,7 @@ interface Cell {
  * armor, rigs and backpacks on their back; everything else stands as modeled, its lowest
  * point on the ground. A loot item with a `lean` (a painting) that a loose spot placed
  * facing a way stands on its picture's bottom edge, tipped back by the lean, its back's top
- * on the spot's point.
+ * on the spot's point. One that furniture holds (GroundItem.hold) hangs, stands or is worn there.
  */
 export class GroundItems {
   readonly root = new THREE.Group();
@@ -105,15 +108,21 @@ export class GroundItems {
    * An item's model as it lies on the ground: centered on its origin, resting on y = 0. Placed
    * and leaning, it faces +z with its back's top edge at z = 0 instead.
    */
-  private laidDown(id: string, placed: boolean): THREE.BufferGeometry {
+  private laidDown(id: string, placed: boolean, hold?: GroundHold): THREE.BufferGeometry {
     const def = itemDef(this.items, id);
     const lean = placed && def.type === 'loot' ? def.lean : undefined;
-    const key = lean === undefined ? id : `${id}#lean`;
+    if (hold && !suitsHold(def, hold)) hold = undefined;
+    const key = hold ? `${id}#${hold}` : lean === undefined ? id : `${id}#lean`;
     let g = this.laid.get(key);
     if (g) return g;
     const b = new TriangleBuilder(false);
     for (const s of modelShapes(def.model)) b.shape(s);
     g = b.build();
+    if (hold) {
+      this.held(g, hold, def.type === 'armor' && def.slot === 'helmet');
+      this.laid.set(key, g);
+      return g;
+    }
     if (lean !== undefined) {
       // Face up and top at -z, turned upright facing +z, then tipped back by the lean.
       g.rotateX(((90 - lean) * Math.PI) / 180);
@@ -132,6 +141,22 @@ export class GroundItems {
     g.translate(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
     this.laid.set(key, g);
     return g;
+  }
+
+  /**
+   * Turns a model to how furniture holds it, facing +z (a loot spawn's `hold`). Guns are
+   * modeled muzzle to -z with their bore at y = 0, armor where it's worn, facing -z.
+   */
+  private held(g: THREE.BufferGeometry, hold: GroundHold, helmet: boolean): void {
+    if (hold === 'wall') g.rotateY(Math.PI / 2);
+    else if (hold === 'rack') g.rotateX(Math.PI / 2).rotateY(Math.PI);
+    else g.rotateY(Math.PI);
+    g.computeBoundingBox();
+    const box = g.boundingBox!;
+    const x = -(box.min.x + box.max.x) / 2;
+    if (hold === 'wall') g.translate(x, 0, -box.min.z);
+    else if (hold === 'rack') g.translate(x, -box.min.y, 0);
+    else g.translate(x, helmet ? CROWN - box.max.y : -box.min.y, -(box.min.z + box.max.z) / 2);
   }
 
   /** Sorts the list into cells, and builds again the cells whose items changed. */
@@ -171,7 +196,7 @@ export class GroundItems {
   private build(cell: Cell): void {
     const ground = (cell.drawn = cell.next.slice());
     cell.items = ground.map((g) => g.item);
-    const parts = ground.map((g) => this.laidDown(g.item.item, g.placed === true));
+    const parts = ground.map((g) => this.laidDown(g.item.item, g.placed === true, g.hold));
     const starts = (cell.starts = [0]);
     for (const p of parts) starts.push(starts.at(-1)! + p.getAttribute('position').count);
     const n = starts.at(-1)!;

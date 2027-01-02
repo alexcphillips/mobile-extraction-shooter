@@ -447,7 +447,8 @@ interface SwapSpot {
  * left. One that doesn't fit there is turned there, or else put anywhere inside the cells
  * the dropped one left, either way round (2026-10-30: an upright 1×2 under a flat 2×1
  * turns into its place); bigger ones are fitted first. All of them must fit (and be
- * allowed in that grid), or it's null. Also null with nothing under it, or off the grid.
+ * allowed in that grid, `back` included), or it's null. Also null with nothing under it, or
+ * off the grid.
  */
 function swapSpots(
   items: ItemDb,
@@ -457,6 +458,7 @@ function swapSpots(
   x: number,
   y: number,
   rotated: boolean,
+  back?: MayGoBack,
 ): SwapSpot[] | null {
   const g = from.items[fromIndex];
   if (!g) return null;
@@ -495,7 +497,7 @@ function swapSpots(
   const left: number[] = [];
   for (const i of under) {
     const o = to.items[i]!;
-    if (!canHold(items, from, o.item)) return null;
+    if (!canHold(items, from, o.item) || back?.(o.item) === false) return null;
     if (!tryAt(i, g.x + o.x - x, g.y + o.y - y, o.rotated)) left.push(i);
   }
   // Then the rest, biggest first: turned there, else anywhere in the cells left.
@@ -523,6 +525,12 @@ function swapSpots(
   return spots;
 }
 
+/**
+ * Whether an item under a dropped one may go where that came from, for a grid with a rule
+ * canHold doesn't know (the vault's: looting.ts, backFrom).
+ */
+export type MayGoBack = (item: Item) => boolean;
+
 /** Whether dropping the item at fromIndex in from at (x, y) in to would swap (see dropAt). */
 export function canSwap(
   items: ItemDb,
@@ -532,10 +540,13 @@ export function canSwap(
   x: number,
   y: number,
   rotated: boolean,
+  back?: MayGoBack,
 ): boolean {
   const g = from.items[fromIndex];
   return (
-    !!g && canHold(items, to, g.item) && !!swapSpots(items, from, fromIndex, to, x, y, rotated)
+    !!g &&
+    canHold(items, to, g.item) &&
+    !!swapSpots(items, from, fromIndex, to, x, y, rotated, back)
   );
 }
 
@@ -543,8 +554,8 @@ export function canSwap(
  * Drag and drop: moves the item at fromIndex in from to (x, y) in to, which may be the
  * same grid (to move or rotate it there). Dropped on a stack of the same item, it tops
  * that stack up instead, and whatever doesn't fit stays where it was. Dropped on other
- * items, it swaps with them if they fit where it was (see swapSpots), unless swap is
- * false. Returns whether anything moved.
+ * items, it swaps with them if they fit where it was and may go `back` (see swapSpots),
+ * unless swap is false. Returns whether anything moved.
  */
 export function dropAt(
   items: ItemDb,
@@ -555,6 +566,7 @@ export function dropAt(
   y: number,
   rotated: boolean,
   swap = true,
+  back?: MayGoBack,
 ): boolean {
   const g = from.items[fromIndex];
   if (!g || !canHold(items, to, g.item)) return false;
@@ -571,7 +583,7 @@ export function dropAt(
   const w = itemWidth(items, g.item, rotated);
   const h = itemHeight(items, g.item, rotated);
   if (!isFree(items, to, x, y, w, h, from === to ? fromIndex : -1)) {
-    const spots = swap ? swapSpots(items, from, fromIndex, to, x, y, rotated) : null;
+    const spots = swap ? swapSpots(items, from, fromIndex, to, x, y, rotated, back) : null;
     if (!spots) return false;
     const moved = spots.map((s) => ({ ...to.items[s.index]!, x: s.x, y: s.y, rotated: s.rotated }));
     const gone = new Set([g, ...spots.map((s) => to.items[s.index]!)]);

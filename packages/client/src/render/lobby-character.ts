@@ -508,7 +508,13 @@ export class LobbyCharacter {
 
     const { clientWidth: w, clientHeight: h } = this.canvas;
     if (!w || !h) return;
-    if (this.canvas.width !== Math.round(w * this.renderer.getPixelRatio())) {
+    // Rounded down as three does, or some sizes would be set again, and the buffer made
+    // anew, every frame.
+    const ratio = this.renderer.getPixelRatio();
+    if (
+      this.canvas.width !== Math.floor(w * ratio) ||
+      this.canvas.height !== Math.floor(h * ratio)
+    ) {
       this.renderer.setSize(w, h, false);
     }
     // Framed so every figure fits, from about chest height, whatever the shape;

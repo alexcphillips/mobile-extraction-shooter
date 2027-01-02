@@ -36,7 +36,10 @@
       "storage-shuttle-robot": [0.03, 0.08]
     }
   },
-  "unrolled-table": {},
+  "unrolled-table": {
+    "stand-helmets": "the armor stands' own, built into vest-stand: only Downtown places them, and it isn't live yet",
+    "stand-vests": "the armor stands' own, built into vest-stand: only Downtown places them, and it isn't live yet"
+  },
   "never-rolled": {},
   "no-table": {},
   "few-items": {},

@@ -1,0 +1,149 @@
+{
+  "formatVersion": 3,
+  "id": "brew-tank",
+  "name": "Fermenting tank",
+  "tags": ["brewery", "industrial"],
+  "colors": {
+    "steel": "#aab1b4",
+    "dark": "#6c7478",
+    "panel": "#3c4449",
+    "lit": "#4fbf8a"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0.35, 0],
+      "radius": 0.45,
+      "height": 0.25,
+      "sides": 12,
+      "color": "dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.6, 0],
+      "radius": 0.7,
+      "height": 0.25,
+      "sides": 12,
+      "color": "steel"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.85, 0],
+      "radius": 0.92,
+      "height": 1.85,
+      "sides": 12,
+      "color": "steel"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.7, 0],
+      "radius": 0.7,
+      "height": 0.19999999999999973,
+      "sides": 12,
+      "color": "steel"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.9, 0],
+      "radius": 0.2,
+      "height": 0.20000000000000018,
+      "sides": 12,
+      "color": "dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.05, 0],
+      "radius": 0.945,
+      "height": 0.050000000000000044,
+      "sides": 12,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.75, 0],
+      "radius": 0.945,
+      "height": 0.050000000000000044,
+      "sides": 12,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.45, 0],
+      "radius": 0.945,
+      "height": 0.04999999999999982,
+      "sides": 12,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0, -0.62],
+      "size": [0.12, 0.95, 0.12],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0, -0.62],
+      "size": [0.12, 0.95, 0.12],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0, 0.62],
+      "size": [0.12, 0.95, 0.12],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0, 0.62],
+      "size": [0.12, 0.95, 0.12],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.18, 0.9],
+      "size": [0.48, 0.44, 0.12],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.23, 0.975],
+      "size": [0.38, 0.34, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.9, 0.89],
+      "size": [0.2, 0.3, 0.1],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 2.05, 0.945],
+      "size": [0.12, 0.1, 0.01],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.41, 0.63],
+      "size": [0.08, 0.08, 0.45],
+      "yaw": 0,
+      "pitch": 0,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.47, 0.85],
+      "size": [0.2, 0.03, 0.04],
+      "color": "panel",
+      "collide": false
+    }
+  ]
+}

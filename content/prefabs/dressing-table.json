@@ -1,0 +1,273 @@
+{
+  "formatVersion": 3,
+  "id": "dressing-table",
+  "name": "Dressing table",
+  "tags": ["leisure", "furniture"],
+  "front": 0,
+  "colors": {
+    "top": "#8a6548",
+    "wood": "#5f4433",
+    "panel": "#71523d",
+    "brass": "#a98a4a",
+    "glass": "#a9bcc2",
+    "shine": "#c3d0d4",
+    "bulb": "#f3e2b0",
+    "seat": "#7a2f3a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.72, -0.215],
+      "size": [1.1, 0.05, 0.47],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [-0.39, 0, -0.215],
+      "size": [0.28, 0.72, 0.43],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0, -0.215],
+      "size": [0.28, 0.72, 0.43],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, -0.415],
+      "size": [0.5, 0.42, 0.03],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.39, 0.06, 0.007],
+      "size": [0.24, 0.19, 0.014],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.39, 0.16, 0.023],
+      "size": [0.06, 0.02, 0.018],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.39, 0.28, 0.007],
+      "size": [0.24, 0.19, 0.014],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.39, 0.38, 0.023],
+      "size": [0.06, 0.02, 0.018],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.39, 0.5, 0.007],
+      "size": [0.24, 0.19, 0.014],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.39, 0.6, 0.023],
+      "size": [0.06, 0.02, 0.018],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.06, 0.007],
+      "size": [0.24, 0.19, 0.014],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.16, 0.023],
+      "size": [0.06, 0.02, 0.018],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.28, 0.007],
+      "size": [0.24, 0.19, 0.014],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.38, 0.023],
+      "size": [0.06, 0.02, 0.018],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.5, 0.007],
+      "size": [0.24, 0.19, 0.014],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.6, 0.023],
+      "size": [0.06, 0.02, 0.018],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.77, -0.42],
+      "size": [1, 0.98, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.386],
+      "size": [0.74, 0.72, 0.008],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.23, 1.1, -0.379],
+      "size": [0.14, 0.45, 0.006],
+      "color": "shine",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.435, 0.93, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.435, 0.93, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.435, 1.09, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.435, 1.09, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.435, 1.25, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.435, 1.25, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.435, 1.41, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.435, 1.41, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.435, 1.57, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.435, 1.57, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 1.66, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.08, 1.66, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.08, 1.66, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 1.66, -0.363],
+      "size": [0.06, 0.06, 0.055],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0.27],
+      "radius": 0.16,
+      "height": 0.03,
+      "sides": 12,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.03, 0.27],
+      "radius": 0.03,
+      "height": 0.38,
+      "sides": 12,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.41, 0.27],
+      "radius": 0.19,
+      "height": 0.09,
+      "sides": 12,
+      "color": "seat",
+      "collide": true
+    }
+  ]
+}

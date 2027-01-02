@@ -76,6 +76,7 @@ import { RepairChooser } from './item-details/pieces/repair-chooser';
 import { Button } from './kit/button';
 import { ConfirmButton } from './kit/confirm-button';
 import { InventoryTile } from './kit/item-tile';
+import { Toast } from './kit/notice';
 import { MapTab } from './map-tab';
 import { formatMoney } from './money';
 import type { RaidContext } from './raid';
@@ -137,7 +138,18 @@ function rotateHint(): string {
 
 /** The in-raid screen: inventory (with looting), map and quests tabs. */
 
-export function RaidScreen({ inv, version, ctx }: Props & { ctx: RaidContext }): ReactNode {
+export function RaidScreen({
+  inv,
+  version,
+  ctx,
+  toast,
+  onToastDone,
+}: Props & {
+  ctx: RaidContext;
+  /** A short message over the screen (RaidScreenHandle.say), or null. */
+  toast: string | null;
+  onToastDone: () => void;
+}): ReactNode {
   const [own, setOwn] = useState<Tab>('inventory');
   // Watching someone (Phase 7), the tab is theirs; playing, yours, and said for those watching.
   const tab = ctx.tab ?? own;
@@ -187,6 +199,7 @@ export function RaidScreen({ inv, version, ctx }: Props & { ctx: RaidContext }):
           map={ctx.map.id}
         />
       )}
+      {toast && <Toast onDismiss={onToastDone}>{toast}</Toast>}
     </div>
   );
 }

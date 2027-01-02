@@ -12,6 +12,7 @@ import { createWeapon, partOut, type WeaponState } from './weapons';
 import { dealDamage, HEAD } from './health';
 import {
   applyInventory,
+  refusedForRoom,
   canReach,
   gridOf,
   lootInSight,
@@ -74,6 +75,63 @@ function setup() {
   const act = (a: InventoryAction): boolean => applyInventory(state, c, items, a);
   return { state, c, enemy, crate, body, box, act };
 }
+
+describe('a refusal for want of room', () => {
+  const loot = { owner: { kind: 'container', id: 'crate' }, grid: 'loot' } as const;
+
+  it('is said to be one, and no other refusal is', () => {
+    const { state, c, crate, box, act } = setup();
+    const why = (a: InventoryAction): boolean => {
+      expect(act(a)).toBe(false);
+      return refusedForRoom(state, c, items, a, null);
+    };
+    crate.grid = createGrid(1, 1, true);
+    addItem(items, crate.grid, createItem(items, 'round', 5));
+    addItem(items, c.gear.backpack!.grid!, createWeapon(items, 'rifle', [], 'round'));
+    const gun = { owner: self, grid: 'backpack', index: 0, item: 'rifle' } as const;
+    const rounds = { ...loot, index: 0, item: 'round' };
+    expect(why({ type: 'quick', from: gun, to: box })).toBe(true);
+    expect(why({ type: 'split', at: rounds, count: 2 })).toBe(true);
+    // Not a count, not a slot it goes in, not there, and a square that doesn't turn.
+    expect(why({ type: 'split', at: rounds, count: 5 })).toBe(false);
+    expect(why({ type: 'move', from: gun, to: { owner: self, slot: 'helmet' } })).toBe(false);
+    expect(why({ type: 'quick', from: { ...gun, index: 3 }, to: box })).toBe(false);
+    expect(why({ type: 'rotate', at: rounds })).toBe(false);
+  });
+
+  it('tells the player with the event', () => {
+    const { state, c, crate } = setup();
+    crate.grid = createGrid(1, 1, true);
+    addItem(items, crate.grid, createItem(items, 'round', 5));
+    const split: InventoryAction = {
+      type: 'split',
+      at: { ...loot, index: 0, item: 'round' },
+      count: 2,
+    };
+    step(state, world, items, { [c.id]: { ...stand, inventory: [split] } });
+    expect(state.events).toContainEqual({ type: 'inventory', by: c.id, ok: false, room: true });
+  });
+
+  it('swaps an item dragged out of the vault with a helmet under it, never with a bag (ID-8)', () => {
+    for (const [under, swaps] of [
+      ['helmet', true],
+      ['backpack', false],
+    ] as const) {
+      const { c, act } = setup();
+      const vault = (c.gear.vault = createGrid(4, 2));
+      addItem(items, vault, createWeapon(items, 'rifle', [], 'round'));
+      const pack = c.gear.backpack!.grid!;
+      expect(placeAt(items, pack, createItem(items, under), 0, 0, false)).toBe(true);
+      const swapped = act({
+        type: 'move',
+        from: { owner: self, grid: 'vault', index: 0, item: 'rifle' },
+        to: { owner: self, grid: 'backpack', x: 0, y: 0, rotated: false },
+      });
+      expect(swapped).toBe(swaps);
+      expect(vault.items.map((g) => g.item.item)).toEqual([swaps ? 'helmet' : 'rifle']);
+    }
+  });
+});
 
 describe('searching a container', () => {
   const press = (search: string): PlayerInput => ({ ...stand, search });

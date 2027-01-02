@@ -1,0 +1,192 @@
+{
+  "formatVersion": 3,
+  "id": "string-lights",
+  "name": "String of lamps",
+  "tags": ["street", "leisure"],
+  "colors": {
+    "wire": "#26292b",
+    "warm": "#ffd98a",
+    "red": "#e0604a",
+    "green": "#7fc06a",
+    "blue": "#5aa9d6"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, -0.34, -9.62],
+      "size": [0.03, 0.03, 2.83],
+      "yaw": 0,
+      "pitch": 13.42,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.91, -6.87],
+      "size": [0.03, 0.03, 2.79],
+      "yaw": 0,
+      "pitch": 9.67,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.28, -4.12],
+      "size": [0.03, 0.03, 2.76],
+      "yaw": 0,
+      "pitch": 5.84,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.47, -1.37],
+      "size": [0.03, 0.03, 2.75],
+      "yaw": 0,
+      "pitch": 1.95,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.47, 1.38],
+      "size": [0.03, 0.03, 2.75],
+      "yaw": 0,
+      "pitch": -1.95,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.28, 4.13],
+      "size": [0.03, 0.03, 2.76],
+      "yaw": 0,
+      "pitch": -5.84,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.91, 6.88],
+      "size": [0.03, 0.03, 2.79],
+      "yaw": 0,
+      "pitch": -9.67,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.34, 9.63],
+      "size": [0.03, 0.03, 2.83],
+      "yaw": 0,
+      "pitch": -13.42,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.59, -9.625],
+      "size": [0.18, 0.22, 0.18],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.9, -8.25],
+      "size": [0.18, 0.22, 0.18],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.15, -6.875],
+      "size": [0.18, 0.22, 0.18],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.36, -5.5],
+      "size": [0.18, 0.22, 0.18],
+      "color": "warm",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.53, -4.125],
+      "size": [0.18, 0.22, 0.18],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.65, -2.75],
+      "size": [0.18, 0.22, 0.18],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.72, -1.375],
+      "size": [0.18, 0.22, 0.18],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.74, 0],
+      "size": [0.18, 0.22, 0.18],
+      "color": "warm",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.72, 1.375],
+      "size": [0.18, 0.22, 0.18],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.65, 2.75],
+      "size": [0.18, 0.22, 0.18],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.53, 4.125],
+      "size": [0.18, 0.22, 0.18],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.36, 5.5],
+      "size": [0.18, 0.22, 0.18],
+      "color": "warm",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -1.15, 6.875],
+      "size": [0.18, 0.22, 0.18],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.9, 8.25],
+      "size": [0.18, 0.22, 0.18],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.59, 9.625],
+      "size": [0.18, 0.22, 0.18],
+      "color": "blue",
+      "collide": false
+    }
+  ]
+}

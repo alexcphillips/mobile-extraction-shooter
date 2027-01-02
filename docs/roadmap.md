@@ -154,6 +154,16 @@ A review against the plan-first standards (map-work.md) found Calder passes its 
 - [ ] **CA-14. Loot in reach by spawn.** The north spawn's reach holds far more than the south-west's and the east's (`node scripts/loot-heatmap.mjs calder`). The heat map's warnings are set against Calder itself, so they can't see it; decide a limit of Calder's own, then move loot or spawns and run the bot raids.
   - **Read:** calder.md → Edge band and spawns; level-design/checking.md → Spawns.
 
+## Downtown (planned with the user)
+The city map meant to replace Calder. Purpose, rules and open questions: [features/maps/downtown.md](features/maps/downtown.md). Its bones and outsides are built from the user's picture, with the riverwalk below them.
+
+- [ ] **DT-1. The user's walk of the bones.** Their notes on the layout, the outsides, the riverwalk and its crossings.
+  - **Read:** downtown.md.
+- [ ] **DT-2. The insides.** Every place is built from its plan sheet; what is left is the passes over the whole map. The bank with its vault level, the luggage shop, the headquarters, the small places round the plaza, the police station, the hotel, the department store and the small places on the streets, on the far bank and in the riverwalk's walls are built; the locksmith's key, the armory's (sometimes at the station's front desk), the card room's (sometimes in the hotel's cloakroom) the fur vault's (sometimes in the store's cash room) and the arms store's (always in the security company's key room), and all their loot, lighting and AI come with the map's own passes, and the vault stays shut until EV-1. Sightlines, starts, enemies and loot come after.
+  - **Read:** map-work.md; planning-a-building.md; downtown.md.
+- [ ] **DT-3. How bodies move in water** *(the user wants it reworked, later)*. Today it only slows a walk. Agree with the user what it should do first; Downtown's river is where it will show most.
+  - **Read:** downtown.md → The riverwalk; `waterDepth` and wading in `packages/shared/src/sim`.
+
 ## Map tools (planned 2026-11-12 with the user)
 Tools for building many maps together: faster loops, better-measured layouts, less repetition, fewer tokens. MK-1 to MK-6 are done. The rest land when a map session needs them. **Kit rule: a generator piece written once lives in its map script; written a second time, it moves to `scripts/mapkit/` with a sim test** (tech/editors.md → Map kit). Tool decisions go in tech/editors.md (editor and board) and level-design.md (the report's measures and yardsticks).
 
@@ -350,6 +360,13 @@ Numbers first, then budgets, then tests that hold them, then the real devices' n
 
 ## Tools for Claude (planned 2026-12-14 with the user)
 Tools that let a session check its own work, find the right script and measure what it can't feel. A tool only helps if sessions know it exists: each one lands with a line in CLAUDE.md saying when to run it. The raid server's cost per tick is already measured (`scripts/raid-bench`, MO-2), so it isn't here. `scripts/check.mjs` is where new checks plug in.
+
+## End-to-end tests (planned with the user)
+The rest of the suite, most valuable first; the raid round trip, getting back into a raid and death are built. **Read:** features/end-to-end-tests.md.
+
+- [ ] **EE-3. Two players in one party raid.** One room, and one sees the other move. Start from `scripts/raid-bench/party-browsers.mjs`.
+- [ ] **EE-4. Touch at phone size.** Move, look, fire, open a container and drag an item to the backpack, with touch events.
+- [ ] **EE-5. Stash and market.** Buy from a vendor, equip, reload; one account lists an item and another buys it.
 
 ## Open questions
 - **Container search time** (session 10): Tarkov reveals a container's items one by one. Not designed; containers open instantly for now.

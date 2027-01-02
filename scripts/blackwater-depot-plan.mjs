@@ -206,7 +206,7 @@ export function sight(area, blocks, { step = 1.5, past = 0 } = {}) {
       for (let k = 0; k < 8; k++) {
         const [u, v] = [Math.cos((k * Math.PI) / 4), Math.sin((k * Math.PI) / 4)];
         let d = 0;
-        for (; ; d += 0.25) {
+        for (; ; d += 0.15) { // finer than a 0.2 m wall, or a line steps over it
           const [p, q] = [x + u * d, z + v * d];
           if (!inside(reach, p, q) || blocks.some((b) => inside(b, p, q))) break;
         }

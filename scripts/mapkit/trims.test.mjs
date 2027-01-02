@@ -29,6 +29,10 @@ describe('wallTrims', () => {
     );
     expect(across).toEqual([]);
   });
+  it('stops a hair short of a doorway, so no end is flush with its reveal', () => {
+    for (const n of out.filter((v) => v.color === '#640' && v.pos[2] < 0.3))
+      for (const end of spans(n)) for (const edge of [4, 6]) expect(Math.abs(end - edge)).toBeGreaterThan(0.004);
+  });
   it('sills and heads a window outside only', () => {
     const trims = out.filter((n) => n.pos[0] === 5 && n.size[0] === 2.4);
     expect(trims).toHaveLength(2);

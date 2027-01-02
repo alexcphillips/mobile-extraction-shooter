@@ -1,0 +1,97 @@
+{
+  "formatVersion": 3,
+  "id": "band-stage",
+  "name": "Band stage",
+  "tags": ["leisure", "structure"],
+  "front": 0,
+  "colors": {
+    "board": "#7a5a3c",
+    "joint": "#5a412b",
+    "skirt": "#2b2530",
+    "brass": "#b08d45"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [4, 0.26, 2.6],
+      "color": "skirt"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.26, 0],
+      "size": [4, 0.04, 2.6],
+      "color": "board"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.24, 1.31],
+      "size": [4.04, 0.08, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.6, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 0.3, 0],
+      "size": [0.02, 0.01, 2.6],
+      "color": "joint",
+      "collide": false
+    }
+  ]
+}

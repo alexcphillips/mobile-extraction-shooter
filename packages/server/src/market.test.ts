@@ -869,6 +869,22 @@ describe('buy orders', () => {
     expect(countOf(later.profile.stash[0]!, AMMO)).toBe(5);
   });
 
+  it('takes an order while only worn copies are listed, whatever they ask', async () => {
+    const env = testEnv();
+    const armor = [...items.values()].find((d) => d.type === 'armor')!.id;
+    const { floor } = bidBounds(items, armor);
+    const ana = await player(env, 'ana', [], 10_000_000);
+    const worn = { ...found(armor), durability: 1 };
+    const ben = await player(env, 'ben', [worn]);
+    await list(ben, marketFloor(items, worn));
+    expect(marketFloor(items, worn)).toBeLessThan(floor);
+    expect((await order(ana, floor + 1, 1, armor)).status).toBe(201);
+    // One as good as new at the bid is the better deal.
+    const cyd = await player(env, 'cyd', [found(armor)]);
+    await list(cyd, floor + 1);
+    expect(await message(await order(ana, floor + 1, 1, armor))).toMatch('buy that instead');
+  });
+
   it('takes any listable item, filled only by copies in full condition, and delivers one as new', async () => {
     const env = testEnv();
     const armor = [...items.values()].find((d) => d.type === 'armor')!.id;

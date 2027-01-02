@@ -195,6 +195,12 @@ function drawPortrait(
   shape?: readonly [number, number],
 ): string | null {
   if (failed) return null;
+  // A phone may drop the context (the app in the background, or too many of them): a picture
+  // drawn without one is blank, and would be kept. So a new one.
+  if (renderer?.getContext().isContextLost()) {
+    renderer.dispose();
+    renderer = null;
+  }
   try {
     renderer ??= new THREE.WebGLRenderer({
       canvas: document.createElement('canvas'),
@@ -250,7 +256,8 @@ function drawPortrait(
   camera.updateProjectionMatrix();
 
   renderer.render(scene, camera);
-  const url = renderer.domElement.toDataURL('image/png');
+  const lost = renderer.getContext().isContextLost();
+  const url = lost ? null : renderer.domElement.toDataURL('image/png');
   g.dispose();
   mesh.geometry = new THREE.BufferGeometry();
   return url;

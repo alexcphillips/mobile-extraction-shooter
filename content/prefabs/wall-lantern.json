@@ -1,0 +1,47 @@
+{
+  "formatVersion": 3,
+  "id": "wall-lantern",
+  "name": "Wall lantern",
+  "tags": ["street"],
+  "colors": {
+    "iron": "#26292b",
+    "glow": "#f3cf86"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.05, 0.02],
+      "size": [0.12, 0.35, 0.04],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0.12],
+      "size": [0.04, 0.04, 0.16],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.22],
+      "size": [0.2, 0.3, 0.2],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0.22],
+      "size": [0.26, 0.06, 0.26],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.04, 0.22],
+      "size": [0.24, 0.04, 0.24],
+      "color": "iron",
+      "collide": false
+    }
+  ]
+}

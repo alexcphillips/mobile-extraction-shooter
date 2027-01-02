@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { floorAt, placeLabels, roadOutline } from './map-tab';
+import { floorAt, roadOutline } from './map-layers';
+import { placeLabels } from './map-tab';
 
 describe('the map tab', () => {
   const floors = [

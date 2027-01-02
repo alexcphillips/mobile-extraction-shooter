@@ -63636,26 +63636,16 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "retail-wall-shelf",
+                  "prefab": "grocery-wall-shelf",
                   "pos": [66, 0.15, 117.65],
-                  "id": "pharmacy-sales-retail-wall-shelf-1",
-                  "yaw": 180,
-                  "colors": {
-                    "goods-a": "#8fb8c9",
-                    "goods-b": "#6aa58a",
-                    "goods-c": "#e6e9e6"
-                  }
+                  "id": "pharmacy-sales-grocery-wall-shelf-1",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "retail-wall-shelf",
+                  "prefab": "grocery-wall-shelf",
                   "pos": [67, 0.15, 98.35],
-                  "id": "pharmacy-sales-retail-wall-shelf-2",
-                  "colors": {
-                    "goods-a": "#8fb8c9",
-                    "goods-b": "#6aa58a",
-                    "goods-c": "#e6e9e6"
-                  }
+                  "id": "pharmacy-sales-grocery-wall-shelf-2"
                 },
                 {
                   "type": "prefab",
@@ -73412,9 +73402,9 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "retail-wall-shelf",
+                  "prefab": "camera-wall-shelf",
                   "pos": [290.3, 0.15, 178.35],
-                  "id": "phone-repair-shop-retail-wall-shelf-1"
+                  "id": "phone-repair-shop-camera-wall-shelf-1"
                 },
                 {
                   "type": "prefab",
@@ -77799,16 +77789,16 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "retail-wall-shelf",
+                  "prefab": "hunting-wall-shelf",
                   "pos": [23.35, 0.15, 286],
-                  "id": "hunting-sales-retail-wall-shelf-1",
+                  "id": "hunting-sales-hunting-wall-shelf-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "retail-wall-shelf",
+                  "prefab": "hunting-wall-shelf",
                   "pos": [23.35, 0.15, 296.4],
-                  "id": "hunting-sales-retail-wall-shelf-2",
+                  "id": "hunting-sales-hunting-wall-shelf-2",
                   "yaw": 90
                 },
                 {
@@ -77954,9 +77944,9 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "retail-wall-shelf",
+                  "prefab": "hunting-wall-shelf",
                   "pos": [23.35, 4.35, 285.6],
-                  "id": "hunting-mezzanine-retail-wall-shelf-1",
+                  "id": "hunting-mezzanine-hunting-wall-shelf-1",
                   "yaw": 90
                 },
                 {
@@ -78182,7 +78172,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-sales-retail-wall-shelf-1-loot",
+                  "id": "hunting-sales-hunting-wall-shelf-1-loot",
                   "pos": [23.25, 1.29, 285.1],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -78191,7 +78181,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-sales-retail-wall-shelf-2-loot",
+                  "id": "hunting-sales-hunting-wall-shelf-2-loot",
                   "pos": [23.25, 1.29, 295.5],
                   "mix": {
                     "blend": "outdoor-shelf"
@@ -78200,7 +78190,7 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hunting-mezzanine-retail-wall-shelf-1-loot",
+                  "id": "hunting-mezzanine-hunting-wall-shelf-1-loot",
                   "pos": [23.25, 5.49, 284.7],
                   "mix": {
                     "blend": "outdoor-shelf"

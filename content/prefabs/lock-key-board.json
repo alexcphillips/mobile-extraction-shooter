@@ -3,6 +3,7 @@
   "id": "lock-key-board",
   "name": "Lock keeper’s key board",
   "tags": ["wall", "port"],
+  "front": 0,
   "colors": {
     "frame": "#4e3d28",
     "felt": "#4a5a4c",

@@ -3,37 +3,208 @@
   "id": "dartboard",
   "name": "Dartboard",
   "tags": ["leisure"],
+  "front": 0,
   "colors": {
-    "board": "#1a1a1a",
-    "ring": "#c0302c",
-    "cabinet": "#3a2418"
+    "cabinet": "#3a2a20",
+    "felt": "#2f3b34",
+    "wood": "#6a4a34",
+    "ring": "#16171a",
+    "board": "#24262a",
+    "cream": "#d9cfb2",
+    "red": "#a8332c",
+    "green": "#3c6b4a"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0.0, 1.33, 0.02],
-      "size": [0.8, 0.8, 0.04],
+      "pos": [0, 1.33, 0.015],
+      "size": [0.8, 0.8, 0.03],
       "color": "cabinet",
       "collide": false
     },
     {
-      "type": "cylinder",
-      "pos": [0, 1.71, 0.06],
-      "radius": 0.23,
-      "height": 0.04,
-      "sides": 12,
-      "color": "board",
-      "pitch": 90,
+      "type": "box",
+      "pos": [0, 1.36, 0.033],
+      "size": [0.74, 0.74, 0.006],
+      "color": "felt",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [0, 1.705, 0.065],
-      "radius": 0.12,
-      "height": 0.05,
-      "sides": 12,
+      "pos": [0, 1.715, 0.05],
+      "radius": 0.27,
+      "height": 0.03,
+      "sides": 20,
       "color": "ring",
-      "pitch": 90,
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.715, 0.053],
+      "radius": 0.212,
+      "height": 0.03,
+      "sides": 20,
+      "color": "red",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.715, 0.056],
+      "radius": 0.2,
+      "height": 0.03,
+      "sides": 20,
+      "color": "board",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.534, 0.072],
+      "size": [0.032, 0.392, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 9
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.534, 0.072],
+      "size": [0.032, 0.392, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 45
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.534, 0.072],
+      "size": [0.032, 0.392, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 81
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.534, 0.072],
+      "size": [0.032, 0.392, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 117
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.534, 0.072],
+      "size": [0.032, 0.392, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 153
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.715, 0.06],
+      "radius": 0.118,
+      "height": 0.03,
+      "sides": 20,
+      "color": "green",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.715, 0.062],
+      "radius": 0.106,
+      "height": 0.03,
+      "sides": 20,
+      "color": "board",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.63, 0.078],
+      "size": [0.02, 0.2, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 9
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.63, 0.078],
+      "size": [0.02, 0.2, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 45
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.63, 0.078],
+      "size": [0.02, 0.2, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 81
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.63, 0.078],
+      "size": [0.02, 0.2, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 117
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.63, 0.078],
+      "size": [0.02, 0.2, 0.002],
+      "color": "cream",
+      "collide": false,
+      "roll": 153
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.715, 0.068],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 10,
+      "color": "green",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.715, 0.07],
+      "radius": 0.014,
+      "height": 0.03,
+      "sides": 8,
+      "color": "red",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.385, 1.33, 0.04],
+      "size": [0.03, 0.8, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.33, 0.04],
+      "size": [0.74, 0.03, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.385, 1.33, 0.04],
+      "size": [0.03, 0.8, 0.02],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.1, 0.04],
+      "size": [0.74, 0.03, 0.02],
+      "color": "wood",
       "collide": false
     }
   ]

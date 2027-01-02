@@ -95,4 +95,11 @@ describe('map-rooms', () => {
     const apart = scan([made(5)]).rooms.filter((r) => r.breaks.length);
     expect(apart).toEqual([]);
   });
+
+  it('does not take the tops of seats for floor the AI cannot reach', () => {
+    // seating across the back half of the office, its top at seat height
+    const seats = box(0.1, 0.1, 5.9, 3.4, 0, 0.48, '#886644');
+    const office = at(scan([building([seats])]), 3, 3);
+    expect(office.breaks.filter((b) => b.startsWith('AI'))).toEqual([]);
+  });
 });

@@ -1,9 +1,17 @@
 {
   "calder": {
+    "facing laundromat-f5-dryer-bank": "the two dryers face each other: left as Downtown replaces Calder",
+    "facing laundromat-f6-dryer-bank": "the two dryers face each other: left as Downtown replaces Calder",
+    "window depot-wall-14": "the depot office's window, split by a wall: left as Downtown replaces Calder",
     "stair office-west-stair-flight-5": "barricaded: the way up stops there, on purpose",
     "stair office-west-stair-flight-6": "barricaded: the way up stops there, on purpose",
     "stair office-east-stair-flight-5": "barricaded: the way up stops there, on purpose",
     "stair office-east-stair-flight-6": "barricaded: the way up stops there, on purpose"
+  },
+  "blackwater": {
+    "facing dorms-transformer": "its front is to the yard fence, a walk's width off",
+    "facing cg-upper-radio-room-in-7": "turned to the rack beside it: for Blackwater's next session",
+    "facing cg-upper-radio-room-in-10": "turned to the rack beside it: for Blackwater's next session"
   },
   "prefabs": {
     "floor-collapse": "hang off the floor above, round its hole",

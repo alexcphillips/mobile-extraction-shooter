@@ -74,6 +74,15 @@ export function raidRunning(raid: string, startedAt: number, now: number): boole
   return now < startedAt + (raidDef(raid)?.duration ?? 0) * 1000 + LATE_MS;
 }
 
+/** What a friend is doing now: the friends list and the menu's counts both ask here. */
+function activityOf(
+  f: { seen_at: number; raid: string | null; started_at: number | null },
+  now: number,
+): Activity {
+  if (f.raid !== null && raidRunning(f.raid, f.started_at!, now)) return 'raid';
+  return now - f.seen_at <= SOCIAL.onlineMs ? 'menu' : 'offline';
+}
+
 export async function friendsResponse(db: Db, me: string): Promise<FriendsResponse> {
   const now = Date.now();
   const { results } = await db
@@ -103,12 +112,8 @@ export async function friendsResponse(db: Db, me: string): Promise<FriendsRespon
       (r.from_account === me ? out.outgoing : out.incoming).push(req);
       continue;
     }
-    const raid = r.raid !== null && raidRunning(r.raid, r.started_at!, now) ? r.raid : null;
-    const activity: Activity = raid
-      ? 'raid'
-      : now - r.seen_at <= SOCIAL.onlineMs
-        ? 'menu'
-        : 'offline';
+    const activity = activityOf(r, now);
+    const raid = activity === 'raid' ? r.raid : null;
     const friend: Friend = {
       id: r.other,
       username: r.username,
@@ -262,12 +267,14 @@ interface PartyRow {
   raid: string | null;
   started_at: number | null;
   session: string | null;
+  /** When I joined it. */
+  joined_at: number;
 }
 
 async function partyOf(db: Db, me: string): Promise<PartyRow | null> {
   return db
     .prepare(
-      `SELECT p.id, p.code, p.leader, p.raid, p.started_at, p.session
+      `SELECT p.id, p.code, p.leader, p.raid, p.started_at, p.session, m.joined_at
        FROM party_members m
        JOIN parties p ON p.id = m.party_id WHERE m.account_id = ?`,
     )
@@ -346,8 +353,14 @@ export async function partyResponse(
         )
         .bind(me, row.started_at)
         .first());
+    // Nor for one who joined after it started: they never said they were ready for it.
     const start =
-      row.started_at && row.session && row.raid && now - row.started_at < SOCIAL.startMs && !played
+      row.started_at &&
+      row.session &&
+      row.raid &&
+      row.joined_at <= row.started_at &&
+      now - row.started_at < SOCIAL.startMs &&
+      !played
         ? { session: row.session, raid: row.raid, at: row.started_at }
         : null;
     party = { id: row.id, code: row.code, leader: row.leader, raid: row.raid, members, start };
@@ -375,42 +388,34 @@ export async function partyResponse(
     size: i.size,
     at: i.created_at,
   }));
-  const friends = await db
+  const { results: friends } = await db
     .prepare(
-      `SELECT count(f.accepted_at) AS friends,
-         count(CASE WHEN f.accepted_at IS NOT NULL AND (a.seen_at >= ? OR EXISTS (
-           SELECT 1 FROM raids r WHERE r.account_id = a.id AND r.ended_at IS NULL
-             AND r.started_at > ?)) THEN 1 END) AS online,
-         count(CASE WHEN f.accepted_at IS NOT NULL AND a.seen_at >= ? AND NOT EXISTS (
-           SELECT 1 FROM raids r WHERE r.account_id = a.id AND r.ended_at IS NULL
-             AND r.started_at > ?) AND NOT EXISTS (
-           SELECT 1 FROM party_members pm WHERE pm.account_id = a.id AND pm.party_id IS ?)
-           THEN 1 END) AS free,
-         count(CASE WHEN f.accepted_at IS NULL AND f.to_account = ? THEN 1 END) AS requests
+      `SELECT f.accepted_at, f.to_account, a.seen_at, r.raid, r.started_at,
+         (SELECT party_id FROM party_members m WHERE m.account_id = a.id) AS party
        FROM friends f
        JOIN accounts a ON a.id = CASE WHEN f.from_account = ? THEN f.to_account
          ELSE f.from_account END
+       LEFT JOIN raids r ON r.account_id = a.id AND r.ended_at IS NULL AND r.started_at > ?
        WHERE f.from_account = ? OR f.to_account = ?`,
     )
-    .bind(
-      now - SOCIAL.onlineMs,
-      now - SOCIAL.longestRaidMs,
-      now - SOCIAL.onlineMs,
-      now - SOCIAL.longestRaidMs,
-      row?.id ?? null,
-      me,
-      me,
-      me,
-      me,
-    )
-    .first<{ friends: number; online: number; free: number; requests: number }>();
+    .bind(me, now - SOCIAL.longestRaidMs - LATE_MS, me, me)
+    .all<{
+      accepted_at: number | null;
+      to_account: string;
+      seen_at: number;
+      raid: string | null;
+      started_at: number | null;
+      party: string | null;
+    }>();
+  const mine = friends.filter((f) => f.accepted_at !== null);
   return {
     party,
     invites,
-    friendCount: friends?.friends ?? 0,
-    friendsOnline: friends?.online ?? 0,
-    friendsFree: friends?.free ?? 0,
-    friendRequests: friends?.requests ?? 0,
+    friendCount: mine.length,
+    friendsOnline: mine.filter((f) => activityOf(f, now) !== 'offline').length,
+    friendsFree: mine.filter((f) => activityOf(f, now) === 'menu' && (!row || f.party !== row.id))
+      .length,
+    friendRequests: friends.filter((f) => f.accepted_at === null && f.to_account === me).length,
   };
 }
 
@@ -446,6 +451,11 @@ async function leaveParty(db: Db, me: string): Promise<void> {
   const row = await partyOf(db, me);
   if (!row) return;
   await db.prepare('DELETE FROM party_members WHERE account_id = ?').bind(me).run();
+  await settleLeft(db, me, row);
+}
+
+/** After I've left a party: passes on its lead if I had it, or deletes it if it's empty. */
+async function settleLeft(db: Db, me: string, row: PartyRow): Promise<void> {
   const next = await db
     .prepare('SELECT account_id FROM party_members WHERE party_id = ? ORDER BY joined_at LIMIT 1')
     .bind(row.id)
@@ -486,19 +496,20 @@ async function joinParty(db: Db, me: string, party: string): Promise<string | nu
   if (mine?.id === party) return null;
   if ((await memberCount(db, party)) >= SOCIAL.maxParty)
     return `that party is full (${SOCIAL.maxParty})`;
-  await leaveParty(db, me);
   // Only while it still has room: two joining at once both read a party one short of full,
-  // and a party over its size is an unfair side in a raid.
+  // and a party over its size is an unfair side in a raid. Replacing my row leaves my old
+  // party in the same step, so losing the race for the last place leaves me where I was.
   const [joined] = await db.batch([
     db
       .prepare(
-        `INSERT INTO party_members (account_id, party_id, joined_at)
+        `INSERT OR REPLACE INTO party_members (account_id, party_id, joined_at)
          SELECT ?, ?, ? WHERE (SELECT count(*) FROM party_members WHERE party_id = ?) < ?`,
       )
       .bind(me, party, Date.now(), party, SOCIAL.maxParty),
     db.prepare('DELETE FROM party_invites WHERE party_id = ? AND to_account = ?').bind(party, me),
   ]);
   if (!joined?.meta.changes) return `that party is full (${SOCIAL.maxParty})`;
+  if (mine) await settleLeft(db, me, mine);
   return null;
 }
 

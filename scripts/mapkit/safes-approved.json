@@ -1,0 +1,20 @@
+{
+  "calder": {
+    "hotel-loot-command-safe": { "why": "The command post's safe (stood before the rule)" },
+    "office-loot-voltex-safe": { "why": "The Voltex office's server room safe (stood before the rule)" },
+    "depot-loot-store-safe": { "why": "The mechanic depot's parts store safe (stood before the rule)" },
+    "bank-loot-manager-safe": { "why": "The bank's deposit room safe (stood before the rule)" }
+  },
+  "blackwater": {
+    "customs-2-strongroom-20-in-1": { "why": "The Customs strongroom's safe (stood before the rule)" },
+    "customs-loot-director-safe": { "unlocked": true, "why": "The Customs director's small desk safe (stood before the rule)" },
+    "rail-loot-parts-safe": { "why": "The rail depot's spares safe (stood before the rule)" },
+    "cg-loot-armory-safe": { "why": "The coast guard armory's safe (stood before the rule)" },
+    "ship-loot-strongroom-safe": { "why": "The ship's bonded store safe (stood before the rule)" },
+    "ship-loot-captain-safe": { "unlocked": true, "why": "The ship captain's small desk safe (stood before the rule)" }
+  },
+  "downtown": {
+    "ho-cards-office-safe-1": { "why": "The hotel's locked card room (the user's yes; no others on Downtown until they review again)" },
+    "bank-private-office-safe-1": { "why": "The bank's locked private vault (the user's yes; no others on Downtown until they review again)" }
+  }
+}

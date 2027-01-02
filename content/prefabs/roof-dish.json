@@ -1,0 +1,46 @@
+{
+  "formatVersion": 3,
+  "id": "roof-dish",
+  "name": "Satellite dish",
+  "tags": ["structure"],
+  "colors": {
+    "metal": "#c4c7c8",
+    "dark": "#565b5f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1, 0.15, 1],
+      "color": "dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.15, 0],
+      "radius": 0.06,
+      "height": 1,
+      "sides": 8,
+      "color": "dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.15, 0.05],
+      "radius": 0.12,
+      "height": 0.3,
+      "sides": 10,
+      "color": "metal",
+      "collide": false,
+      "radiusTop": 0.8,
+      "pitch": 55
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.46, 0.53],
+      "size": [0.04, 0.04, 1.01],
+      "yaw": 0,
+      "pitch": -32.91,
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

@@ -332,6 +332,15 @@ describe('loot tables', () => {
     expect(after).toEqual(same);
   });
 
+  it('says how the furniture it was put on holds an item', () => {
+    const state = createState(9);
+    const spot = { type: 'lootSpawn', id: 'a', lootTable: 'guns', x: 0, y: 1, z: 0, yaw: 1.25, placed: true };
+    const markers = [{ ...spot, hold: 'rack' }, { ...spot, id: 'b' }];
+    rollLootSpawns(state, { markers } as unknown as CompiledMap, items, tables, NO_BLENDS);
+    expect(state.ground.map((g) => g.hold)).toEqual(['rack', undefined]);
+    expect('hold' in state.ground[1]!).toBe(false);
+  });
+
   it('uses only one of the loot spawns sharing a oneOf name, picked at random', () => {
     const spot = (id: string, x: number, oneOf?: string) => ({
       type: 'lootSpawn',

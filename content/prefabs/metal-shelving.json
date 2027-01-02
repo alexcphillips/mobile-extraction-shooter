@@ -3,6 +3,7 @@
   "id": "metal-shelving",
   "name": "Metal shelving",
   "tags": ["industrial", "store", "office"],
+  "front": 0,
   "colors": {
     "steel": "#7a8086",
     "shelf": "#8f969b",

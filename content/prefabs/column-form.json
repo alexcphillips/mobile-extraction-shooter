@@ -1,0 +1,97 @@
+{
+  "formatVersion": 3,
+  "id": "column-form",
+  "name": "Column form",
+  "tags": ["construction"],
+  "front": 0,
+  "colors": {
+    "ply": "#b58f58",
+    "steel": "#5f6a72",
+    "bar": "#7a4a32"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.68, 2.5, 0.68],
+      "color": "ply"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [0.8, 0.09, 0.8],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0],
+      "size": [0.8, 0.09, 0.8],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 0],
+      "size": [0.8, 0.09, 0.8],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.1, 0],
+      "size": [0.8, 0.09, 0.8],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 2.5, -0.22],
+      "size": [0.036, 0.47, 0.036],
+      "color": "bar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 2.5, 0.22],
+      "size": [0.036, 0.6, 0.036],
+      "color": "bar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.5, -0.22],
+      "size": [0.036, 0.53, 0.036],
+      "color": "bar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.5, 0.22],
+      "size": [0.036, 0.67, 0.036],
+      "color": "bar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 2.5, -0.22],
+      "size": [0.036, 0.6, 0.036],
+      "color": "bar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 2.5, 0.22],
+      "size": [0.036, 0.73, 0.036],
+      "color": "bar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.85, 0],
+      "size": [0.48, 0.03, 0.48],
+      "color": "bar",
+      "collide": false
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 //   pawn-gondola         picked over: a boxed TV, a speaker, a radio, games knocked over
 //   store-shelf-low      the general store's low shelf (Port's chandlery)
 //   outdoor-shelf-low    the hunting store's, picked over: a few sleeping bags, a box, a boot
-//   gift-shop-shelf      the museum shop's: framed prints, books, mugs
+//   gift-shop-shelf      the museum shop's: framed prints, books, mugs; gift-shop-wall-shelf its one face
 // The tall ones are 3 × 1.9 × 0.7 m, the low ones 3 × 1.25 × 0.9 m, as the old block-goods
 // shelves were, so a swap never moves cover. Origin on the floor under the middle, long
 // along x, goods on both faces (±z). The plinth, the board down the middle, the end panels
@@ -531,5 +531,20 @@ const prefabs = [
     giftShop,
   ),
 ];
+
+// The museum shop's shelf with one face, to stand against a wall: its back at -z, 0.47 m deep.
+{
+  const gift = prefabs.find((p) => p.id === 'gift-shop-shelf');
+  const zs = (n) => [n.pos[2] - (n.size?.[2] ?? 0) / 2, n.pos[2] + (n.size?.[2] ?? 0) / 2];
+  const nodes = gift.nodes.flatMap((n) => {
+    const [z0, z1] = zs(n);
+    if (z1 <= 0.001 || n.pos[2] < -0.05) return [];
+    const from = Math.max(z0, -0.02);
+    const size = n.size && [n.size[0], n.size[1], r3(z1 - from)];
+    const z = n.size ? (from + z1) / 2 : n.pos[2];
+    return [{ ...n, pos: [n.pos[0], n.pos[1], r3(z - 0.215)], ...(size ? { size } : {}) }];
+  });
+  prefabs.push({ ...gift, id: 'gift-shop-wall-shelf', name: 'Museum shop shelf, one face', front: 0, nodes });
+}
 
 await writePrefabs(prefabs, { by: import.meta.url, replace: process.argv.includes('--replace') });

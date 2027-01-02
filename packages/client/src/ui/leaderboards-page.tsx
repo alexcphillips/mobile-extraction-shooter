@@ -94,6 +94,7 @@ export function LeaderboardsPage({
   const [openRow, setOpenRow] = useState<string | null>(null);
   const { board: boardId, scope, tab } = view;
   const [data, setData] = useState<BoardResponse | null>(null);
+  const [failed, setFailed] = useState(false);
   const [mine, setMine] = useState<MyRanksResponse | null>(null);
   const board = boards.find((b) => b.id === boardId) ?? boards[0];
   // A tabbed board's tabs stay up while the next tab loads, so the chips don't flicker.
@@ -112,7 +113,10 @@ export function LeaderboardsPage({
 
   useEffect(() => {
     let live = true;
-    void loadMine(scope).then((d) => live && setMine(d));
+    void loadMine(scope)
+      .then((d) => live && setMine(d))
+      // The boards list goes without your ranks.
+      .catch(() => {});
     return () => {
       live = false;
     };
@@ -121,10 +125,15 @@ export function LeaderboardsPage({
   useEffect(() => {
     let live = true;
     setData(null);
+    setFailed(false);
     void load(boardId, scope, tab)
       .then((d) => live && setData(d))
       // A saved tab that's gone (a boss removed): back to the board's first tab.
-      .catch(() => live && tab !== undefined && setView((v) => ({ ...v, tab: undefined })));
+      .catch(() => {
+        if (!live) return;
+        if (tab !== undefined) setView((v) => ({ ...v, tab: undefined }));
+        else setFailed(true);
+      });
     return () => {
       live = false;
     };
@@ -232,7 +241,7 @@ export function LeaderboardsPage({
             {board.minRaids > 0 && ` · lists players with ${raids(board.minRaids)} or more played`}
           </p>
           {!data ? (
-            <Empty>Loading…</Empty>
+            <Empty>{failed ? "Couldn't load this board. Try again later." : 'Loading…'}</Empty>
           ) : data.rows.length === 0 ? (
             <Empty>
               {scope === 'friends'

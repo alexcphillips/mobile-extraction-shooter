@@ -164,7 +164,11 @@ describe('walking and sprinting', () => {
       let aimed = false;
       s.run(25, (c) => {
         know(s.c);
-        if (c.ai!.seesTarget) return;
+        if (c.ai!.seesTarget) {
+          // Seeing you from the door, it fights from there.
+          if (Math.abs(c.x) < 1.5) through = true;
+          return;
+        }
         if (c.x < -AI.blindAhead - 2 && running(c)) far++;
         if (Math.abs(c.x) < 2.5 && Math.abs(c.z) < 3) {
           // Toward the door: one that took cover beside it runs back from there (AI-32).

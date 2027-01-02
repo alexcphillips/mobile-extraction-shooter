@@ -3,6 +3,7 @@
   "id": "speaker-stack",
   "name": "Speaker stack",
   "tags": ["leisure"],
+  "front": 0,
   "colors": {
     "cab": "#16161b",
     "cone": "#2c2c34",

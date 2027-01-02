@@ -1,0 +1,74 @@
+{
+  "formatVersion": 3,
+  "id": "board-stack",
+  "name": "Plasterboard stack",
+  "tags": ["construction"],
+  "front": 0,
+  "colors": {
+    "timber": "#8a6a45",
+    "board": "#c9c6ba",
+    "edge": "#9a968a",
+    "wrap": "#8fa3a8"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.94, 0, 0],
+      "size": [0.12, 0.1, 1.2],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.12, 0.1, 1.2],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0.94, 0, 0],
+      "size": [0.12, 0.1, 1.2],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0],
+      "size": [2.4, 0.84, 1.2],
+      "color": "board"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.27, 0],
+      "size": [2.412, 0.01, 1.212],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.44, 0],
+      "size": [2.412, 0.01, 1.212],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0],
+      "size": [2.412, 0.01, 1.212],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.77, 0],
+      "size": [2.412, 0.01, 1.212],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.475, 0.94, 0.19],
+      "size": [1.35, 0.02, 0.78],
+      "color": "wrap",
+      "collide": false
+    }
+  ]
+}

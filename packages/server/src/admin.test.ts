@@ -90,6 +90,9 @@ describe('admin', () => {
       fast: true,
       keepGear: true,
       noEnemies: false,
+      atExtract: false,
+      lootAtFeet: false,
+      shortRaid: false,
     });
   });
 

@@ -25,7 +25,7 @@ import {
 } from './quests';
 import { createItem } from './sim/create-item';
 import { addGround } from './sim/ground';
-import { HEAD } from './sim/health';
+import { CHEST, HEAD } from './sim/health';
 import { recordQuests, zoneKey, type KillFact, type QuestRecord } from './sim/quest-record';
 import { gearItems, keptGear, startQuests, startRaid } from './sim/raid';
 import { createState, spawnCharacter, type Character, type PlayerInput } from './sim/state';
@@ -555,6 +555,27 @@ describe('the quest record in the sim', () => {
     const k = state.raid!.records![c.id]!.kills[0]!;
     expect(k).toMatchObject({ enemy: 'scav-type', hit: 'head', zones: [key] });
     expect(k.distance).toBeCloseTo(10);
+  });
+
+  it("names the killing hit's part, not where a shotgun's first pellet landed", () => {
+    const state = createState(1);
+    startRaid(state, map, 600);
+    const c = spawnCharacter(state, world, 0, 0);
+    const enemy = spawnEnemy(state, world, 5, 0, 0, 0, { type: 'scav-type' } as never);
+    const pellet = (zone: typeof HEAD | typeof CHEST) => ({
+      type: 'damage' as const,
+      target: enemy.id,
+      by: c.id,
+      zone,
+      amount: 10,
+      absorbed: 0,
+      wear: 0,
+      cause: 'shot' as const,
+    });
+    state.events.length = 0;
+    state.events.push(pellet(CHEST), { type: 'death', target: enemy.id, by: c.id }, pellet(HEAD));
+    recordQuests(state);
+    expect(state.raid!.records![c.id]!.kills[0]!.hit).toBe('head');
   });
 });
 

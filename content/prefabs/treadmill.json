@@ -3,36 +3,144 @@
   "id": "treadmill",
   "name": "Treadmill",
   "tags": ["leisure"],
+  "front": 0,
   "colors": {
-    "deck": "#2b2d33",
-    "frame": "#7f868a"
+    "deck": "#26282c",
+    "belt": "#17181a",
+    "hood": "#3b4046",
+    "rail": "#8f969a",
+    "grip": "#2f3236",
+    "screen": "#4f7f86",
+    "stop": "#a8332c"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0, 0],
-      "size": [0.8, 0.2, 1.8],
+      "pos": [0, 0.04, 0.11],
+      "size": [0.8, 0.13, 1.58],
       "color": "deck"
     },
     {
       "type": "box",
-      "pos": [-0.36, 0.2, -0.76],
-      "size": [0.06, 1.05, 0.06],
-      "color": "frame",
+      "pos": [0, 0.17, 0.18],
+      "size": [0.54, 0.008, 1.4],
+      "color": "belt",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.36, 0.2, -0.76],
-      "size": [0.06, 1.05, 0.06],
-      "color": "frame",
+      "pos": [0, 0.06, -0.71],
+      "size": [0.76, 0.24, 0.38],
+      "color": "hood",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 1.2, -0.76],
-      "size": [0.8, 0.2, 0.2],
+      "pos": [0, 0.3, -0.72],
+      "size": [0.6, 0.006, 0.24],
       "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.335, 0.17, 0.18],
+      "size": [0.11, 0.015, 1.4],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.25, -0.75],
+      "size": [0.06, 0.89, 0.08],
+      "color": "rail",
+      "collide": false,
+      "lean": [0, 0.1]
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.96, -0.42],
+      "size": [0.05, 0.05, 0.6],
+      "color": "grip",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0, -0.775],
+      "size": [0.06, 0.04, 0.15],
+      "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0, 0.775],
+      "size": [0.06, 0.04, 0.15],
+      "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.335, 0.17, 0.18],
+      "size": [0.11, 0.015, 1.4],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.25, -0.75],
+      "size": [0.06, 0.89, 0.08],
+      "color": "rail",
+      "collide": false,
+      "lean": [0, 0.1]
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.96, -0.42],
+      "size": [0.05, 0.05, 0.6],
+      "color": "grip",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0, -0.775],
+      "size": [0.06, 0.04, 0.15],
+      "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0, 0.775],
+      "size": [0.06, 0.04, 0.15],
+      "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, -0.68],
+      "size": [0.78, 0.09, 0.32],
+      "color": "hood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.17, -0.775],
+      "size": [0.6, 0.33, 0.05],
+      "color": "hood",
+      "collide": false,
+      "lean": [0, -0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.21, -0.747],
+      "size": [0.5, 0.25, 0.006],
+      "color": "screen",
+      "collide": false,
+      "lean": [0, -0.03]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.17, -0.62],
+      "size": [0.1, 0.015, 0.08],
+      "color": "stop",
       "collide": false
     }
   ]

@@ -16,6 +16,12 @@ export interface Cheats extends AdminCheats {
   enemyHealth: boolean;
   /** New raids start with no enemies and none arrive, to look over maps and loose loot. */
   noEnemies: boolean;
+  /** Raids start just outside an extraction (the raid server's: RaidCheats). */
+  atExtract: boolean;
+  /** Raids start with a valuable find on the ground ahead. */
+  lootAtFeet: boolean;
+  /** Raids last a minute. */
+  shortRaid: boolean;
 }
 
 const KEY = 'mes.adminCheats';
@@ -29,6 +35,9 @@ const OFF: Cheats = {
   keepGear: false,
   enemyHealth: false,
   noEnemies: false,
+  atExtract: false,
+  lootAtFeet: false,
+  shortRaid: false,
 };
 
 /** The ones the simulation applies to the player (Character.admin), if any is on. */
@@ -64,6 +73,9 @@ export function readCheats(): Cheats {
       keepGear: saved.keepGear === true,
       enemyHealth: saved.enemyHealth === true,
       noEnemies: saved.noEnemies === true,
+      atExtract: saved.atExtract === true,
+      lootAtFeet: saved.lootAtFeet === true,
+      shortRaid: saved.shortRaid === true,
     };
   } catch {
     return { ...OFF };

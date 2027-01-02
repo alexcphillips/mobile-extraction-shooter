@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "id": "stand-helmets",
+  "name": "Helmets on a stand",
+  "rolls": [
+    1,
+    1
+  ],
+  "items": [
+    {
+      "item": "bump-helmet",
+      "weight": 1.2
+    },
+    {
+      "item": "riot-helmet",
+      "weight": 1
+    },
+    {
+      "item": "scout-high-cut",
+      "weight": 0.8
+    },
+    {
+      "item": "steel-helmet",
+      "weight": 0.4
+    }
+  ]
+}

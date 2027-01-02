@@ -1,0 +1,97 @@
+{
+  "formatVersion": 3,
+  "id": "bus-stop",
+  "name": "Bus stop",
+  "tags": ["street"],
+  "colors": {
+    "frame": "#3b4146",
+    "accent": "#2f6f9a",
+    "glass": "#a8c8d8",
+    "poster": "#d8c9a6",
+    "bench": "#8a6a48"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 2.5, 0.075],
+      "size": [4.8, 0.16, 1.75],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.58, 0.075],
+      "size": [4.9, 0.05, 1.85],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.3, 0, -0.69],
+      "size": [0.12, 2.5, 0.12],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [2.3, 0, -0.69],
+      "size": [0.12, 2.5, 0.12],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.3, -0.69],
+      "size": [4.48, 0.2, 0.02],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.69],
+      "size": [4.48, 0.08, 0.02],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "glass",
+      "pos": [0, 0.2, -0.69],
+      "size": [4.4, 2.1],
+      "color": "glass"
+    },
+    {
+      "type": "box",
+      "pos": [1.95, 0, 0.225],
+      "size": [0.7, 0.12, 1.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.935, 0.12, 0.25],
+      "size": [0.17, 2.38, 0.9],
+      "color": "accent"
+    },
+    {
+      "type": "box",
+      "pos": [1.935, 0.5, 0.25],
+      "size": [0.23, 1.7, 0.74],
+      "color": "poster",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0.42, -0.35],
+      "size": [3.2, 0.08, 0.4],
+      "color": "bench"
+    },
+    {
+      "type": "box",
+      "pos": [-1.75, 0, -0.35],
+      "size": [0.1, 0.42, 0.1],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0, -0.35],
+      "size": [0.1, 0.42, 0.1],
+      "color": "frame"
+    }
+  ]
+}

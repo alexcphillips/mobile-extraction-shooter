@@ -3,49 +3,157 @@
   "id": "armchair",
   "name": "Armchair",
   "tags": ["home"],
-  "colors": {
-    "cloth": "#6b5a48",
-    "cushion": "#7d6a55",
-    "foot": "#3c2f25"
-  },
   "front": 0,
+  "colors": {
+    "cloth": "#6a4f3d",
+    "cushion": "#7f624c",
+    "foot": "#2f241c"
+  },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0.08, 0.04],
-      "size": [0.56, 0.3, 0.62],
+      "pos": [0, 0.1, 0.03],
+      "size": [0.6, 0.22, 0.66],
       "color": "cloth"
     },
     {
       "type": "box",
-      "pos": [0, 0.38, 0.06],
-      "size": [0.54, 0.1, 0.58],
-      "color": "cushion"
+      "pos": [0, 0.32, 0.08],
+      "size": [0.54, 0.14, 0.6],
+      "color": "cushion",
+      "bulge": [0, 0, 0, 0.025, 0, 0.02]
     },
     {
       "type": "box",
-      "pos": [0, 0.08, -0.33],
-      "size": [0.86, 0.86, 0.16],
+      "pos": [0, 0.32, -0.3],
+      "size": [0.6, 0.6, 0.16],
+      "color": "cloth",
+      "lean": [0, -0.05]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, -0.21],
+      "size": [0.5, 0.38, 0.08],
+      "color": "cushion",
+      "collide": false,
+      "lean": [0, -0.04],
+      "bulge": [0, 0, 0, 0, 0, 0.03]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.58, -0.345],
+      "radius": 0.075,
+      "height": 0.68,
+      "sides": 10,
+      "color": "cloth",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.1, 0.02],
+      "size": [0.14, 0.46, 0.68],
       "color": "cloth"
     },
     {
-      "type": "box",
-      "pos": [-0.355, 0.08, 0.05],
-      "size": [0.15, 0.5, 0.6],
-      "color": "cloth"
+      "type": "cylinder",
+      "pos": [-0.35, 0.22, 0.02],
+      "radius": 0.085,
+      "height": 0.7,
+      "sides": 10,
+      "color": "cloth",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.35, 0.566, 0.373],
+      "radius": 0.06,
+      "height": 0.008,
+      "sides": 10,
+      "color": "cushion",
+      "collide": false,
+      "pitch": 90
     },
     {
       "type": "box",
-      "pos": [0.355, 0.08, 0.05],
-      "size": [0.15, 0.5, 0.6],
-      "color": "cloth"
-    },
-    {
-      "type": "box",
-      "pos": [0, 0, -0.02],
-      "size": [0.74, 0.08, 0.66],
-      "color": "foot",
+      "pos": [-0.35, 0.14, 0.363],
+      "size": [0.11, 0.36, 0.006],
+      "color": "cushion",
       "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.1, 0.02],
+      "size": [0.14, 0.46, 0.68],
+      "color": "cloth"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.35, 0.22, 0.02],
+      "radius": 0.085,
+      "height": 0.7,
+      "sides": 10,
+      "color": "cloth",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.35, 0.566, 0.373],
+      "radius": 0.06,
+      "height": 0.008,
+      "sides": 10,
+      "color": "cushion",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.14, 0.363],
+      "size": [0.11, 0.36, 0.006],
+      "color": "cushion",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.35, 0, -0.28],
+      "radius": 0.02,
+      "height": 0.1,
+      "sides": 8,
+      "color": "foot",
+      "collide": false,
+      "radiusTop": 0.032
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.35, 0, 0.3],
+      "radius": 0.02,
+      "height": 0.1,
+      "sides": 8,
+      "color": "foot",
+      "collide": false,
+      "radiusTop": 0.032
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.35, 0, -0.28],
+      "radius": 0.02,
+      "height": 0.1,
+      "sides": 8,
+      "color": "foot",
+      "collide": false,
+      "radiusTop": 0.032
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.35, 0, 0.3],
+      "radius": 0.02,
+      "height": 0.1,
+      "sides": 8,
+      "color": "foot",
+      "collide": false,
+      "radiusTop": 0.032
     }
   ]
 }

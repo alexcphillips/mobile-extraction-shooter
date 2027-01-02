@@ -46,6 +46,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **A moving target is missed sideways, not over and under** *(same call)*. The error from tracking a mover (`AI.targetMoveError`, `AI.leadError`) moves the aim left and right only; its own settling error still moves it both ways.
 - **Hip-fire is for close quarters only** *(same call)*. Past `AI.aimDownRange` an enemy shoulders its gun. Its rounds go where its gun points, as a player's do, so a gun at the hip or in broken arms adds to its aim error (`AI.hipError`, `AI.armError`) rather than to a cone round it.
 - **Measure before retuning.** `packages/client/src/shots-to-kill.measure.test.ts` prints hits to kill, where hits land and how many deaths were a head or face shot, standing still or strafing (`MOVE=1`). Check both: a still target alone hid the strafing case. It also prints the seconds and rounds a kill took, and gives each trial its own aim path: an enemy's aim follows one path from its id, so trials that share it are one sample, not forty.
+- **Over low cover it aims at the lowest part of the chest that shows** *(Claude's call)*, and at the head only when that's all there is. An enemy aims lower with range, so without this a chest-high wall hid the spot it aimed at, and it went for the head of someone whose chest was in plain view.
 
 ### How it aims (the hand)
 
@@ -56,6 +57,14 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **Recoil never climbs** *(Claude's call, from the measurement)*: pulling out less of the climb in a long burst walked it into the head and broke the user's call on head hits, so only the sideways recoil loosens the longer it fires without a break.
 - **Aiming takes nothing from the raid's dice:** its draws come from the enemy's own phase and the tick, so they are the same in every engine and after a checkpoint.
 - The times are `AIM` in `packages/shared/src/sim/ai.ts`. `AIM=off` in the shots-to-kill measurement and the raid runner runs the old swing for a before and after.
+- **Hits knock its aim only so far off** *(the user's go-ahead)*: no further than `AI.flinchMost` past a fresh sight's error. Without a limit, steady hits kept it from shooting back at all.
+- **A shell's pellets or a blast's zones are one hit** *(Claude's call)*: its aim is knocked once, as a player's aim punch is capped.
+
+### Who it fights when several shoot
+
+- **It stays on whoever it can see** *(Claude's call: it turned to every shot, so two people firing swung it back and forth and it kept its steady aim on each)*. Only someone who hits or nearly misses it can turn it: one plainly nearer who hits it (`AI.playerCloser`), or a player while it's fighting an AI. Hit by someone it can't see, it still gets off the line of the shot (below).
+- **Out of its sight, they're still the one it's fighting** until it has neither seen nor been shot at by them for a few seconds (`AI.turnAfter`), or a group shooting at it in cover turned it with every shot. It does turn to someone it can see once they've been gone more than a moment.
+- **Turning to someone new is a fresh sight:** it takes its whole reaction time, its aim wide again.
 
 ### Aiming at a head over cover
 - **A head alone is a hard mark** *(the user's call: head and face were hit too often)*. When all an enemy can see of its target is the head (over cover, round a corner), it still aims there, but with `AI.headOnlyError` more error, added at once rather than settling in. A head over cover gets a few bursts' grace to drop or move, instead of being taken by the first round. A hit that lands is as deadly as before: against a head, only a working helmet counts. Checked in `packages/shared/src/sim/tactics.test.ts` (only your head over a wall).
@@ -102,6 +111,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **Time in the open is a judgment of the threat, not a timer** *(the user's go-ahead on the plan: a PMC walked at you, sidestepped in the open for a set while, hid, and peeked from the spot it had left)*. An enemy with `skill.contact` goes for cover at once from a target with a gun turned on it, firing on the way, and stands still to shoot one that hasn't turned to it (its back, busy healing, unarmed). Enemies without the skill keep the timer: scavs standing and sidestepping in the open is who they are.
 - **Up close it still fights:** inside `TACTICS.closeFight` it never turns its back to go for cover. With no cover about it fights where it is and looks again shortly.
 - **Out of its gun's range of a threat, it closes from cover to cover:** the cover it takes is looked for toward the target. Losing sight on a push, it works toward where the target went a corner at a time, stopping short to watch each stretch (the ambushers' bounds), and only walks in aimed for the last of it.
+- **Cover it's seen in is left, and not gone back to for a while,** like cover it was hit at; otherwise it went straight back to it, over and over in plain view.
 - **A peek is short and from beside its cover:** it steps out the nearest way that sees where it last saw the target, fires for a moment, and goes back. Hit on a peek, it keeps away from that cover for a while and takes other cover if there's any.
 - **Holding an angle is done from behind something:** on a hold roll it moves to cover nearby it can see over, stands aimed at where it last saw the target (not where the target went after, which is round the corner), and reacts as quickly as an ambusher in place when that shows.
 - The thresholds are `CONTACT` in `packages/shared/src/sim/ai.ts`. `CONTACT=off` in the raid runner runs the old fight for a before and after.

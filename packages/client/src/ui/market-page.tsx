@@ -79,6 +79,11 @@ export function MarketPage({
   const close = (): void => go(trail.slice(0, -1));
   const spot = trail.at(-1);
 
+  // An error stands until something else happens, or it would hide every later notice.
+  useEffect(() => {
+    setError(null);
+  }, [notice, me.version]);
+
   // Your trades afresh whenever the profile changes; anything waiting is collected.
   useEffect(() => {
     let live = true;
@@ -102,6 +107,7 @@ export function MarketPage({
   const slotsLeft = Math.max(0, MARKET.maxListings - up(mine?.listings));
   /** Cancels a listing or an order; collecting brings back what was in it. */
   const cancel = async (path: string): Promise<void> => {
+    setError(null);
     try {
       await call('POST', path);
     } catch (err) {

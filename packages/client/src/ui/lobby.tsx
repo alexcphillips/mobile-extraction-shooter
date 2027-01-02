@@ -1,11 +1,11 @@
 import {
   itemDef,
   type Character,
-  type CompiledMap,
   type GearSlot,
   type Item,
   type ItemDb,
 } from '@mes/shared';
+import type { MapOverviewDef } from 'virtual:map-index';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { itemPortrait } from '../render/item-portrait';
 import { LobbyCharacter, type LobbyRect } from '../render/lobby-character';
@@ -457,8 +457,8 @@ export function DeployScreen({
   onSelect: (id: string) => void;
   /** Why the pick can't change (in someone else's party), or null. */
   locked: string | null;
-  map: CompiledMap | null;
-  /** The map is still being fetched (it's fetched the first time it's picked). */
+  map: MapOverviewDef | null;
+  /** The map index, which has the overview, is still being fetched. */
   mapLoading?: boolean;
   info: ReactNode;
   action: DeployAction;

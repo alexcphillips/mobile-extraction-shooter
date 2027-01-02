@@ -1,0 +1,138 @@
+{
+  "formatVersion": 3,
+  "id": "picnic-bench-tipped",
+  "name": "Picnic bench, tipped over",
+  "tags": ["leisure", "street", "home"],
+  "colors": {
+    "wood": "#9a7a52",
+    "frame": "#5c5650"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.385, -0.345],
+      "size": [1.8, 0.23, 0.05],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.645, -0.345],
+      "size": [1.8, 0.23, 0.05],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.905, -0.345],
+      "size": [1.8, 0.23, 0.05],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, -0.04],
+      "size": [1.7, 0.16, 0.04],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.04],
+      "size": [1.7, 0.16, 0.04],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.18, -0.04],
+      "size": [1.7, 0.16, 0.04],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.36, -0.04],
+      "size": [1.7, 0.16, 0.04],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.545, 0.04],
+      "size": [0.07, 0.07, 0.72],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.905, 0.04],
+      "size": [0.07, 0.07, 0.72],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.02, 0.02],
+      "size": [0.07, 1.48, 0.08],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.11, 0.38],
+      "size": [0.09, 1.3, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.065, 0.21],
+      "size": [0.07, 0.07, 0.3],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 1.385, 0.21],
+      "size": [0.07, 0.07, 0.3],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.545, 0.04],
+      "size": [0.07, 0.07, 0.72],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.905, 0.04],
+      "size": [0.07, 0.07, 0.72],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.02, 0.02],
+      "size": [0.07, 1.48, 0.08],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.11, 0.38],
+      "size": [0.09, 1.3, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.065, 0.21],
+      "size": [0.07, 0.07, 0.3],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 1.385, 0.21],
+      "size": [0.07, 0.07, 0.3],
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

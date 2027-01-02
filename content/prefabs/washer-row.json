@@ -3,6 +3,7 @@
   "id": "washer-row",
   "name": "Washing machines",
   "tags": ["store", "home"],
+  "front": 0,
   "colors": {
     "body": "#d6d8d6",
     "dark": "#26303a",

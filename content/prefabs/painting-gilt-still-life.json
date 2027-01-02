@@ -1,0 +1,397 @@
+{
+  "formatVersion": 3,
+  "id": "painting-gilt-still-life",
+  "name": "Gilt-framed painting, still life",
+  "tags": ["office", "home", "wall"],
+  "front": 0,
+  "colors": {
+    "gilt": "#a8863f",
+    "gilt-dark": "#7a5d2a",
+    "slip": "#2b231c",
+    "lamp": "#caa85a",
+    "plate": "#c2a257",
+    "wall": "#3a2e28",
+    "wall-b": "#4b3b31",
+    "table": "#5c4030",
+    "cloth": "#c9bda4",
+    "cloth-b": "#a3967c",
+    "jug": "#6b7f86",
+    "jug-b": "#8fa3a8",
+    "bowl": "#8a5a3a",
+    "red": "#9a3b2e",
+    "gold": "#c2923e",
+    "green": "#6d7a3e",
+    "steel": "#b9bcb8"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 1.22, 0.015],
+      "size": [2.1, 1.4, 0.03],
+      "color": "gilt-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.39, 0.04],
+      "size": [1.76, 1.06, 0.02],
+      "color": "slip",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.53, 0.053],
+      "size": [2.1, 0.09, 0.045],
+      "color": "gilt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.22, 0.053],
+      "size": [2.1, 0.09, 0.045],
+      "color": "gilt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.005, 1.31, 0.053],
+      "size": [0.09, 1.22, 0.045],
+      "color": "gilt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.005, 1.31, 0.053],
+      "size": [0.09, 1.22, 0.045],
+      "color": "gilt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.45, 0.045],
+      "size": [1.92, 0.08, 0.03],
+      "color": "gilt-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.31, 0.045],
+      "size": [1.92, 0.08, 0.03],
+      "color": "gilt-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.92, 1.39, 0.045],
+      "size": [0.08, 1.06, 0.03],
+      "color": "gilt-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.92, 1.39, 0.045],
+      "size": [0.08, 1.06, 0.03],
+      "color": "gilt-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.005, 1.205, 0.082],
+      "size": [0.12, 0.12, 0.015],
+      "color": "gilt",
+      "collide": false,
+      "roll": 45
+    },
+    {
+      "type": "box",
+      "pos": [-1.005, 2.515, 0.082],
+      "size": [0.12, 0.12, 0.015],
+      "color": "gilt",
+      "collide": false,
+      "roll": 45
+    },
+    {
+      "type": "box",
+      "pos": [1.005, 1.205, 0.082],
+      "size": [0.12, 0.12, 0.015],
+      "color": "gilt",
+      "collide": false,
+      "roll": 45
+    },
+    {
+      "type": "box",
+      "pos": [1.005, 2.515, 0.082],
+      "size": [0.12, 0.12, 0.015],
+      "color": "gilt",
+      "collide": false,
+      "roll": 45
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.24, 0.078],
+      "size": [0.24, 0.05, 0.005],
+      "color": "plate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.62, 0.035],
+      "size": [0.03, 0.1, 0.03],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.69, 0.12],
+      "size": [0.03, 0.03, 0.14],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.4, 0.2],
+      "radius": 0.028,
+      "height": 0.6,
+      "sides": 8,
+      "color": "lamp",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.72, 0.052],
+      "size": [1.7, 0.7, 0.003],
+      "color": "wall",
+      "collide": false
+    },
+    {
+      "type": "hull",
+      "pos": [-0.85, 1.72, 0.053000000000000005],
+      "color": "wall-b",
+      "points": [
+        [0, 0, 0],
+        [0, 0, 0.003],
+        [0.8, 0, 0],
+        [0.8, 0, 0.003],
+        [0.45, 0.7, 0],
+        [0.45, 0.7, 0.003],
+        [0, 0.7, 0],
+        [0, 0.7, 0.003]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.42, 0.052],
+      "size": [1.7, 0.3, 0.003],
+      "color": "table",
+      "collide": false
+    },
+    {
+      "type": "hull",
+      "pos": [-0.35, 1.48, 0.053000000000000005],
+      "color": "cloth",
+      "points": [
+        [0, 0, 0],
+        [0, 0, 0.003],
+        [1, -0.06, 0],
+        [1, -0.06, 0.003],
+        [1.1, 0.18, 0],
+        [1.1, 0.18, 0.003],
+        [0.16, 0.24, 0],
+        [0.16, 0.24, 0.003]
+      ]
+    },
+    {
+      "type": "hull",
+      "pos": [-0.35, 1.48, 0.056],
+      "color": "cloth-b",
+      "points": [
+        [0, 0, 0],
+        [0, 0, 0.003],
+        [0.36, -0.02, 0],
+        [0.36, -0.02, 0.003],
+        [0.3, 0.22, 0],
+        [0.3, 0.22, 0.003],
+        [0.16, 0.24, 0],
+        [0.16, 0.24, 0.003]
+      ]
+    },
+    {
+      "type": "hull",
+      "pos": [-0.49, 1.62, 0.059000000000000004],
+      "color": "jug",
+      "points": [
+        [0, 0, 0],
+        [0, 0, 0.003],
+        [0.24, 0, 0],
+        [0.24, 0, 0.003],
+        [0.32, 0.22, 0],
+        [0.32, 0.22, 0.003],
+        [0.2, 0.42, 0],
+        [0.2, 0.42, 0.003],
+        [0.04, 0.42, 0],
+        [0.04, 0.42, 0.003],
+        [-0.08, 0.22, 0],
+        [-0.08, 0.22, 0.003]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [-0.37, 2.04, 0.061],
+      "size": [0.12, 0.14, 0.003],
+      "color": "jug",
+      "collide": false
+    },
+    {
+      "type": "hull",
+      "pos": [-0.47, 2.18, 0.062],
+      "color": "jug-b",
+      "points": [
+        [0, 0, 0],
+        [0, 0, 0.003],
+        [0.22, 0, 0],
+        [0.22, 0, 0.003],
+        [0.16, -0.06, 0],
+        [0.16, -0.06, 0.003],
+        [0.04, -0.06, 0],
+        [0.04, -0.06, 0.003]
+      ]
+    },
+    {
+      "type": "hull",
+      "pos": [-0.51, 1.84, 0.062],
+      "color": "jug-b",
+      "points": [
+        [0, 0, 0],
+        [0, 0, 0.003],
+        [0.06, -0.12, 0],
+        [0.06, -0.12, 0.003],
+        [0.1, 0.1, 0],
+        [0.1, 0.1, 0.003],
+        [0.06, 0.15, 0],
+        [0.06, 0.15, 0.003]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [-0.165, 2, 0.057],
+      "size": [0.09, 0.03, 0.003],
+      "color": "jug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.135, 1.82, 0.057],
+      "size": [0.03, 0.18, 0.003],
+      "color": "jug",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.13, 1.868, 0.061],
+      "radius": 0.1,
+      "height": 0.003,
+      "sides": 14,
+      "color": "red",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.29, 1.898, 0.064],
+      "radius": 0.105,
+      "height": 0.003,
+      "sides": 14,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 1.858, 0.061],
+      "radius": 0.095,
+      "height": 0.003,
+      "sides": 14,
+      "color": "green",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.2, 1.828, 0.067],
+      "radius": 0.085,
+      "height": 0.003,
+      "sides": 14,
+      "color": "red",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.39, 1.818, 0.07],
+      "radius": 0.08,
+      "height": 0.003,
+      "sides": 14,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "hull",
+      "pos": [-0.01, 1.8, 0.07100000000000001],
+      "color": "bowl",
+      "points": [
+        [0, 0, 0],
+        [0, 0, 0.003],
+        [0.6, 0, 0],
+        [0.6, 0, 0.003],
+        [0.46, -0.18, 0],
+        [0.46, -0.18, 0.003],
+        [0.14, -0.18, 0],
+        [0.14, -0.18, 0.003]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 1.58, 0.073],
+      "size": [0.2, 0.04, 0.003],
+      "color": "bowl",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.07, 1.618, 0.064],
+      "radius": 0.08,
+      "height": 0.003,
+      "sides": 14,
+      "color": "red",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.65, 1.588, 0.067],
+      "radius": 0.07,
+      "height": 0.003,
+      "sides": 14,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "hull",
+      "pos": [0.01, 1.52, 0.062],
+      "color": "steel",
+      "points": [
+        [0, 0, 0],
+        [0, 0, 0.003],
+        [0.34, -0.03, 0],
+        [0.34, -0.03, 0.003],
+        [0.34, -0.01, 0],
+        [0.34, -0.01, 0.003],
+        [0.02, 0.03, 0],
+        [0.02, 0.03, 0.003]
+      ]
+    }
+  ]
+}

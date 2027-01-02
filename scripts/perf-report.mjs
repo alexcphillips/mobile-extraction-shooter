@@ -623,7 +623,12 @@ const checks = [
 ];
 if (report.build) {
   // as download-budget.mjs: the app and the heaviest map's bakes, which its raid fetches
-  const mapOf = (f) => f.file.match(/^(?:light|nav)\/([^/]+)\.bin$/)?.[1] ?? null;
+  // as download-budget.mjs has it: the bakes, the map's JSON and its deploy screen pictures
+  const mapOf = (f) =>
+    f.file.match(/^(?:light|nav)\/([^/]+)\.bin$/)?.[1] ??
+    f.file.match(/^assets\/map-(.+)-[\w-]{8}\.js$/)?.[1] ??
+    f.file.match(/^assets\/overview-(.+?)(?:-\d+)?-[0-9a-f]{8}\.png$/)?.[1] ??
+    null;
   const byMap = new Map();
   for (const f of report.build)
     if (mapOf(f)) byMap.set(mapOf(f), (byMap.get(mapOf(f)) ?? 0) + f.gz);

@@ -1,17 +1,21 @@
 import type { CompiledMap } from '@mes/shared';
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { MapOverviewDef } from 'virtual:map-index';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ensureMap, loadMap, mapIds, mapLoaded } from '../content';
-import { groundFloor, MapGround, mapLayers, northOf, zoneLabels } from './map-tab';
+import { groundFloor } from './map-layers';
+import { MapPicture, northOf, zoneLabels } from './map-tab';
 import { Segmented } from './kit';
 
 /*
  * A map seen from above for the menu's deploy screen (2026-11-09): the in-raid map tab's
- * drawing (footprints, water, named zones) with every extraction on it. Those open in
+ * drawing (footprints, water, named zones) with every extraction on it. The footprints are a
+ * picture made at build time (map-index.mjs), so picking a map neither fetches nor compiles
+ * it: that, and an SVG element per footprint, froze a phone for seconds. Those open in
  * every raid are solid green; the ones only some raids open are dashed amber. A map with
  * floors opens on its ground floor, with buttons to see the others (2026-11-11).
  */
 
-/** Maps compiled for the overview, kept for the page's life (a few, compiled once each). */
+/** Maps compiled for the admin pages' drawings (overviewMap), kept for the page's life (a few, compiled once each). */
 const compiled = new Map<string, CompiledMap>();
 
 /** The maps whose fetch failed: not asked for again on every draw. */
@@ -49,13 +53,12 @@ export function overviewMap(id: string): CompiledMap | null {
   return map;
 }
 
-export function MapOverview({ map }: { map: CompiledMap }): ReactNode {
+export function MapOverview({ map }: { map: MapOverviewDef }): ReactNode {
   // The floor shown, for the map it was picked on; another map starts on its ground floor.
-  const [pick, setPick] = useState<{ map: CompiledMap; floor: number } | null>(null);
+  const [pick, setPick] = useState<{ map: MapOverviewDef; floor: number } | null>(null);
   const floor = pick?.map === map ? pick.floor : groundFloor(map);
   const floors = map.floors;
-  const layers = useMemo(() => mapLayers(map, floor), [map, floor]);
-  const ground = useMemo(() => <MapGround layers={layers} />, [layers]);
+  const { frame } = map;
   const svgRef = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState({ w: 1, h: 1 });
   useLayoutEffect(() => {
@@ -68,12 +71,12 @@ export function MapOverview({ map }: { map: CompiledMap }): ReactNode {
     return () => ro.disconnect();
   }, []);
   // A little margin round the map, so edge extractions' names aren't cut off.
-  const pad = Math.max(layers.w, layers.h) * 0.04;
+  const pad = Math.max(frame.w, frame.h) * 0.04;
   const view = {
-    x: layers.minX - pad,
-    z: layers.minZ - pad,
-    w: layers.w + 2 * pad,
-    h: layers.h + 2 * pad,
+    x: frame.x - pad,
+    z: frame.z - pad,
+    w: frame.w + 2 * pad,
+    h: frame.h + 2 * pad,
   };
   // Meters per screen pixel, so labels and lines are the same size on any screen.
   const k = Math.max(view.w / size.w, view.h / size.h);
@@ -106,7 +109,7 @@ export function MapOverview({ map }: { map: CompiledMap }): ReactNode {
         role="img"
         aria-label={`${map.name} from above`}
       >
-        {ground}
+        <MapPicture map={map} floor={floor} />
         {map.zones
           .filter((zone) => !zone.extraction)
           .map((zone) => (
@@ -119,7 +122,7 @@ export function MapOverview({ map }: { map: CompiledMap }): ReactNode {
               strokeDasharray={`${4 * k} ${4 * k}`}
             />
           ))}
-        {zoneLabels(map, font).map(([x, z, zone]) =>
+        {zoneLabels({ ...map, markers: [] }, font).map(([x, z, zone]) =>
           label(x, z, zone.name, '#f2efe6', `z-${zone.id}`),
         )}
         {extractions.map((p) => {

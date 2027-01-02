@@ -3,6 +3,7 @@
   "id": "supermarket-shelf",
   "name": "Supermarket shelf",
   "tags": ["store", "shelf", "food"],
+  "front": 0,
   "colors": {
     "base": "#4b5054",
     "body": "#dcdedb",

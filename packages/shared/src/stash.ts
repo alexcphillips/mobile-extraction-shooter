@@ -6,6 +6,7 @@ import { settleHand } from './sim/knife';
 import {
   applyInventory,
   loadGun,
+  refusedForRoom,
   bagGrid,
   gridOf,
   type GridRef,
@@ -272,6 +273,11 @@ export function applyStash(
   }
   settleHand(profile.gear);
   return true;
+}
+
+/** Whether an action applyStash just refused was refused for want of room, to say so. */
+export function stashNoRoom(s: StashState, items: ItemDb, action: InventoryAction): boolean {
+  return refusedForRoom(s.sim, s.player, items, action, null, true);
 }
 
 /*

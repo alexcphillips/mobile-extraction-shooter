@@ -163,6 +163,25 @@ describe('friends', () => {
     expect(seen.friendsFree).toBe(1);
   });
 
+  it('counts a friend whose raid has lapsed as the friends list shows them', async () => {
+    const [ana, bob] = await players('ana', 'bob');
+    await befriend(ana!, bob!, 'bob');
+    // The shortest raid, so its end is well inside the longest's.
+    const raid = ['calder', 'blackwater'].reduce((a, b) =>
+      raidDef(a)!.duration <= raidDef(b)!.duration ? a : b,
+    );
+    await bob!.ok('POST', '/raids', { raid });
+    await bob!.env.DB.prepare('UPDATE raids SET started_at = ?')
+      .bind(Date.now() - raidDef(raid)!.duration * 1000 - LATE_MS - 30_000)
+      .run();
+    expect((await friendsOf(ana!)).friends[0]!.activity).toBe('offline');
+    expect(await partyOf(ana!)).toMatchObject({ friendsOnline: 0, friendsFree: 0 });
+    // Back on the menu, they can be invited.
+    await json(bob!, 'POST', '/presence', { device: 'pc' });
+    expect((await friendsOf(ana!)).friends[0]!.activity).toBe('menu');
+    expect(await partyOf(ana!)).toMatchObject({ friendsOnline: 1, friendsFree: 1 });
+  });
+
   it("doesn't count a friend already in your party as free to invite", async () => {
     const [ana, bob] = await players('ana', 'bob');
     await befriend(ana!, bob!, 'bob');

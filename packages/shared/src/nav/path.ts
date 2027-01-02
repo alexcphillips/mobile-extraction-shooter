@@ -22,6 +22,12 @@ const WADE_COST = 1 / MOVEMENT.wadeSpeed;
  * MOVEMENT.climbSpeed against walking's walkSpeed. Over 1, so the estimate holds.
  */
 const LADDER_COST = MOVEMENT.walkSpeed / MOVEMENT.climbSpeed;
+/**
+ * A line that skips nodes is walkable this far either side of it too: one brushing past a
+ * corner (a rail's end at a stair's head) sends a body a little off it down the wrong side.
+ * Under half a cell, so a line along a gap one node wide still goes through.
+ */
+const SKIP_MARGIN = 0.15;
 /** Smoothing tries to skip at most this many nodes in one straight line. */
 const MAX_SKIP = 64;
 
@@ -322,6 +328,8 @@ function smooth(
 ): void {
   const can = (i: number, k: number): boolean =>
     straight(nav, s.walk, s.chain[i]!, s.chain[k]!, dryLine(nav, s, i, k)) &&
+    straight(nav, s.walk, s.chain[i]!, s.chain[k]!, false, SKIP_MARGIN) &&
+    straight(nav, s.walk, s.chain[i]!, s.chain[k]!, false, -SKIP_MARGIN) &&
     !(avoid && crosses(nav, avoid, s.chain[i]!, s.chain[k]!));
   let n = s.chain[0]!;
   out.push(nav.nodeX(n), nav.nodeY(n), nav.nodeZ(n));
@@ -356,9 +364,17 @@ function smooth(
 /**
  * Can a body walk straight from node a to node b? Follows the line through every cell it
  * crosses, each step a link between side-by-side columns, so it can't slip through a
- * corner, over a drop or into a wall. With dry, not through a node that wades either.
+ * corner, over a drop or into a wall. With dry, not through a node that wades either. With
+ * aside, along a line that far to one side (under half a cell).
  */
-export function straight(nav: NavGrid, walk: CellWalk, a: number, b: number, dry = false): boolean {
+export function straight(
+  nav: NavGrid,
+  walk: CellWalk,
+  a: number,
+  b: number,
+  dry = false,
+  aside = 0,
+): boolean {
   const ax = nav.nodeX(a);
   const az = nav.nodeZ(a);
   const dx = nav.nodeX(b) - ax;
@@ -372,8 +388,8 @@ export function straight(nav: NavGrid, walk: CellWalk, a: number, b: number, dry
       nav.cellSize,
       nav.cols,
       nav.rows,
-      ax,
-      az,
+      ax - (dz / len) * aside,
+      az + (dx / len) * aside,
       dx / len,
       dz / len,
       len,

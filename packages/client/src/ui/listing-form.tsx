@@ -96,7 +96,9 @@ export function ListingForm({
           if (!live) return;
           const others = r.listings.filter((l) => !l.mine).slice(0, CHART);
           setCheapest(others);
-          if (others[0]) setPrice(Math.max(floor, others[0].price - 1));
+          // Not over a price typed while this was loading.
+          const under = others[0] && Math.max(floor, others[0].price - 1);
+          if (under) setPrice((p) => (p === floor ? under : p));
         },
         () => live && setCheapest([]),
       );

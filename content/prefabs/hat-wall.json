@@ -1,0 +1,1034 @@
+{
+  "formatVersion": 3,
+  "id": "hat-wall",
+  "name": "Wall of hats",
+  "tags": ["store"],
+  "front": 0,
+  "colors": {
+    "back": "#cbbfa4",
+    "wood": "#6b4c38",
+    "dark": "#33261f",
+    "panel": "#7d5c45",
+    "top": "#4f382b",
+    "brass": "#a98a4a",
+    "straw": "#cdb27c",
+    "brown": "#6a4632",
+    "gray": "#6f716f",
+    "black": "#2d2b2c",
+    "olive": "#5c5f47",
+    "band": "#2f2624",
+    "red": "#7a2f2a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.225],
+      "size": [2.4, 2.3, 0.05],
+      "color": "back"
+    },
+    {
+      "type": "box",
+      "pos": [-1.17, 0.6, -0.05],
+      "size": [0.06, 1.7, 0.3],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [1.17, 0.6, -0.05],
+      "size": [0.06, 1.7, 0.3],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.08, 0.01],
+      "size": [2.4, 0.48, 0.42],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.015],
+      "size": [2.32, 0.08, 0.37],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.56, 0.025],
+      "size": [2.4, 0.04, 0.45],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.3, -0.04],
+      "size": [2.4, 0.08, 0.32],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [-0.88, 0.13, 0.227],
+      "size": [0.54, 0.38, 0.015],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.88, 0.4, 0.245],
+      "size": [0.08, 0.02, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.13, 0.227],
+      "size": [0.54, 0.38, 0.015],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.4, 0.245],
+      "size": [0.08, 0.02, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 0.13, 0.227],
+      "size": [0.54, 0.38, 0.015],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 0.4, 0.245],
+      "size": [0.08, 0.02, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 0.13, 0.227],
+      "size": [0.54, 0.38, 0.015],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 0.4, 0.245],
+      "size": [0.08, 0.02, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.14, -0.05],
+      "size": [2.28, 0.03, 0.3],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.7, -0.05],
+      "size": [2.28, 0.03, 0.3],
+      "color": "wood"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.6, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.62, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.78, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "straw",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.798, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 0.8330000000000001, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "straw",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [-0.9, 0.903, -0.02],
+      "color": "straw",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.6, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.62, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.78, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "brown",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.798, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.8330000000000001, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "brown",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [-0.45, 0.903, -0.02],
+      "color": "brown",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.6, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.62, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.78, -0.02],
+      "radius": 0.135,
+      "height": 0.018,
+      "sides": 12,
+      "color": "black",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.798, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.8330000000000001, -0.02],
+      "radius": 0.095,
+      "height": 0.05,
+      "sides": 12,
+      "color": "black",
+      "collide": false,
+      "radiusTop": 0.088
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.883, -0.02],
+      "radius": 0.088,
+      "height": 0.03,
+      "sides": 12,
+      "color": "black",
+      "collide": false,
+      "radiusTop": 0.05
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 0.6, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 0.62, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 0.78, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "gray",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 0.798, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 0.8330000000000001, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "gray",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [0.45000000000000007, 0.903, -0.02],
+      "color": "gray",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 0.6, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 0.62, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 0.78, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "straw",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 0.798, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 0.8330000000000001, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "straw",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [0.9, 0.903, -0.02],
+      "color": "straw",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.17, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.19, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.3499999999999999, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "olive",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.3679999999999999, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.4029999999999998, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "olive",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [-0.9, 1.4729999999999999, -0.02],
+      "color": "olive",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.17, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.19, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.3499999999999999, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "straw",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.3679999999999999, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.4029999999999998, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "straw",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [-0.45, 1.4729999999999999, -0.02],
+      "color": "straw",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.17, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.19, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.3499999999999999, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "brown",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.3679999999999999, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.4029999999999998, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "brown",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [0, 1.4729999999999999, -0.02],
+      "color": "brown",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.17, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.19, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.3499999999999999, -0.02],
+      "radius": 0.135,
+      "height": 0.018,
+      "sides": 12,
+      "color": "black",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.3679999999999999, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.4029999999999998, -0.02],
+      "radius": 0.095,
+      "height": 0.05,
+      "sides": 12,
+      "color": "black",
+      "collide": false,
+      "radiusTop": 0.088
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.4529999999999998, -0.02],
+      "radius": 0.088,
+      "height": 0.03,
+      "sides": 12,
+      "color": "black",
+      "collide": false,
+      "radiusTop": 0.05
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.17, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.19, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.3499999999999999, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "gray",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.3679999999999999, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.4029999999999998, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "gray",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [0.9, 1.4729999999999999, -0.02],
+      "color": "gray",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.73, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.75, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.91, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "brown",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.928, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.9, 1.9629999999999999, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "brown",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [-0.9, 2.033, -0.02],
+      "color": "brown",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.73, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.75, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.91, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "gray",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.928, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 1.9629999999999999, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "gray",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [-0.45, 2.033, -0.02],
+      "color": "gray",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.73, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.75, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.91, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "straw",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.928, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.9629999999999999, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "straw",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [0, 2.033, -0.02],
+      "color": "straw",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.73, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.75, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.91, -0.02],
+      "radius": 0.175,
+      "height": 0.018,
+      "sides": 12,
+      "color": "olive",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.928, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45000000000000007, 1.9629999999999999, -0.02],
+      "radius": 0.094,
+      "height": 0.07,
+      "sides": 12,
+      "color": "olive",
+      "collide": false,
+      "radiusTop": 0.078
+    },
+    {
+      "type": "hull",
+      "pos": [0.45000000000000007, 2.033, -0.02],
+      "color": "olive",
+      "points": [
+        [-0.055, 0, -0.055],
+        [0.055, 0, -0.055],
+        [-0.055, 0, 0.055],
+        [0.055, 0, 0.055],
+        [-0.022, 0.022, -0.05],
+        [0.022, 0.022, -0.05],
+        [-0.022, 0.022, 0.05],
+        [0.022, 0.022, 0.05]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.73, -0.02],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.75, -0.02],
+      "radius": 0.018,
+      "height": 0.16,
+      "sides": 12,
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.91, -0.02],
+      "radius": 0.135,
+      "height": 0.018,
+      "sides": 12,
+      "color": "black",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.928, -0.02],
+      "radius": 0.098,
+      "height": 0.035,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 1.9629999999999999, -0.02],
+      "radius": 0.095,
+      "height": 0.05,
+      "sides": 12,
+      "color": "black",
+      "collide": false,
+      "radiusTop": 0.088
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.9, 2.013, -0.02],
+      "radius": 0.088,
+      "height": 0.03,
+      "sides": 12,
+      "color": "black",
+      "collide": false,
+      "radiusTop": 0.05
+    }
+  ]
+}

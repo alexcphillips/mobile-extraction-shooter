@@ -572,6 +572,14 @@ const lootSpawnSchema = z
      * goes on the face of the wall or furniture behind it. Left out, it's turned at random.
      */
     yaw: angle,
+    /**
+     * How furniture made for it holds its item, facing `yaw`, in place of lying down:
+     * - `wall`: a gun level on pegs, its side against the point, its bore at the point's height;
+     * - `rack`: a gun upright in a rack, its butt on the point;
+     * - `worn`: armor as it's worn, a vest's foot on the point, a helmet's crown 0.24 m over it.
+     * An item it doesn't suit lies as it would without. Needs a yaw.
+     */
+    hold: z.enum(['wall', 'rack', 'worn']).optional(),
     lootTable: idSchema.optional(),
     mix: lootRefSchema.optional(),
     /** The chance anything is there, 0 to 1 (1 if left out). */
@@ -596,6 +604,10 @@ const lootSpawnSchema = z
   .refine((m) => !(m.mix && 'each' in m.mix && m.mix.each), {
     message: "a loot spawn's mix has no each",
     path: ['mix'],
+  })
+  .refine((m) => m.hold === undefined || m.yaw !== undefined, {
+    message: 'a loot spawn that holds its item needs the yaw it faces',
+    path: ['hold'],
   });
 
 /**

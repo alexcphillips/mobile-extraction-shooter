@@ -3,6 +3,7 @@
   "id": "battery-rack",
   "name": "Battery rack",
   "tags": ["industrial"],
+  "front": 0,
   "colors": {
     "steel": "#6a6e72",
     "case": "#3a3d42",

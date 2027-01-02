@@ -3,6 +3,7 @@
   "id": "menu-board",
   "name": "Menu board",
   "tags": ["shop"],
+  "front": 0,
   "colors": { "board": "#2f4a3a", "frame": "#6b5a48", "paint": "#ddd6c4", "header": "#c9a227" },
   "nodes": [
     {

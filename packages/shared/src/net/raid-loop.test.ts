@@ -3,6 +3,7 @@ import type { CompiledMap } from '../content/compile';
 import { createGear } from '../sim/gear';
 import { CHEST, LEFT_LEG, RIGHT_LEG, STOMACH } from '../sim/health';
 import { predictOwn } from '../sim/predict';
+import { extractionAt } from '../sim/raid';
 import { eyeHeight, eyeX, eyeZ, type PlayerInput, type SimState } from '../sim/state';
 import { TEST_ITEMS as items } from '../sim/test-items';
 import { createWeapon } from '../sim/weapons';
@@ -200,6 +201,9 @@ describe('RaidLoop', () => {
       fast: true,
       keepGear: true,
       noEnemies: true,
+      atExtract: false,
+      lootAtFeet: false,
+      shortRaid: false,
     };
     r.join({ ...joiner('a', 'a'), cheats });
     r.connection('a', true);
@@ -221,6 +225,64 @@ describe('RaidLoop', () => {
     const results = r.takeResults();
     expect(results.find((x) => x.account === 'a')!.end.keepGear).toBe(true);
     expect(results.find((x) => x.account === 'b')!.end.keepGear).toBeUndefined();
+  });
+
+  it('starts a player by a way out, with a find at their feet, in a short raid, if they asked', () => {
+    const exit = (id: string, x: number) => ({
+      id,
+      name: id,
+      points: [
+        [x - 3, -33],
+        [x + 3, -33],
+        [x + 3, -27],
+        [x - 3, -27],
+      ],
+      extraction: { y: 0 },
+    });
+    // West can't use the first: the cheat must pick the second.
+    const exits = {
+      ...map,
+      markers: map.markers.map((m) => ({ ...m, noExtracts: ['shut'] })),
+      zones: [exit('shut', -20), exit('open', 20)],
+    } as unknown as CompiledMap;
+    const r = new RaidLoop(content, exits, new Uint8Array(0), 600, 7);
+    const cheats = {
+      infiniteHealth: false,
+      infiniteAmmo: false,
+      peaceful: false,
+      infiniteConsumables: false,
+      keepGear: false,
+      noEnemies: false,
+      atExtract: true,
+      lootAtFeet: true,
+      shortRaid: true,
+    };
+    for (const a of ['a', 'b']) {
+      r.join({ ...joiner(a, 'party'), cheats });
+      r.connection(a, true);
+    }
+    const w = r.begin();
+    const [a, b] = ['a', 'b'].map((n) => r.sim.entities.find((e) => e.id === w.get(n)!.you)!);
+    expect(a!.admin).toBeUndefined();
+    expect(Math.hypot(a!.x - b!.x, a!.z - b!.z)).toBeGreaterThanOrEqual(1);
+    expect(r.sim.raid!.endTick).toBe(60 * 30);
+    expect(r.sim.ground).toHaveLength(2);
+    expect(extractionAt(r.sim, a!)).toBeNull();
+    // Straight ahead is the way out.
+    for (let seed = 1; seed <= 30 * 12 && r.sim.left.length < 2; seed++) {
+      for (const [n, c] of [
+        ['a', a!],
+        ['b', b!],
+      ] as const) {
+        const moveY = extractionAt(r.sim, c) ? 0 : 1;
+        r.receive(n, { t: 'input', i: [input(seed, { yaw: c.yaw, moveY })] });
+      }
+      r.tick();
+    }
+    expect(r.sim.left.map((l) => [l.how, l.at])).toEqual([
+      ['extracted', 'open'],
+      ['extracted', 'open'],
+    ]);
   });
 
   it('puts a player out the moment they die, after the tick that shows it, and is over once no one is in', () => {

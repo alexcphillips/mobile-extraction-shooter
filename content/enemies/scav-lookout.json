@@ -1376,7 +1376,8 @@
       "hand-tools": 0.6,
       "gadgets": 2,
       "contraband": 1.3,
-      "attachments": 0.9
+      "attachments": 0.9,
+      "keys": 0.028
     }
   }
 }

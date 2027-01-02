@@ -1,0 +1,107 @@
+{
+  "formatVersion": 3,
+  "id": "block-pallet",
+  "name": "Concrete blocks on a pallet",
+  "tags": ["construction"],
+  "front": 0,
+  "colors": {
+    "timber": "#8a6a45",
+    "block": "#a19d94",
+    "joint": "#7f7b73",
+    "strap": "#3b4a58"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.54, 0, 0],
+      "size": [0.12, 0.1, 1],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.12, 0.1, 1],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0.54, 0, 0],
+      "size": [0.12, 0.1, 1],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0],
+      "size": [1.2, 0.04, 1],
+      "color": "timber"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [1.14, 1.58, 0.94],
+      "color": "block"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0],
+      "size": [1.152, 0.02, 0.952],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.58, 0],
+      "size": [1.152, 0.02, 0.952],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.81, 0],
+      "size": [1.152, 0.02, 0.952],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.04, 0],
+      "size": [1.152, 0.02, 0.952],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.26, 0],
+      "size": [1.152, 0.02, 0.952],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.49, 0],
+      "size": [1.152, 0.02, 0.952],
+      "color": "joint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.19, 1.72, -0.185],
+      "size": [0.76, 0.22, 0.57],
+      "color": "block"
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.14, 0],
+      "size": [0.04, 1.59, 0.964],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.14, 0],
+      "size": [0.04, 1.59, 0.964],
+      "color": "strap",
+      "collide": false
+    }
+  ]
+}

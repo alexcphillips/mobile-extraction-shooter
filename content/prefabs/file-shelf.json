@@ -3,6 +3,7 @@
   "id": "file-shelf",
   "name": "File shelf, box files",
   "tags": ["office"],
+  "front": 0,
   "colors": {
     "steel-dark": "#55595c",
     "paper": "#cfc9b8",

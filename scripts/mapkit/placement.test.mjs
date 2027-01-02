@@ -51,6 +51,36 @@ describe('the placement check', () => {
     expect(kinds([glazed, prefab('notice-board', -2, 0.13)])).toEqual([]);
   });
 
+  it('finds a board hung over a doorway', () => {
+    const open = wall(0, [{ along: 1, width: 1.6, bottom: 0, top: 2.2 }]);
+    expect(kinds([open, prefab('notice-board', 2, 0.13)])).toContain('window');
+    expect(kinds([open, prefab('notice-board', -2, 0.13)])).toEqual([]);
+  });
+
+  it('finds a wall lamp on its bracket over a doorway', () => {
+    const open = wall(0, [{ along: 0, width: 3.4, bottom: 0, top: 2.9 }]);
+    expect(kinds([open, prefab('wall-lantern', 1.45, 0.12, {}, 1.95)])).toContain('window');
+    expect(kinds([open, prefab('wall-lantern', 2.3, 0.12, {}, 1.95)])).toEqual([]);
+  });
+
+  it('finds a wall that ends on a window', () => {
+    const glazed = (along) => wall(0, [{ along, width: 2, bottom: 0.9, top: 2.2, glass: '#3a5566' }]);
+    const inner = { type: 'wall', pos: [0, 0, 2.1], size: [4, 3, 0.2], yaw: 90, color: C, openings: [] };
+    expect(kinds([glazed(0.5), inner])).toContain('window');
+    expect(kinds([glazed(2), inner])).toEqual([]);
+  });
+
+  it('finds a cabinet turned to the wall', () => {
+    expect(kinds([wall(0), prefab('speaker-stack', 0, 1.1, { yaw: 180 })])).toContain('facing');
+    expect(kinds([wall(0), prefab('speaker-stack', 0, 1.1)])).toEqual([]);
+  });
+
+  it('finds a slit between two skins of one wall', () => {
+    const skins = (gap) => [drawn(-2, 0, 0, 0.015, 0, 3, C), drawn(gap, 0, 2, 0.015, 2, 3, C)];
+    expect(kinds(skins(0.002))).toContain('crack');
+    expect(kinds(skins(-0.006))).toEqual([]);
+  });
+
   it('finds a post beside the deck it should hold up', () => {
     const deck = box(-3, -3, 3, 3, 3, 3.2, C);
     const post = (z) => box(-0.1, z, 0.1, z + 0.2, 0, 3, C);

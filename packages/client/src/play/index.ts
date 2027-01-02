@@ -199,7 +199,7 @@ import { watchUrl } from '../net/watch-link';
 import { giveUp, skipTutorial } from './give-up';
 import { fetchNavBake, navFromBake } from '../nav-load';
 import { TutorialCard } from '../hud/tutorial-card';
-import { lootableInReach } from './loot';
+import { groundIndex, lootableInReach } from './loot';
 import { SpotHold } from './spot-hold';
 import { showNightVision, showVision } from '../render/vision';
 import type { NOTE_GUN, NoteGun } from '../dev-notes';
@@ -664,6 +664,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   // Enemies: their type's skill, and its loadout (or the spawn's) rolled.
   const patrols = new Map(map.patrols.map((p) => [p.id, p]));
   const names = new Map<number, string>();
+  /** Each enemy's type once seen, for a kill after it's out of your view. */
+  const typeOf = new Map<number, string>();
   const enemies: {
     c: Character;
     body: GameBody;
@@ -687,6 +689,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     enemyChars.push(c);
     bodyOf.set(c.id, body);
     names.set(c.id, name);
+    if (c.look) typeOf.set(c.id, c.look.type);
     enemyBars?.add(c);
   }
   // A new raid puts its enemies in (sim/waves.ts): the bosses and a third of the scavs now,
@@ -759,7 +762,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       // Through their eyes now: their body goes, and the one watched before gets one
       // (drawNewEnemies, each tick).
       const at = others.findIndex((o) => o.c.id === w.you);
-      if (at >= 0) scene.remove(others.splice(at, 1)[0]!.body.root);
+      if (at >= 0) {
+        const { body } = others.splice(at, 1)[0]!;
+        scene.remove(body.root);
+        body.dispose();
+      }
       bodyOf.delete(w.you);
       player = next;
       viewJumped = true;
@@ -1097,6 +1104,12 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   let inventoryChanged = false;
   /** Whether "No room to lie down" is up for this try (CH-5d), so it shows once a try. */
   let noRoomShown = false;
+  /**
+   * The last item on the ground the use button went for, to name it if there's no room. Kept
+   * past its tick (the raid server's answer comes a round trip later), until the raid screen
+   * opens, whose own moves can be refused too.
+   */
+  let taking: string | null = null;
   const useButton = el.hud.button('interact');
   let useLabel = '';
   const spotHold = new SpotHold();
@@ -1113,6 +1126,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   let screenCtx: RaidContext | null = null;
   function openScreen(target: Owner | null): void {
     controls.reset();
+    taking = null;
     screenOpen = true;
     openTarget = target;
     controls.cursor.want(false);
@@ -1408,7 +1422,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
           break;
         }
       }
-      if (now) o.c = now;
+      if (now) {
+        o.c = now;
+        // Back in view: there at once, not sliding over from where you last saw them.
+        if (!o.body.root.visible) o.body.tick(now);
+      }
       o.body.root.visible = !!now;
     }
   }
@@ -1509,12 +1527,14 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const switchUseTime = switchIndex >= 0 ? world.switches[switchIndex]!.useTime : 0;
     const key = doorIndex >= 0 ? world.doors[doorIndex]!.key : undefined;
     const hasKey = !!door?.locked && key !== undefined && !!findKey(player.gear, key);
-    // A quest marker in reach beats a container or body, but not aiming at an item or door.
-    const spot =
+    // A quest marker in reach beats a container, body or switch, but not aiming at an item or
+    // door. One that can't be used yet (its item missing) beats nothing you could use instead.
+    const near =
       gone || screenOpen || lootable?.kind === 'ground' || lootable?.kind === 'door'
         ? null
         : investigateInReach(sim, player);
-    const blocked = spot ? spotBlocked(sim, player, spot) : null;
+    const blocked = near ? spotBlocked(sim, player, near) : null;
+    const spot = blocked && lootable ? null : near;
     const label = spot
       ? (spot.action ?? 'investigate')
       : switchIndex >= 0
@@ -1547,7 +1567,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       controls.interact,
       controls.interactHeld,
     );
-    let taking: string | null = null;
     input.door = null;
     input.search = null;
     input.investigate = false;
@@ -1779,7 +1798,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         if (e.name) names.set(e.target, e.name);
         kills++;
         killList.push({ name: names.get(e.target) ?? 'Unknown', tick: sim.tick });
-        const enemy = entityById(sim, e.target)?.look?.type;
+        const enemy = entityById(sim, e.target)?.look?.type ?? typeOf.get(e.target);
         if (enemy) xpKills.push(e.head ? { enemy, head: true } : { enemy });
         // The raid server names the dead only when they're a player (DeathEvent.name).
         else if (e.name && !mates.has(e.target)) {
@@ -1809,8 +1828,16 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       } else if (e.type === 'inventory' && e.by === player.id) {
         inventoryChanged = true;
         // Someone else got to it first, or it's out of reach now (C21).
-        if (!e.ok && e.gone) el.raidHud.warn('Not there any more', now);
-        else if (taking && !e.ok) el.raidHud.warn(`No room for ${taking}`, now);
+        const why = e.gone
+          ? 'Not there any more'
+          : e.room
+            ? taking
+              ? `No room for ${taking}`
+              : 'No room'
+            : null;
+        // The open screen covers the HUD's line.
+        if (why && screen) screen.say(why);
+        else if (why) el.raidHud.warn(why, now);
       }
     }
 
@@ -1892,7 +1919,14 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // After the death check: the raid server closes a dead player's connection right after
     // the tick that killed them, and both can land in one frame.
     if (guest?.lost === 'fault' && !ended) endAsFault(now);
-    if (guest?.lost && !ended) endRaid('mia', 'Lost the connection to the raid', now);
+    if (guest?.lost && !ended)
+      endRaid(
+        'mia',
+        guest.lost === 'moved'
+          ? 'The raid was opened in another window'
+          : 'Lost the connection to the raid',
+        now,
+      );
     if (watching && guest?.lost && !watchOver) {
       watchOver = true;
       watchBar?.remove();
@@ -1920,24 +1954,25 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       !breather.health.dead && breather.stamina !== undefined ? breather.stamina : null,
       !!breather.winded,
     );
-    // The item the use button would take: lit up, and named under the crosshair. Picking
-    // one up this tick may have moved the rest along the list.
-    const onGround = lootable?.kind === 'ground' && sim.ground[lootable.index] === lootable.g;
-    groundItems.update(sim.ground, onGround ? lootable.index : -1);
+    // The item the use button would take: lit up, and named under the crosshair. The tick
+    // may have moved it along the list, or taken it.
+    const groundAt = lootable?.kind === 'ground' ? groundIndex(sim.ground, lootable) : -1;
+    const onGround = lootable?.kind === 'ground' && groundAt >= 0;
+    groundItems.update(sim.ground, groundAt);
     const prompt = onGround
       ? groundLabel(lootable.g.item)
-      : switchIndex >= 0
-        ? `${switchUseTime > 0 ? 'Hold to activate ' : ''}${world.switches[switchIndex]!.name}`
-        : door?.opening !== undefined
-          ? `Opening in ${Math.ceil(door.opening)} s`
-          : doorKey
-            ? hasKey
-              ? `Unlock with ${doorKey}`
-              : `Locked · needs ${doorKey}`
-            : spot
-              ? blocked === 'missing'
-                ? `Needs ${itemDef(items, spot.item!).name}${(spot.count ?? 1) > 1 ? ` ×${spot.count}` : ''}`
-                : (blocked ?? holdText(spot.seconds ?? 0, markerText.get(spot.marker) ?? ''))
+      : spot // The use button's, over a switch, container or body aimed at.
+        ? blocked === 'missing'
+          ? `Needs ${itemDef(items, spot.item!).name}${(spot.count ?? 1) > 1 ? ` ×${spot.count}` : ''}`
+          : (blocked ?? holdText(spot.seconds ?? 0, markerText.get(spot.marker) ?? ''))
+        : switchIndex >= 0
+          ? `${switchUseTime > 0 ? 'Hold to activate ' : ''}${world.switches[switchIndex]!.name}`
+          : door?.opening !== undefined
+            ? `Opening in ${Math.ceil(door.opening)} s`
+            : doorKey
+              ? hasKey
+                ? `Unlock with ${doorKey}`
+                : `Locked · needs ${doorKey}`
               : '';
     // Desktop has no use button to say what its use key does, so the prompt says it (□ on a pad).
     if (!inputMode.touch && useLabel !== 'use' && useLabel !== 'locked') {
@@ -1946,15 +1981,19 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       el.raidHud.setPrompt(
         onGround
           ? `Take ${prompt}`
-          : lootable?.kind === 'container'
-            ? `Loot ${nameOf({ kind: 'container', id: lootable.c.id })}`
-            : lootable?.kind === 'body'
-              ? `Loot ${nameOf({ kind: 'body', id: lootable.c.id })}`
-              : switchIndex >= 0
-                ? switchUseTime > 0
-                  ? prompt
-                  : `${verb} ${prompt}`
-                : prompt || `${verb}${door ? ' door' : ''}`,
+          : lootable?.kind === 'ground'
+            ? '' // Taken this tick: nothing to name.
+            : spot
+              ? prompt || verb
+              : lootable?.kind === 'container'
+                ? `Loot ${nameOf({ kind: 'container', id: lootable.c.id })}`
+                : lootable?.kind === 'body'
+                  ? `Loot ${nameOf({ kind: 'body', id: lootable.c.id })}`
+                  : switchIndex >= 0
+                    ? switchUseTime > 0
+                      ? prompt
+                      : `${verb} ${prompt}`
+                    : prompt || `${verb}${door ? ' door' : ''}`,
         now,
         inputMode.gamepad ? '□' : keyLabel(keyBindings(settings.current).use[0] ?? ''),
       );

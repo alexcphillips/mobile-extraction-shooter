@@ -773,9 +773,9 @@ export function calderLoot(nodes, lib, prefabs) {
       'hunting-sales-outdoor-shelf-low-1',
       'hunting-sales-outdoor-shelf-low-2',
       'hunting-sales-outdoor-shelf-low-3',
-      'hunting-sales-retail-wall-shelf-1',
-      'hunting-sales-retail-wall-shelf-2',
-      'hunting-mezzanine-retail-wall-shelf-1',
+      'hunting-sales-hunting-wall-shelf-1',
+      'hunting-sales-hunting-wall-shelf-2',
+      'hunting-mezzanine-hunting-wall-shelf-1',
       'hunting-mezzanine-boot-wall-1',
     ],
     blend('outdoor-shelf'),
@@ -804,7 +804,7 @@ export function calderLoot(nodes, lib, prefabs) {
     // the mezzanine's a little likelier: the user found it bare
     L.lean(r, `${r}-rig`, 'rigs', { chance: /mezzanine/.test(r) ? 0.6 : 0.45 });
   // the mezzanine's wall shelf stocks both ends
-  L.spot('hunting-mezzanine-retail-wall-shelf-1', 'hunting-mezzanine-shelf-end', blend('outdoor-shelf'), {
+  L.spot('hunting-mezzanine-hunting-wall-shelf-1', 'hunting-mezzanine-shelf-end', blend('outdoor-shelf'), {
     at: [1, 0],
     chance: 0.5,
     under: 1.3,

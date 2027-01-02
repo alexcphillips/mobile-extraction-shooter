@@ -3,6 +3,7 @@
   "id": "ice-machine",
   "name": "Flake ice machine",
   "tags": ["industrial", "port"],
+  "front": 0,
   "colors": {
     "bin": "#c9ccce",
     "steel": "#a7adb2",

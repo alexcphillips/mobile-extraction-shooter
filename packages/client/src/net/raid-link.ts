@@ -1,5 +1,5 @@
 import { SHARED_BUILD, reloadForUpdate } from './build';
-import { GRACE_TICKS, INPUTS_PER_MESSAGE, TICK_RATE } from '@mes/shared';
+import { GRACE_TICKS, INPUTS_PER_MESSAGE, TICK_RATE, linkId } from '@mes/shared';
 
 /*
  * A player's link to the raid server (docs/coop.md C14): two WebSockets to the raid's room,
@@ -8,7 +8,8 @@ import { GRACE_TICKS, INPUTS_PER_MESSAGE, TICK_RATE } from '@mes/shared';
  * each message carrying the last few, so a stall on either costs nothing.
  *
  * Both lost (a network change, the raid server resetting), it dials again until the
- * server's grace for you runs out (C15); back in, the server sends a whole new view.
+ * server's grace for you runs out (C15); back in, the server sends a whole new view. Each
+ * pair names itself (net/link-id.ts), so the server lets go of one it hasn't heard is dead.
  */
 
 /** How long to wait for the sockets to open (ms). */
@@ -18,6 +19,11 @@ const OPEN_MS = 15_000;
 const REDIAL_MS = (GRACE_TICKS / TICK_RATE) * 1000 - 2000;
 /** The waits between tries (ms), the last repeated. */
 const REDIAL_WAITS = [250, 1000, 2000, 4000];
+
+/** This page, to the raid server: another load of it is another link. */
+const PAGE = Math.random().toString(36).slice(2);
+/** Pairs of sockets this page has dialed. */
+let dials = 0;
 
 export class RaidLink {
   private sockets: WebSocket[] = [];
@@ -95,9 +101,13 @@ export class RaidLink {
   }
 
   private dial(): void {
-    this.sockets = [0, 1].map(() => new WebSocket(this.url));
+    const url = `${this.url}&link=${linkId(PAGE, ++dials)}`;
+    this.sockets = [0, 1].map(() => new WebSocket(url));
     for (const ws of this.sockets) {
-      ws.addEventListener('message', (ev) => this.take(String(ev.data)));
+      ws.addEventListener('message', (ev) => {
+        // Nothing late from a pair already given up on.
+        if (this.sockets.includes(ws)) this.take(String(ev.data));
+      });
       ws.addEventListener('close', (ev) => this.lost(ws, ev.reason || `closed (${ev.code})`));
       ws.addEventListener('open', () => {
         if (!this.lostAt) return;

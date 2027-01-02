@@ -3,52 +3,195 @@
   "id": "arcade-cabinet",
   "name": "Arcade cabinet",
   "tags": ["leisure"],
-  "colors": {
-    "body": "#1d1a2b",
-    "accent": "#d0409a",
-    "screen": "#58e0d0",
-    "panel": "#3d4148"
-  },
   "front": 0,
+  "colors": {
+    "body": "#25232e",
+    "accent": "#a8447f",
+    "screen": "#3f9c96",
+    "panel": "#3b3f46",
+    "lit": "#e9d9a6"
+  },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0, -0.05],
-      "size": [0.74, 1.85, 0.62],
+      "pos": [0, 0.08, -0.08],
+      "size": [0.72, 1.77, 0.56],
       "color": "body"
     },
     {
       "type": "box",
-      "pos": [0, 0.86, 0.33],
-      "size": [0.7, 0.1, 0.26],
-      "color": "panel"
+      "pos": [0, 0, -0.09],
+      "size": [0.68, 0.08, 0.5],
+      "color": "panel",
+      "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 1.15, 0.27],
-      "size": [0.56, 0.46, 0.02],
+      "pos": [0, 0.78, 0.31],
+      "size": [0.72, 0.18, 0.22],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-0.385, 0.02, -0.06],
+      "size": [0.03, 1.85, 0.62],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.385, 0.74, 0.35],
+      "size": [0.03, 0.26, 0.2],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.385, 1.62, 0.29],
+      "size": [0.03, 0.25, 0.08],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.385, 0.02, -0.06],
+      "size": [0.03, 1.85, 0.62],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.385, 0.74, 0.35],
+      "size": [0.03, 0.26, 0.2],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.385, 1.62, 0.29],
+      "size": [0.03, 0.25, 0.08],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.64, 0.26],
+      "size": [0.72, 0.21, 0.12],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.67, 0.324],
+      "size": [0.66, 0.15, 0.008],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, 0.206],
+      "size": [0.66, 0.58, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, 0.216],
+      "size": [0.54, 0.45, 0.008],
       "color": "screen",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 1.7, 0.27],
-      "size": [0.72, 0.18, 0.03],
+      "pos": [-0.14, 1.4, 0.222],
+      "size": [0.12, 0.06, 0.004],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.09, 1.28, 0.222],
+      "size": [0.06, 0.06, 0.004],
       "color": "accent",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.39, 0, -0.05],
-      "size": [0.03, 1.85, 0.64],
+      "pos": [0, 1.13, 0.222],
+      "size": [0.08, 0.04, 0.004],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.96, 0.315],
+      "size": [0.66, 0.012, 0.19],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.18, 0.97, 0.31],
+      "radius": 0.012,
+      "height": 0.08,
+      "sides": 6,
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.18, 1.04, 0.31],
+      "radius": 0.028,
+      "height": 0.045,
+      "sides": 8,
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.04, 0.972, 0.34],
+      "radius": 0.025,
+      "height": 0.014,
+      "sides": 8,
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.13, 0.972, 0.31],
+      "radius": 0.025,
+      "height": 0.014,
+      "sides": 8,
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.22, 0.972, 0.31],
+      "radius": 0.025,
+      "height": 0.014,
+      "sides": 8,
       "color": "accent",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.39, 0, -0.05],
-      "size": [0.03, 1.85, 0.64],
-      "color": "accent",
+      "pos": [0, 0.26, 0.206],
+      "size": [0.34, 0.34, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.07, 0.47, 0.216],
+      "size": [0.04, 0.06, 0.008],
+      "color": "lit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.07, 0.47, 0.216],
+      "size": [0.04, 0.06, 0.008],
+      "color": "lit",
       "collide": false
     }
   ]

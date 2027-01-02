@@ -1,0 +1,75 @@
+{
+  "formatVersion": 3,
+  "id": "survey-level",
+  "name": "Surveyor's level",
+  "tags": ["construction"],
+  "front": 0,
+  "colors": {
+    "leg": "#c9a24a",
+    "dark": "#2f3337",
+    "body": "#4f7f5a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.63, 0.23],
+      "size": [0.05, 0.05, 1.38],
+      "yaw": 180,
+      "pitch": -70.91,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.19, 0.63, -0.11],
+      "size": [0.05, 0.05, 1.38],
+      "yaw": -60,
+      "pitch": -70.91,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.19, 0.63, -0.11],
+      "size": [0.05, 0.05, 1.38],
+      "yaw": 60,
+      "pitch": -70.91,
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.2, 1.3, 0.2],
+      "color": "leg",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.3, 0],
+      "size": [0.2, 0.04, 0.2],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.36, 0],
+      "size": [0.14, 0.18, 0.26],
+      "color": "body",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.41, 0.165],
+      "size": [0.08, 0.08, 0.07],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.34, 0],
+      "size": [0.18, 0.02, 0.1],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

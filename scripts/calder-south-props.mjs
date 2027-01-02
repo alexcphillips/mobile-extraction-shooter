@@ -1154,15 +1154,15 @@ const catalogingTable = prefab(
 const lyingZ = (x, yc, zc, radius, length, color, extra = {}) =>
   cyl(x, yc - length / 2, zc, radius, length, color, { pitch: 90, ...extra });
 
-// Rolling compact shelving, closed up but for one gap: four steel carriages on floor rails,
-// long along z, each with its handwheel and label card on the +z end. The gap between the
-// middle two is too narrow to step into (0.5 m); through it the archive boxes show on their
-// shelves. The two closed pairs collide as blocks set back from the gap.
+// Rolling compact shelving, rolled apart to an aisle: four steel carriages on floor rails, long
+// along z, each with its handwheel and label card on the +z end. The aisle between the middle two
+// is wide enough to walk down (1.1 m), archive boxes on the shelves either side of it. The two
+// closed pairs collide as blocks set back from it.
 const CARRIAGES = [
-  [-1.3, -0.8],
-  [-0.8, -0.25],
-  [0.25, 0.8],
-  [0.8, 1.3],
+  [-1.3, -0.92],
+  [-0.92, -0.54],
+  [0.54, 0.92],
+  [0.92, 1.3],
 ];
 function compactShelving() {
   const out = [];
@@ -1171,12 +1171,12 @@ function compactShelving() {
     out.push(d(-1.4, 1.4, 0, 0.015, z - 0.02, z + 0.02, 'rail'));
   // the two closed pairs
   out.push(
-    b(-1.3, -0.45, 0.015, 2.2, -0.95, 0.95, 'steel'),
-    b(0.45, 1.3, 0.015, 2.2, -0.95, 0.95, 'steel'),
+    b(-1.3, -0.72, 0.015, 2.2, -0.95, 0.95, 'steel'),
+    b(0.72, 1.3, 0.015, 2.2, -0.95, 0.95, 'steel'),
   );
   // the shelves facing the gap, and the boxes on them, a label on each
   for (const s of [-1, 1]) {
-    const [x0, x1] = s < 0 ? [-0.45, -0.27] : [0.27, 0.45];
+    const [x0, x1] = s < 0 ? [-0.72, -0.56] : [0.56, 0.72];
     for (const y of [0.1, 0.55, 1.0, 1.45]) {
       out.push(d(x0, x1, y - 0.02, y, -0.95, 0.95, 'steel'));
       for (const z of [-0.6, 0, 0.6]) {

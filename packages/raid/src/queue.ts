@@ -109,9 +109,18 @@ export class RaidQueue extends DurableObject<Env> {
     return this.run();
   }
 
+  /** Sends to a socket, if it's still open: one that's gone must not stop the others hearing. */
+  private tell(ws: WebSocket, m: FromQueue): void {
+    try {
+      ws.send(JSON.stringify(m));
+    } catch {
+      // Gone: its close event runs the queue again.
+    }
+  }
+
   /** Tells a player their party has left the queue, and closes their socket. */
   private callOff(ws: WebSocket): void {
-    ws.send(JSON.stringify({ t: 'called-off' } satisfies FromQueue));
+    this.tell(ws, { t: 'called-off' });
     ws.close(1000, 'called off');
   }
 
@@ -191,15 +200,17 @@ export class RaidQueue extends DurableObject<Env> {
       await stub.prepare(raid);
       console.log(`queue ${setup.raid}: a raid of ${count} in ${match.length} groups`);
       const told: FromQueue = { t: 'match', room };
-      for (const [ws, s] of seats)
-        if (members[s.account]) {
-          ws.send(JSON.stringify(told));
+      for (const [ws, s] of seats) if (members[s.account]) seats.delete(ws);
+      // On the sockets open now: making the room took a while, and one may have gone or, its
+      // page loaded again, been replaced since.
+      for (const a of Object.keys(members))
+        for (const ws of this.ctx.getWebSockets(a)) {
+          this.tell(ws, told);
           ws.close(1000, 'matched');
-          seats.delete(ws);
         }
     }
     const waiting: FromQueue = { t: 'waiting', players: seats.size };
-    for (const ws of seats.keys()) ws.send(JSON.stringify(waiting));
+    for (const ws of seats.keys()) this.tell(ws, waiting);
     if (next !== null) await this.ctx.storage.setAlarm(next);
     else await this.ctx.storage.deleteAlarm();
   }

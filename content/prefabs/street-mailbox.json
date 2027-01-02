@@ -1,0 +1,127 @@
+{
+  "formatVersion": 3,
+  "id": "street-mailbox",
+  "name": "Street mailbox",
+  "tags": ["street"],
+  "front": 0,
+  "colors": {
+    "body": "#2f4f74",
+    "dark": "#233c59",
+    "door": "#3b5f88",
+    "steel": "#a9afb3",
+    "card": "#d3d0c4"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [0.6, 0.84, 0.56],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [0.61, 0.08, 0.57],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.68, 0],
+      "radius": 0.28,
+      "height": 0.6,
+      "sides": 16,
+      "color": "body",
+      "collide": true,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.965, 0],
+      "radius": 0.286,
+      "height": 0.03,
+      "sides": 16,
+      "color": "dark",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 0, -0.23],
+      "size": [0.07, 0.14, 0.07],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 0, 0.23],
+      "size": [0.07, 0.14, 0.07],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0, -0.23],
+      "size": [0.07, 0.14, 0.07],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0, 0.23],
+      "size": [0.07, 0.14, 0.07],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.98, 0.248],
+      "size": [0.44, 0.18, 0.025],
+      "color": "door",
+      "collide": false,
+      "lean": [0, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0.298],
+      "size": [0.24, 0.025, 0.035],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5, 0.283],
+      "size": [0.26, 0.28, 0.006],
+      "color": "card",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0.288],
+      "size": [0.2, 0.035, 0.003],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 0.66, 0.288],
+      "size": [0.16, 0.02, 0.003],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.01, 0.61, 0.288],
+      "size": [0.18, 0.02, 0.003],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.24, 0.284],
+      "size": [0.48, 0.2, 0.008],
+      "color": "door",
+      "collide": false
+    }
+  ]
+}

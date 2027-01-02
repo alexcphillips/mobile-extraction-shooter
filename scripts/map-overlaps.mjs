@@ -61,8 +61,9 @@
 //   crack, decor, inwall   walls or floor pieces that nearly meet, wall decor cut by a floor
 //             or ceiling, and furniture reaching into a wall (mapkit/joins.mjs; the user's
 //             notes, 2026-12-10); a crack counts between drawn floors (paving) too
-//   stair, window, float, column, doorway   things put where they don't work: a stair with no
-//             room at its end or a slit or pocket beside it, wall decor over a window, a
+//   stair, window, facing, float, column, doorway   things put where they don't work: a stair
+//             with no room at its end or a slit or pocket beside it, wall decor over a window or
+//             a doorway, a wall that ends on a window, a tall piece turned to the wall, a
 //             prefab's part joined to nothing, a post beside the deck it should hold up,
 //             furniture in a doorway (mapkit/placement.mjs; the user's notes, 2026-12-10)
 // Exits 1 if any map has a problem. Detail: docs/tech/editors.md → Overlap check.
@@ -844,7 +845,8 @@ function insideBuildings(map, placed) {
   };
   walk(map.nodes, 0, 0, 0, 0);
   // a pit's own floor counts only where the terrain is cut away over it: there's no grass to show
-  const PIT = 3;
+  // (as deep as a full storey down: Downtown's bank stands over a vault level)
+  const PIT = 6;
   const { origin: [tx, tz] = [0, 0], cellSize = 1, holes = [] } = map.terrain ?? {};
   const cut = new Set(holes.map(([i, j]) => `${i},${j}`));
   const isHole = (x, z) => cut.has(`${Math.floor((x - tx) / cellSize)},${Math.floor((z - tz) / cellSize)}`);
@@ -920,6 +922,7 @@ const ORDER = [
   'inwall',
   'stair',
   'window',
+  'facing',
   'float',
   'column',
   'doorway',

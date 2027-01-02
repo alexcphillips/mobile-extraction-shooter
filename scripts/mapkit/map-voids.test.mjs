@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { applyKeep, findVoids } from '../map-voids.mjs';
+import { applyKeep, findSeen, findVoids } from '../map-voids.mjs';
 import { writeGenerated } from './generated.mjs';
 import { box } from './nodes.mjs';
 import { build, flatTerrain, lib } from './sim.mjs';
@@ -51,6 +51,29 @@ describe('map-voids', () => {
     const ledge = box(-0.52, -3.9, -0.3, 3.9, -4.05, -4, '#333333');
     expect(voids(1.2, { under: true, extra: [ledge] })).toContain('crack');
   });
+});
+
+describe('seen past an edge', () => {
+  /** A floor over open ground that stops `gap` short of a drawn building, an invisible barrier on the line. */
+  const seen = (gap) => {
+    const raw = {
+      formatVersion: lib.MAP_FORMAT_VERSION,
+      id: 'seen-test',
+      name: 'Seen test',
+      environment: { sky: '#a9b2b6', fogNear: 45, fogFar: 120 },
+      terrain: holed(),
+      nodes: [
+        box(-8.2, -4.2, 4, 4.2, -0.3, 0.1, '#888888'),
+        box(4, -4.2, 4.1, 4.2, 0, 6, '#888888', { invisible: true }),
+        box(4 + gap, -4.2, 9, 4.2, 0, 6, '#888888', { collide: false }),
+      ],
+      zones: [],
+    };
+    return findSeen(lib.loadById(lib.MAP_FORMAT, { 'content/maps/seen-test.json': raw }).get('seen-test'));
+  };
+  it('finds a floor that stops short of the building behind it', () =>
+    expect(seen(0.3).map((r) => r.kind)).toEqual(['seen']));
+  it('passes one that reaches it', () => expect(seen(0)).toEqual([]));
 });
 
 describe('leaks', () => {
