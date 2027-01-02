@@ -2,8 +2,10 @@
 // routes, free repairs, keep-gear and dev maps need ADMIN on the Worker, which only
 // `wrangler dev` sets; cheats and editors need a dev build. So: neither Worker's config nor
 // a deploy command sets ADMIN, and the built client holds none of the dev-only code.
-// Usage: node scripts/prod-check.mjs [--configs] [--dist packages/client/dist] [--root <dir>]
+// Usage: node scripts/prod-check.mjs [--configs] [--next] [--dist packages/client/dist] [--root <dir>]
 //   --configs: the configs and deploy commands only (no build needed).
+//   --next: before the raid server's deploy, so the client is held to the shared code it will
+//     go out with (this tree's), not to the one deployed last.
 //   --root: another copy of the repo to check (its tests use one).
 // It also holds the client's build to the raid server's (docs/coop.md C30): a client built
 // from other shared code than the raid server last deployed from here would be told to
@@ -13,6 +15,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { sharedBuild } from './shared-build.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -83,17 +86,18 @@ export const DEPLOYED_BUILD = 'packages/raid/.deployed-build';
 /**
  * What's wrong between the client build in dir and the raid server last deployed from this
  * copy of the repo: nothing if they're built from the same shared code, or if no raid
- * deploy has been noted yet (then it only says so).
+ * deploy has been noted yet (then it only says so). With next, the shared code the raid
+ * server is about to go out with is what counts.
  */
-export function checkBuilds(root, dir) {
+export function checkBuilds(root, dir, next) {
   const file = join(root, DEPLOYED_BUILD);
-  if (!existsSync(file)) {
+  if (!next && !existsSync(file)) {
     console.log(
       'prod-check: no raid server deploy noted yet, so the client build is not held to one',
     );
     return [];
   }
-  const deployed = readFileSync(file, 'utf8').trim();
+  const deployed = next ?? readFileSync(file, 'utf8').trim();
   if (!deployed || !existsSync(dir)) return [];
   let found = false;
   const walk = (d) => {
@@ -104,6 +108,10 @@ export function checkBuilds(root, dir) {
     }
   };
   walk(dir);
+  if (!found && next)
+    return [
+      `the client build isn't from the shared code here now (${next}): it changed since. Run npm run deploy:all again`,
+    ];
   return found
     ? []
     : [
@@ -113,13 +121,24 @@ export function checkBuilds(root, dir) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { values: o } = parseArgs({
-    options: { configs: { type: 'boolean' }, dist: { type: 'string' }, root: { type: 'string' } },
+    options: {
+      configs: { type: 'boolean' },
+      next: { type: 'boolean' },
+      dist: { type: 'string' },
+      root: { type: 'string' },
+    },
   });
   const root = o.root ? resolve(o.root) : ROOT;
   const problems = [
     ...checkConfigs(root),
     ...(o.configs ? [] : checkBundle(resolve(root, o.dist ?? 'packages/client/dist'))),
-    ...(o.configs ? [] : checkBuilds(root, resolve(root, o.dist ?? 'packages/client/dist'))),
+    ...(o.configs
+      ? []
+      : checkBuilds(
+          root,
+          resolve(root, o.dist ?? 'packages/client/dist'),
+          o.next ? sharedBuild() : undefined,
+        )),
   ];
   for (const p of problems) console.error(`prod-check: ${p}`);
   if (problems.length) process.exit(1);
