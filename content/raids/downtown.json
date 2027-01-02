@@ -5,6 +5,6 @@
   "map": "downtown",
   "duration": 1500,
   "order": 2,
-  "tags": ["test"],
+  "tags": ["test", "draft"],
   "dev": true
 }

@@ -10,22 +10,18 @@
 //
 //   node scripts/light-bake.mjs [<map>…] [--force] [--workers <n>]
 //
-// --force bakes every chunk afresh. No maps: every map in content/maps but those in SKIPPED
-// (none now; a map still being built goes there and is baked when named). --workers splits a
+// --force bakes every chunk afresh. No maps: every map in content/maps but the draft ones (not
+// in the build: packages/client/draft-maps.mjs), which are baked when named. --workers splits a
 // map's chunks over n threads (default 3: each compiles the map, so memory grows with n).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { deserialize, serialize } from 'node:v8';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { draftMapIds } from '../packages/client/draft-maps.mjs';
 import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
-/**
- * Maps baked only when named: one whose buildings don't all stand yet. Blackwater came off it on
- * the user's word that its buildings are finished.
- */
-const SKIPPED = new Set([]);
 const OUT = resolve(ROOT, 'packages/client/public/light');
 // Each chunk's last bake by its own key, so an edit rebakes only the chunks near it.
 const CACHE = resolve(ROOT, 'node_modules/.cache/light-bake');
@@ -90,7 +86,7 @@ if (!isMainThread) {
     : readdirSync(resolve(ROOT, 'content/maps'))
         .filter((f) => f.endsWith('.json'))
         .map((f) => f.slice(0, -5))
-        .filter((id) => !SKIPPED.has(id));
+        .filter((id) => !draftMapIds().has(id));
 
   await (await import('./heavy-slot.mjs')).heavySlot('light-bake');
   mkdirSync(OUT, { recursive: true });
@@ -142,7 +138,11 @@ if (!isMainThread) {
     const file = gzipSync(lib.encodeBake(key, chunks, things), { level: 9 });
     writeFileSync(path, file);
     mkdirSync(CACHE, { recursive: true });
-    const entries = chunks.map((bake, i) => ({ key: keys[i], area: index.area(bake.sealed), bake }));
+    const entries = chunks.map((bake, i) => ({
+      key: keys[i],
+      area: index.area(bake.sealed),
+      bake,
+    }));
     writeFileSync(cachePath, gzipSync(serialize(entries)));
     let verts = 0;
     let dark = 0;
@@ -160,7 +160,9 @@ if (!isMainThread) {
     }
     const added = verts / 3 - before;
     if (added > lib.SPLIT_BUDGET) {
-      over.push(`${id}: splits add ${Math.round(added / 1000)}k triangles, over the ${lib.SPLIT_BUDGET / 1000}k budget (SPLIT_BUDGET, light-bake.ts)`);
+      over.push(
+        `${id}: splits add ${Math.round(added / 1000)}k triangles, over the ${lib.SPLIT_BUDGET / 1000}k budget (SPLIT_BUDGET, light-bake.ts)`,
+      );
     }
     rows.push([
       id,

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "assets": "node ../../scripts/raid-assets.mjs",
-    "predeploy": "npm run assets",
+    "predeploy": "npm run assets -- --deploy",
     "deploy": "node ../../scripts/prod-check.mjs --configs && wrangler deploy",
     "postdeploy": "node ../../scripts/shared-build.mjs --deployed && node ../../scripts/replay-kit.mjs --save",
     "typecheck": "tsc -p ."

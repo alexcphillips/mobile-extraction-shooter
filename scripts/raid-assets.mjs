@@ -2,11 +2,12 @@
 // on the server, its map cut down to what the sim reads and its nav bake, and the validated
 // content the raid rolls from. All gzipped, so the Durable Object only unzips and parses.
 // A map is rebuilt only when it, the prefabs or the nav bake's version changed.
-// Usage: node scripts/raid-assets.mjs   (run by the raid package's dev and deploy)
+// Usage: node scripts/raid-assets.mjs   [--deploy]   (run by the raid package's dev and deploy)
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { draftMapIds } from '../packages/client/draft-maps.mjs';
 import { importTs, SHARED } from './mapkit/import-ts.mjs';
 import { sharedBuild } from './shared-build.mjs';
 
@@ -41,7 +42,16 @@ function write(name, text) {
 
 const lib = await importTs([SHARED]);
 const raids = lib.loadById(lib.RAID_FORMAT, readDir('raids'));
-const maps = [...new Set([...raids.values()].filter((r) => !r.offline).map((r) => r.map))];
+// A deploy leaves out the draft maps, as the client's build does; dev has them.
+const drafts = process.argv.includes('--deploy') ? draftMapIds() : new Set();
+const maps = [
+  ...new Set([...raids.values()].filter((r) => !r.offline && !drafts.has(r.map)).map((r) => r.map)),
+];
+// What an earlier run left of a map no longer wanted isn't uploaded.
+for (const f of readdirSync(OUT)) {
+  const id = /^(.+?)(?:-map\.dat|-nav\.dat|\.stamp)$/.exec(f)?.[1];
+  if (id && id !== 'content' && !maps.includes(id)) rmSync(resolve(OUT, f));
+}
 const prefabFiles = readDir('prefabs');
 const prefabs = lib.loadById(lib.PREFAB_FORMAT, prefabFiles);
 const done = [];
