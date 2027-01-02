@@ -300,6 +300,31 @@ describe('pockets', () => {
   });
 });
 
+describe('gaps', () => {
+  /** A wall along x = 0 with a gap this wide at z = mid, and whether a way goes through it. */
+  const through = (gap: number, mid: number, thick = 1.2): boolean => {
+    const half = gap / 2;
+    const wall = [
+      aabb(-thick, 0, -19.9, thick, 2.5, mid - half),
+      aabb(-thick, 0, mid + half, thick, 2.5, 19.9),
+    ];
+    const nav = new NavGrid(makeWorld({ boxes: wall }));
+    return route(nav, [-4.25, 0, 0.25], [4.25, 0, 0.25]).result === 'found';
+  };
+
+  it('narrower than a body are no way through, however the grid falls on them', () => {
+    for (const gap of [0.45, 0.5, 0.55, 0.6, 0.65])
+      for (let mid = 0; mid < 0.5; mid += 0.05)
+        expect(through(gap, mid), `${gap} at ${mid}`).toBe(false);
+  });
+
+  it('a doorway wide are, however the grid falls on them', () => {
+    for (const thick of [0.1, 1.2])
+      for (let mid = 0; mid < 0.5; mid += 0.05)
+        expect(through(1, mid, thick), `${thick} at ${mid}`).toBe(true);
+  });
+});
+
 describe('findPath', () => {
   it('keeps a little off the end of a rail it turns round', () => {
     // A rail 1 m up, ending at z = 4; round its end and back.

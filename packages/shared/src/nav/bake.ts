@@ -33,7 +33,7 @@ export interface NavBake {
 }
 
 /** Bumped whenever the layout below changes. */
-export const NAV_BAKE_VERSION = 6;
+export const NAV_BAKE_VERSION = 7;
 const MAGIC = 0x4e415642; // "NAVB"
 /** Magic, version, cols, rows, the fingerprint (16 bytes). */
 const HEADER = 4 * 4 + 16;

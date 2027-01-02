@@ -18,6 +18,11 @@ export const NAV = {
    * so 1 m doorways stay open whatever the grid's alignment; bodies slide along walls.
    */
   radius: 0.2,
+  /**
+   * ...but the whole body has to fit no more than this far from it, or a gap narrower than a
+   * body passes for a way through. Enough for a 1 m doorway however the grid falls on it.
+   */
+  shift: 0.22,
   /** Neighbors this much higher or lower are linked: steps, stairs and slopes. */
   climb: MOVEMENT.stepUp,
   /** Headroom needed: AI doesn't crouch to get somewhere. */
@@ -54,6 +59,47 @@ const DIAGONAL_SIDES = [
 ] as const;
 /** The way back along each direction. */
 const OPPOSITE = [2, 3, 0, 1, 6, 7, 4, 5] as const;
+
+/** The ways round a spot a body is tried, a step of NAV.shift off it. */
+const SHIFTS = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+  [Math.SQRT1_2, Math.SQRT1_2],
+  [-Math.SQRT1_2, Math.SQRT1_2],
+  [Math.SQRT1_2, -Math.SQRT1_2],
+  [-Math.SQRT1_2, -Math.SQRT1_2],
+] as const;
+
+/** Whether a floor at (x, y, z) has NAV.radius clear round it, and a body fits on it or close by. */
+function fits(
+  world: CollisionWorld,
+  near: Uint32Array,
+  nearCount: number,
+  x: number,
+  z: number,
+  y: number,
+): boolean {
+  const low = y + NAV.climb;
+  const high = y + NAV.height;
+  if (!world.overlapsAmong(near, nearCount, x, z, MOVEMENT.radius, low, high)) return true;
+  if (world.overlapsAmong(near, nearCount, x, z, NAV.radius, low, high)) return false;
+  for (const [dx, dz] of SHIFTS)
+    if (
+      !world.overlapsAmong(
+        near,
+        nearCount,
+        x + dx * NAV.shift,
+        z + dz * NAV.shift,
+        MOVEMENT.radius,
+        low,
+        high,
+      )
+    )
+      return true;
+  return false;
+}
 
 const EPS = 1e-3;
 /** A ladder's foot node is looked for this far out from it (a climber stands 0.4 m out). */
@@ -267,7 +313,7 @@ export class NavGrid {
     // The solids near a column, gathered once for its surfaces, and its nodes' crossings to
     // its neighbors (half a cell out): far fewer than a query per test finds (PT-17).
     const near = new Uint32Array(world.solidCount);
-    const reach = cs / 2 + NAV.radius;
+    const reach = cs / 2 + NAV.shift + MOVEMENT.radius;
     let nearCount = 0;
     for (let r = 0; r < this.rows; r++) {
       for (let q = 0; q < this.cols; q++) {
@@ -296,10 +342,7 @@ export class NavGrid {
           const h = found[k]!;
           // A surface just under another one is stood on through it: keep the upper.
           if (k + 1 < n && found[k + 1]! - h <= NAV.climb) continue;
-          if (
-            !world.overlapsAmong(near, nearCount, x, z, NAV.radius, h + NAV.climb, h + NAV.height)
-          )
-            heights.push(h);
+          if (fits(world, near, nearCount, x, z, h)) heights.push(h);
         }
       }
     }
@@ -323,10 +366,7 @@ export class NavGrid {
         nearCount = world.solidsNear(x - reach, z - reach, x + reach, z + reach, near);
         for (let k = start; k < end; k++) {
           const h = heights[k]!;
-          if (
-            !world.overlapsAmong(near, nearCount, x, z, NAV.radius, h + NAV.climb, h + NAV.height)
-          )
-            heights[kept++] = h;
+          if (fits(world, near, nearCount, x, z, h)) heights[kept++] = h;
         }
       }
       columnStart[columns] = kept;
@@ -580,15 +620,7 @@ export class NavGrid {
     const low = Math.min(this.heights[a]!, this.heights[b]!);
     const x = (this.nodeX(a) + this.nodeX(b)) / 2;
     const z = (this.nodeZ(a) + this.nodeZ(b)) / 2;
-    return !world.overlapsAmong(
-      near,
-      nearCount,
-      x,
-      z,
-      NAV.radius,
-      low + NAV.climb,
-      low + NAV.height,
-    );
+    return fits(world, near, nearCount, x, z, low);
   }
 
   /** canCross from node to n in direction d, or its answer the other way if known. */
@@ -612,7 +644,7 @@ export class NavGrid {
   }
 
   /**
-   * near holds the solids within half a cell and NAV.radius of the node's column. crossed
+   * near holds the solids within build()'s reach of the node's column. crossed
    * keeps each crossing's answer for its way back (canCross is the same both ways), as
    * node × 8 + direction: the far node's place in its column × 2, plus 1 if clear; −1 untested.
    */

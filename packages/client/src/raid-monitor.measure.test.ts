@@ -15,7 +15,7 @@
 // - BROKEN: a position or an aim that isn't a number. FELL: far under the ground.
 // - FLAP: changes activity over and over. RETARGET: changes target over and over.
 // - SPIN: turns round and round.
-// - STUCK: has somewhere to go and doesn't get there. PUSHING: walks on the spot.
+// - STUCK: has somewhere to go, tries to and doesn't get there. PUSHING: walks on the spot.
 // - NOSHOT: sees its target the whole window with a loaded gun and never fires.
 // - WALLSHOTS: most of its rounds stop right in front of it.
 // - IDLE: alert, and neither moves, sees anyone nor fires.
@@ -284,7 +284,9 @@ function monitor(id: string): void {
         if (w.spin > 30) flag('SPIN', ...who, r1(w.spin), w.activities.slice(0, 6).join('>'));
         if (moved < 0.6 && c.mode === 'ground') {
           if (w.pushing > most) flag('PUSHING', ...who, 'goal', goal);
-          else if (w.goal > most && !watching) flag('STUCK', ...who, 'goal', goal);
+          // Standing with somewhere to go is waiting (for its squad, or to plan), not stuck.
+          else if (w.goal > most && w.pushing > most / 3 && !watching)
+            flag('STUCK', ...who, 'goal', goal);
         }
         if (w.sees > most && w.armed > most && w.shots === 0 && w.busy === 0)
           flag('NOSHOT', ...who, 'reaction', r1(ai.reaction), 'target', ai.target);
